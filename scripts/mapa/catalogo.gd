@@ -275,7 +275,7 @@ const MUEBLES := {
 	# (27 nov, el dueño) y su sala de venta, una tienda de electrónica retro de segunda mano, de GPT (tools/muebles_electronica_gpt.py): las
 	# estanterías de pared (radios antiguas, equipos de música y ordenadores beige; con el tope de alto, más estrechas), el casetero, el
 	# expositor de vinilos y el montón de torres viejas, de pared; el cajón de discos, el carro de rejilla y la mesa de ordenadores, sueltos; y
-	# el mostrador de la caja, desde el cliente (en la normal) y desde dentro (en la inversa)
+	# el mostrador de la caja (quitado el 28 nov: el de ahora, electrocaja)
 	"retroestante1": {"len": 107, "dep": 36, "paredes": "", "archivo": "centro/estante-retro1-gpt", "escala": 1.0},
 	"retroestante2": {"len": 104, "dep": 36, "paredes": "", "archivo": "centro/estante-retro2-gpt", "escala": 1.0},
 	"retroestante3": {"len": 106, "dep": 36, "paredes": "", "archivo": "centro/estante-retro3-gpt", "escala": 1.0},
@@ -284,8 +284,10 @@ const MUEBLES := {
 	"retrodiscos": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/cajon-discos-gpt", "escala": 1.0},
 	"retrocarro": {"len": 88, "dep": 40, "paredes": "", "archivo": "centro/carro-discos-gpt", "escala": 1.0},
 	"retromesa": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/mesa-pcs-gpt", "escala": 1.0},
-	"retrocaja": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-retro-gpt", "escala": 1.0},
-	"retrocajadentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-retro-dentro-gpt", "escala": 1.0},
+	# (28 nov, el dueño) la caja nueva, en lugar de la vieja (llevaba la portada de un disco de verdad): el mostrador blanco con su vitrina
+	# rota de walkmans, discmans y móviles, desde el cliente (en la normal) y desde dentro (en la inversa)
+	"electrocaja": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-electronica-gpt", "escala": 1.0},
+	"electrocajadentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-electronica-dentro-gpt", "escala": 1.0},
 	# (27 nov, el dueño: la sala de venta en dos zonas, música y discos a la izquierda y electrónica a la derecha) de pared y bajos (las
 	# paredes del laberinto, Tienda.LABERINTOS)
 	"musicacds": {"len": 83, "dep": 36, "paredes": "", "archivo": "centro/cds-musica-gpt", "escala": 1.0},
@@ -736,18 +738,18 @@ const SALAS := {
 	# puerta del almacén (21 unidades de hueco), y dos a la derecha de la puerta de la sala de juegos, de la 37 a la pared (11,3); en la
 	# inversa, los cuatro de la casilla 5 a la entrada (6,6). En el centro (28 nov, el dueño), en una fila, las
 	# cuatro góndolas bajas en dos parejas pegadas (walkmans y discmans a la izquierda, ordenadores y móviles a la derecha) y la caja en
-	# medio (de momento la vieja: se rehará como los muebles nuevos), con el mismo hueco, 5 casillas, entre la pared, las parejas, la caja y
+	# medio (la nueva, 28 nov), con el mismo hueco, 5 casillas, entre la pared, las parejas, la caja y
 	# la otra pared; centradas también de arriba abajo en lo que se ve del suelo (el pie en la fila 7,7 en la normal y 6,7 en la inversa, que
 	# abajo la tapa la pared; los números, el centro de su hueco). El agua, quitada de momento (Tienda.SIN_AGUA). Antes, en dos zonas (música y electrónica) con filas de
 	# muebles bajos de paredes del laberinto: está en git
 	"tienda-electronica": {"colocados": {
 		"abajo": [["telespared1", 18.766], ["telespared2", 22.141], ["telespared3", 25.516], ["telespared4", 29.141], ["telespared5", 33.0],
 			["hifipared1", 7.688], ["hifipared2", 12.359], ["hifipared3", 39.339], ["hifipared4", 43.661],
-			["gondolawalkman", 7.5, "libre", 7.075], ["gondoladiscman", 12.5, "libre", 7.075], ["retrocaja", 23.0, "libre", 7.075],
+			["gondolawalkman", 7.5, "libre", 7.075], ["gondoladiscman", 12.5, "libre", 7.075], ["electrocaja", 23.0, "libre", 7.075],
 			["gondolapcs", 33.5, "libre", 7.075], ["gondolamoviles", 38.5, "libre", 7.075]],
 		"arriba": [["telespared1", 26.432], ["telespared2", 30.474], ["telespared3", 34.516], ["telespared4", 38.807], ["telespared5", 43.333],
 			["hifipared1", 7.237], ["hifipared2", 11.459], ["hifipared3", 15.634], ["hifipared4", 19.809],
-			["gondolawalkman", 7.5, "libre", 6.075], ["gondoladiscman", 12.5, "libre", 6.075], ["retrocajadentro", 23.0, "libre", 6.075],
+			["gondolawalkman", 7.5, "libre", 6.075], ["gondoladiscman", 12.5, "libre", 6.075], ["electrocajadentro", 23.0, "libre", 6.075],
 			["gondolapcs", 33.5, "libre", 6.075], ["gondolamoviles", 38.5, "libre", 6.075]]}},
 	# (27 nov, el dueño) la sala de juegos en red (de momento con el uso "taquillas"): siete puestos de dos jugadores en dos filas mirando
 	# hacia abajo. La primera, contra la pared de arriba: de dos en dos a cada lado de un paso de 4 casillas en medio (el de la puerta y,

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk2gvwfbsor4"
-path="res://.godot/imported/mueble-retrocaja.png-952e062d453a244c9410a05ac6a16894.ctex"
+uid="uid://dttwdto8l3sil"
+path="res://.godot/imported/mueble-electrocaja.png-4f4aed461ddfbac7013eac09bf5198c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/mueble-retrocaja.png"
-dest_files=["res://.godot/imported/mueble-retrocaja.png-952e062d453a244c9410a05ac6a16894.ctex"]
+source_file="res://assets/sprites/mueble-electrocaja.png"
+dest_files=["res://.godot/imported/mueble-electrocaja.png-4f4aed461ddfbac7013eac09bf5198c2.ctex"]
 
 [params]
 

@@ -1238,7 +1238,7 @@ en una línea.
   `caja-retro-gpt.webp` y `-dentro-`): las estanterías de pared de radios antiguas, de equipos de música y de ordenadores beige (`retroestante1`
   a `3`, con el tope de alto, 136, unos 106 de ancho), el casetero (`retrocasetes`), el expositor de vinilos (`retrovinilos`, quitado el 28 nov) y el montón de torres
   viejas (`retrotorres`), de pared; el cajón de discos (`retrodiscos`), el carro de rejilla (`retrocarro`) y la mesa de ordenadores (`retromesa`),
-  sueltos; y el mostrador de la caja (`retrocaja`, desde el cliente, en la normal; `retrocajadentro`, desde dentro, en la inversa). Colocación
+  sueltos; y el mostrador de la caja (`retrocaja` y `retrocajadentro`, borrados el 28 nov: llevaban la portada de un disco de verdad). Colocación
   (`tienda-electronica` en `catalogo.gd`): el rincón del charco y su cable, libre; en la normal, el casetero a la izquierda de la puerta del almacén,
   las cuatro estanterías entre las puertas, los vinilos y las torres a la derecha, los sueltos con el pie en la fila 6 y la caja a la derecha
   de la entrada con el pie en la 9,5; en la inversa, el casetero, los vinilos y las torres a la izquierda de la entrada, la caja suelta a su
@@ -1269,8 +1269,10 @@ en una línea.
   `hifipared4`, la cadena y los altavoces): en la normal, a la derecha de la puerta de la sala de juegos (casillas 37 a 46, 11,3 de hueco), y en
   la inversa, con los otros dos, de la 5 a la entrada (los cuatro, 6,6). En el centro (28 nov, el dueño), en una fila, las cuatro góndolas bajas
   (desde tres fotos suyas; una por imagen, `gondola-walkman-gpt`, `-discman-`, `-pcs-` y `-moviles-`, del tamaño de las del súper, 160 × 74) en
-  dos parejas pegadas, `gondolawalkman` y `gondoladiscman` a la izquierda y `gondolapcs` y `gondolamoviles` a la derecha, y la caja en medio (de
-  momento la vieja, `retrocaja` y `retrocajadentro`: se rehará como los muebles nuevos), con el mismo hueco, 5 casillas, entre la pared, las
+  dos parejas pegadas, `gondolawalkman` y `gondoladiscman` a la izquierda y `gondolapcs` y `gondolamoviles` a la derecha, y la caja en medio (la
+  nueva, 28 nov, el dueño, de GPT con la vieja de referencia para la forma: el mostrador blanco de la góndola con su vitrina rota de walkmans,
+  discmans, móviles y auriculares; `electrocaja`, desde el cliente, con la registradora y el monitor de espaldas, en la normal, y
+  `electrocajadentro`, desde dentro, en la inversa; de `caja-electronica-gpt.webp` y `-dentro-`, 192 de ancho como la vieja), con el mismo hueco, 5 casillas, entre la pared, las
   parejas, la caja y la otra pared, y centradas también de arriba abajo en lo que se ve del suelo. **El agua, quitada de momento** (28 nov, el
   dueño, para ver los muebles antes de rehacer el peligro): `Tienda.SIN_AGUA` (["electronica"]) hace que no se inunde (`del_plano`) ni lleve el
   peligro del agua (`Peligros.de_tienda`); sin él, la sala de venta queda a oscuras, porque sus luces eran las de la corriente del agua.

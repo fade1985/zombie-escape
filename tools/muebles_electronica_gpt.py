@@ -22,7 +22,6 @@ MUEBLES = [("puesto-juegos1-gpt", "juegospuesto1", 128), ("puesto-juegos2-gpt", 
            ("estante-retro1-gpt", "retroestante1", 192), ("estante-retro2-gpt", "retroestante2", 192), ("estante-retro3-gpt", "retroestante3", 192),
            ("casetero-retro-gpt", "retrocasetes", 128), ("torres-retro-gpt", "retrotorres", 96),
            ("cajon-discos-gpt", "retrodiscos", 160), ("carro-discos-gpt", "retrocarro", 88), ("mesa-pcs-gpt", "retromesa", 160),
-           ("caja-retro-gpt", "retrocaja", 192), ("caja-retro-dentro-gpt", "retrocajadentro", 192),
            # (27 nov, el dueño: la sala de venta, en dos zonas: música y discos a la izquierda y electrónica a la derecha) recortadas de
            # cuatro imágenes con tres piezas cada una (musica-pared-gpt, musica-bajos-gpt, electronica-pared-gpt y electronica-bajos-gpt):
            # de pared, la estantería de CDs, el panel de guitarras con su amplificador, la de teles de tubo y la de
@@ -45,16 +44,19 @@ MUEBLES = [("puesto-juegos1-gpt", "juegospuesto1", 128), ("puesto-juegos2-gpt", 
            ("hifi-pared3-gpt", "hifipared3", 192), ("hifi-pared4-gpt", "hifipared4", 192),
            # (28 nov, el dueño, desde tres fotos suyas) las góndolas bajas del centro de la sala de venta, una por imagen, del ancho de las del súper
            ("gondola-walkman-gpt", "gondolawalkman", 160), ("gondola-discman-gpt", "gondoladiscman", 160),
-           ("gondola-pcs-gpt", "gondolapcs", 160), ("gondola-moviles-gpt", "gondolamoviles", 160)]
+           ("gondola-pcs-gpt", "gondolapcs", 160), ("gondola-moviles-gpt", "gondolamoviles", 160),
+           # (28 nov, el dueño) la caja nueva, del ancho de la vieja (que llevaba la portada de un disco de verdad): el mostrador blanco con su
+           # vitrina rota de walkmans, discmans y móviles, desde el cliente (caja-electronica-gpt) y desde dentro (caja-electronica-dentro-gpt)
+           ("caja-electronica-gpt", "electrocaja", 192), ("caja-electronica-dentro-gpt", "electrocajadentro", 192)]
 NUEVOS = {"musicacds", "musicaguitarras", "retroteles", "retrocamaras", "musicaexpositor",
           "musicaescucha", "musicaamplis", "retrovitrina", "retropale",
           "telespared1", "telespared2", "telespared3", "telespared4", "telespared5", "hifipared1", "hifipared2", "hifipared3", "hifipared4",
-          "gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles"}
+          "gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles",
+          "electrocaja", "electrocajadentro"}
 # los que llevan huecos cerrados de negro puro que han de verse transparentes (bajo la mesa, entre las patas y las sillas, y entre las
 # ruedas de las sillas): se quitan los de más de HUECO_MIN píxeles de GPT (los pequeños son sombras del dibujo)
 CON_HUECOS = {"juegospuesto1", "juegospuesto2", "juegospuesto3", "juegossilla1", "juegossilla2", "juegossilla3",
-              "retroestante1", "retroestante2", "retroestante3", "retrocasetes", "retrodiscos", "retrocarro", "retromesa",
-              "retrocajadentro"} | NUEVOS
+              "retroestante1", "retroestante2", "retroestante3", "retrocasetes", "retrodiscos", "retrocarro", "retromesa"} | NUEVOS
 HUECO_MIN = 1000
 # lo más altos que pueden ser (los de pared, contra la de arriba: lo que pase de 136, como las estanterías del súper, se sale por encima
 # de la pared; más altos que anchos, se estrechan)
