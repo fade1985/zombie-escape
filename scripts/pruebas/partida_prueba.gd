@@ -624,6 +624,8 @@
 #   --rescate           el superviviente encerrado en su baño (y su horda, con él trasteando en la cerradura:
 #                       captura-horda-trastea-*.png y -chispas.png), los vecinos de las viviendas, la barricada,
 #                       la escolta y la avería: lo mismo que en la prueba larga          [supervivientes.gd, probar()]
+#   --tecnico           (con --edificio centro) solo la avería del técnico: su puerta atascada hasta cortar la luz, los puestos
+#                       de juegos apagados, el arreglo a oscuras y su mejora (28 nov)    [averia.gd, probar()]
 #   --evento X          ese evento sorpresa: apagon (con un superviviente pidiendo ayuda a oscuras: fotos
 #                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta: con --edificio
 #                       torre, oficinistas y escoltas); vale con --edificio X                [eventos.gd, probar()]
@@ -1241,6 +1243,10 @@ func empezar_prueba() -> void:
 	elif "--rescate" in args:
 		set_process(false)   # sin la prueba larga
 		await supervivientes.probar()
+		get_tree().quit()
+	elif "--tecnico" in args:
+		set_process(false)   # sin la prueba larga
+		await supervivientes.averia.probar()
 		get_tree().quit()
 	elif "--programador" in args:
 		set_process(false)   # sin la prueba larga

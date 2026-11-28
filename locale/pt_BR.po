@@ -318,14 +318,6 @@ msgid "el lanza hielo"
 msgstr "o lança-gelo"
 
 #: scripts/averia.gd
-msgid "Con corriente no puedo tocarlo. ¡Baja la palanca del cuadro!"
-msgstr "Com a energia ligada eu não encosto nisso. Abaixa a alavanca do quadro!"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico para que el %s arregle el cable"
-msgstr "Abaixe a alavanca do quadro elétrico para o %s consertar o fio"
-
-#: scripts/averia.gd
 msgid "¡Gracias! Sigo con el cable"
 msgstr "Valeu! Voltando pro fio"
 
@@ -346,16 +338,8 @@ msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "Me ajuda, não consigo levantar!"
 
 #: scripts/averia.gd
-msgid "El %s no se va sin arreglar el cable: baja la palanca del cuadro"
-msgstr "O %s não sai sem consertar o fio: abaixe a alavanca do quadro"
-
-#: scripts/averia.gd
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "Aguente: o %s está consertando o fio"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico"
-msgstr "Abaixe a alavanca do quadro elétrico"
 
 #: scripts/averia.gd scripts/copia.gd
 msgid "¡El %s ha caído!"
@@ -5192,12 +5176,12 @@ msgid "Al encontrar al técnico"
 msgstr "Ao encontrar o técnico"
 
 #: scripts/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado, pero con corriente no puede: ponte delante del cuadro eléctrico de la tienda y baja la palanca con {usar}."
-msgstr "Ele não sai sem consertar o fio desencapado, mas com energia ele não consegue: fique na frente do quadro elétrico da loja e abaixe a alavanca com {usar}."
+msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cortocircuito: corta la luz en el cuadro eléctrico de la sala de juegos y se abrirá."
+msgstr "Ele está trancado no estoque, atrás da porta emperrada pelo curto-circuito: corte a energia no quadro elétrico da sala de jogos e ela vai abrir."
 
 #: scripts/tutoriales.gd
-msgid "Se queda todo a oscuras y entran durmientes: protégelo hasta que acabe."
-msgstr "Fica tudo escuro e entram adormecidos: proteja-o até ele terminar."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgstr "Ele não sai sem consertar o fio desencapado: com a loja no escuro, entram adormecidos. Proteja-o até ele terminar, e não ligue a energia de novo ou ele para de trabalhar."
 
 #: scripts/tutoriales.gd
 msgid "El informático joven"

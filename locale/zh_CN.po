@@ -317,14 +317,6 @@ msgid "el lanza hielo"
 msgstr "冰冻枪"
 
 #: scripts/averia.gd
-msgid "Con corriente no puedo tocarlo. ¡Baja la palanca del cuadro!"
-msgstr "通着电我可不敢碰。快去把电闸拉下来！"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico para que el %s arregle el cable"
-msgstr "拉下配电箱的电闸，好让%s修电线"
-
-#: scripts/averia.gd
 msgid "¡Gracias! Sigo con el cable"
 msgstr "谢了！我接着修电线"
 
@@ -345,16 +337,8 @@ msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "帮帮我，我起不来了！"
 
 #: scripts/averia.gd
-msgid "El %s no se va sin arreglar el cable: baja la palanca del cuadro"
-msgstr "电线不修好，%s是不会走的：去拉下电闸"
-
-#: scripts/averia.gd
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "撑住：%s正在修电线"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico"
-msgstr "拉下配电箱的电闸"
 
 #: scripts/averia.gd scripts/copia.gd
 msgid "¡El %s ha caído!"
@@ -5184,12 +5168,12 @@ msgid "Al encontrar al técnico"
 msgstr "找到电工时"
 
 #: scripts/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado, pero con corriente no puede: ponte delante del cuadro eléctrico de la tienda y baja la palanca con {usar}."
-msgstr "他不修好裸露的电线就不肯走，可通着电没法修：站到商店的配电箱前，用{usar}拉下电闸。"
+msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cortocircuito: corta la luz en el cuadro eléctrico de la sala de juegos y se abrirá."
+msgstr "他被关在仓库里，门因为短路卡死了：去游戏室的配电箱断电，门就会打开。"
 
 #: scripts/tutoriales.gd
-msgid "Se queda todo a oscuras y entran durmientes: protégelo hasta que acabe."
-msgstr "四周一片漆黑，沉睡者涌入：保护他直到修完。"
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgstr "他不修好裸露的电线就不肯走：店里一黑，沉睡者就会进来。保护他直到修完，别再通电，不然他就停工了。"
 
 #: scripts/tutoriales.gd
 msgid "El informático joven"

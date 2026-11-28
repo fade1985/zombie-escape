@@ -318,14 +318,6 @@ msgid "el lanza hielo"
 msgstr "the ice launcher"
 
 #: scripts/averia.gd
-msgid "Con corriente no puedo tocarlo. ¡Baja la palanca del cuadro!"
-msgstr "I can't touch it with the power on. Pull the panel lever!"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico para que el %s arregle el cable"
-msgstr "Pull the lever on the electrical panel so the %s can fix the wire"
-
-#: scripts/averia.gd
 msgid "¡Gracias! Sigo con el cable"
 msgstr "Thanks! Back to the wire"
 
@@ -346,16 +338,8 @@ msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "Help me, I can't get up!"
 
 #: scripts/averia.gd
-msgid "El %s no se va sin arreglar el cable: baja la palanca del cuadro"
-msgstr "The %s won't leave without fixing the wire: pull the panel lever"
-
-#: scripts/averia.gd
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "Hold on: the %s is fixing the wire"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico"
-msgstr "Pull the lever on the electrical panel"
 
 #: scripts/averia.gd scripts/copia.gd
 msgid "¡El %s ha caído!"
@@ -5192,12 +5176,12 @@ msgid "Al encontrar al técnico"
 msgstr "On finding the Technician"
 
 #: scripts/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado, pero con corriente no puede: ponte delante del cuadro eléctrico de la tienda y baja la palanca con {usar}."
-msgstr "He won't leave without fixing the exposed wire, but he can't with the power on: stand in front of the store's electrical panel and pull the lever with {usar}."
+msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cortocircuito: corta la luz en el cuadro eléctrico de la sala de juegos y se abrirá."
+msgstr "He's locked in the storeroom, behind the door jammed by the short circuit: cut the power at the electrical panel in the gaming room and it will open."
 
 #: scripts/tutoriales.gd
-msgid "Se queda todo a oscuras y entran durmientes: protégelo hasta que acabe."
-msgstr "Everything goes dark and sleepers come in: protect him until he's done."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgstr "He won't leave without fixing the exposed wire: with the store in the dark, sleepers come in. Protect him until he's done, and don't turn the power back on or he'll stop working."
 
 #: scripts/tutoriales.gd
 msgid "El informático joven"

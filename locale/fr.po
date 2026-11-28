@@ -318,14 +318,6 @@ msgid "el lanza hielo"
 msgstr "le lance-glace"
 
 #: scripts/averia.gd
-msgid "Con corriente no puedo tocarlo. ¡Baja la palanca del cuadro!"
-msgstr "Avec le courant, je ne peux pas y toucher. Abaisse le levier du tableau !"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico para que el %s arregle el cable"
-msgstr "Abaisse le levier du tableau électrique pour que le %s répare le câble"
-
-#: scripts/averia.gd
 msgid "¡Gracias! Sigo con el cable"
 msgstr "Merci ! Je reprends le câble"
 
@@ -346,16 +338,8 @@ msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "Aide-moi, je ne peux pas me relever !"
 
 #: scripts/averia.gd
-msgid "El %s no se va sin arreglar el cable: baja la palanca del cuadro"
-msgstr "Le %s ne part pas sans avoir réparé le câble : abaisse le levier du tableau"
-
-#: scripts/averia.gd
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "Tiens bon : le %s répare le câble"
-
-#: scripts/averia.gd
-msgid "Baja la palanca del cuadro eléctrico"
-msgstr "Abaisse le levier du tableau électrique"
 
 #: scripts/averia.gd scripts/copia.gd
 msgid "¡El %s ha caído!"
@@ -5192,12 +5176,12 @@ msgid "Al encontrar al técnico"
 msgstr "En trouvant le technicien"
 
 #: scripts/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado, pero con corriente no puede: ponte delante del cuadro eléctrico de la tienda y baja la palanca con {usar}."
-msgstr "Il ne part pas sans réparer le câble dénudé, mais il ne peut pas tant que le courant passe : place-toi devant le tableau électrique du magasin et abaisse le levier avec {usar}."
+msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cortocircuito: corta la luz en el cuadro eléctrico de la sala de juegos y se abrirá."
+msgstr "Il est enfermé dans la réserve, derrière la porte coincée par le court-circuit : coupe le courant au tableau électrique de la salle de jeux et elle s'ouvrira."
 
 #: scripts/tutoriales.gd
-msgid "Se queda todo a oscuras y entran durmientes: protégelo hasta que acabe."
-msgstr "Tout devient noir et des dormeurs entrent : protège-le jusqu'à ce qu'il ait fini."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgstr "Il ne part pas sans réparer le câble dénudé : dans le magasin plongé dans le noir, des dormeurs entrent. Protège-le jusqu'à ce qu'il ait fini, et ne remets pas le courant, sinon il arrête de travailler."
 
 #: scripts/tutoriales.gd
 msgid "El informático joven"

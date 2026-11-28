@@ -44,6 +44,8 @@ var chispas: Node2D          # lo eléctrico: luce por sí mismo
 var cuadro: Node2D
 var pared: Node2D            # el cable que baja por la pared
 var teles: Array = []        # las luces de las estanterías de teles
+var puestos: Array = []      # lo que luce de los puestos de la sala de juegos (luz_mueble.gd): se apaga sin corriente
+var luces_puestos: Array = []   # y la luz de color que echan (mapa.poner_luz_de_color)
 var luz_cable: PointLight2D
 var rayos: Array = []        # cada uno, una lista de puntos; se ven mientras "destello" > 0
 var punta: Vector2           # la punta pelada del cable
@@ -99,6 +101,7 @@ func montar(d: Dictionary, m: Node) -> void:
 	luz_cable.position = punta
 	add_child(luz_cable)
 	poner_teles()
+	poner_puestos()
 	# la lluvia de los aspersores (28 nov, el dueño: en toda la tienda, no solo en la sala de venta): lo que ocupan todas sus habitaciones
 	var caja := Rect2(Vector2(d.casillas[0]) * CASILLA, Vector2.ONE * CASILLA)
 	for sala in m.sitio.apt.salas:
@@ -188,11 +191,27 @@ func poner_teles() -> void:
 		teles.append(luz)
 
 
-# Con corriente o sin ella: el agua, las teles, la luz del cable y lo oscura que está la tienda
+# (28 nov, el dueño) los puestos de la sala de juegos: sus pantallas y torres de luces, y la luz que echan, se apagan al cortar la luz
+func poner_puestos() -> void:
+	for mueble in mapa.muebles:
+		if not (mueble.datos.tipo as String).begins_with("juegospuesto"):
+			continue
+		if mueble.has_node("Luz"):
+			puestos.append(mueble.get_node("Luz"))
+		for hijo in mueble.get_children():
+			if hijo.scene_file_path == LAMPARA.resource_path:
+				luces_puestos.append([hijo, hijo.fuerza])
+
+
+# Con corriente o sin ella: el agua, las teles, los puestos de juegos, la luz del cable y lo oscura que está la tienda
 func encender(si: bool, avisar := true) -> void:
 	datos.corriente = si
 	for luz in teles:
 		luz.fuerza = 0.8 if si else 0.0
+	for luz in puestos:
+		luz.visible = si
+	for par in luces_puestos:
+		par[0].fuerza = par[1] if si else 0.0
 	luz_cable.visible = si and not datos.get("arreglado", false)
 	aspersores.visible = si and not datos.get("arreglado", false)
 	sirena_t = 0.6

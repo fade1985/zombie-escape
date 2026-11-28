@@ -1,7 +1,8 @@
 # El rescate propio del técnico del centro comercial (docs/historial/CENTRO_COMERCIAL.md, «Supervivientes»). Está encerrado
-# en el almacén de la tienda de electrónica, la del agua con corriente (peligros/agua.gd). Al unirse no se quiere
-# ir sin arreglar el cable pelado, pero con corriente no lo puede tocar: Johnny tiene que bajar la palanca del
-# cuadro eléctrico (peligros/cuadro.gd) y la tienda se queda a oscuras. Entonces se pone a arreglarlo, de espaldas,
+# en el almacén de la tienda de electrónica, la del agua con corriente (peligros/agua.gd), detrás de la puerta atascada por el
+# cortocircuito (peligros/atasco.gd: 28 nov, el dueño): se abre al bajar la palanca del cuadro eléctrico de la sala de juegos
+# (peligros/cuadro.gd), así que al unirse la tienda ya está a oscuras. No se quiere ir sin arreglar el cable pelado: se pone
+# a arreglarlo enseguida (antes esperaba a que Johnny bajara la palanca: la fase "palanca", quitada el 28 nov), de espaldas,
 # donde el cable sale de la pared (aliado.gd: "forzando", como el que fuerza la cerradura), la puerta de la tienda
 # se cierra y van entrando zombis por las habitaciones, cada vez más: hay que aguantar a oscuras (solo con la
 # linterna) mientras trabaja. Si Johnny vuelve a subir la palanca, vuelve la luz y el agua da calambres a los
@@ -40,7 +41,7 @@ const LLAMADAS := ["¡Johnny, vuelve!", "¡No me dejes aquí!", "¡Que me comen!
 
 var sup: Supervivientes
 var el: Aliado = null       # el técnico mientras dura su rescate (null: no hay)
-var fase := ""              # "palanca" (esperando a que Johnny baje la palanca) o "arreglando"
+var fase := ""              # "arreglando" (o "" si no hay rescate)
 var datos: Dictionary       # el agua con corriente de su tienda (peligros.gd): "corriente" y "arreglado"
 var hecho := 0.0            # lo que lleva de trabajo
 var grupo_t := 0.0
@@ -67,15 +68,12 @@ func empezar(a: Aliado) -> bool:
 	if datos.is_empty():
 		return false
 	el = a
-	fase = "palanca"
 	hecho = 0.0
 	frase_i = 0
 	levantando = 0.0
 	queja_t = 0.0
 	cuenta = false
-	if datos.corriente:
-		a.decir(Idioma.t("Con corriente no puedo tocarlo. ¡Baja la palanca del cuadro!"))
-		partida.decir(Idioma.t("Baja la palanca del cuadro eléctrico para que el %s arregle el cable") % Idioma.t(a.def.nombre), 4.0)
+	empezar_arreglo()   # (la luz ya está cortada: si no, su puerta no se habría abierto; si la vuelven a dar, se para y se queja)
 	return true
 
 
@@ -86,10 +84,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if not is_instance_valid(el) or not el in sup.equipo:
 		el = null
-		return
-	if fase == "palanca":
-		if not datos.corriente:
-			empezar_arreglo()
 		return
 	var johnny: Node2D = sup.johnny
 	var a := el
@@ -143,7 +137,7 @@ func _physics_process(delta: float) -> void:
 		acabar()
 
 
-# Ya no hay corriente: se va a donde el cable sale de la pared y se pone a arreglarlo. Se cierra la puerta
+# Se ha unido: se va a donde el cable sale de la pared y se pone a arreglarlo. Se cierra la puerta
 func empezar_arreglo() -> void:
 	var partida: Node = sup.partida
 	var a := el
@@ -215,8 +209,6 @@ func al_herir(cae: bool) -> void:
 func no_cruzar() -> String:
 	if el == null:
 		return ""
-	if fase == "palanca":
-		return Idioma.t("El %s no se va sin arreglar el cable: baja la palanca del cuadro") % Idioma.t(el.def.nombre)
 	return Idioma.t("Aguanta: el %s está arreglando el cable") % Idioma.t(el.def.nombre)
 
 
@@ -228,40 +220,28 @@ func cuadro() -> Node2D:
 	return null
 
 
-# En la pantalla: antes, el letrero de la palanca; arreglando, la barra con la cuenta atrás (como la horda). Y,
-# mientras haya corriente, la flecha en el borde hacia el cuadro
+# En la pantalla: la barra con la cuenta atrás (como la horda). Y, si vuelve la corriente, la flecha en el borde hacia el cuadro
 func dibujar(capa: Control) -> void:
 	if el == null:
 		return
 	var a := el
-	var letra := Tema.FUENTE
-	var tam := capa.size
 	var texto := ""
 	var color := Tema.TINTA
-	if fase == "palanca":
-		texto = Idioma.t("Baja la palanca del cuadro eléctrico")
-		var ancho := letra.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 40.0
-		var caja := Rect2((tam.x - ancho) / 2.0, 12, ancho, 30)
-		capa.draw_rect(caja.grow(2), Tema.LINEA)
-		capa.draw_rect(caja, Color(0.11, 0.1, 0.17, 0.9))
-		capa.draw_string_outline(letra, Vector2(0, 33), texto, HORIZONTAL_ALIGNMENT_CENTER, tam.x, 16, 4, Tema.LINEA)
-		capa.draw_string(letra, Vector2(0, 33), texto, HORIZONTAL_ALIGNMENT_CENTER, tam.x, 16, color)
+	var falta := ceili(DURA - hecho)
+	var parpadeo := int(tiempo * 6.0) % 2 == 0
+	var relleno := Color("#4fe3ff")
+	if a.caido:
+		relleno = Color("#ff2d4b") if parpadeo else Color("#7a2030")
+		texto = Idioma.t("¡El %s ha caído!") % Idioma.t(a.def.nombre)
+		color = Color("#ff8a8a")
+	elif datos.corriente:
+		relleno = Color("#ffd23f") if parpadeo else Color("#7a6420")
+		texto = Idioma.t("¡Hay corriente! Baja la palanca")
+		color = Color("#ffd23f")
 	else:
-		var falta := ceili(DURA - hecho)
-		var parpadeo := int(tiempo * 6.0) % 2 == 0
-		var relleno := Color("#4fe3ff")
-		if a.caido:
-			relleno = Color("#ff2d4b") if parpadeo else Color("#7a2030")
-			texto = Idioma.t("¡El %s ha caído!") % Idioma.t(a.def.nombre)
-			color = Color("#ff8a8a")
-		elif datos.corriente:
-			relleno = Color("#ffd23f") if parpadeo else Color("#7a6420")
-			texto = Idioma.t("¡Hay corriente! Baja la palanca")
-			color = Color("#ffd23f")
-		else:
-			texto = Idioma.t("El %s arregla el cable · %d:%02d") % [Idioma.t(a.def.nombre), falta / 60, falta % 60]
-		CuentaAtras.dibujar(capa, texto, color, hecho / DURA, relleno, falta, fmod(hecho, 1.0),
-			not a.caido and not datos.corriente)
+		texto = Idioma.t("El %s arregla el cable · %d:%02d") % [Idioma.t(a.def.nombre), falta / 60, falta % 60]
+	CuentaAtras.dibujar(capa, texto, color, hecho / DURA, relleno, falta, fmod(hecho, 1.0),
+		not a.caido and not datos.corriente)
 	var c := cuadro()
 	if c and datos.corriente:
 		sup.flecha(c.global_position + Vector2(0, -50), a.def.color, false)
@@ -269,9 +249,10 @@ func dibujar(capa: Control) -> void:
 
 # ═════════════ Para probar ═════════════
 
-# Con --captura --edificio centro (lo llama supervivientes.gd): el técnico en su almacén; al unirse, el letrero de
-# la palanca (captura-tecnico-palanca.png) y que no deja salir; bajar la palanca y la horda a oscuras
-# (captura-tecnico-horda.png); subirla (se para); tumbarlo y levantarlo; acabar, y que el agua ya no da calambres
+# Con --captura --edificio centro --rescate (lo llama supervivientes.gd; solo esto, con --tecnico): el técnico en su almacén,
+# detrás de la puerta atascada (no se abre al limpiar la tienda); bajar la palanca del cuadro: se abre, los puestos de la sala de
+# juegos se apagan (captura-tecnico-juegos.png y -almacen.png) y, al unirse, se pone a arreglar el cable enseguida, sin dejar salir; la horda
+# a oscuras (captura-tecnico-horda.png); subirla (se para); tumbarlo y levantarlo; acabar, y que el agua ya no da calambres
 # (captura-tecnico-fin.png). Luego su mejora: el minimapa con los zombis (captura-tecnico-minimapa.png) y las
 # pantallas en su habitación de las viviendas (captura-tecnico-sala.png). Se deja el equipo y el guardado como estaban
 func probar() -> void:
@@ -286,32 +267,38 @@ func probar() -> void:
 	sup.equipo = []
 	sup.rescate = {}
 	await sup.probar_aqui(false, "tecnico")
-	await get_tree().create_timer(0.8, false).timeout   # se limpia la tienda y se abre el almacén
+	await get_tree().create_timer(0.8, false).timeout   # se limpia la tienda: el almacén sigue cerrado (atascado)
+	var c := cuadro()
+	var puerta: Dictionary = partida.planta.superviviente.get("puerta", {})
+	print("Técnico: tienda limpia · su puerta atascada %s, cerrada %s (esperado: true, true)" % [puerta.get("atascada", false),
+		puerta.get("cerrada", false)])
+	if c == null:
+		print("Técnico: su tienda no tiene el agua con corriente")
+		dejar(antes)
+		return
+	# bajar la palanca (como con {usar} delante del cuadro): se abre su puerta y se apagan los puestos de la sala de juegos
+	c.bajar_palanca()
+	await get_tree().create_timer(0.6, false).timeout
+	print("Técnico: palanca bajada · corriente %s · su puerta atascada %s, cerrada %s · puestos encendidos %d de %d (esperado: false, false, false, 0)" % [
+		c.agua.datos.corriente, puerta.get("atascada", false), puerta.get("cerrada", false),
+		c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size()])
+	johnny.position = Vector2(c.datos.x, c.datos.y + 60)   # (delante del cuadro: la sala de juegos con los puestos apagados)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.4, false).timeout
+	Captura.foto("captura-tecnico-juegos.png")
 	var npc: Aliado = sup.npc
 	if npc:
 		johnny.position = npc.position + Vector2(0, 30)
+		johnny.get_node("Camara").reset_smoothing()
 		await get_tree().create_timer(0.3, false).timeout
+		Captura.foto("captura-tecnico-almacen.png")
 	if el == null:
 		print("Técnico: no ha empezado (%s)" % [sup.rescate.get("def", {}).get("nombre", "nadie")])
 		dejar(antes)
 		return
 	var a := el
-	var c := cuadro()
-	print("Técnico: %s en el equipo %s | fase %s | corriente %s | dice '%s'" % [a.def.nombre, a in sup.equipo, fase,
-		datos.corriente, a.dicho])
-	# lejos del cuadro, para que se vea la flecha
-	johnny.position = datos.cable_desde + Vector2(0, 90)
-	johnny.get_node("Camara").reset_smoothing()
-	await get_tree().create_timer(0.6, false).timeout
-	Captura.foto("captura-tecnico-palanca.png")
-	# sin bajar la palanca, la puerta no deja salir
-	partida.cruzar(0)
-	print("Técnico: salir sin bajar la palanca: '%s'" % partida.aviso.text)
-	# bajar la palanca: plantarse delante del cuadro
-	johnny.position = Vector2(c.datos.x, c.datos.y + 30)
-	await get_tree().create_timer(0.3, false).timeout
-	print("Técnico: palanca bajada | corriente %s | fase %s | puerta %s" % [datos.corriente, fase,
-		"cerrada" if partida.cerrada else "abierta"])
+	print("Técnico: %s en el equipo %s | fase %s (esperado: arreglando) | puerta %s | dice '%s'" % [a.def.nombre, a in sup.equipo, fase,
+		"cerrada" if partida.cerrada else "abierta", a.dicho])
 	partida.cruzar(0)
 	print("Técnico: salir arreglando: '%s'" % partida.aviso.text)
 	a.position = a.sitio_forzar
@@ -325,18 +312,14 @@ func probar() -> void:
 		get_tree().get_nodes_in_group("zombis").size(), a.dicho])
 	print("Técnico: en %d s entran %s (grupos, zombis; sin contar el tope de %d a la vez)" % [DURA, cuantos(), TOPE])
 	Captura.foto("captura-tecnico-horda.png")
-	# subir la palanca: vuelve la luz y se para
-	johnny.position = Vector2(c.datos.x, c.datos.y + 200)
-	await get_tree().create_timer(0.1, false).timeout
-	johnny.position = Vector2(c.datos.x, c.datos.y + 30)
+	# subir la palanca: vuelve la luz (y los puestos) y se para
+	c.bajar_palanca()
 	await get_tree().create_timer(0.1, false).timeout
 	var parado := hecho
 	await get_tree().create_timer(1.0, false).timeout
-	print("Técnico: palanca subida | corriente %s | trabajo parado %s | dice '%s'" % [datos.corriente,
-		is_equal_approx(parado, hecho), a.dicho])
-	johnny.position = Vector2(c.datos.x, c.datos.y + 200)
-	await get_tree().create_timer(0.1, false).timeout
-	johnny.position = Vector2(c.datos.x, c.datos.y + 30)
+	print("Técnico: palanca subida | corriente %s | trabajo parado %s | puestos encendidos %d de %d | dice '%s'" % [datos.corriente,
+		is_equal_approx(parado, hecho), c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size(), a.dicho])
+	c.bajar_palanca()
 	await get_tree().create_timer(0.1, false).timeout
 	# tumbado: Johnny lo levanta
 	sup.escolta.matar_zombis()
@@ -355,9 +338,7 @@ func probar() -> void:
 		datos.get("arreglado", false), "cerrada" if partida.cerrada else "abierta", a in sup.equipo, a.dicho])
 	sup.escolta.matar_zombis()
 	# dar la luz: el agua ya no da calambres (su cuenta hasta el siguiente no avanza)
-	johnny.position = Vector2(c.datos.x, c.datos.y + 200)
-	await get_tree().create_timer(0.1, false).timeout
-	johnny.position = Vector2(c.datos.x, c.datos.y + 30)
+	c.bajar_palanca()
 	await get_tree().create_timer(0.1, false).timeout
 	johnny.position = Peligros.centro(datos.casillas[0]) + Vector2(0, 120)
 	johnny.get_node("Camara").reset_smoothing()
