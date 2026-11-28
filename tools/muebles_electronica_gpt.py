@@ -42,10 +42,14 @@ MUEBLES = [("puesto-juegos1-gpt", "juegospuesto1", 128), ("puesto-juegos2-gpt", 
            # (28 nov, el dueño, desde dos fotos suyas) dos módulos de la misma pared con equipos de música antiguos (de hifi-pared-gpt.webp)
            ("hifi-pared1-gpt", "hifipared1", 192), ("hifi-pared2-gpt", "hifipared2", 192),
            # (28 nov, el dueño) dos más (de hifi-pared-b-gpt.webp): con radiocasetes, auriculares y cintas, y con la cadena y los altavoces
-           ("hifi-pared3-gpt", "hifipared3", 192), ("hifi-pared4-gpt", "hifipared4", 192)]
+           ("hifi-pared3-gpt", "hifipared3", 192), ("hifi-pared4-gpt", "hifipared4", 192),
+           # (28 nov, el dueño, desde tres fotos suyas) las góndolas bajas del centro de la sala de venta, una por imagen, del ancho de las del súper
+           ("gondola-walkman-gpt", "gondolawalkman", 160), ("gondola-discman-gpt", "gondoladiscman", 160),
+           ("gondola-pcs-gpt", "gondolapcs", 160), ("gondola-moviles-gpt", "gondolamoviles", 160)]
 NUEVOS = {"musicacds", "musicaguitarras", "retroteles", "retrocamaras", "musicaexpositor",
           "musicaescucha", "musicaamplis", "retrovitrina", "retropale",
-          "telespared1", "telespared2", "telespared3", "telespared4", "telespared5", "hifipared1", "hifipared2", "hifipared3", "hifipared4"}
+          "telespared1", "telespared2", "telespared3", "telespared4", "telespared5", "hifipared1", "hifipared2", "hifipared3", "hifipared4",
+          "gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles"}
 # los que llevan huecos cerrados de negro puro que han de verse transparentes (bajo la mesa, entre las patas y las sillas, y entre las
 # ruedas de las sillas): se quitan los de más de HUECO_MIN píxeles de GPT (los pequeños son sombras del dibujo)
 CON_HUECOS = {"juegospuesto1", "juegospuesto2", "juegospuesto3", "juegossilla1", "juegossilla2", "juegossilla3",
