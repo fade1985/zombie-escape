@@ -842,25 +842,22 @@ const SALAS := {
 			["comedormesa2rota", 19.25, "libre", 9.375], ["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
 	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
 	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8), la del aseo ni la de la cámara (28 nov,
-	# en la pared de la derecha: en la normal, en las filas 9 y 10; en la inversa, en la 3 y 4, así que ahí el fogón de esa pared va más
-	# abajo); se cambiarán por los de GPT
+	# en la pared de la derecha, frente a la del aseo: el fogón que había en esa pared, quitado); se cambiarán por los de GPT
 	"cocina-restaurante": {
 		"colocados": {
-			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5],
-				["industrialstove", 5.0, "derecha"]],
-			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0],
-				["industrialstove", 7.5, "derecha"]],
+			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5]],
+			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0]],
 		},
 	},
 	# su cámara (20 × 12, en el sitio del taller), igual que la del supermercado (camara-supermercado: mismas casillas y muebles; el aparato
 	# del frío, en mapa.PANELES_TIENDA), y su aseo, el mismo que el del súper (bano-supermercado)
 	# (28 nov, el dueño: a la cámara se entra desde la cocina, por la pared de la izquierda, Tienda.PLANOS) en la inversa, ya sin puerta
-	# arriba, las estanterías van igual que en la normal
+	# arriba, las estanterías van igual que en la normal, y la burra y el palé, más abajo: ahí la puerta cae en las filas 7 y 8
 	"camara-restaurante": {"colocados": {
 		"abajo": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
 			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]],
 		"arriba": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
-			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]]}},
+			["camaraburra", 2.625, "libre", 9.5], ["camarapale", 6.25, "libre", 9.5], ["camaracolgador", 15.75, "libre", 7.625]]}},
 	"bano-restaurante": {"colocados": {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
 		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
