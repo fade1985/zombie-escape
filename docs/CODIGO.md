@@ -1297,8 +1297,11 @@ en una línea.
   **La lluvia en toda la tienda y los charcos del fondo** (28 nov, el dueño): los aspersores llueven encima de todas las habitaciones (la
   caja de `Aspersores` es lo que ocupan todas las salas), y en el almacén, la sala de juegos (2-3) y el aseo (1-2) hay charcos de agua sin
   corriente, los de la alarma de incendios de los pisos (`charco.gd` "agua": resbalan y no se secan), en suelo libre, sin muebles encima y
-  lejos de las puertas (`agua.gd poner_charcos`; se reparten la primera vez y se apuntan en el peligro, "charcos").
-  Prueba: `--laberinto`
+  lejos de las puertas (`agua.gd poner_charcos`; se reparten la primera vez y se apuntan en el peligro, "charcos"). **Su ventana** (28 nov,
+  el dueño): al entrar la primera vez, «La tienda de electrónica» (`tutoriales.gd` "electronica", la pide `agua.gd _enter_tree`): el agua da
+  calambre y echa para atrás aunque esquives; el camino seco lleva al cuadro de la sala de juegos, que corta la luz y desatasca el almacén. Y
+  en «Peligros de las tiendas», la esquiva ya solo cruza el frío y el fuego, no el agua con corriente.
+  Prueba: `--laberinto` (también la ventana, en la normal: `captura-tutorial-electronica.png`)
   (`captura-laberinto-<lado>.png`, `-cerca`, `-cuadro`, `-atascada`, con Johnny en el camino seco delante de la puerta, y `-almacen`, sin luz).
   El resto de la sala de venta (26 nov, el dueño; de GPT desde fotos suyas, misma herramienta y con el doble de detalle): los mostradores de
   carnicería, charcutería y pescadería vistos desde el cliente y desde dentro (`supercarne`, `supercharcu`, `superpescado` y sus `…dentro`; 208

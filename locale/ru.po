@@ -5560,8 +5560,24 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "Холодильная камера замедляет и замораживает тебя, кухня обжигает, а вода в Электронике бьет током (электрощиток её отключает)."
 
 #: scripts/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."
-msgstr "Они ранят и спящих: веди их туда! Если уклоняешься, пересечешь их без урона."
+msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgstr "Они ранят и спящих: веди их туда! Холод и огонь можно пересечь без урона, уклоняясь; воду под током — нет."
+
+#: scripts/tutoriales.gd
+msgid "La tienda de electrónica"
+msgstr "Магазин электроники"
+
+#: scripts/tutoriales.gd
+msgid "Al entrar en la tienda de electrónica"
+msgstr "При входе в магазин электроники"
+
+#: scripts/tutoriales.gd
+msgid "Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando."
+msgstr "Короткое замыкание включило спринклеры: магазин затоплен, а вода под током. Наступишь — ударит током и отбросит назад, даже если уклоняешься."
+
+#: scripts/tutoriales.gd
+msgid "Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."
+msgstr "Иди по сухой дорожке до игровой комнаты и отключи свет в электрощитке ({usar}): вода перестанет бить током, а дверь склада откроется."
 
 #: scripts/tutoriales.gd
 msgid "Al oír su primer grito"

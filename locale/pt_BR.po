@@ -5552,8 +5552,24 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "A câmara fria te atrasa e te congela, a cozinha queima e a água da Eletrônicos dá choque (o quadro elétrico dela desliga)."
 
 #: scripts/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."
-msgstr "Eles também machucam os adormecidos: leve-os até eles! Esquivando, você passa sem dano."
+msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgstr "Eles também machucam os adormecidos: leve-os até eles! O frio e o fogo você atravessa esquivando sem dano; a água com energia, não."
+
+#: scripts/tutoriales.gd
+msgid "La tienda de electrónica"
+msgstr "A loja de eletrônicos"
+
+#: scripts/tutoriales.gd
+msgid "Al entrar en la tienda de electrónica"
+msgstr "Ao entrar na loja de eletrônicos"
+
+#: scripts/tutoriales.gd
+msgid "Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando."
+msgstr "Um curto-circuito disparou os sprinklers: a loja está inundada e a água está dando choque. Se você pisar nela, leva um choque e é jogado para trás, mesmo esquivando."
+
+#: scripts/tutoriales.gd
+msgid "Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."
+msgstr "Siga o caminho seco até a sala de jogos e corte a energia no quadro elétrico com {usar}: a água para de dar choque e a porta do estoque desemperra."
 
 #: scripts/tutoriales.gd
 msgid "Al oír su primer grito"

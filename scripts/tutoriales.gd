@@ -251,7 +251,12 @@ const LISTA := {
 	"peligros": {"grupo": "Más edificios", "titulo": "Peligros de las tiendas", "icono": "alerta",
 		"cuando": "En la primera tienda con peligro",
 		"lineas": ["La cámara frigorífica te frena y te hiela, la cocina quema y el agua de Electrónica da calambres (su cuadro eléctrico la apaga).",
-			"También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."]},
+			"También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."]},
+	# (28 nov, el dueño: la electrónica inundada, con su camino seco hasta el cuadro de la sala de juegos; agua.gd, al entrar)
+	"electronica": {"grupo": "Más edificios", "titulo": "La tienda de electrónica", "icono": "alerta",
+		"cuando": "Al entrar en la tienda de electrónica",
+		"lineas": ["Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando.",
+			"Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."]},
 	"dependienta": {"grupo": "Más edificios", "titulo": "La dependienta", "icono": "alerta",
 		"cuando": "Al oír su primer grito",
 		"lineas": ["Su grito despierta a toda la tienda y pone furiosos a todos los demás durmientes: arden en rojo, andan y atacan más rápido y aguantan más.",

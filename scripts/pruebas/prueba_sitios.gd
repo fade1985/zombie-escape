@@ -1031,9 +1031,29 @@ func probar_laberinto() -> void:
 		var sitio: Dictionary = planta.sitios[hallada.idx]
 		sitio.limpio = true   # sin zombis: aquí se mira el agua
 		johnny.vida = 999
+		# (28 nov) la ventana de la tienda inundada (tutoriales.gd "electronica"), como si no se hubiera visto nunca: solo en la normal
+		if lado == "abajo":
+			tutoriales_prueba = true
+			Tutoriales.apuntar("peligros")   # (la de «Peligros de las tiendas», ya vista: aquí se mira solo la nueva)
+			Tutoriales.visto("electronica")
+			Tutoriales.vistos.erase("electronica")
+			Guardado.cambiar(func(g): g.tutoriales.erase("electronica"))
 		var desde := Time.get_ticks_msec()
 		await montar(hallada.idx, 0, false)
 		var tarda := Time.get_ticks_msec() - desde
+		if lado == "abajo":
+			await get_tree().create_timer(1.0).timeout
+			var ventana: Tutorial = null
+			for h in get_children():
+				if h is Tutorial and not h.is_queued_for_deletion():
+					ventana = h
+			print("Laberinto (puerta %s): ventana de la tienda de electrónica al entrar %s · juego parado %s (esperado: true, true)" % [
+				lado, ventana != null and ventana.id == "electronica", get_tree().paused])
+			Captura.foto("captura-tutorial-electronica.png")
+			if ventana:
+				ventana.cerrar()
+			tutoriales_prueba = false
+			await get_tree().create_timer(0.3).timeout
 		var agua: Node = mapa.find_child("Agua", true, false)
 		if agua == null:
 			agua = get_tree().current_scene.find_child("Agua", true, false)

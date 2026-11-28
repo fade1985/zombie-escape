@@ -5552,8 +5552,24 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "The freezer slows you down and chills you, the kitchen burns and the water in Electronics shocks you (its electrical panel shuts it off)."
 
 #: scripts/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."
-msgstr "They hurt sleepers too: lead them into it! Dodging lets you cross unharmed."
+msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgstr "They hurt sleepers too: lead them into it! You can dodge through cold and fire unharmed; live water, no."
+
+#: scripts/tutoriales.gd
+msgid "La tienda de electrónica"
+msgstr "The electronics store"
+
+#: scripts/tutoriales.gd
+msgid "Al entrar en la tienda de electrónica"
+msgstr "When entering the electronics store"
+
+#: scripts/tutoriales.gd
+msgid "Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando."
+msgstr "A short circuit set off the sprinklers: the store is flooded and the water is live. Step in it and you get zapped and thrown back, even while dodging."
+
+#: scripts/tutoriales.gd
+msgid "Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."
+msgstr "Follow the dry path to the gaming room and cut the power at the electrical panel with {usar}: the water stops zapping and the storeroom door comes unstuck."
 
 #: scripts/tutoriales.gd
 msgid "Al oír su primer grito"

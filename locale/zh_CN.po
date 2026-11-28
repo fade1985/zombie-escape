@@ -5544,8 +5544,24 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "冷库会让你减速并冻伤你，厨房会烧伤你，电器店的水会电你（关掉它的配电箱就能断电）。"
 
 #: scripts/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."
-msgstr "它们也会伤到沉睡者：把它们引过去！闪避着就能毫发无伤地穿过。"
+msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgstr "它们也会伤到沉睡者：把它们引过去！冷气和火焰可以闪避着毫发无伤地穿过；带电的水不行。"
+
+#: scripts/tutoriales.gd
+msgid "La tienda de electrónica"
+msgstr "电器店"
+
+#: scripts/tutoriales.gd
+msgid "Al entrar en la tienda de electrónica"
+msgstr "进入电器店时"
+
+#: scripts/tutoriales.gd
+msgid "Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando."
+msgstr "短路触发了喷淋头：店里被水淹了，水里带电。踩进去就会被电一下并被弹回去，闪避也没用。"
+
+#: scripts/tutoriales.gd
+msgid "Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."
+msgstr "沿着干的路走到游戏室，在配电箱前用{usar}断电：水就不再电人，仓库的门也不再卡死。"
 
 #: scripts/tutoriales.gd
 msgid "Al oír su primer grito"

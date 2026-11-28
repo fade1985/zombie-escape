@@ -153,6 +153,11 @@ func repartir_charcos() -> Array:
 func _enter_tree() -> void:   # (también al volver a un mapa guardado)
 	Luz.extra = Peligros.AGUA.oscuro_con if datos.corriente else Peligros.AGUA.oscuro_sin
 	sirena_t = 0.6   # la sirena, nada más entrar
+	# (28 nov, el dueño) la ventana de la tienda inundada, la primera vez (tutoriales.gd "electronica"; partida.tutorial la deja para
+	# cuando no haya otra pantalla ni se esté cambiando de sitio, detrás de la de «Peligros de las tiendas» si salen las dos)
+	var partida := get_tree().current_scene
+	if mapa and mapa.sitio.apt.has("cable") and partida and partida.has_method("tutorial"):
+		partida.tutorial.call_deferred("electronica")
 
 
 func _exit_tree() -> void:

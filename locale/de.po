@@ -5552,8 +5552,24 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "Der Kühlraum bremst dich und lässt dich erfrieren, die Küche verbrennt dich, und das Wasser in der Elektronik gibt Stromschläge (ihr Sicherungskasten schaltet es ab)."
 
 #: scripts/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! Esquivando los cruzas sin daño."
-msgstr "Sie verletzen auch die Schläfer: Lock sie dorthin! Wenn du ausweichst, kommst du schadlos hindurch."
+msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgstr "Sie verletzen auch die Schläfer: Lock sie dorthin! Durch Kälte und Feuer kommst du mit Ausweichen schadlos; durch Wasser unter Strom nicht."
+
+#: scripts/tutoriales.gd
+msgid "La tienda de electrónica"
+msgstr "Der Elektronikladen"
+
+#: scripts/tutoriales.gd
+msgid "Al entrar en la tienda de electrónica"
+msgstr "Beim Betreten des Elektronikladens"
+
+#: scripts/tutoriales.gd
+msgid "Un cortocircuito ha hecho saltar los aspersores: la tienda está inundada y el agua tiene corriente. Si la pisas, te da un calambrazo y te echa para atrás, aunque estés esquivando."
+msgstr "Ein Kurzschluss hat die Sprinkler ausgelöst: Der Laden steht unter Wasser, und das Wasser steht unter Strom. Trittst du hinein, kriegst du einen Stromschlag und wirst zurückgeworfen, auch beim Ausweichen."
+
+#: scripts/tutoriales.gd
+msgid "Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."
+msgstr "Folge dem trockenen Weg bis zum Spieleraum und schalte am Sicherungskasten mit {usar} den Strom ab: Das Wasser gibt keine Stromschläge mehr, und die Lagertür klemmt nicht mehr."
 
 #: scripts/tutoriales.gd
 msgid "Al oír su primer grito"
