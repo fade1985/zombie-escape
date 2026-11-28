@@ -262,6 +262,20 @@ const MUEBLES := {
 	"superbultos4": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/bultos-super4-gpt", "escala": 1.0},
 	"superbultos5": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/bultos-super5-gpt", "escala": 1.0},
 	"supercarretilla": {"len": 46, "dep": 28, "paredes": "", "archivo": "centro/carretilla-super-gpt", "escala": 1.0},
+	# (29 nov, el dueño) la cocina del restaurante, de GPT desde cuatro fotos suyas (todo de acero inoxidable cepillado, con grasa,
+	# hollín y sangre; tools/muebles_restaurante_gpt.py): la cocina de seis fuegos con su horno y la freidora doble (los focos del fuego,
+	# Peligros.FOGONES), la mesa de trabajo, la isla central, el fregadero, la estantería de ollas, la nevera de dos puertas, el horno de
+	# convección y el cubo de basura. Los de pared, con 64 o menos de fondo para que la campana y la barra de cacharros
+	# (mapa.PANELES_TIENDA) se vean encima
+	"cocinafogones": {"len": 112, "dep": 64, "paredes": "", "archivo": "centro/restaurante-cocina-fogones-gpt", "escala": 1.0},
+	"cocinafreidora": {"len": 64, "dep": 64, "paredes": "", "archivo": "centro/restaurante-cocina-freidora-gpt", "escala": 1.0},
+	"cocinamesa": {"len": 104, "dep": 48, "paredes": "", "archivo": "centro/restaurante-cocina-mesa-gpt", "escala": 1.0},
+	"cocinaisla": {"len": 176, "dep": 72, "paredes": "", "archivo": "centro/restaurante-cocina-isla-gpt", "escala": 1.0},
+	"cocinafregadero": {"len": 128, "dep": 56, "paredes": "", "archivo": "centro/restaurante-cocina-fregadero-gpt", "escala": 1.0},
+	"cocinaestanteria": {"len": 80, "dep": 36, "paredes": "", "archivo": "centro/restaurante-cocina-estanteria-gpt", "escala": 1.0},
+	"cocinanevera": {"len": 80, "dep": 48, "paredes": "", "archivo": "centro/restaurante-cocina-nevera-gpt", "escala": 1.0},
+	"cocinahorno": {"len": 72, "dep": 48, "paredes": "", "archivo": "centro/restaurante-cocina-horno-gpt", "escala": 1.0},
+	"cocinacubo": {"len": 48, "dep": 32, "paredes": "", "archivo": "centro/restaurante-cocina-cubo-gpt", "escala": 1.0},
 	# (28 nov, el dueño) el comedor del restaurante, de GPT desde una foto suya (madera clara, cuero coñac y verde salvia;
 	# tools/muebles_restaurante_gpt.py): la mesa para dos con sus sillas (y la misma, volcada), la de cuatro con mantel y sillas de mimbre, el
 	# banco corrido, la barra (desde el cliente y desde el camarero), el botellero, el taburete, la jardinera, el atril y el aparador. Las mesas
@@ -836,13 +850,24 @@ const SALAS := {
 			["comedormesa4", 38.625, "libre", 4.625], ["comedormesa2", 43.375, "libre", 4.75],
 			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 12.125, "libre", 9.375], ["comedormesa2rota", 15.5, "libre", 9.375],
 			["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
-	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
-	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8) ni la de la cámara (28 nov, en la pared
-	# de la derecha: el fogón que había en esa pared, quitado; la del aseo, quitada); se cambiarán por los de GPT
+	# su cocina (17 × 12, en el sitio del almacén; sus fogones y su freidora son los focos del fuego: Peligros.fuego), con los muebles de
+	# GPT (29 nov, el dueño), sin tapar la puerta del comedor (casillas 6 a 8) ni la de la cámara (en la pared de la derecha). En la normal
+	# (el comedor abajo), contra la pared del fondo y con el mismo hueco entre todo y con las paredes: la nevera, el horno, los fogones y la
+	# freidora juntos (con la campana encima) y el fregadero (con la barra de cacharros encima: las dos, en mapa.PANELES_TIENDA). En medio,
+	# la isla y, a su izquierda, la estantería de ollas, alineadas (pie en la fila 6,5; por detrás, 72 de paso, por donde se extiende el
+	# fuego); abajo, la mesa de trabajo a la derecha de la puerta y el cubo en la esquina de la izquierda. En la inversa (el comedor arriba),
+	# la puerta parte la pared del fondo: en el trozo de la izquierda, el fregadero; en el de la derecha, los fogones y la freidora y la
+	# nevera; el horno, suelto, en la fila de abajo (un poco más abajo que la mesa y el cubo, para no pisar el dibujo de la isla), y la
+	# isla y la estantería en medio
 	"cocina-restaurante": {
 		"colocados": {
-			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5]],
-			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0]],
+			"abajo": [["cocinanevera", 1.8], ["cocinahorno", 4.725], ["cocinafogones", 8.15], ["cocinafreidora", 10.9],
+				["cocinafregadero", 14.45],
+				["cocinaestanteria", 3.0, "libre", 5.9375], ["cocinaisla", 9.0, "libre", 5.375],
+				["cocinamesa", 14.0, "libre", 8.0], ["cocinacubo", 1.25, "libre", 8.5]],
+			"arriba": [["cocinafregadero", 3.0], ["cocinafogones", 10.083], ["cocinafreidora", 12.833], ["cocinanevera", 15.417],
+				["cocinaestanteria", 3.0, "libre", 6.4375], ["cocinaisla", 9.0, "libre", 5.875],
+				["cocinacubo", 1.25, "libre", 9.75], ["cocinahorno", 6.0, "libre", 10.0], ["cocinamesa", 14.0, "libre", 9.5]],
 		},
 	},
 	# su cámara (17 × 12, en el sitio del taller), con los muebles de la del supermercado (camara-supermercado; el aparato del frío, en

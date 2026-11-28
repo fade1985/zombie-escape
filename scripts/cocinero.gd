@@ -630,7 +630,7 @@ func libre(p: Vector2) -> bool:
 # Los fogones industriales y las freidoras de la cocina (la prueba de la puerta los mira)
 func fogones() -> Array:
 	return get_tree().get_nodes_in_group("muebles").filter(func(m): return m.get("datos") is Dictionary \
-		and m.datos.get("tipo", "") in ["industrialstove", "fryer"])
+		and m.datos.get("tipo", "") in Peligros.FOGONES)
 
 
 # ── Recibir golpes, enfadarse y morir ──

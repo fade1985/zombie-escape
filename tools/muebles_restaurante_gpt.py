@@ -11,6 +11,14 @@
 #   aplique, cuadro, espejo, cartel-wc -> comedoraplique, comedorcuadro, comedorespejo, comedorcartelwc (el cartel de los baños, 28 nov):
 #     no son muebles, van colgados en la pared de arriba (mapa.gd,
 #     PANELES_TIENDA). El cuadro viene torcido a propósito
+# Y los de la cocina (29 nov, el dueño; de GPT, desde cuatro fotos suyas: todo de acero inoxidable cepillado, con grasa, hollín y sangre),
+# 11 imágenes más (restaurante-cocina-<nombre>-gpt.webp):
+#   cocina-fogones, cocina-freidora -> cocinafogones, cocinafreidora: la cocina de seis fuegos con su horno y la freidora doble (apagadas:
+#     el fuego lo pone el juego, Peligros.FUEGO)
+#   cocina-mesa, cocina-isla, cocina-fregadero -> cocinamesa, cocinaisla, cocinafregadero: la mesa de trabajo, la isla central y el fregadero
+#   cocina-estanteria, cocina-nevera, cocina-horno, cocina-cubo -> cocinaestanteria, cocinanevera, cocinahorno, cocinacubo: la estantería
+#     de ollas, la nevera de dos puertas, el horno de convección y el cubo de basura
+#   cocina-campana, cocina-utensilios -> cocinacampana, cocinautensilios: la campana y la barra de cacharros, colgadas en la pared
 #   py tools/muebles_restaurante_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
 import json
 import sys
@@ -24,10 +32,15 @@ MUEBLES = [("mesa-dos", "comedormesa2", 72), ("mesa-dos-rota", "comedormesa2rota
            ("botellero", "comedorbotellero", 96), ("taburete", "comedortaburete", 28), ("jardinera", "comedorjardinera", 144),
            ("atril", "comedoratril", 40), ("aparador", "comedoraparador", 112),
            ("aplique", "comedoraplique", 24), ("cuadro", "comedorcuadro", 64), ("espejo", "comedorespejo", 34),
-           ("cartel-wc", "comedorcartelwc", 40)]
+           ("cartel-wc", "comedorcartelwc", 40),
+           ("cocina-fogones", "cocinafogones", 112), ("cocina-freidora", "cocinafreidora", 64), ("cocina-mesa", "cocinamesa", 104),
+           ("cocina-isla", "cocinaisla", 176), ("cocina-fregadero", "cocinafregadero", 128),
+           ("cocina-estanteria", "cocinaestanteria", 80), ("cocina-nevera", "cocinanevera", 80), ("cocina-horno", "cocinahorno", 72),
+           ("cocina-cubo", "cocinacubo", 48), ("cocina-campana", "cocinacampana", 160), ("cocina-utensilios", "cocinautensilios", 160)]
 # los que llevan huecos cerrados de negro puro que han de verse transparentes (entre las patas del taburete, entre las sillas y la
 # mesa): se quitan los de más de HUECO_MIN píxeles de GPT (los pequeños son sombras del dibujo)
-CON_HUECOS = {"comedortaburete", "comedormesa2", "comedormesa2rota", "comedormesa4"}
+CON_HUECOS = {"comedortaburete", "comedormesa2", "comedormesa2rota", "comedormesa4",
+              "cocinamesa", "cocinafregadero", "cocinaestanteria", "cocinahorno", "cocinautensilios"}   # (y en la cocina, entre las patas y las baldas)
 HUECO_MIN = 1000
 # lo más altos que pueden ser (el botellero, contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
 ALTO_MAX = {"comedorbotellero": 136}

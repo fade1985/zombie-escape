@@ -16,6 +16,9 @@ const PINTA := 1.0 / 20.0           # se repinta 20 veces por segundo: de sobra 
 const PRENDE := 0.6                 # lo que tarda una casilla en prenderse del todo
 const APAGA := 1.5                  # y en apagarse (antes, se va quedando en brasas)
 const TEXTURA := preload("res://escenas/luces/luz_suave.tres")
+# a qué altura del dibujo del mueble salen sus llamas (lo que sube desde su pie): en los de antes, poco menos de la mitad; en los de GPT
+# de la cocina del restaurante (29 nov), en los fuegos y en el aceite, que van más arriba
+const LLAMAS_ALTO := {"cocinafogones": 0.68, "cocinafreidora": 0.6}
 
 var datos: Dictionary
 var mapa: Node
@@ -84,16 +87,17 @@ func luz_de_fuego(radio: float) -> Node2D:
 # Encima del fogón (o la freidora) del foco, sus llamas de siempre, como las de alguien que arde
 func poner_fogones() -> void:
 	for mueble in mapa.muebles:
-		if mueble.zona != datos.sala or not mueble.datos.tipo in ["industrialstove", "fryer"]:
+		if mueble.zona != datos.sala or not mueble.datos.tipo in Peligros.FOGONES:
 			continue
 		var h := Muebles.hueco(mueble.datos)
 		if not Peligros.casilla(Vector2(h.get_center().x, h.end.y + CASILLA * 0.5)) in datos.focos:
 			continue
-		var alto: float = mueble.get_node("Sprite").texture.get_size().y * 2.0
+		var dibujo: Sprite2D = mueble.get_node("Sprite")
+		var alto: float = dibujo.texture.get_size().y * absf(dibujo.scale.y)   # (los de GPT van a escala 1; los de antes, a 2)
 		var llamas := Llamas.new()
 		llamas.alto = 34.0
 		llamas.ancho = minf(h.size.x * 0.32, 22.0)
-		llamas.position = Vector2(0, -alto * 0.42)
+		llamas.position = Vector2(0, -alto * LLAMAS_ALTO.get(mueble.datos.tipo, 0.42))
 		mueble.add_child(llamas)
 
 

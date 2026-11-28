@@ -862,6 +862,9 @@ const PANELES_TIENDA := {"camara-supermercado": {
 }, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper; como su puerta ya no da al comedor
 	"abajo": [["mueble-camaraevaporador", 8.5, "alto"]],   # (sino a la cocina), en la inversa, igual que en la normal; en medio de la
 	"arriba": [["mueble-camaraevaporador", 8.5, "alto"]],   # pared desde que es más estrecha (17)
+}, "cocina-restaurante": {   # (29 nov, el dueño) la campana, encima de los fogones y la freidora, y la barra de cacharros, del fregadero
+	"abajo": [["mueble-cocinacampana", 9.15, "alto"], ["mueble-cocinautensilios", 14.45, "alto"]],
+	"arriba": [["mueble-cocinautensilios", 3.0, "alto"], ["mueble-cocinacampana", 11.083, "alto"]],
 }, "restaurante": {   # (28 nov, el dueño) el comedor: los apliques, el cuadro (torcido a propósito) y el espejo de GPT
 	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
 	# (28 nov, el dueño) en la normal, en los dos trozos de pared de encima de las mesas (de la pared de la izquierda a la puerta de la

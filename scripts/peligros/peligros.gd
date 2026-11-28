@@ -46,6 +46,9 @@ const FRIO := {
 	"congelado": 2.0,    # ...y se queda quieto y azul este rato
 }
 # El fuego de la cocina del restaurante. El fogón (o la freidora) arde siempre y de ahí se va extendiendo
+# los muebles de los que sale el fuego (y donde arden sus llamas, fuego.gd): los fogones y las freidoras; (29 nov) también los de
+# GPT de la cocina del restaurante
+const FOGONES := ["industrialstove", "fryer", "cocinafogones", "cocinafreidora"]
 const FUEGO := {
 	"dps": 12.0,         # a Johnny, como el del molotov (y sigue ardiendo 2 s al salir); a los zombis los prende
 	"ronda": 3.0,        # cada cuánto puede prender cada casilla que arde una de al lado...
@@ -495,7 +498,7 @@ static func fuego(sitio: Dictionary, sala: Dictionary, rng: RandomNumberGenerato
 		return {}
 	var focos := []
 	for m in sitio.muebles:
-		if m.zona == sala.id and (m.tipo == "industrialstove" or m.tipo == "fryer"):
+		if m.zona == sala.id and m.tipo in FOGONES:
 			var h := Muebles.hueco(m)
 			var c := casilla(Vector2(h.get_center().x, h.end.y + CASILLA * 0.5))
 			if c in casillas and not c in focos:

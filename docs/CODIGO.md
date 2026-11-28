@@ -1345,8 +1345,7 @@ en una línea.
   comedor, de madera, la de siempre (28 nov, el dueño; antes, metálica: `mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
   puerta metálica en el tabique entre las dos (en las filas 5 y 6 de dentro,
   centrada en lo que se ve de la cocina; el fogón que había en esa pared, quitado; en la inversa, las estanterías de la cámara, como en
-  la normal, y la burra y el palé, más abajo). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
-  contra la pared del fondo; el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
+  la normal, y la burra y el palé, más abajo). La cocina y el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
   El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón
   con rodapié blanco), destrozados, tres de cada, de GPT: `py tools/suelos_restaurante_gpt.py` (`assets/sources/suelos/comedor-restaurante-suelo-destrozado<N>-gpt.webp`
@@ -1374,6 +1373,16 @@ en una línea.
   pared de encima de las mesas queda en tres trozos: en cada uno, una jardinera y, colgados, un aplique, un espejo y otro aplique.
   Prueba: `--tiendas-fijas --tipo restaurante` y `--edificio centro --rodear-muebles --tipo restaurante` (y `--uso camara`, `--uso bano`).
   (La palmera no llegó: de momento no hay.)
+  Los muebles de la cocina (29 nov, el dueño; de GPT, desde cuatro fotos suyas: todo de acero inoxidable cepillado, con grasa, hollín y
+  sangre): 11 imágenes más (`restaurante-cocina-<nombre>-gpt.webp`) con la misma herramienta: `cocinafogones` (seis fuegos con su horno),
+  `cocinafreidora`, `cocinamesa`, `cocinaisla`, `cocinafregadero`, `cocinaestanteria`, `cocinanevera`, `cocinahorno`, `cocinacubo` y, colgadas
+  en la pared (`PANELES_TIENDA` "cocina-restaurante", con "alto"), `cocinacampana` (encima de los fogones y la freidora) y `cocinautensilios`
+  (encima del fregadero). Los fogones y la freidora son los focos del fuego: `Peligros.FOGONES` (con los de antes; lo usan `fuego.gd`, que
+  pone las llamas a la altura de `LLAMAS_ALTO` de cada uno, y `cocinero.gd`). Colocados (`Catalogo.SALAS` "cocina-restaurante"): en la
+  normal, contra la pared del fondo y con el mismo hueco entre todo, la nevera, el horno, los fogones y la freidora juntos y el fregadero;
+  en medio, la isla y la estantería, y abajo, la mesa y el cubo. En la inversa, la puerta del comedor parte la pared del fondo: el fregadero
+  a la izquierda; los fogones, la freidora y la nevera a la derecha; el horno, suelto en la fila de abajo. Se abren la nevera, el horno, la
+  estantería y la isla. Prueba: `--tiendas-fijas --tipo restaurante` y `--edificio centro --rodear-muebles --tipo restaurante --uso cocina`.
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`
