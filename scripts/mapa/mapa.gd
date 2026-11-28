@@ -113,6 +113,9 @@ const ESTILO_TIENDA := {
 	# (28 nov, el dueño) el aseo del restaurante, igual que los demás, y su cámara, igual que la del súper
 	"bano-restaurante": [["vestuario"], "vestuario", "bano-b"],
 	"camara-restaurante": [["camara-supermercado-d1"], "camara-supermercado-d1", "camara"],
+	# y su comedor (tarima de madera marrón oscura y pared de yeso melocotón con rodapié blanco), destrozado (28 nov, el dueño; de GPT,
+	# tools/suelos_restaurante_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
+	"tienda-restaurante": [["comedor-restaurante-d1"], "comedor-restaurante-d1", "venta"],
 	# y su sala de venta (porcelánico gris y pared blanca con franja verde) y su rebotica (vinilo gris y paneles de chapa blanca),
 	# destrozadas (24 nov, el dueño; de GPT, tools/suelos_farmacia_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
 	"tienda-farmacia": [["venta-farmacia-d1"], "venta-farmacia-d1", "venta"],
@@ -187,7 +190,11 @@ const MEZCLA_TIENDA := {
 	"bano-restaurante": {"suelos": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]],
 		"paredes": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]]},
 	"camara-restaurante": {"suelos": [["camara-supermercado-d1", 3], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]],
-		"paredes": [["camara-supermercado-d1", 2], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]]}}
+		"paredes": [["camara-supermercado-d1", 2], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]]},
+	# y su comedor (la comida y el ketchup, y las tablas rotas y la quemadura, d2 y d3, los que menos, que se ven mucho: la quemadura y
+	# el boquete, tan grandes y oscuros, con 3 a 1 salían en casi la mitad de los trozos)
+	"tienda-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
+		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]}}
 const TROZO_SUELO := 128   # el lado de los trozos de suelo mezclados (el de sus dibujos), en píxeles
 # El pasillo de cada edificio (planta.gd lo apunta en "estilo"): su suelo y pared, su tapa y si lleva alfombra (el de
 # los Apartamentos ya no: desde el 8 nov es un portal de baldosa, tools/portal_gpt.py)

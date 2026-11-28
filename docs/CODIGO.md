@@ -1335,6 +1335,12 @@ en una línea.
   de la cámara al comedor, metálicas (`mapa.poner_hojas`). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
   contra la pared del fondo; el comedor, sin muebles. Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
+  El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón
+  con rodapié blanco), destrozados, tres de cada, de GPT: `py tools/suelos_restaurante_gpt.py` (`assets/sources/suelos/comedor-restaurante-suelo-destrozado<N>-gpt.webp`
+  y `-pared-destrozada<N>-`, a `suelo-`/`pared-comedor-restaurante-d<N>.png`). El suelo, como la tarima de la ropa (`ropa_gpt.py`: 16 filas de
+  tablas de 8 píxeles, las juntas pintadas aparte; antes se corre la imagen para que las juntas largas de GPT caigan justo arriba de cada
+  fila); la pared, entera a 48 × 48 como la del súper. Mezclados a trozos (`MEZCLA_TIENDA` "tienda-restaurante": la quemadura y el boquete,
+  d3, y el ketchup, d2, los que menos: 4 a 1 en el suelo y 3 a 1 en la pared).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`
