@@ -734,20 +734,21 @@ const SALAS := {
 	# pared (en la normal, entre las puertas, casillas 17 a 35: 4,5 unidades; en la inversa, de la entrada a la pared, 24 a 46: 25,8);
 	# y los cuatro de equipos de música: en la normal, dos a la izquierda, de la casilla 5 (el cable, en la 3, con su pared libre) a la
 	# puerta del almacén (21 unidades de hueco), y dos a la derecha de la puerta de la sala de juegos, de la 37 a la pared (11,3); en la
-	# inversa, los cuatro de la casilla 5 a la entrada (6,6). En el centro, en las franjas de agua entre los pasillos del laberinto, las
-	# cuatro góndolas bajas (28 nov, el dueño), con el pie justo encima del pasillo de abajo (fila 6,95 en la normal, 7,95 en la inversa;
-	# los números, el centro de su hueco) para que no tapen el de arriba: walkmans, discmans y móviles en la de la izquierda (casillas 7 a
-	# 28, 1,5 de hueco) y los ordenadores en la de la derecha (30 a 41, en medio). Antes, en dos zonas (música y electrónica) con filas de
+	# inversa, los cuatro de la casilla 5 a la entrada (6,6). En el centro (28 nov, el dueño), en una fila, las
+	# cuatro góndolas bajas en dos parejas pegadas (walkmans y discmans a la izquierda, ordenadores y móviles a la derecha) y la caja en
+	# medio (de momento la vieja: se rehará como los muebles nuevos), con el mismo hueco, 5 casillas, entre la pared, las parejas, la caja y
+	# la otra pared; centradas también de arriba abajo en lo que se ve del suelo (el pie en la fila 7,7 en la normal y 6,7 en la inversa, que
+	# abajo la tapa la pared; los números, el centro de su hueco). El agua, quitada de momento (Tienda.SIN_AGUA). Antes, en dos zonas (música y electrónica) con filas de
 	# muebles bajos de paredes del laberinto: está en git
 	"tienda-electronica": {"colocados": {
 		"abajo": [["telespared1", 18.766], ["telespared2", 22.141], ["telespared3", 25.516], ["telespared4", 29.141], ["telespared5", 33.0],
 			["hifipared1", 7.688], ["hifipared2", 12.359], ["hifipared3", 39.339], ["hifipared4", 43.661],
-			["gondolawalkman", 11.0, "libre", 6.325], ["gondoladiscman", 17.5, "libre", 6.325], ["gondolamoviles", 24.0, "libre", 6.325],
-			["gondolapcs", 35.5, "libre", 6.325]],
+			["gondolawalkman", 7.5, "libre", 7.075], ["gondoladiscman", 12.5, "libre", 7.075], ["retrocaja", 23.0, "libre", 7.075],
+			["gondolapcs", 33.5, "libre", 7.075], ["gondolamoviles", 38.5, "libre", 7.075]],
 		"arriba": [["telespared1", 26.432], ["telespared2", 30.474], ["telespared3", 34.516], ["telespared4", 38.807], ["telespared5", 43.333],
 			["hifipared1", 7.237], ["hifipared2", 11.459], ["hifipared3", 15.634], ["hifipared4", 19.809],
-			["gondolawalkman", 11.0, "libre", 7.325], ["gondoladiscman", 17.5, "libre", 7.325], ["gondolamoviles", 24.0, "libre", 7.325],
-			["gondolapcs", 35.5, "libre", 7.325]]}},
+			["gondolawalkman", 7.5, "libre", 6.075], ["gondoladiscman", 12.5, "libre", 6.075], ["retrocajadentro", 23.0, "libre", 6.075],
+			["gondolapcs", 33.5, "libre", 6.075], ["gondolamoviles", 38.5, "libre", 6.075]]}},
 	# (27 nov, el dueño) la sala de juegos en red (de momento con el uso "taquillas"): siete puestos de dos jugadores en dos filas mirando
 	# hacia abajo. La primera, contra la pared de arriba: de dos en dos a cada lado de un paso de 4 casillas en medio (el de la puerta y,
 	# en la normal, el sitio del cuadro eléctrico): 2 × 128 + 128 + 2 × 128 = las 20 casillas. La segunda, tres sueltos, con 3 casillas de

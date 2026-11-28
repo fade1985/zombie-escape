@@ -1037,6 +1037,11 @@ func probar_laberinto() -> void:
 		var agua: Node = mapa.find_child("Agua", true, false)
 		if agua == null:
 			agua = get_tree().current_scene.find_child("Agua", true, false)
+		if Tienda.SIN_AGUA.has("electronica"):   # (28 nov: el agua, quitada de momento) solo la foto, para ver los muebles
+			print("Laberinto (puerta %s): sin agua de momento (Tienda.SIN_AGUA) · montada en %d ms · nodo del agua %s (esperado: null)" % [
+				lado, tarda, agua])
+			await foto_entera(sitio, "captura-laberinto-%s.png" % lado)   # (sin la corriente del agua, la sala está a oscuras: sin penumbra)
+			continue
 		# los muebles sueltos de la sala de venta, en el agua (no en el camino)
 		var tapan := []
 		for m in sitio.muebles:

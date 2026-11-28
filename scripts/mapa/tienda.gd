@@ -513,6 +513,9 @@ const PLANOS := {
 # Las 3 últimas filas no se ven (las tapa la cara de la pared de abajo): ahí, agua menos el paso de la entrada (en la normal) o el de
 # la puerta de la sala de juegos (en la inversa). La inversa no es la normal volteada: así el camino no cae en lo que no se ve ni
 # debajo de los muebles de la pared de arriba. Entre los pasillos, filas de muebles bajos (Catalogo, "tienda-electronica")
+# (28 nov, el dueño) las tiendas con el agua quitada de momento (sin su laberinto ni su charco con corriente: Peligros.de_tienda),
+# para ver bien sus muebles mientras se rehacen; se vuelve a poner sacándolas de aquí
+const SIN_AGUA := ["electronica"]
 const LABERINTOS := {
 	"electronica": {
 		"abajo": [
@@ -639,7 +642,7 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 	if lado == "arriba":
 		Apartamento.voltear(t)
 	t.lado = lado
-	if LABERINTOS.has(tipo):
+	if LABERINTOS.has(tipo) and not SIN_AGUA.has(tipo):
 		inundar(t, LABERINTOS[tipo][lado])
 	return t
 

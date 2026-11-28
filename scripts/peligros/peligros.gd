@@ -177,7 +177,7 @@ static func de_tienda(sitio: Dictionary) -> Array:
 			var f := fuego(sitio, s, rng)
 			if not f.is_empty():
 				lista.append(f)
-	if sitio.tienda == "electronica":
+	if sitio.tienda == "electronica" and not Tienda.SIN_AGUA.has("electronica"):   # (Tienda.SIN_AGUA: el agua, quitada de momento)
 		var a := agua(sitio, rng)
 		if not a.is_empty():
 			lista.append(a)
