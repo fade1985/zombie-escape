@@ -1092,6 +1092,16 @@ func probar_laberinto() -> void:
 		agua.encender(true, false)
 		print("Laberinto (puerta %s): aspersores con corriente %s, tras cortar la luz %s, al volver %s (esperado: true, false, true) · %d gotas en la sala" % [
 			lado, llueve, cortada, agua.aspersores.visible, agua.aspersores.gotas.size()])
+		# (28 nov) la lluvia, en toda la tienda; y los charcos sin corriente de las habitaciones del fondo (agua.gd poner_charcos)
+		var por_sala := {}
+		for n in mapa.cosas.get_children():
+			if n is Charco and n.tipo == "agua":
+				var uso: String = sitio.apt.salas[mapa.zona_en(n.position)].uso if mapa.zona_en(n.position) >= 0 else "muro"
+				por_sala[uso] = por_sala.get(uso, 0) + 1
+		var cubre: bool = sitio.apt.salas.all(func(s): return agua.aspersores.caja.encloses(
+			Rect2(Vector2(s.c0, s.f0) * 32.0, Vector2(s.ancho, s.fondo) * 32.0)))
+		print("Laberinto (puerta %s): la lluvia cubre toda la tienda %s · charcos sin corriente %s (esperado: true · almacen y taquillas 2-3, bano 1-2, nada más)" % [
+			lado, cubre, por_sala])
 		await probar_puerta_atascada(lado)
 		await get_tree().create_timer(0.6).timeout
 		johnny.position = Peligros.centro(Vector2i(venta.c0 + 6, venta.f0 + (3 if lado == "abajo" else 8)))
@@ -1146,6 +1156,12 @@ func probar_puerta_atascada(lado: String) -> void:
 	var escondite: bool = atasco.al_soltar.is_valid()
 	print("Puerta atascada (puerta %s): sin luz · atascada %s, libre o escondite del técnico %s, la navegación la salta %s, abierta %.1f (esperado: false, true, false, 1.0)" % [
 		lado, hoja.hueco.get("atascada", false), hoja.libre or escondite, hoja.is_in_group("obstaculos"), hoja.abierta])
+	# (28 nov) Johnny dentro del almacén, sin luz: sus charcos (captura-laberinto-<lado>-almacen.png)
+	var almacen: Dictionary = mapa.sitio.apt.salas.filter(func(s): return s.uso == "almacen")[0]
+	johnny.global_position = (Vector2(almacen.c0, almacen.f0) + Vector2(almacen.ancho, almacen.fondo) / 2.0) * 32.0
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.8).timeout
+	Captura.foto("captura-laberinto-%s-almacen.png" % lado)
 	agua.encender(true, false)
 	await get_tree().create_timer(0.3).timeout
 	print("Puerta atascada (puerta %s): con la luz otra vez · atascada %s, libre o escondite del técnico %s (esperado: false, true)%s" % [

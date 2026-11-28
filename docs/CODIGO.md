@@ -1294,8 +1294,12 @@ en una línea.
   (`chispas_neon.gd`) con un rayito en zigzag y, si Johnny se arrima, tiembla, chispazo y «¡¡¡ESTÁ ATASCADA!!!», sin daño. Al cortar la luz se
   desatasca para siempre (aunque se vuelva a dar) y queda como una libre. Si el técnico es el superviviente, es la puerta de su escondite
   (`supervivientes.gd`): no se abre al limpiar la tienda sino al cortar la luz, aunque queden zombis (`ATASCO.poner` con `abrir_escondite`).
+  **La lluvia en toda la tienda y los charcos del fondo** (28 nov, el dueño): los aspersores llueven encima de todas las habitaciones (la
+  caja de `Aspersores` es lo que ocupan todas las salas), y en el almacén, la sala de juegos (2-3) y el aseo (1-2) hay charcos de agua sin
+  corriente, los de la alarma de incendios de los pisos (`charco.gd` "agua": resbalan y no se secan), en suelo libre, sin muebles encima y
+  lejos de las puertas (`agua.gd poner_charcos`; se reparten la primera vez y se apuntan en el peligro, "charcos").
   Prueba: `--laberinto`
-  (`captura-laberinto-<lado>.png`, `-cerca`, `-cuadro` y `-atascada`, con Johnny en el camino seco delante de la puerta).
+  (`captura-laberinto-<lado>.png`, `-cerca`, `-cuadro`, `-atascada`, con Johnny en el camino seco delante de la puerta, y `-almacen`, sin luz).
   El resto de la sala de venta (26 nov, el dueño; de GPT desde fotos suyas, misma herramienta y con el doble de detalle): los mostradores de
   carnicería, charcutería y pescadería vistos desde el cliente y desde dentro (`supercarne`, `supercharcu`, `superpescado` y sus `…dentro`; 208
   de ancho), la panadería (`superpan`, 192), la nevera alta de congelados (`supernevera`, 128 × 126), el arcón (`superarcon`), la nevera baja de

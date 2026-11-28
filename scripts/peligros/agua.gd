@@ -15,8 +15,9 @@
 # juegos. Tanta agua la pinta la tarjeta gráfica de una vez (escenas/armas/agua_corriente.gdshader), con el borde en las
 # casillas y las esquinas de fuera redondeadas: lo que se ve seco está seco (en_agua mira lo mismo).
 # (28 nov, el dueño: que se sepa de dónde sale el agua) el cortocircuito ha hecho saltar la alarma de incendios: mientras hay corriente
-# llueve de los aspersores, solo encima de la sala de venta (Aspersores, abajo; la misma lluvia que la del evento, eventos.gd), y suena
+# llueve de los aspersores, encima de toda la tienda (Aspersores, abajo; la misma lluvia que la del evento, eventos.gd), y suena
 # la sirena al entrar y cada tanto (SIRENA). Al cortar la luz, o con el cable arreglado, se para todo
+# Y en las habitaciones del fondo, unos pocos charcos sin corriente, que resbalan (poner_charcos)
 extends Node2D
 
 const SIRENA := 12.0         # cada cuánto vuelve a sonar la sirena (como en el evento de la alarma de incendios)
@@ -28,6 +29,9 @@ const CABLE := Color("#16171b")
 const COBRE := Color("#d9873f")
 const TELE := Color(0.55, 0.75, 1.0)
 const SHADER := preload("res://escenas/armas/agua_corriente.gdshader")
+const CHARCO := preload("res://escenas/armas/charco.tscn")
+const CHARCOS_SALA := [2, 3]   # charcos sin corriente en el almacén y la sala de juegos (poner_charcos)
+const CHARCOS_ASEO := [1, 2]   # y en el aseo, que es pequeño
 const LADO := 16.0           # cuadraditos (Charco.GOTA) por casilla
 const REDONDEO := 4.0        # el radio de las esquinas de fuera, en cuadraditos (como en el shader)
 
@@ -48,7 +52,7 @@ var pulso := 0.0
 var destello := 0.0
 var cerca_cable: Array = []  # las casillas de agua cerca del cable: adonde van los rayos de cada calambrazo
 var ultimo_seco := Vector2.INF   # dónde estuvo Johnny en seco por última vez: ahí lo devuelve el agua (rechazar)
-var aspersores: Node2D       # la lluvia de la alarma de incendios, encima de la sala de venta
+var aspersores: Node2D       # la lluvia de la alarma de incendios, encima de toda la tienda
 var sirena_t := 0.0
 
 
@@ -95,14 +99,55 @@ func montar(d: Dictionary, m: Node) -> void:
 	luz_cable.position = punta
 	add_child(luz_cable)
 	poner_teles()
-	# la lluvia de los aspersores, en lo que ocupa el agua (toda la sala de venta: el agua llega a sus cuatro paredes)
+	# la lluvia de los aspersores (28 nov, el dueño: en toda la tienda, no solo en la sala de venta): lo que ocupan todas sus habitaciones
 	var caja := Rect2(Vector2(d.casillas[0]) * CASILLA, Vector2.ONE * CASILLA)
-	for c in d.casillas:
-		caja = caja.merge(Rect2(Vector2(c) * CASILLA, Vector2.ONE * CASILLA))
+	for sala in m.sitio.apt.salas:
+		caja = caja.merge(Rect2(Vector2(sala.c0, sala.f0) * CASILLA, Vector2(sala.ancho, sala.fondo) * CASILLA))
 	aspersores = Aspersores.new()
 	aspersores.caja = caja
 	add_child(aspersores)
+	poner_charcos()
 	encender(d.corriente, false)
+
+
+# (28 nov, el dueño) charcos de agua sin corriente en las habitaciones del fondo (el almacén, la sala de juegos y el aseo): los de la
+# alarma de incendios de los pisos (charco.gd "agua": resbalan y no se secan), unos pocos por habitación (CHARCOS_SALA, en el aseo
+# CHARCOS_ASEO), en el suelo libre, sin muebles encima y lejos de las puertas. Se reparten la primera vez y se apuntan en "charcos": al
+# volver, siguen donde estaban
+func poner_charcos() -> void:
+	if not datos.has("charcos"):
+		datos.charcos = repartir_charcos()
+	for pos in datos.charcos:
+		var c: Node2D = CHARCO.instantiate()
+		c.tipo = "agua"
+		c.position = pos
+		mapa.cosas.add_child(c)
+
+
+func repartir_charcos() -> Array:
+	var lista := []
+	var sitio: Dictionary = mapa.sitio
+	var puertas: Array = sitio.apt.puertas.map(func(p): return Vector2(p.c + p.ancho / 2.0, p.f + p.fondo / 2.0) * CASILLA)
+	for sala in sitio.apt.salas:
+		if sala.id == 0:
+			continue   # (la sala de venta ya tiene la suya, con corriente)
+		var r := Rect2(Vector2(sala.c0, sala.f0) * CASILLA, Vector2(sala.ancho, sala.fondo) * CASILLA)
+		var cuantos: int = randi_range(CHARCOS_ASEO[0], CHARCOS_ASEO[1]) if sala.uso == "bano" else randi_range(CHARCOS_SALA[0], CHARCOS_SALA[1])
+		var puestos := 0
+		for i in 300:
+			if puestos >= cuantos:
+				break
+			var p := Vector2(randf_range(r.position.x + 56, r.end.x - 56), randf_range(r.position.y + 40, r.end.y - 34))
+			# entero en el suelo de la habitación, sin muebles encima, lejos de las puertas y de los otros charcos
+			if [Vector2.ZERO, Vector2(-56, 0), Vector2(56, 0), Vector2(0, -34), Vector2(0, 34)].any(func(o): return mapa.zona_en(p + o) != sala.id):
+				continue
+			if not Planta.lejos_de_muebles(sitio, p, 24.0) or puertas.any(func(q): return q.distance_to(p) < 90.0):
+				continue
+			if lista.any(func(q): return q.distance_to(p) < 140.0):
+				continue
+			lista.append(p)
+			puestos += 1
+	return lista
 
 
 func _enter_tree() -> void:   # (también al volver a un mapa guardado)
