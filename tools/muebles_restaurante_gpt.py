@@ -18,7 +18,7 @@ from PIL import Image
 
 # (imagen, tipo, largo): el largo en el juego, en unidades (escala 1: un píxel por unidad; una casilla, 32); el alto sale de la
 # proporción. Las sillas de las mesas, del mismo tamaño en las tres (unas 44 unidades de ancho), y la rota, a la misma escala que la entera
-MUEBLES = [("mesa-dos", "comedormesa2", 72), ("mesa-dos-rota", "comedormesa2rota", 113), ("mesa-cuatro", "comedormesa4", 140),
+MUEBLES = [("mesa-dos", "comedormesa2", 72), ("mesa-dos-rota", "comedormesa2rota", 113), ("mesa-cuatro", "comedormesa4", 148),
            ("banco", "comedorbanco", 176), ("barra", "comedorbarra", 256), ("barra-dentro", "comedorbarradentro", 256),
            ("botellero", "comedorbotellero", 96), ("taburete", "comedortaburete", 28), ("jardinera", "comedorjardinera", 144),
            ("atril", "comedoratril", 40), ("aparador", "comedoraparador", 112),
