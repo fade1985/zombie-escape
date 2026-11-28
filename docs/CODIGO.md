@@ -1211,7 +1211,8 @@ en una línea.
   `estanteria-almacen-electronica-gpt.webp` a `4-`), los montones de cajas `electrocajas1` a `5` (radiocasetes, teles, ordenadores, móviles y
   altavoces; `cajas-electronica-gpt.webp` a `5-`) y la carretilla de mano azul con una tele (`electrocarretilla`,
   `carretilla-almacen-electronica-gpt.webp`); las estanterías y las cajas se abren (`MUEBLES_CON_PIEZA`). La sala de
-  venta y las taquillas, sin muebles de momento (los de antes, en git) y `"despejadas"` mientras se rehace.
+  venta y las taquillas llevaron `"despejadas"` mientras se rehízo (hasta el 28 nov, cuando el dueño la dio por terminada); ya no:
+  sale sucia y con sangre como las demás.
   Las taquillas son ahora la **sala de juegos en red** (26 nov, el dueño; de momento con el uso "taquillas" y ese nombre): su suelo y su pared
   (de una foto del dueño de un local de juegos en red: porcelánico blanco roto y pared de yeso blanco con una franja negra arriba con una
   tira de luz LED roja y rodapié negro), destrozados, tres de cada, de GPT: `py tools/suelos_electronica_gpt.py` (copia de la del súper;

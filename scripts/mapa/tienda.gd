@@ -42,11 +42,10 @@ const TIPOS := {
 	"electronica": {"nombre": "Electrónica", "neon": "ELECTRO", "salas": ["almacen", "taquillas"],   # [traducir]
 		"color": Color("#4fe3ff"),
 		# (26 nov, el dueño) rehecha como el supermercado: su aseo y su almacén, iguales que los de la ropa, y la sala de juegos en red (de
-		# momento con el uso "taquillas", en el sitio del taller), con su suelo y pared de GPT, destrozados. Mientras se rehace, sin nada por
-		# el suelo de la sala de venta y de la de juegos ni en sus paredes ni en las del almacén ("despejadas", mapa.despejada)
-		# (27 nov, el dueño) y la sala de venta, con el mismo suelo y pared que la de juegos
-		"destrozada": ["bano", "almacen", "taquillas", "tienda"],
-		"despejadas": {"suelo": ["tienda", "taquillas"], "pared": ["tienda", "almacen", "taquillas"]}},
+		# momento con el uso "taquillas", en el sitio del taller), con su suelo y pared de GPT, destrozados.
+		# (27 nov, el dueño) y la sala de venta, con el mismo suelo y pared que la de juegos. (28 nov, el dueño: terminada) ya no va
+		# "despejadas": restos, sangre y suciedad por el suelo y cosas en las paredes
+		"destrozada": ["bano", "almacen", "taquillas", "tienda"]},
 	"restaurante": {"nombre": "Restaurante", "neon": "BURGER", "salas": ["cocina", "camara", "bano"],   # [traducir]
 		"color": Color("#ff4f5e")},
 	# (18 nov, el dueño: la primera que se rehace por dentro. "sube": su pared, de 4 casillas en vez de 3, y sus puertas de
