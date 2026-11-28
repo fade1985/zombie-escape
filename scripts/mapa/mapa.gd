@@ -116,6 +116,8 @@ const ESTILO_TIENDA := {
 	# y su comedor (tarima de madera marrón oscura y pared de yeso melocotón con rodapié blanco), destrozado (28 nov, el dueño; de GPT,
 	# tools/suelos_restaurante_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
 	"tienda-restaurante": [["comedor-restaurante-d1"], "comedor-restaurante-d1", "venta"],
+	# y su cocina (baldosa crema antideslizante y azulejo blanco), destrozada, igual (28 nov, el dueño)
+	"cocina-restaurante": [["cocina-restaurante-d1"], "cocina-restaurante-d1", "almacen"],
 	# y su sala de venta (porcelánico gris y pared blanca con franja verde) y su rebotica (vinilo gris y paneles de chapa blanca),
 	# destrozadas (24 nov, el dueño; de GPT, tools/suelos_farmacia_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
 	"tienda-farmacia": [["venta-farmacia-d1"], "venta-farmacia-d1", "venta"],
@@ -194,7 +196,10 @@ const MEZCLA_TIENDA := {
 	# y su comedor (la comida y el ketchup, y las tablas rotas y la quemadura, d2 y d3, los que menos, que se ven mucho: la quemadura y
 	# el boquete, tan grandes y oscuros, con 3 a 1 salían en casi la mitad de los trozos)
 	"tienda-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
-		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]}}
+		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]},
+	# y su cocina (el aceite y la quemadura del suelo, y los azulejos caídos y el hollín de la pared, los que menos)
+	"cocina-restaurante": {"suelos": [["cocina-restaurante-d1", 4], ["cocina-restaurante-d2", 1], ["cocina-restaurante-d3", 1]],
+		"paredes": [["cocina-restaurante-d1", 3], ["cocina-restaurante-d2", 1], ["cocina-restaurante-d3", 1]]}}
 const TROZO_SUELO := 128   # el lado de los trozos de suelo mezclados (el de sus dibujos), en píxeles
 # El pasillo de cada edificio (planta.gd lo apunta en "estilo"): su suelo y pared, su tapa y si lleva alfombra (el de
 # los Apartamentos ya no: desde el 8 nov es un portal de baldosa, tools/portal_gpt.py)

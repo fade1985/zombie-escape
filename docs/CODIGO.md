@@ -1341,6 +1341,11 @@ en una línea.
   tablas de 8 píxeles, las juntas pintadas aparte; antes se corre la imagen para que las juntas largas de GPT caigan justo arriba de cada
   fila); la pared, entera a 48 × 48 como la del súper. Mezclados a trozos (`MEZCLA_TIENDA` "tienda-restaurante": la quemadura y el boquete,
   d3, y el ketchup, d2, los que menos: 4 a 1 en el suelo y 3 a 1 en la pared).
+  Y la cocina, igual (28 nov; de otra foto del dueño: baldosa crema antideslizante con junta gris y azulejo blanco brillante), con la misma
+  herramienta: `cocina-restaurante-suelo-destrozado<N>-gpt.webp` y `-pared-destrozada<N>-`, a `suelo-`/`pared-cocina-restaurante-d<N>.png`.
+  El suelo, 8 × 8 baldosas como el del súper; la pared, 6 × 6 azulejos de 8 píxeles, reducidos igual, azulejo a azulejo con la junta
+  aparte (más ancha: los azulejos de GPT llevan el canto biselado y oscuro). Grasa, el aceite con comida (d2) y la quemadura y el hollín
+  del fuego (d3), los que menos (`MEZCLA_TIENDA` "cocina-restaurante", 4 a 1 y 3 a 1).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

@@ -49,9 +49,9 @@ const TIPOS := {
 	"restaurante": {"nombre": "Restaurante", "neon": "BURGER", "salas": ["cocina", "camara"],   # [traducir]
 		"color": Color("#ff4f5e"),
 		# (28 nov, el dueño) rehecho como el supermercado: su aseo, igual que el de la ropa, la cocina en el sitio del almacén y la cámara
-		# en el del taller, igual que la del súper (su suelo, pared y muebles), y su comedor, con su suelo y pared de GPT, destrozados.
-		# Mientras se rehace, sin nada por el suelo ni en las paredes del comedor y de la cocina ("despejadas", mapa.despejada)
-		"destrozada": ["bano", "camara", "tienda"],
+		# en el del taller, igual que la del súper (su suelo, pared y muebles), y su comedor y su cocina, con su suelo y pared de GPT,
+		# destrozados. Mientras se rehace, sin nada por el suelo ni en las paredes del comedor y de la cocina ("despejadas", mapa.despejada)
+		"destrozada": ["bano", "camara", "tienda", "cocina"],
 		"despejadas": {"suelo": ["tienda", "cocina"], "pared": ["tienda", "cocina"]}},
 	# (18 nov, el dueño: la primera que se rehace por dentro. "sube": su pared, de 4 casillas en vez de 3, y sus puertas de
 	# dentro, más altas: con la de siempre, la dependienta, de 112 px, era más alta que las puertas; Planta.generar, mapa.gd.

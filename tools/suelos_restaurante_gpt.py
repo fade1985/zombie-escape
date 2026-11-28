@@ -114,6 +114,41 @@ def _igualar(ims, r, k, centro, solo_lados):
     return [Image.fromarray(np.clip(np.round(np.asarray(im).astype(float) - a * d), 0, 255).astype(np.uint8)) for im, d in zip(ims, dif)]
 
 
+BALDOSAS = 8        # la cocina: baldosas por lado, en la imagen de GPT y en el suelo
+LADO = 16           # cada baldosa en el suelo: 1 píxel de junta y 15 de baldosa
+MEDIA_JUNTA = 5.0   # media junta en la imagen de GPT (la junta, centrada en cada múltiplo de 1254 / 8), en píxeles
+
+
+def suelo_baldosas(origen, BALDOSAS=BALDOSAS, LADO=LADO, MEDIA_JUNTA=MEDIA_JUNTA):
+    # como el de la sala de venta del súper (tools/suelos_supermercado_gpt.py): cada baldosa reducida por dentro y las juntas aparte
+    # (también la pared de azulejos: 6 × 6 de 8 píxeles, con la junta más ancha: sus azulejos llevan el canto biselado y oscuro, que
+    # dentro del azulejo reducido salía como otra raya)
+    im = Image.open(origen).convert('RGB')
+    paso = im.width / BALDOSAS
+    # la imagen rodeada de copias de sí misma, para poder coger la junta del borde entera (media a cada lado)
+    m = Image.new('RGB', (im.width * 3, im.height * 3))
+    for i in range(3):
+        for j in range(3):
+            m.paste(im, (i * im.width, j * im.height))
+    o = im.width
+    sal = Image.new('RGB', (BALDOSAS * LADO, BALDOSAS * LADO))
+    for by in range(BALDOSAS):
+        for bx in range(BALDOSAS):
+            x0, y0 = o + bx * paso, o + by * paso   # el centro de la junta de la izquierda y de la de arriba
+            x1, y1 = x0 + paso, y0 + paso
+            dentro = (x0 + MEDIA_JUNTA, y0 + MEDIA_JUNTA, x1 - MEDIA_JUNTA, y1 - MEDIA_JUNTA)
+            sal.paste(m.resize((LADO - 1, LADO - 1), Image.LANCZOS, box=dentro), (bx * LADO + 1, by * LADO + 1))
+            # la junta de arriba, la de la izquierda y su cruce
+            sal.paste(m.resize((LADO - 1, 1), Image.LANCZOS, box=(dentro[0], y0 - MEDIA_JUNTA, dentro[2], y0 + MEDIA_JUNTA)),
+                      (bx * LADO + 1, by * LADO))
+            sal.paste(m.resize((1, LADO - 1), Image.LANCZOS, box=(x0 - MEDIA_JUNTA, dentro[1], x0 + MEDIA_JUNTA, dentro[3])),
+                      (bx * LADO, by * LADO + 1))
+            sal.paste(m.resize((1, 1), Image.LANCZOS, box=(x0 - MEDIA_JUNTA, y0 - MEDIA_JUNTA, x0 + MEDIA_JUNTA, y0 + MEDIA_JUNTA)),
+                      (bx * LADO, by * LADO))
+    return sal
+
+
+# el comedor (28 nov): tarima y yeso melocotón
 suelos = [suelo(f'assets/sources/suelos/comedor-restaurante-suelo-destrozado{i}-gpt.webp') for i in (1, 2, 3)]
 paredes = [Image.open(f'assets/sources/suelos/comedor-restaurante-pared-destrozada{i}-gpt.webp').convert('RGB').resize((48, 48), Image.LANCZOS)
            for i in (1, 2, 3)]
@@ -122,3 +157,16 @@ for i, s, p in zip((1, 2, 3), _igualar(suelos, 10, 28, 0.45, False), _igualar(pa
     for x in range(48):   # la última fila, más oscura, como las de las otras paredes
         p.putpixel((x, 47), tuple(int(v * 0.68) for v in p.getpixel((x, 47))))
     guardar(p, f'pared-comedor-restaurante-d{i}')
+
+# y su cocina (28 nov, el dueño; de una foto suya de una cocina de restaurante: baldosa crema antideslizante con junta gris y azulejo
+# blanco brillante): el suelo, 8 × 8 baldosas como el del súper; la pared, 6 × 6 azulejos de 8 píxeles, reducidos igual, azulejo a
+# azulejo con las juntas aparte (reducida entera, como la del aseo, las juntas gruesas de GPT salían borrosas y dobles)
+#   assets/sources/suelos/cocina-restaurante-suelo-destrozado<N>-gpt.webp → assets/sprites/suelo-cocina-restaurante-d<N>.png
+#   assets/sources/suelos/cocina-restaurante-pared-destrozada<N>-gpt.webp → assets/sprites/pared-cocina-restaurante-d<N>.png
+suelos = [suelo_baldosas(f'assets/sources/suelos/cocina-restaurante-suelo-destrozado{i}-gpt.webp') for i in (1, 2, 3)]
+paredes = [suelo_baldosas(f'assets/sources/suelos/cocina-restaurante-pared-destrozada{i}-gpt.webp', 6, 8, 24.0) for i in (1, 2, 3)]
+for i, s, p in zip((1, 2, 3), _igualar(suelos, 10, 28, 0.45, False), _igualar(paredes, 5, 12, 0.45, True)):
+    guardar(s, f'suelo-cocina-restaurante-d{i}')
+    for x in range(48):   # la última fila, más oscura, como las de las otras paredes
+        p.putpixel((x, 47), tuple(int(v * 0.68) for v in p.getpixel((x, 47))))
+    guardar(p, f'pared-cocina-restaurante-d{i}')
