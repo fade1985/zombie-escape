@@ -30,6 +30,7 @@ const COBRE := Color("#d9873f")
 const TELE := Color(0.55, 0.75, 1.0)
 const SHADER := preload("res://escenas/armas/agua_corriente.gdshader")
 const CHARCO := preload("res://escenas/armas/charco.tscn")
+const NEON_PARED := preload("res://scripts/mapa/neon_pared.gd")
 const CHARCOS_SALA := [2, 3]   # charcos sin corriente en el almacén y la sala de juegos (poner_charcos)
 const CHARCOS_ASEO := [1, 2]   # y en el aseo, que es pequeño
 const LADO := 16.0           # cuadraditos (Charco.GOTA) por casilla
@@ -46,6 +47,7 @@ var pared: Node2D            # el cable que baja por la pared
 var teles: Array = []        # las luces de las estanterías de teles
 var puestos: Array = []      # lo que luce de los puestos de la sala de juegos (luz_mueble.gd): se apaga sin corriente
 var luces_puestos: Array = []   # y la luz de color que echan (mapa.poner_luz_de_color)
+var neones: Array = []       # las tiras de neón de las paredes (neon_pared.gd): se apagan sin corriente
 var luz_cable: PointLight2D
 var rayos: Array = []        # cada uno, una lista de puntos; se ven mientras "destello" > 0
 var punta: Vector2           # la punta pelada del cable
@@ -153,6 +155,15 @@ func repartir_charcos() -> Array:
 	return lista
 
 
+# (28 nov, el dueño) las tiras de neón de las paredes de la tienda: las pone cada cara del muro en su _ready (cara_pared.gd), que va
+# antes que este (los muros se montan antes que los peligros), así que aquí ya están
+func _ready() -> void:
+	for n in mapa.find_children("*", "Node2D", true, false):
+		if n.get_script() == NEON_PARED:
+			neones.append(n)
+			n.visible = datos.corriente
+
+
 func _enter_tree() -> void:   # (también al volver a un mapa guardado)
 	Luz.extra = Peligros.AGUA.oscuro_con if datos.corriente else Peligros.AGUA.oscuro_sin
 	sirena_t = 0.6   # la sirena, nada más entrar
@@ -203,13 +214,15 @@ func poner_puestos() -> void:
 				luces_puestos.append([hijo, hijo.fuerza])
 
 
-# Con corriente o sin ella: el agua, las teles, los puestos de juegos, la luz del cable y lo oscura que está la tienda
+# Con corriente o sin ella: el agua, las teles, los puestos de juegos, los neones de las paredes, la luz del cable y lo oscura que está la tienda
 func encender(si: bool, avisar := true) -> void:
 	datos.corriente = si
 	for luz in teles:
 		luz.fuerza = 0.8 if si else 0.0
 	for luz in puestos:
 		luz.visible = si
+	for n in neones:
+		n.visible = si
 	for par in luces_puestos:
 		par[0].fuerza = par[1] if si else 0.0
 	luz_cable.visible = si and not datos.get("arreglado", false)

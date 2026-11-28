@@ -1053,7 +1053,14 @@ func probar_laberinto() -> void:
 			if ventana:
 				ventana.cerrar()
 			tutoriales_prueba = false
-			await get_tree().create_timer(0.3).timeout
+			# (las que vengan detrás, en cola, también: la del técnico si es el superviviente de esta planta; si no, el juego se
+			# quedaría parado y la puerta atascada no se soltaría)
+			for i in 5:
+				await get_tree().create_timer(0.3).timeout
+				for h in get_children():
+					if h is Tutorial and not h.is_queued_for_deletion():
+						h.cerrar()
+			cola_tutoriales.clear()
 		var agua: Node = mapa.find_child("Agua", true, false)
 		if agua == null:
 			agua = get_tree().current_scene.find_child("Agua", true, false)

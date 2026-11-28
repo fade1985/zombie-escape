@@ -279,9 +279,10 @@ func probar() -> void:
 	# bajar la palanca (como con {usar} delante del cuadro): se abre su puerta y se apagan los puestos de la sala de juegos
 	c.bajar_palanca()
 	await get_tree().create_timer(0.6, false).timeout
-	print("Técnico: palanca bajada · corriente %s · su puerta atascada %s, cerrada %s · puestos encendidos %d de %d (esperado: false, false, false, 0)" % [
+	print("Técnico: palanca bajada · corriente %s · su puerta atascada %s, cerrada %s · puestos encendidos %d de %d, neones %d de %d (esperado: false, false, false, 0, 0)" % [
 		c.agua.datos.corriente, puerta.get("atascada", false), puerta.get("cerrada", false),
-		c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size()])
+		c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size(),
+		c.agua.neones.filter(func(n): return n.visible).size(), c.agua.neones.size()])
 	johnny.position = Vector2(c.datos.x, c.datos.y + 60)   # (delante del cuadro: la sala de juegos con los puestos apagados)
 	johnny.get_node("Camara").reset_smoothing()
 	await get_tree().create_timer(0.4, false).timeout
@@ -317,8 +318,9 @@ func probar() -> void:
 	await get_tree().create_timer(0.1, false).timeout
 	var parado := hecho
 	await get_tree().create_timer(1.0, false).timeout
-	print("Técnico: palanca subida | corriente %s | trabajo parado %s | puestos encendidos %d de %d | dice '%s'" % [datos.corriente,
-		is_equal_approx(parado, hecho), c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size(), a.dicho])
+	print("Técnico: palanca subida | corriente %s | trabajo parado %s | puestos encendidos %d de %d, neones %d de %d | dice '%s'" % [datos.corriente,
+		is_equal_approx(parado, hecho), c.agua.puestos.filter(func(p): return p.visible).size(), c.agua.puestos.size(),
+		c.agua.neones.filter(func(n): return n.visible).size(), c.agua.neones.size(), a.dicho])
 	c.bajar_palanca()
 	await get_tree().create_timer(0.1, false).timeout
 	# tumbado: Johnny lo levanta

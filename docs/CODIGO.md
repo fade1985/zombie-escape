@@ -1304,7 +1304,8 @@ en una línea.
   **El técnico y los puestos** (28 nov, el dueño): su rescate (`averia.gd`) ya no tiene la fase de la palanca: su puerta solo se abre al
   cortar la luz, así que al unirse se pone a arreglar el cable enseguida (si se vuelve a dar la luz, se para y se queja, como antes); su
   ventana «El técnico» lo cuenta así. Al cortar la luz se apagan también las pantallas y torres de luces de los puestos de la sala de juegos
-  y la luz que echan (`agua.gd poner_puestos`, `puestos` y `luces_puestos`). Prueba: `--captura --edificio centro --tecnico` (solo la
+  y la luz que echan (`agua.gd poner_puestos`, `puestos` y `luces_puestos`), y las tiras de neón rojas de las paredes (`neones`: los
+  `neon_pared.gd` del mapa, recogidos en `agua.gd _ready`). Prueba: `--captura --edificio centro --tecnico` (solo la
   avería; también va en `--rescate`): `captura-tecnico-juegos.png`, `-almacen`, `-horda` y `-fin`.
   Prueba: `--laberinto` (también la ventana, en la normal: `captura-tutorial-electronica.png`)
   (`captura-laberinto-<lado>.png`, `-cerca`, `-cuadro`, `-atascada`, con Johnny en el camino seco delante de la puerta, y `-almacen`, sin luz).
