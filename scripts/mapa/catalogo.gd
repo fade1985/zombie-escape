@@ -809,7 +809,8 @@ const SALAS := {
 	# llena de jardineras con el mismo hueco entre ellas y con las puntas: tres de la pared de la izquierda a la puerta de la cocina (0,375
 	# de hueco) y dos del aparador a la pared de la derecha (1). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
 	# y 11: el dibujo de una no tapa la de detrás; a la derecha, las dos de arriba encima de las dos de la derecha de abajo, alineadas, y las cinco, arrimadas a la pared de la derecha
-	# con 40 de paso: Johnny aún pasa), y
+	# con 40 de paso: Johnny aún pasa; a la izquierda, igual, 28 nov: arrimadas a su pared con 40 de paso y las tres de arriba encima de
+	# las tres primeras de abajo, sin la de cuatro que había junto a la pared; la cuarta de abajo, debajo de la puerta de la cocina), y
 	# el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
 	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) en medio de la pared de abajo; los botelleros,
 	# la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
@@ -823,10 +824,10 @@ const SALAS := {
 			["comedorbarra", 26.0, "libre", 3.375],
 			["comedortaburete", 23.0, "libre", 4.4375], ["comedortaburete", 24.5, "libre", 4.4375], ["comedortaburete", 26.0, "libre", 4.4375],
 			["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],
-			["comedormesa4", 3.625, "libre", 4.875], ["comedormesa2", 8.375, "libre", 5.0], ["comedormesa4", 13.125, "libre", 4.875],
-			["comedormesa2", 17.875, "libre", 5.0], ["comedormesa2", 37.875, "libre", 5.0], ["comedormesa4", 42.625, "libre", 4.875],
-			["comedormesa2", 2.625, "libre", 10.0], ["comedormesa4", 7.375, "libre", 9.875], ["comedormesa2rota", 12.25, "libre", 10.0],
-			["comedormesa4", 17.125, "libre", 9.875], ["comedoratril", 26.0, "libre", 10.625], ["comedormesa4", 33.125, "libre", 9.875],
+			["comedormesa2", 2.375, "libre", 5.0], ["comedormesa4", 7.125, "libre", 4.875], ["comedormesa2", 12.0, "libre", 5.0],
+			["comedormesa2", 37.875, "libre", 5.0], ["comedormesa4", 42.625, "libre", 4.875],
+			["comedormesa2", 2.375, "libre", 10.0], ["comedormesa4", 7.125, "libre", 9.875], ["comedormesa2rota", 12.0, "libre", 10.0],
+			["comedormesa4", 16.875, "libre", 9.875], ["comedoratril", 26.0, "libre", 10.625], ["comedormesa4", 33.125, "libre", 9.875],
 			["comedormesa2", 37.875, "libre", 10.0], ["comedormesa4", 42.625, "libre", 9.875]],
 		"arriba": [
 			["comedorjardinera", 10.5], ["comedoraparador", 17.0], ["comedorbotellero", 29.5], ["comedorbotellero", 33.0, "arriba", "espejo"],

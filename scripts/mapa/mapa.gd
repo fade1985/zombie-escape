@@ -862,11 +862,11 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
 	# (28 nov, el dueño) en la normal, en los dos trozos de pared de encima de las mesas (de la pared de la izquierda a la puerta de la
 	# cocina, 0 a 15, y del aparador a la pared de la derecha, 34 a 46), tres apliques y dos espejos intercalados, con el mismo hueco
-	# entre ellos y con las puntas (1,77 y 1,27 casillas); un cuadro encima de la jardinera, centrado entre la puerta y el botellero, y
-	# otro encima del aparador, y un espejo entre los dos botelleros
+	# entre ellos y con las puntas (1,77 y 1,27 casillas); un cuadro encima de la jardinera, centrado entre la puerta y el botellero (el
+	# que había encima del aparador, quitado), y un espejo entre los dos botelleros
 	"abajo": [["mueble-comedoraplique", 2.146, "alto"], ["mueble-comedorespejo", 4.823, "alto"], ["mueble-comedoraplique", 7.5, "alto"],
 		["mueble-comedorespejo", 10.177, "alto"], ["mueble-comedoraplique", 12.854, "alto"],
-		["mueble-comedorcuadro", 19.695, "alto"], ["mueble-comedorespejo", 26.0, "alto"], ["mueble-comedorcuadro", 32.25, "alto"],
+		["mueble-comedorcuadro", 19.695, "alto"], ["mueble-comedorespejo", 26.0, "alto"],
 		["mueble-comedoraplique", 35.646, "alto"], ["mueble-comedorespejo", 37.823, "alto"], ["mueble-comedoraplique", 40.0, "alto"],
 		["mueble-comedorespejo", 42.177, "alto"], ["mueble-comedoraplique", 44.354, "alto"]],
 	"arriba": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
