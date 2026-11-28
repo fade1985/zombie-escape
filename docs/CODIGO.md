@@ -1280,7 +1280,10 @@ en una línea.
   de las tiendas que se pongan en ella (sin inundar, `del_plano`, ni el peligro, `Peligros.de_tienda`; la sala de venta queda a oscuras, porque
   sus luces son las de la corriente); estuvo con "electronica" mientras se rehacían sus muebles, y así `--laberinto` solo saca la foto.
   `--laberinto` mira que el camino seco llegue a la sala de juegos y no al almacén, que no haya muebles en él y el calambrazo (Johnny, en el
-  pasillo seco junto al hueco entre la caja y la pareja de la derecha, pisa el agua dos casillas hacia el hueco). Antes (27-28 nov, en git)
+  pasillo seco junto al hueco entre la caja y la pareja de la derecha, pisa el agua dos casillas hacia el hueco). **La alarma de incendios** (28 nov, el dueño: que se
+  sepa de dónde sale el agua): mientras hay corriente llueve de los aspersores solo encima de la sala de venta (`agua.gd`, clase `Aspersores`:
+  la lluvia del evento, `eventos.gd` `Lluvia`, pero dentro de lo que ocupa el agua, en sus coordenadas, más densa y más clara) y suena la
+  sirena (`alarma`) al entrar y cada 12 s (`SIRENA`); al cortar la luz, o con el cable arreglado, se para todo. `--laberinto` lo mira. Antes (27-28 nov, en git)
   iba en dos zonas, música y electrónica, con filas de muebles bajos haciendo de paredes del laberinto; sus sprites siguen (`musica*`,
   `retro*`), menos las estanterías de vinilos, la de consolas y la mesa de consolas, borradas por copiar una portada de disco y consolas de
   verdad (las imágenes enteras de GPT se quedan en `assets/sources/`, que no entra en el juego). El cuadro eléctrico, siempre en la pared de

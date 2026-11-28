@@ -1085,6 +1085,13 @@ func probar_laberinto() -> void:
 			print("Laberinto (puerta %s): pisa el agua%s: vuelve al seco %s, le quita %d de vida (esperado: true, %d)" % [lado,
 				" esquivando" if esquivando else "", not agua.en_agua(johnny.global_position), antes - johnny.vida, Peligros.AGUA.dano])
 		print("Laberinto (puerta %s): cuadro eléctrico en %s (esperado: Sala de juegos o Taquillas)" % [lado, sitio.apt.salas[pel.cuadro.sala].nombre])
+		# (28 nov) la alarma de incendios: llueve de los aspersores con corriente, y al cortar la luz se para
+		var llueve: bool = agua.aspersores.visible
+		agua.encender(false, false)
+		var cortada: bool = agua.aspersores.visible
+		agua.encender(true, false)
+		print("Laberinto (puerta %s): aspersores con corriente %s, tras cortar la luz %s, al volver %s (esperado: true, false, true) · %d gotas en la sala" % [
+			lado, llueve, cortada, agua.aspersores.visible, agua.aspersores.gotas.size()])
 		await get_tree().create_timer(0.6).timeout
 		johnny.position = Peligros.centro(Vector2i(venta.c0 + 6, venta.f0 + (3 if lado == "abajo" else 8)))
 		johnny.get_node("Camara").reset_smoothing()

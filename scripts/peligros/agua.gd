@@ -14,7 +14,12 @@
 # (27 nov, el dueño) la tienda está inundada (Tienda.LABERINTOS): solo se puede andar por un camino seco hasta la sala de
 # juegos. Tanta agua la pinta la tarjeta gráfica de una vez (escenas/armas/agua_corriente.gdshader), con el borde en las
 # casillas y las esquinas de fuera redondeadas: lo que se ve seco está seco (en_agua mira lo mismo).
+# (28 nov, el dueño: que se sepa de dónde sale el agua) el cortocircuito ha hecho saltar la alarma de incendios: mientras hay corriente
+# llueve de los aspersores, solo encima de la sala de venta (Aspersores, abajo; la misma lluvia que la del evento, eventos.gd), y suena
+# la sirena al entrar y cada tanto (SIRENA). Al cortar la luz, o con el cable arreglado, se para todo
 extends Node2D
+
+const SIRENA := 12.0         # cada cuánto vuelve a sonar la sirena (como en el evento de la alarma de incendios)
 
 const CASILLA := 32
 const LAMPARA := preload("res://escenas/luces/lampara.tscn")
@@ -43,6 +48,8 @@ var pulso := 0.0
 var destello := 0.0
 var cerca_cable: Array = []  # las casillas de agua cerca del cable: adonde van los rayos de cada calambrazo
 var ultimo_seco := Vector2.INF   # dónde estuvo Johnny en seco por última vez: ahí lo devuelve el agua (rechazar)
+var aspersores: Node2D       # la lluvia de la alarma de incendios, encima de la sala de venta
+var sirena_t := 0.0
 
 
 func montar(d: Dictionary, m: Node) -> void:
@@ -88,11 +95,19 @@ func montar(d: Dictionary, m: Node) -> void:
 	luz_cable.position = punta
 	add_child(luz_cable)
 	poner_teles()
+	# la lluvia de los aspersores, en lo que ocupa el agua (toda la sala de venta: el agua llega a sus cuatro paredes)
+	var caja := Rect2(Vector2(d.casillas[0]) * CASILLA, Vector2.ONE * CASILLA)
+	for c in d.casillas:
+		caja = caja.merge(Rect2(Vector2(c) * CASILLA, Vector2.ONE * CASILLA))
+	aspersores = Aspersores.new()
+	aspersores.caja = caja
+	add_child(aspersores)
 	encender(d.corriente, false)
 
 
 func _enter_tree() -> void:   # (también al volver a un mapa guardado)
 	Luz.extra = Peligros.AGUA.oscuro_con if datos.corriente else Peligros.AGUA.oscuro_sin
+	sirena_t = 0.6   # la sirena, nada más entrar
 
 
 func _exit_tree() -> void:
@@ -129,6 +144,8 @@ func encender(si: bool, avisar := true) -> void:
 	for luz in teles:
 		luz.fuerza = 0.8 if si else 0.0
 	luz_cable.visible = si and not datos.get("arreglado", false)
+	aspersores.visible = si and not datos.get("arreglado", false)
+	sirena_t = 0.6
 	Luz.extra = Peligros.AGUA.oscuro_con if si else Peligros.AGUA.oscuro_sin
 	pulso = 0.0
 	if avisar:
@@ -146,6 +163,7 @@ func cambiar_corriente() -> void:
 func arreglar() -> void:
 	datos.arreglado = true
 	luz_cable.visible = false
+	aspersores.visible = false
 	destello = 0.0
 	charco.queue_redraw()
 	pared.queue_redraw()
@@ -180,6 +198,10 @@ func _physics_process(delta: float) -> void:
 	if datos.corriente and not datos.get("arreglado", false):
 		if johnny and johnny.vivo and cerca(johnny.global_position, 90.0):
 			Peligros.avisar(self, datos, Idioma.t("¡Ojo! El agua tiene corriente"))
+		sirena_t -= delta
+		if sirena_t <= 0.0:
+			sirena_t = SIRENA
+			Sonido.tocar("alarma")
 		pulso += delta
 		if pulso >= Peligros.AGUA.pulso:
 			pulso -= Peligros.AGUA.pulso
@@ -360,3 +382,41 @@ func dibujar_cable_pared(pared: Node2D) -> void:
 	# una mancha de quemado alrededor
 	for p in [Vector2(-14, -76), Vector2(10, -74), Vector2(-12, -60), Vector2(8, -58)]:
 		pared.draw_rect(Rect2(p, Vector2(4, 4)), Color(0.08, 0.07, 0.07, 0.6))
+
+
+# La lluvia de los aspersores: gotas que caen en diagonal, como las del evento de la alarma de incendios (eventos.gd, Lluvia), pero
+# solo dentro de "caja" (la sala de venta) y en sus coordenadas, así que se queda en su sitio al moverse la cámara. Luce por sí misma
+class Aspersores extends Node2D:
+	const GOTAS_POR_PANTALLA := 200   # (más que la del evento, 110 por pantalla, y más clara: que se vea bien de dónde sale el agua)
+	const COLOR := Color(0.78, 0.9, 1.0, 0.45)
+	var caja: Rect2
+	var gotas: Array = []   # [x, y (de 0 a 1 en la caja), velocidad, largo]
+	var t := 0.0
+
+	func _ready() -> void:
+		name = "Aspersores"   # no-tr (nombre de nodo)
+		z_index = 40
+		z_as_relative = false
+		var propio := CanvasItemMaterial.new()
+		propio.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		material = propio
+		var n := roundi(GOTAS_POR_PANTALLA * caja.get_area() / (960.0 * 640.0))
+		for i in n:
+			gotas.append([randf(), randf(), randf_range(0.9, 1.4) * 640.0 / caja.size.y, randi_range(4, 8) * 2])
+
+	func _process(delta: float) -> void:
+		if visible:
+			t += delta
+			queue_redraw()
+
+	func _draw() -> void:
+		for g in gotas:
+			var y := fposmod(g[1] + t * g[2], 1.0)
+			# (en diagonal, como la del evento: lo que se corre hacia la izquierda, dentro de la caja)
+			var x := fposmod(g[0] * caja.size.x - y * caja.size.y * 30.0 / 640.0, caja.size.x - 8.0) + 4.0
+			var p := caja.position + Vector2(x, y * (caja.size.y - g[3]))
+			p = (p / 2.0).floor() * 2.0
+			draw_rect(Rect2(p, Vector2(2, g[3])), COLOR)
+			if y > 0.93:   # al llegar abajo, una salpicadura
+				draw_rect(Rect2(p + Vector2(-4, g[3] + 2), Vector2(2, 2)), COLOR)
+				draw_rect(Rect2(p + Vector2(4, g[3] + 2), Vector2(2, 2)), COLOR)
