@@ -307,7 +307,8 @@ func _draw() -> void:
 			if centro and salida.get("neon", "") == "joyeria":
 				draw_texture_rect(JOYERIA, Rect2(-34, -86, 68, 86), false)
 				return
-			if centro and salida.get("neon", "") == "electronica":
+			# (y la salida de la electrónica inversa vista desde dentro, la misma de fuera, sin el marco de neón: 28 nov, el dueño)
+			if centro and (salida.get("neon", "") == "electronica" or tienda == "electronica"):
 				draw_texture_rect(ELECTRONICA, Rect2(-28, -80, 56, 80), false)
 				return
 			var dibujo: String = "servicio" if salida.get("placa", "") == "llave" else ("tienda" if centro else "piso")
@@ -326,7 +327,8 @@ func _draw() -> void:
 				cartel_azul(salida.placa, Vector2(42, -64), PLACA_AZUL)
 		"abajo":
 			# Vista desde arriba: el hueco en el muro de abajo, con el marco y la hoja
-			if metal:
+			# (y la entrada de la electrónica normal vista desde dentro: una puerta metálica de una hoja con su pomo; 28 nov, el dueño)
+			if metal or (centro and tienda == "electronica"):
 				draw_texture_rect(ABAJO_METAL, Rect2(-36, 0, 72, 64), false)
 			elif es_super_abajo():
 				puerta_super_abajo()
