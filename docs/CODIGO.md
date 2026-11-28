@@ -1333,7 +1333,7 @@ en una línea.
   "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
   muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). Las puertas de la cocina y
   de la cámara al comedor, metálicas (`mapa.poner_hojas`). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
-  contra la pared del fondo; el comedor, sin muebles. Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
+  contra la pared del fondo; el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
   El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón
   con rodapié blanco), destrozados, tres de cada, de GPT: `py tools/suelos_restaurante_gpt.py` (`assets/sources/suelos/comedor-restaurante-suelo-destrozado<N>-gpt.webp`
@@ -1346,6 +1346,17 @@ en una línea.
   El suelo, 8 × 8 baldosas como el del súper; la pared, 6 × 6 azulejos de 8 píxeles, reducidos igual, azulejo a azulejo con la junta
   aparte (más ancha: los azulejos de GPT llevan el canto biselado y oscuro). Grasa, el aceite con comida (d2) y la quemadura y el hollín
   del fuego (d3), los que menos (`MEZCLA_TIENDA` "cocina-restaurante", 4 a 1 y 3 a 1).
+  Los muebles del comedor (28 nov, el dueño; de GPT, con el estilo de su foto: madera clara, cuero coñac y verde salvia): 14 imágenes
+  (`assets/sources/centro/restaurante-<nombre>-gpt.webp`) que `py tools/muebles_restaurante_gpt.py` reduce mezclando colores y pixela como
+  los de la ropa (cada píxel, 2 × 2): `comedormesa2` (la mesa para dos con sus sillas), `comedormesa2rota` (la misma, volcada), `comedormesa4`
+  (con mantel y cuatro sillas de mimbre), `comedorbanco`, `comedorbarra` y `comedorbarradentro` (desde el cliente y desde el camarero, como
+  las cajas del súper), `comedorbotellero`, `comedortaburete`, `comedorjardinera`, `comedoratril` y `comedoraparador`; las mesas chocan solo
+  por la mesa y la silla de delante. Colocados a mano (`Catalogo.SALAS` "tienda-restaurante"): en la normal, la barra con cinco taburetes
+  entre las dos puertas, delante de los dos botelleros (con paso por detrás), la jardinera, el aparador y los bancos contra la pared del
+  fondo, dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
+  puertas, y lo de pared arriba, a los lados de la entrada. El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
+  de arriba (`mapa.PANELES_TIENDA` "restaurante", con "alto"). La barra, los botelleros, el aparador y el atril se abren (`MUEBLES_CON_PIEZA`).
+  Prueba: `--tiendas-fijas --tipo restaurante` y `--rodear-muebles --tipo restaurante`. (La palmera no llegó: de momento no hay.)
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

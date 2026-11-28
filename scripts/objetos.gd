@@ -85,7 +85,9 @@ const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	"gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles", "electrocaja", "electrocajadentro",
 	# y los de su almacén
 	"electrobalda1", "electrobalda2", "electrobalda3", "electrobalda4",
-	"electrocajas1", "electrocajas2", "electrocajas3", "electrocajas4", "electrocajas5"]
+	"electrocajas1", "electrocajas2", "electrocajas3", "electrocajas4", "electrocajas5",
+	# (28 nov) y la barra, los botelleros, el aparador y el atril del comedor del restaurante
+	"comedorbarra", "comedorbarradentro", "comedorbotellero", "comedoraparador", "comedoratril"]
 const PIEZA_MUEBLE := 0.35   # probabilidad de que un mueble tenga un material
 const PIEZAS_JEFE := 4       # las que soltaba cada jefe al caer en el centro comercial y en la torre (desde el 16 nov ya no: los muebles)
 

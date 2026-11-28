@@ -262,6 +262,22 @@ const MUEBLES := {
 	"superbultos4": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/bultos-super4-gpt", "escala": 1.0},
 	"superbultos5": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/bultos-super5-gpt", "escala": 1.0},
 	"supercarretilla": {"len": 46, "dep": 28, "paredes": "", "archivo": "centro/carretilla-super-gpt", "escala": 1.0},
+	# (28 nov, el dueño) el comedor del restaurante, de GPT desde una foto suya (madera clara, cuero coñac y verde salvia;
+	# tools/muebles_restaurante_gpt.py): la mesa para dos con sus sillas (y la misma, volcada), la de cuatro con mantel y sillas de mimbre, el
+	# banco corrido, la barra (desde el cliente y desde el camarero), el botellero, el taburete, la jardinera, el atril y el aparador. Las mesas
+	# chocan solo por la mesa y la silla de delante (la de detrás se dibuja encima del suelo que queda libre por detrás); la rota, por su mesa
+	# (los trozos del suelo se pisan)
+	"comedormesa2": {"len": 72, "dep": 64, "paredes": "", "archivo": "centro/restaurante-mesa-dos-gpt", "escala": 1.0},
+	"comedormesa2rota": {"len": 80, "dep": 64, "paredes": "", "archivo": "centro/restaurante-mesa-dos-rota-gpt", "escala": 1.0},
+	"comedormesa4": {"len": 136, "dep": 72, "paredes": "", "archivo": "centro/restaurante-mesa-cuatro-gpt", "escala": 1.0},
+	"comedorbanco": {"len": 176, "dep": 36, "paredes": "", "archivo": "centro/restaurante-banco-gpt", "escala": 1.0},
+	"comedorbarra": {"len": 256, "dep": 32, "paredes": "", "archivo": "centro/restaurante-barra-gpt", "escala": 1.0},
+	"comedorbarradentro": {"len": 256, "dep": 32, "paredes": "", "archivo": "centro/restaurante-barra-dentro-gpt", "escala": 1.0},
+	"comedorbotellero": {"len": 84, "dep": 36, "paredes": "", "archivo": "centro/restaurante-botellero-gpt", "escala": 1.0},
+	"comedortaburete": {"len": 24, "dep": 20, "paredes": "", "archivo": "centro/restaurante-taburete-gpt", "escala": 1.0},
+	"comedorjardinera": {"len": 144, "dep": 28, "paredes": "", "archivo": "centro/restaurante-jardinera-gpt", "escala": 1.0},
+	"comedoratril": {"len": 36, "dep": 24, "paredes": "", "archivo": "centro/restaurante-atril-gpt", "escala": 1.0},
+	"comedoraparador": {"len": 112, "dep": 36, "paredes": "", "archivo": "centro/restaurante-aparador-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
 	# (abandonado, destrozado y saqueado), y la silla gamer suelta (de espaldas, rajada y volcada). (27 nov) Con "luz", echan una luz de ese
@@ -784,9 +800,42 @@ const SALAS := {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
 		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
 	}},
-	# el restaurante (28 nov, el dueño: rehecho como el supermercado, Tienda.PLANOS). El comedor, sin muebles de momento: se irán poniendo
-	# los de GPT (antes, mesas, bancos, neveras de bebidas y cajas: está en git)
-	"tienda-restaurante": {"colocados": {"abajo": [], "arriba": []}},
+	# el restaurante (28 nov, el dueño: rehecho como el supermercado, Tienda.PLANOS). El comedor (46 × 13), con sus muebles de GPT (28 nov;
+	# antes, mesas, bancos, neveras de bebidas y cajas: está en git). Todo con 48 o más de pasillo (Johnny pasa por 36) y las puertas libres.
+	# En la normal (la entrada abajo, de la casilla 21 a la 25; las puertas de la cocina y de la cámara, arriba, 15-17 y 35-37): contra la
+	# pared del fondo, entre las dos puertas, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
+	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75); a los lados, la jardinera y el aparador, y en las esquinas, los
+	# bancos. Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6 y 11: el dibujo de una no tapa la de
+	# detrás), y el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
+	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) entre las dos puertas, ahora abajo; los botelleros,
+	# los bancos, la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
+	# filas (pie en la 5,75 y 10,375), sin nada delante de las puertas. Lo colgado en la pared de arriba (apliques, cuadros y espejos), en
+	# mapa.PANELES_TIENDA
+	"tienda-restaurante": {"colocados": {
+		"abajo": [
+			["comedorbanco", 3.75], ["comedorbanco", 11.0], ["comedorjardinera", 19.5], ["comedorbotellero", 23.7],
+			["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25], ["comedorbanco", 41.5],
+			["comedorbarra", 26.0, "libre", 3.375],
+			["comedortaburete", 23.0, "libre", 4.4375], ["comedortaburete", 24.5, "libre", 4.4375], ["comedortaburete", 26.0, "libre", 4.4375],
+			["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],
+			["comedormesa4", 3.625, "libre", 4.875], ["comedormesa2", 8.375, "libre", 5.0], ["comedormesa4", 13.125, "libre", 4.875],
+			["comedormesa2", 17.875, "libre", 5.0], ["comedormesa2", 32.625, "libre", 5.0], ["comedormesa4", 37.375, "libre", 4.875],
+			["comedormesa2rota", 42.25, "libre", 5.0],
+			["comedormesa2", 2.625, "libre", 10.0], ["comedormesa4", 7.375, "libre", 9.875], ["comedormesa2rota", 12.25, "libre", 10.0],
+			["comedormesa4", 17.125, "libre", 9.875], ["comedoratril", 26.0, "libre", 10.625], ["comedormesa4", 30.125, "libre", 9.875],
+			["comedormesa2", 34.875, "libre", 10.0], ["comedormesa4", 39.625, "libre", 9.875]],
+		"arriba": [
+			["comedorbanco", 3.75], ["comedorjardinera", 10.5], ["comedoraparador", 17.0], ["comedorbotellero", 29.5],
+			["comedorbotellero", 33.0, "arriba", "espejo"], ["comedorbanco", 40.5],
+			["comedoratril", 26.0, "libre", 1.625],
+			["comedorbarradentro", 26.0, "libre", 9.5],
+			["comedortaburete", 23.0, "libre", 8.4375], ["comedortaburete", 24.5, "libre", 8.4375], ["comedortaburete", 26.0, "libre", 8.4375],
+			["comedortaburete", 27.5, "libre", 8.4375], ["comedortaburete", 29.0, "libre", 8.4375],
+			["comedormesa2", 2.625, "libre", 4.75], ["comedormesa4", 7.375, "libre", 4.625], ["comedormesa2", 12.125, "libre", 4.75],
+			["comedormesa4", 16.875, "libre", 4.625], ["comedormesa4", 28.875, "libre", 4.625], ["comedormesa2rota", 33.75, "libre", 4.75],
+			["comedormesa4", 38.625, "libre", 4.625], ["comedormesa2", 43.375, "libre", 4.75],
+			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 8.375, "libre", 9.375], ["comedormesa2", 12.125, "libre", 9.375],
+			["comedormesa2rota", 19.25, "libre", 9.375], ["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
 	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
 	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8) ni la del aseo; se cambiarán por los de GPT
 	"cocina-restaurante": {
