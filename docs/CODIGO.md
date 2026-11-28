@@ -1331,8 +1331,10 @@ en una línea.
   antes queda como `restaurante-antiguo`, porque lo usa Seguridad corporativa en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no
   cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
   "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
-  muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). Las puertas de la cocina y
-  de la cámara al comedor, metálicas (`mapa.poner_hojas`). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
+  muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). La puerta de la cocina al
+  comedor, metálica (`mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
+  puerta metálica en el tabique entre las dos (filas 9 y 10 de dentro; en la inversa, el fogón de esa pared de la cocina, más abajo, y
+  las estanterías de la cámara, como en la normal). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
   contra la pared del fondo; el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
   El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón

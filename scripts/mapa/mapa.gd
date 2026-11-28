@@ -855,9 +855,9 @@ func poner_muros() -> void:
 const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
-}, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper
-	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
-	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
+}, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper; como su puerta ya no da al comedor
+	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],   # (sino a la cocina), en la inversa, igual que en la normal
+	"arriba": [["mueble-camaraevaporador", 10.0, "alto"]],
 }, "restaurante": {   # (28 nov, el dueño) el comedor: los apliques, el cuadro (torcido a propósito) y el espejo de GPT
 	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
 	"abajo": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
@@ -1259,6 +1259,10 @@ func poner_hojas() -> void:
 				hoja.metalizada = true
 			# (24 nov, el dueño) y la del taller a la sala de venta, la misma que la del almacén
 			elif ("almacen" in usos_f or "taller" in usos_f or "rebotica" in usos_f or "camara" in usos_f or "taquillas" in usos_f or "cocina" in usos_f) and "tienda" in usos_f:
+				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
+				hoja.metalizada = true
+			# (28 nov, el dueño) y la de la cocina a la cámara del restaurante, que ya no da al comedor: la misma
+			elif "camara" in usos_f and "cocina" in usos_f:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más

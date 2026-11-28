@@ -802,13 +802,13 @@ const SALAS := {
 	}},
 	# el restaurante (28 nov, el dueño: rehecho como el supermercado, Tienda.PLANOS). El comedor (46 × 13), con sus muebles de GPT (28 nov;
 	# antes, mesas, bancos, neveras de bebidas y cajas: está en git). Todo con 48 o más de pasillo (Johnny pasa por 36) y las puertas libres.
-	# En la normal (la entrada abajo, de la casilla 21 a la 25; las puertas de la cocina y de la cámara, arriba, 15-17 y 35-37): contra la
-	# pared del fondo, entre las dos puertas, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
+	# En la normal (la entrada abajo, de la casilla 21 a la 25; la puerta de la cocina, arriba, 15-17; la de la cámara, que estaba
+	# en la 35-37, ya no da al comedor sino a la cocina, 28 nov): contra la pared del fondo, entre la puerta de la cocina y el aparador, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
 	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75), y a los lados, la jardinera y el aparador (los bancos corridos,
 	# quitados el 28 nov: el dueño no les veía sentido). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
 	# y 11: el dibujo de una no tapa la de detrás; a la derecha, las dos de arriba encima de las dos de la derecha de abajo, alineadas), y
 	# el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
-	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) entre las dos puertas, ahora abajo; los botelleros,
+	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) en medio de la pared de abajo; los botelleros,
 	# la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
 	# filas (pie en la 5,75 y 10,375), sin nada delante de las puertas. Lo colgado en la pared de arriba (apliques, cuadros y espejos), en
 	# mapa.PANELES_TIENDA
@@ -835,21 +835,25 @@ const SALAS := {
 			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 8.375, "libre", 9.375], ["comedormesa2", 12.125, "libre", 9.375],
 			["comedormesa2rota", 19.25, "libre", 9.375], ["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
 	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
-	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8) ni la del aseo; se cambiarán por los de GPT
+	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8), la del aseo ni la de la cámara (28 nov,
+	# en la pared de la derecha: en la normal, en las filas 9 y 10; en la inversa, en la 3 y 4, así que ahí el fogón de esa pared va más
+	# abajo); se cambiarán por los de GPT
 	"cocina-restaurante": {
 		"colocados": {
 			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5],
 				["industrialstove", 5.0, "derecha"]],
 			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0],
-				["industrialstove", 5.0, "derecha"]],
+				["industrialstove", 7.5, "derecha"]],
 		},
 	},
 	# su cámara (20 × 12, en el sitio del taller), igual que la del supermercado (camara-supermercado: mismas casillas y muebles; el aparato
 	# del frío, en mapa.PANELES_TIENDA), y su aseo, el mismo que el del súper (bano-supermercado)
+	# (28 nov, el dueño: a la cámara se entra desde la cocina, por la pared de la izquierda, Tienda.PLANOS) en la inversa, ya sin puerta
+	# arriba, las estanterías van igual que en la normal
 	"camara-restaurante": {"colocados": {
 		"abajo": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
 			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]],
-		"arriba": [["camarabalda1", 2.56], ["camarabalda2", 6.44], ["camarabalda3", 14.98], ["camarabalda4", 18.16],
+		"arriba": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
 			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]]}},
 	"bano-restaurante": {"colocados": {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],

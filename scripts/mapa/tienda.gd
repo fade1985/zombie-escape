@@ -335,7 +335,8 @@ const PLANOS := {
 	],
 	# el restaurante (28 nov, el dueño: rehecho como el supermercado, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella; el fuego empieza delante de sus fogones y freidoras)
-	# y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del taller); abajo, el comedor (46 × 13)
+	# y la cámara frigorífica (20 × 12, en el sitio del taller); abajo, el comedor (46 × 13). (28 nov, el dueño) a la cámara se entra
+	# desde la cocina (su puerta, en el tabique entre las dos, en las filas 9 y 10 de dentro) y no desde el comedor
 	"restaurante": [
 		"##################################################",
 		"##################################################",
@@ -347,11 +348,11 @@ const PLANOS := {
 		"##BBBBBBB OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
 		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"#################  ##################  ###########",   # no-tr
+		"#################  ###############################",   # no-tr
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
