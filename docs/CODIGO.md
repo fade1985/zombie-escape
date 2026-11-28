@@ -1273,11 +1273,14 @@ en una línea.
   nueva, 28 nov, el dueño, de GPT con la vieja de referencia para la forma: el mostrador blanco de la góndola con su vitrina rota de walkmans,
   discmans, móviles y auriculares; `electrocaja`, desde el cliente, con la registradora y el monitor de espaldas, en la normal, y
   `electrocajadentro`, desde dentro, en la inversa; de `caja-electronica-gpt.webp` y `-dentro-`, 192 de ancho como la vieja), con el mismo hueco, 5 casillas, entre la pared, las
-  parejas, la caja y la otra pared, y centradas también de arriba abajo en lo que se ve del suelo. **El agua, quitada de momento** (28 nov, el
-  dueño, para ver los muebles antes de rehacer el peligro): `Tienda.SIN_AGUA` (["electronica"]) hace que no se inunde (`del_plano`) ni lleve el
-  peligro del agua (`Peligros.de_tienda`); sin él, la sala de venta queda a oscuras, porque sus luces eran las de la corriente del agua.
-  `--laberinto` entonces solo saca la foto entera, sin penumbra; para volver a poner el agua, se saca "electronica" de `SIN_AGUA`. El pasillo
-  seco que llega a la puerta de la sala de juegos, en sus casillas, 35-36 (28 nov: iba en la 36-37, una desplazado). Antes (27-28 nov, en git)
+  parejas, la caja y la otra pared, y centradas también de arriba abajo en lo que se ve del suelo. **El agua, con el laberinto nuevo** (28 nov, el
+  dueño): el camino seco largo alrededor de la fila del centro (`Tienda.LABERINTOS`): en la normal, de la entrada (debajo de la caja) a la
+  izquierda por debajo de la fila, arriba por su punta izquierda y a la derecha por encima hasta la puerta de la sala de juegos (casillas 35-36);
+  en la inversa, lo mismo dado la vuelta. Los huecos entre las parejas y la caja son agua: sin atajos. `Tienda.SIN_AGUA` (vacía) quita el agua
+  de las tiendas que se pongan en ella (sin inundar, `del_plano`, ni el peligro, `Peligros.de_tienda`; la sala de venta queda a oscuras, porque
+  sus luces son las de la corriente); estuvo con "electronica" mientras se rehacían sus muebles, y así `--laberinto` solo saca la foto.
+  `--laberinto` mira que el camino seco llegue a la sala de juegos y no al almacén, que no haya muebles en él y el calambrazo (Johnny, en el
+  pasillo seco junto al hueco entre la caja y la pareja de la derecha, pisa el agua dos casillas hacia el hueco). Antes (27-28 nov, en git)
   iba en dos zonas, música y electrónica, con filas de muebles bajos haciendo de paredes del laberinto; sus sprites siguen (`musica*`,
   `retro*`), menos las estanterías de vinilos, la de consolas y la mesa de consolas, borradas por copiar una portada de disco y consolas de
   verdad (las imágenes enteras de GPT se quedan en `assets/sources/`, que no entra en el juego). El cuadro eléctrico, siempre en la pared de

@@ -1069,7 +1069,9 @@ func probar_laberinto() -> void:
 		# el agua echa para atrás: Johnny en seco y, de golpe, dentro del agua (también esquivando)
 		var pel: Dictionary = sitio.peligros.filter(func(x): return x.tipo == "agua")[0]
 		for esquivando in [false, true]:
-			var seco_k := Vector2i(venta.c0 + 6, venta.f0 + (3 if lado == "abajo" else 8))
+			# (28 nov: con el laberinto nuevo) en el pasillo seco junto al hueco entre la caja y la pareja de la derecha, que es agua: dos
+			# casillas hacia el hueco (abajo en la normal, arriba en la inversa)
+			var seco_k := Vector2i(venta.c0 + 28, venta.f0 + (3 if lado == "abajo" else 8))
 			johnny.global_position = Peligros.centro(seco_k)
 			johnny.invulnerable = 0.0
 			await get_tree().physics_frame
@@ -1077,7 +1079,7 @@ func probar_laberinto() -> void:
 			var antes: int = johnny.vida
 			if esquivando:
 				johnny.esquiva_t = 0.16
-			johnny.global_position = Peligros.centro(seco_k + Vector2i(-2, 0))   # (dos casillas a la izquierda: agua)
+			johnny.global_position = Peligros.centro(seco_k + Vector2i(0, 2 if lado == "abajo" else -2))   # (dos casillas hacia el hueco: agua)
 			await get_tree().physics_frame
 			await get_tree().physics_frame
 			print("Laberinto (puerta %s): pisa el agua%s: vuelve al seco %s, le quita %d de vida (esperado: true, %d)" % [lado,

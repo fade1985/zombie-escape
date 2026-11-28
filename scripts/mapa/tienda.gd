@@ -510,25 +510,27 @@ const PLANOS := {
 # seco, uno solo y sin atajos (el agua te echa para atrás, agua.gd), hasta la sala de juegos (donde está el cuadro que corta la
 # luz). Un dibujo por versión, tal como se ve en la pantalla ("abajo": la puerta de la calle abajo; "arriba": la inversa), con una letra por casilla de la sala:
 #   ~  agua         .  seco         C  agua, y ahí cae el cable pelado desde la pared de arriba
-# Las 3 últimas filas no se ven (las tapa la cara de la pared de abajo): ahí, agua menos el paso de la entrada (en la normal) o el de
-# la puerta de la sala de juegos (en la inversa). La inversa no es la normal volteada: así el camino no cae en lo que no se ve ni
-# debajo de los muebles de la pared de arriba. Entre los pasillos, filas de muebles bajos (Catalogo, "tienda-electronica")
-# (28 nov, el dueño) las tiendas con el agua quitada de momento (sin su laberinto ni su charco con corriente: Peligros.de_tienda),
-# para ver bien sus muebles mientras se rehacen; se vuelve a poner sacándolas de aquí
-const SIN_AGUA := ["electronica"]
+# (28 nov, el dueño) rehecho con los muebles de ahora: el camino largo alrededor de la fila del centro (góndolas y caja, Catalogo,
+# "tienda-electronica"). En la normal, de la entrada (debajo de la caja) a la izquierda por debajo de la fila, arriba por su punta
+# izquierda y a la derecha por encima hasta la puerta de la sala de juegos; en la inversa, lo mismo dado la vuelta (de la entrada de
+# arriba a la izquierda por encima, abajo por la punta y a la derecha por debajo). Los huecos entre las parejas y la caja, agua: sin atajos.
+# Las 3 últimas filas, que tapa la cara de la pared de abajo, agua menos el paso de la entrada (normal) o de la sala de juegos (inversa)
+# Las tiendas con el agua quitada (sin su laberinto ni su charco con corriente: Peligros.de_tienda); se quitó a la electrónica del 28 nov
+# mientras se rehacían sus muebles, y se vuelve a quitar poniéndola aquí
+const SIN_AGUA: Array = []
 const LABERINTOS := {
 	"electronica": {
 		"abajo": [
 			"~~~C~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",
-			"~~~~~.........................~~~~~........~~~",
-			"~~~~~.........................~~~~~........~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~...................~~~~...............~~~",
-			"~~~~~...................~~~~...............~~~",
-			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",
+			"~~~..................................~~~~~~~~~",
+			"~~~..................................~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~.....................~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~.....................~~~~~~~~~~~~~~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
@@ -537,13 +539,13 @@ const LABERINTOS := {
 			"~~~C~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~~~",
-			"~~~~~...................~~~~...............~~~",
-			"~~~~~...................~~~~...............~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~..~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~~~..~~~",
-			"~~~~~.........................~~~~~........~~~",
-			"~~~~~.........................~~~~~........~~~",
+			"~~~.....................~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~.....................~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+			"~~~..................................~~~~~~~~~",
+			"~~~..................................~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",
 			"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~~~~",

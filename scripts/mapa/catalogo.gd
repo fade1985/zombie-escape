@@ -740,7 +740,7 @@ const SALAS := {
 	# cuatro góndolas bajas en dos parejas pegadas (walkmans y discmans a la izquierda, ordenadores y móviles a la derecha) y la caja en
 	# medio (la nueva, 28 nov), con el mismo hueco, 5 casillas, entre la pared, las parejas, la caja y
 	# la otra pared; centradas también de arriba abajo en lo que se ve del suelo (el pie en la fila 7,7 en la normal y 6,7 en la inversa, que
-	# abajo la tapa la pared; los números, el centro de su hueco). El agua, quitada de momento (Tienda.SIN_AGUA). Antes, en dos zonas (música y electrónica) con filas de
+	# abajo la tapa la pared; los números, el centro de su hueco). El agua, quitada el 28 nov mientras se rehacían y vuelta a poner con el laberinto nuevo (Tienda.LABERINTOS). Antes, en dos zonas (música y electrónica) con filas de
 	# muebles bajos de paredes del laberinto: está en git
 	"tienda-electronica": {"colocados": {
 		"abajo": [["telespared1", 18.766], ["telespared2", 22.141], ["telespared3", 25.516], ["telespared4", 29.141], ["telespared5", 33.0],
