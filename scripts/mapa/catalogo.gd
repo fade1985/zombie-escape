@@ -804,29 +804,27 @@ const SALAS := {
 	# antes, mesas, bancos, neveras de bebidas y cajas: está en git). Todo con 48 o más de pasillo (Johnny pasa por 36) y las puertas libres.
 	# En la normal (la entrada abajo, de la casilla 21 a la 25; las puertas de la cocina y de la cámara, arriba, 15-17 y 35-37): contra la
 	# pared del fondo, entre las dos puertas, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
-	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75); a los lados, la jardinera y el aparador, y en las esquinas, los
-	# bancos. Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6 y 11: el dibujo de una no tapa la de
-	# detrás), y el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
+	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75), y a los lados, la jardinera y el aparador (los bancos corridos,
+	# quitados el 28 nov: el dueño no les veía sentido). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
+	# y 11: el dibujo de una no tapa la de detrás; a la derecha, las dos de arriba encima de las dos de la derecha de abajo, alineadas), y
+	# el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
 	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) entre las dos puertas, ahora abajo; los botelleros,
-	# los bancos, la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
+	# la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
 	# filas (pie en la 5,75 y 10,375), sin nada delante de las puertas. Lo colgado en la pared de arriba (apliques, cuadros y espejos), en
 	# mapa.PANELES_TIENDA
 	"tienda-restaurante": {"colocados": {
 		"abajo": [
-			["comedorbanco", 3.75], ["comedorbanco", 11.0], ["comedorjardinera", 19.5], ["comedorbotellero", 23.7],
-			["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25], ["comedorbanco", 41.5],
+			["comedorjardinera", 19.5], ["comedorbotellero", 23.7], ["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25],
 			["comedorbarra", 26.0, "libre", 3.375],
 			["comedortaburete", 23.0, "libre", 4.4375], ["comedortaburete", 24.5, "libre", 4.4375], ["comedortaburete", 26.0, "libre", 4.4375],
 			["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],
 			["comedormesa4", 3.625, "libre", 4.875], ["comedormesa2", 8.375, "libre", 5.0], ["comedormesa4", 13.125, "libre", 4.875],
-			["comedormesa2", 17.875, "libre", 5.0], ["comedormesa2", 32.625, "libre", 5.0], ["comedormesa4", 37.375, "libre", 4.875],
-			["comedormesa2rota", 42.25, "libre", 5.0],
+			["comedormesa2", 17.875, "libre", 5.0], ["comedormesa2", 34.875, "libre", 5.0], ["comedormesa4", 39.625, "libre", 4.875],
 			["comedormesa2", 2.625, "libre", 10.0], ["comedormesa4", 7.375, "libre", 9.875], ["comedormesa2rota", 12.25, "libre", 10.0],
 			["comedormesa4", 17.125, "libre", 9.875], ["comedoratril", 26.0, "libre", 10.625], ["comedormesa4", 30.125, "libre", 9.875],
 			["comedormesa2", 34.875, "libre", 10.0], ["comedormesa4", 39.625, "libre", 9.875]],
 		"arriba": [
-			["comedorbanco", 3.75], ["comedorjardinera", 10.5], ["comedoraparador", 17.0], ["comedorbotellero", 29.5],
-			["comedorbotellero", 33.0, "arriba", "espejo"], ["comedorbanco", 40.5],
+			["comedorjardinera", 10.5], ["comedoraparador", 17.0], ["comedorbotellero", 29.5], ["comedorbotellero", 33.0, "arriba", "espejo"],
 			["comedoratril", 26.0, "libre", 1.625],
 			["comedorbarradentro", 26.0, "libre", 9.5],
 			["comedortaburete", 23.0, "libre", 8.4375], ["comedortaburete", 24.5, "libre", 8.4375], ["comedortaburete", 26.0, "libre", 8.4375],

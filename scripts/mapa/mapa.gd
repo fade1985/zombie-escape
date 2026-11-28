@@ -859,7 +859,7 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
 }, "restaurante": {   # (28 nov, el dueño) el comedor: los apliques, el cuadro (torcido a propósito) y el espejo de GPT
-	# (tools/muebles_restaurante_gpt.py), arriba, encima de los bancos, la jardinera y el aparador y entre los dos botelleros
+	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
 	"abajo": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
 		["mueble-comedorespejo", 11.0, "alto"], ["mueble-comedoraplique", 19.5, "alto"], ["mueble-comedorespejo", 26.0, "alto"],
 		["mueble-comedorcuadro", 32.25, "alto"], ["mueble-comedoraplique", 39.5, "alto"], ["mueble-comedorespejo", 41.5, "alto"],

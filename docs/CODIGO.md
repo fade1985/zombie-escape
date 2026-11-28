@@ -1349,11 +1349,11 @@ en una línea.
   Los muebles del comedor (28 nov, el dueño; de GPT, con el estilo de su foto: madera clara, cuero coñac y verde salvia): 14 imágenes
   (`assets/sources/centro/restaurante-<nombre>-gpt.webp`) que `py tools/muebles_restaurante_gpt.py` reduce mezclando colores y pixela como
   los de la ropa (cada píxel, 2 × 2): `comedormesa2` (la mesa para dos con sus sillas), `comedormesa2rota` (la misma, volcada), `comedormesa4`
-  (con mantel y cuatro sillas de madera iguales a las de la de dos: las de mimbre verdes, cambiadas el 28 nov), `comedorbanco`, `comedorbarra` y `comedorbarradentro` (desde el cliente y desde el camarero, como
+  (con mantel y cuatro sillas de madera iguales a las de la de dos: las de mimbre verdes, cambiadas el 28 nov), `comedorbarra` y `comedorbarradentro` (desde el cliente y desde el camarero, como
   las cajas del súper), `comedorbotellero`, `comedortaburete`, `comedorjardinera`, `comedoratril` y `comedoraparador`; las mesas chocan solo
   por la mesa y la silla de delante. Colocados a mano (`Catalogo.SALAS` "tienda-restaurante"): en la normal, la barra con cinco taburetes
-  entre las dos puertas, delante de los dos botelleros (con paso por detrás), la jardinera, el aparador y los bancos contra la pared del
-  fondo, dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
+  entre las dos puertas, delante de los dos botelleros (con paso por detrás), la jardinera y el aparador contra la pared del
+  fondo (el banco corrido, `comedorbanco`, sigue en el catálogo pero no se pone: al dueño no le veía sentido), dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
   puertas, y lo de pared arriba, a los lados de la entrada. El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
   de arriba (`mapa.PANELES_TIENDA` "restaurante", con "alto"). La barra, los botelleros, el aparador y el atril se abren (`MUEBLES_CON_PIEZA`).
   Prueba: `--tiendas-fijas --tipo restaurante` y `--rodear-muebles --tipo restaurante`. (La palmera no llegó: de momento no hay.)
