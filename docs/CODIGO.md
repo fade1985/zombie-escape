@@ -1266,13 +1266,16 @@ en una línea.
   de madera tirado), a la izquierda, de la casilla 5 (el cable, en la 3, con su pared libre) a la puerta del almacén en la normal (21 unidades
   de hueco) y a la entrada en la inversa (95,7); y dos más (`hifi-pared-b-gpt.webp`, `hifipared3`, radiocasetes, auriculares y cintas, y
   `hifipared4`, la cadena y los altavoces): en la normal, a la derecha de la puerta de la sala de juegos (casillas 37 a 46, 11,3 de hueco), y en
-  la inversa, con los otros dos, de la 5 a la entrada (los cuatro, 6,6). El pasillo seco que llega a la puerta de la sala de juegos, en sus
-  casillas, 35-36 (28 nov: iba en la 36-37, una desplazado). Antes (27-28 nov, en git) iba en dos zonas, música y electrónica, con filas de
-  muebles bajos haciendo de paredes del laberinto; sus sprites siguen (`musica*`, `retro*`), menos las estanterías de vinilos, la de consolas y
-  la mesa de consolas, borradas por copiar una portada de disco y consolas de verdad (las imágenes enteras de GPT se quedan en
-  `assets/sources/`, que no entra en el juego). El cuadro eléctrico, siempre en la pared de arriba de la sala de juegos (`Peligros.agua`, usos
-  ["taquillas"]): en la normal, en el paso de en medio; en la inversa, donde estaba el primer puesto de esa pared, que se quita. Prueba:
-  `--laberinto`
+  la inversa, con los otros dos, de la 5 a la entrada (los cuatro, 6,6). En el centro, las cuatro góndolas bajas (28 nov, el dueño, desde tres
+  fotos suyas; una por imagen, `gondola-walkman-gpt`, `-discman-`, `-pcs-` y `-moviles-`, del tamaño de las del súper, 160 × 74):
+  `gondolawalkman`, `gondoladiscman` y `gondolamoviles` en la franja de agua de la izquierda entre los pasillos (casillas 7 a 28, 1,5 de hueco)
+  y `gondolapcs` en la de la derecha (30 a 41), con el pie justo encima del pasillo de abajo para no tapar el de arriba. El pasillo seco que
+  llega a la puerta de la sala de juegos, en sus casillas, 35-36 (28 nov: iba en la 36-37, una desplazado). Antes (27-28 nov, en git) iba en dos
+  zonas, música y electrónica, con filas de muebles bajos haciendo de paredes del laberinto; sus sprites siguen (`musica*`, `retro*`), menos las
+  estanterías de vinilos, la de consolas y la mesa de consolas, borradas por copiar una portada de disco y consolas de verdad (las imágenes
+  enteras de GPT se quedan en `assets/sources/`, que no entra en el juego). El cuadro eléctrico, siempre en la pared de arriba de la sala de
+  juegos (`Peligros.agua`, usos ["taquillas"]): en la normal, en el paso de en medio; en la inversa, donde estaba el primer puesto de esa pared,
+  que se quita. Prueba: `--laberinto`
   (`captura-laberinto-<lado>.png`, `-cerca` y `-cuadro`).
   El resto de la sala de venta (26 nov, el dueño; de GPT desde fotos suyas, misma herramienta y con el doble de detalle): los mostradores de
   carnicería, charcutería y pescadería vistos desde el cliente y desde dentro (`supercarne`, `supercharcu`, `superpescado` y sus `…dentro`; 208
