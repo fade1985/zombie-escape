@@ -784,45 +784,29 @@ const SALAS := {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
 		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
 	}},
-	# M77: el restaurante fijo (Tienda.PLANOS). Con la puerta abajo: neveras y una caja al fondo del trozo que llega hasta
-	# atrás, bancos y neveras delante de la cocina y de la cámara, bancos en los lados y dos filas de tres mesas a cada
-	# lado del pasillo de la entrada. Volteado, las neveras y las cajas, en la pared de la entrada
-	"tienda-restaurante": {
-		"colocados": {
-			"abajo": [
-				["drinkfridge", 22.5], ["drinkfridge", 24.5], ["checkout", 27.25],
-				["bench", 4.0, "libre", 10.5625], ["bench", 9.0, "libre", 10.5625], ["drinkfridge", 18.0, "libre", 10.75],
-				["drinkfridge", 31.5, "libre", 10.75], ["bench", 38.0, "libre", 10.5625],
-				["bench", 15.0, "izquierda"], ["bench", 20.0, "izquierda"], ["bench", 15.0, "derecha"], ["bench", 20.0, "derecha"],
-				["diningtable", 4.5, "libre", 14.5], ["diningtable", 8.75, "libre", 14.5], ["diningtable", 13.0, "libre", 14.5], ["diningtable", 25.5, "libre", 14.5], ["diningtable", 29.75, "libre", 14.5], ["diningtable", 34.0, "libre", 14.5],
-				["diningtable", 4.5, "libre", 20.0], ["diningtable", 8.75, "libre", 20.0], ["diningtable", 13.0, "libre", 20.0], ["diningtable", 25.5, "libre", 20.0], ["diningtable", 29.75, "libre", 20.0], ["diningtable", 34.0, "libre", 20.0],
-			],
-			"arriba": [
-				["drinkfridge", 1.5], ["drinkfridge", 3.5], ["checkout", 14.0], ["checkout", 25.0], ["drinkfridge", 36.5],
-				["drinkfridge", 38.5],
-				["bench", 6.5, "izquierda"], ["bench", 6.5, "derecha"], ["diningtable", 25.0, "libre", 21.0],
-				["diningtable", 4.5, "libre", 5.0], ["diningtable", 8.75, "libre", 5.0], ["diningtable", 13.0, "libre", 5.0], ["diningtable", 25.5, "libre", 5.0], ["diningtable", 29.75, "libre", 5.0], ["diningtable", 34.0, "libre", 5.0],
-				["diningtable", 4.5, "libre", 10.5], ["diningtable", 8.75, "libre", 10.5], ["diningtable", 13.0, "libre", 10.5], ["diningtable", 25.5, "libre", 10.5], ["diningtable", 29.75, "libre", 10.5], ["diningtable", 34.0, "libre", 10.5],
-			],
-		},
-	},
-	# la cocina (sus fogones y freidoras son los focos del fuego: Peligros.fuego), la cámara y el aseo de empleados (M81)
-	# del restaurante fijo (M77)
+	# el restaurante (28 nov, el dueño: rehecho como el supermercado, Tienda.PLANOS). El comedor, sin muebles de momento: se irán poniendo
+	# los de GPT (antes, mesas, bancos, neveras de bebidas y cajas: está en git)
+	"tienda-restaurante": {"colocados": {"abajo": [], "arriba": []}},
+	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
+	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8) ni la del aseo; se cambiarán por los de GPT
 	"cocina-restaurante": {
 		"colocados": {
-			"abajo": [["industrialstove", 1.75], ["fryer", 4.5], ["steeltable", 7.0], ["industrialstove", 10.25],
-				["industrialstove", 4.5, "derecha"]],
-			"arriba": [["industrialstove", 1.75], ["fryer", 3.6], ["steeltable", 8.5], ["fryer", 10.75],
+			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5],
+				["industrialstove", 5.0, "derecha"]],
+			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0],
 				["industrialstove", 5.0, "derecha"]],
 		},
 	},
+	# su cámara (20 × 12, en el sitio del taller), igual que la del supermercado (camara-supermercado: mismas casillas y muebles; el aparato
+	# del frío, en mapa.PANELES_TIENDA), y su aseo, el mismo que el del súper (bano-supermercado)
 	"camara-restaurante": {"colocados": {
-		"abajo": [["freezershelf", 1.5], ["freezershelf", 4.75], ["freezershelf", 8.0], ["pallet", 4.5, "derecha"]],
-		"arriba": [["freezershelf", 1.75], ["freezershelf", 8.0], ["pallet", 4.75, "abajo"], ["pallet", 5.0, "derecha"]],
-	}},
+		"abajo": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
+			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]],
+		"arriba": [["camarabalda1", 2.56], ["camarabalda2", 6.44], ["camarabalda3", 14.98], ["camarabalda4", 18.16],
+			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]]}},
 	"bano-restaurante": {"colocados": {
-		"abajo": [["staffsink", 2.5, "izquierda"], ["stafftoilet", 6.0, "izquierda"]],
-		"arriba": [["staffsink", 2.5, "izquierda"], ["stafftoilet", 6.0, "izquierda"]],
+		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
+		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
 	}},
 	# La tienda de ropa (Tienda.PLANOS), la sala de venta (18 nov, el dueño; 46 × 17): los muebles de GPT de los años 90 (a escala 1),
 	# todos "libre". Los de pared, pegados a la pared de arriba (normal: solo a la izquierda, con la base en la fila 4, sin tapar la

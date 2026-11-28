@@ -1199,7 +1199,7 @@ en una línea.
   dueño la dio por terminada), llevó `"despejadas"`. En la inversa, la salida vista desde dentro es la puerta automática de la fachada
   (`puerta.gd es_super`, como en la farmacia); en la normal, la misma vista desde arriba en el muro de abajo, que se abre igual (`es_super_abajo`,
   `py tools/puerta_abajo_super.py`). Prueba: `--tiendas-fijas --tipo supermercado` y `--rodear-muebles --tipo supermercado`.
-- **La electrónica, rehecha por dentro** (26 nov, el dueño; en marcha): con la misma distribución y tamaño que el supermercado (50 × 30):
+- **La electrónica, rehecha por dentro** (26 a 28 nov, el dueño; terminada): con la misma distribución y tamaño que el supermercado (50 × 30):
   arriba, el aseo (7 × 12), el almacén (17 × 12) y las taquillas (20 × 12, en el sitio del taller, con su puerta en medio); abajo, la sala de
   venta (46 × 13), con el charco con corriente (`~` en el plano, `Peligros.agua`) a la izquierda, del mismo tamaño que antes (31 casillas).
   El cuadro eléctrico sigue saliendo en la pared de arriba del almacén o de las taquillas. El plano de antes queda como `electronica-antigua`,
@@ -1325,6 +1325,16 @@ en una línea.
   El almacén (26 nov, el dueño): los muebles del de la ropa redibujados por GPT con comida, en una sola imagen (`almacen-supermercado-gpt.webp`)
   recortada en diez (`estante-super1` a `4`, `bultos-super1` a `5`, `carretilla-super`): `superestante1..4` (84 × 132: latas y botes, pasta y
   arroz, bebidas y saqueada), `superbultos1..5` (64 de ancho) y `supercarretilla` (46), en los mismos sitios. Las estanterías y las cajas sueltan piezas.
+- **El restaurante, rehecho por dentro** (28 nov, el dueño; en marcha): con la misma distribución y tamaño que el supermercado (50 × 30):
+  arriba, el aseo (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella, y sigue el fuego delante de sus fogones y
+  freidoras, `Peligros.FUEGO`) y la cámara frigorífica (20 × 12, en el sitio del taller, con su frío); abajo, el comedor (46 × 13). El plano de
+  antes queda como `restaurante-antiguo`, porque lo usa Seguridad corporativa en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no
+  cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
+  "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
+  muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). Las puertas de la cocina y
+  de la cámara al comedor, metálicas (`mapa.poner_hojas`). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
+  contra la pared del fondo; el comedor, sin muebles. Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
+  `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

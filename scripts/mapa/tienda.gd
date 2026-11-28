@@ -46,8 +46,13 @@ const TIPOS := {
 		# (27 nov, el dueño) y la sala de venta, con el mismo suelo y pared que la de juegos. (28 nov, el dueño: terminada) ya no va
 		# "despejadas": restos, sangre y suciedad por el suelo y cosas en las paredes
 		"destrozada": ["bano", "almacen", "taquillas", "tienda"]},
-	"restaurante": {"nombre": "Restaurante", "neon": "BURGER", "salas": ["cocina", "camara", "bano"],   # [traducir]
-		"color": Color("#ff4f5e")},
+	"restaurante": {"nombre": "Restaurante", "neon": "BURGER", "salas": ["cocina", "camara"],   # [traducir]
+		"color": Color("#ff4f5e"),
+		# (28 nov, el dueño) rehecho como el supermercado: su aseo, igual que el de la ropa, la cocina en el sitio del almacén y la cámara
+		# en el del taller, igual que la del súper (su suelo, pared y muebles), destrozados. Mientras se rehace, sin nada por el suelo ni
+		# en las paredes del comedor y de la cocina ("despejadas", mapa.despejada)
+		"destrozada": ["bano", "camara"],
+		"despejadas": {"suelo": ["tienda", "cocina"], "pared": ["tienda", "cocina"]}},
 	# (18 nov, el dueño: la primera que se rehace por dentro. "sube": su pared, de 4 casillas en vez de 3, y sus puertas de
 	# dentro, más altas: con la de siempre, la dependienta, de 112 px, era más alta que las puertas; Planta.generar, mapa.gd.
 	# "destrozada": las salas que ya están rehechas (el aseo, los probadores, el almacén y, desde el 19 nov, la sala de venta, "tienda") con
@@ -84,7 +89,7 @@ const TIPOS := {
 		"presta": {"tipo": "ferreteria", "plano": "ferreteria-antigua", "usos": {"estudio": "taller"}}},
 	"seguridad": {"nombre": "Seguridad corporativa", "neon": "SEGURIDAD", "salas": ["camaras", "armero", "bano"],   # [traducir]
 		"color": Color("#c9ffd8"), "edificio": "torre",
-		"presta": {"tipo": "restaurante", "usos": {"camaras": "cocina", "armero": "camara"}}},
+		"presta": {"tipo": "restaurante", "plano": "restaurante-antiguo", "usos": {"camaras": "cocina", "armero": "camara"}}},
 	"direccion": {"nombre": "Dirección", "neon": "DIRECCION", "salas": ["despacho", "juntas", "bano"],   # [traducir]
 		"color": Color("#fff3b0"), "edificio": "torre", "desde": 3,
 		"presta": {"tipo": "ropa", "plano": "ropa-antigua", "usos": {"despacho": "almacen", "juntas": "probadores"}}},
@@ -328,9 +333,44 @@ const PLANOS := {
 		"###################EE###################",
 		"###################EE###################",
 	],
-	# el restaurante: a la izquierda, el aseo de empleados y la cocina (el aseo se abre a ella; el fuego empieza delante
-	# de sus fogones y freidoras); a la derecha, la cámara; entre las dos, un trozo de comedor hasta el fondo
+	# el restaurante (28 nov, el dueño: rehecho como el supermercado, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
+	# (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella; el fuego empieza delante de sus fogones y freidoras)
+	# y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del taller); abajo, el comedor (46 × 13)
 	"restaurante": [
+		"##################################################",
+		"##################################################",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
+		"#################  ##################  ###########",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# el restaurante de antes (M77, hasta el 28 nov): a la izquierda, el aseo de empleados y la cocina (el aseo se abre a ella); a la
+	# derecha, la cámara; entre las dos, un trozo de comedor hasta el fondo. Ahora solo lo usa Seguridad corporativa (TIPOS "presta")
+	"restaurante-antiguo": [
 		"############################################",
 		"############################################",
 		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",

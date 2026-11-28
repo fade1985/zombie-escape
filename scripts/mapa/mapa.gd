@@ -110,6 +110,9 @@ const ESTILO_TIENDA := {
 	"tienda-supermercado": [["venta-supermercado-d1"], "venta-supermercado-d1", "venta"],
 	# y su cámara frigorífica (resina gris oscuro y paneles aislantes blancos con rodapié de acero, con escarcha y hielo), igual
 	"camara-supermercado": [["camara-supermercado-d1"], "camara-supermercado-d1", "camara"],
+	# (28 nov, el dueño) el aseo del restaurante, igual que los demás, y su cámara, igual que la del súper
+	"bano-restaurante": [["vestuario"], "vestuario", "bano-b"],
+	"camara-restaurante": [["camara-supermercado-d1"], "camara-supermercado-d1", "camara"],
 	# y su sala de venta (porcelánico gris y pared blanca con franja verde) y su rebotica (vinilo gris y paneles de chapa blanca),
 	# destrozadas (24 nov, el dueño; de GPT, tools/suelos_farmacia_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
 	"tienda-farmacia": [["venta-farmacia-d1"], "venta-farmacia-d1", "venta"],
@@ -179,6 +182,11 @@ const MEZCLA_TIENDA := {
 		"paredes": [["venta-supermercado-d1", 2], ["venta-supermercado-d2", 1], ["venta-supermercado-d3", 1]]},
 	# y su cámara (el charco de hielo, los restos, el panel reventado y la costra de hielo, los que menos)
 	"camara-supermercado": {"suelos": [["camara-supermercado-d1", 3], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]],
+		"paredes": [["camara-supermercado-d1", 2], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]]},
+	# (28 nov, el dueño) el aseo del restaurante, igual que los demás, y su cámara, igual que la del súper
+	"bano-restaurante": {"suelos": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]],
+		"paredes": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]]},
+	"camara-restaurante": {"suelos": [["camara-supermercado-d1", 3], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]],
 		"paredes": [["camara-supermercado-d1", 2], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]]}}
 const TROZO_SUELO := 128   # el lado de los trozos de suelo mezclados (el de sus dibujos), en píxeles
 # El pasillo de cada edificio (planta.gd lo apunta en "estilo"): su suelo y pared, su tapa y si lleva alfombra (el de
@@ -835,6 +843,9 @@ func poner_muros() -> void:
 const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
+}, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper
+	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
+	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],
@@ -1219,14 +1230,14 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		# (20 nov, el dueño) el aseo y el almacén de la ferretería, iguales que los de la ropa: sus puertas, las mismas (y, desde el
-		# 24 nov, los de la farmacia, con la rebotica en el sitio del taller; y el 25, los del supermercado, con la cámara; y el 26, los de la electrónica, con las taquillas)
-		if sitio.get("tienda", "") in ["ferreteria", "farmacia", "supermercado", "electronica"]:
+		# 24 nov, los de la farmacia, con la rebotica en el sitio del taller; y el 25, los del supermercado, con la cámara; y el 26, los de la electrónica, con las taquillas; y el 28, los del restaurante, con la cocina y la cámara)
+		if sitio.get("tienda", "") in ["ferreteria", "farmacia", "supermercado", "electronica", "restaurante"]:
 			var usos_f: Array = [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso]
 			if "bano" in usos_f:
 				hoja.madera = PUERTA_BANO.METAL_ROPA
 				hoja.metalizada = true
 			# (24 nov, el dueño) y la del taller a la sala de venta, la misma que la del almacén
-			elif ("almacen" in usos_f or "taller" in usos_f or "rebotica" in usos_f or "camara" in usos_f or "taquillas" in usos_f) and "tienda" in usos_f:
+			elif ("almacen" in usos_f or "taller" in usos_f or "rebotica" in usos_f or "camara" in usos_f or "taquillas" in usos_f or "cocina" in usos_f) and "tienda" in usos_f:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más
