@@ -1333,7 +1333,8 @@ en una línea.
   "bano-restaurante"); se llaman «Baño» (`Tienda.describir`) y el armarito va siempre en el de arriba (`Planta.armaritos`: en las tiendas,
   en el aseo más alto). Sus puertas (28 nov, el dueño: centradas, no tan abajo), en las dos primeras filas de cada aseo, que es el suelo
   que se ve (lo de abajo lo tapan la pared del medio y su cara); en la inversa, en las dos últimas del plano, que al voltearse quedan
-  arriba (`Tienda.del_plano`). En el comedor, junto a la entrada al pasillo, el cartel de los baños (WC, de GPT:
+  arriba (`Tienda.del_plano`); pegadas a la pared de encima, de ella no cae cara sobre la puerta y el tabique de los lados sube hasta lo
+  alto (`mapa.puerta_de_lado`, en `cara_de_caja`; antes faltaba ese trozo de tabique). En el comedor, junto a la entrada al pasillo, el cartel de los baños (WC, de GPT:
   `restaurante-cartel-wc-gpt.webp`, a `mueble-comedorcartelwc.png`, 40 × 40; colgado en `PANELES_TIENDA`, solo en la normal: en la
   inversa el pasillo es tan ancho como su puerta y no queda pared al lado).
   Para hacer sitio al pasillo, la cámara, 3 casillas más estrecha (las cuatro estanterías, de dos en dos con el aparato del frío en medio). El plano de

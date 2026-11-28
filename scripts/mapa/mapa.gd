@@ -1099,7 +1099,15 @@ func borde_en(c: int, y: int) -> bool:
 # Con "cajas": un muro del que cae una cara: con suelo debajo y de un tabique de lado a lado (el final de uno de los
 # lados, encima de una puerta entre dos habitaciones de lado, no: ese se ve plano, con el hueco de la puerta)
 func cara_de_caja(c: int, f: int) -> bool:
-	return es_muro(c, f) and f + 1 < filas and not es_muro(c, f + 1) and (es_tabique(c - 1, f) or es_tabique(c + 1, f))
+	return es_muro(c, f) and f + 1 < filas and not es_muro(c, f + 1) and not puerta_de_lado(c, f + 1) \
+		and (es_tabique(c - 1, f) or es_tabique(c + 1, f))
+
+
+# (28 nov, el dueño: las de los baños del restaurante) el hueco de una puerta de un tabique de los lados (con suelo a la izquierda
+# y a la derecha). Pegada a la pared de arriba, de esa pared no cae cara encima de ella: el tabique de los lados sube hasta
+# lo alto, como si la puerta empezara una casilla más abajo (si no, encima de la puerta faltaba ese trozo de tabique)
+func puerta_de_lado(c: int, f: int) -> bool:
+	return dueno_en(c, f) == -2 and dueno_en(c - 1, f) >= 0 and dueno_en(c + 1, f) >= 0
 
 
 func poner_puertas() -> void:
