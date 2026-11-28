@@ -23,6 +23,9 @@ MUEBLES = [("p1-destrozado", "ropamodulo", 104), ("p2-destrozado", "ropabarra", 
            ("s5-destrozado", "ropatarimas", 56), ("caja-destrozado", "ropamostrador", 92), ("m1-destrozado", "ropamaniqui1", 106),
            ("m2-destrozado", "ropamaniqui2", 106), ("m3-destrozado", "ropamaniqui3", 106), ("m4-destrozado", "ropamaniqui4", 106)]
 
+# lo grande que es cada píxel del dibujo (1: el doble de detalle que el resto del juego; 2: el mismo)
+PIXEL = 2
+
 
 def quitar_fondo(im):
     px = im.load()
@@ -151,8 +154,13 @@ for id_, tipo, alto in MUEBLES:
         im = a_dorado_vitrina(im)
     im = im.crop(im.getbbox())
     ancho = max(1, round(alto * im.width / im.height))
-    s = im.convert("RGBa").resize((ancho, alto), Image.LANCZOS).convert("RGBA")
+    # 19 nov, el dueño: «se ve demasiado nítida, pixela un poco los muebles». Se reducen a la mitad (el mismo detalle que el resto del
+    # juego, escala 2) y se vuelven a doblar sin mezclar: cada píxel, un cuadrado de PIXEL x PIXEL. Miden lo mismo (+-1)
+    peq = (max(1, round(ancho / PIXEL)), max(1, round(alto / PIXEL)))
+    s = im.convert("RGBa").resize(peq, Image.LANCZOS).convert("RGBA")
     s.putalpha(s.split()[3].point(lambda v: 255 if v > 110 else 0))
+    s = s.resize((peq[0] * PIXEL, peq[1] * PIXEL), Image.NEAREST)
+    ancho, alto = s.size
     ruta = f"assets/sprites/mueble-{tipo}.png"
     s.save(ruta)
     with open(ruta.replace(".png", ".json"), "w", encoding="utf-8", newline="\n") as f:
