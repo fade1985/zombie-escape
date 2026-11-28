@@ -1103,6 +1103,10 @@ static func armaritos(sitio: Dictionary) -> Array:
 	# misma planta lo pone igual). También en los aseos de empleados de las tiendas (18 nov, lo pidió el dueño: antes,
 	# siempre el botiquín)
 	var uno: Dictionary = lista[rng.randi() % lista.size()]
+	if sitio.has("tienda"):   # (28 nov, el dueño: en una tienda con dos aseos, los del restaurante, en el de más arriba)
+		for a in lista:
+			if a.y < uno.y:
+				uno = a
 	uno.dentro = "botiquin" if rng.randf() < 0.5 else "vendas"
 	return [uno]
 

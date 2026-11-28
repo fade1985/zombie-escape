@@ -116,6 +116,8 @@ const ESTILO_TIENDA := {
 	# y su comedor (tarima de madera marrón oscura y pared de yeso melocotón con rodapié blanco), destrozado (28 nov, el dueño; de GPT,
 	# tools/suelos_restaurante_gpt.py; se mezclan a trozos, MEZCLA_TIENDA)
 	"tienda-restaurante": [["comedor-restaurante-d1"], "comedor-restaurante-d1", "venta"],
+	# (28 nov) y el pasillo de los aseos de los clientes, igual que el comedor
+	"pasaje-restaurante": [["comedor-restaurante-d1"], "comedor-restaurante-d1", "venta"],
 	# y su cocina (baldosa crema antideslizante y azulejo blanco), destrozada, igual (28 nov, el dueño)
 	"cocina-restaurante": [["cocina-restaurante-d1"], "cocina-restaurante-d1", "almacen"],
 	# y su sala de venta (porcelánico gris y pared blanca con franja verde) y su rebotica (vinilo gris y paneles de chapa blanca),
@@ -196,6 +198,8 @@ const MEZCLA_TIENDA := {
 	# y su comedor (la comida y el ketchup, y las tablas rotas y la quemadura, d2 y d3, los que menos, que se ven mucho: la quemadura y
 	# el boquete, tan grandes y oscuros, con 3 a 1 salían en casi la mitad de los trozos)
 	"tienda-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
+		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]},
+	"pasaje-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
 		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]},
 	# y su cocina (el aceite y la quemadura del suelo, y los azulejos caídos y el hollín de la pared, los que menos)
 	"cocina-restaurante": {"suelos": [["cocina-restaurante-d1", 4], ["cocina-restaurante-d2", 1], ["cocina-restaurante-d3", 1]],
@@ -856,19 +860,20 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
 }, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper; como su puerta ya no da al comedor
-	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],   # (sino a la cocina), en la inversa, igual que en la normal
-	"arriba": [["mueble-camaraevaporador", 10.0, "alto"]],
+	"abajo": [["mueble-camaraevaporador", 8.5, "alto"]],   # (sino a la cocina), en la inversa, igual que en la normal; en medio de la
+	"arriba": [["mueble-camaraevaporador", 8.5, "alto"]],   # pared desde que es más estrecha (17)
 }, "restaurante": {   # (28 nov, el dueño) el comedor: los apliques, el cuadro (torcido a propósito) y el espejo de GPT
 	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
 	# (28 nov, el dueño) en la normal, en los dos trozos de pared de encima de las mesas (de la pared de la izquierda a la puerta de la
 	# cocina, 0 a 15, y del aparador a la pared de la derecha, 34 a 46), tres apliques y dos espejos intercalados, con el mismo hueco
 	# entre ellos y con las puntas (1,77 y 1,27 casillas); un cuadro encima de la jardinera, centrado entre la puerta y el botellero (el
 	# que había encima del aparador, quitado), y un espejo entre los dos botelleros
-	"abajo": [["mueble-comedoraplique", 2.146, "alto"], ["mueble-comedorespejo", 4.823, "alto"], ["mueble-comedoraplique", 7.5, "alto"],
-		["mueble-comedorespejo", 10.177, "alto"], ["mueble-comedoraplique", 12.854, "alto"],
-		["mueble-comedorcuadro", 19.695, "alto"], ["mueble-comedorespejo", 26.0, "alto"],
-		["mueble-comedoraplique", 35.646, "alto"], ["mueble-comedorespejo", 37.823, "alto"], ["mueble-comedoraplique", 40.0, "alto"],
-		["mueble-comedorespejo", 42.177, "alto"], ["mueble-comedoraplique", 44.354, "alto"]],
+	# (28 nov, el dueño: con el pasillo de los aseos, la pared de encima de las mesas queda en tres trozos, de 8, 8 y 9 casillas: en cada
+	# uno, un aplique, un espejo y otro aplique, con el mismo hueco entre ellos y con las puntas)
+	"abajo": [["mueble-comedoraplique", 1.734, "alto"], ["mueble-comedorespejo", 4.0, "alto"], ["mueble-comedoraplique", 6.266, "alto"],
+		["mueble-comedoraplique", 11.734, "alto"], ["mueble-comedorespejo", 14.0, "alto"], ["mueble-comedoraplique", 16.266, "alto"],
+		["mueble-comedorcuadro", 22.695, "alto"], ["mueble-comedorespejo", 29.0, "alto"],
+		["mueble-comedoraplique", 38.984, "alto"], ["mueble-comedorespejo", 41.5, "alto"], ["mueble-comedoraplique", 44.016, "alto"]],
 	"arriba": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
 		["mueble-comedorespejo", 10.5, "alto"], ["mueble-comedorcuadro", 17.0, "alto"], ["mueble-comedoraplique", 31.25, "alto"],
 		["mueble-comedoraplique", 38.5, "alto"], ["mueble-comedorespejo", 40.5, "alto"], ["mueble-comedoraplique", 42.5, "alto"]],

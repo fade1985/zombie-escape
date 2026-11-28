@@ -51,8 +51,8 @@ const TIPOS := {
 		# (28 nov, el dueño) rehecho como el supermercado: su aseo, igual que el de la ropa, la cocina en el sitio del almacén y la cámara
 		# en el del taller, igual que la del súper (su suelo, pared y muebles), y su comedor y su cocina, con su suelo y pared de GPT,
 		# destrozados. Mientras se rehace, sin nada por el suelo ni en las paredes del comedor y de la cocina ("despejadas", mapa.despejada)
-		"destrozada": ["bano", "camara", "tienda", "cocina"],
-		"despejadas": {"suelo": ["tienda", "cocina"], "pared": ["tienda", "cocina"]}},
+		"destrozada": ["bano", "camara", "tienda", "cocina", "pasaje"],
+		"despejadas": {"suelo": ["tienda", "cocina", "pasaje"], "pared": ["tienda", "cocina", "pasaje"]}},
 	# (18 nov, el dueño: la primera que se rehace por dentro. "sube": su pared, de 4 casillas en vez de 3, y sus puertas de
 	# dentro, más altas: con la de siempre, la dependienta, de 112 px, era más alta que las puertas; Planta.generar, mapa.gd.
 	# "destrozada": las salas que ya están rehechas (el aseo, los probadores, el almacén y, desde el 19 nov, la sala de venta, "tienda") con
@@ -97,7 +97,7 @@ const TIPOS := {
 # [traducir]
 const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "taller": "Taller", "taquillas": "Taquillas",
 	"cocina": "Cocina", "probadores": "Probadores", "rebotica": "Rebotica", "bano": "Aseo de empleados",
-	"trastienda": "Trastienda", "acorazada": "Cámara acorazada",
+	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo",
 	# las de los departamentos de Torre Velaria
 	"impresoras": "Sala de impresoras", "office": "Office", "servidores": "Sala de servidores", "archivo": "Archivo",
 	"entrevistas": "Sala de entrevistas", "estudio": "Estudio de grabación", "camaras": "Sala de cámaras",
@@ -112,6 +112,7 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   V  sala de venta    K  cámara frigorífica    A  almacén     B  aseo de empleados (M81: es de la habitación a la
 #   T  taller           Q  taquillas             O  cocina         que da su puerta, con su botiquín en el armarito)
 #   P  probadores       R  rebotica              Z  trastienda  X  cámara acorazada
+#   L  pasaje (el pasillo de los aseos de los clientes del restaurante)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -122,7 +123,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	# las de los departamentos de Torre Velaria
 	"I": {"uso": "impresoras"}, "F": {"uso": "office"}, "S": {"uso": "servidores"}, "H": {"uso": "archivo"},
 	"N": {"uso": "entrevistas"}, "U": {"uso": "estudio"}, "C": {"uso": "camaras"}, "Y": {"uso": "armero"},
-	"D": {"uso": "despacho"}, "J": {"uso": "juntas"}}
+	"D": {"uso": "despacho"}, "J": {"uso": "juntas"},
+	# (28 nov) el pasillo de los aseos de los clientes del restaurante ("pasaje": "pasillo" es el de las viviendas, con su propio suelo)
+	"L": {"uso": "pasaje"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -336,24 +339,26 @@ const PLANOS := {
 	# el restaurante (28 nov, el dueño: rehecho como el supermercado, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella; el fuego empieza delante de sus fogones y freidoras)
 	# y la cámara frigorífica (20 × 12, en el sitio del taller); abajo, el comedor (46 × 13). (28 nov, el dueño) a la cámara se entra
-	# desde la cocina (su puerta, en el tabique entre las dos) y no desde el comedor. Las dos puertas de la cocina, la del aseo y la de
-	# la cámara, frente a frente en las filas 5 y 6 de dentro (28 nov, el dueño: más arriba, centradas en lo que se ve de la cocina)
+	# desde la cocina (su puerta, en el tabique entre las dos, en las filas 5 y 6 de dentro) y no desde el comedor.
+	# (28 nov, el dueño) el aseo de empleados pasa a ser los aseos de los clientes: partido en dos por un tabique (el de arriba, 7 × 5, con
+	# el botiquín: Planta.armaritos; el de abajo, 7 × 6), con sus puertas a un pasillo nuevo (L, 2 × 12) que sale al comedor; la cocina,
+	# igual de grande, 3 casillas más a la derecha (ya sin puerta al aseo) y la cámara, 3 más estrecha (17 × 12)
 	"restaurante": [
 		"##################################################",
 		"##################################################",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKKKKK##",   # no-tr
-		"##BBBBBBB OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKKKKK##",   # no-tr
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKKKKK##",
-		"#################  ###############################",   # no-tr
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##########LL#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
+		"##########  #######  #############################",   # no-tr
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
@@ -672,6 +677,14 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 			plano[f] = plano[f].substr(0, 9) + "#" + plano[f].substr(10)
 		for f in puerta:
 			plano[f + sube_puerta] = plano[f + sube_puerta].substr(0, 9) + " " + plano[f + sube_puerta].substr(10)
+	# las puertas de los dos aseos del restaurante (28 nov, el dueño): en la inversa, el aseo de abajo del plano queda arriba y la pared
+	# del medio le tapa la parte de abajo, donde caería su puerta; se suben las dos (filas 9-10 a 11-12 y 3-4 a 4-5 del plano, que al
+	# voltearse suben) para que queden en medio de lo que se ve de cada aseo
+	if tipo == "restaurante" and lado == "arriba":
+		for f in [3, 4, 9, 10]:
+			plano[f] = plano[f].substr(0, 9) + "#" + plano[f].substr(10)
+		for f in [4, 5, 11, 12]:
+			plano[f] = plano[f].substr(0, 9) + " " + plano[f].substr(10)
 	var t := Apartamento.del_plano(plano, LETRAS)
 	t.tipo = tipo
 	t.fijo = true
@@ -714,3 +727,5 @@ static func describir(t: Dictionary) -> void:
 		s.uso = s.uso_real
 		s.erase("uso_real")
 		s.nombre = TIPOS[t.tipo].nombre if s.uso == "tienda" else NOMBRES[s.uso]
+		if t.tipo == "restaurante" and s.uso == "bano":   # (28 nov) los dos aseos del restaurante son de los clientes
+			s.nombre = "Baño"

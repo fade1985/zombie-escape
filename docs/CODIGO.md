@@ -1326,15 +1326,20 @@ en una línea.
   recortada en diez (`estante-super1` a `4`, `bultos-super1` a `5`, `carretilla-super`): `superestante1..4` (84 × 132: latas y botes, pasta y
   arroz, bebidas y saqueada), `superbultos1..5` (64 de ancho) y `supercarretilla` (46), en los mismos sitios. Las estanterías y las cajas sueltan piezas.
 - **El restaurante, rehecho por dentro** (28 nov, el dueño; en marcha): con la misma distribución y tamaño que el supermercado (50 × 30):
-  arriba, el aseo (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella, y sigue el fuego delante de sus fogones y
-  freidoras, `Peligros.FUEGO`) y la cámara frigorífica (20 × 12, en el sitio del taller, con su frío); abajo, el comedor (46 × 13). El plano de
+  arriba, los dos aseos de los clientes (7 × 5 y 7 × 6, letra B), un pasillo (2 × 12, letra L, uso "pasaje", con el suelo y la pared del
+  comedor), la cocina (17 × 12, con el fuego delante de sus fogones y freidoras, `Peligros.FUEGO`) y la cámara frigorífica (17 × 12, con su
+  frío); abajo, el comedor (46 × 13). (28 nov, el dueño) el aseo de antes, de empleados y abierto a la cocina, partido en dos por un tabique:
+  cada uno se abre al pasillo (puerta metálica) y lleva solo su lavabo y su retrete, sin taquilla ni banco (`Catalogo.SALAS`
+  "bano-restaurante"); se llaman «Baño» (`Tienda.describir`) y el armarito va siempre en el de arriba (`Planta.armaritos`: en las tiendas,
+  en el aseo más alto). En la inversa sus puertas suben una y dos filas (`Tienda.del_plano`), que si no la del de arriba la tapa el tabique.
+  Para hacer sitio al pasillo, la cámara, 3 casillas más estrecha (las cuatro estanterías, de dos en dos con el aparato del frío en medio). El plano de
   antes queda como `restaurante-antiguo`, porque lo usa Seguridad corporativa en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no
   cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
   "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
-  muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). La puerta de la cocina al
+  muebles (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). La puerta de la cocina al
   comedor, de madera, la de siempre (28 nov, el dueño; antes, metálica: `mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
-  puerta metálica en el tabique entre las dos (frente a la del aseo, las dos en las filas 5 y 6 de dentro,
-  centradas en lo que se ve de la cocina; el fogón que había en esa pared, quitado; en la inversa, las estanterías de la cámara, como en
+  puerta metálica en el tabique entre las dos (en las filas 5 y 6 de dentro,
+  centrada en lo que se ve de la cocina; el fogón que había en esa pared, quitado; en la inversa, las estanterías de la cámara, como en
   la normal, y la burra y el palé, más abajo). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
   contra la pared del fondo; el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
@@ -1360,7 +1365,10 @@ en una línea.
   el mismo hueco entre ellos y con las puntas (el banco corrido, `comedorbanco`, sigue en el catálogo pero no se pone: al dueño no le veía sentido), dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
   puertas, y lo de pared arriba, a los lados de la entrada. El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
   de arriba (`mapa.PANELES_TIENDA` "restaurante", con "alto"). La barra, los botelleros, el aparador y el atril se abren (`MUEBLES_CON_PIEZA`).
-  Prueba: `--tiendas-fijas --tipo restaurante` y `--rodear-muebles --tipo restaurante`. (La palmera no llegó: de momento no hay.)
+  Con el pasillo de los aseos (que se abre al comedor por las casillas 8-10), la barra y lo de detrás van 3 casillas más a la derecha, y la
+  pared de encima de las mesas queda en tres trozos: en cada uno, una jardinera y, colgados, un aplique, un espejo y otro aplique.
+  Prueba: `--tiendas-fijas --tipo restaurante` y `--edificio centro --rodear-muebles --tipo restaurante` (y `--uso camara`, `--uso bano`).
+  (La palmera no llegó: de momento no hay.)
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

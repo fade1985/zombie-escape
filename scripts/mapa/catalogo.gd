@@ -802,28 +802,24 @@ const SALAS := {
 	}},
 	# el restaurante (28 nov, el dueño: rehecho como el supermercado, Tienda.PLANOS). El comedor (46 × 13), con sus muebles de GPT (28 nov;
 	# antes, mesas, bancos, neveras de bebidas y cajas: está en git). Todo con 48 o más de pasillo (Johnny pasa por 36) y las puertas libres.
-	# En la normal (la entrada abajo, de la casilla 21 a la 25; la puerta de la cocina, arriba, 15-17; la de la cámara, que estaba
-	# en la 35-37, ya no da al comedor sino a la cocina, 28 nov): contra la pared del fondo, entre la puerta de la cocina y el aparador, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
-	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75), y a los lados, una jardinera (centrada entre la puerta de la cocina y
-	# el botellero) y el aparador (los bancos corridos, quitados el 28 nov: el dueño no les veía sentido). Encima de las mesas, la pared
-	# llena de jardineras con el mismo hueco entre ellas y con las puntas: tres de la pared de la izquierda a la puerta de la cocina (0,375
-	# de hueco) y dos del aparador a la pared de la derecha (1). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
-	# y 11: el dibujo de una no tapa la de detrás; a la derecha, las dos de arriba encima de las dos de la derecha de abajo, alineadas, y las cinco, arrimadas a la pared de la derecha
-	# con 40 de paso: Johnny aún pasa; a la izquierda, igual, 28 nov: arrimadas a su pared con 40 de paso y las tres de arriba encima de
-	# las tres primeras de abajo, sin la de cuatro que había junto a la pared; la cuarta de abajo, debajo de la puerta de la cocina), y
-	# el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
-	# que más abajo lo tapa la pared; los taburetes, por detrás, del lado del cliente) en medio de la pared de abajo; los botelleros,
-	# la jardinera y el aparador, en la pared de arriba, a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos
-	# filas (pie en la 5,75 y 10,375), sin nada delante de las puertas. Lo colgado en la pared de arriba (apliques, cuadros y espejos), en
-	# mapa.PANELES_TIENDA
+	# En la normal (la entrada abajo, de la casilla 21 a la 25; arriba, el paso al pasillo de los aseos, 8-10, y la puerta de la cocina,
+	# 18-20): contra la pared del fondo, a la derecha de la puerta de la cocina, una jardinera con el cuadro encima (centrados entre la
+	# puerta y el botellero), los dos botelleros (uno del revés) y el aparador y, delante de los botelleros, con 56 de paso por detrás para
+	# el camarero, la barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75). En los demás trozos de esa pared, encima de las
+	# mesas, una jardinera en medio de cada uno (los bancos corridos, quitados: el dueño no les veía sentido). Las mesas, en dos filas a
+	# cada lado de la barra y de la entrada (pie en la fila 6 y 11: el dibujo de una no tapa la de detrás), arrimadas a las paredes de los
+	# lados con 40 de paso (Johnny aún pasa) y las de arriba encima de las de abajo, alineadas, y el atril a la derecha de la entrada.
+	# En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10, que más abajo lo tapa la pared; los taburetes,
+	# por detrás, del lado del cliente) en medio de la pared de abajo; los botelleros, la jardinera y el aparador, en la pared de arriba,
+	# a los lados de la entrada, y el atril, a su derecha. Las mesas, en dos filas (pie en la 5,75 y 10,375), sin nada delante de las
+	# puertas. Lo colgado en la pared de arriba (apliques, cuadros y espejos), en mapa.PANELES_TIENDA
 	"tienda-restaurante": {"colocados": {
 		"abajo": [
-			["comedorjardinera", 19.695], ["comedorbotellero", 23.7], ["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25],
-			["comedorjardinera", 2.625], ["comedorjardinera", 7.5], ["comedorjardinera", 12.375], ["comedorjardinera", 37.25],
-			["comedorjardinera", 42.75],
-			["comedorbarra", 26.0, "libre", 3.375],
-			["comedortaburete", 23.0, "libre", 4.4375], ["comedortaburete", 24.5, "libre", 4.4375], ["comedortaburete", 26.0, "libre", 4.4375],
-			["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],
+			["comedorjardinera", 22.695], ["comedorbotellero", 26.7], ["comedorbotellero", 31.3, "arriba", "espejo"], ["comedoraparador", 35.25],
+			["comedorjardinera", 4.0], ["comedorjardinera", 14.0], ["comedorjardinera", 41.5],
+			["comedorbarra", 29.0, "libre", 3.375],
+			["comedortaburete", 26.0, "libre", 4.4375], ["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],
+			["comedortaburete", 30.5, "libre", 4.4375], ["comedortaburete", 32.0, "libre", 4.4375],
 			["comedormesa2", 2.375, "libre", 5.0], ["comedormesa4", 7.125, "libre", 4.875], ["comedormesa2", 12.0, "libre", 5.0],
 			["comedormesa2", 37.875, "libre", 5.0], ["comedormesa4", 42.625, "libre", 4.875],
 			["comedormesa2", 2.375, "libre", 10.0], ["comedormesa4", 7.125, "libre", 9.875], ["comedormesa2rota", 12.0, "libre", 10.0],
@@ -838,29 +834,31 @@ const SALAS := {
 			["comedormesa2", 2.625, "libre", 4.75], ["comedormesa4", 7.375, "libre", 4.625], ["comedormesa2", 12.125, "libre", 4.75],
 			["comedormesa4", 16.875, "libre", 4.625], ["comedormesa4", 28.875, "libre", 4.625], ["comedormesa2rota", 33.75, "libre", 4.75],
 			["comedormesa4", 38.625, "libre", 4.625], ["comedormesa2", 43.375, "libre", 4.75],
-			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 8.375, "libre", 9.375], ["comedormesa2", 12.125, "libre", 9.375],
-			["comedormesa2rota", 19.25, "libre", 9.375], ["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
+			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 12.125, "libre", 9.375], ["comedormesa2rota", 15.5, "libre", 9.375],
+			["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
 	# su cocina (17 × 12, en el sitio del almacén; sus fogones y freidoras son los focos del fuego: Peligros.fuego), de momento con los
-	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8), la del aseo ni la de la cámara (28 nov,
-	# en la pared de la derecha, frente a la del aseo: el fogón que había en esa pared, quitado); se cambiarán por los de GPT
+	# muebles de antes, contra la pared del fondo y sin tapar la puerta del comedor (casillas 7 y 8) ni la de la cámara (28 nov, en la pared
+	# de la derecha: el fogón que había en esa pared, quitado; la del aseo, quitada); se cambiarán por los de GPT
 	"cocina-restaurante": {
 		"colocados": {
 			"abajo": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 7.5], ["industrialstove", 11.0], ["fryer", 13.5]],
 			"arriba": [["industrialstove", 2.0], ["fryer", 4.5], ["steeltable", 12.0], ["fryer", 15.0]],
 		},
 	},
-	# su cámara (20 × 12, en el sitio del taller), igual que la del supermercado (camara-supermercado: mismas casillas y muebles; el aparato
-	# del frío, en mapa.PANELES_TIENDA), y su aseo, el mismo que el del súper (bano-supermercado)
-	# (28 nov, el dueño: a la cámara se entra desde la cocina, por la pared de la izquierda, Tienda.PLANOS) en la inversa, ya sin puerta
-	# arriba, las estanterías van igual que en la normal, y la burra y el palé, más abajo: ahí la puerta cae en las filas 7 y 8
+	# su cámara (17 × 12, en el sitio del taller), con los muebles de la del supermercado (camara-supermercado; el aparato del frío, en
+	# mapa.PANELES_TIENDA). (28 nov, el dueño) se entra desde la cocina, por la pared de la izquierda (Tienda.PLANOS), y es 3 casillas más
+	# estrecha: las cuatro estanterías, de dos en dos, con el aparato del frío en medio y el mismo hueco entre todo y con las paredes; el
+	# colgador, más a la izquierda. En la inversa, igual, con la burra y el palé más abajo: ahí la puerta cae en las filas 7 y 8
 	"camara-restaurante": {"colocados": {
-		"abajo": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
-			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 15.75, "libre", 7.625]],
-		"arriba": [["camarabalda1", 3.2], ["camarabalda2", 7.73], ["camarabalda3", 12.27], ["camarabalda4", 16.8],
-			["camaraburra", 2.625, "libre", 9.5], ["camarapale", 6.25, "libre", 9.5], ["camaracolgador", 15.75, "libre", 7.625]]}},
+		"abajo": [["camarabalda1", 2.12], ["camarabalda2", 5.57], ["camarabalda3", 11.43], ["camarabalda4", 14.88],
+			["camaraburra", 2.625, "libre", 7.6875], ["camarapale", 6.25, "libre", 7.6875], ["camaracolgador", 13.0, "libre", 7.625]],
+		"arriba": [["camarabalda1", 2.12], ["camarabalda2", 5.57], ["camarabalda3", 11.43], ["camarabalda4", 14.88],
+			["camaraburra", 2.625, "libre", 9.5], ["camarapale", 6.25, "libre", 9.5], ["camaracolgador", 13.0, "libre", 7.625]]}},
+	# (28 nov, el dueño) los dos aseos de los clientes (Tienda.PLANOS: el de antes de empleados, partido en dos), cada uno solo con su
+	# lavabo y su retrete, contra la pared de la izquierda (sin la taquilla ni el banco)
 	"bano-restaurante": {"colocados": {
-		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
-		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
+		"abajo": [["staffsinkropa", 1.25, "izquierda"], ["stafftoiletropa", 3.0, "izquierda"]],
+		"arriba": [["staffsinkropa", 1.25, "izquierda"], ["stafftoiletropa", 3.0, "izquierda"]],
 	}},
 	# La tienda de ropa (Tienda.PLANOS), la sala de venta (18 nov, el dueño; 46 × 17): los muebles de GPT de los años 90 (a escala 1),
 	# todos "libre". Los de pared, pegados a la pared de arriba (normal: solo a la izquierda, con la base en la fila 4, sin tapar la
