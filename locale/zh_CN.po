@@ -3549,6 +3549,10 @@ msgstr "啪！店里的灯灭了"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "小心！水里带电"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "门卡死了！！！"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "推"

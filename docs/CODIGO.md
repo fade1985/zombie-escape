@@ -1288,8 +1288,14 @@ en una línea.
   `retro*`), menos las estanterías de vinilos, la de consolas y la mesa de consolas, borradas por copiar una portada de disco y consolas de
   verdad (las imágenes enteras de GPT se quedan en `assets/sources/`, que no entra en el juego). El cuadro eléctrico, siempre en la pared de
   arriba de la sala de juegos (`Peligros.agua`, usos ["taquillas"]): en la normal, en el paso de en medio; en la inversa, donde estaba el primer
-  puesto de esa pared, que se quita. Prueba: `--laberinto`
-  (`captura-laberinto-<lado>.png`, `-cerca` y `-cuadro`).
+  puesto de esa pared, que se quita. **La puerta del almacén, atascada por el cortocircuito** (28 nov, el dueño; `peligros/atasco.gd`):
+  `Peligros.agua` marca su hueco ("atascada", en `apt.puertas`: sigue igual al volver) y, mientras hay corriente, la puerta no es libre (no la
+  abre nadie, la navegación no cuenta con ella y no deja ver lo de dentro: `mapa.gd poner_hojas`), su marco echa chispas blancas y azuladas
+  (`chispas_neon.gd`) con un rayito en zigzag y, si Johnny se arrima, tiembla, chispazo y «¡¡¡ESTÁ ATASCADA!!!», sin daño. Al cortar la luz se
+  desatasca para siempre (aunque se vuelva a dar) y queda como una libre. Si el técnico es el superviviente, es la puerta de su escondite
+  (`supervivientes.gd`): no se abre al limpiar la tienda sino al cortar la luz, aunque queden zombis (`ATASCO.poner` con `abrir_escondite`).
+  Prueba: `--laberinto`
+  (`captura-laberinto-<lado>.png`, `-cerca`, `-cuadro` y `-atascada`, con Johnny en el camino seco delante de la puerta).
   El resto de la sala de venta (26 nov, el dueño; de GPT desde fotos suyas, misma herramienta y con el doble de detalle): los mostradores de
   carnicería, charcutería y pescadería vistos desde el cliente y desde dentro (`supercarne`, `supercharcu`, `superpescado` y sus `…dentro`; 208
   de ancho), la panadería (`superpan`, 192), la nevera alta de congelados (`supernevera`, 128 × 126), el arcón (`superarcon`), la nevera baja de

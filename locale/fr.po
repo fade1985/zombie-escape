@@ -3557,6 +3557,10 @@ msgstr "Clac ! La boutique est plongée dans le noir"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "Attention ! L'eau est électrifiée"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "ELLE EST COINCÉE !!!"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "Pousser"

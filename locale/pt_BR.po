@@ -3557,6 +3557,10 @@ msgstr "Clac! A luz da loja apagou"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "Cuidado! A água está dando choque"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "ESTÁ EMPERRADA!!!"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "Empurrar"

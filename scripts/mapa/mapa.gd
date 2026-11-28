@@ -48,6 +48,7 @@ const TAQUILLA_X := 260.0
 const ESTILO_MANTENIMIENTO := {"taller": ["taller", "taller", "mantenimiento"],
 	"vestuario": ["vestuario", "vestuario", "bano-b"], "despacho": ["despacho", "despacho", "salon-c"]}
 const PUERTA_BANO := preload("res://scripts/mapa/puerta_bano.gd")   # las puertas de dentro de las casas (y las cerradas de las viviendas)
+const ATASCO := preload("res://scripts/peligros/atasco.gd")   # la del almacén de la electrónica, atascada por el cortocircuito
 const ZONAS_SEGURAS := ["mantenimiento", "viviendas", "armas", "expo"]   # donde las puertas de madera no llevan sangre ni arañazos
 const CARTEL_SALIDA := preload("res://scripts/mapa/cartel_salida.gd")   # el EXIT de la salida de incendios (encima de la pared de arriba del pasillo)
 const CARTEL_SALIDA_A := 76.0   # a cuánto del fondo del pasillo va su centro
@@ -1229,9 +1230,15 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más
+		# (28 nov, el dueño) la del almacén de la electrónica inundada, atascada por el cortocircuito hasta cortar la luz (atasco.gd):
+		# mientras, no es libre (no la abre nadie y la navegación no cuenta con ella) y no deja ver lo de dentro
+		if d.get("atascada", false):
+			hoja.libre = false
+			d.abierta = false
 		hoja.montar(d)
 		cosas.add_child(hoja)
 		hojas.append(hoja)
+		ATASCO.poner(hoja, sitio)
 
 
 # Las viviendas de los supervivientes (viviendas.gd). Las de quien aún no

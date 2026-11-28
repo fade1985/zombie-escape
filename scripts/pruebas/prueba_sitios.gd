@@ -1092,6 +1092,7 @@ func probar_laberinto() -> void:
 		agua.encender(true, false)
 		print("Laberinto (puerta %s): aspersores con corriente %s, tras cortar la luz %s, al volver %s (esperado: true, false, true) · %d gotas en la sala" % [
 			lado, llueve, cortada, agua.aspersores.visible, agua.aspersores.gotas.size()])
+		await probar_puerta_atascada(lado)
 		await get_tree().create_timer(0.6).timeout
 		johnny.position = Peligros.centro(Vector2i(venta.c0 + 6, venta.f0 + (3 if lado == "abajo" else 8)))
 		johnny.get_node("Camara").reset_smoothing()
@@ -1103,6 +1104,52 @@ func probar_laberinto() -> void:
 		Captura.foto("captura-laberinto-%s-cuadro.png" % lado)
 		await foto_entera(sitio, "captura-laberinto-%s.png" % lado, true)
 	get_tree().quit()
+
+
+# (28 nov, de --laberinto) la puerta del almacén de la electrónica inundada, atascada por el cortocircuito (atasco.gd): con corriente
+# no es libre (la navegación no cuenta con ella) y, con Johnny arrimado por el lado del almacén, tiembla y no se abre
+# (captura-laberinto-<lado>-atascada.png, con un chispazo); al cortar la luz se desatasca y se abre arrimándose; al volver la luz
+# sigue libre
+func probar_puerta_atascada(lado: String) -> void:
+	var agua: Node = mapa.find_child("Agua", true, false)
+	var hoja: Node2D = null
+	for n in mapa.cosas.get_children():
+		if n.has_node("Atasco"):
+			hoja = n
+	if hoja == null:
+		print("Puerta atascada (puerta %s): no hay ninguna (esperado: la del almacén)" % lado)
+		return
+	var atasco: Node2D = hoja.get_node("Atasco")
+	var caja: Rect2 = hoja.caja
+	# Johnny en el almacén, pegado a la puerta (el lado de la puerta que no es la sala de venta, que es agua)
+	var arriba := caja.get_center() + Vector2(0, -caja.size.y / 2.0 - 14.0)
+	var abajo := caja.get_center() + Vector2(0, caja.size.y / 2.0 + 14.0)
+	johnny.global_position = arriba if mapa.zona_en(arriba) != 0 else abajo
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.5).timeout
+	print("Puerta atascada (puerta %s): atascada %s, libre %s, la navegación la salta %s, tiembla %s, abierta %.1f (esperado: true, false, true, true, 0.0)" % [
+		lado, hoja.hueco.get("atascada", false), hoja.libre, hoja.is_in_group("obstaculos"), hoja.golpes > 0.0, hoja.abierta])
+	# la foto, desde el camino seco de la sala de venta, tres casillas por debajo (o por encima) de la puerta
+	var hacia_venta := Vector2.DOWN if mapa.zona_en(arriba) != 0 else Vector2.UP
+	johnny.global_position = caja.get_center() + hacia_venta * 4.0 * 32.0
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.4).timeout
+	print("Puerta atascada (puerta %s): Johnny para la foto en el agua %s (esperado: false)" % [lado, agua.en_agua(johnny.global_position)])
+	atasco.chispazo(true)
+	await get_tree().create_timer(0.06).timeout
+	Captura.foto("captura-laberinto-%s-atascada.png" % lado)
+	johnny.global_position = arriba if mapa.zona_en(arriba) != 0 else abajo   # (y otra vez pegado a la puerta, para ver que se abre)
+	await get_tree().physics_frame
+	agua.encender(false, false)   # (se corta la luz en el cuadro)
+	await get_tree().create_timer(0.8).timeout
+	# (si en esta planta el superviviente es el técnico, es la puerta de su escondite: se abre sin hacerse libre, supervivientes.gd)
+	var escondite: bool = atasco.al_soltar.is_valid()
+	print("Puerta atascada (puerta %s): sin luz · atascada %s, libre o escondite del técnico %s, la navegación la salta %s, abierta %.1f (esperado: false, true, false, 1.0)" % [
+		lado, hoja.hueco.get("atascada", false), hoja.libre or escondite, hoja.is_in_group("obstaculos"), hoja.abierta])
+	agua.encender(true, false)
+	await get_tree().create_timer(0.3).timeout
+	print("Puerta atascada (puerta %s): con la luz otra vez · atascada %s, libre o escondite del técnico %s (esperado: false, true)%s" % [
+		lado, hoja.hueco.get("atascada", false), hoja.libre or escondite, " · era el escondite del técnico" if escondite else ""])
 
 
 # Una foto del sitio montado entero: todo descubierto, sin penumbra y con la cámara alejada para que quepa

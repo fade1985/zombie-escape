@@ -3565,6 +3565,10 @@ msgstr "Щелк! В магазине вырубился свет"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "Осторожно! Вода под током"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "ЕЁ ЗАКЛИНИЛО!!!"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "Толкнуть"

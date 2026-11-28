@@ -589,6 +589,10 @@ static func agua(sitio: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 		var cuadro := cuadro_electrico(sitio, rng, ["taquillas"], false) if inundada else cuadro_electrico(sitio, rng)
 		if cuadro.is_empty():
 			continue
+		# (28 nov, el dueño) en la inundada, la puerta del almacén, atascada por el cortocircuito hasta cortar la luz (atasco.gd)
+		for p in (dentro if inundada else []):
+			if apt.salas[p.b if p.a == 0 else p.a].uso == "almacen":
+				p.atascada = true
 		return {"tipo": "agua", "sala": 0, "casillas": charco.keys(), "cable": mejor.agua,
 			"cable_desde": Vector2((mejor.pared.x + 0.5) * CASILLA, mejor.pared.y * CASILLA), "cuadro": cuadro,
 			"corriente": true, "arreglado": false, "avisado": false}

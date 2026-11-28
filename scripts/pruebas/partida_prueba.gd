@@ -353,7 +353,8 @@
 #   --tiendas-fijas     (con --edificio centro; --tipo X, solo esa) las tiendas fijas (M77), con la puerta abajo y
 #                       arriba: su plano con letras, sus muebles, el aseo de empleados y la tienda entera (también con la luz del juego, -luz) [prueba_sitios.gd]
 #   --laberinto         (con --edificio centro) la electrónica inundada (27 nov): el camino seco llega a la sala de juegos (y al
-#                       almacén no), ningún mueble lo tapa, el agua se pisa donde se ve y lo que tarda en montarse; fotos  [prueba_sitios.gd]
+#                       almacén no), ningún mueble lo tapa, el agua se pisa donde se ve y lo que tarda en montarse; la puerta del almacén,
+#                       atascada hasta cortar la luz; fotos  [prueba_sitios.gd]
 #   --rodear-muebles    (con --edificio centro; --tipo X, otra tienda: ropa si no) que los muebles sueltos de la sala de venta,
 #                       normal e inversa, se rodean y no hay rincones encerrados entre ellos (con el cuerpo de Johnny) [prueba_sitios.gd]
 #                       (--uso X, los de otra sala de la tienda: --uso rebotica, el laboratorio de la farmacia)

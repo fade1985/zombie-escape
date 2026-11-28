@@ -169,6 +169,7 @@ const VIDAS := {
 }
 # [/traducir]
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
+const ATASCO := preload("res://scripts/peligros/atasco.gd")   # la puerta del almacén de la electrónica, atascada por el cortocircuito
 const EXCLAMACION := preload("res://scripts/mapa/exclamacion.gd")   # el «!» encima de su puerta, en el pasillo
 # Lo que grita desde dentro del baño, y cada cuánto (segundos, al azar entre los dos)
 const GRITOS := ["¡Socorro!", "¡Aquí dentro!", "¡Ayuda, por favor!", "¡Que alguien me saque!", "¡Estoy en el baño!"]   # [traducir]
@@ -416,6 +417,9 @@ func al_montar(idx: int, sitio: Dictionary) -> void:
 				puerta.tablas = Barricada.TABLAS   # el ferretero se ha atrincherado (barricada.gd)
 			mapa.cosas.add_child(puerta)
 			mapa.rehornear()   # que los zombis no cuenten con pasar por ahí
+			# (28 nov) el técnico, en el almacén de la electrónica inundada: su puerta, atascada por el cortocircuito; al cortar la
+			# luz se abre (atasco.gd), aunque queden zombis
+			ATASCO.poner(puerta, sitio, abrir_escondite.bind(idx))
 		npc = crear(rescate.def, "encerrado")
 		npc.asustado = not sitio.limpio
 		npc.position = sup.pos
@@ -555,8 +559,12 @@ func piso_limpio(idx: int) -> void:
 		a.al_limpiar()
 	if not encerrado() or idx != partida.planta.superviviente.sitio:
 		return
-	if not rescate.def.get("rescate", "") in ["barricada", "valvulas", "tornos"]:
-		abrir_escondite(idx)   # (la limpiadora, con las válvulas: valvulas.gd)
+	if not rescate.def.get("rescate", "") in ["barricada", "valvulas", "tornos"] and not sup_puerta_atascada():
+		abrir_escondite(idx)   # (la del técnico, si sigue atascada por el cortocircuito, no: se abre al cortar la luz, atasco.gd)   # (la limpiadora, con las válvulas: valvulas.gd)
+
+
+func sup_puerta_atascada() -> bool:
+	return partida.planta.superviviente.puerta.get("atascada", false)
 
 
 # Se abre la puerta de su escondite y, al poco, dice lo suyo

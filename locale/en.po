@@ -3557,6 +3557,10 @@ msgstr "Clunk! The store's lights just went out"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "Watch out! The water is live"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "IT'S STUCK!!!"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "Push"

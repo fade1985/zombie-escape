@@ -3557,6 +3557,10 @@ msgstr "Klack! Im Laden ist der Strom weg"
 msgid "¡Ojo! El agua tiene corriente"
 msgstr "Achtung! Das Wasser steht unter Strom"
 
+#: scripts/peligros/atasco.gd
+msgid "¡¡¡ESTÁ ATASCADA!!!"
+msgstr "SIE KLEMMT!!!"
+
 #: scripts/peligros/bidones.gd
 msgid "Empujar"
 msgstr "Schieben"
