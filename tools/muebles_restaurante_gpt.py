@@ -8,7 +8,8 @@
 #   barra, barra-dentro       -> comedorbarra, comedorbarradentro: la barra, vista desde el cliente y desde el camarero (como las cajas del súper)
 #   botellero                 -> comedorbotellero: el mueble de las botellas, detrás de la barra
 #   taburete, jardinera, atril, aparador -> comedortaburete, comedorjardinera, comedoratril, comedoraparador
-#   aplique, cuadro, espejo   -> comedoraplique, comedorcuadro, comedorespejo: no son muebles, van colgados en la pared de arriba (mapa.gd,
+#   aplique, cuadro, espejo, cartel-wc -> comedoraplique, comedorcuadro, comedorespejo, comedorcartelwc (el cartel de los baños, 28 nov):
+#     no son muebles, van colgados en la pared de arriba (mapa.gd,
 #     PANELES_TIENDA). El cuadro viene torcido a propósito
 #   py tools/muebles_restaurante_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
 import json
@@ -22,7 +23,8 @@ MUEBLES = [("mesa-dos", "comedormesa2", 72), ("mesa-dos-rota", "comedormesa2rota
            ("banco", "comedorbanco", 176), ("barra", "comedorbarra", 256), ("barra-dentro", "comedorbarradentro", 256),
            ("botellero", "comedorbotellero", 96), ("taburete", "comedortaburete", 28), ("jardinera", "comedorjardinera", 144),
            ("atril", "comedoratril", 40), ("aparador", "comedoraparador", 112),
-           ("aplique", "comedoraplique", 24), ("cuadro", "comedorcuadro", 64), ("espejo", "comedorespejo", 34)]
+           ("aplique", "comedoraplique", 24), ("cuadro", "comedorcuadro", 64), ("espejo", "comedorespejo", 34),
+           ("cartel-wc", "comedorcartelwc", 40)]
 # los que llevan huecos cerrados de negro puro que han de verse transparentes (entre las patas del taburete, entre las sillas y la
 # mesa): se quitan los de más de HUECO_MIN píxeles de GPT (los pequeños son sombras del dibujo)
 CON_HUECOS = {"comedortaburete", "comedormesa2", "comedormesa2rota", "comedormesa4"}

@@ -346,15 +346,15 @@ const PLANOS := {
 	"restaurante": [
 		"##################################################",
 		"##################################################",
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
-		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKK##",   # no-tr
 		"##########LL#OOOOOOOOOOOOOOOOO KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
+		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
-		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
-		"##BBBBBBB LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",   # no-tr
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
 		"##BBBBBBB#LL#OOOOOOOOOOOOOOOOO#KKKKKKKKKKKKKKKKK##",
@@ -677,13 +677,13 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 			plano[f] = plano[f].substr(0, 9) + "#" + plano[f].substr(10)
 		for f in puerta:
 			plano[f + sube_puerta] = plano[f + sube_puerta].substr(0, 9) + " " + plano[f + sube_puerta].substr(10)
-	# las puertas de los dos aseos del restaurante (28 nov, el dueño): en la inversa, el aseo de abajo del plano queda arriba y la pared
-	# del medio le tapa la parte de abajo, donde caería su puerta; se suben las dos (filas 9-10 a 11-12 y 3-4 a 4-5 del plano, que al
-	# voltearse suben) para que queden en medio de lo que se ve de cada aseo
+	# las puertas de los dos aseos del restaurante (28 nov, el dueño: centradas, no tan abajo): en el plano, en las dos primeras filas de
+	# cada aseo (2-3 y 8-9), que en la normal la pared del medio y su cara tapan las de abajo y es lo que se ve del suelo; en la inversa,
+	# en las dos últimas (5-6 y 12-13), que al voltearse quedan también arriba del suelo que se ve
 	if tipo == "restaurante" and lado == "arriba":
-		for f in [3, 4, 9, 10]:
+		for f in [2, 3, 8, 9]:
 			plano[f] = plano[f].substr(0, 9) + "#" + plano[f].substr(10)
-		for f in [4, 5, 11, 12]:
+		for f in [5, 6, 12, 13]:
 			plano[f] = plano[f].substr(0, 9) + " " + plano[f].substr(10)
 	var t := Apartamento.del_plano(plano, LETRAS)
 	t.tipo = tipo

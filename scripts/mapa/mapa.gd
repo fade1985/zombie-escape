@@ -869,8 +869,12 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	# entre ellos y con las puntas (1,77 y 1,27 casillas); un cuadro encima de la jardinera, centrado entre la puerta y el botellero (el
 	# que había encima del aparador, quitado), y un espejo entre los dos botelleros
 	# (28 nov, el dueño: con el pasillo de los aseos, la pared de encima de las mesas queda en tres trozos, de 8, 8 y 9 casillas: en cada
-	# uno, un aplique, un espejo y otro aplique, con el mismo hueco entre ellos y con las puntas)
-	"abajo": [["mueble-comedoraplique", 1.734, "alto"], ["mueble-comedorespejo", 4.0, "alto"], ["mueble-comedoraplique", 6.266, "alto"],
+	# uno, un aplique, un espejo y otro aplique, con el mismo hueco entre ellos y con las puntas). (28 nov, el dueño) y el cartel de los
+	# baños (WC, de GPT), a la izquierda de la entrada al pasillo, a 8 de ella: en el primer trozo, el aplique, el espejo y el otro
+	# aplique se corren para que quede el mismo hueco entre todo, cartel incluido. En la inversa no va: el pasillo es tan ancho como la
+	# puerta y no queda pared al lado
+	"abajo": [["mueble-comedoraplique", 1.359, "alto"], ["mueble-comedorespejo", 3.25, "alto"], ["mueble-comedoraplique", 5.141, "alto"],
+		["mueble-comedorcartelwc", 7.125, "alto"],
 		["mueble-comedoraplique", 11.734, "alto"], ["mueble-comedorespejo", 14.0, "alto"], ["mueble-comedoraplique", 16.266, "alto"],
 		["mueble-comedorcuadro", 22.695, "alto"], ["mueble-comedorespejo", 29.0, "alto"],
 		["mueble-comedoraplique", 38.984, "alto"], ["mueble-comedorespejo", 41.5, "alto"], ["mueble-comedoraplique", 44.016, "alto"]],

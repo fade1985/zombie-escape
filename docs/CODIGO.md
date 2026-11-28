@@ -1331,7 +1331,11 @@ en una línea.
   frío); abajo, el comedor (46 × 13). (28 nov, el dueño) el aseo de antes, de empleados y abierto a la cocina, partido en dos por un tabique:
   cada uno se abre al pasillo (puerta metálica) y lleva solo su lavabo y su retrete, sin taquilla ni banco (`Catalogo.SALAS`
   "bano-restaurante"); se llaman «Baño» (`Tienda.describir`) y el armarito va siempre en el de arriba (`Planta.armaritos`: en las tiendas,
-  en el aseo más alto). En la inversa sus puertas suben una y dos filas (`Tienda.del_plano`), que si no la del de arriba la tapa el tabique.
+  en el aseo más alto). Sus puertas (28 nov, el dueño: centradas, no tan abajo), en las dos primeras filas de cada aseo, que es el suelo
+  que se ve (lo de abajo lo tapan la pared del medio y su cara); en la inversa, en las dos últimas del plano, que al voltearse quedan
+  arriba (`Tienda.del_plano`). En el comedor, junto a la entrada al pasillo, el cartel de los baños (WC, de GPT:
+  `restaurante-cartel-wc-gpt.webp`, a `mueble-comedorcartelwc.png`, 40 × 40; colgado en `PANELES_TIENDA`, solo en la normal: en la
+  inversa el pasillo es tan ancho como su puerta y no queda pared al lado).
   Para hacer sitio al pasillo, la cámara, 3 casillas más estrecha (las cuatro estanterías, de dos en dos con el aparato del frío en medio). El plano de
   antes queda como `restaurante-antiguo`, porque lo usa Seguridad corporativa en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no
   cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
