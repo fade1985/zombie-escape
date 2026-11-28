@@ -47,12 +47,21 @@ MUEBLES = [("puesto-juegos1-gpt", "juegospuesto1", 128), ("puesto-juegos2-gpt", 
            ("gondola-pcs-gpt", "gondolapcs", 160), ("gondola-moviles-gpt", "gondolamoviles", 160),
            # (28 nov, el dueño) la caja nueva, del ancho de la vieja (que llevaba la portada de un disco de verdad): el mostrador blanco con su
            # vitrina rota de walkmans, discmans y móviles, desde el cliente (caja-electronica-gpt) y desde dentro (caja-electronica-dentro-gpt)
-           ("caja-electronica-gpt", "electrocaja", 192), ("caja-electronica-dentro-gpt", "electrocajadentro", 192)]
+           ("caja-electronica-gpt", "electrocaja", 192), ("caja-electronica-dentro-gpt", "electrocajadentro", 192),
+           # (28 nov, el dueño) el almacén, en los sitios de los muebles de la tienda de ropa y con sus anchos: las cuatro estanterías de
+           # metal (música portátil, ordenadores, teles y vídeo, y equipos de música y móviles), los cinco montones de cajas
+           # (radiocasetes, teles, ordenadores, móviles y altavoces) y la carretilla de mano, azul, con una tele de tubo
+           ("estanteria-almacen-electronica-gpt", "electrobalda1", 88), ("estanteria-almacen-electronica2-gpt", "electrobalda2", 88),
+           ("estanteria-almacen-electronica3-gpt", "electrobalda3", 88), ("estanteria-almacen-electronica4-gpt", "electrobalda4", 88),
+           ("cajas-electronica-gpt", "electrocajas1", 64), ("cajas-electronica2-gpt", "electrocajas2", 64),
+           ("cajas-electronica3-gpt", "electrocajas3", 64), ("cajas-electronica4-gpt", "electrocajas4", 66),
+           ("cajas-electronica5-gpt", "electrocajas5", 60), ("carretilla-almacen-electronica-gpt", "electrocarretilla", 40)]
 NUEVOS = {"musicacds", "musicaguitarras", "retroteles", "retrocamaras", "musicaexpositor",
           "musicaescucha", "musicaamplis", "retrovitrina", "retropale",
           "telespared1", "telespared2", "telespared3", "telespared4", "telespared5", "hifipared1", "hifipared2", "hifipared3", "hifipared4",
           "gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles",
-          "electrocaja", "electrocajadentro"}
+          "electrocaja", "electrocajadentro",
+          "electrobalda1", "electrobalda2", "electrobalda3", "electrobalda4", "electrocarretilla"}
 # los que llevan huecos cerrados de negro puro que han de verse transparentes (bajo la mesa, entre las patas y las sillas, y entre las
 # ruedas de las sillas): se quitan los de más de HUECO_MIN píxeles de GPT (los pequeños son sombras del dibujo)
 CON_HUECOS = {"juegospuesto1", "juegospuesto2", "juegospuesto3", "juegossilla1", "juegossilla2", "juegossilla3",
@@ -62,11 +71,12 @@ HUECO_MIN = 1000
 # de la pared; más altos que anchos, se estrechan)
 ALTO_MAX = {"retroestante1": 136, "retroestante2": 136, "retroestante3": 136, "retrocasetes": 136,
             "musicacds": 136, "musicaguitarras": 136, "retroteles": 136, "retrocamaras": 136,
-            "telespared1": 136, "telespared2": 136, "telespared3": 136, "telespared4": 136, "telespared5": 136, "hifipared1": 136, "hifipared2": 136, "hifipared3": 136, "hifipared4": 136}
+            "telespared1": 136, "telespared2": 136, "telespared3": 136, "telespared4": 136, "telespared5": 136, "hifipared1": 136, "hifipared2": 136, "hifipared3": 136, "hifipared4": 136,
+            "electrobalda1": 136, "electrobalda2": 136, "electrobalda3": 136, "electrobalda4": 136}
 # lo grande que es cada píxel del dibujo (como los muebles de la tienda de ropa: 2, el mismo detalle que el resto del juego)
 PIXEL = 2
 # todos con el doble de detalle (un píxel por unidad), como en el súper
-FINOS = set(CON_HUECOS)
+FINOS = set(CON_HUECOS) | {"electrocajas1", "electrocajas2", "electrocajas3", "electrocajas4", "electrocajas5"}   # (las cajas, sin huecos que quitar)
 
 
 def quitar_fondo(im):

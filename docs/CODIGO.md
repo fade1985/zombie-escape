@@ -1205,7 +1205,12 @@ en una línea.
   El cuadro eléctrico sigue saliendo en la pared de arriba del almacén o de las taquillas. El plano de antes queda como `electronica-antigua`,
   porque lo usa Informática en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no cambian). El aseo y el almacén, como los del súper:
   su suelo y pared destrozados (`ESTILO_TIENDA`/`MEZCLA_TIENDA` "bano-electronica" y "almacen-electronica"), la sangre, sus puertas metálicas
-  (también la de las taquillas a la sala de venta) y sin toalla ni balda; el almacén, de momento con los muebles del de la ropa. La sala de
+  (también la de las taquillas a la sala de venta) y sin toalla ni balda; el almacén, colocado como el de la ropa, con sus propios
+  muebles (28 nov, el dueño; de GPT, con los de la ferretería y la ropa de referencia; `tools/muebles_electronica_gpt.py`, con el doble de
+  detalle): las estanterías `electrobalda1` a `4` (música portátil, ordenadores, teles y vídeo, y equipos de música y móviles;
+  `estanteria-almacen-electronica-gpt.webp` a `4-`), los montones de cajas `electrocajas1` a `5` (radiocasetes, teles, ordenadores, móviles y
+  altavoces; `cajas-electronica-gpt.webp` a `5-`) y la carretilla de mano azul con una tele (`electrocarretilla`,
+  `carretilla-almacen-electronica-gpt.webp`); las estanterías y las cajas se abren (`MUEBLES_CON_PIEZA`). La sala de
   venta y las taquillas, sin muebles de momento (los de antes, en git) y `"despejadas"` mientras se rehace.
   Las taquillas son ahora la **sala de juegos en red** (26 nov, el dueño; de momento con el uso "taquillas" y ese nombre): su suelo y su pared
   (de una foto del dueño de un local de juegos en red: porcelánico blanco roto y pared de yeso blanco con una franja negra arriba con una
