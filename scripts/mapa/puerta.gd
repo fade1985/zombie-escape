@@ -333,7 +333,8 @@ func _draw() -> void:
 				draw_texture_rect(ABAJO_METAL, Rect2(-36, 0, 72, 64), false)
 			elif es_super_abajo():
 				puerta_super_abajo()
-			elif centro and tienda == "ropa":
+			# (y la del restaurante, la misma: su fachada es la de la ropa; 29 nov, el dueño)
+			elif centro and tienda in ["ropa", "restaurante"]:
 				draw_texture_rect(ABAJO_ROPA, Rect2(-36, 0, 72, 64), false)
 			else:
 				var modelo := 2 if centro else (1 if limpia else 0)
