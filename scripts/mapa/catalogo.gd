@@ -804,8 +804,10 @@ const SALAS := {
 	# antes, mesas, bancos, neveras de bebidas y cajas: está en git). Todo con 48 o más de pasillo (Johnny pasa por 36) y las puertas libres.
 	# En la normal (la entrada abajo, de la casilla 21 a la 25; la puerta de la cocina, arriba, 15-17; la de la cámara, que estaba
 	# en la 35-37, ya no da al comedor sino a la cocina, 28 nov): contra la pared del fondo, entre la puerta de la cocina y el aparador, los dos botelleros (uno del revés) y, delante, con 56 de paso por detrás para el camarero, la
-	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75), y a los lados, la jardinera y el aparador (los bancos corridos,
-	# quitados el 28 nov: el dueño no les veía sentido). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
+	# barra con cinco taburetes pegados (pie en la fila 3,875 y 4,75), y a los lados, una jardinera (centrada entre la puerta de la cocina y
+	# el botellero) y el aparador (los bancos corridos, quitados el 28 nov: el dueño no les veía sentido). Encima de las mesas, la pared
+	# llena de jardineras con el mismo hueco entre ellas y con las puntas: tres de la pared de la izquierda a la puerta de la cocina (0,375
+	# de hueco) y dos del aparador a la pared de la derecha (1). Las mesas, en dos filas a cada lado de la barra y de la entrada (pie en la fila 6
 	# y 11: el dibujo de una no tapa la de detrás; a la derecha, las dos de arriba encima de las dos de la derecha de abajo, alineadas, y las cinco, arrimadas a la pared de la derecha
 	# con 40 de paso: Johnny aún pasa), y
 	# el atril a la derecha de la entrada. En la inversa (la entrada arriba), la barra vista desde el camarero (pie en la 10,
@@ -815,7 +817,9 @@ const SALAS := {
 	# mapa.PANELES_TIENDA
 	"tienda-restaurante": {"colocados": {
 		"abajo": [
-			["comedorjardinera", 19.5], ["comedorbotellero", 23.7], ["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25],
+			["comedorjardinera", 19.695], ["comedorbotellero", 23.7], ["comedorbotellero", 28.3, "arriba", "espejo"], ["comedoraparador", 32.25],
+			["comedorjardinera", 2.625], ["comedorjardinera", 7.5], ["comedorjardinera", 12.375], ["comedorjardinera", 37.25],
+			["comedorjardinera", 42.75],
 			["comedorbarra", 26.0, "libre", 3.375],
 			["comedortaburete", 23.0, "libre", 4.4375], ["comedortaburete", 24.5, "libre", 4.4375], ["comedortaburete", 26.0, "libre", 4.4375],
 			["comedortaburete", 27.5, "libre", 4.4375], ["comedortaburete", 29.0, "libre", 4.4375],

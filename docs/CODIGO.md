@@ -1332,7 +1332,7 @@ en una línea.
   cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
   "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
   muebles en las mismas casillas (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). La puerta de la cocina al
-  comedor, metálica (`mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
+  comedor, de madera, la de siempre (28 nov, el dueño; antes, metálica: `mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
   puerta metálica en el tabique entre las dos (filas 9 y 10 de dentro; en la inversa, el fogón de esa pared de la cocina, más abajo, y
   las estanterías de la cámara, como en la normal). La cocina, de momento con los fogones, freidoras y la mesa de acero de antes,
   contra la pared del fondo; el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
@@ -1354,8 +1354,9 @@ en una línea.
   (con mantel y cuatro sillas de madera iguales a las de la de dos: las de mimbre verdes, cambiadas el 28 nov), `comedorbarra` y `comedorbarradentro` (desde el cliente y desde el camarero, como
   las cajas del súper), `comedorbotellero`, `comedortaburete`, `comedorjardinera`, `comedoratril` y `comedoraparador`; las mesas chocan solo
   por la mesa y la silla de delante. Colocados a mano (`Catalogo.SALAS` "tienda-restaurante"): en la normal, la barra con cinco taburetes
-  entre las dos puertas, delante de los dos botelleros (con paso por detrás), la jardinera y el aparador contra la pared del
-  fondo (el banco corrido, `comedorbanco`, sigue en el catálogo pero no se pone: al dueño no le veía sentido), dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
+  entre las dos puertas, delante de los dos botelleros (con paso por detrás), una jardinera (con un cuadro encima, centrados entre la puerta y el botellero) y el aparador contra la pared del
+  fondo; encima de las mesas, esa pared, llena de jardineras con el mismo hueco, y tres apliques y dos espejos intercalados, también con
+  el mismo hueco entre ellos y con las puntas (el banco corrido, `comedorbanco`, sigue en el catálogo pero no se pone: al dueño no le veía sentido), dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
   puertas, y lo de pared arriba, a los lados de la entrada. El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
   de arriba (`mapa.PANELES_TIENDA` "restaurante", con "alto"). La barra, los botelleros, el aparador y el atril se abren (`MUEBLES_CON_PIEZA`).
   Prueba: `--tiendas-fijas --tipo restaurante` y `--rodear-muebles --tipo restaurante`. (La palmera no llegó: de momento no hay.)

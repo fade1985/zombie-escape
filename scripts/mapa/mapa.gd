@@ -860,10 +860,15 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	"arriba": [["mueble-camaraevaporador", 10.0, "alto"]],
 }, "restaurante": {   # (28 nov, el dueño) el comedor: los apliques, el cuadro (torcido a propósito) y el espejo de GPT
 	# (tools/muebles_restaurante_gpt.py), arriba, en las esquinas, encima de la jardinera y el aparador y entre los dos botelleros
-	"abajo": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
-		["mueble-comedorespejo", 11.0, "alto"], ["mueble-comedoraplique", 19.5, "alto"], ["mueble-comedorespejo", 26.0, "alto"],
-		["mueble-comedorcuadro", 32.25, "alto"], ["mueble-comedoraplique", 39.5, "alto"], ["mueble-comedorespejo", 41.5, "alto"],
-		["mueble-comedoraplique", 43.5, "alto"]],
+	# (28 nov, el dueño) en la normal, en los dos trozos de pared de encima de las mesas (de la pared de la izquierda a la puerta de la
+	# cocina, 0 a 15, y del aparador a la pared de la derecha, 34 a 46), tres apliques y dos espejos intercalados, con el mismo hueco
+	# entre ellos y con las puntas (1,77 y 1,27 casillas); un cuadro encima de la jardinera, centrado entre la puerta y el botellero, y
+	# otro encima del aparador, y un espejo entre los dos botelleros
+	"abajo": [["mueble-comedoraplique", 2.146, "alto"], ["mueble-comedorespejo", 4.823, "alto"], ["mueble-comedoraplique", 7.5, "alto"],
+		["mueble-comedorespejo", 10.177, "alto"], ["mueble-comedoraplique", 12.854, "alto"],
+		["mueble-comedorcuadro", 19.695, "alto"], ["mueble-comedorespejo", 26.0, "alto"], ["mueble-comedorcuadro", 32.25, "alto"],
+		["mueble-comedoraplique", 35.646, "alto"], ["mueble-comedorespejo", 37.823, "alto"], ["mueble-comedoraplique", 40.0, "alto"],
+		["mueble-comedorespejo", 42.177, "alto"], ["mueble-comedoraplique", 44.354, "alto"]],
 	"arriba": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
 		["mueble-comedorespejo", 10.5, "alto"], ["mueble-comedorcuadro", 17.0, "alto"], ["mueble-comedoraplique", 31.25, "alto"],
 		["mueble-comedoraplique", 38.5, "alto"], ["mueble-comedorespejo", 40.5, "alto"], ["mueble-comedoraplique", 42.5, "alto"]],
@@ -1258,7 +1263,8 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.METAL_ROPA
 				hoja.metalizada = true
 			# (24 nov, el dueño) y la del taller a la sala de venta, la misma que la del almacén
-			elif ("almacen" in usos_f or "taller" in usos_f or "rebotica" in usos_f or "camara" in usos_f or "taquillas" in usos_f or "cocina" in usos_f) and "tienda" in usos_f:
+			# (28 nov, el dueño: la de la cocina del restaurante al comedor, no: de madera, la de siempre, MADERA_SUCIA)
+			elif ("almacen" in usos_f or "taller" in usos_f or "rebotica" in usos_f or "camara" in usos_f or "taquillas" in usos_f) and "tienda" in usos_f:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 			# (28 nov, el dueño) y la de la cocina a la cámara del restaurante, que ya no da al comedor: la misma
