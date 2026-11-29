@@ -1411,8 +1411,9 @@ en una línea.
   la vitrina del premio. Igual en las dos versiones. Se abren las estanterías y los bloques.
   La puerta blindada (30 nov, de una foto de una puerta de cámara de banco del dueño): la de GPT (`joyeria-puerta-camara-gpt.webp`, una
   plancha de acero con la puerta redonda, sus bisagras, la rueda y las barras), reducida con `py tools/puerta_camara_joyeria.py` a
-  `puerta-camara-joyeria.png` (44 × 43, la hoja de un hueco de 3 casillas); la pinta `puerta_bano.gd` (`acero_de_frente`) y al abrirse
-  gira como las demás.
+  `puerta-camara-joyeria.png` (44 × 43, la hoja de un hueco de 3 casillas), y la abierta, de otra foto suya (`joyeria-puerta-camara-abierta-gpt.webp`:
+  la misma plancha con la puerta redonda abierta hacia la izquierda y los lingotes dentro), en `puerta-camara-joyeria-abierta.png`; las pinta
+  `puerta_bano.gd` (`acero_de_frente`): no gira, al abrirse la cerrada se funde con la abierta.
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`
