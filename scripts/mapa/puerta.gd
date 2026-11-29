@@ -51,6 +51,8 @@ const ABAJO_DIBUJO := Vector2(36, 32)
 # la de la tienda de ropa (19 nov, el dueño; de GPT, tools/puerta_abajo_ropa.py): el mismo hueco, con la puerta doble de cristal negro de su
 # fachada vista desde arriba, al doble de detalle (72 × 64 píxeles para 72 × 64 unidades)
 const ABAJO_ROPA := preload("res://assets/sprites/puerta-abajo-ropa.png")
+# la de la joyería vista desde arriba (29 nov, el dueño; GPT, tools/puerta_abajo_joyeria.py): su puerta doble de acero pulido
+const ABAJO_JOYERIA := preload("res://assets/sprites/puerta-abajo-joyeria.png")
 # la del supermercado (26 nov, el dueño; tools/puerta_abajo_super.py): su puerta automática de la fachada vista desde arriba, que se
 # abre igual: el paso, las dos hojas y los cristales fijos encima (64 × 32 píxeles, 128 × 64 unidades)
 const ABAJO_SUPER := preload("res://assets/sprites/puerta-abajo-super.png")
@@ -337,6 +339,9 @@ func _draw() -> void:
 			# (y la del restaurante, la misma: su fachada es la de la ropa; 29 nov, el dueño)
 			elif centro and tienda in ["ropa", "restaurante"]:
 				draw_texture_rect(ABAJO_ROPA, Rect2(-36, 0, 72, 64), false)
+			# (y la de la joyería, la de su fachada vista desde arriba: 29 nov, el dueño)
+			elif centro and tienda == "joyeria":
+				draw_texture_rect(ABAJO_JOYERIA, Rect2(-36, 0, 72, 64), false)
 			else:
 				var modelo := 2 if centro else (1 if limpia else 0)
 				draw_texture_rect_region(ABAJO, Rect2(-36, 0, 72, 64), Rect2(Vector2(modelo * ABAJO_DIBUJO.x, 0), ABAJO_DIBUJO))
