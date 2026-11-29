@@ -1387,8 +1387,7 @@ en una línea.
   a la izquierda; los fogones, la freidora y la nevera a la derecha; el horno, suelto en la fila de abajo. Se abren la nevera, el horno, la
   estantería y la isla. Prueba: `--tiendas-fijas --tipo restaurante` y `--edificio centro --rodear-muebles --tipo restaurante --uso cocina`.
 - **La joyería, rehaciéndose por dentro** (29 nov, el dueño): con la misma distribución y tamaño que las demás (50 × 30): arriba, el aseo
-  (7 × 12), la trastienda (17 × 12) y la cámara acorazada (20 × 12, con su puerta blindada en medio, en las casillas 37-38 como la de la
-  rebotica de la farmacia; `joyeria.gd` no cambia: todo va por la sala y su puerta); abajo, la sala de venta (46 × 13). El plano de antes
+  (7 × 12), la trastienda (17 × 12) y la cámara acorazada (20 × 12, con su puerta blindada en medio: desde el 30 nov, de 3 casillas, la 37-39; `joyeria.gd` no cambia: todo va por la sala y su puerta); abajo, la sala de venta (46 × 13). El plano de antes
   (34 × 30) está en git. El aseo, como el de la ropa y la farmacia (suelo, pared, muebles, puerta metálica, sin toalla ni balda; `"destrozada"`
   ["bano"]). La sala de venta, la trastienda y la cámara, de momento con los muebles de antes repartidos por el sitio nuevo, hasta que
   lleguen sus suelos, paredes y muebles de GPT. La prueba `--tiendas-fijas --tipo joyeria` pone la joyería en la planta que mira (antes
@@ -1407,9 +1406,13 @@ en una línea.
   128 × 128) y, de pared, un muro de cajas de seguridad de acero con su placa de latón, destrozados, tres de cada (la misma
   herramienta, `acorazada-joyeria-*`; `MEZCLA_TIENDA` "acorazada-joyeria"), y `"despejadas"` mientras se rehace. Sus muebles, de GPT
   con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, y `joyalingotesvacia`) contra la pared de
-  arriba, de dos en dos a cada lado (sin tapar la puerta en la inversa), los bloques de cajas de seguridad en isla (`joyabloque`) a los
+  arriba, de dos en dos a cada lado (en la inversa, donde la puerta da a esa pared, solo las de las puntas), los bloques de cajas de seguridad en isla (`joyabloque`) a los
   lados, los palés de lingotes (`joyapale`) abajo en las esquinas y dos cajas arrancadas (`joyacaja`) por el suelo; el centro, libre para
   la vitrina del premio. Igual en las dos versiones. Se abren las estanterías y los bloques.
+  La puerta blindada (30 nov, de una foto de una puerta de cámara de banco del dueño): la de GPT (`joyeria-puerta-camara-gpt.webp`, una
+  plancha de acero con la puerta redonda, sus bisagras, la rueda y las barras), reducida con `py tools/puerta_camara_joyeria.py` a
+  `puerta-camara-joyeria.png` (44 × 43, la hoja de un hueco de 3 casillas); la pinta `puerta_bano.gd` (`acero_de_frente`) y al abrirse
+  gira como las demás.
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

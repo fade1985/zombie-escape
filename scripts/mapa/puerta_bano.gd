@@ -88,6 +88,7 @@ const ALCANCE_LADO := 32.0  # y lo que sobra por los lados del hueco (antes 16)
 const HOLGURA := 8.0        # lo que se mira alrededor del hueco para ver si hay alguien dentro al cerrar
 const VUELTA := 2.5         # lo rápido que gira al abrirse o cerrarse (en 0,4 s)
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
+const CAMARA_JOYERIA := preload("res://assets/sprites/puerta-camara-joyeria.png")   # la blindada de la joyería, de frente: 44 × 43 píxeles
 
 var hueco: Dictionary
 var alto := ALTO            # lo alto de esta hoja, de frente (alargar)
@@ -530,24 +531,12 @@ func pintar_frente(hoja: Rect2, tinte: Color) -> void:
 	draw_texture_rect_region(dibujo, hoja, Rect2(Vector2(modelo * frente.x, 0), frente), tinte)
 
 
-# La puerta blindada de la cámara acorazada de la joyería, de frente ("hoja" con el pie en 0): una plancha de acero con
-# sus remaches, la rueda de la combinación y el tirador. Gira como la de madera
+# La puerta blindada de la cámara acorazada de la joyería, de frente ("hoja" con el pie en 0): desde el 30 nov (el dueño), la
+# de GPT (tools/puerta_camara_joyeria.py): una plancha de acero con la puerta redonda, sus bisagras, la rueda y las barras de
+# cierre, del tamaño de la hoja de un hueco de 3 casillas. Gira como la de madera
 func acero_de_frente(hoja: Rect2) -> void:
-	draw_rect(hoja, Color("#3b4046"))
-	draw_rect(hoja.grow(-3), Color("#5c646c"))
-	draw_rect(Rect2(hoja.position + Vector2(3, 3), Vector2(hoja.size.x - 6, 4)), Color("#7a848c"))   # el brillo de arriba
+	draw_texture_rect(CAMARA_JOYERIA, hoja, false)
 	draw_rect(hoja, LINEA, false, 2.0)
-	for px in [hoja.position.x + 6, hoja.end.x - 10]:
-		for py in [hoja.position.y + 8, hoja.end.y - 12]:
-			draw_rect(Rect2(px, py, 4, 4), Color("#23272b"))   # los remaches
-	var cy := hoja.get_center().y
-	var cx := hoja.position.x + hoja.size.x * 0.4
-	Formas.disco(self, Vector2(cx, cy), 10.0, Color("#23272b"))   # la rueda de la combinación
-	Formas.disco(self, Vector2(cx, cy), 6.0, Color("#8a949c"))
-	draw_rect(Rect2(cx - 1, cy - 6, 2, 6), Color("#23272b"))
-	var tirador := Rect2(hoja.position.x + hoja.size.x * 0.68, cy - 12, 5, 24)
-	draw_rect(tirador, Color("#9aa3aa"))
-	draw_rect(tirador, LINEA, false, 1.0)
 
 
 # Una tabla de la barricada, de "desde" a "hasta" (los centros de sus dos puntas)

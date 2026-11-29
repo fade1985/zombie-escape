@@ -1036,7 +1036,8 @@ const SALAS := {
 			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
 			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
-		"arriba": [["joyalingotes", 2.0], ["joyalingotesvacia", 5.5], ["joyalingotesvacia", 14.5], ["joyalingotes", 18.0],
+		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
+		"arriba": [["joyalingotes", 2.0], ["joyalingotes", 18.0],
 			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
 			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
