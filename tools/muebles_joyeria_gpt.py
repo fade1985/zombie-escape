@@ -8,6 +8,10 @@
 #   mostrador, mostrador-dentro -> joyamostrador, joyamostradordentro: el mostrador con la caja, desde el cliente y desde el dependiente
 #   hornacina, cuadro         -> joyahornacina, joyacuadro: no son muebles, van colgados en la pared (mapa.gd, PANELES_TIENDA)
 #   alfombra                  -> joyaalfombra: la alfombra persa, en el suelo
+# Y los de la cámara acorazada (30 nov, el dueño; de GPT, desde fotos suyas de cámaras de bancos):
+#   estanteria-lingotes, estanteria-lingotes-vacia -> joyalingotes, joyalingotesvacia: la estantería de lingotes, medio saqueada y casi vacía
+#   pale-lingotes, bloque-cajas, caja-suelo -> joyapale, joyabloque, joyacaja: el palé de lingotes, el bloque de cajas de seguridad en isla
+#     y una caja arrancada en el suelo
 #   py tools/muebles_joyeria_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
 import json
 import sys
@@ -18,11 +22,13 @@ from PIL import Image
 # proporción. Las sillas de las mesas, del mismo tamaño en las tres (unas 44 unidades de ancho), y la rota, a la misma escala que la entera
 MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavitrinacollares", 72), ("torre-relojes", "joyatorre", 44),
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
-           ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("alfombra", "joyaalfombra", 176)]
+           ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("alfombra", "joyaalfombra", 176),
+           ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
+           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)]
 CON_HUECOS = set()
 HUECO_MIN = 1000
 # lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
-ALTO_MAX = {"joyavitrinaalta": 136, "joyavitrinacollares": 136, "joyatorre": 136}
+ALTO_MAX = {"joyavitrinaalta": 136, "joyavitrinacollares": 136, "joyatorre": 136, "joyalingotes": 136, "joyalingotesvacia": 136}
 # el fondo: lo que se llega desde el borde más oscuro que esto (la hornacina lleva un halo de luz alrededor, que se quita)
 FONDO = {"joyahornacina": 70}
 # lo grande que es cada píxel del dibujo (como los muebles de la tienda de ropa: 2, el mismo detalle que el resto del juego)

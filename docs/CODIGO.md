@@ -1403,6 +1403,13 @@ en una línea.
   del paso de la entrada), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
   las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). Se abren el mostrador y
   las altas (`MUEBLES_CON_PIEZA`). La alfombra persa (`mueble-joyaalfombra.png`) está hecha pero aún no se pone.
+  La cámara acorazada (30 nov, de fotos de cámaras de bancos del dueño): suelo de losas de hormigón pulido beis (4 × 4 losas de dos casillas,
+  128 × 128) y, de pared, un muro de cajas de seguridad de acero con su placa de latón, destrozados, tres de cada (la misma
+  herramienta, `acorazada-joyeria-*`; `MEZCLA_TIENDA` "acorazada-joyeria"), y `"despejadas"` mientras se rehace. Sus muebles, de GPT
+  con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, y `joyalingotesvacia`) contra la pared de
+  arriba, de dos en dos a cada lado (sin tapar la puerta en la inversa), los bloques de cajas de seguridad en isla (`joyabloque`) a los
+  lados, los palés de lingotes (`joyapale`) abajo en las esquinas y dos cajas arrancadas (`joyacaja`) por el suelo; el centro, libre para
+  la vitrina del premio. Igual en las dos versiones. Se abren las estanterías y los bloques.
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

@@ -2,9 +2,9 @@
 # porcelánico blanco brillante en baldosas grandes con la junta gris clara, y pared blanca lisa con rodapié de aluminio cepillado). Tres
 # suelos y tres paredes, que en la tienda se mezclan a trozos (mapa.gd, MEZCLA_TIENDA), hechos como los del supermercado
 # (tools/suelos_supermercado_gpt.py, de donde sale esta):
-#   assets/sources/suelos/<sala>-joyeria-suelo-destrozado<N>-gpt.webp → assets/sprites/suelo-<sala>-joyeria-d<N>.png (96 × 96)
+#   assets/sources/suelos/<sala>-joyeria-suelo-destrozado<N>-gpt.webp → assets/sprites/suelo-<sala>-joyeria-d<N>.png (96 × 96 o 128 × 128)
 #   assets/sources/suelos/<sala>-joyeria-pared-destrozada<N>-gpt.webp → assets/sprites/pared-<sala>-joyeria-d<N>.png (48 × 48)
-# con <sala> venta (y, cuando llegue, la de la cámara acorazada).
+# con <sala> venta o acorazada (la cámara: losas de hormigón pulido y, en la pared, un muro de cajas de seguridad de acero).
 # El suelo: GPT lo dio en 6 × 6 baldosas, y cada una queda de 16 píxeles (una casilla, como las del súper; cada baldosa por dentro y
 # las juntas aparte). La pared, entera a 48 × 48. A los tres de cada uno se les iguala la mancha de luz de fondo, para que al mezclarse
 # no se vean los cuadros.
@@ -75,9 +75,11 @@ def suelo(origen):
     return sal
 
 
-SALAS = ('venta',)
+# cada sala: (baldosas por lado en la imagen de GPT, píxeles de cada una en el suelo). La de venta, 6 × 6 de una casilla (96 × 96);
+# la cámara acorazada (30 nov, el dueño: losas de hormigón pulido beis), 4 × 4 losas de dos casillas (128 × 128)
+SALAS = {'venta': (6, 16), 'acorazada': (4, 32)}
 
-for sala in SALAS:
+for sala, (BALDOSAS, LADO) in SALAS.items():
     suelos = [suelo(f'assets/sources/suelos/{sala}-joyeria-suelo-destrozado{i}-gpt.webp') for i in (1, 2, 3)]
     paredes = [Image.open(f'assets/sources/suelos/{sala}-joyeria-pared-destrozada{i}-gpt.webp').convert('RGB').resize((48, 48), Image.LANCZOS)
                for i in (1, 2, 3)]

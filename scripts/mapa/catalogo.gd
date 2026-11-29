@@ -302,6 +302,13 @@ const MUEBLES := {
 	"joyavitrinabaja": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-gpt", "escala": 1.0},
 	"joyamostrador": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-gpt", "escala": 1.0},
 	"joyamostradordentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-dentro-gpt", "escala": 1.0},
+	# (30 nov, el dueño) y los de su cámara acorazada (de fotos suyas de cámaras de bancos): la estantería de lingotes (medio saqueada y
+	# casi vacía), el palé de lingotes, el bloque de cajas de seguridad en isla y una caja arrancada en el suelo
+	"joyalingotes": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-gpt", "escala": 1.0},
+	"joyalingotesvacia": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-vacia-gpt", "escala": 1.0},
+	"joyapale": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-gpt", "escala": 1.0},
+	"joyabloque": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-gpt", "escala": 1.0},
+	"joyacaja": {"len": 44, "dep": 16, "paredes": "", "archivo": "centro/joyeria-caja-suelo-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
 	# (abandonado, destrozado y saqueado), y la silla gamer suelta (de espaldas, rajada y volcada). (27 nov) Con "luz", echan una luz de ese
@@ -1021,7 +1028,19 @@ const SALAS := {
 	# la trastienda y la cámara acorazada (el centro libre, para la vitrina del premio: joyeria.gd), vacías mientras se
 	# rehacen (29 nov, el dueño), y el aseo de empleados (M81) de la joyería fija (M77)
 	"trastienda-joyeria": {"colocados": {"abajo": [], "arriba": []}},
-	"acorazada-joyeria": {"colocados": {"abajo": [], "arriba": []}},
+	# (30 nov, el dueño) la cámara, con sus muebles de GPT: las estanterías de lingotes contra la pared de arriba (sin tapar el centro ni la
+	# puerta, en la inversa), los bloques de cajas de seguridad a los lados, los palés abajo en las esquinas y dos cajas arrancadas por
+	# el suelo; el centro, libre para la vitrina del premio (joyeria.gd). Igual en las dos versiones
+	"acorazada-joyeria": {"colocados": {
+		"abajo": [["joyalingotes", 2.0], ["joyalingotesvacia", 5.5], ["joyalingotesvacia", 14.5], ["joyalingotes", 18.0],
+			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
+			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
+			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
+		"arriba": [["joyalingotes", 2.0], ["joyalingotesvacia", 5.5], ["joyalingotesvacia", 14.5], ["joyalingotes", 18.0],
+			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
+			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
+			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
+	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],

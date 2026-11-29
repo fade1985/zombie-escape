@@ -79,6 +79,8 @@ const ESTILO_TIENDA := {
 	# como un almacén y la cámara acorazada con suelo de chapa de acero
 	# (29 nov, el dueño) rehecha: porcelánico blanco y pared blanca con rodapié de aluminio, de GPT (tools/suelos_joyeria_gpt.py)
 	"tienda-joyeria": [["venta-joyeria-d1"], "venta-joyeria-d1", "venta"],
+	# (30 nov, el dueño) y la cámara acorazada: losas de hormigón pulido y un muro de cajas de seguridad de acero, de GPT
+	"acorazada-joyeria": [["acorazada-joyeria-d1"], "acorazada-joyeria-d1", "almacen"],
 	# la Cocina central del cocinero ("jefe-<apt.tipo>", 24 nov, el dueño): suelo de rejillas de acero, para que el fuego de
 	# los fogones en damero salga de debajo; cada panel es un cuadro del damero (tools/suelo_rejilla.py)
 	"jefe-cocinero": [["rejilla"], "venta"],
@@ -206,6 +208,9 @@ const MEZCLA_TIENDA := {
 	# (29 nov, el dueño) la sala de venta de la joyería (los cristales y la sangre, d2, y el boquete y la quemadura, d3, los que menos)
 	"tienda-joyeria": {"suelos": [["venta-joyeria-d1", 4], ["venta-joyeria-d2", 1], ["venta-joyeria-d3", 1]],
 		"paredes": [["venta-joyeria-d1", 3], ["venta-joyeria-d2", 1], ["venta-joyeria-d3", 1]]},
+	# (30 nov, el dueño) y su cámara acorazada (la sangre y los sobres, d2, y la explosión, d3, los que menos)
+	"acorazada-joyeria": {"suelos": [["acorazada-joyeria-d1", 4], ["acorazada-joyeria-d2", 1], ["acorazada-joyeria-d3", 1]],
+		"paredes": [["acorazada-joyeria-d1", 3], ["acorazada-joyeria-d2", 1], ["acorazada-joyeria-d3", 1]]},
 	"tienda-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
 		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]},
 	"pasaje-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],

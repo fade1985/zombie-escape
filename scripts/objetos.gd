@@ -91,7 +91,9 @@ const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	# (29 nov) y la nevera, el horno, la estantería y la isla de su cocina
 	"cocinanevera", "cocinahorno", "cocinaestanteria", "cocinaisla",
 	# (29 nov) y el mostrador y las vitrinas altas de la joyería
-	"joyamostrador", "joyamostradordentro", "joyavitrinaalta", "joyavitrinacollares", "joyatorre"]
+	"joyamostrador", "joyamostradordentro", "joyavitrinaalta", "joyavitrinacollares", "joyatorre",
+	# (30 nov) y las estanterías de lingotes y los bloques de cajas de su cámara acorazada
+	"joyalingotes", "joyalingotesvacia", "joyabloque"]
 const PIEZA_MUEBLE := 0.35   # probabilidad de que un mueble tenga un material
 const PIEZAS_JEFE := 4       # las que soltaba cada jefe al caer en el centro comercial y en la torre (desde el 16 nov ya no: los muebles)
 
