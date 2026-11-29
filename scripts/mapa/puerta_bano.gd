@@ -89,6 +89,7 @@ const HOLGURA := 8.0        # lo que se mira alrededor del hueco para ver si hay
 const VUELTA := 2.5         # lo rápido que gira al abrirse o cerrarse (en 0,4 s)
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
 const CAMARA_JOYERIA := preload("res://assets/sprites/puerta-camara-joyeria.png")   # la blindada de la joyería, de frente: 28 × 43 píxeles
+const CAMARA_JOYERIA_CANTO := preload("res://assets/sprites/puerta-camara-joyeria-canto.png")   # y su canto, con los cierres: 12 × 43
 
 var hueco: Dictionary
 var alto := ALTO            # lo alto de esta hoja, de frente (alargar)
@@ -427,9 +428,13 @@ func _draw() -> void:
 			if abierta > 0.0:
 				# el canto de fuera, que da a la luz
 				var punta := bisagra + Vector2(cos(giro), sin(giro)) * ancho
-				var canto := Rect2(punta.x, punta.y - alto, maxf(2.0, (12.0 if acero else 6.0) * sin(giro)), alto)   # (la blindada, gruesa)
-				draw_rect(canto, Color("#9aa3aa") if acero or metalizada else Color("#568abe") if trastero else Color("#b07a4e"))
-				draw_rect(canto, LINEA, false, 2.0)
+				if acero:
+					# la blindada de la joyería: su canto grueso de GPT, con los cierres saliendo (tools/puerta_camara_joyeria.py)
+					draw_texture_rect(CAMARA_JOYERIA_CANTO, Rect2(punta.x, punta.y - alto, CAMARA_JOYERIA_CANTO.get_width() * 2.0 * sin(giro), alto), false)
+				else:
+					var canto := Rect2(punta.x, punta.y - alto, maxf(2.0, 6.0 * sin(giro)), alto)
+					draw_rect(canto, Color("#9aa3aa") if metalizada else Color("#568abe") if trastero else Color("#b07a4e"))
+					draw_rect(canto, LINEA, false, 2.0)
 		# la barricada: tablas torcidas de lado a lado, más anchas que la puerta, con un clavo en cada punta
 		for i in tablas:
 			var y: float = r.end.y - alto + alto * [0.18, 0.4, 0.62, 0.84][i]

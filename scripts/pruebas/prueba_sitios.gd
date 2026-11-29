@@ -2983,7 +2983,7 @@ func probar_ascensor() -> void:
 # Con "--captura --edificio centro --joyeria": la prueba de la cámara acorazada (joyeria.gd), con la joyería en la
 # planta baja. Johnny delante de la puerta blindada cerrada (captura-joyeria-camara.png); arrimarse a la cerradura sin
 # llave: el aviso y, a la segunda, la alarma con el cartel y los primeros zombis (captura-joyeria-alarma.png); la
-# cuenta adelantada hasta el final: la puerta se abre (captura-joyeria-abierta.png). Luego la otra manera: en el
+# cuenta adelantada hasta el final: la puerta se abre (a medio abrir, captura-joyeria-media.png, y abierta, captura-joyeria-abierta.png). Luego la otra manera: en el
 # pasillo cae el guardia y suelta las dos llaves (captura-joyeria-dorada.png), Johnny coge la dorada y, con la
 # cámara otra vez cerrada, la cerradura la abre sin alarma. Lo cuenta todo en la terminal
 func probar_joyeria() -> void:
@@ -3028,6 +3028,12 @@ func probar_joyeria() -> void:
 		joyeria.puerta.is_in_group("obstaculos") if is_instance_valid(joyeria.puerta) else false, aviso.text])
 	for z in get_tree().get_nodes_in_group("zombis"):
 		z.queue_free()
+	# la puerta a medio abrir, con su canto grueso y los cierres (captura-joyeria-media.png); luego sigue abriéndose
+	if is_instance_valid(joyeria.puerta):
+		joyeria.puerta.abierta = 0.45
+		joyeria.puerta.queue_redraw()
+		await get_tree().process_frame
+		Captura.foto("captura-joyeria-media.png")
 	await get_tree().create_timer(0.8, false).timeout
 	Captura.foto("captura-joyeria-abierta.png")
 	# el premio: la vitrina dentro de la cámara y el logro; al pisarla, el arma a la mano y el fajo
