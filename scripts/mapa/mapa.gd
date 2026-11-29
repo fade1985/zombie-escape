@@ -77,7 +77,8 @@ const ESTILO_TIENDA := {
 	"probadores": [["moqueta"], "venta"],
 	# la joyería (parte 9): su sala de venta con mármol ("<uso>-<tipo de tienda>" manda sobre "<uso>"), la trastienda
 	# como un almacén y la cámara acorazada con suelo de chapa de acero
-	"tienda-joyeria": [["marmol"], "venta"],
+	# (29 nov, el dueño) rehecha: porcelánico blanco y pared blanca con rodapié de aluminio, de GPT (tools/suelos_joyeria_gpt.py)
+	"tienda-joyeria": [["venta-joyeria-d1"], "venta-joyeria-d1", "venta"],
 	# la Cocina central del cocinero ("jefe-<apt.tipo>", 24 nov, el dueño): suelo de rejillas de acero, para que el fuego de
 	# los fogones en damero salga de debajo; cada panel es un cuadro del damero (tools/suelo_rejilla.py)
 	"jefe-cocinero": [["rejilla"], "venta"],
@@ -202,6 +203,9 @@ const MEZCLA_TIENDA := {
 		"paredes": [["camara-supermercado-d1", 2], ["camara-supermercado-d2", 1], ["camara-supermercado-d3", 1]]},
 	# y su comedor (la comida y el ketchup, y las tablas rotas y la quemadura, d2 y d3, los que menos, que se ven mucho: la quemadura y
 	# el boquete, tan grandes y oscuros, con 3 a 1 salían en casi la mitad de los trozos)
+	# (29 nov, el dueño) la sala de venta de la joyería (los cristales y la sangre, d2, y el boquete y la quemadura, d3, los que menos)
+	"tienda-joyeria": {"suelos": [["venta-joyeria-d1", 4], ["venta-joyeria-d2", 1], ["venta-joyeria-d3", 1]],
+		"paredes": [["venta-joyeria-d1", 3], ["venta-joyeria-d2", 1], ["venta-joyeria-d3", 1]]},
 	"tienda-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],
 		"paredes": [["comedor-restaurante-d1", 3], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]]},
 	"pasaje-restaurante": {"suelos": [["comedor-restaurante-d1", 4], ["comedor-restaurante-d2", 1], ["comedor-restaurante-d3", 1]],

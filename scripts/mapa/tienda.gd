@@ -70,8 +70,9 @@ const TIPOS := {
 	"joyeria": {"nombre": "Joyería", "neon": "JOYAS", "salas": ["trastienda", "acorazada"],   # [traducir]
 		"color": Color("#ffd23f"),
 		# (29 nov, el dueño) rehecha como las demás (50 × 30): su aseo, igual que el de la ropa; la sala de venta, la trastienda y la
-		# cámara, de momento con lo de antes, hasta que lleguen sus suelos, paredes y muebles de GPT
-		"destrozada": ["bano"]},
+		# cámara, de momento con lo de antes, hasta que lleguen sus suelos, paredes y muebles de GPT. La sala de venta, con su suelo y
+		# pared de GPT, destrozados; mientras se rehace, "despejadas" (sin restos ni sangre por el suelo ni nada en las paredes)
+		"destrozada": ["bano", "tienda"], "despejadas": {"suelo": ["tienda"], "pared": ["tienda"]}},
 	# Los departamentos de Torre Velaria (el tercer edificio: docs/PLAN_TERCER_EDIFICIO.md). Son tiendas para el código
 	# (un local con su sala grande delante y sus habitaciones al fondo), pero de la torre ("edificio"); el "neon" es su
 	# rótulo iluminado. "desde": la planta desde la que sale (Dirección, solo de la planta 20 arriba). "presta": el plano de la
