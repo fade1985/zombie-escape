@@ -1,16 +1,15 @@
-# La puerta blindada de la cámara acorazada de la joyería, de frente (30 nov, el dueño; de GPT, desde una foto suya de la puerta
-# de una cámara de banco: assets/sources/centro/joyeria-puerta-camara-gpt.webp, una plancha de acero cuadrada con remaches, la
-# puerta redonda, las bisagras a la izquierda, la rueda, las barras de cierre y una mano de sangre). Reducida MEZCLANDO colores
-# (LANCZOS, alfa premultiplicado, «como los muebles») a 44 × 43 píxeles, que en el juego son 88 × 86 unidades: la hoja de un hueco
-# de 3 casillas (mapa/puerta_bano.gd, acero_de_frente). Y la abierta (joyeria-puerta-camara-abierta-gpt.webp: la misma plancha con
-# la puerta redonda abierta hacia la izquierda y los lingotes dentro), del mismo tamaño, que se ve al abrirse
+# La puerta blindada de la cámara acorazada de la joyería, de frente (30 nov, el dueño; de GPT, desde una foto suya de una puerta
+# acorazada: assets/sources/centro/joyeria-puerta-camara-gpt.webp, la hoja sola, de acero antracita, con las bisagras a la
+# izquierda, el volante de tres brazos, el teclado, la cerradura, el tirador y una mano de sangre). Reducida MEZCLANDO colores
+# (LANCZOS, alfa premultiplicado, «como los muebles») a 28 × 43 píxeles, que en el juego son 56 × 86 unidades: la hoja de un hueco
+# de 2 casillas, como las demás puertas (mapa/puerta_bano.gd, acero_de_frente). Al abrirse gira sobre sus bisagras como ellas
 #   py tools/puerta_camara_joyeria.py   (y luego Godot --headless --path . --import)
 from collections import deque
 from PIL import Image
 
-PUERTAS = [("assets/sources/centro/joyeria-puerta-camara-gpt.webp", "assets/sprites/puerta-camara-joyeria.png"),
-	("assets/sources/centro/joyeria-puerta-camara-abierta-gpt.webp", "assets/sprites/puerta-camara-joyeria-abierta.png")]
-TAMANO = (44, 43)
+ORIGEN = "assets/sources/centro/joyeria-puerta-camara-gpt.webp"
+SALIDA = "assets/sprites/puerta-camara-joyeria.png"
+TAMANO = (28, 43)
 
 
 def quitar_fondo(im):
@@ -32,10 +31,9 @@ def quitar_fondo(im):
     return im
 
 
-for origen, salida in PUERTAS:
-	hoja = quitar_fondo(Image.open(origen).convert("RGBA"))
-	hoja = hoja.crop(hoja.getbbox())
-	s = hoja.convert("RGBa").resize(TAMANO, Image.LANCZOS).convert("RGBA")
-	s.putalpha(s.split()[3].point(lambda v: 255 if v > 110 else 0))
-	s.save(salida)
-	print(f"{salida}: {s.size}")
+hoja = quitar_fondo(Image.open(ORIGEN).convert("RGBA"))
+hoja = hoja.crop(hoja.getbbox())
+s = hoja.convert("RGBa").resize(TAMANO, Image.LANCZOS).convert("RGBA")
+s.putalpha(s.split()[3].point(lambda v: 255 if v > 110 else 0))
+s.save(SALIDA)
+print(f"{SALIDA}: {s.size} (de {hoja.size})")

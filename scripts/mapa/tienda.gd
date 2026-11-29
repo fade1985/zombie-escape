@@ -523,7 +523,7 @@ const PLANOS := {
 	# la joyería: al fondo, el aseo de empleados, la trastienda (el aseo se abre a ella) y la cámara acorazada, con su
 	# única puerta a la sala de venta (Planta la vuelve de acero y cerrada: joyeria.gd). Desde el 29 nov (el dueño), con la
 	# misma distribución y tamaño que las demás (50 × 30): el aseo, 7 × 12, la trastienda, 17 × 12, y la cámara, 20 × 12 con su
-	# puerta en medio (desde el 30 nov, de 3 casillas: la puerta blindada de GPT, más grande); la sala de venta, 46 × 13. El plano de antes (34 × 30), en git
+	# puerta en medio; la sala de venta, 46 × 13. El plano de antes (34 × 30), en git
 	"joyeria": [
 		"##################################################",
 		"##################################################",
@@ -539,7 +539,7 @@ const PLANOS := {
 		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
 		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
 		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
-		"#################  ##################   ##########",   # no-tr
+		"#################  ##################  ###########",   # no-tr
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",

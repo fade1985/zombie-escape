@@ -88,8 +88,7 @@ const ALCANCE_LADO := 32.0  # y lo que sobra por los lados del hueco (antes 16)
 const HOLGURA := 8.0        # lo que se mira alrededor del hueco para ver si hay alguien dentro al cerrar
 const VUELTA := 2.5         # lo rápido que gira al abrirse o cerrarse (en 0,4 s)
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
-const CAMARA_JOYERIA := preload("res://assets/sprites/puerta-camara-joyeria.png")   # la blindada de la joyería, de frente: 44 × 43 píxeles
-const CAMARA_JOYERIA_ABIERTA := preload("res://assets/sprites/puerta-camara-joyeria-abierta.png")   # y abierta
+const CAMARA_JOYERIA := preload("res://assets/sprites/puerta-camara-joyeria.png")   # la blindada de la joyería, de frente: 28 × 43 píxeles
 
 var hueco: Dictionary
 var alto := ALTO            # lo alto de esta hoja, de frente (alargar)
@@ -413,21 +412,22 @@ func _draw() -> void:
 		var ancho := r.size.x - MARCO * 2
 		var giro := abierta * GIRO
 		var bisagra := Vector2(r.position.x + MARCO + temblor, r.end.y)
-		if acero:
-			# la blindada de la joyería no gira: la plancha se queda en el hueco y, al abrirse, se funde con su dibujo abierto
-			acero_de_frente(Rect2(bisagra.x, r.end.y - alto, ancho, alto))
-		elif abierta >= 1.0:
+		if abierta >= 1.0 and not acero:
 			# abierta del todo: su dibujo, con la esquina de arriba a la izquierda en la bisagra (con su canto y su sombra)
 			var dibujo: Texture2D = ABIERTA_TRASTERO if trastero else madera.abierta
 			draw_texture_rect(dibujo, Rect2(bisagra - Vector2(0, alto), dibujo.get_size() * 2.0), false)
 		else:
 			draw_set_transform_matrix(Transform2D(Vector2(cos(giro), sin(giro)), Vector2(0, 1), bisagra))
-			pintar_frente(Rect2(0, -alto, ancho, alto), Color.WHITE.darkened(0.15 * abierta))
+			var hoja := Rect2(0, -alto, ancho, alto)
+			if acero:
+				acero_de_frente(hoja)
+			else:
+				pintar_frente(hoja, Color.WHITE.darkened(0.15 * abierta))
 			draw_set_transform_matrix(Transform2D.IDENTITY)
 			if abierta > 0.0:
 				# el canto de fuera, que da a la luz
 				var punta := bisagra + Vector2(cos(giro), sin(giro)) * ancho
-				var canto := Rect2(punta.x, punta.y - alto, maxf(2.0, 6.0 * sin(giro)), alto)
+				var canto := Rect2(punta.x, punta.y - alto, maxf(2.0, (12.0 if acero else 6.0) * sin(giro)), alto)   # (la blindada, gruesa)
 				draw_rect(canto, Color("#9aa3aa") if acero or metalizada else Color("#568abe") if trastero else Color("#b07a4e"))
 				draw_rect(canto, LINEA, false, 2.0)
 		# la barricada: tablas torcidas de lado a lado, más anchas que la puerta, con un clavo en cada punta
@@ -531,15 +531,11 @@ func pintar_frente(hoja: Rect2, tinte: Color) -> void:
 	draw_texture_rect_region(dibujo, hoja, Rect2(Vector2(modelo * frente.x, 0), frente), tinte)
 
 
-# La puerta blindada de la cámara acorazada de la joyería, de frente, en "hoja" (el hueco dentro del marco): desde el 30 nov (el
-# dueño), las de GPT (tools/puerta_camara_joyeria.py), del tamaño de la hoja de un hueco de 3 casillas: cerrada, una plancha de acero
-# con la puerta redonda, sus bisagras, la rueda y las barras de cierre; abierta, la misma plancha con la puerta redonda abierta hacia
-# la izquierda y los lingotes dentro. No gira: al abrirse, la cerrada se va fundiendo con la abierta
+# La puerta blindada de la cámara acorazada de la joyería, de frente ("hoja" con el pie en 0): desde el 30 nov (el dueño), la de
+# GPT (tools/puerta_camara_joyeria.py): una hoja de acero antracita con sus bisagras, el volante, el teclado y el tirador, del
+# tamaño de las demás. Gira como la de madera y se oscurece al abrirse
 func acero_de_frente(hoja: Rect2) -> void:
-	if abierta > 0.0:
-		draw_texture_rect(CAMARA_JOYERIA_ABIERTA, hoja, false)
-	if abierta < 1.0:
-		draw_texture_rect(CAMARA_JOYERIA, hoja, false, Color(1, 1, 1, 1.0 - abierta))
+	draw_texture_rect(CAMARA_JOYERIA, hoja, false, Color.WHITE.darkened(0.15 * abierta))
 	draw_rect(hoja, LINEA, false, 2.0)
 
 
