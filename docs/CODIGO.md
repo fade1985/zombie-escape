@@ -1325,7 +1325,7 @@ en una línea.
   El almacén (26 nov, el dueño): los muebles del de la ropa redibujados por GPT con comida, en una sola imagen (`almacen-supermercado-gpt.webp`)
   recortada en diez (`estante-super1` a `4`, `bultos-super1` a `5`, `carretilla-super`): `superestante1..4` (84 × 132: latas y botes, pasta y
   arroz, bebidas y saqueada), `superbultos1..5` (64 de ancho) y `supercarretilla` (46), en los mismos sitios. Las estanterías y las cajas sueltan piezas.
-- **El restaurante, rehecho por dentro** (28 nov, el dueño; en marcha): con la misma distribución y tamaño que el supermercado (50 × 30):
+- **El restaurante, rehecho por dentro** (28 nov, el dueño; terminado el 29): con la misma distribución y tamaño que el supermercado (50 × 30):
   arriba, los dos aseos de los clientes (7 × 5 y 7 × 6, letra B), un pasillo (2 × 12, letra L, uso "pasaje", con el suelo y la pared del
   comedor), la cocina (17 × 12, con el fuego delante de sus fogones y freidoras, `Peligros.FUEGO`) y la cámara frigorífica (17 × 12, con su
   frío); abajo, el comedor (46 × 13). (28 nov, el dueño) el aseo de antes, de empleados y abierto a la cocina, partido en dos por un tabique:
@@ -1345,7 +1345,7 @@ en una línea.
   comedor, de madera, la de siempre (28 nov, el dueño; antes, metálica: `mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
   puerta metálica en el tabique entre las dos (en las filas 5 y 6 de dentro,
   centrada en lo que se ve de la cocina; el fogón que había en esa pared, quitado; en la inversa, las estanterías de la cámara, como en
-  la normal, y la burra y el palé, más abajo). La cocina y el comedor, con sus muebles de GPT (abajo). Mientras se rehace, el comedor y la cocina van `"despejadas"`. Prueba:
+  la normal, y la burra y el palé, más abajo). La cocina y el comedor, con sus muebles de GPT (abajo). (29 nov, el dueño: terminado) ya no va `"despejadas"`: restos, sangre y suciedad por el suelo y cosas en las paredes. Prueba:
   `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
   El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón
   con rodapié blanco), destrozados, tres de cada, de GPT: `py tools/suelos_restaurante_gpt.py` (`assets/sources/suelos/comedor-restaurante-suelo-destrozado<N>-gpt.webp`

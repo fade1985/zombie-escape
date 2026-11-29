@@ -50,9 +50,8 @@ const TIPOS := {
 		"color": Color("#ff4f5e"),
 		# (28 nov, el dueño) rehecho como el supermercado: su aseo, igual que el de la ropa, la cocina en el sitio del almacén y la cámara
 		# en el del taller, igual que la del súper (su suelo, pared y muebles), y su comedor y su cocina, con su suelo y pared de GPT,
-		# destrozados. Mientras se rehace, sin nada por el suelo ni en las paredes del comedor y de la cocina ("despejadas", mapa.despejada)
-		"destrozada": ["bano", "camara", "tienda", "cocina", "pasaje"],
-		"despejadas": {"suelo": ["tienda", "cocina", "pasaje"], "pared": ["tienda", "cocina", "pasaje"]}},
+		# destrozados. (29 nov, el dueño: terminado) ya no va "despejadas": restos, sangre y suciedad por el suelo y cosas en las paredes
+		"destrozada": ["bano", "camara", "tienda", "cocina", "pasaje"]},
 	# (18 nov, el dueño: la primera que se rehace por dentro. "sube": su pared, de 4 casillas en vez de 3, y sus puertas de
 	# dentro, más altas: con la de siempre, la dependienta, de 112 px, era más alta que las puertas; Planta.generar, mapa.gd.
 	# "destrozada": las salas que ya están rehechas (el aseo, los probadores, el almacén y, desde el 19 nov, la sala de venta, "tienda") con
