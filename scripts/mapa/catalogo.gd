@@ -292,6 +292,16 @@ const MUEBLES := {
 	"comedorjardinera": {"len": 144, "dep": 28, "paredes": "", "archivo": "centro/restaurante-jardinera-gpt", "escala": 1.0},
 	"comedoratril": {"len": 36, "dep": 24, "paredes": "", "archivo": "centro/restaurante-atril-gpt", "escala": 1.0},
 	"comedoraparador": {"len": 112, "dep": 36, "paredes": "", "archivo": "centro/restaurante-aparador-gpt", "escala": 1.0},
+	# (29 nov, el dueño) la sala de venta de la joyería, de GPT desde fotos suyas (vitrinas de cristal con perfiles de aluminio y fondo de
+	# madera clara, mostrador de madera; saqueado: cristales rotos, sangre y polvo; tools/muebles_joyeria_gpt.py): las vitrinas altas de
+	# pared (la de joyas, la de collares y la torre de relojes), la baja de cristal en isla y el mostrador con la caja (desde el cliente y
+	# desde el dependiente)
+	"joyavitrinaalta": {"len": 68, "dep": 32, "paredes": "", "archivo": "centro/joyeria-vitrina-alta-gpt", "escala": 1.0},
+	"joyavitrinacollares": {"len": 68, "dep": 32, "paredes": "", "archivo": "centro/joyeria-vitrina-collares-gpt", "escala": 1.0},
+	"joyatorre": {"len": 44, "dep": 32, "paredes": "", "archivo": "centro/joyeria-torre-relojes-gpt", "escala": 1.0},
+	"joyavitrinabaja": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-gpt", "escala": 1.0},
+	"joyamostrador": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-gpt", "escala": 1.0},
+	"joyamostradordentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-dentro-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
 	# (abandonado, destrozado y saqueado), y la silla gamer suelta (de espaldas, rajada y volcada). (27 nov) Con "luz", echan una luz de ese
@@ -980,9 +990,33 @@ const SALAS := {
 	# la joyería (parte 9): vitrinas bajas en filas, vitrinas altas contra la pared; detrás, la trastienda (como un
 	# almacén pequeño) y la cámara acorazada con sus cajas fuertes
 	"tienda-joyeria": {
-		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás) Vacía mientras se rehace:
-		# sus muebles de GPT, cuando lleguen
-		"colocados": {"abajo": [], "arriba": []},
+		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás, y sus muebles de GPT) Con la puerta
+		# abajo: contra la pared de arriba, las vitrinas altas (la de joyas, la de collares y la torre de relojes) con el mismo hueco entre
+		# todo en cada trozo de pared (entre las puertas de la trastienda y de la cámara, con las hornacinas colgadas entre ellas:
+		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de cuatro vitrinas bajas a cada lado del paso de la
+		# entrada. Volteada, las altas en la pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
+		# desde el dependiente, abajo, entre las puertas
+		"colocados": {
+			"abajo": [
+				["joyavitrinaalta", 2.042], ["joyatorre", 4.771], ["joyavitrinacollares", 7.5], ["joyatorre", 10.229], ["joyavitrinaalta", 12.959],
+				["joyavitrinacollares", 18.735], ["joyavitrinaalta", 23.578], ["joyavitrinaalta", 28.422], ["joyavitrinacollares", 33.266],
+				["joyavitrinaalta", 38.938], ["joyavitrinaalta", 44.062],
+				["joyamostrador", 23.0, "libre", 3.25],
+				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.0, "libre", 5.5], ["joyavitrinabaja", 12.0, "libre", 5.5], ["joyavitrinabaja", 16.0, "libre", 5.5],
+				["joyavitrinabaja", 30.0, "libre", 5.5], ["joyavitrinabaja", 34.0, "libre", 5.5], ["joyavitrinabaja", 38.0, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
+				["joyavitrinabaja", 4.0, "libre", 8.25], ["joyavitrinabaja", 8.0, "libre", 8.25], ["joyavitrinabaja", 12.0, "libre", 8.25], ["joyavitrinabaja", 16.0, "libre", 8.25],
+				["joyavitrinabaja", 30.0, "libre", 8.25], ["joyavitrinabaja", 34.0, "libre", 8.25], ["joyavitrinabaja", 38.0, "libre", 8.25], ["joyavitrinabaja", 42.0, "libre", 8.25],
+			],
+			"arriba": [
+				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
+				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
+				["joyavitrinabaja", 4.0, "libre", 3.5], ["joyavitrinabaja", 8.0, "libre", 3.5], ["joyavitrinabaja", 12.0, "libre", 3.5], ["joyavitrinabaja", 16.0, "libre", 3.5],
+				["joyavitrinabaja", 30.0, "libre", 3.5], ["joyavitrinabaja", 34.0, "libre", 3.5], ["joyavitrinabaja", 38.0, "libre", 3.5], ["joyavitrinabaja", 42.0, "libre", 3.5],
+				["joyavitrinabaja", 4.0, "libre", 6.25], ["joyavitrinabaja", 8.0, "libre", 6.25], ["joyavitrinabaja", 12.0, "libre", 6.25], ["joyavitrinabaja", 16.0, "libre", 6.25],
+				["joyavitrinabaja", 30.0, "libre", 6.25], ["joyavitrinabaja", 34.0, "libre", 6.25], ["joyavitrinabaja", 38.0, "libre", 6.25], ["joyavitrinabaja", 42.0, "libre", 6.25],
+				["joyamostradordentro", 23.0, "libre", 8.5],
+			],
+		},
 	},
 	# la trastienda y la cámara acorazada (el centro libre, para la vitrina del premio: joyeria.gd), vacías mientras se
 	# rehacen (29 nov, el dueño), y el aseo de empleados (M81) de la joyería fija (M77)

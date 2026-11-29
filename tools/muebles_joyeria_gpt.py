@@ -1,0 +1,99 @@
+# Los muebles de la sala de venta de la joyería (29 nov, el dueño; de GPT, desde fotos suyas de joyerías: vitrinas de cristal con
+# perfiles de aluminio y fondo de madera clara, mostrador de madera, todo saqueado: cristales rotos, sangre y polvo): 9 imágenes sobre
+# negro puro (assets/sources/centro/joyeria-<nombre>-gpt.webp) reducidas a sprite de escala 1 MEZCLANDO colores (LANCZOS, alfa
+# premultiplicado, «como los muebles») y pixeladas (cada píxel, un cuadrado de 2 × 2), como los del restaurante
+# (tools/muebles_restaurante_gpt.py, de donde sale esta):
+#   vitrina-alta, vitrina-collares, torre-relojes -> joyavitrinaalta, joyavitrinacollares, joyatorre: las altas, contra la pared
+#   vitrina-baja              -> joyavitrinabaja: la de cristal en isla
+#   mostrador, mostrador-dentro -> joyamostrador, joyamostradordentro: el mostrador con la caja, desde el cliente y desde el dependiente
+#   hornacina, cuadro         -> joyahornacina, joyacuadro: no son muebles, van colgados en la pared (mapa.gd, PANELES_TIENDA)
+#   alfombra                  -> joyaalfombra: la alfombra persa, en el suelo
+#   py tools/muebles_joyeria_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
+import json
+import sys
+from collections import deque
+from PIL import Image
+
+# (imagen, tipo, largo): el largo en el juego, en unidades (escala 1: un píxel por unidad; una casilla, 32); el alto sale de la
+# proporción. Las sillas de las mesas, del mismo tamaño en las tres (unas 44 unidades de ancho), y la rota, a la misma escala que la entera
+MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavitrinacollares", 72), ("torre-relojes", "joyatorre", 44),
+           ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
+           ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("alfombra", "joyaalfombra", 176)]
+CON_HUECOS = set()
+HUECO_MIN = 1000
+# lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
+ALTO_MAX = {"joyavitrinaalta": 136, "joyavitrinacollares": 136, "joyatorre": 136}
+# el fondo: lo que se llega desde el borde más oscuro que esto (la hornacina lleva un halo de luz alrededor, que se quita)
+FONDO = {"joyahornacina": 70}
+# lo grande que es cada píxel del dibujo (como los muebles de la tienda de ropa: 2, el mismo detalle que el resto del juego)
+PIXEL = 2
+
+
+def quitar_fondo(im, oscuro=8):
+    """El negro puro que se llega desde el borde, transparente."""
+    px = im.load()
+    w, h = im.size
+    hecho = bytearray(w * h)
+    cola = deque([(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)])
+    while cola:
+        x, y = cola.popleft()
+        if x < 0 or y < 0 or x >= w or y >= h or hecho[y * w + x] or max(px[x, y][:3]) >= oscuro:
+            continue
+        hecho[y * w + x] = 1
+        cola.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    for y in range(h):
+        for x in range(w):
+            if hecho[y * w + x]:
+                px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def quitar_huecos(im):
+    """Los huecos cerrados de negro puro de más de HUECO_MIN píxeles, transparentes."""
+    px = im.load()
+    w, h = im.size
+    visto = bytearray(w * h)
+    for y0 in range(h):
+        for x0 in range(w):
+            if visto[y0 * w + x0] or px[x0, y0][3] == 0 or max(px[x0, y0][:3]) >= 8:
+                continue
+            visto[y0 * w + x0] = 1
+            cola = deque([(x0, y0)])
+            hueco = []
+            while cola:
+                x, y = cola.popleft()
+                hueco.append((x, y))
+                for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= a < w and 0 <= b < h and not visto[b * w + a] and px[a, b][3] and max(px[a, b][:3]) < 8:
+                        visto[b * w + a] = 1
+                        cola.append((a, b))
+            if len(hueco) > HUECO_MIN:
+                for x, y in hueco:
+                    px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+solo = set(sys.argv[1:])   # py tools/muebles_joyeria_gpt.py [tipo ...]: solo esos
+for origen, tipo, largo in MUEBLES:
+    if solo and tipo not in solo:
+        continue
+    im = quitar_fondo(Image.open(f"assets/sources/centro/joyeria-{origen}-gpt.webp").convert("RGBA"), FONDO.get(tipo, 8))
+    if tipo in CON_HUECOS:
+        im = quitar_huecos(im)
+    im = im.crop(im.getbbox())
+    alto = round(largo * im.height / im.width)
+    if tipo in ALTO_MAX and alto > ALTO_MAX[tipo]:   # más alto de la cuenta: se estrecha para que quepa
+        largo, alto = round(largo * ALTO_MAX[tipo] / alto), ALTO_MAX[tipo]
+    # se reduce a la mitad mezclando colores y se vuelve a doblar sin mezclar: cada píxel, un cuadrado de PIXEL x PIXEL
+    peq = (max(1, round(largo / PIXEL)), max(1, round(alto / PIXEL)))
+    s = im.convert("RGBa").resize(peq, Image.LANCZOS).convert("RGBA")
+    s.putalpha(s.split()[3].point(lambda v: 255 if v > 110 else 0))
+    s = s.resize((peq[0] * PIXEL, peq[1] * PIXEL), Image.NEAREST)
+    ancho, alto = s.size
+    ruta = f"assets/sprites/mueble-{tipo}.png"
+    s.save(ruta)
+    with open(ruta.replace(".png", ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"cell": [ancho, alto], "pivot": [ancho // 2, alto], "scale": 1,
+                   "anims": {"idle": {"fps": 1, "dirs": {"south": {"row": 0, "frames": 1}}}}}, f, indent=2)
+        f.write("\n")
+    print(f"{tipo}: {ancho}x{alto} (de {im.width}x{im.height})")

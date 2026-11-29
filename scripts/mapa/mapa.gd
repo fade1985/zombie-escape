@@ -896,6 +896,12 @@ const PANELES_TIENDA := {"camara-supermercado": {
 		["mueble-comedorcuadro", 16.875, "alto"],
 		["mueble-comedoraplique", 30.958, "alto"], ["mueble-comedorespejo", 34.073, "alto"], ["mueble-comedoraplique", 37.1875, "alto"],
 		["mueble-comedorespejo", 40.302, "alto"], ["mueble-comedoraplique", 43.417, "alto"]],
+}, "joyeria": {   # (29 nov, el dueño) la sala de venta: las hornacinas iluminadas y los cuadros de GPT (tools/muebles_joyeria_gpt.py),
+	# colgados en los huecos entre las vitrinas altas (Catalogo.SALAS "tienda-joyeria"), con el mismo hueco entre todo
+	"abajo": [["mueble-joyahornacina", 21.156, "alto"], ["mueble-joyahornacina", 26.0, "alto"], ["mueble-joyahornacina", 30.844, "alto"],
+		["mueble-joyacuadro", 41.5, "alto"]],
+	"arriba": [["mueble-joyahornacina", 5.375, "alto"], ["mueble-joyacuadro", 11.375, "alto"], ["mueble-joyahornacina", 16.625, "alto"],
+		["mueble-joyahornacina", 29.375, "alto"], ["mueble-joyacuadro", 34.625, "alto"], ["mueble-joyahornacina", 40.625, "alto"]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],

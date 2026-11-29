@@ -1393,6 +1393,16 @@ en una línea.
   ["bano"]). La sala de venta, la trastienda y la cámara, de momento con los muebles de antes repartidos por el sitio nuevo, hasta que
   lleguen sus suelos, paredes y muebles de GPT. La prueba `--tiendas-fijas --tipo joyeria` pone la joyería en la planta que mira (antes
   no encontraba la normal). Prueba: `--tiendas-fijas --tipo joyeria` y `--joyeria` (la cámara).
+  La salida, con su puerta doble de acero de la fachada: en la normal, vista desde arriba (`puerta-abajo-joyeria.png`, de
+  `tools/puerta_abajo_joyeria.py` y `joyeria-arriba` de GPT; `puerta.gd` `ABAJO_JOYERIA`), y en la inversa, de frente (`JOYERIA`, con
+  `puerta.tienda`). La sala de venta (29 nov, de fotos de joyerías del dueño): suelo de porcelánico blanco (GPT lo dio en 6 × 6 baldosas:
+  96 × 96, una casilla cada una) y pared blanca con rodapié de aluminio, destrozados, tres de cada (`py tools/suelos_joyeria_gpt.py`,
+  `venta-joyeria-*`; `MEZCLA_TIENDA` "tienda-joyeria", 4 a 1 y 3 a 1), y `"despejadas"` mientras se rehace. Sus muebles de GPT
+  (`py tools/muebles_joyeria_gpt.py`, `joyeria-<nombre>-gpt.webp`): las vitrinas altas (`joyavitrinaalta`, `joyavitrinacollares`, `joyatorre`)
+  contra la pared de arriba con el mismo hueco entre todo en cada trozo, la baja en isla (`joyavitrinabaja`, dos filas de cuatro a cada lado
+  del paso de la entrada), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
+  las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). Se abren el mostrador y
+  las altas (`MUEBLES_CON_PIEZA`). La alfombra persa (`mueble-joyaalfombra.png`) está hecha pero aún no se pone.
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`
