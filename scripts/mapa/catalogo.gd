@@ -980,41 +980,14 @@ const SALAS := {
 	# la joyería (parte 9): vitrinas bajas en filas, vitrinas altas contra la pared; detrás, la trastienda (como un
 	# almacén pequeño) y la cámara acorazada con sus cajas fuertes
 	"tienda-joyeria": {
-		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás; de momento con los muebles
-		# de antes, repartidos, hasta que lleguen los de GPT) Con la puerta abajo: vitrinas altas contra la pared de arriba (sin
-		# tapar las puertas de la trastienda y de la cámara), la caja a la derecha, un banco a la izquierda y dos filas de cuatro
-		# vitrinas a cada lado del paso de la entrada. Volteada, las vitrinas altas en la pared de la entrada
-		"colocados": {
-			"abajo": [
-				["jewelcabinet", 1.0, "libre", 0.5625], ["jewelcabinet", 4.5, "libre", 0.5625], ["jewelcabinet", 8.0, "libre", 0.5625], ["jewelcabinet", 11.5, "libre", 0.5625],
-				["jewelcabinet", 19.0, "libre", 0.5625], ["jewelcabinet", 22.5, "libre", 0.5625], ["jewelcabinet", 26.0, "libre", 0.5625], ["jewelcabinet", 29.5, "libre", 0.5625], ["jewelcabinet", 39.5, "libre", 0.5625], ["jewelcabinet", 43.0, "libre", 0.5625],
-				["checkout", 6.0, "derecha"], ["bench", 6.0, "izquierda"],
-				["jewelcase", 4.0, "libre", 4.0], ["jewelcase", 8.0, "libre", 4.0], ["jewelcase", 12.0, "libre", 4.0], ["jewelcase", 16.0, "libre", 4.0],
-				["jewelcase", 26.0, "libre", 4.0], ["jewelcase", 30.0, "libre", 4.0], ["jewelcase", 34.0, "libre", 4.0], ["jewelcase", 38.0, "libre", 4.0],
-				["jewelcase", 4.0, "libre", 7.5], ["jewelcase", 8.0, "libre", 7.5], ["jewelcase", 12.0, "libre", 7.5], ["jewelcase", 16.0, "libre", 7.5],
-				["jewelcase", 26.0, "libre", 7.5], ["jewelcase", 30.0, "libre", 7.5], ["jewelcase", 34.0, "libre", 7.5], ["jewelcase", 38.0, "libre", 7.5],
-			],
-			"arriba": [
-				["jewelcabinet", 1.0], ["jewelcabinet", 4.5], ["jewelcabinet", 8.0], ["jewelcabinet", 11.5], ["jewelcabinet", 15.0],
-				["jewelcabinet", 28.0], ["jewelcabinet", 31.5], ["jewelcabinet", 35.0], ["jewelcabinet", 38.5], ["jewelcabinet", 42.0],
-				["checkout", 5.0, "derecha"], ["bench", 5.0, "izquierda"],
-				["jewelcase", 4.0, "libre", 3.5], ["jewelcase", 8.0, "libre", 3.5], ["jewelcase", 12.0, "libre", 3.5], ["jewelcase", 16.0, "libre", 3.5],
-				["jewelcase", 26.0, "libre", 3.5], ["jewelcase", 30.0, "libre", 3.5], ["jewelcase", 34.0, "libre", 3.5], ["jewelcase", 38.0, "libre", 3.5],
-				["jewelcase", 4.0, "libre", 7.0], ["jewelcase", 8.0, "libre", 7.0], ["jewelcase", 12.0, "libre", 7.0], ["jewelcase", 16.0, "libre", 7.0],
-				["jewelcase", 26.0, "libre", 7.0], ["jewelcase", 30.0, "libre", 7.0], ["jewelcase", 34.0, "libre", 7.0], ["jewelcase", 38.0, "libre", 7.0],
-			],
-		},
+		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás) Vacía mientras se rehace:
+		# sus muebles de GPT, cuando lleguen
+		"colocados": {"abajo": [], "arriba": []},
 	},
-	# la trastienda, la cámara acorazada (las cajas fuertes en el fondo y el centro libre, para la vitrina del premio:
-	# joyeria.gd) y el aseo de empleados (M81) de la joyería fija (M77)
-	"trastienda-joyeria": {"colocados": {
-		"abajo": [["lockers", 1.75], ["metalshelf", 5.0], ["metalshelf", 8.25], ["metalshelf", 11.5], ["workbench", 4.5, "derecha"]],
-		"arriba": [["lockers", 1.75], ["metalshelf", 10.5], ["metalshelf", 13.75], ["workbench", 4.5, "derecha"], ["pallet", 4.5, "abajo"]],
-	}},
-	"acorazada-joyeria": {"colocados": {
-		"abajo": [["safe", 1.5], ["safe", 3.5], ["safe", 5.5], ["safe", 12.5], ["safe", 14.5], ["safe", 16.5]],
-		"arriba": [["safe", 1.5], ["safe", 3.5], ["safe", 5.5], ["safe", 12.5], ["safe", 14.5], ["safe", 16.5]],
-	}},
+	# la trastienda y la cámara acorazada (el centro libre, para la vitrina del premio: joyeria.gd), vacías mientras se
+	# rehacen (29 nov, el dueño), y el aseo de empleados (M81) de la joyería fija (M77)
+	"trastienda-joyeria": {"colocados": {"abajo": [], "arriba": []}},
+	"acorazada-joyeria": {"colocados": {"abajo": [], "arriba": []}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {
 		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],

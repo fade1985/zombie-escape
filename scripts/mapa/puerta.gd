@@ -305,7 +305,8 @@ func _draw() -> void:
 			if centro and (salida.get("neon", "") in ["restaurante", "ropa"] or tienda in ["ropa", "restaurante"]):   # (la de la ropa, la misma: el dueño, 17 nov)
 				draw_texture_rect(RESTAURANTE_ROPA if tienda == "ropa" else RESTAURANTE, Rect2(-36, -86, 72, 86), false)
 				return
-			if centro and salida.get("neon", "") == "joyeria":
+			# (y la de la joyería inversa vista desde dentro, la misma de la galería, la doble de acero: 29 nov, el dueño)
+			if centro and (salida.get("neon", "") == "joyeria" or tienda == "joyeria"):
 				draw_texture_rect(JOYERIA, Rect2(-34, -86, 68, 86), false)
 				return
 			# (y la salida de la electrónica inversa vista desde dentro, la misma de fuera, sin el marco de neón: 28 nov, el dueño)
