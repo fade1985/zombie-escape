@@ -68,7 +68,10 @@ const TIPOS := {
 	# la joyería (parte 9): no entra en el sorteo de cada planta, sale una por partida (Planta.joyeria_planta).
 	# Al fondo, la cámara acorazada: la sala opcional con riesgo (su puerta y su premio, en los trozos 2 y 3)
 	"joyeria": {"nombre": "Joyería", "neon": "JOYAS", "salas": ["trastienda", "acorazada"],   # [traducir]
-		"color": Color("#ffd23f")},
+		"color": Color("#ffd23f"),
+		# (29 nov, el dueño) rehecha como las demás (50 × 30): su aseo, igual que el de la ropa; la sala de venta, la trastienda y la
+		# cámara, de momento con lo de antes, hasta que lleguen sus suelos, paredes y muebles de GPT
+		"destrozada": ["bano"]},
 	# Los departamentos de Torre Velaria (el tercer edificio: docs/PLAN_TERCER_EDIFICIO.md). Son tiendas para el código
 	# (un local con su sala grande delante y sus habitaciones al fondo), pero de la torre ("edificio"); el "neon" es su
 	# rótulo iluminado. "desde": la planta desde la que sale (Dirección, solo de la planta 20 arriba). "presta": el plano de la
@@ -515,39 +518,40 @@ const PLANOS := {
 		"########################EE########################",
 	],
 	# la joyería: al fondo, el aseo de empleados, la trastienda (el aseo se abre a ella) y la cámara acorazada, con su
-	# única puerta a la sala de venta (Planta la vuelve de acero y cerrada: joyeria.gd). No le cabe un trozo de venta hasta
-	# el fondo
+	# única puerta a la sala de venta (Planta la vuelve de acero y cerrada: joyeria.gd). Desde el 29 nov (el dueño), con la
+	# misma distribución y tamaño que las demás (50 × 30): el aseo, 7 × 12, la trastienda, 17 × 12, y la cámara, 20 × 12 con su
+	# puerta en medio; la sala de venta, 46 × 13. El plano de antes (34 × 30), en git
 	"joyeria": [
-		"##################################",
-		"##################################",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB ZZZZZZZZZZ#XXXXXXXXXXX##",   # no-tr
-		"##BBBBBBB ZZZZZZZZZZ#XXXXXXXXXXX##",   # no-tr
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##BBBBBBB#ZZZZZZZZZZ#XXXXXXXXXXX##",
-		"##############  ##########  ######",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"################EE################",
-		"################EE################",
+		"##################################################",
+		"##################################################",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",   # no-tr
+		"##BBBBBBB ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",   # no-tr
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"##BBBBBBB#ZZZZZZZZZZZZZZZZZ#XXXXXXXXXXXXXXXXXXXX##",
+		"#################  ##################  ###########",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"########################EE########################",
+		"########################EE########################",
 	],
 }
 

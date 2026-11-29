@@ -1386,6 +1386,13 @@ en una línea.
   en medio, la isla y la estantería, y abajo, la mesa y el cubo. En la inversa, la puerta del comedor parte la pared del fondo: el fregadero
   a la izquierda; los fogones, la freidora y la nevera a la derecha; el horno, suelto en la fila de abajo. Se abren la nevera, el horno, la
   estantería y la isla. Prueba: `--tiendas-fijas --tipo restaurante` y `--edificio centro --rodear-muebles --tipo restaurante --uso cocina`.
+- **La joyería, rehaciéndose por dentro** (29 nov, el dueño): con la misma distribución y tamaño que las demás (50 × 30): arriba, el aseo
+  (7 × 12), la trastienda (17 × 12) y la cámara acorazada (20 × 12, con su puerta blindada en medio, en las casillas 37-38 como la de la
+  rebotica de la farmacia; `joyeria.gd` no cambia: todo va por la sala y su puerta); abajo, la sala de venta (46 × 13). El plano de antes
+  (34 × 30) está en git. El aseo, como el de la ropa y la farmacia (suelo, pared, muebles, puerta metálica, sin toalla ni balda; `"destrozada"`
+  ["bano"]). La sala de venta, la trastienda y la cámara, de momento con los muebles de antes repartidos por el sitio nuevo, hasta que
+  lleguen sus suelos, paredes y muebles de GPT. La prueba `--tiendas-fijas --tipo joyeria` pone la joyería en la planta que mira (antes
+  no encontraba la normal). Prueba: `--tiendas-fijas --tipo joyeria` y `--joyeria` (la cámara).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

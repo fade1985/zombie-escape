@@ -1551,6 +1551,9 @@ func probar_tiendas_fijas() -> void:
 			for i in 200:
 				Planta.semilla = 3000 + i
 				var num := 1 + i % 4
+				if tipo == "joyeria":   # (a la joyería no la sortea nadie: se la pone en la planta que se mira, de la 1ª a la 3ª)
+					num = 2 + i % 3
+					Planta.joyeria_planta = num
 				var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
 				for idx in p.sitios.size():
 					if p.sitios[idx].get("tienda", "") == tipo and p.sitios[idx].tipo != "jefe" and p.sitios[idx].apt.entrada.lado == lado:

@@ -97,6 +97,8 @@ const ESTILO_TIENDA := {
 	"bano-farmacia": [["vestuario"], "vestuario", "bano-b"], "almacen-farmacia": [["trastero"], "trastero-pasillo", "trastero"],
 	# (25 nov, el dueño) y los del supermercado, iguales
 	"bano-supermercado": [["vestuario"], "vestuario", "bano-b"], "almacen-supermercado": [["trastero"], "trastero-pasillo", "trastero"],
+	# (29 nov, el dueño) y el aseo de la joyería, igual
+	"bano-joyeria": [["vestuario"], "vestuario", "bano-b"],
 	# (26 nov, el dueño) y los de la electrónica, iguales
 	"bano-electronica": [["vestuario"], "vestuario", "bano-b"], "almacen-electronica": [["trastero"], "trastero-pasillo", "trastero"],
 	# y su sala de juegos en red, en el sitio del taller (de momento con el uso "taquillas"): porcelánico blanco roto y pared de yeso blanco
@@ -163,6 +165,9 @@ const MEZCLA_TIENDA := {
 		"paredes": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]]},
 	"almacen-farmacia": {"suelos": [["almacen-ropa-d1", 2], ["almacen-ropa-d2", 2], ["almacen-ropa-d3", 1]],
 		"paredes": [["almacen-ropa-d1", 1], ["almacen-ropa-d2", 1], ["almacen-ropa-d3", 1]]},
+	# (29 nov, el dueño) y el aseo de la joyería, igual
+	"bano-joyeria": {"suelos": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]],
+		"paredes": [["aseo-ropa-d1", 1], ["aseo-ropa-d2", 1], ["aseo-ropa-d3", 1]]},
 	# y su sala de venta y su rebotica (los del boquete, el panel arrancado y los restos de farmacia, d3, los que menos, que se ven mucho)
 	"tienda-farmacia": {"suelos": [["venta-farmacia-d1", 2], ["venta-farmacia-d2", 2], ["venta-farmacia-d3", 1]],
 		"paredes": [["venta-farmacia-d1", 2], ["venta-farmacia-d2", 2], ["venta-farmacia-d3", 1]]},
@@ -1279,8 +1284,8 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		# (20 nov, el dueño) el aseo y el almacén de la ferretería, iguales que los de la ropa: sus puertas, las mismas (y, desde el
-		# 24 nov, los de la farmacia, con la rebotica en el sitio del taller; y el 25, los del supermercado, con la cámara; y el 26, los de la electrónica, con las taquillas; y el 28, los del restaurante, con la cocina y la cámara)
-		if sitio.get("tienda", "") in ["ferreteria", "farmacia", "supermercado", "electronica", "restaurante"]:
+		# 24 nov, los de la farmacia, con la rebotica en el sitio del taller; y el 25, los del supermercado, con la cámara; y el 26, los de la electrónica, con las taquillas; y el 28, los del restaurante, con la cocina y la cámara; y el 29, el aseo de la joyería)
+		if sitio.get("tienda", "") in ["ferreteria", "farmacia", "supermercado", "electronica", "restaurante", "joyeria"]:
 			var usos_f: Array = [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso]
 			if "bano" in usos_f:
 				hoja.madera = PUERTA_BANO.METAL_ROPA

@@ -980,44 +980,45 @@ const SALAS := {
 	# la joyería (parte 9): vitrinas bajas en filas, vitrinas altas contra la pared; detrás, la trastienda (como un
 	# almacén pequeño) y la cámara acorazada con sus cajas fuertes
 	"tienda-joyeria": {
-		# M77: la joyería fija (Tienda.PLANOS). Con la puerta abajo: vitrinas altas delante de la trastienda y de la cámara
-		# acorazada (sin tapar su puerta), la caja a la derecha, un banco a la izquierda y dos filas de tres vitrinas a cada
-		# lado del pasillo de la entrada. Volteada, las vitrinas altas en la pared de la entrada y las filas, más arriba, para
-		# dejar sitio delante de la puerta de la cámara
+		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás; de momento con los muebles
+		# de antes, repartidos, hasta que lleguen los de GPT) Con la puerta abajo: vitrinas altas contra la pared de arriba (sin
+		# tapar las puertas de la trastienda y de la cámara), la caja a la derecha, un banco a la izquierda y dos filas de cuatro
+		# vitrinas a cada lado del paso de la entrada. Volteada, las vitrinas altas en la pared de la entrada
 		"colocados": {
 			"abajo": [
-				["jewelcabinet", 2.0, "libre", 0.5625], ["jewelcabinet", 5.5, "libre", 0.5625],
-				["jewelcabinet", 21.0, "libre", 0.5625], ["jewelcabinet", 28.0, "libre", 0.5625],
-				["checkout", 7.5, "derecha"], ["bench", 7.5, "izquierda"],
-				["jewelcase", 2.75, "libre", 5.0], ["jewelcase", 6.5, "libre", 5.0], ["jewelcase", 10.25, "libre", 5.0],
-				["jewelcase", 18.0, "libre", 5.0], ["jewelcase", 21.75, "libre", 5.0], ["jewelcase", 25.5, "libre", 5.0],
-				["jewelcase", 2.75, "libre", 10.5], ["jewelcase", 6.5, "libre", 10.5], ["jewelcase", 10.25, "libre", 10.5],
-				["jewelcase", 18.0, "libre", 10.5], ["jewelcase", 21.75, "libre", 10.5], ["jewelcase", 25.5, "libre", 10.5],
+				["jewelcabinet", 1.0, "libre", 0.5625], ["jewelcabinet", 4.5, "libre", 0.5625], ["jewelcabinet", 8.0, "libre", 0.5625], ["jewelcabinet", 11.5, "libre", 0.5625],
+				["jewelcabinet", 19.0, "libre", 0.5625], ["jewelcabinet", 22.5, "libre", 0.5625], ["jewelcabinet", 26.0, "libre", 0.5625], ["jewelcabinet", 29.5, "libre", 0.5625], ["jewelcabinet", 39.5, "libre", 0.5625], ["jewelcabinet", 43.0, "libre", 0.5625],
+				["checkout", 6.0, "derecha"], ["bench", 6.0, "izquierda"],
+				["jewelcase", 4.0, "libre", 4.0], ["jewelcase", 8.0, "libre", 4.0], ["jewelcase", 12.0, "libre", 4.0], ["jewelcase", 16.0, "libre", 4.0],
+				["jewelcase", 26.0, "libre", 4.0], ["jewelcase", 30.0, "libre", 4.0], ["jewelcase", 34.0, "libre", 4.0], ["jewelcase", 38.0, "libre", 4.0],
+				["jewelcase", 4.0, "libre", 7.5], ["jewelcase", 8.0, "libre", 7.5], ["jewelcase", 12.0, "libre", 7.5], ["jewelcase", 16.0, "libre", 7.5],
+				["jewelcase", 26.0, "libre", 7.5], ["jewelcase", 30.0, "libre", 7.5], ["jewelcase", 34.0, "libre", 7.5], ["jewelcase", 38.0, "libre", 7.5],
 			],
 			"arriba": [
-				["jewelcabinet", 2.0], ["jewelcabinet", 5.0], ["jewelcabinet", 8.0], ["jewelcabinet", 11.0],
-				["jewelcabinet", 19.0], ["jewelcabinet", 22.0], ["jewelcabinet", 25.0], ["jewelcabinet", 28.0],
-				["checkout", 6.5, "derecha"], ["bench", 6.5, "izquierda"],
-				["jewelcase", 2.75, "libre", 4.5], ["jewelcase", 6.5, "libre", 4.5], ["jewelcase", 10.25, "libre", 4.5],
-				["jewelcase", 18.0, "libre", 4.5], ["jewelcase", 21.75, "libre", 4.5], ["jewelcase", 25.5, "libre", 4.5],
-				["jewelcase", 2.75, "libre", 9.0], ["jewelcase", 6.5, "libre", 9.0], ["jewelcase", 10.25, "libre", 9.0],
-				["jewelcase", 18.0, "libre", 9.0], ["jewelcase", 21.75, "libre", 9.0], ["jewelcase", 25.5, "libre", 9.0],
+				["jewelcabinet", 1.0], ["jewelcabinet", 4.5], ["jewelcabinet", 8.0], ["jewelcabinet", 11.5], ["jewelcabinet", 15.0],
+				["jewelcabinet", 28.0], ["jewelcabinet", 31.5], ["jewelcabinet", 35.0], ["jewelcabinet", 38.5], ["jewelcabinet", 42.0],
+				["checkout", 5.0, "derecha"], ["bench", 5.0, "izquierda"],
+				["jewelcase", 4.0, "libre", 3.5], ["jewelcase", 8.0, "libre", 3.5], ["jewelcase", 12.0, "libre", 3.5], ["jewelcase", 16.0, "libre", 3.5],
+				["jewelcase", 26.0, "libre", 3.5], ["jewelcase", 30.0, "libre", 3.5], ["jewelcase", 34.0, "libre", 3.5], ["jewelcase", 38.0, "libre", 3.5],
+				["jewelcase", 4.0, "libre", 7.0], ["jewelcase", 8.0, "libre", 7.0], ["jewelcase", 12.0, "libre", 7.0], ["jewelcase", 16.0, "libre", 7.0],
+				["jewelcase", 26.0, "libre", 7.0], ["jewelcase", 30.0, "libre", 7.0], ["jewelcase", 34.0, "libre", 7.0], ["jewelcase", 38.0, "libre", 7.0],
 			],
 		},
 	},
 	# la trastienda, la cámara acorazada (las cajas fuertes en el fondo y el centro libre, para la vitrina del premio:
 	# joyeria.gd) y el aseo de empleados (M81) de la joyería fija (M77)
 	"trastienda-joyeria": {"colocados": {
-		"abajo": [["lockers", 1.75], ["metalshelf", 5.0], ["metalshelf", 8.25], ["workbench", 4.5, "derecha"]],
-		"arriba": [["lockers", 1.75], ["metalshelf", 8.25], ["workbench", 4.5, "derecha"], ["pallet", 4.5, "abajo"]],
+		"abajo": [["lockers", 1.75], ["metalshelf", 5.0], ["metalshelf", 8.25], ["metalshelf", 11.5], ["workbench", 4.5, "derecha"]],
+		"arriba": [["lockers", 1.75], ["metalshelf", 10.5], ["metalshelf", 13.75], ["workbench", 4.5, "derecha"], ["pallet", 4.5, "abajo"]],
 	}},
 	"acorazada-joyeria": {"colocados": {
-		"abajo": [["safe", 1.5], ["safe", 3.5], ["safe", 7.5], ["safe", 9.5]],
-		"arriba": [["safe", 1.25], ["safe", 3.0], ["safe", 8.0], ["safe", 9.75]],
+		"abajo": [["safe", 1.5], ["safe", 3.5], ["safe", 5.5], ["safe", 12.5], ["safe", 14.5], ["safe", 16.5]],
+		"arriba": [["safe", 1.5], ["safe", 3.5], ["safe", 5.5], ["safe", 12.5], ["safe", 14.5], ["safe", 16.5]],
 	}},
+	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {
-		"abajo": [["staffsink", 2.5, "izquierda"], ["stafftoilet", 6.0, "izquierda"]],
-		"arriba": [["staffsink", 2.5, "izquierda"], ["stafftoilet", 6.0, "izquierda"]],
+		"abajo": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 7.75, "derecha"]],
+		"arriba": [["taquillaropa", 6.0], ["staffsinkropa", 3.3, "izquierda"], ["stafftoiletropa", 6.7, "izquierda"], ["lockerbenchropa", 9.2, "derecha"]],
 	}},
 	# Los departamentos de Torre Velaria (parte 2 del tercer edificio): los muebles de oficina, en las casillas del
 	# plano que les presta una tienda del centro (Tienda.TIPOS, "presta"). "<uso>-<tipo>", como las tiendas
