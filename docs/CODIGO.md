@@ -1367,7 +1367,10 @@ en una línea.
   entre las dos puertas, delante de los dos botelleros (con paso por detrás), una jardinera (con un cuadro encima, centrados entre la puerta y el botellero) y el aparador contra la pared del
   fondo (sin nada colgado encima del aparador); encima de las mesas, esa pared, llena de jardineras con el mismo hueco, y tres apliques y dos espejos intercalados, también con
   el mismo hueco entre ellos y con las puntas (el banco corrido, `comedorbanco`, sigue en el catálogo pero no se pone: al dueño no le veía sentido), dos filas de mesas a cada lado y el atril junto a la entrada; en la inversa, la barra vista desde el camarero abajo, entre las
-  puertas, y lo de pared arriba, a los lados de la entrada. El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
+  puertas, y en la pared de arriba (29 nov, el dueño), un botellero a cada lado de la entrada (con el atril entre ella y el de la
+  derecha), el aparador a la izquierda del de la izquierda (con el único cuadro encima) y tres jardineras a cada lado, con dos apliques
+  y un espejo a la izquierda y tres apliques y dos espejos a la derecha; las mesas, arrimadas a las paredes y alineadas como en la
+  normal (sin la de dos de la izquierda, la rota de la izquierda ni la de dos de la derecha). El aplique, el cuadro (torcido a propósito) y el espejo, colgados en la pared
   de arriba (`mapa.PANELES_TIENDA` "restaurante", con "alto"). La barra, los botelleros, el aparador y el atril se abren (`MUEBLES_CON_PIEZA`).
   Con el pasillo de los aseos (que se abre al comedor por las casillas 8-10), la barra y lo de detrás van 3 casillas más a la derecha, y la
   pared de encima de las mesas queda en tres trozos: en cada uno, una jardinera y, colgados, un aplique, un espejo y otro aplique.

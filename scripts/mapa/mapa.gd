@@ -881,9 +881,12 @@ const PANELES_TIENDA := {"camara-supermercado": {
 		["mueble-comedoraplique", 11.734, "alto"], ["mueble-comedorespejo", 14.0, "alto"], ["mueble-comedoraplique", 16.266, "alto"],
 		["mueble-comedorcuadro", 22.695, "alto"], ["mueble-comedorespejo", 29.0, "alto"],
 		["mueble-comedoraplique", 38.984, "alto"], ["mueble-comedorespejo", 41.5, "alto"], ["mueble-comedoraplique", 44.016, "alto"]],
-	"arriba": [["mueble-comedoraplique", 1.75, "alto"], ["mueble-comedorcuadro", 3.75, "alto"], ["mueble-comedoraplique", 5.75, "alto"],
-		["mueble-comedorespejo", 10.5, "alto"], ["mueble-comedorcuadro", 17.0, "alto"], ["mueble-comedoraplique", 31.25, "alto"],
-		["mueble-comedoraplique", 38.5, "alto"], ["mueble-comedorespejo", 40.5, "alto"], ["mueble-comedoraplique", 42.5, "alto"]],
+	# (29 nov, el dueño) en la inversa, un solo cuadro, encima del aparador; a la izquierda del aparador, dos apliques y un espejo, y a la
+	# derecha del botellero de la derecha, tres apliques y dos espejos, intercalados y con el mismo hueco entre ellos y con las puntas
+	"arriba": [["mueble-comedoraplique", 3.516, "alto"], ["mueble-comedorespejo", 7.5625, "alto"], ["mueble-comedoraplique", 11.609, "alto"],
+		["mueble-comedorcuadro", 16.875, "alto"],
+		["mueble-comedoraplique", 30.958, "alto"], ["mueble-comedorespejo", 34.073, "alto"], ["mueble-comedoraplique", 37.1875, "alto"],
+		["mueble-comedorespejo", 40.302, "alto"], ["mueble-comedoraplique", 43.417, "alto"]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],

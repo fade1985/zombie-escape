@@ -839,17 +839,23 @@ const SALAS := {
 			["comedormesa2", 2.375, "libre", 10.0], ["comedormesa4", 7.125, "libre", 9.875], ["comedormesa2rota", 12.0, "libre", 10.0],
 			["comedormesa4", 16.875, "libre", 9.875], ["comedoratril", 26.0, "libre", 10.625], ["comedormesa4", 33.125, "libre", 9.875],
 			["comedormesa2", 37.875, "libre", 10.0], ["comedormesa4", 42.625, "libre", 9.875]],
+		# (29 nov, el dueño) en la inversa, contra la pared de arriba (la de la entrada, casillas 22 a 24): un botellero a cada lado de la
+		# puerta (entre ella y el de la derecha, el atril), el aparador a la izquierda del de la izquierda y, en lo que queda de pared a cada
+		# lado, tres jardineras con el mismo hueco entre ellas y con la pared y los muebles. Las mesas, como en la normal: arrimadas a las
+		# paredes de los lados con 40 de paso, con 48 entre ellas y las de las dos filas alineadas (sin la de dos de la izquierda, la rota
+		# de la izquierda ni la de dos de la derecha)
 		"arriba": [
-			["comedorjardinera", 10.5], ["comedoraparador", 17.0], ["comedorbotellero", 29.5], ["comedorbotellero", 33.0, "arriba", "espejo"],
-			["comedoratril", 26.0, "libre", 1.625],
+			["comedorbotellero", 20.3125], ["comedoraparador", 16.875], ["comedorbotellero", 27.0625, "arriba", "espejo"],
+			["comedorjardinera", 2.65625], ["comedorjardinera", 7.5625], ["comedorjardinera", 12.46875],
+			["comedorjardinera", 31.65625], ["comedorjardinera", 37.1875], ["comedorjardinera", 42.71875],
+			["comedoratril", 24.875, "libre", 1.625],
 			["comedorbarradentro", 26.0, "libre", 9.5],
 			["comedortaburete", 23.0, "libre", 8.4375], ["comedortaburete", 24.5, "libre", 8.4375], ["comedortaburete", 26.0, "libre", 8.4375],
 			["comedortaburete", 27.5, "libre", 8.4375], ["comedortaburete", 29.0, "libre", 8.4375],
-			["comedormesa2", 2.625, "libre", 4.75], ["comedormesa4", 7.375, "libre", 4.625], ["comedormesa2", 12.125, "libre", 4.75],
-			["comedormesa4", 16.875, "libre", 4.625], ["comedormesa4", 28.875, "libre", 4.625], ["comedormesa2rota", 33.75, "libre", 4.75],
-			["comedormesa4", 38.625, "libre", 4.625], ["comedormesa2", 43.375, "libre", 4.75],
-			["comedormesa4", 3.625, "libre", 9.25], ["comedormesa2", 12.125, "libre", 9.375], ["comedormesa2rota", 15.5, "libre", 9.375],
-			["comedormesa2", 32.75, "libre", 9.375], ["comedormesa4", 40.125, "libre", 9.25]]}},
+			["comedormesa4", 3.375, "libre", 4.625], ["comedormesa2", 8.125, "libre", 4.75], ["comedormesa4", 12.875, "libre", 4.625],
+			["comedormesa4", 33.125, "libre", 4.625], ["comedormesa2rota", 37.875, "libre", 4.75], ["comedormesa4", 42.625, "libre", 4.625],
+			["comedormesa4", 3.375, "libre", 9.25], ["comedormesa2", 8.125, "libre", 9.375],
+			["comedormesa2", 37.875, "libre", 9.375], ["comedormesa4", 42.625, "libre", 9.25]]}},
 	# su cocina (17 × 12, en el sitio del almacén; sus fogones y su freidora son los focos del fuego: Peligros.fuego), con los muebles de
 	# GPT (29 nov, el dueño), sin tapar la puerta del comedor (casillas 6 a 8) ni la de la cámara (en la pared de la derecha). En la normal
 	# (el comedor abajo), contra la pared del fondo y con el mismo hueco entre todo y con las paredes: la nevera, el horno, los fogones y la
