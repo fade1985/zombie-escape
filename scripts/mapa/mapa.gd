@@ -229,6 +229,7 @@ const FELPUDO := preload("res://assets/sprites/felpudo.png")   # el de las puert
 const FELPUDO_PORTAL := preload("res://assets/sprites/felpudo-portal.png")   # el de la puerta de la calle, en la planta baja
 const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # la capa de suciedad de las salas destrozadas de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
+const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const FELPUDO_CENTRO := preload("res://assets/sprites/felpudo-centro.png")   # el de la entrada del centro comercial (galería)
 const VENTANAL := preload("res://scripts/mapa/ventanal.gd")
 const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 40 de la torre (el Sujeto 1)   # el ventanal con la ciudad de noche del pasillo de la torre
@@ -779,6 +780,17 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 			var y_alfombra: float = s.f0 + 1.75 if puerta_abajo else s.f0 + s.fondo - 1.75
 			lienzo.draw_texture(ALFOMBRA_PROBADOR, Vector2(roundf((s.c0 + s.ancho / 2.0) * 16 - ALFOMBRA_PROBADOR.get_width() / 2.0),
 				roundf(y_alfombra * 16 - ALFOMBRA_PROBADOR.get_height() / 2.0)))
+	# la alfombra persa de la sala de venta de la joyería (30 nov, el dueño; de GPT, tools/muebles_joyeria_gpt.py), en el suelo en medio,
+	# delante del mostrador por el lado de los clientes: debajo en la normal y encima en la inversa (el mostrador, abajo). Su dibujo es de
+	# escala 1 (un píxel por unidad, a cuadrados de 2): aquí, a la mitad
+	if sitio.get("tienda", "") == "joyeria":
+		for s in sitio.get("apt", {}).get("salas", []):
+			if s.uso != "tienda":
+				continue
+			var tam := ALFOMBRA_JOYERIA.get_size() / 2.0
+			var y_alfombra: float = s.f0 + (6.25 if sitio.apt.get("lado", "abajo") == "abajo" else 4.25)
+			lienzo.draw_texture_rect(ALFOMBRA_JOYERIA, Rect2(Vector2(roundf((s.c0 + s.ancho / 2.0) * 16 - tam.x / 2.0),
+				roundf(y_alfombra * 16 - tam.y / 2.0)), tam), false)
 	# la línea amarilla pintada a lo largo del pasillo de las viviendas (viviendas.gd: "linea"), de punta a punta
 	for s in sitio.get("apt", {}).get("salas", []):
 		if s.has("linea"):
