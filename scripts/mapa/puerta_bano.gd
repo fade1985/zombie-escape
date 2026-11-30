@@ -89,7 +89,9 @@ const HOLGURA := 8.0        # lo que se mira alrededor del hueco para ver si hay
 const VUELTA := 2.5         # lo rápido que gira al abrirse o cerrarse (en 0,4 s)
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
 const CAMARA_JOYERIA := preload("res://assets/sprites/puerta-camara-joyeria.png")   # la blindada de la joyería, de frente: 28 × 43 píxeles
-const CAMARA_JOYERIA_CANTO := preload("res://assets/sprites/puerta-camara-joyeria-canto.png")   # y su canto, con los cierres: 12 × 43
+const CAMARA_JOYERIA_CANTO := preload("res://assets/sprites/puerta-camara-joyeria-canto.png")   # y la franja de acero de su canto: 8 × 43
+const GRUESO_ACERO := 16.0  # lo gruesa que es la blindada (un poco más de la cuarta parte de lo ancha)
+const CIERRES := [0.16, 0.32, 0.49, 0.66, 0.82]   # a qué altura de su canto van los cierres (como en el dibujo de GPT)
 
 var hueco: Dictionary
 var alto := ALTO            # lo alto de esta hoja, de frente (alargar)
@@ -429,8 +431,7 @@ func _draw() -> void:
 				# el canto de fuera, que da a la luz
 				var punta := bisagra + Vector2(cos(giro), sin(giro)) * ancho
 				if acero:
-					# la blindada de la joyería: su canto grueso de GPT, con los cierres saliendo (tools/puerta_camara_joyeria.py)
-					draw_texture_rect(CAMARA_JOYERIA_CANTO, Rect2(punta.x, punta.y - alto, CAMARA_JOYERIA_CANTO.get_width() * 2.0 * sin(giro), alto), false)
+					acero_abierta(bisagra, punta, giro)
 				else:
 					var canto := Rect2(punta.x, punta.y - alto, maxf(2.0, 6.0 * sin(giro)), alto)
 					draw_rect(canto, Color("#9aa3aa") if metalizada else Color("#568abe") if trastero else Color("#b07a4e"))
@@ -542,6 +543,35 @@ func pintar_frente(hoja: Rect2, tinte: Color) -> void:
 func acero_de_frente(hoja: Rect2) -> void:
 	draw_texture_rect(CAMARA_JOYERIA, hoja, false, Color.WHITE.darkened(0.15 * abierta))
 	draw_rect(hoja, LINEA, false, 2.0)
+
+
+# La blindada de la joyería, abriéndose: lo grueso que es, un bloque de acero y no una hoja. Detrás de su cara (la de la hoja,
+# girada), "grueso" hacia dentro del muro: su cara de arriba, que se ve desde arriba, a lo largo de la hoja, y su canto, en la punta,
+# con los cierres metidos en él (se ven de punta: redondos). Las dos, con la franja de acero del canto de GPT
+func acero_abierta(bisagra: Vector2, punta: Vector2, giro: float) -> void:
+	var fondo := Vector2(sin(giro), -cos(giro)) * GRUESO_ACERO   # hacia dentro del muro, girado con la hoja
+	var arriba := Vector2(0, -alto)
+	var sombra := Color.WHITE.darkened(0.15 * abierta)
+	# la cara de arriba: la franja a lo largo, de la bisagra a la punta, con más luz (le da de arriba)
+	draw_polygon(PackedVector2Array([bisagra + arriba, punta + arriba, punta + arriba + fondo, bisagra + arriba + fondo]),
+		PackedColorArray([Color.WHITE.lightened(0.1)]), PackedVector2Array([Vector2(0, 0), Vector2(0, 1), Vector2(1, 1), Vector2(1, 0)]),
+		CAMARA_JOYERIA_CANTO)
+	# el canto, de pie en la punta
+	var canto := PackedVector2Array([punta + arriba, punta + arriba + fondo, punta + fondo, punta])
+	draw_polygon(canto, PackedColorArray([sombra]), PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]),
+		CAMARA_JOYERIA_CANTO)
+	canto.append(canto[0])
+	Formas.polilinea(self, canto, LINEA, 2.0)
+	# los cierres, metidos en el canto: de punta, un círculo de acero claro con su hueco oscuro alrededor y su brillo
+	var ancho_canto := absf(fondo.x)
+	if ancho_canto < 6.0:
+		return
+	var r := minf(4.0, ancho_canto * 0.3)
+	for v in CIERRES:
+		var c: Vector2 = punta + fondo / 2.0 + arriba * (1.0 - v)
+		Formas.disco(self, c, r + 1.0, Color("#2d2a29"))
+		Formas.disco(self, c, r, Color("#a39a96") * sombra)
+		Formas.disco(self, c - Vector2(1, 1), r * 0.45, Color("#d8d0cc") * sombra)
 
 
 # Una tabla de la barricada, de "desde" a "hasta" (los centros de sus dos puntas)

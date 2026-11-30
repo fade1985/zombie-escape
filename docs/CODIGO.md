@@ -1413,8 +1413,9 @@ en una línea.
   La puerta blindada (30 nov, de una foto de una puerta acorazada del dueño): la hoja de GPT (`joyeria-puerta-camara-gpt.webp`, de acero
   antracita con sus bisagras a la izquierda, el volante, el teclado y el tirador), reducida con `py tools/puerta_camara_joyeria.py` a
   `puerta-camara-joyeria.png` (28 × 43, del tamaño de las demás hojas); la pinta `puerta_bano.gd` (`acero_de_frente`) y al abrirse gira
-  sobre sus bisagras como las demás, enseñando su canto grueso con los cinco cierres redondos (de GPT, `joyeria-puerta-camara-canto-gpt.webp`,
-  en `puerta-camara-joyeria-canto.png`, 12 × 43: el canto a 8 de ancho y cada cierre reducido aparte, a 4 × 3). Foto a medio abrir:
+  sobre sus bisagras como las demás, pero como un bloque de acero de 16 de grueso (`acero_abierta`): detrás de la hoja girada, su cara
+  de arriba y su canto, con la franja de acero del canto de GPT (`joyeria-puerta-camara-canto-gpt.webp`, en `puerta-camara-joyeria-canto.png`,
+  8 × 43, sin los cierres que salían de ella), y los cinco cierres metidos en el canto, vistos de punta (redondos, los pinta el juego). Foto a medio abrir:
   `captura-joyeria-media.png` (`--joyeria`). (Antes se probó una plancha cuadrada con puerta redonda en un hueco de 3
   casillas: no casaba con las demás puertas.)
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
