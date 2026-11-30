@@ -1000,8 +1000,9 @@ const SALAS := {
 		# M77: la joyería fija (Tienda.PLANOS). (29 nov, el dueño: el plano, a 50 × 30 como las demás, y sus muebles de GPT) Con la puerta
 		# abajo: contra la pared de arriba, las vitrinas altas (la de joyas, la de collares y la torre de relojes) con el mismo hueco entre
 		# todo en cada trozo de pared (entre las puertas de la trastienda y de la cámara, con las hornacinas colgadas entre ellas:
-		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de cuatro vitrinas bajas a cada lado del paso de la
-		# entrada. Volteada, las altas en la pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
+		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de tres vitrinas bajas a cada lado del paso de la
+		# entrada (30 nov, el dueño: sin las dos de en medio, las más cerca del mostrador y de la salida). Volteada, las altas en la
+		# pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
 		# desde el dependiente, abajo, entre las puertas
 		"colocados": {
 			"abajo": [
@@ -1009,18 +1010,18 @@ const SALAS := {
 				["joyavitrinacollares", 18.735], ["joyavitrinaalta", 23.578], ["joyavitrinaalta", 28.422], ["joyavitrinacollares", 33.266],
 				["joyavitrinaalta", 38.938], ["joyavitrinaalta", 44.062],
 				["joyamostrador", 23.0, "libre", 3.25],
-				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.0, "libre", 5.5], ["joyavitrinabaja", 12.0, "libre", 5.5], ["joyavitrinabaja", 16.0, "libre", 5.5],
-				["joyavitrinabaja", 30.0, "libre", 5.5], ["joyavitrinabaja", 34.0, "libre", 5.5], ["joyavitrinabaja", 38.0, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
-				["joyavitrinabaja", 4.0, "libre", 8.25], ["joyavitrinabaja", 8.0, "libre", 8.25], ["joyavitrinabaja", 12.0, "libre", 8.25], ["joyavitrinabaja", 16.0, "libre", 8.25],
-				["joyavitrinabaja", 30.0, "libre", 8.25], ["joyavitrinabaja", 34.0, "libre", 8.25], ["joyavitrinabaja", 38.0, "libre", 8.25], ["joyavitrinabaja", 42.0, "libre", 8.25],
+				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.0, "libre", 5.5], ["joyavitrinabaja", 12.0, "libre", 5.5],
+				["joyavitrinabaja", 34.0, "libre", 5.5], ["joyavitrinabaja", 38.0, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
+				["joyavitrinabaja", 4.0, "libre", 8.25], ["joyavitrinabaja", 8.0, "libre", 8.25], ["joyavitrinabaja", 12.0, "libre", 8.25],
+				["joyavitrinabaja", 34.0, "libre", 8.25], ["joyavitrinabaja", 38.0, "libre", 8.25], ["joyavitrinabaja", 42.0, "libre", 8.25],
 			],
 			"arriba": [
 				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
 				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
-				["joyavitrinabaja", 4.0, "libre", 3.5], ["joyavitrinabaja", 8.0, "libre", 3.5], ["joyavitrinabaja", 12.0, "libre", 3.5], ["joyavitrinabaja", 16.0, "libre", 3.5],
-				["joyavitrinabaja", 30.0, "libre", 3.5], ["joyavitrinabaja", 34.0, "libre", 3.5], ["joyavitrinabaja", 38.0, "libre", 3.5], ["joyavitrinabaja", 42.0, "libre", 3.5],
-				["joyavitrinabaja", 4.0, "libre", 6.25], ["joyavitrinabaja", 8.0, "libre", 6.25], ["joyavitrinabaja", 12.0, "libre", 6.25], ["joyavitrinabaja", 16.0, "libre", 6.25],
-				["joyavitrinabaja", 30.0, "libre", 6.25], ["joyavitrinabaja", 34.0, "libre", 6.25], ["joyavitrinabaja", 38.0, "libre", 6.25], ["joyavitrinabaja", 42.0, "libre", 6.25],
+				["joyavitrinabaja", 4.0, "libre", 3.5], ["joyavitrinabaja", 8.0, "libre", 3.5], ["joyavitrinabaja", 12.0, "libre", 3.5],
+				["joyavitrinabaja", 34.0, "libre", 3.5], ["joyavitrinabaja", 38.0, "libre", 3.5], ["joyavitrinabaja", 42.0, "libre", 3.5],
+				["joyavitrinabaja", 4.0, "libre", 6.25], ["joyavitrinabaja", 8.0, "libre", 6.25], ["joyavitrinabaja", 12.0, "libre", 6.25],
+				["joyavitrinabaja", 34.0, "libre", 6.25], ["joyavitrinabaja", 38.0, "libre", 6.25], ["joyavitrinabaja", 42.0, "libre", 6.25],
 				["joyamostradordentro", 23.0, "libre", 8.5],
 			],
 		},
