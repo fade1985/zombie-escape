@@ -4,7 +4,8 @@
 # premultiplicado, «como los muebles») y pixeladas (cada píxel, un cuadrado de 2 × 2), como los del restaurante
 # (tools/muebles_restaurante_gpt.py, de donde sale esta):
 #   vitrina-alta, vitrina-collares, torre-relojes -> joyavitrinaalta, joyavitrinacollares, joyatorre: las altas, contra la pared
-#   vitrina-baja              -> joyavitrinabaja: la de cristal en isla
+#   vitrina-baja              -> joyavitrinabaja: la de cristal en isla (y desde el 1 dic, doce iguales pero distintas, una para cada
+#                                sitio: vitrina-baja-1 a 12 -> joyavitrinabaja1 a 12)
 #   mostrador, mostrador-dentro -> joyamostrador, joyamostradordentro: el mostrador con la caja, desde el cliente y desde el dependiente
 #   hornacina, cuadro         -> joyahornacina, joyacuadro: no son muebles, van colgados en la pared (mapa.gd, PANELES_TIENDA)
 #   alfombra                  -> joyaalfombra: la alfombra persa, en el suelo
@@ -24,7 +25,7 @@ MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavi
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
            ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("alfombra", "joyaalfombra", 176),
            ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
-           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)]
+           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)]
 CON_HUECOS = set()
 HUECO_MIN = 1000
 # lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)

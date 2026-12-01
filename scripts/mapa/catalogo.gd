@@ -300,6 +300,19 @@ const MUEBLES := {
 	"joyavitrinacollares": {"len": 68, "dep": 32, "paredes": "", "archivo": "centro/joyeria-vitrina-collares-gpt", "escala": 1.0},
 	"joyatorre": {"len": 44, "dep": 32, "paredes": "", "archivo": "centro/joyeria-torre-relojes-gpt", "escala": 1.0},
 	"joyavitrinabaja": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-gpt", "escala": 1.0},
+	# (1 dic, el dueño) doce iguales pero distintas, una para cada sitio de la sala de venta (de GPT: joyeria-vitrina-baja-<n>-gpt)
+	"joyavitrinabaja1": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-1-gpt", "escala": 1.0},
+	"joyavitrinabaja2": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-2-gpt", "escala": 1.0},
+	"joyavitrinabaja3": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-3-gpt", "escala": 1.0},
+	"joyavitrinabaja4": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-4-gpt", "escala": 1.0},
+	"joyavitrinabaja5": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-5-gpt", "escala": 1.0},
+	"joyavitrinabaja6": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-6-gpt", "escala": 1.0},
+	"joyavitrinabaja7": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-7-gpt", "escala": 1.0},
+	"joyavitrinabaja8": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-8-gpt", "escala": 1.0},
+	"joyavitrinabaja9": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-9-gpt", "escala": 1.0},
+	"joyavitrinabaja10": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-10-gpt", "escala": 1.0},
+	"joyavitrinabaja11": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-11-gpt", "escala": 1.0},
+	"joyavitrinabaja12": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-12-gpt", "escala": 1.0},
 	"joyamostrador": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-gpt", "escala": 1.0},
 	"joyamostradordentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/joyeria-mostrador-dentro-gpt", "escala": 1.0},
 	# (30 nov, el dueño) y los de su cámara acorazada (de fotos suyas de cámaras de bancos): la estantería de lingotes (medio saqueada y
@@ -1002,7 +1015,7 @@ const SALAS := {
 		# todo en cada trozo de pared (entre las puertas de la trastienda y de la cámara, con las hornacinas colgadas entre ellas:
 		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de tres vitrinas bajas a cada lado del paso de la
 		# entrada (30 nov, el dueño: sin las dos de en medio, las más cerca del mostrador y de la salida, y 1 dic: más separadas entre ellas, a
-		# 1,75 casillas de lado y 2 entre filas). Volteada, las altas en la
+		# 1,75 casillas de lado y 2 entre filas, y cada una distinta, joyavitrinabaja1 a 12). Volteada, las altas en la
 		# pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
 		# desde el dependiente, abajo, entre las puertas
 		"colocados": {
@@ -1011,18 +1024,18 @@ const SALAS := {
 				["joyavitrinacollares", 18.735], ["joyavitrinaalta", 23.578], ["joyavitrinaalta", 28.422], ["joyavitrinacollares", 33.266],
 				["joyavitrinaalta", 38.938], ["joyavitrinaalta", 44.062],
 				["joyamostrador", 23.0, "libre", 3.25],
-				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.75, "libre", 5.5], ["joyavitrinabaja", 13.5, "libre", 5.5],
-				["joyavitrinabaja", 32.5, "libre", 5.5], ["joyavitrinabaja", 37.25, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
-				["joyavitrinabaja", 4.0, "libre", 9.0], ["joyavitrinabaja", 8.75, "libre", 9.0], ["joyavitrinabaja", 13.5, "libre", 9.0],
-				["joyavitrinabaja", 32.5, "libre", 9.0], ["joyavitrinabaja", 37.25, "libre", 9.0], ["joyavitrinabaja", 42.0, "libre", 9.0],
+				["joyavitrinabaja1", 4.0, "libre", 5.5], ["joyavitrinabaja5", 8.75, "libre", 5.5], ["joyavitrinabaja9", 13.5, "libre", 5.5],
+				["joyavitrinabaja3", 32.5, "libre", 5.5], ["joyavitrinabaja11", 37.25, "libre", 5.5], ["joyavitrinabaja7", 42.0, "libre", 5.5],
+				["joyavitrinabaja6", 4.0, "libre", 9.0], ["joyavitrinabaja10", 8.75, "libre", 9.0], ["joyavitrinabaja2", 13.5, "libre", 9.0],
+				["joyavitrinabaja8", 32.5, "libre", 9.0], ["joyavitrinabaja4", 37.25, "libre", 9.0], ["joyavitrinabaja12", 42.0, "libre", 9.0],
 			],
 			"arriba": [
 				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
 				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
-				["joyavitrinabaja", 4.0, "libre", 3.25], ["joyavitrinabaja", 8.75, "libre", 3.25], ["joyavitrinabaja", 13.5, "libre", 3.25],
-				["joyavitrinabaja", 32.5, "libre", 3.25], ["joyavitrinabaja", 37.25, "libre", 3.25], ["joyavitrinabaja", 42.0, "libre", 3.25],
-				["joyavitrinabaja", 4.0, "libre", 6.75], ["joyavitrinabaja", 8.75, "libre", 6.75], ["joyavitrinabaja", 13.5, "libre", 6.75],
-				["joyavitrinabaja", 32.5, "libre", 6.75], ["joyavitrinabaja", 37.25, "libre", 6.75], ["joyavitrinabaja", 42.0, "libre", 6.75],
+				["joyavitrinabaja1", 4.0, "libre", 3.25], ["joyavitrinabaja5", 8.75, "libre", 3.25], ["joyavitrinabaja9", 13.5, "libre", 3.25],
+				["joyavitrinabaja3", 32.5, "libre", 3.25], ["joyavitrinabaja11", 37.25, "libre", 3.25], ["joyavitrinabaja7", 42.0, "libre", 3.25],
+				["joyavitrinabaja6", 4.0, "libre", 6.75], ["joyavitrinabaja10", 8.75, "libre", 6.75], ["joyavitrinabaja2", 13.5, "libre", 6.75],
+				["joyavitrinabaja8", 32.5, "libre", 6.75], ["joyavitrinabaja4", 37.25, "libre", 6.75], ["joyavitrinabaja12", 42.0, "libre", 6.75],
 				["joyamostradordentro", 23.0, "libre", 8.5],
 			],
 		},
