@@ -881,7 +881,8 @@ func poner_muros() -> void:
 # rodapié a la moldura.
 # (25 nov, el dueño) Y en otras salas de la tienda, con la clave "<uso>-<tienda>": el aparato del frío de la cámara del súper
 # (mueble-camaraevaporador.png, de tools/muebles_supermercado_gpt.py), en el hueco entre las dos estanterías de en medio en la
-# normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura
+# normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura (y
+# con un número después, esos píxeles de la cara más abajo)
 const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
@@ -917,8 +918,9 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	# colgados en los huecos entre las vitrinas altas (Catalogo.SALAS "tienda-joyeria"), con el mismo hueco entre todo
 	"abajo": [["mueble-joyahornacina", 21.156, "alto"], ["mueble-joyahornacina", 26.0, "alto"], ["mueble-joyahornacina", 30.844, "alto"],
 		["mueble-joyacuadro", 41.5, "alto"]],
-	# (1 dic, el dueño) en la inversa, solo un cuadro a cada lado de la puerta, en medio de las vitrinas altas
-	"arriba": [["mueble-joyacuadro", 11.0, "alto"], ["mueble-joyacuadro", 35.0, "alto"]],
+	# (1 dic, el dueño) en la inversa, solo un cuadro a cada lado de la puerta, en medio de las vitrinas altas, 8 píxeles más abajo
+	# (no tan pegados al techo)
+	"arriba": [["mueble-joyacuadro", 11.0, "alto", 8], ["mueble-joyacuadro", 35.0, "alto", 8]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],
@@ -950,8 +952,8 @@ func paneles_de_pared(cara: Node2D, sala: int) -> Array:
 			continue
 		# en píxeles del dibujo (la cara va a escala 2; el panel, a la mitad): abajo, justo encima del rodapié
 		var en := Vector2(floorf(centro / 2.0 - t.get_width() / 4.0), -3.0 - t.get_height() / 2.0)
-		if p.size() > 2 and p[2] == "alto":   # (colgado arriba: 2 píxeles por debajo de lo alto de la cara)
-			en.y = 2.0 - cara.alto / 2.0
+		if p.size() > 2 and p[2] == "alto":   # (colgado arriba: 2 píxeles por debajo de lo alto de la cara, o más si lleva cuánto detrás)
+			en.y = 2.0 - cara.alto / 2.0 + (float(p[3]) if p.size() > 3 else 0.0)
 		lista.append({"dibujo": t, "x": en.x + 1, "y": en.y + 1, "color": Color(0, 0, 0, 0.3), "mitad": true})
 		lista.append({"dibujo": t, "x": en.x, "y": en.y, "mitad": true})
 	return lista
