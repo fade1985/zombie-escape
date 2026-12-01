@@ -1,0 +1,54 @@
+TEXTOS PARA PIXELLAB: LA FARMACÉUTICA (superviviente del centro comercial, 160 px, 1 dic)
+Como el técnico y el ferretero (sus textos-pixellab.txt).
+Personaje: «Farmacéutica 160», id 9a0373d5-0fa4-4bdd-89c0-a1373aceba3b (unas 68 generaciones en total, con la cojera repetida).
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT con la foto del dueño y texto-gpt.txt,
+con py tools/superviviente_referencia.py farmaceutica 160).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images): PixelLab solo dibuja las
+tres del oeste, que en el juego salen en espejo.
+Cinco direcciones: abajo (south), abajo-derecha (south-east), derecha (east), arriba-derecha (north-east) y arriba (north).
+En el juego se reduce hasta el alto de Johnny. No ataca (no tiene acción) ni fuerza nada.
+
+
+==================== 1. EL PERSONAJE ====================
+
+create_character, modo v3, con la referencia (160 × 160) y las 4 direcciones de GPT · 4 generaciones
+Descripción:
+young woman pharmacist in her early thirties, slim, auburn-brown hair pulled back into a low bun, light blue surgical face mask over her nose and mouth, white knee-length lab coat open at the front with lapels, two lower pockets, pens in the chest pocket, a small green pharmacy cross badge on the chest, sleeves rolled up to the elbows, small dirt and blood stains on the coat, plain white t-shirt, light blue skinny jeans rolled up at the ankles, silver ballet flats, empty hands, standing relaxed with arms at her sides
+
+
+==================== 2. ANDAR (8 fotogramas, las 5 direcciones) ====================
+
+Modo esqueleto, como el técnico: skeleton-v3, plantilla walking-8-frames,
+motion_adjustments {"stride": 1.15, "arm_swing": 0.6}, una sola llamada para las 5 · 3 por dirección (15)
+«andar esqueleto», grupo 3128fb4c-0511-4968-b61c-045418ea506a. Bajado a animaciones/andar/.
+
+
+==================== 3. CAÍDA (solo abajo, 8 fotogramas, modo barato pixminimax) · 1 ====================
+
+Lo que es: a young woman pharmacist in a white lab coat, a light blue face mask and light blue jeans
+Pose de partida: standing upright facing the viewer, arms relaxed at her sides
+ABAJO
+pharmacist facing the viewer is struck and collapses: she staggers, clutches her side, drops to her knees, then falls over onto her side and ends lying still on the ground; she stays in place and does not walk
+
+
+==================== 4. COJEAR (8 fotogramas, MODO ESQUELETO con poses escritas, las 5 direcciones) · 3 por dirección (15) ====================
+
+La primera toma, en modo v3 con un texto por dirección (30 generaciones, «cojear», grupo e22c9972-8efc-4792-b1ed-91ffddedae5b),
+salió mal: de frente acababa abierta de piernas con las manos en la cintura (el bucle daba un salto), de espaldas perdía
+los vaqueros y de lado se le oscurecían los zapatos. No se usa.
+
+La buena: «cojear esqueleto», grupo 901f7124-3cf0-4c56-abd2-51854b2ef3d6, en skeleton-v3 SIN plantilla, con
+action_description «limping, dragging the stiff left leg» y estas poses (las coordenadas, [derecha, adelante, arriba] del
+personaje; la primera llamada sin poses ni move explica el formato y es gratis). Se hizo primero solo south para probar
+y luego las otras 4 añadiéndolas al grupo, sin repetir las poses. Bucle limpio y la ropa igual en todas. Bajado a
+animaciones/cojear/ (8 fotogramas, como el andar).
+
+[{"frame": 1, "pelvis": [0.01, 0.0, 0.005], "lean": [3, 4], "head": [0, 5], "right_foot": [0.0, 0.05, 0.045], "left_foot": [0.0, -0.04, 0.0], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, -0.03, -0.01]},
+ {"frame": 2, "pelvis": [0.015, 0.0, -0.012], "hips": -6, "lean": [4, 6], "head": [0, 5], "right_foot": [0.0, 0.1, 0.0], "left_foot": [0.0, -0.07, 0.0], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, -0.06, 0.0]},
+ {"frame": 3, "pelvis": [0.022, 0.0, 0.0], "hips": -4, "lean": [2, 8], "head": [0, 4], "right_foot": [0.0, 0.05, 0.0], "left_foot": [0.0, -0.08, 0.005], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, -0.03, -0.01]},
+ {"frame": 4, "pelvis": [0.024, 0.0, 0.012], "lean": [2, 9], "head": [0, 4], "right_foot": [0.0, 0.0, 0.0], "left_foot": [-0.012, -0.035, 0.012], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, 0.0, -0.015]},
+ {"frame": 5, "pelvis": [0.012, 0.0, 0.006], "hips": 4, "lean": [3, 5], "head": [0, 5], "right_foot": [0.0, -0.04, 0.0], "left_foot": [-0.012, 0.04, 0.012], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.095, 0.04, 0.0]},
+ {"frame": 6, "pelvis": [-0.018, 0.0, -0.03], "hips": 6, "lean": [7, -7], "head": [0, 12], "right_foot": [0.0, -0.07, 0.0], "left_foot": [0.0, 0.07, 0.0], "left_hand": [-0.075, 0.045, -0.06], "right_hand": [0.09, 0.08, 0.02]},
+ {"frame": 7, "pelvis": [-0.006, 0.0, -0.012], "hips": 3, "lean": [4, 0], "head": [0, 8], "right_foot": [0.0, -0.04, 0.035], "left_foot": [0.0, 0.03, 0.0], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, 0.03, 0.0]},
+ {"frame": 8, "pelvis": [0.0, 0.0, 0.0], "lean": [2, 2], "head": [0, 5], "right_foot": [0.0, 0.0, 0.03], "left_foot": [0.0, -0.01, 0.0], "left_hand": [-0.08, 0.03, -0.045], "right_hand": [0.103, -0.01, -0.02]}]
+(La mano en el muslo se queda un poco corta: PixelLab la deja a lo que llega el brazo y se inclina algo más.)

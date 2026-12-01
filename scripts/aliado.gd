@@ -60,7 +60,8 @@ const HOJAS := {
 	# (el ferretero, desde el 1 dic, el de PixelLab a 160 reducido, como el técnico: su martillo da en el suelo en el
 	# 6º fotograma, no en el 4º)
 	"ferretero": {"hoja": preload("res://assets/sprites/superviviente-ferretero160.tres"), "fogonazo": 0.33},
-	"farmaceutica": {"hoja": preload("res://assets/sprites/superviviente-farmaceutica.tres")},
+	# (la farmacéutica, desde el 1 dic, la de PixelLab a 160 reducida, con su cojera dibujada: "cojear_<dir>")
+	"farmaceutica": {"hoja": preload("res://assets/sprites/superviviente-farmaceutica160.tres")},
 	# (el técnico, desde el 1 dic, el de PixelLab a 160 reducido: tools/superviviente_160_montar.py)
 	"tecnico": {"hoja": preload("res://assets/sprites/superviviente-tecnico160.tres"), "fogonazo": 0.2},
 	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador.tres"), "fogonazo": 0.2},
@@ -339,6 +340,11 @@ func forzar_con_dibujo() -> bool:
 	return sprite != null and not con_tarjeta and sprite.sprite_frames.has_animation("forzar_" + direccion)
 
 
+# Si su hoja tiene la cojera dibujada (la farmacéutica de PixelLab, 1 dic): entonces, herida, no se menea el cuerpo
+func cojea_con_dibujo() -> bool:
+	return sprite != null and sprite.sprite_frames.has_animation("cojear_" + direccion)
+
+
 # Forzando la cerradura (M63): echado hacia la puerta, trastea a golpecitos (un empujón corto y vuelve, con un temblor
 # de las manos) y de vez en cuando salta una chispita de la cerradura con un clic metálico
 func trastear() -> void:
@@ -369,10 +375,11 @@ func cojear() -> void:
 	var hacia := global_position.direction_to(johnny.global_position)
 	ir_a(johnny.global_position - hacia * 60.0, Escolta.VELOCIDAD)
 	if velocity.length() > 20.0:
-		# la cojera: a cada paso se hunde un poco y se ladea
-		var paso := sin(tiempo * 7.0)
-		cuerpo.position.y = absf(paso) * 2.5
-		cuerpo.rotation = paso * 0.08
+		# la cojera: a cada paso se hunde un poco y se ladea (si su hoja no la tiene dibujada: cojea_con_dibujo)
+		if not cojea_con_dibujo():
+			var paso := sin(tiempo * 7.0)
+			cuerpo.position.y = absf(paso) * 2.5
+			cuerpo.rotation = paso * 0.08
 		animar("andar", velocity)
 	else:
 		animar("reposo", johnny.global_position - global_position)
@@ -801,7 +808,10 @@ func dibujar_hoja(delta: float, rapidez: float) -> void:
 		poner_animacion("forzar_" + direccion)   # agachada trasteando con la ganzúa (en bucle)
 		sprite.speed_scale = 1.0
 		return
-	if rapidez > 20.0:
+	if rapidez > 20.0 and herida and cojea_con_dibujo():
+		poner_animacion("cojear_" + direccion)   # arrastrando la pierna mordida (en bucle)
+		sprite.speed_scale = 1.0
+	elif rapidez > 20.0:
 		poner_animacion("andar_" + direccion)
 		sprite.speed_scale = ritmo_andar(rapidez)
 	else:

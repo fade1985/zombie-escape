@@ -629,6 +629,8 @@
 #                       la escolta y la avería: lo mismo que en la prueba larga          [supervivientes.gd, probar()]
 #   --tecnico           (con --edificio centro) solo la avería del técnico: su puerta atascada hasta cortar la luz, los puestos
 #                       de juegos apagados, el arreglo a oscuras y su mejora (28 nov)    [averia.gd, probar()]
+#   --farmaceutica      (con --edificio centro) solo la escolta de la farmacéutica, cojeando herida hasta las escaleras
+#                       (captura-escolta.png y captura-escolta-cojea.png)               [escolta.gd, probar()]
 #   --evento X          ese evento sorpresa: apagon (con un superviviente pidiendo ayuda a oscuras: fotos
 #                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta: con --edificio
 #                       torre, oficinistas y escoltas); vale con --edificio X                [eventos.gd, probar()]
@@ -1250,6 +1252,10 @@ func empezar_prueba() -> void:
 	elif "--tecnico" in args:
 		set_process(false)   # sin la prueba larga
 		await supervivientes.averia.probar()
+		get_tree().quit()
+	elif "--farmaceutica" in args:
+		set_process(false)   # sin la prueba larga
+		await supervivientes.escolta.probar()
 		get_tree().quit()
 	elif "--programador" in args:
 		set_process(false)   # sin la prueba larga

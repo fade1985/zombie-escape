@@ -9,6 +9,7 @@ assets/sources/superviviente-<id>160-48/:
   accion/      la descarga, 9 fotogramas (el 0, el quieto) en lienzos de 96
   caido/       la caída (solo south), igual
   forzar/      arreglar el cable (south y north), igual: el 0, el quieto; el 1, agacharse; del 2 al 8, el bucle
+  cojear/      (la farmacéutica herida, modo esqueleto como el andar) arrastrando la pierna, 8 fotogramas de 48 × 48
 Todo se reduce con la MISMA escala y con la rejilla puesta en el mismo sitio respecto al cuerpo que el dibujo quieto
 (cada animación se coloca a 160 midiendo dónde quedó su fotograma 0, que es el quieto), para que no cambie de tamaño
 ni tiemble al pasar de uno a otro. Se reduce mezclando colores, como los muebles, con el borde de Johnny
@@ -72,7 +73,7 @@ def donde_quieto(f0, rot):
 
 
 shutil.rmtree(A, ignore_errors=True)
-for c in ("rotations", "walk", "accion", "caido", "forzar"):
+for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear"):
     os.makedirs(f"{A}/{c}")
 
 rot160, rot48 = {}, {}
@@ -98,16 +99,19 @@ for d in VISTAS:
         if este == d:
             os.replace(f"{A}/rotations/{oeste}-x.png", f"{A}/rotations/{oeste}.png")
 
-# andar (modo esqueleto: no empieza en el quieto): pies abajo y centrado por el primer fotograma, superviviente.py lo
-# vuelve a colocar a la altura de los pies del quieto
-for d in VISTAS:
-    fs = frames("andar", d)
-    assert len(fs) == 8, f"el andar de {d} tiene {len(fs)} fotogramas, no 8"
-    b0 = pelar(fs[0]).getbbox()
-    pies = ((b0[0] + b0[2]) / 2, max(pelar(f).getbbox()[3] for f in fs))
-    for n, f in enumerate(fs):
-        guardar("walk", d, n, reducir(f, pies, 48, (24, 46)))
-    print(f"andar  {d:11s} 8 fotogramas")
+# andar y cojear (modo esqueleto: no empiezan en el quieto): pies abajo y centrado por el primer fotograma,
+# superviviente.py lo vuelve a colocar a la altura de los pies del quieto
+for anim, carpeta in (("andar", "walk"), ("cojear", "cojear")):
+    for d in VISTAS:
+        if not os.path.isdir(f"{DE}/{anim}/{d}"):
+            continue
+        fs = frames(anim, d)
+        assert len(fs) == 8, f"{anim} de {d} tiene {len(fs)} fotogramas, no 8"
+        b0 = pelar(fs[0]).getbbox()
+        pies = ((b0[0] + b0[2]) / 2, max(pelar(f).getbbox()[3] for f in fs))
+        for n, f in enumerate(fs):
+            guardar(carpeta, d, n, reducir(f, pies, 48, (24, 46)))
+        print(f"{anim:6s} {d:11s} 8 fotogramas")
 
 # las de 9 fotogramas (el 0, el quieto): en un lienzo de 96 con el quieto en (24, 32), como las de superviviente.py
 for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido", ["south"]), ("cable", "forzar", ["south", "north"])):
@@ -125,9 +129,9 @@ for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido",
             guardar(carpeta, d, n, reducir(fs[n], pies, 96, (48, 78)))
         print(f"{anim:8s} {d:11s} 9 fotogramas, quieto en {pies} del lienzo {fs[0].size}")
 
-# lo que no tiene (el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
+# lo que no tiene (la farmacéutica no tiene acción; el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
 # monta todo lo que encuentra
-for c in ("caido", "forzar"):
+for c in ("walk", "accion", "caido", "forzar", "cojear"):
     if not os.listdir(f"{A}/{c}"):
         os.rmdir(f"{A}/{c}")
 

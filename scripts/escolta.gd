@@ -230,8 +230,14 @@ func probar() -> void:
 	print("Escolta: zombis en el pasillo %d | van a por ella %d" % [get_tree().get_nodes_in_group("zombis").size(),
 		get_tree().get_nodes_in_group("zombis").filter(func(z): return z.objetivo() == a).size()])
 	Captura.foto("captura-escolta.png")
-	# tumbada: no deja cruzar, y Johnny la levanta
+	# cojeando hacia Johnny, lejos de él: con la hoja de PixelLab, su cojera dibujada (captura-escolta-cojea.png)
 	matar_zombis()
+	a.position = johnny.position + Vector2(-220, 0)
+	await get_tree().create_timer(0.7, false).timeout
+	print("Escolta: cojeando, animación %s | cuerpo meneado %s" % [a.sprite.animation if a.sprite else "(sin hoja)",
+		a.cuerpo.rotation != 0.0])
+	Captura.foto("captura-escolta-cojea.png")
+	# tumbada: no deja cruzar, y Johnny la levanta
 	a.inv_t = 0.0
 	a.recibir_dano(500)
 	print("Escolta: caída %s | al cruzar: '%s'" % [a.caido, no_cruzar()])

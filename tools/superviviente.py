@@ -7,6 +7,8 @@ Lo saca todo de assets/sources/superviviente-<id>-48/:
   accion/<dirección>-<n>.png    lo suyo (disparo, ráfaga, cura, martillazo o descarga): PixMiniMax, el fotograma 0 es el
                                 quieto (lienzo de 96 o más). Opcional: la farmacéutica no tiene (lo suyo no tiene gesto)
   caido/south-<n>.png           se desploma (solo mirando al sur): el fotograma 0 es el quieto y el último, tumbado
+  cojear/<dirección>-<n>.png    (opcional, la farmacéutica herida) andar arrastrando la pierna: 8 fotogramas de 48×48
+                                en modo esqueleto, como el andar
   superviviente.json (opcional) ajustes: "cuello" {dirección: fila desde lo alto de la cabeza}, "ojos" [desde, hasta]
                                 (filas desde lo alto de la cabeza donde buscar los ojos), "sin_tinte" {dirección: [n...]},
                                 "golpe" {dirección: n} (a mano, en qué fotograma de la acción, de 1 a 8, llega lo suyo)
@@ -20,6 +22,7 @@ Y escribe assets/sprites/superviviente-<id>.png y .json con cinco animaciones (y
           chispazo de la descarga), y en el JSON
           "muzzle": dónde está la boca del arma en cada dirección (respecto a los pies, en píxeles del dibujo)
   fall    caerse (solo south, que es como el juego los tumba): no se repite, se queda en el último fotograma
+  cojear  (si lo hay) andar herida, 8 fotogramas en bucle (aliado.gd lo usa en vez de menear el andar)
 Casilla de 96×96 con los pies en (48, 78): el dibujo quieto va en (24, 32), como los zombis (tools/zombi.py).
 Las animaciones a medida vienen en lienzos distintos según la dirección (PixelLab lo agranda alrededor del
 movimiento): cada tira se coloca por su fotograma 0, que es el dibujo quieto.
@@ -311,8 +314,20 @@ for d in (['south', 'north'] if os.path.isdir(f'{SRC}/forzar') else []):
     forzar[d] = [placed(fs[n], ox, oy, d, n, 'forzar') for n in range(desde, 9)]
     print(f'forzar {d:11s} {9 - desde} fotogramas')
 
+# ═════════════ Cojear (la farmacéutica herida, 1 dic): como el andar, 8 fotogramas de 48×48 colocados igual ═════════════
+cojear = {}
+for d in (DIRS if os.path.isdir(f'{SRC}/cojear') else []):
+    fs = load('cojear', d)
+    assert len(fs) == 8, f'cojear de {d} debería tener 8 fotogramas'
+    ref, b0 = rot[d].getbbox(), fs[0].getbbox()
+    dx = round(((ref[0] + ref[2]) - (b0[0] + b0[2])) / 2)
+    dy = ref[3] - max(f.getbbox()[3] for f in fs)
+    cojear[d] = [cell(f, dx, dy) for f in fs]
+    print(f'cojear {d:11s} 8 fotogramas, desplazados ({dx}, {dy})')
+
 # ═════════════ Hoja y JSON ═════════════
-blocks = [(n, b) for n, b in [('idle', idle), ('walk', walk), ('attack', attack), ('fall', fall), ('forzar', forzar)] if b]
+blocks = [(n, b) for n, b in [('idle', idle), ('walk', walk), ('attack', attack), ('fall', fall), ('forzar', forzar),
+                              ('cojear', cojear)] if b]
 cols = max(len(DIRS), *(len(fs) for _, b in blocks for fs in b.values()))
 rows_total = 1 + sum(len(b) for _, b in blocks)
 sheet = Image.new('RGBA', (cols * CW, rows_total * CH), (0, 0, 0, 0))
@@ -327,8 +342,8 @@ for name, b in blocks:
             sheet.alpha_composite(f, (i * CW, row * CH))
         dirs[d] = {'row': row, 'frames': len(b[d])}
         row += 1
-    fps = {'idle': IDLE_FPS, 'walk': WALK_FPS, 'attack': ATK_FPS, 'fall': FALL_FPS, 'forzar': 10}[name]
-    anims[name] = {'fps': fps, 'loop': name in ('idle', 'walk', 'forzar'), 'dirs': dirs}
+    fps = {'idle': IDLE_FPS, 'walk': WALK_FPS, 'attack': ATK_FPS, 'fall': FALL_FPS, 'forzar': 10, 'cojear': 8}[name]
+    anims[name] = {'fps': fps, 'loop': name in ('idle', 'walk', 'forzar', 'cojear'), 'dirs': dirs}
 # en qué punto de la acción (de 0 a 1) llega el fogonazo o el pinchazo (el juego saca la bala o cura ahí)
 if attack:
     anims['attack']['hit'] = round(hits['east'] / 8, 3)
