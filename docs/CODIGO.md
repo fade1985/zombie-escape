@@ -1402,7 +1402,8 @@ en una línea.
   contra la pared de arriba con el mismo hueco entre todo en cada trozo, la baja en isla (`joyavitrinabaja`, dos filas de tres a cada lado
   del paso de la entrada, sin las de en medio y con casilla y tres cuartos entre ellas y dos entre las filas; desde el 1 dic, doce iguales
   pero distintas, `joyavitrinabaja1` a `12`, de `joyeria-vitrina-baja-<n>-gpt.webp`, una para cada sitio), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
-  las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). Se abren el mostrador y
+  las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). En la inversa (1 dic), en la pared de la entrada, a cada lado de la
+  puerta: torre, vitrina alta, cuadro, vitrina alta y torre, con el mismo hueco entre todo, la pared y la puerta. Se abren el mostrador y
   las altas (`MUEBLES_CON_PIEZA`). La alfombra persa (`mueble-joyaalfombra.png`, a la mitad: `mapa.gd` `ALFOMBRA_JOYERIA`, en `dibujar_fondo`) va en el suelo en
   medio, delante del mostrador por el lado de los clientes (debajo en la normal, encima en la inversa: `apt.lado`).
   La cámara acorazada (30 nov, de fotos de cámaras de bancos del dueño): suelo de losas de hormigón pulido beis (4 × 4 losas de dos casillas,

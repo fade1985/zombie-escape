@@ -917,8 +917,8 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	# colgados en los huecos entre las vitrinas altas (Catalogo.SALAS "tienda-joyeria"), con el mismo hueco entre todo
 	"abajo": [["mueble-joyahornacina", 21.156, "alto"], ["mueble-joyahornacina", 26.0, "alto"], ["mueble-joyahornacina", 30.844, "alto"],
 		["mueble-joyacuadro", 41.5, "alto"]],
-	"arriba": [["mueble-joyahornacina", 5.375, "alto"], ["mueble-joyacuadro", 11.375, "alto"], ["mueble-joyahornacina", 16.625, "alto"],
-		["mueble-joyahornacina", 29.375, "alto"], ["mueble-joyacuadro", 34.625, "alto"], ["mueble-joyahornacina", 40.625, "alto"]],
+	# (1 dic, el dueño) en la inversa, solo un cuadro a cada lado de la puerta, en medio de las vitrinas altas
+	"arriba": [["mueble-joyacuadro", 11.0, "alto"], ["mueble-joyacuadro", 35.0, "alto"]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],

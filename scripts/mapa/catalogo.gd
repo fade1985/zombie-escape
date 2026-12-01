@@ -1031,8 +1031,11 @@ const SALAS := {
 				["joyavitrinabaja8", 32.5, "libre", 9.0], ["joyavitrinabaja4", 37.25, "libre", 9.0], ["joyavitrinabaja12", 42.0, "libre", 9.0],
 			],
 			"arriba": [
-				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
-				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
+				# (1 dic, el dueño) a cada lado de la puerta de la entrada, de izquierda a derecha: la torre de relojes, una vitrina
+				# alta, el cuadro (colgado: mapa.PANELES_TIENDA), la otra vitrina alta y otra torre, con el mismo hueco entre todo, la
+				# pared y la puerta (2,29 casillas)
+				["joyatorre", 2.979], ["joyavitrinaalta", 7.021], ["joyavitrinacollares", 14.979], ["joyatorre", 19.021],
+				["joyatorre", 26.979], ["joyavitrinaalta", 31.021], ["joyavitrinacollares", 38.979], ["joyatorre", 43.021],
 				["joyavitrinabaja1", 4.0, "libre", 4.0], ["joyavitrinabaja5", 8.75, "libre", 4.0], ["joyavitrinabaja9", 13.5, "libre", 4.0],
 				["joyavitrinabaja3", 32.5, "libre", 4.0], ["joyavitrinabaja11", 37.25, "libre", 4.0], ["joyavitrinabaja7", 42.0, "libre", 4.0],
 				["joyavitrinabaja6", 4.0, "libre", 7.5], ["joyavitrinabaja10", 8.75, "libre", 7.5], ["joyavitrinabaja2", 13.5, "libre", 7.5],
