@@ -83,6 +83,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | apagón · alarma de incendios · horda | блэкаут · пожарная тревога · орда |
 | cuadro eléctrico · palanca · cable pelado | электрощиток (щиток) · рубильник · оголенный провод |
 | llave maestra («Maestra» en la mochila) · llave dorada · cámara acorazada · apertura de emergencia | мастер-ключ («Мастер») · золотой ключ · хранилище · аварийное открытие |
+| rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | кодовый диск (хранилища) · диск |
 | skin | скин |
 | Modo de atacar: Asistido / Apuntar libre | Режим атаки: Автоприцел / Ручной прицел |
 

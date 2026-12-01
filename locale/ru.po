@@ -2132,16 +2132,8 @@ msgid "Apuntar libre"
 msgstr "Ручной прицел"
 
 #: scripts/joyeria.gd
-msgid "¡¡¡LA LLAVE DORADA!!!"
-msgstr "ЗОЛОТОЙ КЛЮЧ!!!"
-
-#: scripts/joyeria.gd
 msgid "¡Clac! Se acabó la cuenta: la cámara acorazada se ha abierto"
 msgstr "Щелк! Время вышло: хранилище открыто"
-
-#: scripts/joyeria.gd
-msgid "Abres la cámara acorazada con la llave dorada"
-msgstr "Ты открываешь хранилище золотым ключом"
 
 #: scripts/joyeria.gd
 msgid "Aguanta: la cámara se abre en %d segundo"
@@ -2151,8 +2143,8 @@ msgstr[1] "Держись: хранилище откроется через %d �
 msgstr[2] "Держись: хранилище откроется через %d секунд"
 
 #: scripts/joyeria.gd
-msgid "Cerradura blindada. Sin la llave dorada del guardia solo queda la apertura de emergencia: vuelve a arrimarte para disparar la alarma"
-msgstr "Бронированный замок. Без золотого ключа охранника остается только аварийное открытие: подойди еще раз, чтобы включить тревогу"
+msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
+msgstr "Щёлк! Ты подобрал комбинацию: хранилище открыто"
 
 #: scripts/joyeria.gd scripts/peligros/camaras.gd
 msgid "¡ALARMA!"
@@ -2649,7 +2641,7 @@ msgstr "Спальня"
 msgid "Apartamento destrozado"
 msgstr "Разгромленная квартира"
 
-#: scripts/mapa/apartamento.gd
+#: scripts/mapa/apartamento.gd scripts/mapa/tienda.gd
 msgid "Pasillo"
 msgstr "Коридор"
 
@@ -5584,12 +5576,36 @@ msgid "Al entrar en la joyería"
 msgstr "Когда входишь в ювелирный"
 
 #: scripts/tutoriales.gd
-msgid "La cámara acorazada guarda un arma Épica. Se abre con la llave dorada que lleva el guardia de seguridad."
-msgstr "В хранилище лежит Эпическое оружие. Оно открывается золотым ключом, который есть у охранника."
+msgid "La cámara acorazada guarda un arma Épica. Su puerta se abre con una rueda de combinación: ponte delante, por el lado de la tienda."
+msgstr "В хранилище лежит Эпическое оружие. Его дверь открывается кодовым диском: встань перед ней со стороны магазина."
 
 #: scripts/tutoriales.gd
-msgid "Sin la llave, ponte delante de la puerta dos veces: salta la alarma y tienes que aguantar dentro de la joyería hasta que se abra."
-msgstr "Без ключа встань перед дверью два раза: сработает сигнализация, и придется держаться в ювелирном, пока оно не откроется."
+msgid "Si fallas tres veces, salta la alarma y tienes que aguantar dentro de la joyería hasta que la cámara se abra."
+msgstr "Если ошибёшься три раза, сработает сигнализация, и придётся держаться в ювелирном, пока хранилище не откроется."
+
+#: scripts/tutoriales.gd
+msgid "La rueda de la cámara"
+msgstr "Диск хранилища"
+
+#: scripts/tutoriales.gd
+msgid "Al usar la rueda de la cámara acorazada"
+msgstr "При использовании кодового диска хранилища"
+
+#: scripts/tutoriales.gd
+msgid "La combinación tiene tres números. Gira la rueda con {izquierda} y {derecha} (en el móvil, arrastrando el dedo alrededor): suena un tic en cada número."
+msgstr "В комбинации три числа. Крути диск ({izquierda} и {derecha}; на телефоне — веди пальцем вокруг него): на каждом числе он тикает."
+
+#: scripts/tutoriales.gd
+msgid "El primero se busca girando a la derecha, el segundo a la izquierda y el tercero a la derecha: te lo dice la flecha. Al pasar por el bueno suena un clic más grave y la rueda tiembla."
+msgstr "Первое ищется вращением вправо, второе — влево, третье — вправо: стрелка подскажет. На верном числе раздаётся щелчок пониже, и диск вздрагивает."
+
+#: scripts/tutoriales.gd
+msgid "Pulsa {usar} justo entonces (en el móvil, toca la rueda) y se enciende una luz. Cada fallo gasta una de tres oportunidades: al tercero, salta la alarma."
+msgstr "Тут же нажми {usar} (на телефоне — коснись диска), и загорится лампочка. Каждая ошибка тратит один из трёх шансов: после третьего сработает сигнализация."
+
+#: scripts/tutoriales.gd
+msgid "El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."
+msgstr "Игра не останавливается: шагни вверх или вниз, чтобы отойти от диска. Угаданное сохранится."
 
 #: scripts/tutoriales.gd
 msgid "Al llegar a Torre Velaria"
@@ -7702,6 +7718,18 @@ msgstr "Вперёд"
 #: scripts/ui/reproductor.gd
 msgid "Reproductor de Canal 8"
 msgstr "Плеер Канала 8"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Arrastra la rueda para girarla y tócala para fijar el número. Para salir, muévete arriba o abajo"
+msgstr "Тяни диск, чтобы крутить, и коснись его, чтобы зафиксировать число. Чтобы отойти, шагни вверх или вниз"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con el stick izquierdo y fija con %s. Para salir, arriba o abajo"
+msgstr "Крути левым стиком, фиксируй: %s. Отойти: вверх или вниз"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con %s y %s, fija con %s. Para salir, %s o %s"
+msgstr "Крутить: %s и %s, фиксировать: %s. Отойти: %s или %s"
 
 #: scripts/ui/tactil.gd
 msgid "Gira el móvil para jugar mejor"

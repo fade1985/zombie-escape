@@ -632,7 +632,7 @@ func montar(idx: int, por: int, fundir := true) -> void:
 		johnny.set_physics_process(false)
 		johnny.quedarse_quieto()
 	supervivientes.al_montar(idx, sitio)
-	joyeria.al_montar(idx, sitio, nuevo)   # la puerta blindada de la cámara acorazada, y la llave dorada si está en el suelo
+	joyeria.al_montar(idx, sitio, nuevo)   # la puerta blindada de la cámara acorazada (o, abierta, la vitrina del premio)
 	encuadrar(sitio)
 	johnny.get_node("Camara").reset_smoothing()
 	eventos.al_montar(idx, sitio, nuevo)   # (antes de la luz: el apagón la cambia)
@@ -719,7 +719,6 @@ func hacer_mapa(idx: int, sitio: Dictionary) -> void:
 	move_child(mapa, 0)
 	mapa.montar(sitio, llave)
 	mapa.llave_cogida.connect(_al_coger_llave)
-	mapa.dorada_cogida.connect(joyeria.coger_dorada)
 	if mapa.ordenador:
 		mapa.ordenador.usar.connect(abrir_ordenador)
 		mapa.banco.usar.connect(abrir_cosas.bind("banco"))
@@ -1410,8 +1409,8 @@ func _al_caer_guardia(zombi: Node2D) -> void:
 	planta.guardia.vivo = false
 	planta.llave = {"sitio": aqui, "pos": zombi.position}
 	mapa.call_deferred("poner_llave", zombi.position)
-	# en la planta de la joyería lleva también la llave dorada de su cámara acorazada (joyeria.gd)
-	joyeria.soltar_dorada(zombi.position + Vector2(44, 0))
+	# (hasta el 1 dic, en la planta de la joyería soltaba también la llave dorada de su cámara acorazada: ahora se abre con
+	# la rueda de combinación, joyeria.gd)
 
 
 # En los Apartamentos, el zombi que lleva la llave del apartamento de la jefa (planta.gd lo elige al azar entre los de

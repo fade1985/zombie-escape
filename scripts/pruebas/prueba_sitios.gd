@@ -911,10 +911,11 @@ func probar_volver_joyeria() -> void:
 	if d.is_empty():
 		return
 	await montar(d.sitio, 0, false)
-	d.dorada = "guardia"
-	joyeria.soltar_dorada(mapa.punto_libre(johnny.position, 200.0))
+	joyeria.combinacion()
+	d.fijados = 1   # (la rueda a medias: se queda así al volver)
 	await get_tree().process_frame
-	await ida_y_vuelta("Joyería, cerrada y con la llave dorada en el suelo", 0)
+	await ida_y_vuelta("Joyería, cerrada y con la rueda a medias", 0)
+	print("Volver · la rueda a medias: fijados %d (esperado: 1)" % d.fijados)
 	joyeria.abrir("prueba")
 	await get_tree().create_timer(0.6).timeout
 	await ida_y_vuelta("Joyería, abierta y con su vitrina", 0)
@@ -2981,15 +2982,15 @@ func probar_ascensor() -> void:
 
 
 # Con "--captura --edificio centro --joyeria": la prueba de la cámara acorazada (joyeria.gd), con la joyería en la
-# planta baja. Johnny delante de la puerta blindada cerrada (captura-joyeria-camara.png); arrimarse a la cerradura sin
-# llave: el aviso y, a la segunda, la alarma con el cartel y los primeros zombis (captura-joyeria-alarma.png); la
-# cuenta adelantada hasta el final: la puerta se abre (a medio abrir, captura-joyeria-media.png, y abierta, captura-joyeria-abierta.png). Luego la otra manera: en el
-# pasillo cae el guardia y suelta las dos llaves (captura-joyeria-dorada.png), Johnny coge la dorada y, con la
-# cámara otra vez cerrada, la cerradura la abre sin alarma. Lo cuenta todo en la terminal
+# planta baja. Johnny delante de la puerta blindada cerrada (captura-joyeria-camara.png); arrimarse: sale la rueda y, con
+# tres fallos, la alarma con el cartel y los primeros zombis (captura-joyeria-alarma.png); la cuenta adelantada hasta el
+# final: la puerta se abre (a medio abrir, captura-joyeria-media.png, y abierta, captura-joyeria-abierta.png) y el premio.
+# Al final, en el pasillo cae el guardia y suelta solo la llave maestra (desde el 1 dic, ya no la dorada: la cámara se
+# abre en silencio con la rueda, --rueda). Lo cuenta todo en la terminal
 func probar_joyeria() -> void:
 	var d: Dictionary = planta.get("joyeria", {})
-	print("Joyería en la planta baja: %s · cámara: sala %d, puerta en (%d, %d) · dorada: %s" % [not d.is_empty(),
-		d.get("sala", -1), d.get("puerta", {}).get("c", -1), d.get("puerta", {}).get("f", -1), d.get("dorada", "-")])
+	print("Joyería en la planta baja: %s · cámara: sala %d, puerta en (%d, %d)" % [not d.is_empty(),
+		d.get("sala", -1), d.get("puerta", {}).get("c", -1), d.get("puerta", {}).get("f", -1)])
 	if d.is_empty():
 		get_tree().quit()
 		return
@@ -3010,13 +3011,16 @@ func probar_joyeria() -> void:
 		joyeria.puerta.is_in_group("obstaculos"), d.abierta, sitio.zombis.filter(func(z): return mapa.zona_en(z.pos) == d.sala).size()])
 	await get_tree().create_timer(0.5, false).timeout
 	Captura.foto("captura-joyeria-camara.png")
-	# el lector sin tarjeta: la primera vez avisa, la segunda dispara la alarma
+	# la rueda: sale al arrimarse y, con tres fallos, salta la alarma
 	joyeria.listo = true
-	joyeria.mirar_lector()
-	print("Lector, 1ª vez: alarma %s · dice «%s»" % [joyeria.alarma(), aviso.text])
-	joyeria.listo = true
-	joyeria.mirar_lector()
-	print("Lector, 2ª vez: alarma %s (quedan %.0f s)" % [joyeria.alarma(), d.alarma])
+	await get_tree().create_timer(0.3, false).timeout
+	var rueda: RuedaCaja = joyeria.rueda
+	print("Rueda: sale %s · alarma %s (esperado: true, false)" % [rueda.activa, joyeria.alarma()])
+	for i in 3:
+		rueda.pos = wrapi(rueda.objetivo + 40, 0, RuedaCaja.NUMEROS)
+		rueda.fijar()
+	print("Tres fallos: fallos %d · alarma %s · rueda fuera %s (quedan %.0f s; esperado: 3, true, true)" % [d.fallos,
+		joyeria.alarma(), not rueda.activa, d.alarma])
 	joyeria.grupo_t = 0.5
 	await get_tree().create_timer(1.6, false).timeout
 	print("Alarma: zombis en la tienda %d · quedan %.0f s" % [get_tree().get_nodes_in_group("zombis").size(), d.alarma])
@@ -3051,34 +3055,137 @@ func probar_joyeria() -> void:
 	print("Cogido: %s · manos %s → %s · guardadas %s · calidad de la nueva %d (esperado: 3) · dólares %d → %d · molotovs %d → %d · dice «%s»" % [d.premio.cogido,
 		manos_antes, johnny.huecos, armas_guardadas, johnny.calidad(d.premio.arma), dolares_antes, dolares, molotovs_antes,
 		lanzables.cuantas("molotov"), aviso.text])
-	# la segunda apertura, más abajo, prepara otro premio
-	d.erase("premio")
-	# la otra manera: el guardia cae en el pasillo y suelta la llave dorada junto a la maestra
+	# el guardia cae en el pasillo: suelta solo la llave maestra (la dorada ya no existe)
 	await montar(0, 0, false)
-	print("Guardia en el pasillo: %s · dorada: %s" % [guardia != null, d.dorada])
+	print("Guardia en el pasillo: %s" % [guardia != null])
 	johnny.position = guardia.position + Vector2(-120, 30)
 	guardia.recibir_golpe(9999, Vector2.ZERO)
-	await get_tree().create_timer(0.6, false).timeout
-	johnny.get_node("Camara").reset_smoothing()
-	print("Al caer: dorada %s en %s · en el suelo: llave %s, dorada %s" % [d.dorada, d.suelo, mapa.cosas.has_node("Llave"), mapa.cosas.has_node("Dorada")])
-	Captura.foto("captura-joyeria-dorada.png")
-	johnny.position = d.suelo.pos
-	await get_tree().create_timer(0.4, false).timeout
-	print("Cogida: dorada %s · dice «%s»" % [d.dorada, aviso.text])
-	# con la cámara otra vez cerrada, la cerradura la abre con la llave dorada y sin alarma
-	d.abierta = false
-	d.puerta.merge({"cerrada": true, "abierta": false}, true)   # (su hueco también: mapa/puerta_bano.gd)
-	d.alarma = -1.0
+	for i in 30:   # (la llave cae al acabar de morir: se espera hasta 3 s)
+		await get_tree().create_timer(0.1, false).timeout
+		if mapa.cosas.has_node("Llave"):
+			break
+	print("Al caer el guardia: llave maestra en el suelo %s · llaves en el suelo %d (esperado: true, 1)" % [mapa.cosas.has_node("Llave"),
+		mapa.cosas.get_children().filter(func(n): return n.name.begins_with("Llave")).size()])
+	get_tree().quit()
+
+
+# Con "--captura --edificio centro --rueda": la rueda de combinación de la cámara acorazada de la joyería (ui/rueda_caja.gd,
+# joyeria.gd), con la joyería en la planta baja, en la normal (la puerta de la tienda abajo) y en la inversa (arriba; se
+# prueban plantas y semillas hasta dar con las dos). En cada una: Johnny se arrima y sale la rueda (captura-rueda-<lado>.png), quieto;
+# girar con la tecla (un toque, un número; mantenida, sola); el clic del número bueno, llegando por el lado que toca
+# (captura-rueda-clic-<lado>.png) y fijarlo: una luz; pulsar en otro número: un fallo (captura-rueda-fallo-<lado>.png);
+# salir y volver: lo acertado sigue. En la normal, los otros dos números: la puerta se abre sin alarma
+# (captura-rueda-abierta-abajo.png); en la inversa, dos fallos más: la alarma (captura-rueda-alarma-arriba.png) y, con la
+# cuenta adelantada, la puerta abierta (captura-rueda-abierta-arriba.png). Lo cuenta todo en la terminal
+func probar_rueda() -> void:
+	var vistos: Array = []
+	for intento in 40:
+		if intento > 0:   # (la joyería sale en la segunda puerta normal de su planta: otras plantas y semillas hasta dar con las dos)
+			var num := 1 + intento % 4
+			Planta.semilla = 3000 + intento
+			Planta.joyeria_planta = num
+			nueva_planta(num)
+		var d: Dictionary = planta.get("joyeria", {})
+		if d.is_empty():
+			continue
+		var lado: String = planta.sitios[d.sitio].apt.get("lado", "abajo")
+		if lado in vistos:
+			continue
+		vistos.append(lado)
+		await rueda_en(d, lado)
+		if vistos.size() == 2:
+			break
+	print("Rueda · lados probados: %s (esperado: abajo y arriba)" % [vistos])
+	get_tree().quit()
+
+
+func rueda_en(d: Dictionary, lado: String) -> void:
+	Luz.apagada = true
 	await montar(d.sitio, 0, false)
 	for z in get_tree().get_nodes_in_group("zombis"):
 		z.queue_free()
+	var sitio: Dictionary = planta.sitios[d.sitio]
+	for sala in sitio.apt.salas:
+		mapa.vistas[sala.id] = true
+	var centro: Vector2 = joyeria.puerta.caja.get_center()
+	var dentro: Vector2 = sitio.apt.salas[d.sala].centro
+	var fuera := Vector2(0, signf(centro.y - dentro.y)) if joyeria.puerta.de_frente else Vector2(signf(centro.x - dentro.x), 0)
 	johnny.position = centro + fuera * 52.0
+	johnny.get_node("Camara").reset_smoothing()
 	joyeria.listo = true
-	joyeria.mirar_lector()
-	print("Con la llave dorada: abierta %s · alarma %s · dorada %s · dice «%s»" % [d.abierta, joyeria.alarma(), d.dorada, aviso.text])
-	print("Segundo premio: %s (esperado: un arma de la tienda que no llevas; manos %s, guardadas %s) · fajo $%d" % [d.premio.arma,
-		johnny.huecos, armas_guardadas, d.premio.fajo])
-	get_tree().quit()
+	await get_tree().create_timer(0.5, false).timeout
+	var rueda: RuedaCaja = joyeria.rueda
+	print("Rueda %s · sale: %s · combinación %s · sentido %d · margen %.1f s · Johnny quieto: %s" % [lado, rueda.activa,
+		d.get("combinacion", []), rueda.sentido, rueda.margen, johnny.sin_mandos > 0.0])
+	if not rueda.activa:
+		print("ERROR DE LA PRUEBA: la rueda no sale")
+		get_tree().quit(1)
+		return
+	Captura.foto("captura-rueda-%s.png" % lado)
+	# girar con la tecla: un toque mueve un número; mantenida, gira sola
+	var antes := rueda.numero()
+	Input.action_press("derecha")
+	await get_tree().create_timer(0.1, false).timeout
+	Input.action_release("derecha")
+	await get_tree().create_timer(0.2, false).timeout
+	var tras_toque := rueda.numero()
+	Input.action_press("izquierda")
+	await get_tree().create_timer(0.8, false).timeout
+	Input.action_release("izquierda")
+	await get_tree().create_timer(0.2, false).timeout
+	print("Rueda %s · girar: %d → %d con un toque a la derecha (esperado: uno menos) → %d mantenida a la izquierda (esperado: varios más)" % [
+		lado, antes, tras_toque, rueda.numero()])
+	# el número bueno: llegando por el lado que toca, el clic y el temblor; fijarlo enciende una luz
+	rueda.pos = wrapi(rueda.objetivo - rueda.sentido, 0, RuedaCaja.NUMEROS)
+	rueda.mover(rueda.sentido)
+	print("Rueda %s · en el número bueno (%d): a tiempo %.2f s, temblando %s" % [lado, rueda.numero(), rueda.ventana_t, rueda.temblor_t > 0.0])
+	await get_tree().create_timer(0.06, false).timeout   # (que se dibuje: la foto es del último fotograma pintado)
+	Captura.foto("captura-rueda-clic-%s.png" % lado)
+	rueda.fijar()
+	print("Rueda %s · acierto: fijados %d · el siguiente %d, girando %d (esperado: 1 y el otro sentido)" % [lado, d.fijados,
+		rueda.objetivo, rueda.sentido])
+	# llegando por el otro lado no engancha: pulsar ahí es un fallo
+	rueda.pos = wrapi(rueda.objetivo + rueda.sentido, 0, RuedaCaja.NUMEROS)
+	rueda.mover(-rueda.sentido)
+	print("Rueda %s · por el lado malo: a tiempo %.2f s (esperado: 0)" % [lado, rueda.ventana_t])
+	rueda.fijar()
+	await get_tree().create_timer(0.1, false).timeout
+	print("Rueda %s · fallo: fallos %d · alarma %s (esperado: 1, false)" % [lado, d.fallos, joyeria.alarma()])
+	Captura.foto("captura-rueda-fallo-%s.png" % lado)
+	# salir (arriba o abajo) y volver: lo acertado y los fallos siguen
+	rueda.salir.emit()
+	await get_tree().create_timer(0.1, false).timeout
+	var fuera_ok := not rueda.activa
+	johnny.position = centro + fuera * 200.0
+	await get_tree().create_timer(0.3, false).timeout
+	johnny.position = centro + fuera * 52.0
+	await get_tree().create_timer(0.3, false).timeout
+	print("Rueda %s · salir y volver: fuera %s · vuelve %s · luces %d · fallos %d (esperado: true, true, 1, 1)" % [lado, fuera_ok,
+		rueda.activa, rueda.fijados, rueda.fallos])
+	if lado == "abajo":
+		# los otros dos números: la puerta se abre sin alarma
+		for i in 2:
+			rueda.pos = wrapi(rueda.objetivo - rueda.sentido, 0, RuedaCaja.NUMEROS)
+			rueda.mover(rueda.sentido)
+			rueda.fijar()
+		print("Rueda %s · combinación entera: abierta %s · alarma %s · rueda fuera %s · dice «%s» (esperado: true, false, true)" % [
+			lado, d.abierta, joyeria.alarma(), not rueda.activa, aviso.text])
+	else:
+		# dos fallos más: la alarma; la cuenta adelantada hasta el final: abierta
+		for i in 2:
+			rueda.pos = wrapi(rueda.objetivo + 40, 0, RuedaCaja.NUMEROS)
+			rueda.fijar()
+		await get_tree().create_timer(0.6, false).timeout
+		print("Rueda %s · tres fallos: alarma %s · rueda fuera %s · quedan %.0f s (esperado: true, true)" % [lado, joyeria.alarma(),
+			not rueda.activa, d.alarma])
+		Captura.foto("captura-rueda-alarma-%s.png" % lado)
+		d.alarma = 1.0
+		await get_tree().create_timer(1.6, false).timeout
+		print("Rueda %s · al acabar la cuenta: abierta %s" % [lado, d.abierta])
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.queue_free()
+	await get_tree().create_timer(1.0, false).timeout
+	Captura.foto("captura-rueda-abierta-%s.png" % lado)
 
 
 # Con "--captura --acustica" (y "--edificio centro" para las tiendas): cómo suena la pistola en cada sitio de la
@@ -3279,8 +3386,7 @@ func probar_guardia() -> void:
 
 # Con "--captura --edificio centro --maestra" (17 nov): la llave maestra del guardia. En el pasillo de la planta baja,
 # todas las puertas cerradas (tiendas, jefe y sala de mantenimiento): Johnny prueba cada una y no pasa, y el mapa con
-# sus candados (captura-maestra-antes.png); cae el guardia y suelta la llave (captura-maestra-suelo.png; y, solo para la
-# foto, la dorada de la joyería al lado: captura-maestra-dorada.png); Johnny la coge:
+# sus candados (captura-maestra-antes.png); cae el guardia y suelta la llave (captura-maestra-suelo.png); Johnny la coge:
 # el grito y todas las puertas abiertas, con la calavera y el casco en el mapa (captura-maestra-cogida.png); el
 # inventario con «Maestra» (captura-maestra-inventario.png); entra en una tienda y en la sala del jefe, y la llave
 # sigue; el portal y la salida de incendios dicen lo de los Apartamentos; y en la planta de arriba ya no la tiene
@@ -3331,11 +3437,6 @@ func probar_maestra() -> void:
 	print("Maestra · al caer: llave en el suelo %s · tiene_llave %s · aviso «%s» (esperado: true, false y nada del guardia)" % [
 		mapa.cosas.has_node("Llave"), planta.tiene_llave, aviso.text if aviso.visible else ""])
 	Captura.foto("captura-maestra-suelo.png")
-	# (y la llave dorada de la joyería, al lado, con su luz dorada, solo para la foto: aquí no hay joyería)
-	mapa.poner_llave(planta.llave.pos + Vector2(44, 0), true)
-	await get_tree().create_timer(0.3, false).timeout
-	Captura.foto("captura-maestra-dorada.png")
-	mapa.cosas.get_node("Dorada").free()
 	# la coge: el grito y todas las puertas abiertas
 	johnny.position = planta.llave.pos
 	await get_tree().create_timer(0.35, false).timeout

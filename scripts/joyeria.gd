@@ -2,22 +2,26 @@
 # con el dueño (22 oct 2026, para la parte 10)»). La joyería sale una vez por partida (planta.gd, joyeria_planta) y
 # su cámara, al fondo, tiene la puerta blindada cerrada (mapa/puerta_bano.gd con "acero") y su cerradura: arrimarse
 # a la puerta por el lado de la tienda. Se abre de dos maneras:
-#   - con la llave dorada (hasta el 17 nov, una tarjeta dorada): la lleva el guardia de la planta junto a la llave
-#     maestra y la suelta al caer (partida.gd, _al_caer_guardia → soltar_dorada); con ella, al arrimarse la puerta se
-#     abre sin ruido;
-#   - sin ella, la apertura de emergencia: al arrimarse dos veces (la primera solo avisa), salta la alarma: sirena,
-#     una cuenta atrás de CUENTA segundos y zombis entrando por la entrada de la tienda y por las habitaciones, en
-#     grupos cada vez mayores. Hay que aguantar dentro de la joyería: si Johnny sale, la cuenta se para hasta que
-#     vuelve. Al acabar, la puerta se abre con un clac.
+#   - en silencio, con la rueda de combinación (1 dic, el dueño; hasta entonces, con la llave dorada que soltaba el
+#     guardia de la planta, y hasta el 17 nov, con una tarjeta dorada): al arrimarse, la rueda sale grande en la pantalla
+#     (ui/rueda_caja.gd, que cuenta cómo se gira y cuándo se pulsa) y el juego sigue. Tres números (la combinación, al
+#     azar: combinacion()), el primero girando a la derecha, el segundo a la izquierda y el tercero a la derecha; cuanto
+#     más alta la planta, menos tiempo para pulsar tras el clic del número bueno (MARGEN). Con los tres, la puerta se abre
+#     con su clac, sin alarma. Moverse arriba o abajo (o atacar) saca de la rueda, y lo acertado se queda: al volver se
+#     sigue desde ahí. La primera vez, la ventana del tutorial «La rueda de la cámara»;
+#   - la apertura de emergencia: al fallar OPORTUNIDADES veces en la rueda salta la alarma: sirena, una cuenta atrás de
+#     CUENTA segundos y zombis entrando por la entrada de la tienda y por las habitaciones, en grupos cada vez mayores.
+#     Hay que aguantar dentro de la joyería: si Johnny sale, la cuenta se para hasta que vuelve. Al acabar, la puerta se
+#     abre con un clac.
 # Dentro, el premio (trozo 3): una vitrina con un arma Épica (EPICA; Armas.CALIDADES) al azar de las de la tienda,
 # mejor una que no lleve Johnny (hasta el 25 oct, un arma creada morada), que al pisarla va a la mano como al
 # comprarla, y un fajo de billetes (FAJO, más FAJO_POR_PLANTA por planta). Y el logro «Caja fuerte» al abrir
 # la cámara la primera vez (logros.gd). El estado va en planta.joyeria (lo crea planta.gd):
-#   sitio, sala (la de la cámara), puerta (su hueco, de apt.puertas), abierta, dorada ("guardia", "suelo", "tengo" o
-#   "usada"), suelo ({sitio, pos} mientras está en el suelo), alarma (-1 sin empezar; si no, los segundos que
-#   quedan) y, con la cámara abierta, premio ({arma, calidad, fajo, pos, cogido}).
-# Lo engancha partida.gd: preparar(), al_montar(), recoger(), soltar_dorada() y coger_dorada(). Los números son
-# provisionales.
+#   sitio, sala (la de la cámara), puerta (su hueco, de apt.puertas), abierta, alarma (-1 sin empezar; si no, los
+#   segundos que quedan), la rueda (las pone combinacion() la primera vez: combinacion, los tres números; fijados, los
+#   acertados; fallos; y rueda, dónde se dejó) y, con la cámara abierta, premio ({arma, calidad, fajo, pos, cogido}).
+# Lo engancha partida.gd: preparar(), al_montar() y recoger(). Los números son provisionales.
+# Prueba: -- --captura --edificio centro --joyeria (la alarma y el premio) y --rueda (la rueda, en la normal y en la inversa).
 class_name Joyeria
 extends Node
 
@@ -35,14 +39,17 @@ const TOPE := 24              # zombis a la vez, como mucho
 const TIPOS := [["normal", "normal", "lento", "rapido"],
 	["normal", "rapido", "rapido", "vigilante", "explosivo"]]
 const SIRENA := 6.0           # cada cuánto suena la sirena
-const DELANTE := 64.0         # a qué distancia de la puerta se usa el lector
+const DELANTE := 64.0         # a qué distancia de la puerta sale la rueda
+const MARGEN := [0.8, 0.6, 0.4]   # segundos para pulsar tras el clic del número bueno: planta 1, 2 y de la 3 en adelante
+const SENTIDOS := [-1, 1, -1]  # hacia dónde se gira para cada número (RuedaCaja: -1 a la derecha, +1 a la izquierda)
+const OPORTUNIDADES := 3       # los fallos que se pueden tener en la rueda: al último, la alarma
 const ROJO := Color("#ff4f5e")
 
 var partida: Node
 var puerta: Node2D = null     # la puerta blindada montada (null si no estamos en la joyería o ya está abierta)
 var capa: Control             # la cuenta atrás, en la pantalla
-var listo := true             # hay que apartarse de la puerta antes de volver a usar el lector
-var avisado := false          # ya ha avisado de que sin la llave dorada solo queda la apertura de emergencia
+var rueda := RuedaCaja.new()  # la rueda de combinación, en la pantalla (ui/rueda_caja.gd)
+var listo := true             # hay que apartarse de la puerta antes de que vuelva a salir la rueda
 var grupo_t := 0.0
 var sirena_t := 0.0
 var tiempo := 0.0
@@ -59,6 +66,11 @@ func preparar(p: Node) -> void:
 	var pantalla: Node = p.get_node("Pantalla")
 	pantalla.add_child(capa)
 	pantalla.move_child(capa, p.negro.get_index())   # por debajo del fundido a negro
+	pantalla.add_child(rueda)
+	pantalla.move_child(rueda, p.negro.get_index())
+	rueda.acierto.connect(_al_acertar)
+	rueda.fallo.connect(_al_fallar)
+	rueda.salir.connect(dejar_rueda)
 
 
 # Los datos de la joyería de esta planta ({} si no la tiene)
@@ -77,8 +89,7 @@ func alarma() -> bool:
 	return not d.is_empty() and d.alarma >= 0.0 and not d.abierta
 
 
-# Al montar un sitio: en la joyería, la puerta blindada (si sigue cerrada) y, si la llave dorada se quedó en el
-# suelo de este sitio, la llave
+# Al montar un sitio: en la joyería, la puerta blindada (si sigue cerrada) y, si ya está abierta, la vitrina del premio
 func al_montar(idx: int, _sitio: Dictionary, nuevo: bool) -> void:
 	var d := datos()
 	if d.is_empty():
@@ -92,44 +103,26 @@ func al_montar(idx: int, _sitio: Dictionary, nuevo: bool) -> void:
 		partida.mapa.cosas.add_child(puerta)
 		partida.mapa.rehornear()   # que los zombis no cuenten con pasar por ahí
 	if not nuevo:
-		return   # (la vitrina y la llave del suelo ya están en el mapa guardado)
+		return   # (la vitrina ya está en el mapa guardado)
 	if idx == d.sitio and d.abierta and d.has("premio") and not d.premio.cogido:
 		poner_premio()   # la vitrina sigue dentro hasta que se coja
-	if d.dorada == "suelo" and d.suelo.sitio == idx:
-		partida.mapa.poner_llave(d.suelo.pos, true)
 
 
 # Antes de cambiar de sitio: la puerta se queda en el mapa si ya está abierta y, si no, se quita, porque la vuelve a
 # poner al_montar (la cuenta atrás, si sigue, espera a que Johnny vuelva)
 func recoger() -> void:
+	dejar_rueda()
 	if is_instance_valid(puerta) and puerta.abierta == 0.0 and not puerta.abriendo:
 		puerta.queue_free()
 	puerta = null
 
 
-# El guardia ha caído en este sitio: suelta la llave dorada al lado de la maestra. Devuelve si la ha soltado
-func soltar_dorada(pos: Vector2) -> bool:
-	var d := datos()
-	if d.is_empty() or d.dorada != "guardia":
-		return false
-	d.dorada = "suelo"
-	d.suelo = {"sitio": partida.aqui, "pos": pos}
-	partida.mapa.call_deferred("poner_llave", pos, true)
-	return true
-
-
-func coger_dorada() -> void:
-	var d := datos()
-	d.dorada = "tengo"
-	d.suelo = {}
-	Sonido.tocar("compra")
-	partida.gran_aviso(Idioma.t("¡¡¡LA LLAVE DORADA!!!"))   # (como «¡¡¡LA LLAVE!!!»: solo el grito)
-
-
 func _physics_process(delta: float) -> void:
 	if partida == null or partida.mapa == null or partida.cambiando or partida.terminada or not partida.johnny.vivo:
+		dejar_rueda()
 		return
 	if not en_joyeria():
+		dejar_rueda()
 		return
 	var d := datos()
 	tiempo += delta
@@ -156,29 +149,87 @@ func _physics_process(delta: float) -> void:
 		abrir(Idioma.t("¡Clac! Se acabó la cuenta: la cámara acorazada se ha abierto"))
 
 
-# La cerradura: arrimarse a la puerta blindada por el lado de la tienda. Con la llave dorada, abre; sin
-# ella, la primera vez avisa y la segunda (tras apartarse) dispara la apertura de emergencia
+# La cerradura: arrimarse a la puerta blindada por el lado de la tienda. Sale la rueda (si no hay alarma ni se han gastado
+# las oportunidades); mientras está, Johnny quieto y sin disparar. Para que vuelva a salir hay que apartarse antes
 func mirar_lector() -> void:
 	var d := datos()
 	var p: Vector2 = partida.johnny.global_position
 	var delante: bool = p.distance_to(puerta.caja.get_center()) < DELANTE and partida.mapa.zona_en(p) != d.sala
+	if rueda.activa:
+		if not delante or alarma():
+			dejar_rueda()   # (algo lo ha apartado: un empujón, la esquiva...)
+		else:
+			partida.johnny.sin_mandos = 0.1   # quieto y sin atacar (johnny.gd), mientras siga con ella
+			partida.johnny.velocity = Vector2.ZERO
+		return
 	if not delante:
 		listo = true
 		return
 	if not listo:
 		return
 	listo = false
-	if d.dorada == "tengo":
-		d.dorada = "usada"
-		Sonido.tocar("compra")
-		abrir(Idioma.t("Abres la cámara acorazada con la llave dorada"))
-	elif alarma():
+	if alarma():
 		partida.decir(Idioma.n("Aguanta: la cámara se abre en %d segundo", "Aguanta: la cámara se abre en %d segundos", ceili(d.alarma)) % ceili(d.alarma))
-	elif not avisado:
-		avisado = true
-		Sonido.tocar("no")
-		partida.decir(Idioma.t("Cerradura blindada. Sin la llave dorada del guardia solo queda la apertura de emergencia: vuelve a arrimarte para disparar la alarma"), 4.5)
-	else:
+		return
+	combinacion()
+	if d.fallos >= OPORTUNIDADES:
+		return   # (ya saltó la alarma: la cámara se abre al acabar la cuenta)
+	partida.tutorial("rueda")   # (la primera vez, cómo se usa: sale encima y para el juego mientras se lee)
+	var planta: int = partida.planta.num
+	# (en el lado de la pantalla contrario al de Johnny: la cámara no siempre lo tiene en medio, en los bordes del mapa se para)
+	rueda.a_la_izquierda = partida.johnny.get_global_transform_with_canvas().origin.x > partida.get_viewport().get_visible_rect().size.x / 2.0
+	rueda.abrir(d.rueda, d.combinacion[d.fijados], SENTIDOS[d.fijados], MARGEN[clampi(planta - 1, 0, MARGEN.size() - 1)],
+		d.fijados, d.fallos)
+	partida.johnny.sin_mandos = 0.1
+	partida.johnny.velocity = Vector2.ZERO
+
+
+# La combinación de esta joyería, la primera vez que se mira (y lo que se lleva de ella): tres números al azar del 0 al 99,
+# cada uno lejos del anterior (y el primero, del 0 en que empieza la rueda), para que haya que girar
+func combinacion() -> void:
+	var d := datos()
+	if d.has("combinacion"):
+		return
+	var nums := []
+	var antes := 0
+	for i in 3:
+		var n := randi() % RuedaCaja.NUMEROS
+		while absi(wrapi(n - antes + 50, 0, 100) - 50) < 15:
+			n = randi() % RuedaCaja.NUMEROS
+		nums.append(n)
+		antes = n
+	d.merge({"combinacion": nums, "fijados": 0, "fallos": 0, "rueda": 0.0})
+
+
+# Se quita la rueda (moverse, cambiar de sitio, la alarma, abrir...): dónde se ha dejado se guarda
+func dejar_rueda() -> void:
+	if not rueda.activa:
+		return
+	rueda.cerrar()
+	var d := datos()
+	if not d.is_empty():
+		d.rueda = rueda.pos
+	if partida and partida.johnny:
+		partida.johnny.sin_mandos = 0.0   # (atacar la saca y Johnny ataca enseguida)
+
+
+# Un número bueno: su lucecita (la enciende la rueda) y el siguiente; con los tres, la puerta se abre, sin alarma
+func _al_acertar() -> void:
+	var d := datos()
+	d.fijados = rueda.fijados
+	if d.fijados >= d.combinacion.size():
+		dejar_rueda()
+		abrir(Idioma.t("¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"))
+		return
+	rueda.siguiente(d.combinacion[d.fijados], SENTIDOS[d.fijados])
+
+
+# Un fallo: gasta una oportunidad; con la última, la alarma (la apertura de emergencia)
+func _al_fallar() -> void:
+	var d := datos()
+	d.fallos = rueda.fallos
+	if d.fallos >= OPORTUNIDADES:
+		dejar_rueda()
 		empezar_alarma()
 
 
@@ -193,7 +244,7 @@ func empezar_alarma() -> void:
 	partida.decir(Idioma.t("¡Has disparado la alarma! Vienen a por ti: aguanta %d segundos sin salir de la joyería") % roundi(CUENTA), 4.0)
 
 
-# La puerta blindada se abre (con la llave dorada o al acabar la cuenta): deja de chocar, los zombis ya pueden pasar,
+# La puerta blindada se abre (con la combinación o al acabar la cuenta): deja de chocar, los zombis ya pueden pasar,
 # dentro aparece el premio y cae el logro «Caja fuerte»
 func abrir(texto: String) -> void:
 	var d := datos()

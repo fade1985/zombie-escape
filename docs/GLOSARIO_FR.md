@@ -119,6 +119,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | PUNTOS.EXE · ARMAS.EXE · LOGROS.EXE · DOSIER.TXT · SUJETOS.EXE (antes COLECCION.EXE) | POINTS.EXE · ARMES.EXE · SUCCES.EXE · DOSSIER.TXT · SUJETS.EXE |
 | skin · ropa (de Johnny) | skin (masculino: *un skin*, *Nouveau skin !*) · tenue |
 | llave maestra («Maestra» en la mochila) · llave dorada (Joyería) · llave | passe-partout («Passe-partout») · clé dorée · clé |
+| rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | cadran à combinaison (de la salle forte) · cadran |
 | cámara acorazada · apertura de emergencia · cuadro eléctrico · palanca · cable pelado | salle forte · ouverture d'urgence · tableau électrique · levier · câble dénudé |
 | ¡NOTICIAS NUEVAS! · Última hora · EN DIRECTO | FLASH SPÉCIAL ! · Dernière minute · EN DIRECT |
 | jefe(s) | boss (invariable) |

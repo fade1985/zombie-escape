@@ -84,6 +84,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Almacén · Cámara frigorífica · Taquillas · Probadores · Rebotica · Aseo · Trastienda · Cámara acorazada | 仓库 · 冷库 · 储物间 · 试衣间 · 配药间 · 厕所 · 库房 · 金库 |
 | cuadro eléctrico · palanca · barricada · valla | 配电箱 · 电闸 («Baja la palanca» = 拉下电闸) · 路障 · 围栏 |
 | llave maestra («Maestra» en la mochila) · llave dorada · apertura de emergencia | 万能钥匙（「万能」） · 金钥匙 · 紧急开启 |
+| rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | 密码转盘（金库的）· 转盘 |
 
 ## Armas, munición, objetos
 

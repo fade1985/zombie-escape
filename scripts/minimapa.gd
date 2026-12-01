@@ -369,7 +369,7 @@ func dibujar_sitio(fondo: Rect2) -> void:
 # Lo que se marca dentro del sitio, cada cosa con su icono, su habitación ("zona") y el punto donde va el icono (en
 # unidades del mapa): el centro de su habitación, que solo se avisa de que ahí hay algo, no de dónde está. Solo si esa
 # habitación ya se ha visto y mientras no la hayas cogido o visto:
-#   llave   la llave (o la llave dorada) en el suelo
+#   llave   la llave en el suelo
 #   tele    la tele del salón encendida, con su noticia sin ver
 #   dosier  el científico muerto con la página del dosier sin coger
 #   !       el superviviente encerrado (este sale aunque no se haya visto su habitación: se le oye gritar)
@@ -387,10 +387,9 @@ func cosas_del_sitio(sitio: Dictionary, mapa: Node) -> Array:
 			if sala.id == zona:
 				pos = (Vector2(sala.c0, sala.f0) + Vector2(sala.ancho, sala.fondo) / 2.0) * CASILLA
 		lista.append({"nombre": nombre, "pos": pos, "zona": zona})
-	for nombre in ["Llave", "Dorada"]:   # no-tr (los nombres de sus nodos)
-		var llave: Node2D = mapa.cosas.get_node_or_null(nombre) if mapa.cosas else null
-		if llave:
-			poner.call("llave", llave.position)
+	var llave: Node2D = mapa.cosas.get_node_or_null("Llave") if mapa.cosas else null   # no-tr (el nombre de su nodo)
+	if llave:
+		poner.call("llave", llave.position)
 	var tele: Node2D = mapa.get("tele_salon")
 	if is_instance_valid(tele) and sitio.get("tele", {}).get("estado", "") == "encendida":
 		poner.call("tele", tele.global_position - mapa.global_position)

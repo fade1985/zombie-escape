@@ -460,7 +460,10 @@
 #   --guardia           (con --edificio centro) el guardia de la llave maestra: de cerca, su rugido (una vez, «¡¡¡GRRR!!!»
 #                       en rojo), sus guardias (4 + 2 por planta, hombre o mujer al azar), la persecución y lo que
 #                       sueltan  [prueba_sitios.gd]
-#   --joyeria           (con --edificio centro) la cámara acorazada de la joyería            [prueba_sitios.gd]
+#   --joyeria           (con --edificio centro) la cámara acorazada de la joyería: la alarma tras tres fallos en la
+#                       rueda, el premio y el guardia, que solo suelta la maestra            [prueba_sitios.gd]
+#   --rueda             (con --edificio centro) la rueda de combinación de la cámara, en la normal y en la inversa:
+#                       girar, el clic, un acierto, un fallo, salir y volver, abrir y la alarma   [prueba_sitios.gd]
 #   --maestra           (con --edificio centro) la llave maestra del guardia: las puertas del pasillo cerradas (y su
 #                       frase), la llave en el suelo, al cogerla todas abiertas, el mapa antes y después (candados,
 #                       calavera y casco), «Maestra» en el inventario y, en la planta de arriba, sin ella; y los
@@ -1431,6 +1434,9 @@ func empezar_prueba() -> void:
 	elif "--joyeria" in args:
 		set_process(false)   # sin la prueba larga
 		probar_joyeria()
+	elif "--rueda" in args:
+		set_process(false)   # sin la prueba larga
+		probar_rueda()
 	elif "--maestra" in args:
 		set_process(false)   # sin la prueba larga
 		probar_maestra()

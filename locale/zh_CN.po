@@ -2128,16 +2128,8 @@ msgid "Apuntar libre"
 msgstr "自由瞄准"
 
 #: scripts/joyeria.gd
-msgid "¡¡¡LA LLAVE DORADA!!!"
-msgstr "金钥匙！！！"
-
-#: scripts/joyeria.gd
 msgid "¡Clac! Se acabó la cuenta: la cámara acorazada se ha abierto"
 msgstr "叮！倒计时结束：金库打开了"
-
-#: scripts/joyeria.gd
-msgid "Abres la cámara acorazada con la llave dorada"
-msgstr "你用金钥匙打开了金库"
 
 #: scripts/joyeria.gd
 msgid "Aguanta: la cámara se abre en %d segundo"
@@ -2145,8 +2137,8 @@ msgid_plural "Aguanta: la cámara se abre en %d segundos"
 msgstr[0] "撑住：金库将在 %d 秒后打开"
 
 #: scripts/joyeria.gd
-msgid "Cerradura blindada. Sin la llave dorada del guardia solo queda la apertura de emergencia: vuelve a arrimarte para disparar la alarma"
-msgstr "防盗锁。没有保安的金钥匙，就只能紧急开启：再靠近一次就会触发警报"
+msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
+msgstr "咔哒！你破解了密码：金库打开了"
 
 #: scripts/joyeria.gd scripts/peligros/camaras.gd
 msgid "¡ALARMA!"
@@ -2641,7 +2633,7 @@ msgstr "卧室"
 msgid "Apartamento destrozado"
 msgstr "被砸烂的公寓"
 
-#: scripts/mapa/apartamento.gd
+#: scripts/mapa/apartamento.gd scripts/mapa/tienda.gd
 msgid "Pasillo"
 msgstr "走廊"
 
@@ -5568,12 +5560,36 @@ msgid "Al entrar en la joyería"
 msgstr "进入珠宝店时"
 
 #: scripts/tutoriales.gd
-msgid "La cámara acorazada guarda un arma Épica. Se abre con la llave dorada que lleva el guardia de seguridad."
-msgstr "金库里存着一件史诗武器。要用保安身上的金钥匙才能打开。"
+msgid "La cámara acorazada guarda un arma Épica. Su puerta se abre con una rueda de combinación: ponte delante, por el lado de la tienda."
+msgstr "金库里存着一件史诗武器。它的门要用密码转盘打开：站到门前，在店里这一侧。"
 
 #: scripts/tutoriales.gd
-msgid "Sin la llave, ponte delante de la puerta dos veces: salta la alarma y tienes que aguantar dentro de la joyería hasta que se abra."
-msgstr "没有钥匙的话，站到门前两次：警报响起，你得在珠宝店里撑到金库打开。"
+msgid "Si fallas tres veces, salta la alarma y tienes que aguantar dentro de la joyería hasta que la cámara se abra."
+msgstr "失败三次的话，警报会响起，你得在珠宝店里撑到金库打开。"
+
+#: scripts/tutoriales.gd
+msgid "La rueda de la cámara"
+msgstr "金库转盘"
+
+#: scripts/tutoriales.gd
+msgid "Al usar la rueda de la cámara acorazada"
+msgstr "使用金库的密码转盘时"
+
+#: scripts/tutoriales.gd
+msgid "La combinación tiene tres números. Gira la rueda con {izquierda} y {derecha} (en el móvil, arrastrando el dedo alrededor): suena un tic en cada número."
+msgstr "密码有三个数字。用{izquierda}和{derecha}转动转盘（手机上，用手指绕着它拖动）：每过一个数字都会响一声滴答。"
+
+#: scripts/tutoriales.gd
+msgid "El primero se busca girando a la derecha, el segundo a la izquierda y el tercero a la derecha: te lo dice la flecha. Al pasar por el bueno suena un clic más grave y la rueda tiembla."
+msgstr "第一个数字向右转着找，第二个向左，第三个向右：箭头会提示你。转到正确的数字时，会响起一声更低沉的咔哒，转盘还会抖一下。"
+
+#: scripts/tutoriales.gd
+msgid "Pulsa {usar} justo entonces (en el móvil, toca la rueda) y se enciende una luz. Cada fallo gasta una de tres oportunidades: al tercero, salta la alarma."
+msgstr "就在那时按{usar}（手机上，点一下转盘），一盏灯就会亮起。每次失误会用掉三次机会中的一次：第三次时，警报响起。"
+
+#: scripts/tutoriales.gd
+msgid "El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."
+msgstr "游戏不会暂停：向上或向下走就能离开转盘。已经对上的数字会保留。"
 
 #: scripts/tutoriales.gd
 msgid "Al llegar a Torre Velaria"
@@ -7660,6 +7676,18 @@ msgstr "下一个"
 #: scripts/ui/reproductor.gd
 msgid "Reproductor de Canal 8"
 msgstr "频道8播放器"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Arrastra la rueda para girarla y tócala para fijar el número. Para salir, muévete arriba o abajo"
+msgstr "拖动转盘来转动，点一下它来确定数字。要离开，向上或向下走"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con el stick izquierdo y fija con %s. Para salir, arriba o abajo"
+msgstr "用左摇杆转动，用%s确定。要离开，向上或向下"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con %s y %s, fija con %s. Para salir, %s o %s"
+msgstr "用%s和%s转动，用%s确定。要离开，按%s或%s"
 
 #: scripts/ui/tactil.gd
 msgid "Gira el móvil para jugar mejor"

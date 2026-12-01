@@ -12,7 +12,6 @@
 extends Node2D
 
 signal llave_cogida
-signal dorada_cogida   # la llave dorada de la cámara acorazada de la joyería (joyeria.gd)
 
 const CASILLA := 32
 const MURO := 64
@@ -57,7 +56,6 @@ const LINEA_TRASTERO := preload("res://assets/sprites/linea-trastero.png")   # l
 const LAMPARA := preload("res://escenas/luces/lampara.tscn")
 const APLIQUE := preload("res://assets/sprites/aplique-pared.png")
 const LLAVE := preload("res://assets/sprites/objeto-llave-puerta.png")
-const LLAVE_DORADA := preload("res://assets/sprites/objeto-llave-dorada.png")   # (la misma, en oro: la de la joyería)
 const MANCHAS := preload("res://assets/sprites/manchas-suelo.png")
 const AZOTEA := preload("res://assets/sprites/azotea-gpt.png")   # la azotea entera, de GPT (tools/azotea_gpt.py)
 const GARAJE := preload("res://assets/sprites/garaje-gpt.png")   # el garaje del reto del día entero, de GPT (tools/garaje_gpt.py)
@@ -2059,11 +2057,11 @@ func etiqueta(texto: String, pos: Vector2) -> void:
 
 
 # La llave del apartamento de la jefa: tiene una luz blanca alrededor y sube y baja hasta que Johnny la pisa. En el centro
-# comercial, la llave maestra (la suelta el guardia al caer) y, con "dorada", la llave dorada de la cámara acorazada de
-# la joyería, con su luz dorada (joyeria.gd; al cogerla avisa con dorada_cogida)
-func poner_llave(pos: Vector2, dorada := false) -> void:
+# comercial, la llave maestra (la suelta el guardia al caer). (Hasta el 1 dic, también la llave dorada de la cámara acorazada
+# de la joyería: ahora se abre con la rueda de combinación, joyeria.gd)
+func poner_llave(pos: Vector2) -> void:
 	var zona := Area2D.new()
-	zona.name = "Dorada" if dorada else "Llave"
+	zona.name = "Llave"
 	zona.position = pos
 	zona.collision_layer = 0
 	zona.collision_mask = 2
@@ -2073,18 +2071,18 @@ func poner_llave(pos: Vector2, dorada := false) -> void:
 	forma.shape = circulo
 	zona.add_child(forma)
 	# la llave, con una luz alrededor para distinguirla, como la de las armas de rareza (partida.gd, soltar_arma), pero
-	# blanca (la dorada, dorada). Alumbra todas las capas (luz.gd): si no, en un apartamento, donde cada habitación
+	# blanca. Alumbra todas las capas (luz.gd): si no, en un apartamento, donde cada habitación
 	# tiene la suya, no alumbraría el suelo
 	var resplandor := PointLight2D.new()
 	resplandor.name = "Resplandor"
 	resplandor.texture = load("res://escenas/luces/luz_suave.tres")
 	resplandor.texture_scale = 0.3
-	resplandor.color = Color("#ffc94a") if dorada else Color.WHITE
+	resplandor.color = Color.WHITE
 	resplandor.range_item_cull_mask = Luz.TODAS
 	resplandor.position = Vector2(0, -16)
 	zona.add_child(resplandor)
 	var dibujo := Sprite2D.new()
-	dibujo.texture = LLAVE_DORADA if dorada else LLAVE
+	dibujo.texture = LLAVE
 	# la llave (32×32), al tamaño de un bidón de ácido en el suelo
 	dibujo.offset = Vector2(0, -16)
 	zona.add_child(dibujo)
@@ -2094,10 +2092,7 @@ func poner_llave(pos: Vector2, dorada := false) -> void:
 	vaiven.tween_property(dibujo, "position:y", 0.0, 0.6).set_trans(Tween.TRANS_SINE)
 	zona.body_entered.connect(func(cuerpo):
 		if cuerpo.is_in_group("jugador"):
-			if dorada:
-				dorada_cogida.emit()
-			else:
-				llave_cogida.emit()
+			llave_cogida.emit()
 			zona.queue_free())
 
 

@@ -28,6 +28,9 @@ static var activo := false     # si la pantalla es táctil (se decide una vez y 
 # los botones y se apunta con él; vuelven al tocar la pantalla
 static var con_dedo := true
 static var toque_t := -10.0    # cuándo fue el último toque (en s): el ratón que lo sigue enseguida es del navegador
+# Algo de la pantalla que se queda con los toques que caen encima, antes que los botones y los joysticks (1 dic: la rueda
+# de la cámara acorazada, ui/rueda_caja.gd): recibe el toque y devuelve si es suyo
+static var tapa := Callable()
 # Los ajustes de Opciones (se leen del guardado con ajustar(), al arrancar y cada vez que se cambian)
 static var escala := 1.0       # tamaño de los botones: 1 = normal
 static var opacidad := 1.0     # 1 = como siempre, 0,3 = casi transparentes
@@ -207,6 +210,10 @@ func _input(evento: InputEvent) -> void:
 		if johnny:
 			johnny.con_raton = true
 	if not visible:
+		return
+	if (evento is InputEventScreenTouch or evento is InputEventScreenDrag) and tapa.is_valid() and not dedos.has(evento.index) \
+			and tapa.call(evento):
+		get_viewport().set_input_as_handled()
 		return
 	if evento is InputEventScreenTouch:
 		if evento.pressed:

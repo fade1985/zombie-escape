@@ -2130,16 +2130,8 @@ msgid "Apuntar libre"
 msgstr "Freies Zielen"
 
 #: scripts/joyeria.gd
-msgid "¡¡¡LA LLAVE DORADA!!!"
-msgstr "DER GOLDENE SCHLÜSSEL!!!"
-
-#: scripts/joyeria.gd
 msgid "¡Clac! Se acabó la cuenta: la cámara acorazada se ha abierto"
 msgstr "Klack! Die Zeit ist um: Der Tresorraum ist offen"
-
-#: scripts/joyeria.gd
-msgid "Abres la cámara acorazada con la llave dorada"
-msgstr "Du öffnest den Tresorraum mit dem goldenen Schlüssel"
 
 #: scripts/joyeria.gd
 msgid "Aguanta: la cámara se abre en %d segundo"
@@ -2148,8 +2140,8 @@ msgstr[0] "Halte durch: Der Tresor geht in %d Sekunde auf"
 msgstr[1] "Halte durch: Der Tresor geht in %d Sekunden auf"
 
 #: scripts/joyeria.gd
-msgid "Cerradura blindada. Sin la llave dorada del guardia solo queda la apertura de emergencia: vuelve a arrimarte para disparar la alarma"
-msgstr "Panzerschloss. Ohne den goldenen Schlüssel des Wächters bleibt nur die Notöffnung: Geh noch mal ran, um den Alarm auszulösen"
+msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
+msgstr "Klack! Du hast die Kombination geknackt: Der Tresorraum ist offen"
 
 #: scripts/joyeria.gd scripts/peligros/camaras.gd
 msgid "¡ALARMA!"
@@ -2645,7 +2637,7 @@ msgstr "Schlafzimmer"
 msgid "Apartamento destrozado"
 msgstr "Verwüstete Wohnung"
 
-#: scripts/mapa/apartamento.gd
+#: scripts/mapa/apartamento.gd scripts/mapa/tienda.gd
 msgid "Pasillo"
 msgstr "Flur"
 
@@ -5576,12 +5568,36 @@ msgid "Al entrar en la joyería"
 msgstr "Beim Betreten des Juweliers"
 
 #: scripts/tutoriales.gd
-msgid "La cámara acorazada guarda un arma Épica. Se abre con la llave dorada que lleva el guardia de seguridad."
-msgstr "Der Tresorraum birgt eine epische Waffe. Er öffnet sich mit dem goldenen Schlüssel, den der Wachmann trägt."
+msgid "La cámara acorazada guarda un arma Épica. Su puerta se abre con una rueda de combinación: ponte delante, por el lado de la tienda."
+msgstr "Der Tresorraum birgt eine epische Waffe. Seine Tür öffnet sich mit einem Zahlenrad: Stell dich davor, auf der Seite des Ladens."
 
 #: scripts/tutoriales.gd
-msgid "Sin la llave, ponte delante de la puerta dos veces: salta la alarma y tienes que aguantar dentro de la joyería hasta que se abra."
-msgstr "Ohne den Schlüssel stell dich zweimal vor die Tür: Der Alarm geht los, und du musst im Juwelier durchhalten, bis sich die Tür öffnet."
+msgid "Si fallas tres veces, salta la alarma y tienes que aguantar dentro de la joyería hasta que la cámara se abra."
+msgstr "Wenn du dich dreimal vertust, geht der Alarm los, und du musst im Juwelier durchhalten, bis sich der Tresorraum öffnet."
+
+#: scripts/tutoriales.gd
+msgid "La rueda de la cámara"
+msgstr "Das Zahlenrad des Tresors"
+
+#: scripts/tutoriales.gd
+msgid "Al usar la rueda de la cámara acorazada"
+msgstr "Beim Benutzen des Zahlenrads am Tresorraum"
+
+#: scripts/tutoriales.gd
+msgid "La combinación tiene tres números. Gira la rueda con {izquierda} y {derecha} (en el móvil, arrastrando el dedo alrededor): suena un tic en cada número."
+msgstr "Die Kombination hat drei Zahlen. Dreh das Rad mit {izquierda} und {derecha} (am Handy, indem du den Finger drumherum ziehst): Bei jeder Zahl tickt es."
+
+#: scripts/tutoriales.gd
+msgid "El primero se busca girando a la derecha, el segundo a la izquierda y el tercero a la derecha: te lo dice la flecha. Al pasar por el bueno suena un clic más grave y la rueda tiembla."
+msgstr "Die erste suchst du nach rechts drehend, die zweite nach links und die dritte nach rechts: Der Pfeil zeigt es dir. An der richtigen klickt es tiefer, und das Rad zittert."
+
+#: scripts/tutoriales.gd
+msgid "Pulsa {usar} justo entonces (en el móvil, toca la rueda) y se enciende una luz. Cada fallo gasta una de tres oportunidades: al tercero, salta la alarma."
+msgstr "Drück genau dann {usar} (am Handy: tipp auf das Rad), und ein Licht geht an. Jeder Fehler kostet eine von drei Chancen: Beim dritten geht der Alarm los."
+
+#: scripts/tutoriales.gd
+msgid "El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."
+msgstr "Das Spiel hält nicht an: Geh nach oben oder unten, um das Rad loszulassen. Was du schon richtig hast, bleibt."
 
 #: scripts/tutoriales.gd
 msgid "Al llegar a Torre Velaria"
@@ -7681,6 +7697,18 @@ msgstr "Weiter"
 #: scripts/ui/reproductor.gd
 msgid "Reproductor de Canal 8"
 msgstr "Kanal-8-Player"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Arrastra la rueda para girarla y tócala para fijar el número. Para salir, muévete arriba o abajo"
+msgstr "Zieh am Rad, um es zu drehen, und tipp darauf, um die Zahl festzulegen. Zum Verlassen nach oben oder unten gehen"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con el stick izquierdo y fija con %s. Para salir, arriba o abajo"
+msgstr "Dreh mit dem linken Stick und leg mit %s fest. Zum Verlassen nach oben oder unten"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con %s y %s, fija con %s. Para salir, %s o %s"
+msgstr "Dreh mit %s und %s, leg mit %s fest. Zum Verlassen %s oder %s"
 
 #: scripts/ui/tactil.gd
 msgid "Gira el móvil para jugar mejor"

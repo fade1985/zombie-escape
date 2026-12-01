@@ -2130,16 +2130,8 @@ msgid "Apuntar libre"
 msgstr "Mira livre"
 
 #: scripts/joyeria.gd
-msgid "¡¡¡LA LLAVE DORADA!!!"
-msgstr "A CHAVE DOURADA!!!"
-
-#: scripts/joyeria.gd
 msgid "¡Clac! Se acabó la cuenta: la cámara acorazada se ha abierto"
 msgstr "Clac! A contagem acabou: o cofre se abriu"
-
-#: scripts/joyeria.gd
-msgid "Abres la cámara acorazada con la llave dorada"
-msgstr "Você abre o cofre com a chave dourada"
 
 #: scripts/joyeria.gd
 msgid "Aguanta: la cámara se abre en %d segundo"
@@ -2148,8 +2140,8 @@ msgstr[0] "Aguente: o cofre abre em %d segundo"
 msgstr[1] "Aguente: o cofre abre em %d segundos"
 
 #: scripts/joyeria.gd
-msgid "Cerradura blindada. Sin la llave dorada del guardia solo queda la apertura de emergencia: vuelve a arrimarte para disparar la alarma"
-msgstr "Fechadura blindada. Sem a chave dourada do guarda, só resta a abertura de emergência: chegue perto de novo para disparar o alarme"
+msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
+msgstr "Clac! Você acertou a combinação: o cofre se abriu"
 
 #: scripts/joyeria.gd scripts/peligros/camaras.gd
 msgid "¡ALARMA!"
@@ -2645,7 +2637,7 @@ msgstr "Quarto"
 msgid "Apartamento destrozado"
 msgstr "Apartamento destruído"
 
-#: scripts/mapa/apartamento.gd
+#: scripts/mapa/apartamento.gd scripts/mapa/tienda.gd
 msgid "Pasillo"
 msgstr "Corredor"
 
@@ -5576,12 +5568,36 @@ msgid "Al entrar en la joyería"
 msgstr "Ao entrar na joalheria"
 
 #: scripts/tutoriales.gd
-msgid "La cámara acorazada guarda un arma Épica. Se abre con la llave dorada que lleva el guardia de seguridad."
-msgstr "O cofre guarda uma arma Épica. Ele se abre com a chave dourada que o segurança leva."
+msgid "La cámara acorazada guarda un arma Épica. Su puerta se abre con una rueda de combinación: ponte delante, por el lado de la tienda."
+msgstr "O cofre guarda uma arma Épica. A porta dele se abre com um disco de combinação: fique na frente dela, do lado da loja."
 
 #: scripts/tutoriales.gd
-msgid "Sin la llave, ponte delante de la puerta dos veces: salta la alarma y tienes que aguantar dentro de la joyería hasta que se abra."
-msgstr "Sem a chave, fique na frente da porta duas vezes: o alarme dispara e você precisa aguentar dentro da joalheria até ele abrir."
+msgid "Si fallas tres veces, salta la alarma y tienes que aguantar dentro de la joyería hasta que la cámara se abra."
+msgstr "Se você errar três vezes, o alarme dispara e você precisa aguentar dentro da joalheria até o cofre abrir."
+
+#: scripts/tutoriales.gd
+msgid "La rueda de la cámara"
+msgstr "O disco do cofre"
+
+#: scripts/tutoriales.gd
+msgid "Al usar la rueda de la cámara acorazada"
+msgstr "Ao usar o disco do cofre"
+
+#: scripts/tutoriales.gd
+msgid "La combinación tiene tres números. Gira la rueda con {izquierda} y {derecha} (en el móvil, arrastrando el dedo alrededor): suena un tic en cada número."
+msgstr "A combinação tem três números. Gire o disco com {izquierda} e {derecha} (no celular, arrastando o dedo em volta dele): ele faz um tique a cada número."
+
+#: scripts/tutoriales.gd
+msgid "El primero se busca girando a la derecha, el segundo a la izquierda y el tercero a la derecha: te lo dice la flecha. Al pasar por el bueno suena un clic más grave y la rueda tiembla."
+msgstr "O primeiro se procura girando para a direita, o segundo para a esquerda e o terceiro para a direita: a seta te mostra. Ao passar pelo certo, soa um clique mais grave e o disco treme."
+
+#: scripts/tutoriales.gd
+msgid "Pulsa {usar} justo entonces (en el móvil, toca la rueda) y se enciende una luz. Cada fallo gasta una de tres oportunidades: al tercero, salta la alarma."
+msgstr "Aperte {usar} bem nessa hora (no celular, toque no disco) e uma luz acende. Cada erro gasta uma de três chances: no terceiro, o alarme dispara."
+
+#: scripts/tutoriales.gd
+msgid "El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."
+msgstr "O jogo não para: mova-se para cima ou para baixo para largar o disco. O que você já acertou fica guardado."
 
 #: scripts/tutoriales.gd
 msgid "Al llegar a Torre Velaria"
@@ -7681,6 +7697,18 @@ msgstr "Próximo"
 #: scripts/ui/reproductor.gd
 msgid "Reproductor de Canal 8"
 msgstr "Player do Canal 8"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Arrastra la rueda para girarla y tócala para fijar el número. Para salir, muévete arriba o abajo"
+msgstr "Arraste o disco para girá-lo e toque nele para fixar o número. Para sair, mova-se para cima ou para baixo"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con el stick izquierdo y fija con %s. Para salir, arriba o abajo"
+msgstr "Gire com o analógico esquerdo e fixe com %s. Para sair, para cima ou para baixo"
+
+#: scripts/ui/rueda_caja.gd
+msgid "Gira con %s y %s, fija con %s. Para salir, %s o %s"
+msgstr "Gire com %s e %s, fixe com %s. Para sair, %s ou %s"
 
 #: scripts/ui/tactil.gd
 msgid "Gira el móvil para jugar mejor"

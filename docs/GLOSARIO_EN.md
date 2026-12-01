@@ -101,6 +101,7 @@ son **adaptaciones**, no traducciones literales.
 | Mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagen |
 | Trajes: Conserje · El portero · El glotón · El gymbro · El bombero | Janitor · The Super · The Glutton · The Gymbro · The Fireman |
 | pasillo · cámara acorazada · llave dorada · llave maestra («Maestra» en la mochila) | hallway · vault · gold key · master key («Master») |
+| rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | combination dial (the vault's) · dial |
 | apertura de emergencia · cuadro eléctrico · palanca · cable (pelado) · horda | emergency override · electrical panel · lever · wire · horde |
 | las viviendas (en el juego, Trasteros desde el 16 nov) | storage rooms |
 

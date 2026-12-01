@@ -138,6 +138,13 @@ const EFECTOS := {
 	# el superviviente forzando la cerradura en la horda (aliado.trastear): dos clics metálicos cortos
 	"ganzua": {"hueco": 300, "notas": [[2300, 0.02, "cuadrada", 0.008], [1800, 0.025, "cuadrada", 0.007, 0, 0.07]]},
 	"click": {"fijo": true, "hueco": 200, "notas": [[1600, 0.03, "cuadrada", 0.025]]},
+	# la rueda de la cámara acorazada de la joyería (rueda_caja.gd, 1 dic): el tic de cada número, el clic grave del número
+	# bueno (un chasquido y un golpecito hueco) y el golpe seco de un fallo
+	"rueda_tic": {"hueco": 35, "notas": [[3200, 0.012, "ruido", 0.018, -1800], [2100, 0.012, "cuadrada", 0.006]]},
+	"rueda_clic": {"fijo": true, "notas": [[2600, 0.02, "ruido", 0.05, -1800], [180, 0.09, "seno", 0.09, -70],
+		[95, 0.08, "triangulo", 0.05, -20, 0.01]]},
+	"rueda_fallo": {"fijo": true, "notas": [[1400, 0.04, "ruido", 0.05, -1100], [110, 0.16, "cuadrada", 0.06, -45],
+		[70, 0.14, "triangulo", 0.07, -20, 0.02]]},
 	"recargar": {"notas": [[520, 0.05, "cuadrada", 0.025, -200], [260, 0.06, "triangulo", 0.04, -80, 0.06]]},
 	"recargado": {"notas": [[300, 0.05, "cuadrada", 0.035, 200], [1400, 0.04, "cuadrada", 0.025, 0, 0.07]]},
 	"cartucho": {"notas": [[700, 0.04, "cuadrada", 0.025, -300], [1200, 0.03, "cuadrada", 0.02, 0, 0.05]]},

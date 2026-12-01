@@ -114,5 +114,5 @@ func ordenar_jefes_prueba() -> void:
 	if probar in orden_jefes:
 		orden_jefes.erase(probar)
 		orden_jefes.insert(1, probar)
-	if "--joyeria" in OS.get_cmdline_user_args():
+	if "--joyeria" in OS.get_cmdline_user_args() or "--rueda" in OS.get_cmdline_user_args():
 		Planta.joyeria_planta = 1   # la joyería en la planta baja, para ir derecho a su cámara acorazada

@@ -263,8 +263,14 @@ const LISTA := {
 			"La furia no se va hasta que cae ella: ve primero a por la dependienta, que es flojita, o cárgate a todos furiosos."]},
 	# (16 nov: la cámara acorazada de la joyería, al entrar en ella la primera vez: joyeria.al_montar)
 	"joyeria": {"grupo": "Más edificios", "titulo": "La joyería", "icono": "centro", "cuando": "Al entrar en la joyería",
-		"lineas": ["La cámara acorazada guarda un arma Épica. Se abre con la llave dorada que lleva el guardia de seguridad.",
-			"Sin la llave, ponte delante de la puerta dos veces: salta la alarma y tienes que aguantar dentro de la joyería hasta que se abra."]},
+		"lineas": ["La cámara acorazada guarda un arma Épica. Su puerta se abre con una rueda de combinación: ponte delante, por el lado de la tienda.",
+			"Si fallas tres veces, salta la alarma y tienes que aguantar dentro de la joyería hasta que la cámara se abra."]},
+	# (1 dic, el dueño: la rueda de combinación de la cámara, la primera vez que sale: joyeria.mirar_lector, ui/rueda_caja.gd)
+	"rueda": {"grupo": "Más edificios", "titulo": "La rueda de la cámara", "icono": "centro", "cuando": "Al usar la rueda de la cámara acorazada",
+		"lineas": ["La combinación tiene tres números. Gira la rueda con {izquierda} y {derecha} (en el móvil, arrastrando el dedo alrededor): suena un tic en cada número.",
+			"El primero se busca girando a la derecha, el segundo a la izquierda y el tercero a la derecha: te lo dice la flecha. Al pasar por el bueno suena un clic más grave y la rueda tiembla.",
+			"Pulsa {usar} justo entonces (en el móvil, toca la rueda) y se enciende una luz. Cada fallo gasta una de tres oportunidades: al tercero, salta la alarma.",
+			"El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."]},
 	"torre": {"grupo": "Más edificios", "titulo": "Torre Velaria", "icono": "torre",
 		"cuando": "Al llegar a Torre Velaria",
 		"lineas": ["La sala del jefe se abre con un código de tres cifras. Cada cifra está en un ordenador encendido (brilla en verde) de algún departamento.",

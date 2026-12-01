@@ -447,7 +447,7 @@ en una línea.
   `lanzables.lanzar` y `partida.usar_objeto`. Se juega una vez al día en cada edificio (`gastar()`, al entrar) y guarda el
   récord de oleadas de cada condición, `Guardado.GARAJE` en «garajes»; el botón de «Elige edificio» lo enseña debajo y su
   cuadro, solo la condición («Sin armas a distancia») y el récord con ella (16 nov). Pruebas `--reto si` (desde el botón) y `--garaje` (las oleadas). Hasta el 16 nov el reto era
-  `reto.gd`, un edificio con una regla rara: quitado) y `joyeria.gd` (la cámara acorazada y su premio). Los engancha `partida.gd` (`preparar`, `al_montar`, `recoger`).
+  `reto.gd`, un edificio con una regla rara: quitado) y `joyeria.gd` (la cámara acorazada, su rueda de combinación, `ui/rueda_caja.gd`, y su premio). Los engancha `partida.gd` (`preparar`, `al_montar`, `recoger`).
 - `skins.gd`: las skins de Johnny (`LISTA`, sus ventajas, `de_jefe()`, `siguiente()` para la Z, `hoja()`): el portero, el
   glotón, el gymbro, el bombero, el doctor Salas (M36: `doble()`; desde el 15 nov, la mitad de las veces el durmiente
   suelta otra cosa más, otro billete o munición, en `partida.gd`; se consigue matando al doctor Salas), el cocinero (M90: `cura()`, las vendas y los
@@ -1429,6 +1429,23 @@ en una línea.
   8 × 43, sin los cierres que salían de ella), y los cinco cierres metidos en el canto, vistos de punta (redondos, los pinta el juego). Foto a medio abrir:
   `captura-joyeria-media.png` (`--joyeria`). (Antes se probó una plancha cuadrada con puerta redonda en un hueco de 3
   casillas: no casaba con las demás puertas.)
+  **La rueda de combinación** (1 dic, el dueño; antes, la llave dorada que soltaba el guardia, quitada: el guardia solo suelta la
+  maestra). Al arrimarse a la puerta por el lado de la tienda (`joyeria.gd`, `mirar_lector`, a `DELANTE`), sale en la pantalla
+  `ui/rueda_caja.gd` (`RuedaCaja`), en el lado contrario al de Johnny, y el juego sigue: Johnny quieto y sin disparar (`sin_mandos`)
+  mientras está con ella. Va del 0 al 99; izquierda y derecha (teclas, flechas, stick) la giran (un toque, un número; mantenida, cada vez
+  más deprisa), y en el móvil y con el ratón se gira arrastrando alrededor (`Tactil.tapa`: los toques sobre la rueda no llegan al
+  joystick). Tic en cada número (`Sonido`: `rueda_tic`); el número bueno, solo llegando por el lado que toca (derecha, izquierda,
+  derecha: `SENTIDOS`, con su flecha), da un clic grave (`rueda_clic`) y un temblor, y desde ahí hay `MARGEN` segundos para pulsar usar
+  (o esquivar, el A del mando) o tocar la rueda: 0,8 en la planta 1, 0,6 en la 2 y 0,4 de la 3 en adelante. Acierto: una de las tres
+  lucecitas; fallo (otro número, el otro lado o tarde): golpe seco (`rueda_fallo`) y una de las tres oportunidades (`OPORTUNIDADES`); al
+  tercero, la alarma de siempre. Con los tres números, la puerta se abre con su clac, sin alarma. Arriba, abajo o atacar sacan de la
+  rueda; para que vuelva a salir hay que apartarse y volver. Se guarda en `planta.joyeria`: `combinacion` (tres números al azar, cada uno
+  lejos del anterior: `combinacion()`), `fijados`, `fallos` y `rueda` (dónde se dejó). La primera vez, el tutorial «La rueda de la
+  cámara» (`tutoriales.gd`, `rueda`). El dibujo, de GPT (de una foto del dueño, `assets/sources/rueda-caja-gpt.png`), partido en el aro
+  quieto (`assets/ui/rueda-aro.png`) y el dial que gira (`rueda-dial.png`) por el círculo negro del dial, y reducido como los muebles
+  con `py tools/rueda_caja_gpt.py`; sin ellos, la rueda se dibuja con código. Pruebas: `--rueda` (en la normal y en la inversa: sale,
+  girar, el clic, un acierto, un fallo, salir y volver, abrir y la alarma; fotos `captura-rueda-*.png`) y `--joyeria` (la alarma tras
+  tres fallos, el premio y el guardia).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`

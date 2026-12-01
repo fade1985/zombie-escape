@@ -210,6 +210,12 @@ banco), manda la más cercana: solo esa sale con el contorno y solo esa se usa.
 Al caer el jefe de una planta (de la 1ª en adelante), Johnny arregla el **ascensor** del pasillo: baja a esta sala y
 vuelve a la misma planta, delante del ascensor. En la planta baja sigue averiado y la azotea no tiene.
 
+**La rueda de la cámara acorazada** (joyería del centro comercial, 1 dic): sale sola al arrimarse a la puerta blindada. Izquierda y
+derecha (teclas de andar, flechas o stick izquierdo) la giran; se fija con **Interactuar** (E, B) o con **esquivar** (espacio, A);
+arriba, abajo o atacar sacan de ella (con el ratón, un clic fuera de la rueda). Con el ratón y en el móvil se gira arrastrando
+alrededor y se fija con un toque o un clic sin arrastrar (`ui/rueda_caja.gd`; los toques encima no mueven el joystick:
+`Tactil.tapa`). Prueba: `--captura --edificio centro --rueda`.
+
 ## Móvil (táctil)
 
 `scripts/ui/tactil.gd`, solo mientras se juega. Joystick izquierdo (mitad izquierda de la pantalla); abajo a la
