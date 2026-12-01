@@ -1400,7 +1400,7 @@ en una línea.
   `venta-joyeria-*`; `MEZCLA_TIENDA` "tienda-joyeria", 4 a 1 y 3 a 1), y `"despejadas"` mientras se rehace. Sus muebles de GPT
   (`py tools/muebles_joyeria_gpt.py`, `joyeria-<nombre>-gpt.webp`): las vitrinas altas (`joyavitrinaalta`, `joyavitrinacollares`, `joyatorre`)
   contra la pared de arriba con el mismo hueco entre todo en cada trozo, la baja en isla (`joyavitrinabaja`, dos filas de tres a cada lado
-  del paso de la entrada, sin las de en medio), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
+  del paso de la entrada, sin las de en medio y con casilla y tres cuartos entre ellas y dos entre las filas), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
   las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). Se abren el mostrador y
   las altas (`MUEBLES_CON_PIEZA`). La alfombra persa (`mueble-joyaalfombra.png`, a la mitad: `mapa.gd` `ALFOMBRA_JOYERIA`, en `dibujar_fondo`) va en el suelo en
   medio, delante del mostrador por el lado de los clientes (debajo en la normal, encima en la inversa: `apt.lado`).

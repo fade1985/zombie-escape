@@ -1001,7 +1001,8 @@ const SALAS := {
 		# abajo: contra la pared de arriba, las vitrinas altas (la de joyas, la de collares y la torre de relojes) con el mismo hueco entre
 		# todo en cada trozo de pared (entre las puertas de la trastienda y de la cámara, con las hornacinas colgadas entre ellas:
 		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de tres vitrinas bajas a cada lado del paso de la
-		# entrada (30 nov, el dueño: sin las dos de en medio, las más cerca del mostrador y de la salida). Volteada, las altas en la
+		# entrada (30 nov, el dueño: sin las dos de en medio, las más cerca del mostrador y de la salida, y 1 dic: más separadas entre ellas, a
+		# 1,75 casillas de lado y 2 entre filas). Volteada, las altas en la
 		# pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
 		# desde el dependiente, abajo, entre las puertas
 		"colocados": {
@@ -1010,18 +1011,18 @@ const SALAS := {
 				["joyavitrinacollares", 18.735], ["joyavitrinaalta", 23.578], ["joyavitrinaalta", 28.422], ["joyavitrinacollares", 33.266],
 				["joyavitrinaalta", 38.938], ["joyavitrinaalta", 44.062],
 				["joyamostrador", 23.0, "libre", 3.25],
-				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.0, "libre", 5.5], ["joyavitrinabaja", 12.0, "libre", 5.5],
-				["joyavitrinabaja", 34.0, "libre", 5.5], ["joyavitrinabaja", 38.0, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
-				["joyavitrinabaja", 4.0, "libre", 8.25], ["joyavitrinabaja", 8.0, "libre", 8.25], ["joyavitrinabaja", 12.0, "libre", 8.25],
-				["joyavitrinabaja", 34.0, "libre", 8.25], ["joyavitrinabaja", 38.0, "libre", 8.25], ["joyavitrinabaja", 42.0, "libre", 8.25],
+				["joyavitrinabaja", 4.0, "libre", 5.5], ["joyavitrinabaja", 8.75, "libre", 5.5], ["joyavitrinabaja", 13.5, "libre", 5.5],
+				["joyavitrinabaja", 32.5, "libre", 5.5], ["joyavitrinabaja", 37.25, "libre", 5.5], ["joyavitrinabaja", 42.0, "libre", 5.5],
+				["joyavitrinabaja", 4.0, "libre", 9.0], ["joyavitrinabaja", 8.75, "libre", 9.0], ["joyavitrinabaja", 13.5, "libre", 9.0],
+				["joyavitrinabaja", 32.5, "libre", 9.0], ["joyavitrinabaja", 37.25, "libre", 9.0], ["joyavitrinabaja", 42.0, "libre", 9.0],
 			],
 			"arriba": [
 				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
 				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
-				["joyavitrinabaja", 4.0, "libre", 3.5], ["joyavitrinabaja", 8.0, "libre", 3.5], ["joyavitrinabaja", 12.0, "libre", 3.5],
-				["joyavitrinabaja", 34.0, "libre", 3.5], ["joyavitrinabaja", 38.0, "libre", 3.5], ["joyavitrinabaja", 42.0, "libre", 3.5],
-				["joyavitrinabaja", 4.0, "libre", 6.25], ["joyavitrinabaja", 8.0, "libre", 6.25], ["joyavitrinabaja", 12.0, "libre", 6.25],
-				["joyavitrinabaja", 34.0, "libre", 6.25], ["joyavitrinabaja", 38.0, "libre", 6.25], ["joyavitrinabaja", 42.0, "libre", 6.25],
+				["joyavitrinabaja", 4.0, "libre", 3.25], ["joyavitrinabaja", 8.75, "libre", 3.25], ["joyavitrinabaja", 13.5, "libre", 3.25],
+				["joyavitrinabaja", 32.5, "libre", 3.25], ["joyavitrinabaja", 37.25, "libre", 3.25], ["joyavitrinabaja", 42.0, "libre", 3.25],
+				["joyavitrinabaja", 4.0, "libre", 6.75], ["joyavitrinabaja", 8.75, "libre", 6.75], ["joyavitrinabaja", 13.5, "libre", 6.75],
+				["joyavitrinabaja", 32.5, "libre", 6.75], ["joyavitrinabaja", 37.25, "libre", 6.75], ["joyavitrinabaja", 42.0, "libre", 6.75],
 				["joyamostradordentro", 23.0, "libre", 8.5],
 			],
 		},
