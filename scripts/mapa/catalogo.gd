@@ -338,6 +338,14 @@ const MUEBLES := {
 	"joyalingotes6": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-6-gpt", "escala": 1.0},
 	"joyapale": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-gpt", "escala": 1.0},
 	"joyabloque": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-gpt", "escala": 1.0},
+	# (1 dic, el dueño) el bloque de cajas, igual pero distinto, para que los ocho de la cámara no se repitan
+	"joyabloque1": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-1-gpt", "escala": 1.0},
+	"joyabloque2": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-2-gpt", "escala": 1.0},
+	"joyabloque3": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-3-gpt", "escala": 1.0},
+	"joyabloque4": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-4-gpt", "escala": 1.0},
+	"joyabloque5": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-5-gpt", "escala": 1.0},
+	"joyabloque6": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-6-gpt", "escala": 1.0},
+	"joyabloque7": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-7-gpt", "escala": 1.0},
 	"joyacaja": {"len": 44, "dep": 16, "paredes": "", "archivo": "centro/joyeria-caja-suelo-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
@@ -1074,8 +1082,9 @@ const SALAS := {
 			# (1 dic, el dueño) los bloques de cajas, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en dos
 			# filas (no pegadas a las estanterías, y con sitio para pasar entre ellas); y los palés abajo del todo, juntos en una fila,
 			# dos en cada esquina. En medio (8-12), libre para la vitrina del premio y el paso de la puerta
-			["joyabloque", 2.0, "libre", 4.0], ["joyabloque", 6.0, "libre", 4.0], ["joyabloque", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
-			["joyabloque", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque", 14.0, "libre", 7.0], ["joyabloque", 18.0, "libre", 7.0],
+			# (1 dic) los ocho, distintos
+			["joyabloque1", 2.0, "libre", 4.0], ["joyabloque3", 6.0, "libre", 4.0], ["joyabloque5", 14.0, "libre", 4.0], ["joyabloque7", 18.0, "libre", 4.0],
+			["joyabloque2", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque4", 14.0, "libre", 7.0], ["joyabloque6", 18.0, "libre", 7.0],
 			# (en la normal, a 9: más abajo los tapan los muebles altos de la sala de venta, que se dibujan por encima)
 			["joyapale", 1.0, "libre", 9.0], ["joyapale", 2.9, "libre", 9.0], ["joyapale", 17.1, "libre", 9.0], ["joyapale", 19.0, "libre", 9.0]],   # (sin cajas arrancadas: en medio cortaban el paso)
 		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
@@ -1085,8 +1094,9 @@ const SALAS := {
 			# (1 dic, el dueño) los bloques de cajas, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en dos
 			# filas (no pegadas a las estanterías, y con sitio para pasar entre ellas); y los palés abajo del todo, juntos en una fila,
 			# dos en cada esquina. En medio (8-12), libre para la vitrina del premio y el paso de la puerta
-			["joyabloque", 2.0, "libre", 4.0], ["joyabloque", 6.0, "libre", 4.0], ["joyabloque", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
-			["joyabloque", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque", 14.0, "libre", 7.0], ["joyabloque", 18.0, "libre", 7.0],
+			# (1 dic) los ocho, distintos
+			["joyabloque4", 2.0, "libre", 4.0], ["joyabloque6", 6.0, "libre", 4.0], ["joyabloque2", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
+			["joyabloque7", 2.0, "libre", 7.0], ["joyabloque1", 6.0, "libre", 7.0], ["joyabloque3", 14.0, "libre", 7.0], ["joyabloque5", 18.0, "libre", 7.0],
 			["joyapale", 1.0, "libre", 11.2], ["joyapale", 2.9, "libre", 11.2], ["joyapale", 17.1, "libre", 11.2], ["joyapale", 19.0, "libre", 11.2]],   # (sin cajas arrancadas: en medio cortaban el paso)
 	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia

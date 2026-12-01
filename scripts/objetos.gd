@@ -96,7 +96,8 @@ const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	"joyavitrinacollares2", "joyavitrinacollares3", "joyatorre2", "joyatorre3", "joyatorre4",
 	# (30 nov) y las estanterías de lingotes y los bloques de cajas de su cámara acorazada
 	"joyalingotes", "joyalingotesvacia", "joyabloque",
-	"joyalingotes2", "joyalingotes3", "joyalingotes4", "joyalingotes5", "joyalingotes6"]   # (1 dic, las distintas)
+	"joyalingotes2", "joyalingotes3", "joyalingotes4", "joyalingotes5", "joyalingotes6",   # (1 dic, las distintas)
+	"joyabloque1", "joyabloque2", "joyabloque3", "joyabloque4", "joyabloque5", "joyabloque6", "joyabloque7"]   # (1 dic, los distintos)
 const PIEZA_MUEBLE := 0.35   # probabilidad de que un mueble tenga un material
 const PIEZAS_JEFE := 4       # las que soltaba cada jefe al caer en el centro comercial y en la torre (desde el 16 nov ya no: los muebles)
 
