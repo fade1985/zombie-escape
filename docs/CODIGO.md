@@ -1417,7 +1417,7 @@ en una línea.
   en las puntas y dos a los lados de la puerta. Los bajos (1 dic): los bloques de cajas de seguridad en isla
   (`joyabloque` y `joyabloque1` a `7`, iguales pero distintos: los ocho de la cámara, cada uno en un sitio, repartidos de otra manera en
   la inversa), de dos en dos a cada lado, juntos y pegados a las paredes, en dos filas con sitio para pasar, y los palés de
-  lingotes (`joyapale`) abajo, juntos, dos en cada esquina (en la normal, a 9 casillas: más abajo los tapan los muebles altos de la
+  lingotes (`joyapale1` a `4`, iguales pero distintos: uno en cada sitio) abajo, juntos, dos en cada esquina (en la normal, a 9 casillas: más abajo los tapan los muebles altos de la
   sala de venta, que se dibujan por encima); sin cajas arrancadas (en medio cortaban el paso); el pasillo del centro, libre
   hasta la vitrina del premio, que sale al fondo y en medio (1 dic; `joyeria.gd`, `poner_premio`: en la normal, delante de las
   estanterías; en la inversa, junto a la pared de abajo). Se abren las estanterías y los bloques.

@@ -337,6 +337,11 @@ const MUEBLES := {
 	"joyalingotes5": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-5-gpt", "escala": 1.0},
 	"joyalingotes6": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-6-gpt", "escala": 1.0},
 	"joyapale": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-gpt", "escala": 1.0},
+	# (1 dic, el dueño) el palé, igual pero distinto: uno en cada esquina de la cámara
+	"joyapale1": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-1-gpt", "escala": 1.0},
+	"joyapale2": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-2-gpt", "escala": 1.0},
+	"joyapale3": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-3-gpt", "escala": 1.0},
+	"joyapale4": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-4-gpt", "escala": 1.0},
 	"joyabloque": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-gpt", "escala": 1.0},
 	# (1 dic, el dueño) el bloque de cajas, igual pero distinto, para que los ocho de la cámara no se repitan
 	"joyabloque1": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-1-gpt", "escala": 1.0},
@@ -1086,7 +1091,7 @@ const SALAS := {
 			["joyabloque1", 2.0, "libre", 4.0], ["joyabloque3", 6.0, "libre", 4.0], ["joyabloque5", 14.0, "libre", 4.0], ["joyabloque7", 18.0, "libre", 4.0],
 			["joyabloque2", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque4", 14.0, "libre", 7.0], ["joyabloque6", 18.0, "libre", 7.0],
 			# (en la normal, a 9: más abajo los tapan los muebles altos de la sala de venta, que se dibujan por encima)
-			["joyapale", 1.0, "libre", 9.0], ["joyapale", 2.9, "libre", 9.0], ["joyapale", 17.1, "libre", 9.0], ["joyapale", 19.0, "libre", 9.0]],   # (sin cajas arrancadas: en medio cortaban el paso)
+			["joyapale1", 1.0, "libre", 9.0], ["joyapale2", 2.9, "libre", 9.0], ["joyapale3", 17.1, "libre", 9.0], ["joyapale4", 19.0, "libre", 9.0]],   # (sin cajas arrancadas: en medio cortaban el paso)
 		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
 		# (1 dic) y las de las esquinas, distintas, y otras dos a los lados de la puerta (a la misma distancia de la de la esquina y de
 		# la puerta, que está en 9-11)
@@ -1097,7 +1102,7 @@ const SALAS := {
 			# (1 dic) los ocho, distintos
 			["joyabloque4", 2.0, "libre", 4.0], ["joyabloque6", 6.0, "libre", 4.0], ["joyabloque2", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
 			["joyabloque7", 2.0, "libre", 7.0], ["joyabloque1", 6.0, "libre", 7.0], ["joyabloque3", 14.0, "libre", 7.0], ["joyabloque5", 18.0, "libre", 7.0],
-			["joyapale", 1.0, "libre", 11.2], ["joyapale", 2.9, "libre", 11.2], ["joyapale", 17.1, "libre", 11.2], ["joyapale", 19.0, "libre", 11.2]],   # (sin cajas arrancadas: en medio cortaban el paso)
+			["joyapale3", 1.0, "libre", 11.2], ["joyapale1", 2.9, "libre", 11.2], ["joyapale4", 17.1, "libre", 11.2], ["joyapale2", 19.0, "libre", 11.2]],   # (sin cajas arrancadas: en medio cortaban el paso)
 	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {

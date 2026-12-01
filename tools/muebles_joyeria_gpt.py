@@ -20,6 +20,8 @@
 #     una balda doblada), para que no se repita en la cámara
 #   bloque-cajas-1 a 7        -> joyabloque1 a 7: (1 dic) el bloque de cajas, igual pero distinto (casi intacto, la fila de arriba
 #     reventada, joyas, a tiros, la palanca clavada, con soplete, papeles y billetes), para que los ocho de la cámara sean distintos
+#   pale-lingotes-1 a 4       -> joyapale1 a 4: (1 dic) el palé, igual pero distinto (casi lleno, oro y plata, casi vacío y roto,
+#     envuelto en plástico rajado), uno en cada esquina de la cámara
 #   py tools/muebles_joyeria_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
 import json
 import sys
@@ -32,7 +34,7 @@ MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavi
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
            ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("cuadro-2", "joyacuadro2", 40), ("alfombra", "joyaalfombra", 176),
            ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
-           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)] +           [(f"vitrina-alta-{n}", f"joyavitrinaalta{n}", 72) for n in range(2, 7)] +           [(f"vitrina-collares-{n}", f"joyavitrinacollares{n}", 72) for n in range(2, 4)] +           [(f"torre-relojes-{n}", f"joyatorre{n}", 44) for n in range(2, 5)] +           [(f"estanteria-lingotes-{n}", f"joyalingotes{n}", 96) for n in range(2, 7)] +           [(f"bloque-cajas-{n}", f"joyabloque{n}", 128) for n in range(1, 8)]
+           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)] +           [(f"vitrina-alta-{n}", f"joyavitrinaalta{n}", 72) for n in range(2, 7)] +           [(f"vitrina-collares-{n}", f"joyavitrinacollares{n}", 72) for n in range(2, 4)] +           [(f"torre-relojes-{n}", f"joyatorre{n}", 44) for n in range(2, 5)] +           [(f"estanteria-lingotes-{n}", f"joyalingotes{n}", 96) for n in range(2, 7)] +           [(f"bloque-cajas-{n}", f"joyabloque{n}", 128) for n in range(1, 8)] +           [(f"pale-lingotes-{n}", f"joyapale{n}", 60) for n in range(1, 5)]
 CON_HUECOS = set()
 HUECO_MIN = 1000
 # lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
