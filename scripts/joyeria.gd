@@ -227,15 +227,16 @@ func preparar_premio() -> void:
 		"pos": Vector2.INF, "cogido": false}
 
 
-# La vitrina, en un sitio libre de la cámara (siempre el mismo): el icono del arma en grande, con un brillo
-# morado, y se coge pisándola como las demás cosas del suelo
+# La vitrina, al fondo de la cámara y en medio (1 dic, el dueño): pegada a la pared de enfrente de la puerta (en la normal la
+# puerta está abajo y el fondo es la pared de las estanterías; en la inversa, al revés). El icono del arma en grande, con un
+# brillo morado, y se coge pisándola como las demás cosas del suelo
 func poner_premio() -> void:
 	var d := datos()
 	var sitio: Dictionary = partida.planta.sitios[d.sitio]
 	var sala: Dictionary = sitio.apt.salas[d.sala]
 	if d.premio.pos == Vector2.INF:
-		var pos: Vector2 = Planta.sitio_libre(sitio, sala, Vector2.INF, [], 40.0)
-		d.premio.pos = sala.centro if pos == Vector2.INF else pos
+		var fila: float = sala.f0 + 2.25 if sitio.apt.get("lado", "abajo") == "abajo" else sala.f0 + sala.fondo - 1.0
+		d.premio.pos = Vector2((sala.c0 + sala.ancho / 2.0) * Planta.CASILLA, fila * Planta.CASILLA)
 	var cosa := BILLETE.new()
 	cosa.name = "Vitrina"
 	cosa.johnny = partida.johnny

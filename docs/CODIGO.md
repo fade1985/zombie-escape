@@ -1418,8 +1418,9 @@ en una línea.
   (`joyabloque` y `joyabloque1` a `7`, iguales pero distintos: los ocho de la cámara, cada uno en un sitio, repartidos de otra manera en
   la inversa), de dos en dos a cada lado, juntos y pegados a las paredes, en dos filas con sitio para pasar, y los palés de
   lingotes (`joyapale`) abajo, juntos, dos en cada esquina (en la normal, a 9 casillas: más abajo los tapan los muebles altos de la
-  sala de venta, que se dibujan por encima); sin cajas arrancadas (en medio cortaban el paso); el centro, libre para
-  la vitrina del premio. Se abren las estanterías y los bloques.
+  sala de venta, que se dibujan por encima); sin cajas arrancadas (en medio cortaban el paso); el pasillo del centro, libre
+  hasta la vitrina del premio, que sale al fondo y en medio (1 dic; `joyeria.gd`, `poner_premio`: en la normal, delante de las
+  estanterías; en la inversa, junto a la pared de abajo). Se abren las estanterías y los bloques.
   La puerta blindada (30 nov, de una foto de una puerta acorazada del dueño): la hoja de GPT (`joyeria-puerta-camara-gpt.webp`, de acero
   antracita con sus bisagras a la izquierda, el volante, el teclado y el tirador), reducida con `py tools/puerta_camara_joyeria.py` a
   `puerta-camara-joyeria.png` (28 × 43, del tamaño de las demás hojas); la pinta `puerta_bano.gd` (`acero_de_frente`) y al abrirse gira
