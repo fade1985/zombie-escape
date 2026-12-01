@@ -1414,8 +1414,9 @@ en una línea.
   con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, `joyalingotesvacia` y, desde el 1 dic,
   `joyalingotes2` a `6`, iguales pero distintas: oro y plata, monedas, cofres, billetes y una balda doblada; a 96 × 136, como la
   primera): en la normal, seis seguidas en la pared de arriba, todas distintas; en la inversa, donde la puerta da a esa pared, dos
-  en las puntas y dos a los lados de la puerta. Los bajos, de dos en dos en dos filas a cada lado (1 dic): arriba
-  dos bloques de cajas de seguridad en isla (`joyabloque`) y debajo dos palés de lingotes (`joyapale`), y una caja arrancada (`joyacaja`) abajo en medio; el centro, libre para
+  en las puntas y dos a los lados de la puerta. Los bajos, de dos en dos a cada lado, juntos y pegados a las
+  paredes, en tres filas con sitio para pasar (1 dic): arriba dos bloques de cajas de seguridad en isla (`joyabloque`) y debajo dos
+  filas de dos palés de lingotes (`joyapale`), y una caja arrancada (`joyacaja`) abajo en medio; el centro, libre para
   la vitrina del premio. Se abren las estanterías y los bloques.
   La puerta blindada (30 nov, de una foto de una puerta acorazada del dueño): la hoja de GPT (`joyeria-puerta-camara-gpt.webp`, de acero
   antracita con sus bisagras a la izquierda, el volante, el teclado y el tirador), reducida con `py tools/puerta_camara_joyeria.py` a
