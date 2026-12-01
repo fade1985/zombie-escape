@@ -1454,6 +1454,8 @@ en una línea.
   `CON_HUECOS`, y en la saqueada también los casi negros, `HUECO_OSCURO`), en los sitios de las cajas, palés (`joyapalet1` a `3`: con
   film rajado, con cofres y medio saqueado) y montones de cajas (`joyacajas1` a `3`) alternados, y la carretilla azul con una caja fuerte
   pequeña (`joyacarretilla`). Las estanterías, los palés y las cajas se abren (`MUEBLES_CON_PIEZA`). Prueba: `--tiendas-fijas --tipo joyeria`.
+  **Terminada** (1 dic, el dueño): ya no va `"despejadas"`; la sala de venta y la cámara salen sucias y con sangre como las demás
+  tiendas, y la trastienda también (`"destrozada"`, con su suelo y su pared de siempre: no está en `MEZCLA_TIENDA`).
 - **La puerta de la ferretería** (17 nov, el dueño): de cristal, de una sola hoja (de GPT, `assets/sources/centro/puerta-ferreteria-gpt.webp`), con un
   cartel «OPEN» verde colgado por detrás del cristal (`cartel-open-gpt.webp`). `muebles_gpt.py puerta_ferreteria cartel_open` las reduce y
   `tools/puerta_ferreteria.py` las junta (cristal liso, cartel y, encima, los reflejos) en `puerta-ferreteria.png`, 30x43; la pinta `puerta.gd`
