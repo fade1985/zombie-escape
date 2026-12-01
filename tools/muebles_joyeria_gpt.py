@@ -16,6 +16,8 @@
 #   estanteria-lingotes, estanteria-lingotes-vacia -> joyalingotes, joyalingotesvacia: la estantería de lingotes, medio saqueada y casi vacía
 #   pale-lingotes, bloque-cajas, caja-suelo -> joyapale, joyabloque, joyacaja: el palé de lingotes, el bloque de cajas de seguridad en isla
 #     y una caja arrancada en el suelo
+#   estanteria-lingotes-2 a 6 -> joyalingotes2 a 6: (1 dic) la estantería, igual pero distinta (oro y plata, monedas, cofres, billetes,
+#     una balda doblada), para que no se repita en la cámara
 #   py tools/muebles_joyeria_gpt.py [tipo ...]   (y luego Godot --headless --path . --import)
 import json
 import sys
@@ -28,15 +30,15 @@ MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavi
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
            ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("cuadro-2", "joyacuadro2", 40), ("alfombra", "joyaalfombra", 176),
            ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
-           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)] +           [(f"vitrina-alta-{n}", f"joyavitrinaalta{n}", 72) for n in range(2, 7)] +           [(f"vitrina-collares-{n}", f"joyavitrinacollares{n}", 72) for n in range(2, 4)] +           [(f"torre-relojes-{n}", f"joyatorre{n}", 44) for n in range(2, 5)]
+           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)] +           [(f"vitrina-alta-{n}", f"joyavitrinaalta{n}", 72) for n in range(2, 7)] +           [(f"vitrina-collares-{n}", f"joyavitrinacollares{n}", 72) for n in range(2, 4)] +           [(f"torre-relojes-{n}", f"joyatorre{n}", 44) for n in range(2, 5)] +           [(f"estanteria-lingotes-{n}", f"joyalingotes{n}", 96) for n in range(2, 7)]
 CON_HUECOS = set()
 HUECO_MIN = 1000
 # lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
 ALTO_MAX = {"joyavitrinaalta": 136, "joyavitrinacollares": 136, "joyatorre": 136, "joyalingotes": 136, "joyalingotesvacia": 136}
 ALTO_MAX.update({f"joyavitrinaalta{n}": 136 for n in range(2, 7)} | {f"joyavitrinacollares{n}": 136 for n in range(2, 4)} |
-                {f"joyatorre{n}": 136 for n in range(2, 5)})
+                {f"joyatorre{n}": 136 for n in range(2, 5)} | {f"joyalingotes{n}": 136 for n in range(2, 7)})
 # las altas distintas (1 dic), al tamaño justo de la primera de su tipo (mueble-joyavitrinaalta.png, 68 x 136, y mueble-joyatorre.png, 44 x 128)
-MISMO_TAMANO = {f"joyavitrinaalta{n}": (68, 136) for n in range(2, 7)} | {f"joyavitrinacollares{n}": (68, 136) for n in range(2, 4)} |                {f"joyatorre{n}": (44, 128) for n in range(2, 5)}
+MISMO_TAMANO = {f"joyavitrinaalta{n}": (68, 136) for n in range(2, 7)} | {f"joyavitrinacollares{n}": (68, 136) for n in range(2, 4)} |                {f"joyatorre{n}": (44, 128) for n in range(2, 5)} |                {f"joyalingotes{n}": (96, 136) for n in range(2, 7)}
 # el fondo: lo que se llega desde el borde más oscuro que esto (la hornacina lleva un halo de luz alrededor, que se quita)
 FONDO = {"joyahornacina": 70}
 # lo grande que es cada píxel del dibujo (como los muebles de la tienda de ropa: 2, el mismo detalle que el resto del juego)

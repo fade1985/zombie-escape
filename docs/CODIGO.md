@@ -1411,10 +1411,12 @@ en una línea.
   La cámara acorazada (30 nov, de fotos de cámaras de bancos del dueño): suelo de losas de hormigón pulido gris claro (4 × 4 losas de dos casillas,
   128 × 128) y, de pared, bloques grandes de hormigón gris oscuro a soga (8 filas de 4; 1 dic, de otra foto suya), destrozados, tres de cada (la misma
   herramienta, `acorazada-joyeria-*`; `MEZCLA_TIENDA` "acorazada-joyeria"), y `"despejadas"` mientras se rehace. Sus muebles, de GPT
-  con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, y `joyalingotesvacia`) contra la pared de
-  arriba, de dos en dos a cada lado (en la inversa, donde la puerta da a esa pared, solo las de las puntas), los bloques de cajas de seguridad en isla (`joyabloque`) a los
+  con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, `joyalingotesvacia` y, desde el 1 dic,
+  `joyalingotes2` a `6`, iguales pero distintas: oro y plata, monedas, cofres, billetes y una balda doblada; a 96 × 136, como la
+  primera): en la normal, seis seguidas en la pared de arriba, todas distintas; en la inversa, donde la puerta da a esa pared, solo
+  las de las puntas y dos sueltas abajo, entre los palés. Los bloques de cajas de seguridad en isla (`joyabloque`) a los
   lados, los palés de lingotes (`joyapale`) abajo en las esquinas y dos cajas arrancadas (`joyacaja`) por el suelo; el centro, libre para
-  la vitrina del premio. Igual en las dos versiones. Se abren las estanterías y los bloques.
+  la vitrina del premio. Se abren las estanterías y los bloques.
   La puerta blindada (30 nov, de una foto de una puerta acorazada del dueño): la hoja de GPT (`joyeria-puerta-camara-gpt.webp`, de acero
   antracita con sus bisagras a la izquierda, el volante, el teclado y el tirador), reducida con `py tools/puerta_camara_joyeria.py` a
   `puerta-camara-joyeria.png` (28 × 43, del tamaño de las demás hojas); la pinta `puerta_bano.gd` (`acero_de_frente`) y al abrirse gira

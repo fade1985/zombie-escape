@@ -330,6 +330,12 @@ const MUEBLES := {
 	# casi vacía), el palé de lingotes, el bloque de cajas de seguridad en isla y una caja arrancada en el suelo
 	"joyalingotes": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-gpt", "escala": 1.0},
 	"joyalingotesvacia": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-vacia-gpt", "escala": 1.0},
+	# (1 dic, el dueño) la estantería de lingotes, igual pero distinta, para que no se repita en la cámara
+	"joyalingotes2": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-2-gpt", "escala": 1.0},
+	"joyalingotes3": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-3-gpt", "escala": 1.0},
+	"joyalingotes4": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-4-gpt", "escala": 1.0},
+	"joyalingotes5": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-5-gpt", "escala": 1.0},
+	"joyalingotes6": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-6-gpt", "escala": 1.0},
 	"joyapale": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-gpt", "escala": 1.0},
 	"joyabloque": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-gpt", "escala": 1.0},
 	"joyacaja": {"len": 44, "dep": 16, "paredes": "", "archivo": "centro/joyeria-caja-suelo-gpt", "escala": 1.0},
@@ -1062,15 +1068,19 @@ const SALAS := {
 	# puerta, en la inversa), los bloques de cajas de seguridad a los lados, los palés abajo en las esquinas y dos cajas arrancadas por
 	# el suelo; el centro, libre para la vitrina del premio (joyeria.gd). Igual en las dos versiones
 	"acorazada-joyeria": {"colocados": {
-		"abajo": [["joyalingotes", 2.0], ["joyalingotesvacia", 5.5], ["joyalingotesvacia", 14.5], ["joyalingotes", 18.0],
+		# (1 dic, el dueño) más estanterías, todas distintas: en la normal, seis seguidas en la pared de arriba
+		"abajo": [["joyalingotes", 2.0], ["joyalingotes3", 5.2], ["joyalingotesvacia", 8.4], ["joyalingotes5", 11.6], ["joyalingotes4", 14.8],
+			["joyalingotes2", 18.0],
 			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
 			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
 		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
-		"arriba": [["joyalingotes", 2.0], ["joyalingotes", 18.0],
+		# (1 dic) y las de las esquinas, distintas, y dos más sueltas abajo, entre los palés
+		"arriba": [["joyalingotes2", 2.0], ["joyalingotes6", 18.0],
 			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
-			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
+			["joyalingotes3", 7.0, "libre", 8.5], ["joyalingotes5", 13.0, "libre", 8.5],
+			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 10.0, "libre", 8.75]],
 	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {
