@@ -1035,7 +1035,7 @@ const SALAS := {
 				["joyavitrinaalta", 2.042], ["joyatorre", 4.771], ["joyavitrinacollares", 7.5], ["joyatorre2", 10.229], ["joyavitrinaalta2", 12.959],
 				["joyavitrinacollares2", 18.735], ["joyavitrinaalta3", 23.578], ["joyavitrinaalta4", 28.422], ["joyavitrinacollares3", 33.266],
 				["joyavitrinaalta5", 38.938], ["joyavitrinaalta6", 44.062],
-				["joyamostrador", 23.0, "libre", 3.25],
+				["joyamostrador", 23.0, "libre", 4.5],   # (1 dic, el dueño: más abajo, despegado de la pared)
 				["joyavitrinabaja1", 4.0, "libre", 5.5], ["joyavitrinabaja5", 8.75, "libre", 5.5], ["joyavitrinabaja9", 13.5, "libre", 5.5],
 				["joyavitrinabaja3", 32.5, "libre", 5.5], ["joyavitrinabaja11", 37.25, "libre", 5.5], ["joyavitrinabaja7", 42.0, "libre", 5.5],
 				["joyavitrinabaja6", 4.0, "libre", 9.0], ["joyavitrinabaja10", 8.75, "libre", 9.0], ["joyavitrinabaja2", 13.5, "libre", 9.0],

@@ -788,7 +788,7 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 			if s.uso != "tienda":
 				continue
 			var tam := ALFOMBRA_JOYERIA.get_size() / 2.0
-			var y_alfombra: float = s.f0 + (6.25 if sitio.apt.get("lado", "abajo") == "abajo" else 4.25)
+			var y_alfombra: float = s.f0 + (7.5 if sitio.apt.get("lado", "abajo") == "abajo" else 4.25)
 			lienzo.draw_texture_rect(ALFOMBRA_JOYERIA, Rect2(Vector2(roundf((s.c0 + s.ancho / 2.0) * 16 - tam.x / 2.0),
 				roundf(y_alfombra * 16 - tam.y / 2.0)), tam), false)
 	# la línea amarilla pintada a lo largo del pasillo de las viviendas (viviendas.gd: "linea"), de punta a punta
