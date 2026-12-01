@@ -1075,12 +1075,12 @@ const SALAS := {
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
 			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
 		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
-		# (1 dic) y las de las esquinas, distintas, y dos más sueltas abajo, entre los palés
-		"arriba": [["joyalingotes2", 2.0], ["joyalingotes6", 18.0],
+		# (1 dic) y las de las esquinas, distintas, y otras dos a los lados de la puerta (a la misma distancia de la de la esquina y de
+		# la puerta, que está en 9-11)
+		"arriba": [["joyalingotes2", 2.0], ["joyalingotes3", 6.25], ["joyalingotes5", 13.75], ["joyalingotes6", 18.0],
 			["joyabloque", 3.0, "libre", 6.0], ["joyabloque", 17.0, "libre", 6.0],
 			["joyapale", 2.5, "libre", 8.75], ["joyapale", 17.5, "libre", 8.75],
-			["joyalingotes3", 7.0, "libre", 8.5], ["joyalingotes5", 13.0, "libre", 8.5],
-			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 10.0, "libre", 8.75]],
+			["joyacaja", 8.0, "libre", 2.5], ["joyacaja", 12.5, "libre", 8.5]],
 	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {

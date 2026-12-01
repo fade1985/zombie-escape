@@ -1413,8 +1413,8 @@ en una línea.
   herramienta, `acorazada-joyeria-*`; `MEZCLA_TIENDA` "acorazada-joyeria"), y `"despejadas"` mientras se rehace. Sus muebles, de GPT
   con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, `joyalingotesvacia` y, desde el 1 dic,
   `joyalingotes2` a `6`, iguales pero distintas: oro y plata, monedas, cofres, billetes y una balda doblada; a 96 × 136, como la
-  primera): en la normal, seis seguidas en la pared de arriba, todas distintas; en la inversa, donde la puerta da a esa pared, solo
-  las de las puntas y dos sueltas abajo, entre los palés. Los bloques de cajas de seguridad en isla (`joyabloque`) a los
+  primera): en la normal, seis seguidas en la pared de arriba, todas distintas; en la inversa, donde la puerta da a esa pared, dos
+  en las puntas y dos a los lados de la puerta. Los bloques de cajas de seguridad en isla (`joyabloque`) a los
   lados, los palés de lingotes (`joyapale`) abajo en las esquinas y dos cajas arrancadas (`joyacaja`) por el suelo; el centro, libre para
   la vitrina del premio. Se abren las estanterías y los bloques.
   La puerta blindada (30 nov, de una foto de una puerta acorazada del dueño): la hoja de GPT (`joyeria-puerta-camara-gpt.webp`, de acero
