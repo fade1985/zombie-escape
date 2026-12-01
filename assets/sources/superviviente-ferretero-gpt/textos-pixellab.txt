@@ -53,3 +53,7 @@ Lo que es: a stocky handyman in an orange hard hat, an orange shirt and blue den
 Pose de partida: standing upright facing the viewer, arms relaxed at his sides, holding a claw hammer in his right hand
 ABAJO
 handyman facing the viewer is struck and collapses: he staggers, the hammer slips from his hand, he clutches his side, drops to his knees, then falls over onto his side and ends lying still on the ground; he stays in place and does not walk
+
+(1 dic, lo vio el dueño: «is struck» hizo que PixelLab pintara marcas de susto naranjas alrededor de la cabeza en el
+fotograma 1 y motitas en el 2. Se borraron a mano los trozos sueltos (el martillo caído, que también va suelto, se queda).
+En la próxima caída, no decir «struck».)
