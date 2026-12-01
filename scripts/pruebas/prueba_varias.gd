@@ -803,9 +803,13 @@ func probar_caza() -> void:
 		roundi(ferre.position.distance_to(johnny.position)), roundi(d_fila), ferre.cazando])
 	Captura.foto("captura-caza-va.png")
 	var t := 0.0
+	var foto_golpe := false   # (el martillazo, cuando el martillo da abajo: captura-caza-martillazo.png)
 	while is_instance_valid(z) and z.estado != "muerto" and t < 8.0:
 		await get_tree().create_timer(0.1).timeout
 		t += 0.1
+		if not foto_golpe and ferre.accion_t >= 0.3 and ferre.accion_t < 0.5:
+			foto_golpe = true
+			Captura.foto("captura-caza-martillazo.png")
 	var como: String = "muerto" if not is_instance_valid(z) or z.estado == "muerto" else "vivo con %d" % z.vida
 	print("Caza: a los %.1f s el zombi está %s (esperado: muerto) · el ferretero a %d de donde estaba el zombi (esperado: menos de 100)" % [
 		t, como, roundi(ferre.position.distance_to(donde))])

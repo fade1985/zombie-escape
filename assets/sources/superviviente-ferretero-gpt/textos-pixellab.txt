@@ -1,0 +1,55 @@
+TEXTOS PARA PIXELLAB: EL FERRETERO (superviviente del centro comercial, 160 px, 1 dic)
+Como el técnico (assets/sources/superviviente-tecnico-gpt/textos-pixellab.txt).
+Personaje: «Ferretero 160», id f759dbd1-dbd3-4957-9a23-0c6b0fe34d80 (salió a la primera: 51 generaciones en total).
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT con la foto del dueño y texto-gpt.txt,
+con py tools/superviviente_referencia.py ferretero 160).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images): PixelLab solo dibuja las
+tres del oeste, que en el juego salen en espejo.
+Cinco direcciones: abajo (south), abajo-derecha (south-east), derecha (east), arriba-derecha (north-east) y arriba (north).
+En el juego se reduce hasta el alto de Johnny. Su rescate (la barricada) pasa detrás de la puerta: no lleva «forzar».
+
+
+==================== 1. EL PERSONAJE ====================
+
+create_character, modo v3, con la referencia (160 × 160) y las 4 direcciones de GPT · unas 5 generaciones
+Descripción:
+stocky hardware store handyman in his late thirties, short brown hair and a short brown beard, scuffed orange construction hard hat, orange short-sleeve work shirt with rolled-up cuffs, dark blue denim bib overalls with shoulder straps, a chest pocket with yellow and red pencils and dust stains on the knees, brown leather belt with a metal buckle, brown leather work boots with light soles, a black fingerless glove on his left hand, holding a claw hammer with a wooden handle hanging down in his right hand, standing relaxed with arms at his sides
+
+
+==================== 2. ANDAR (8 fotogramas, las 5 direcciones) ====================
+
+Modo esqueleto, como el técnico: skeleton-v3, plantilla walking-8-frames,
+motion_adjustments {"stride": 1.15, "arm_swing": 0.6}, una sola llamada para las 5 · 3 por dirección (15)
+«andar esqueleto», grupo 9cb609e7-f175-498c-ad30-ff900f029f9b. Bajado a animaciones/andar/.
+
+
+==================== 3. MARTILLAZO (8 fotogramas, modo v3) · unas 6 por dirección (30) ====================
+
+«martillazo», grupo 49fe8ac0-9cc3-47d0-acc9-5eadc4911411, con action_description «swinging a hammer down at the floor» (la llamada
+la pide además de los direction_prompts). Bajado a animaciones/descarga/, que es como lo llama la herramienta. El martillo da
+en el suelo en el 5º o el 6º fotograma ("golpe" en animaciones/superviviente.json; en aliado.gd, "fogonazo" 0,33).
+
+ABAJO
+hardware store handyman facing the viewer raises the claw hammer in his right hand up above his shoulder, then swings it hard straight down in front of him, bending forward a little to strike something lying on the floor just in front of his feet, then straightens up and lowers the hammer back to his relaxed standing pose; the hammer does not glow and nothing lights up his body; both feet stay planted in place without stepping, he does not turn sideways and he keeps facing the viewer the whole time
+
+ABAJO-DERECHA
+hardware store handyman seen in three-quarter view, facing down and to the right, raises the claw hammer in his right hand up above his shoulder, then swings it hard down in front of him, bending forward a little to strike something lying on the floor just in front of him, down and to the right, then straightens up and lowers the hammer back to his relaxed standing pose; the hammer does not glow and nothing lights up his body; both feet stay planted in place without stepping, he does not turn and he keeps facing down and to the right the whole time
+
+DERECHA
+hardware store handyman seen in side view, facing right, raises the claw hammer up above his shoulder, then swings it hard down in front of him, bending forward a little to strike something lying on the floor just in front of him, to the right, then straightens up and lowers the hammer back to his relaxed standing pose; the hammer does not glow and nothing lights up his body; both feet stay planted in place without stepping, he does not turn and he keeps facing right the whole time
+
+ARRIBA-DERECHA
+hardware store handyman seen from behind in three-quarter view, facing up and to the right, away from the viewer, raises the claw hammer in his right hand up above his shoulder, then swings it hard down in front of him, bending forward a little to strike something lying on the floor just in front of him, up and to the right, then straightens up and lowers the hammer back to his relaxed standing pose; the hammer does not glow and nothing lights up his body; both feet stay planted in place without stepping, his face stays hidden and he keeps facing up and to the right the whole time
+
+ARRIBA
+hardware store handyman seen from behind, facing away from the viewer, raises the claw hammer in his right hand up above his shoulder, then swings it hard straight down in front of him, bending forward a little to strike something lying on the floor just in front of him, away from the viewer, then straightens up and lowers the hammer back to his relaxed standing pose; the hammer does not glow and nothing lights up his body; both feet stay planted in place without stepping, his face stays hidden and he keeps facing away from the viewer the whole time
+
+(Las tres del oeste, que no se generan, llevan el mismo texto con «left» en vez de «right»: la llamada pide las 8.)
+
+
+==================== 4. CAÍDA (solo abajo, 8 fotogramas, modo barato pixminimax) · 1 ====================
+
+Lo que es: a stocky handyman in an orange hard hat, an orange shirt and blue denim overalls, holding a claw hammer
+Pose de partida: standing upright facing the viewer, arms relaxed at his sides, holding a claw hammer in his right hand
+ABAJO
+handyman facing the viewer is struck and collapses: he staggers, the hammer slips from his hand, he clutches his side, drops to his knees, then falls over onto his side and ends lying still on the ground; he stays in place and does not walk

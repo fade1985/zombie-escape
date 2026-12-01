@@ -125,6 +125,12 @@ for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido",
             guardar(carpeta, d, n, reducir(fs[n], pies, 96, (48, 78)))
         print(f"{anim:8s} {d:11s} 9 fotogramas, quieto en {pies} del lienzo {fs[0].size}")
 
+# lo que no tiene (el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
+# monta todo lo que encuentra
+for c in ("caido", "forzar"):
+    if not os.listdir(f"{A}/{c}"):
+        os.rmdir(f"{A}/{c}")
+
 # la descarga: el chispazo, en el fotograma que diga el dueño al verla (de 1 a 8); si no, superviviente.py lo busca
 if os.path.exists(f"{DE}/superviviente.json"):
     shutil.copy(f"{DE}/superviviente.json", f"{A}/superviviente.json")

@@ -57,7 +57,9 @@ const HOJAS := {
 	"militar": {"hoja": preload("res://assets/sprites/superviviente-militargpt.tres"), "fogonazo": 0.2,
 		"boca": {"s": Vector2(-4, -32), "se": Vector2(16, -34), "e": Vector2(22, -34), "ne": Vector2(15, -36),
 			"n": Vector2(7, -35), "no": Vector2(-16, -36), "o": Vector2(-23, -34), "so": Vector2(-18, -34)}},
-	"ferretero": {"hoja": preload("res://assets/sprites/superviviente-ferretero.tres"), "fogonazo": 0.2},
+	# (el ferretero, desde el 1 dic, el de PixelLab a 160 reducido, como el técnico: su martillo da en el suelo en el
+	# 6º fotograma, no en el 4º)
+	"ferretero": {"hoja": preload("res://assets/sprites/superviviente-ferretero160.tres"), "fogonazo": 0.33},
 	"farmaceutica": {"hoja": preload("res://assets/sprites/superviviente-farmaceutica.tres")},
 	# (el técnico, desde el 1 dic, el de PixelLab a 160 reducido: tools/superviviente_160_montar.py)
 	"tecnico": {"hoja": preload("res://assets/sprites/superviviente-tecnico160.tres"), "fogonazo": 0.2},
