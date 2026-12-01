@@ -1071,24 +1071,23 @@ const SALAS := {
 		# (1 dic, el dueño) más estanterías, todas distintas: en la normal, seis seguidas en la pared de arriba
 		"abajo": [["joyalingotes", 2.0], ["joyalingotes3", 5.2], ["joyalingotesvacia", 8.4], ["joyalingotes5", 11.6], ["joyalingotes4", 14.8],
 			["joyalingotes2", 18.0],
-			# (1 dic, el dueño) los bajos, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en tres filas con
-			# sitio para pasar entre ellas: arriba dos bloques de cajas y debajo dos filas de dos palés, en las mismas columnas; en
-			# medio (8-12), libre para la vitrina del premio y el paso de la puerta
-			["joyabloque", 2.0, "libre", 2.75], ["joyabloque", 6.0, "libre", 2.75], ["joyabloque", 14.0, "libre", 2.75], ["joyabloque", 18.0, "libre", 2.75],
-			["joyapale", 2.0, "libre", 5.0], ["joyapale", 6.0, "libre", 5.0], ["joyapale", 14.0, "libre", 5.0], ["joyapale", 18.0, "libre", 5.0],
-			["joyapale", 2.0, "libre", 7.5], ["joyapale", 6.0, "libre", 7.5], ["joyapale", 14.0, "libre", 7.5], ["joyapale", 18.0, "libre", 7.5],
-			["joyacaja", 10.0, "libre", 9.0]],   # (la de arriba, fuera: el plano la quitaba por cortar el paso)
+			# (1 dic, el dueño) los bloques de cajas, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en dos
+			# filas (no pegadas a las estanterías, y con sitio para pasar entre ellas); y los palés abajo del todo, juntos en una fila,
+			# dos en cada esquina. En medio (8-12), libre para la vitrina del premio y el paso de la puerta
+			["joyabloque", 2.0, "libre", 4.0], ["joyabloque", 6.0, "libre", 4.0], ["joyabloque", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
+			["joyabloque", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque", 14.0, "libre", 7.0], ["joyabloque", 18.0, "libre", 7.0],
+			# (en la normal, a 9: más abajo los tapan los muebles altos de la sala de venta, que se dibujan por encima)
+			["joyapale", 1.0, "libre", 9.0], ["joyapale", 2.9, "libre", 9.0], ["joyapale", 17.1, "libre", 9.0], ["joyapale", 19.0, "libre", 9.0]],   # (sin cajas arrancadas: en medio cortaban el paso)
 		# en la inversa la puerta da a la pared de arriba: sin las estanterías vacías de sus lados (30 nov, el dueño)
 		# (1 dic) y las de las esquinas, distintas, y otras dos a los lados de la puerta (a la misma distancia de la de la esquina y de
 		# la puerta, que está en 9-11)
 		"arriba": [["joyalingotes2", 2.0], ["joyalingotes3", 6.25], ["joyalingotes5", 13.75], ["joyalingotes6", 18.0],
-			# (1 dic, el dueño) los bajos, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en tres filas con
-			# sitio para pasar entre ellas: arriba dos bloques de cajas y debajo dos filas de dos palés, en las mismas columnas; en
-			# medio (8-12), libre para la vitrina del premio y el paso de la puerta
-			["joyabloque", 2.0, "libre", 2.75], ["joyabloque", 6.0, "libre", 2.75], ["joyabloque", 14.0, "libre", 2.75], ["joyabloque", 18.0, "libre", 2.75],
-			["joyapale", 2.0, "libre", 5.0], ["joyapale", 6.0, "libre", 5.0], ["joyapale", 14.0, "libre", 5.0], ["joyapale", 18.0, "libre", 5.0],
-			["joyapale", 2.0, "libre", 7.5], ["joyapale", 6.0, "libre", 7.5], ["joyapale", 14.0, "libre", 7.5], ["joyapale", 18.0, "libre", 7.5],
-			["joyacaja", 10.0, "libre", 9.0]],   # (la de arriba, fuera: el plano la quitaba por cortar el paso)
+			# (1 dic, el dueño) los bloques de cajas, de dos en dos a cada lado, juntos y pegados a las paredes de los lados, en dos
+			# filas (no pegadas a las estanterías, y con sitio para pasar entre ellas); y los palés abajo del todo, juntos en una fila,
+			# dos en cada esquina. En medio (8-12), libre para la vitrina del premio y el paso de la puerta
+			["joyabloque", 2.0, "libre", 4.0], ["joyabloque", 6.0, "libre", 4.0], ["joyabloque", 14.0, "libre", 4.0], ["joyabloque", 18.0, "libre", 4.0],
+			["joyabloque", 2.0, "libre", 7.0], ["joyabloque", 6.0, "libre", 7.0], ["joyabloque", 14.0, "libre", 7.0], ["joyabloque", 18.0, "libre", 7.0],
+			["joyapale", 1.0, "libre", 11.2], ["joyapale", 2.9, "libre", 11.2], ["joyapale", 17.1, "libre", 11.2], ["joyapale", 19.0, "libre", 11.2]],   # (sin cajas arrancadas: en medio cortaban el paso)
 	}},
 	# (29 nov, el dueño) el aseo, igual que el de la ropa y la farmacia
 	"bano-joyeria": {"colocados": {
