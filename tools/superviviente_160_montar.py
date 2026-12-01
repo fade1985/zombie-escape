@@ -27,17 +27,37 @@ DE = f"assets/sources/superviviente-{QUIEN}-gpt/animaciones"
 A = f"assets/sources/superviviente-{QUIEN}160-48"
 VISTAS = ["south", "south-east", "east", "north-east", "north"]
 ESPEJO = {"south-west": "south-east", "west": "east", "north-west": "north-east"}
-PIES160 = (80, 158)   # los pies en las rotaciones de 160 (la fila de debajo de las botas, en medio)
+# El contorno negro de PixelLab, fuera antes de reducir (1 dic, lo vio el dueño): reducido se mezclaba con el borde de
+# 1 píxel que pone reducir.py y salía un contorno doble, mucho más grueso que el de Johnny y el militar (la segunda fila
+# desde el borde, oscura en un 82 % de los píxeles; Johnny, 6 %, y el militar, 30 %). Quitando 2 vueltas de lo oscuro
+# pegado al borde se queda en un 35 %; con 3 ya adelgazaban las piernas y las botas
+PELAR = 2
+OSCURO = 60   # (lo que se toma por contorno: el canal más claro, por debajo de esto)
+PIES160 = (80, 158 - PELAR)   # los pies en las rotaciones de 160 ya peladas (la fila de debajo de las botas, en medio)
 ALTO = 46             # lo que mide en el juego, con su borde: lo de Johnny y el militar
-# lo que se reduce: que la figura quieta de frente (con su borde de 1 píxel arriba y abajo) mida ALTO
-quieto = Image.open(f"{DE}/rotaciones/south.png").convert("RGBA")
-caja = quieto.getbbox()
-K = (ALTO - 2) / (caja[3] - caja[1])
 BORDE = "#050202"   # el del contorno de Johnny
 
 
+def pelar(im):
+    """Quita PELAR vueltas de píxeles oscuros pegados a lo transparente (el contorno que pinta PixelLab)"""
+    im = im.copy()
+    a = im.load()
+    W, H = im.size
+    for _ in range(PELAR):
+        quitar = [(x, y) for y in range(H) for x in range(W) if a[x, y][3] and max(a[x, y][:3]) < OSCURO and any(
+            not (0 <= x + i < W and 0 <= y + j < H) or a[x + i, y + j][3] == 0 for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+        for q in quitar:
+            a[q] = (0, 0, 0, 0)
+    return im
+
+
+# lo que se reduce: que la figura quieta de frente (con su borde de 1 píxel arriba y abajo) mida ALTO
+caja = pelar(Image.open(f"{DE}/rotaciones/south.png").convert("RGBA")).getbbox()
+K = (ALTO - 2) / (caja[3] - caja[1])
+
+
 def reducir(f, pies, lienzo, pies_lienzo):
-    return reducida(f, pies, {"casilla": lienzo, "pies": list(pies_lienzo), "borde": BORDE, "k": K})
+    return reducida(pelar(f), pies, {"casilla": lienzo, "pies": list(pies_lienzo), "borde": BORDE, "k": K})
 
 
 def frames(anim, d):
@@ -47,7 +67,7 @@ def frames(anim, d):
 
 def donde_quieto(f0, rot):
     """Dónde quedan los pies del dibujo quieto en el lienzo de la animación (su fotograma 0 es el quieto)"""
-    a, b = f0.getbbox(), rot.getbbox()
+    a, b = pelar(f0).getbbox(), pelar(rot).getbbox()
     return PIES160[0] + a[0] - b[0], PIES160[1] + a[3] - b[3]
 
 
@@ -83,8 +103,8 @@ for d in VISTAS:
 for d in VISTAS:
     fs = frames("andar", d)
     assert len(fs) == 8, f"el andar de {d} tiene {len(fs)} fotogramas, no 8"
-    b0 = fs[0].getbbox()
-    pies = ((b0[0] + b0[2]) / 2, max(f.getbbox()[3] for f in fs))
+    b0 = pelar(fs[0]).getbbox()
+    pies = ((b0[0] + b0[2]) / 2, max(pelar(f).getbbox()[3] for f in fs))
     for n, f in enumerate(fs):
         guardar("walk", d, n, reducir(f, pies, 48, (24, 46)))
     print(f"andar  {d:11s} 8 fotogramas")
