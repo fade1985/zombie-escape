@@ -52,3 +52,7 @@ animaciones/cojear/ (8 fotogramas, como el andar).
  {"frame": 7, "pelvis": [-0.006, 0.0, -0.012], "hips": 3, "lean": [4, 0], "head": [0, 8], "right_foot": [0.0, -0.04, 0.035], "left_foot": [0.0, 0.03, 0.0], "left_hand": [-0.075, 0.045, -0.055], "right_hand": [0.1, 0.03, 0.0]},
  {"frame": 8, "pelvis": [0.0, 0.0, 0.0], "lean": [2, 2], "head": [0, 5], "right_foot": [0.0, 0.0, 0.03], "left_foot": [0.0, -0.01, 0.0], "left_hand": [-0.08, 0.03, -0.045], "right_hand": [0.103, -0.01, -0.02]}]
 (La mano en el muslo se queda un poco corta: PixelLab la deja a lo que llega el brazo y se inclina algo más.)
+
+(1 dic, lo vio el dueño: «is struck» hizo que PixelLab pintara un estallido naranja de golpe, como de cómic, a su lado en el
+fotograma 1 y rayitas en el 2. Se borró a mano: el 1 es ahora el quieto (copia del frame_000) y al 2 se le quitaron los
+píxeles sueltos. En la próxima caída, no decir «struck»: «suddenly gives way» o parecido.)
