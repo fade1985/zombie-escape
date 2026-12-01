@@ -1015,7 +1015,8 @@ const SALAS := {
 		# todo en cada trozo de pared (entre las puertas de la trastienda y de la cámara, con las hornacinas colgadas entre ellas:
 		# mapa.PANELES_TIENDA); en medio, el mostrador desde el cliente, y dos filas de tres vitrinas bajas a cada lado del paso de la
 		# entrada (30 nov, el dueño: sin las dos de en medio, las más cerca del mostrador y de la salida, y 1 dic: más separadas entre ellas, a
-		# 1,75 casillas de lado y 2 entre filas, y cada una distinta, joyavitrinabaja1 a 12). Volteada, las altas en la
+		# 1,75 casillas de lado y 2 entre filas, y cada una distinta, joyavitrinabaja1 a 12; en la
+		# inversa, un poco más abajo, despegadas de las altas). Volteada, las altas en la
 		# pared de la entrada (con las hornacinas y los cuadros), las filas más arriba y el mostrador,
 		# desde el dependiente, abajo, entre las puertas
 		"colocados": {
@@ -1032,10 +1033,10 @@ const SALAS := {
 			"arriba": [
 				["joyavitrinaalta", 2.343], ["joyavitrinacollares", 8.407], ["joyatorre", 13.969], ["joyavitrinaalta", 19.657],
 				["joyavitrinaalta", 26.343], ["joyatorre", 32.032], ["joyavitrinacollares", 37.593], ["joyavitrinaalta", 43.657],
-				["joyavitrinabaja1", 4.0, "libre", 3.25], ["joyavitrinabaja5", 8.75, "libre", 3.25], ["joyavitrinabaja9", 13.5, "libre", 3.25],
-				["joyavitrinabaja3", 32.5, "libre", 3.25], ["joyavitrinabaja11", 37.25, "libre", 3.25], ["joyavitrinabaja7", 42.0, "libre", 3.25],
-				["joyavitrinabaja6", 4.0, "libre", 6.75], ["joyavitrinabaja10", 8.75, "libre", 6.75], ["joyavitrinabaja2", 13.5, "libre", 6.75],
-				["joyavitrinabaja8", 32.5, "libre", 6.75], ["joyavitrinabaja4", 37.25, "libre", 6.75], ["joyavitrinabaja12", 42.0, "libre", 6.75],
+				["joyavitrinabaja1", 4.0, "libre", 4.0], ["joyavitrinabaja5", 8.75, "libre", 4.0], ["joyavitrinabaja9", 13.5, "libre", 4.0],
+				["joyavitrinabaja3", 32.5, "libre", 4.0], ["joyavitrinabaja11", 37.25, "libre", 4.0], ["joyavitrinabaja7", 42.0, "libre", 4.0],
+				["joyavitrinabaja6", 4.0, "libre", 7.5], ["joyavitrinabaja10", 8.75, "libre", 7.5], ["joyavitrinabaja2", 13.5, "libre", 7.5],
+				["joyavitrinabaja8", 32.5, "libre", 7.5], ["joyavitrinabaja4", 37.25, "libre", 7.5], ["joyavitrinabaja12", 42.0, "libre", 7.5],
 				["joyamostradordentro", 23.0, "libre", 8.5],
 			],
 		},
