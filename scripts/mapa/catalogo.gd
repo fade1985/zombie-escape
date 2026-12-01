@@ -351,6 +351,19 @@ const MUEBLES := {
 	"joyabloque5": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-5-gpt", "escala": 1.0},
 	"joyabloque6": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-6-gpt", "escala": 1.0},
 	"joyabloque7": {"len": 128, "dep": 40, "paredes": "", "archivo": "centro/joyeria-bloque-cajas-7-gpt", "escala": 1.0},
+	# (1 dic, el dueño) los de la trastienda (el almacén de la joyería), como los del de la electrónica: las estanterías con joyas,
+	# los palés y los montones de cajas, iguales pero distintos, y la carretilla con la caja fuerte
+	"joyabalda1": {"len": 88, "dep": 36, "paredes": "", "archivo": "centro/joyeria-estanteria-almacen-1-gpt", "escala": 1.0},
+	"joyabalda2": {"len": 88, "dep": 36, "paredes": "", "archivo": "centro/joyeria-estanteria-almacen-2-gpt", "escala": 1.0},
+	"joyabalda3": {"len": 88, "dep": 36, "paredes": "", "archivo": "centro/joyeria-estanteria-almacen-3-gpt", "escala": 1.0},
+	"joyabalda4": {"len": 88, "dep": 36, "paredes": "", "archivo": "centro/joyeria-estanteria-almacen-4-gpt", "escala": 1.0},
+	"joyapalet1": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-almacen-1-gpt", "escala": 1.0},
+	"joyapalet2": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-almacen-2-gpt", "escala": 1.0},
+	"joyapalet3": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-almacen-3-gpt", "escala": 1.0},
+	"joyacajas1": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-cajas-almacen-1-gpt", "escala": 1.0},
+	"joyacajas2": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-cajas-almacen-2-gpt", "escala": 1.0},
+	"joyacajas3": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-cajas-almacen-3-gpt", "escala": 1.0},
+	"joyacarretilla": {"len": 40, "dep": 28, "paredes": "", "archivo": "centro/joyeria-carretilla-almacen-gpt", "escala": 1.0},
 	"joyacaja": {"len": 44, "dep": 16, "paredes": "", "archivo": "centro/joyeria-caja-suelo-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
@@ -1076,7 +1089,16 @@ const SALAS := {
 	},
 	# la trastienda y la cámara acorazada (el centro libre, para la vitrina del premio: joyeria.gd), vacías mientras se
 	# rehacen (29 nov, el dueño), y el aseo de empleados (M81) de la joyería fija (M77)
-	"trastienda-joyeria": {"colocados": {"abajo": [], "arriba": []}},
+	# (1 dic, el dueño) la trastienda, colocada como el almacén de la electrónica (almacen-electronica) pero con los suyos, de GPT: las
+	# estanterías con joyas (joyabalda), los palés (joyapalet) y los montones de cajas (joyacajas), mezclados en los sitios de las cajas, y
+	# la carretilla con la caja fuerte (joyacarretilla)
+	"trastienda-joyeria": {"colocados": {
+		"abajo": [["joyabalda1", 1.9], ["joyabalda2", 5.2], ["joyabalda4", 8.5], ["joyabalda3", 11.8], ["joyabalda1", 15.1],
+			["joyapalet1", 2.0, "libre", 7.4], ["joyacajas1", 5.0, "libre", 7.4], ["joyapalet2", 11.33, "libre", 7.4], ["joyacajas3", 14.67, "libre", 7.4],
+			["joyacarretilla", 15.8, "libre", 4.0]],
+		"arriba": [["joyabalda3", 1.88], ["joyabalda1", 5.12], ["joyabalda4", 11.21], ["joyabalda2", 14.79],
+			["joyacajas2", 2.17, "abajo"], ["joyapalet3", 5.33, "abajo"], ["joyacajas1", 8.5, "abajo"], ["joyapalet1", 11.67, "abajo"], ["joyacajas3", 14.83, "abajo"],
+			["joyacarretilla", 15.8, "libre", 6.0]]}},
 	# (30 nov, el dueño) la cámara, con sus muebles de GPT: las estanterías de lingotes contra la pared de arriba (sin tapar el centro ni la
 	# puerta, en la inversa), los bloques de cajas de seguridad a los lados, los palés abajo en las esquinas y dos cajas arrancadas por
 	# el suelo; el centro, libre para la vitrina del premio (joyeria.gd). Igual en las dos versiones
