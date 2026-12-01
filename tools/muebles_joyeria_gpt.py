@@ -8,6 +8,7 @@
 #                                sitio: vitrina-baja-1 a 12 -> joyavitrinabaja1 a 12)
 #   mostrador, mostrador-dentro -> joyamostrador, joyamostradordentro: el mostrador con la caja, desde el cliente y desde el dependiente
 #   hornacina, cuadro         -> joyahornacina, joyacuadro: no son muebles, van colgados en la pared (mapa.gd, PANELES_TIENDA)
+#   cuadro-2                  -> joyacuadro2: el otro cuadro (1 dic, la mano con el anillo), para que los dos de la inversa sean distintos
 #   alfombra                  -> joyaalfombra: la alfombra persa, en el suelo
 # Y los de la cámara acorazada (30 nov, el dueño; de GPT, desde fotos suyas de cámaras de bancos):
 #   estanteria-lingotes, estanteria-lingotes-vacia -> joyalingotes, joyalingotesvacia: la estantería de lingotes, medio saqueada y casi vacía
@@ -23,7 +24,7 @@ from PIL import Image
 # proporción. Las sillas de las mesas, del mismo tamaño en las tres (unas 44 unidades de ancho), y la rota, a la misma escala que la entera
 MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavitrinacollares", 72), ("torre-relojes", "joyatorre", 44),
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
-           ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("alfombra", "joyaalfombra", 176),
+           ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("cuadro-2", "joyacuadro2", 40), ("alfombra", "joyaalfombra", 176),
            ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
            ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)]
 CON_HUECOS = set()

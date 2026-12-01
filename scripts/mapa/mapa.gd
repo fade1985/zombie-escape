@@ -919,8 +919,8 @@ const PANELES_TIENDA := {"camara-supermercado": {
 	"abajo": [["mueble-joyahornacina", 21.156, "alto"], ["mueble-joyahornacina", 26.0, "alto"], ["mueble-joyahornacina", 30.844, "alto"],
 		["mueble-joyacuadro", 41.5, "alto"]],
 	# (1 dic, el dueño) en la inversa, solo un cuadro a cada lado de la puerta, en medio de las vitrinas altas, 8 píxeles más abajo
-	# (no tan pegados al techo)
-	"arriba": [["mueble-joyacuadro", 11.0, "alto", 8], ["mueble-joyacuadro", 35.0, "alto", 8]],
+	# (no tan pegados al techo), y distintos: a la izquierda la mujer con el collar y a la derecha la mano con el anillo
+	"arriba": [["mueble-joyacuadro", 11.0, "alto", 8], ["mueble-joyacuadro2", 35.0, "alto", 8]],
 }, "ferreteria": {
 	"abajo": [["panel-destornilladores", 2.6875], ["panel-taladros", 7.5], ["panel-serruchos", 12.3125],
 		["panel-martillos", 20.4375], ["panel-alicates", 26.0], ["panel-cinta", 31.5625],
