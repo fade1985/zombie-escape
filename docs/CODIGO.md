@@ -1391,7 +1391,8 @@ en una línea.
   rebotica de la farmacia; `joyeria.gd` no cambia: todo va por la sala y su puerta); abajo, la sala de venta (46 × 13). El plano de antes
   (34 × 30) está en git. El aseo, como el de la ropa y la farmacia (suelo, pared, muebles, puerta metálica, sin toalla ni balda; `"destrozada"`
   ["bano"]). La sala de venta, la trastienda y la cámara, de momento con los muebles de antes repartidos por el sitio nuevo, hasta que
-  lleguen sus suelos, paredes y muebles de GPT. La prueba `--tiendas-fijas --tipo joyeria` pone la joyería en la planta que mira (antes
+  lleguen sus suelos, paredes y muebles de GPT (la trastienda, no: el 1 dic el dueño decidió dejarle el suelo y la pared de siempre,
+  `"trastienda"` en `ESTILO`, y solo se le hicieron los muebles). La prueba `--tiendas-fijas --tipo joyeria` pone la joyería en la planta que mira (antes
   no encontraba la normal). Prueba: `--tiendas-fijas --tipo joyeria` y `--joyeria` (la cámara).
   La salida, con su puerta doble de acero de la fachada: en la normal, vista desde arriba (`puerta-abajo-joyeria.png`, de
   `tools/puerta_abajo_joyeria.py` y `joyeria-arriba` de GPT; `puerta.gd` `ABAJO_JOYERIA`), y en la inversa, de frente (`JOYERIA`, con
