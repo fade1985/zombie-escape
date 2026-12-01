@@ -1399,7 +1399,9 @@ en una línea.
   96 × 96, una casilla cada una) y pared blanca con rodapié de aluminio, destrozados, tres de cada (`py tools/suelos_joyeria_gpt.py`,
   `venta-joyeria-*`; `MEZCLA_TIENDA` "tienda-joyeria", 4 a 1 y 3 a 1), y `"despejadas"` mientras se rehace. Sus muebles de GPT
   (`py tools/muebles_joyeria_gpt.py`, `joyeria-<nombre>-gpt.webp`): las vitrinas altas (`joyavitrinaalta`, `joyavitrinacollares`, `joyatorre`)
-  contra la pared de arriba con el mismo hueco entre todo en cada trozo, la baja en isla (`joyavitrinabaja`, dos filas de tres a cada lado
+  contra la pared de arriba con el mismo hueco entre todo en cada trozo (desde el 1 dic, iguales pero distintas, para
+  que no se repitan en la misma pared: `joyavitrinaalta2` a `6`, `joyavitrinacollares2` y `3`, `joyatorre2` a `4`, al tamaño justo de la
+  primera de su tipo, `MISMO_TAMANO` en `muebles_joyeria_gpt.py`), la baja en isla (`joyavitrinabaja`, dos filas de tres a cada lado
   del paso de la entrada, sin las de en medio y con casilla y tres cuartos entre ellas y dos entre las filas; desde el 1 dic, doce iguales
   pero distintas, `joyavitrinabaja1` a `12`, de `joyeria-vitrina-baja-<n>-gpt.webp`, una para cada sitio), el mostrador (`joyamostrador`, en medio, y `joyamostradordentro`, desde el dependiente, en la inversa, abajo entre
   las puertas) y, colgadas entre las vitrinas, las hornacinas iluminadas y los cuadros (`PANELES_TIENDA` "joyeria"). En la inversa (1 dic), en la pared de la entrada, a cada lado de la

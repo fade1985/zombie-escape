@@ -8,6 +8,8 @@
 #                                sitio: vitrina-baja-1 a 12 -> joyavitrinabaja1 a 12)
 #   mostrador, mostrador-dentro -> joyamostrador, joyamostradordentro: el mostrador con la caja, desde el cliente y desde el dependiente
 #   hornacina, cuadro         -> joyahornacina, joyacuadro: no son muebles, van colgados en la pared (mapa.gd, PANELES_TIENDA)
+#   vitrina-alta-2 a 6, vitrina-collares-2 y 3, torre-relojes-2 a 4 -> joyavitrinaalta2..., joyavitrinacollares2..., joyatorre2...:
+#                                (1 dic) las altas, iguales pero distintas, para que no se repitan en la misma pared
 #   cuadro-2                  -> joyacuadro2: el otro cuadro (1 dic, la mano con el anillo), para que los dos de la inversa sean distintos
 #   alfombra                  -> joyaalfombra: la alfombra persa, en el suelo
 # Y los de la cámara acorazada (30 nov, el dueño; de GPT, desde fotos suyas de cámaras de bancos):
@@ -26,11 +28,15 @@ MUEBLES = [("vitrina-alta", "joyavitrinaalta", 72), ("vitrina-collares", "joyavi
            ("vitrina-baja", "joyavitrinabaja", 96), ("mostrador", "joyamostrador", 192), ("mostrador-dentro", "joyamostradordentro", 192),
            ("hornacina", "joyahornacina", 44), ("cuadro", "joyacuadro", 40), ("cuadro-2", "joyacuadro2", 40), ("alfombra", "joyaalfombra", 176),
            ("estanteria-lingotes", "joyalingotes", 96), ("estanteria-lingotes-vacia", "joyalingotesvacia", 96),
-           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)]
+           ("pale-lingotes", "joyapale", 60), ("bloque-cajas", "joyabloque", 128), ("caja-suelo", "joyacaja", 44)] +           [(f"vitrina-baja-{n}", f"joyavitrinabaja{n}", 96) for n in range(1, 13)] +           [(f"vitrina-alta-{n}", f"joyavitrinaalta{n}", 72) for n in range(2, 7)] +           [(f"vitrina-collares-{n}", f"joyavitrinacollares{n}", 72) for n in range(2, 4)] +           [(f"torre-relojes-{n}", f"joyatorre{n}", 44) for n in range(2, 5)]
 CON_HUECOS = set()
 HUECO_MIN = 1000
 # lo más altos que pueden ser (contra la pared de arriba: lo que pase de 136 se sale por encima de la pared)
 ALTO_MAX = {"joyavitrinaalta": 136, "joyavitrinacollares": 136, "joyatorre": 136, "joyalingotes": 136, "joyalingotesvacia": 136}
+ALTO_MAX.update({f"joyavitrinaalta{n}": 136 for n in range(2, 7)} | {f"joyavitrinacollares{n}": 136 for n in range(2, 4)} |
+                {f"joyatorre{n}": 136 for n in range(2, 5)})
+# las altas distintas (1 dic), al tamaño justo de la primera de su tipo (mueble-joyavitrinaalta.png, 68 x 136, y mueble-joyatorre.png, 44 x 128)
+MISMO_TAMANO = {f"joyavitrinaalta{n}": (68, 136) for n in range(2, 7)} | {f"joyavitrinacollares{n}": (68, 136) for n in range(2, 4)} |                {f"joyatorre{n}": (44, 128) for n in range(2, 5)}
 # el fondo: lo que se llega desde el borde más oscuro que esto (la hornacina lleva un halo de luz alrededor, que se quita)
 FONDO = {"joyahornacina": 70}
 # lo grande que es cada píxel del dibujo (como los muebles de la tienda de ropa: 2, el mismo detalle que el resto del juego)
@@ -92,6 +98,8 @@ for origen, tipo, largo in MUEBLES:
     alto = round(largo * im.height / im.width)
     if tipo in ALTO_MAX and alto > ALTO_MAX[tipo]:   # más alto de la cuenta: se estrecha para que quepa
         largo, alto = round(largo * ALTO_MAX[tipo] / alto), ALTO_MAX[tipo]
+    if tipo in MISMO_TAMANO:   # las altas distintas, del mismo tamaño que la primera de su tipo (para que no se vean más bajas)
+        largo, alto = MISMO_TAMANO[tipo]
     # se reduce a la mitad mezclando colores y se vuelve a doblar sin mezclar: cada píxel, un cuadrado de PIXEL x PIXEL
     peq = (max(1, round(largo / PIXEL)), max(1, round(alto / PIXEL)))
     s = im.convert("RGBa").resize(peq, Image.LANCZOS).convert("RGBA")

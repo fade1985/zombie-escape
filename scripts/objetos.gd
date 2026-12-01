@@ -92,6 +92,8 @@ const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	"cocinanevera", "cocinahorno", "cocinaestanteria", "cocinaisla",
 	# (29 nov) y el mostrador y las vitrinas altas de la joyería
 	"joyamostrador", "joyamostradordentro", "joyavitrinaalta", "joyavitrinacollares", "joyatorre",
+	"joyavitrinaalta2", "joyavitrinaalta3", "joyavitrinaalta4", "joyavitrinaalta5", "joyavitrinaalta6",   # (1 dic, las distintas)
+	"joyavitrinacollares2", "joyavitrinacollares3", "joyatorre2", "joyatorre3", "joyatorre4",
 	# (30 nov) y las estanterías de lingotes y los bloques de cajas de su cámara acorazada
 	"joyalingotes", "joyalingotesvacia", "joyabloque"]
 const PIEZA_MUEBLE := 0.35   # probabilidad de que un mueble tenga un material
