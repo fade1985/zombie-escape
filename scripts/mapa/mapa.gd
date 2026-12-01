@@ -79,7 +79,7 @@ const ESTILO_TIENDA := {
 	# como un almacén y la cámara acorazada con suelo de chapa de acero
 	# (29 nov, el dueño) rehecha: porcelánico blanco y pared blanca con rodapié de aluminio, de GPT (tools/suelos_joyeria_gpt.py)
 	"tienda-joyeria": [["venta-joyeria-d1"], "venta-joyeria-d1", "venta"],
-	# (30 nov, el dueño) y la cámara acorazada: losas de hormigón pulido y un muro de cajas de seguridad de acero, de GPT
+	# (30 nov, el dueño) y la cámara acorazada: losas de hormigón pulido gris claro y bloques grandes de hormigón gris oscuro (1 dic), de GPT
 	"acorazada-joyeria": [["acorazada-joyeria-d1"], "acorazada-joyeria-d1", "almacen"],
 	# la Cocina central del cocinero ("jefe-<apt.tipo>", 24 nov, el dueño): suelo de rejillas de acero, para que el fuego de
 	# los fogones en damero salga de debajo; cada panel es un cuadro del damero (tools/suelo_rejilla.py)

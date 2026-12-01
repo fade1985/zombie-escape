@@ -4,7 +4,8 @@
 # (tools/suelos_supermercado_gpt.py, de donde sale esta):
 #   assets/sources/suelos/<sala>-joyeria-suelo-destrozado<N>-gpt.webp → assets/sprites/suelo-<sala>-joyeria-d<N>.png (96 × 96 o 128 × 128)
 #   assets/sources/suelos/<sala>-joyeria-pared-destrozada<N>-gpt.webp → assets/sprites/pared-<sala>-joyeria-d<N>.png (48 × 48)
-# con <sala> venta o acorazada (la cámara: losas de hormigón pulido y, en la pared, un muro de cajas de seguridad de acero).
+# con <sala> venta o acorazada (la cámara, 1 dic: losas de hormigón pulido gris claro y, en la pared, bloques grandes de hormigón gris
+# oscuro a soga, 8 filas de 4, como la foto de cámara del dueño).
 # El suelo: GPT lo dio en 6 × 6 baldosas, y cada una queda de 16 píxeles (una casilla, como las del súper; cada baldosa por dentro y
 # las juntas aparte). La pared, entera a 48 × 48. A los tres de cada uno se les iguala la mancha de luz de fondo, para que al mezclarse
 # no se vean los cuadros.
@@ -76,7 +77,7 @@ def suelo(origen):
 
 
 # cada sala: (baldosas por lado en la imagen de GPT, píxeles de cada una en el suelo). La de venta, 6 × 6 de una casilla (96 × 96);
-# la cámara acorazada (30 nov, el dueño: losas de hormigón pulido beis), 4 × 4 losas de dos casillas (128 × 128)
+# la cámara acorazada (1 dic, el dueño: losas de hormigón pulido gris claro), 4 × 4 losas de dos casillas (128 × 128)
 SALAS = {'venta': (6, 16), 'acorazada': (4, 32)}
 
 for sala, (BALDOSAS, LADO) in SALAS.items():

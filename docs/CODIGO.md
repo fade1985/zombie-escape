@@ -1408,8 +1408,8 @@ en una línea.
   puerta: torre, vitrina alta, cuadro, vitrina alta y torre, con el mismo hueco entre todo, la pared y la puerta. Se abren el mostrador y
   las altas (`MUEBLES_CON_PIEZA`). La alfombra persa (`mueble-joyaalfombra.png`, a la mitad: `mapa.gd` `ALFOMBRA_JOYERIA`, en `dibujar_fondo`) va en el suelo en
   medio, delante del mostrador por el lado de los clientes (debajo en la normal, encima en la inversa: `apt.lado`).
-  La cámara acorazada (30 nov, de fotos de cámaras de bancos del dueño): suelo de losas de hormigón pulido beis (4 × 4 losas de dos casillas,
-  128 × 128) y, de pared, un muro de cajas de seguridad de acero con su placa de latón, destrozados, tres de cada (la misma
+  La cámara acorazada (30 nov, de fotos de cámaras de bancos del dueño): suelo de losas de hormigón pulido gris claro (4 × 4 losas de dos casillas,
+  128 × 128) y, de pared, bloques grandes de hormigón gris oscuro a soga (8 filas de 4; 1 dic, de otra foto suya), destrozados, tres de cada (la misma
   herramienta, `acorazada-joyeria-*`; `MEZCLA_TIENDA` "acorazada-joyeria"), y `"despejadas"` mientras se rehace. Sus muebles, de GPT
   con `muebles_joyeria_gpt.py`: las estanterías de lingotes (`joyalingotes`, medio saqueada, y `joyalingotesvacia`) contra la pared de
   arriba, de dos en dos a cada lado (en la inversa, donde la puerta da a esa pared, solo las de las puntas), los bloques de cajas de seguridad en isla (`joyabloque`) a los
