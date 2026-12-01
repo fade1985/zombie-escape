@@ -305,8 +305,11 @@ for d in (['south', 'north'] if os.path.isdir(f'{SRC}/forzar') else []):
     fs = load('forzar', d)
     assert len(fs) == 9, f'forzar de {d} debería tener 9 fotogramas'
     ox, oy = offset(fs, d, 'forzar')
-    forzar[d] = [placed(fs[n], ox, oy, d, n, 'forzar') for n in range(2, 9)]   # el bucle: del 2 al 8
-    print(f'forzar {d:11s} 7 fotogramas')
+    # el bucle: del 2 al 8 (o desde el que diga "forzar_desde" {dirección: n}: el técnico de PixelLab tarda más en
+    # arrodillarse, y con el 2 el bucle empezaba medio de pie y daba un salto)
+    desde = cfg.get('forzar_desde', {}).get(d, 2)
+    forzar[d] = [placed(fs[n], ox, oy, d, n, 'forzar') for n in range(desde, 9)]
+    print(f'forzar {d:11s} {9 - desde} fotogramas')
 
 # ═════════════ Hoja y JSON ═════════════
 blocks = [(n, b) for n, b in [('idle', idle), ('walk', walk), ('attack', attack), ('fall', fall), ('forzar', forzar)] if b]

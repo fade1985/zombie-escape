@@ -1,0 +1,111 @@
+"""Un superviviente dibujado a 160 en PixelLab (el técnico, 1 dic), reducido al alto de Johnny y dejado en las carpetas
+que lee tools/superviviente.py (como hace medica_gpt_montar.py con los de GPT).
+
+Lee assets/sources/superviviente-<id>-gpt/animaciones/ (lo bajado de PixelLab: rotaciones/<dirección>.png de 160 × 160
+con los pies en la fila 158, y andar/, descarga/, caida/ y cable/ con sus frame_NNN.png) y escribe
+assets/sources/superviviente-<id>160-48/:
+  rotations/   las 8 posturas quietas de 48 × 48 con los pies en la fila 46 (las tres del oeste, en espejo)
+  walk/        andar, 8 fotogramas de 48 × 48 (superviviente.py los pone a la altura de los pies)
+  accion/      la descarga, 9 fotogramas (el 0, el quieto) en lienzos de 96
+  caido/       la caída (solo south), igual
+  forzar/      arreglar el cable (south y north), igual: el 0, el quieto; el 1, agacharse; del 2 al 8, el bucle
+Todo se reduce con la MISMA escala y con la rejilla puesta en el mismo sitio respecto al cuerpo que el dibujo quieto
+(cada animación se coloca a 160 midiendo dónde quedó su fotograma 0, que es el quieto), para que no cambie de tamaño
+ni tiemble al pasar de uno a otro. Se reduce mezclando colores, como los muebles, con el borde de Johnny
+(tools/reducir.py). El fotograma 0 de cada animación es el dibujo quieto ya reducido, tal cual.
+
+Uso: py tools/superviviente_160_montar.py tecnico
+     py tools/superviviente.py tecnico160
+     py tools/hacer_frames.py assets/sprites/superviviente-tecnico160
+"""
+import json, os, shutil, sys
+from PIL import Image, ImageOps
+from reducir import reducida
+
+QUIEN = sys.argv[1] if len(sys.argv) > 1 else "tecnico"
+DE = f"assets/sources/superviviente-{QUIEN}-gpt/animaciones"
+A = f"assets/sources/superviviente-{QUIEN}160-48"
+VISTAS = ["south", "south-east", "east", "north-east", "north"]
+ESPEJO = {"south-west": "south-east", "west": "east", "north-west": "north-east"}
+PIES160 = (80, 158)   # los pies en las rotaciones de 160 (la fila de debajo de las botas, en medio)
+ALTO = 46             # lo que mide en el juego, con su borde: lo de Johnny y el militar
+# lo que se reduce: que la figura quieta de frente (con su borde de 1 píxel arriba y abajo) mida ALTO
+quieto = Image.open(f"{DE}/rotaciones/south.png").convert("RGBA")
+caja = quieto.getbbox()
+K = (ALTO - 2) / (caja[3] - caja[1])
+BORDE = "#050202"   # el del contorno de Johnny
+
+
+def reducir(f, pies, lienzo, pies_lienzo):
+    return reducida(f, pies, {"casilla": lienzo, "pies": list(pies_lienzo), "borde": BORDE, "k": K})
+
+
+def frames(anim, d):
+    carpeta = f"{DE}/{anim}/{d}"
+    return [Image.open(f"{carpeta}/{n}").convert("RGBA") for n in sorted(os.listdir(carpeta))]
+
+
+def donde_quieto(f0, rot):
+    """Dónde quedan los pies del dibujo quieto en el lienzo de la animación (su fotograma 0 es el quieto)"""
+    a, b = f0.getbbox(), rot.getbbox()
+    return PIES160[0] + a[0] - b[0], PIES160[1] + a[3] - b[3]
+
+
+shutil.rmtree(A, ignore_errors=True)
+for c in ("rotations", "walk", "accion", "caido", "forzar"):
+    os.makedirs(f"{A}/{c}")
+
+rot160, rot48 = {}, {}
+for d in VISTAS:
+    rot160[d] = Image.open(f"{DE}/rotaciones/{d}.png").convert("RGBA")
+    # los pies en (24, 47) del de 48: con el borde de debajo, la última fila con algo es la 46 (superviviente.py)
+    rot48[d] = reducir(rot160[d], PIES160, 48, (24, 46))
+    print(f"quieto {d:11s} caja {rot48[d].getbbox()}")
+
+
+def guardar(carpeta, d, n, im):
+    im.save(f"{A}/{carpeta}/{d}-{n}.png")
+    if d in ESPEJO.values():
+        for oeste, este in ESPEJO.items():
+            if este == d:
+                ImageOps.mirror(im).save(f"{A}/{carpeta}/{oeste}-{n}.png")
+
+
+for d in VISTAS:
+    guardar("rotations", d, "x", rot48[d])
+    os.replace(f"{A}/rotations/{d}-x.png", f"{A}/rotations/{d}.png")
+    for oeste, este in ESPEJO.items():
+        if este == d:
+            os.replace(f"{A}/rotations/{oeste}-x.png", f"{A}/rotations/{oeste}.png")
+
+# andar (modo esqueleto: no empieza en el quieto): pies abajo y centrado por el primer fotograma, superviviente.py lo
+# vuelve a colocar a la altura de los pies del quieto
+for d in VISTAS:
+    fs = frames("andar", d)
+    assert len(fs) == 8, f"el andar de {d} tiene {len(fs)} fotogramas, no 8"
+    b0 = fs[0].getbbox()
+    pies = ((b0[0] + b0[2]) / 2, max(f.getbbox()[3] for f in fs))
+    for n, f in enumerate(fs):
+        guardar("walk", d, n, reducir(f, pies, 48, (24, 46)))
+    print(f"andar  {d:11s} 8 fotogramas")
+
+# las de 9 fotogramas (el 0, el quieto): en un lienzo de 96 con el quieto en (24, 32), como las de superviviente.py
+for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido", ["south"]), ("cable", "forzar", ["south", "north"])):
+    for d in vistas:
+        if not os.path.isdir(f"{DE}/{anim}/{d}"):
+            print(f"(falta {anim}/{d})")
+            continue
+        fs = frames(anim, d)
+        assert len(fs) == 9, f"{anim}/{d} tiene {len(fs)} fotogramas, no 9"
+        pies = donde_quieto(fs[0], rot160[d])
+        cuadro = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
+        cuadro.paste(rot48[d], (24, 32))
+        guardar(carpeta, d, 0, cuadro)
+        for n in range(1, 9):
+            guardar(carpeta, d, n, reducir(fs[n], pies, 96, (48, 78)))
+        print(f"{anim:8s} {d:11s} 9 fotogramas, quieto en {pies} del lienzo {fs[0].size}")
+
+# la descarga: el chispazo, en el fotograma que diga el dueño al verla (de 1 a 8); si no, superviviente.py lo busca
+if os.path.exists(f"{DE}/superviviente.json"):
+    shutil.copy(f"{DE}/superviviente.json", f"{A}/superviviente.json")
+print("listo:", A, "· escala", round(K, 4))

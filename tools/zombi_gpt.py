@@ -50,6 +50,9 @@ ZOMBIS = {
     # el militar (superviviente de los Apartamentos, 10 nov): su referencia, capturas/referencia-militar.png, mide 1920 y
     # el fondo a 2, como el policía (el pelo y el casco oscuros)
     "militar": ("assets/sources/superviviente-militar-gpt", "assets/sources/superviviente-militar-gpt-48", 2, 96, False, (1.2, 1.12, 1.1)),
+    # el técnico (superviviente del centro comercial, 1 dic): su referencia de estilo, las 5 vistas del militar de GPT
+    # (capturas/referencia-estilo-militar.png, 2000 de ancho); el fondo a 2, por las botas y los guantes negros
+    "tecnico": ("assets/sources/superviviente-tecnico-gpt", "assets/sources/superviviente-tecnico-gpt-48", 2, 96, False, (1.2, 1.12, 1.1)),
     "lento": ("assets/sources/zombi-lento-gpt", "assets/sources/zombi-lento-gpt-48", 5, 96, True, (1.2, 1.12, 1.1)),
     # el jefe de seguridad (el guardia de la llave maestra del centro comercial, 17 nov): ropa gris marengo muy oscura,
     # que con 5 se queda entera; su referencia de estilo fue el personaje.webp del vecino (2000 de ancho)
@@ -379,6 +382,8 @@ if __name__ == "__main__":
         ESCALA_ANIM = TAMANO_ANIM.get(sys.argv[2], {})
         if sys.argv[2] in ("medica", "policia", "militar"):
             ANCHO_REFERENCIA = 1920
+        elif sys.argv[2] == "tecnico":
+            ANCHO_REFERENCIA = 2000
         del sys.argv[1:3]
     if sys.argv[1:] == ["rellenar"]:
         rellenar()

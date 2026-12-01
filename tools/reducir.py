@@ -24,7 +24,9 @@ def casilla(ficha):
 def reducida(f, pies_grande, ficha):
     """Un dibujo de la casilla grande (con los pies en "pies_grande"), reducido a la casilla de "ficha" con su borde."""
     ancho, alto = casilla(ficha)
-    k = ancho / f.width                            # lo que se reduce
+    # lo que se reduce (o, con "k", lo que diga la ficha: los supervivientes de 160, cuyas animaciones vienen en
+    # lienzos de otro tamaño y tienen que reducirse igual que el dibujo quieto)
+    k = ficha.get('k', ancho / f.width)
     px_, py_ = ficha['pies']
     # el trozo del dibujo grande que cae en la casilla nueva, con los pies en su sitio (puede empezar en medio píxel)
     x0, y0 = pies_grande[0] - px_ / k, pies_grande[1] - py_ / k

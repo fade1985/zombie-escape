@@ -59,7 +59,8 @@ const HOJAS := {
 			"n": Vector2(7, -35), "no": Vector2(-16, -36), "o": Vector2(-23, -34), "so": Vector2(-18, -34)}},
 	"ferretero": {"hoja": preload("res://assets/sprites/superviviente-ferretero.tres"), "fogonazo": 0.2},
 	"farmaceutica": {"hoja": preload("res://assets/sprites/superviviente-farmaceutica.tres")},
-	"tecnico": {"hoja": preload("res://assets/sprites/superviviente-tecnico.tres"), "fogonazo": 0.2},
+	# (el técnico, desde el 1 dic, el de PixelLab a 160 reducido: tools/superviviente_160_montar.py)
+	"tecnico": {"hoja": preload("res://assets/sprites/superviviente-tecnico160.tres"), "fogonazo": 0.2},
 	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador.tres"), "fogonazo": 0.2},
 	"limpiadora": {"hoja": preload("res://assets/sprites/superviviente-limpiadora.tres"), "fogonazo": 0.3},
 	"recepcionista": {"hoja": preload("res://assets/sprites/superviviente-recepcionista.tres"), "fogonazo": 0.4},

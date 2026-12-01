@@ -1,0 +1,58 @@
+TEXTOS PARA PIXELLAB: EL TÉCNICO (superviviente del centro comercial, 160 px, 1 dic)
+Personaje: «Técnico 160», id 72454cd6-1842-462d-9aea-9368d2275ab3.
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT, con py tools/superviviente_referencia.py tecnico 160).
+La de frente fue la referencia (south) y las otras cuatro, sus direcciones (direction_images): PixelLab solo dibujó las
+tres del oeste, que en el juego salen en espejo.
+Cinco direcciones: abajo (south), abajo-derecha (south-east), derecha (east), arriba-derecha (north-east) y arriba (north).
+En el juego se reduce hasta el alto de Johnny.
+
+
+==================== 1. EL PERSONAJE ====================
+
+create_character, modo v3, con la referencia (160 × 160) y las 4 direcciones de GPT · 4 generaciones
+Descripción:
+young male electronics repair technician, about 30, slim but fit, wavy messy chestnut-brown hair and a short brown beard, royal blue short-sleeve polo shirt with a small white logo on the chest and dark grease stains, blue lanyard around the neck with a white ID card on the chest, dark grey cargo work trousers with side pockets and dirt stains, black work boots, black work gloves, holding a small green handheld cable tester with a short coiled blue cable in his right hand, standing relaxed with arms at his sides
+
+
+==================== 2. ANDAR (8 fotogramas, las 5 direcciones) ====================
+
+Modo esqueleto (como la dependienta y el de las uñas): skeleton-v3, plantilla walking-8-frames,
+motion_adjustments {"stride": 1.15, "arm_swing": 0.6}, una sola llamada para las 5 · 3 por dirección (15)
+«andar esqueleto», grupo 7200d966-f11f-435b-94b6-744d4c3ac0da. Bajado a animaciones/andar/.
+
+
+==================== 3. DESCARGA (8 fotogramas, modo v3) · unas 6 por dirección ====================
+
+ABAJO
+electronics technician facing the viewer raises the small green handheld cable tester in his right hand and points it straight toward the viewer at arm's length, a small bright blue-white electric spark crackles at the tip of the tester for a moment, then he lowers his arm back to his relaxed standing pose; both feet stay planted in place without stepping, his head does not turn and he keeps facing the viewer the whole time
+
+ABAJO-DERECHA
+electronics technician seen in three-quarter view, facing down and to the right, raises the small green handheld cable tester in his right hand and points it down and to the right at arm's length, a small bright blue-white electric spark crackles at the tip of the tester for a moment, then he lowers his arm back to his relaxed standing pose; both feet stay planted in place without stepping, his head does not turn and he keeps facing down and to the right the whole time
+
+DERECHA
+electronics technician seen in side view, facing right, raises the small green handheld cable tester and points it straight to the right at arm's length, a small bright blue-white electric spark crackles at the tip of the tester for a moment, then he lowers his arm back to his relaxed standing pose; both feet stay planted in place without stepping, his head does not turn and he keeps facing right the whole time
+
+ARRIBA-DERECHA
+electronics technician seen from behind in three-quarter view, facing up and to the right, away from the viewer, raises the small green handheld cable tester in his right hand and points it up and to the right at arm's length, a small bright blue-white electric spark crackles at the tip of the tester for a moment, then he lowers his arm back to his relaxed standing pose; both feet stay planted in place without stepping, his face stays hidden and he keeps facing up and to the right the whole time
+
+ARRIBA
+electronics technician seen from behind, facing away from the viewer, raises the small green handheld cable tester in his right hand and points it straight ahead, away from the viewer, at arm's length, a small bright blue-white electric spark crackles at the tip of the tester for a moment, then he lowers his arm back to his relaxed standing pose; both feet stay planted in place without stepping, his face stays hidden and he keeps facing away from the viewer the whole time
+
+
+==================== 4. CAÍDA (solo abajo, 8 fotogramas, modo barato pixminimax) · 1 ====================
+
+Lo que es: a young electronics technician in a royal blue polo shirt, dark grey cargo trousers and black work gloves
+Pose de partida: standing upright facing the viewer, arms relaxed at his sides, holding a small green cable tester
+ABAJO
+electronics technician facing the viewer is struck and collapses: he staggers, clutches his side, drops to his knees, then falls over onto his side and ends lying still on the ground; he stays in place and does not walk
+
+
+==================== 5. ARREGLAR EL CABLE (abajo y arriba, 8 fotogramas, modo v3) · unas 6 por dirección ====================
+
+(En el juego, el bucle va del fotograma 2 al 8: el 1 es el de agacharse.)
+
+ABAJO
+electronics technician facing the viewer kneels down on one knee in the first frame, then stays kneeling and works with both gloved hands on a loose cable at floor level in front of him, twisting and joining the bare wires together with small, busy hand movements; his head is bowed toward his hands, he does not stand up, does not move from his spot and keeps facing the viewer the whole time; the last frame matches the second one so the work loops
+
+ARRIBA
+electronics technician seen from behind, facing away from the viewer, kneels down on one knee in the first frame, then stays kneeling and works with both gloved hands on a loose cable at floor level in front of him, twisting and joining the bare wires together with small, busy hand movements; his head is bowed toward his hands, his face stays hidden, he does not stand up, does not move from his spot and keeps facing away from the viewer the whole time; the last frame matches the second one so the work loops
