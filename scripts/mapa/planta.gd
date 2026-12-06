@@ -155,15 +155,22 @@ static func nombre_planta_es(num: int) -> String:
 	return "Planta baja" if num == 1 else "%dª planta" % (num - 1)   # no-tr (el dato: se traduce al enseñarlo)
 
 
-# Torre Velaria (el tercer edificio) cuenta sus plantas de otra manera: el ascensor solo para cada diez, así que son el
-# vestíbulo y las plantas 10, 20, 30 y 40 (la última, la del laboratorio, en lugar de la azotea). Ya traducido
+# Torre Velaria (el tercer edificio) cuenta sus plantas de otra manera: se recorre de ARRIBA ABAJO (6 dic, el dueño) y
+# el ascensor solo para cada diez, así que son las plantas 40, 30, 20 y 10 y, abajo del todo, el sótano con el
+# laboratorio del Sujeto 1. Por dentro cuentan como las de los otros edificios ("num" 1 = la primera que se juega, con
+# la sala de mantenimiento; PLANTAS = la del jefe final): solo cambia cómo se llaman. Ya traducido
 static func nombre_torre(num: int) -> String:
-	return Idioma.t("Vestíbulo") if num == 1 else Idioma.t("Planta %d") % ((num - 1) * 10)
+	return Idioma.t("Sótano") if num >= PLANTAS else Idioma.t("Planta %d") % numero_torre(num)
 
 
-# Lo mismo en español, tal como se guarda ("Vestíbulo", "Planta 10"...; nombre_de_sitio lo traduce)
+# Lo mismo en español, tal como se guarda ("Planta 40", "Sótano"...; nombre_de_sitio lo traduce)
 static func nombre_torre_es(num: int) -> String:
-	return "Vestíbulo" if num == 1 else "Planta %d" % ((num - 1) * 10)   # no-tr (el dato: se traduce al enseñarlo)
+	return "Sótano" if num >= PLANTAS else "Planta %d" % numero_torre(num)   # no-tr (el dato: se traduce al enseñarlo)
+
+
+# El número de la planta "num" de la torre: 40 la primera (justo debajo de la azotea), luego 30, 20 y 10
+static func numero_torre(num: int) -> int:
+	return (PLANTAS - num) * 10
 
 
 # El nombre de la planta de la partida (la que devuelve generar o azotea), ya traducido: la azotea o su número (en la
@@ -322,7 +329,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			planta.mantenimiento = planta.sitios.size()
 			planta.sitios.append(mantenimiento(pasillo.salidas.size()))
 			pasillo.salidas.append({"dir": h.dir, "en": h.en, "tipo": "puerta", "a": planta.mantenimiento, "vuelta": 0,
-				"cerrojo": "maestra" if ed.cerrojo == "maestra" else "", "aviso": "", "placa": "llave"})
+				"cerrojo": "maestra" if ed.cerrojo in ["maestra", "tarjeta"] else "", "aviso": "", "placa": "llave"})
 			continue
 		var jefe: bool = h == de_jefa
 		# la puerta del apartamento está en el lado que da al pasillo
@@ -395,7 +402,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			"a": 0, "vuelta": pasillo.salidas.size(), "cerrojo": "", "aviso": ""})
 		# (en el centro comercial, cerradas hasta coger la llave maestra del guardia: partida.gd)
 		var puerta := {"dir": h.dir, "en": h.en, "tipo": "puerta", "a": idx, "vuelta": 0,
-			"cerrojo": "maestra" if ed.cerrojo == "maestra" else "", "aviso": ""}
+			"cerrojo": "maestra" if ed.cerrojo in ["maestra", "tarjeta"] else "", "aviso": ""}
 		if tipo_tienda == "":
 			puerta.placa = h.letra   # los pisos, como en un edificio de verdad: su letra en una placa junto a la puerta
 		if tipo_tienda != "" and h.dir == "arriba" and not (jefe and not mini.is_empty()):
@@ -407,7 +414,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 				pasillo.escaparates.append({"x": h.en + lado_x * escaparate_a(tipo_tienda), "tienda": tipo_tienda})
 		if jefe:
 			puerta.cerrojo = "llave"   # la llave, la llave maestra o el código: se abren igual (ver partida.gd)
-			puerta.aviso = {"codigo": "Cerrada: hace falta el código de tres cifras"}.get(   # [traducir]
+			puerta.aviso = {"codigo": "Cerrada: hace falta el código de tres cifras", "tarjeta": "Cerrada: hace falta la tarjeta"}.get(   # [traducir]
 				ed.cerrojo, "Cerrada con llave")   # [traducir]
 		pasillo.salidas.append(puerta)
 
@@ -418,7 +425,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if edificio == "torre":
 		# (sin cartel desde el 6 dic, el dueño: la planta ya se lee en el HUD de abajo. "planta_torre" queda para que puerta.gd
 		# pinte el ascensor de acero del centro y no el del portal)
-		pasillo.salidas.back().planta_torre = (num - 1) * 10
+		pasillo.salidas.back().planta_torre = numero_torre(num)
 		pasillo.salidas.back().sin_cartel = true
 	# por donde se ha llegado: solo en la planta baja, el portal del edificio, a la izquierda. En las demás plantas no hay otra
 	# puerta: se llega por las escaleras de la derecha, las mismas por las que se salió de la planta de abajo (como en un
@@ -576,6 +583,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	var de_tele := tele_de_la_planta(planta, normales.filter(func(i): return i != de_sos or tiendas), rng)
 
 	# Con llave maestra, no hay llave en el suelo: la lleva el guardia de seguridad, que ronda el pasillo
+	if ed.cerrojo == "tarjeta":
+		planta.llave = {"sitio": -1, "pos": Vector2.ZERO}   # (la torre: la tarjeta la lleva Johnny, no hay llave en el suelo)
 	if ed.cerrojo == "maestra":
 		planta.llave = {"sitio": -1, "pos": Vector2.ZERO}
 		planta.guardia = {"vivo": true, "vida": -1, "alerta": false}

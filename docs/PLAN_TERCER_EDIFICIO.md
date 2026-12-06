@@ -301,7 +301,14 @@ Con el modelo que toca según `CLAUDE.md` (Opus para lo nuevo o difícil; Sonnet
      cristaleras, neón, alarmas, lectores de tarjeta, kentias y fuentes; sin ventanal, sin rótulos en las puertas y sin cartel de
      planta; el vestíbulo de mármol ya no sale. Ver `docs/FONDOS.md`.) **Cambio de diseño (6 dic):** la torre se recorrerá de
      arriba abajo: cinco plantas y la azotea; la primera vez, una cinemática en la azotea (la contará el dueño) y luego se
-     empieza en la planta de arriba, con la sala de mantenimiento, bajando hasta el jefe final en la de abajo. Aún sin hacer.
+     empieza en la planta de arriba, con la sala de mantenimiento, bajando hasta el jefe final en la de abajo. **Parte 1, hecha (6 dic):**
+     las plantas se llaman al revés (`Planta.nombre_torre`/`numero_torre`): Planta 40 (la primera, con la sala de
+     mantenimiento), 30, 20, 10 y el **Sótano** (el laboratorio del Sujeto 1); por dentro siguen contando del 1 al 5 como
+     en los otros edificios. Fuera el código de tres cifras «de momento» (el dueño): `"cerrojo": "tarjeta"`, la **tarjeta de
+     nivel 1** abre todas las puertas del pasillo como la maestra del centro («Nivel 1» en la mochila; sin ella, «¡¡¡NECESITO
+     UNA TARJETA!!!»). Johnny la lleva siempre (`partida.gd`, `tiene_tarjeta`) hasta que esté el evento de la llegada, que
+     la dará la primera vez; luego se empieza con ella, sin armas. El código (`terminal.gd`, `Planta.codigo`) queda sin usar.
+     Prueba: `--captura --edificio torre --torre`.
    - Sin hacer (opcional): cambiar el ordenador del código (`terminal.gd`) por uno de PixelLab.
    - Prueba: `--captura --edificio torre --departamentos` (`--tipo X`) y `--torre`.
 3. **Los peligros** (Opus): viento, cámaras y gas. ✅ **Hecho el 5 nov, con el visto bueno del dueño.** Lo que ha quedado

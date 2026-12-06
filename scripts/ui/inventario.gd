@@ -404,7 +404,7 @@ func hueco_llave() -> void:
 	icono.modulate.a = 1.0 if tiene else 0.35
 	var nombre: String = Idioma.t("Llave")
 	if tiene:
-		nombre = Idioma.t("Maestra") if partida.ed.cerrojo == "maestra" else partida.nombre_jefa()
+		nombre = {"maestra": Idioma.t("Maestra"), "tarjeta": Idioma.t("Nivel 1")}.get(partida.ed.cerrojo, partida.nombre_jefa())
 	var t := rotulo(lienzo, nombre, 160, 513, TINTA_BANCO, HORIZONTAL_ALIGNMENT_LEFT, 0.0)
 	if not tiene:
 		t.modulate.a = 0.45

@@ -30,7 +30,7 @@ const FRASES := [
 	[0.15, "Tarjeta… rechazada. Otra vez"],
 	[0.3, "¡Mira, se atascan con los tornos!"],
 	[0.5, "¡Toma, esto estaba en objetos perdidos!"],
-	[0.65, "«Acceso restringido: planta 40»… ¿qué hay ahí arriba?"],
+	[0.65, "«Acceso restringido: sótano»… ¿qué hay ahí abajo?"],
 	[0.8, "Ya casi está…"],
 	[0.92, "¡Un poco más!"],
 ]

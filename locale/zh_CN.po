@@ -949,16 +949,16 @@ msgid "Torre Velaria"
 msgstr "Velaria大厦"
 
 #: scripts/edificios.gd
-msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en la planta 40"
-msgstr "铺着地毯的办公室、不睡觉的员工，还有40楼的实验室"
+msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en el sótano"
+msgstr "铺着地毯的办公室、不睡觉的员工，还有地下室的实验室"
 
 #: scripts/edificios.gd
 msgid "el Sujeto 1"
 msgstr "1号实验体"
 
 #: scripts/edificios.gd
-msgid "limpia los departamentos y busca las tres cifras del código en sus ordenadores"
-msgstr "清理各个部门，在它们的电脑上找到密码的三个数字"
+msgid "limpia los departamentos y baja planta a planta hasta el laboratorio del sótano"
+msgstr "清理各个部门，一层一层往下走，直到地下室的实验室"
 
 #: scripts/edificios.gd
 msgid "el Glotón"
@@ -1645,7 +1645,7 @@ msgid ""
 "\n"
 "Carga: el Sujeto 0, el conserje del 14. Vivo. No gastéis VD-7 con él: no le hace nada.\n"
 "\n"
-"Destino: Torre Velaria, nuestra sede. Directo al laboratorio de la planta 40. Él ya lo conoce, aunque no se acuerde.\n"
+"Destino: Torre Velaria, nuestra sede. Directo al laboratorio del sótano. Él ya lo conoce, aunque no se acuerde.\n"
 "\n"
 "El gerente no viaja. Lo que pidió no se le entrega. Mandadle una jeringa para que aguante hasta que lleguemos."
 msgstr ""
@@ -1653,7 +1653,7 @@ msgstr ""
 "\n"
 "货物：0号受试者，14号楼的清洁工。要活的。别在他身上浪费VD-7：对他没用。\n"
 "\n"
-"目的地：我们的总部Velaria大厦。直接送到40楼的实验室。他以前去过，虽然他不记得了。\n"
+"目的地：我们的总部Velaria大厦。直接送到地下室的实验室。他以前去过，虽然他不记得了。\n"
 "\n"
 "经理不随行。他要的东西不给。给他送一支针剂，让他撑到我们赶到。"
 
@@ -1679,9 +1679,9 @@ msgstr "夜班访客"
 
 #: scripts/historia.gd
 msgid ""
-"14 de marzo. 23:40. Dr. H. Salas. Planta 40.\n"
+"14 de marzo. 23:40. Dr. H. Salas. Sótano.\n"
 "\n"
-"14 de marzo. 23:52. J. Rush, voluntario. Planta 40. Le acompaña seguridad. Firma con buena letra.\n"
+"14 de marzo. 23:52. J. Rush, voluntario. Sótano. Le acompaña seguridad. Firma con buena letra.\n"
 "\n"
 "15 de marzo. J. Rush no firma la salida.\n"
 "\n"
@@ -1689,9 +1689,9 @@ msgid ""
 "\n"
 "4 de abril. 06:10. J. Rush sale. Firma con una X. Le acompaña seguridad. Destino: «número 14, conserje»."
 msgstr ""
-"3月14日。23:40。H. Salas博士。40楼。\n"
+"3月14日。23:40。H. Salas博士。地下室。\n"
 "\n"
-"3月14日。23:52。J. Rush，志愿者。40楼。保安陪同。签名字迹工整。\n"
+"3月14日。23:52。J. Rush，志愿者。地下室。保安陪同。签名字迹工整。\n"
 "\n"
 "3月15日。J. Rush未签离。\n"
 "\n"
@@ -1721,13 +1721,13 @@ msgid ""
 "\n"
 "ANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las cuarenta plantas. Empleados más tranquilos, más horas, ninguna queja.\n"
 "\n"
-"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo sube a la planta 40."
+"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo baja al sótano."
 msgstr ""
 "致Velaria大厦全体员工：从周一起，大厦启用新空调。更凉爽，更好休息，氛围更好。感谢大家的努力。\n"
 "\n"
 "附件，仅限高层：空调里含有极低剂量的VD-7，四十层全覆盖。员工更平静，工时更长，没有任何怨言。\n"
 "\n"
-"如果有人在工位上睡着了，不要叫醒他。人力资源部会在夜里把他接走，送到40楼。"
+"如果有人在工位上睡着了，不要叫醒他。人力资源部会在夜里把他接走，送到地下室。"
 
 #: scripts/historia.gd
 msgid "40 bajas «por cansancio». Me pongo mascarilla."
@@ -1780,8 +1780,8 @@ msgid "Dr. Andrés Lin, investigador del laboratorio"
 msgstr "Andrés Lin博士，实验室研究员"
 
 #: scripts/historia.gd
-msgid "INFORME · LABORATORIO 40"
-msgstr "报告 · 40号实验室"
+msgid "INFORME · SÓTANO"
+msgstr "报告 · 地下室"
 
 #: scripts/historia.gd
 msgid "Sujeto 1"
@@ -1940,8 +1940,8 @@ msgid "La torre cierra «por un simulacro»"
 msgstr "大厦以“演习”为由关闭"
 
 #: scripts/historia.gd
-msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Planta 40»."
-msgstr "发布会在最后一刻取消。Velaria大厦以“消防演习”为由关闭了大门，此后再没有人出来。我们的线人发来一张十一年前访客登记簿的照片。上面有一个名字：“J. Rush，志愿者。40楼”。"
+msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Sótano»."
+msgstr "发布会在最后一刻取消。Velaria大厦以“消防演习”为由关闭了大门，此后再没有人出来。我们的线人发来一张十一年前访客登记簿的照片。上面有一个名字：“J. Rush，志愿者。地下室”。"
 
 #: scripts/historia.gd
 msgid "Dormidos en la puerta giratoria"
@@ -2040,8 +2040,8 @@ msgid "Abajo, los cajeros siguen cobrando a nadie."
 msgstr "下面，收银员还在给空气结账。"
 
 #: scripts/historia.gd
-msgid "Delante se acerca Torre Velaria. «Planta 40», dice la radio. «Ya conoce el camino.»"
-msgstr "前方，Velaria大厦近了。“40楼，”无线电说，“路您认得。”"
+msgid "Delante se acerca Torre Velaria. «Al sótano», dice la radio. «Ya conoce el camino.»"
+msgstr "前方，Velaria大厦近了。“去地下室，”无线电说，“路您认得。”"
 
 #: scripts/historia.gd
 msgid "Johnny no recuerda haber estado allí."
@@ -2662,8 +2662,8 @@ msgid "%dª planta"
 msgstr "%d楼"
 
 #: scripts/mapa/planta.gd
-msgid "Vestíbulo"
-msgstr "大堂"
+msgid "Sótano"
+msgstr "地下室"
 
 #: scripts/mapa/planta.gd scripts/mapa/puerta.gd scripts/partida.gd
 msgid "Planta %d"
@@ -2732,6 +2732,10 @@ msgstr "着火的公寓"
 #: scripts/mapa/planta.gd
 msgid "Cerrada: hace falta el código de tres cifras"
 msgstr "锁着：需要三位数密码"
+
+#: scripts/mapa/planta.gd
+msgid "Cerrada: hace falta la tarjeta"
+msgstr "锁着：需要门卡"
 
 #: scripts/mapa/planta.gd
 msgid "Cerrada con llave"
@@ -3342,8 +3346,8 @@ msgid "Ya tienes el código: abre %s"
 msgstr "密码到手：能打开%s"
 
 #: scripts/partida.gd
-msgid "¡La puerta del helipuerto se ha abierto! Sube por ella"
-msgstr "通往停机坪的门开了！从那里上去"
+msgid "¡El ascensor del helipuerto se ha abierto! Sube por él"
+msgstr "通往停机坪的电梯开了！坐它上去"
 
 #: scripts/partida.gd
 msgid "¡Acércate a la escalera para subir al helicóptero!"
@@ -3358,8 +3362,16 @@ msgid "¡¡¡NECESITO EL CÓDIGO!!!"
 msgstr "我需要密码！！！"
 
 #: scripts/partida.gd
+msgid "¡¡¡NECESITO UNA TARJETA!!!"
+msgstr "我需要门卡！！！"
+
+#: scripts/partida.gd
 msgid "¡¡¡NECESITO UNA LLAVE!!!"
 msgstr "我需要钥匙！！！"
+
+#: scripts/partida.gd
+msgid "¡¡¡LA TARJETA!!!"
+msgstr "门卡！！！"
 
 #: scripts/partida.gd
 msgid "¡¡¡LA LLAVE!!!"
@@ -4628,8 +4640,8 @@ msgid "¡Toma, esto estaba en objetos perdidos!"
 msgstr "给，这是失物招领处的！"
 
 #: scripts/tornos.gd
-msgid "«Acceso restringido: planta 40»… ¿qué hay ahí arriba?"
-msgstr "「限制进入：40 层」……上面有什么？"
+msgid "«Acceso restringido: sótano»… ¿qué hay ahí abajo?"
+msgstr "「限制进入：地下室」……下面有什么？"
 
 #: scripts/tren_juguete.gd
 msgid "¡CHU-CHUUU!"
@@ -5932,6 +5944,10 @@ msgstr "钥匙"
 #: scripts/ui/inventario.gd
 msgid "Maestra"
 msgstr "万能"
+
+#: scripts/ui/inventario.gd
+msgid "Nivel 1"
+msgstr "1级"
 
 #: scripts/ui/inventario.gd
 msgid "tirar"

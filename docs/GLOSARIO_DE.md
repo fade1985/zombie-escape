@@ -77,6 +77,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | apagón · alarma de incendios · horda | Stromausfall · Feueralarm · Horde |
 | cuadro eléctrico · palanca · cable pelado | Sicherungskasten · Hebel · blankes Kabel |
 | llave maestra («Maestra» en la mochila) · llave dorada · cámara acorazada · apertura de emergencia | Generalschlüssel («General») · goldener Schlüssel · Tresorraum · Notöffnung |
+| Torre (6 dic): Sótano (la planta del laboratorio) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Keller · Karte · Stufe 1 |
 | rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | Zahlenrad (am Tresorraum) · Rad |
 | viviendas (el sitio de los rescatados: en el juego se llama Trasteros desde el 16 nov) | Keller |
 

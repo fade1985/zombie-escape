@@ -488,6 +488,8 @@ func nueva_planta(num: int) -> void:
 	tirar_mapas()
 	planta = Planta.generar(num, edificio, jefe_de(num))
 	Registro.apuntar("Planta %d de %s%s" % [num, edificio, " (azotea)" if planta.get("azotea", false) else ""])   # no-tr (para el registro: registro.gd)
+	if ed.cerrojo == "tarjeta" and tiene_tarjeta():
+		planta.tiene_llave = true   # (la torre: con la tarjeta de nivel 1, todas las puertas del pasillo abiertas)
 	if planta.mantenimiento >= 0:
 		sala_mantenimiento = planta.sitios[planta.mantenimiento]
 	if planta.viviendas >= 0:
@@ -500,6 +502,13 @@ func nueva_planta(num: int) -> void:
 	johnny.escudo = johnny.stats.escudo + johnny.escudo_mut
 	johnny.escudo_tope = johnny.escudo
 	johnny.aliento_usado = false   # (y el Segundo aliento vuelve a estar listo)
+
+
+# ¿Lleva Johnny la tarjeta de nivel 1 de Torre Velaria? (6 dic, el dueño) Abre todas las puertas del pasillo de cada
+# planta, como la llave maestra del centro. La primera vez se gana en el evento de la llegada a la torre; en las partidas
+# siguientes se empieza con ella. (Mientras el evento no esté hecho, siempre)
+func tiene_tarjeta() -> bool:
+	return true
 
 
 # El minijefe de la planta "num": el que le tocó en el sorteo, si ya está hecho (tiene su
@@ -997,7 +1006,7 @@ func cruzar(i: int) -> void:
 			salida.cerrojo = ""
 			# La llave maestra (centro comercial) no se gasta: abre todas las puertas de la planta, sin más avisos (al
 			# cambiar de planta se queda en la de antes: tiene_llave es de cada planta)
-			if ed.cerrojo != "maestra":
+			if not ed.cerrojo in ["maestra", "tarjeta"]:
 				# La llave se gasta al abrir: la puerta queda abierta para siempre
 				planta.tiene_llave = false
 				planta.llave_usada = true
@@ -1022,7 +1031,8 @@ func cruzar(i: int) -> void:
 	await montar(salida.a, salida.vuelta)
 	if planta.sitios[aqui].tipo != "pasillo":
 		return
-	tutorial({"maestra": "centro", "codigo": "torre"}.get(ed.cerrojo, "apartamentos"))
+	if ed.cerrojo != "tarjeta":   # (el tutorial «Torre Velaria» habla del código, que ya no está: 6 dic)
+		tutorial({"maestra": "centro", "codigo": "torre"}.get(ed.cerrojo, "apartamentos"))
 	# (M123, 16 nov) al salir con la llave del jefe a la planta baja, donde está la sala de mantenimiento: que pase por ella
 	# antes de la pelea; y al salir de la sala sin ningún lanzable encima, que los lleve
 	if planta.tiene_llave and planta.num == 1:
@@ -1236,7 +1246,7 @@ func fin_del_edificio() -> void:
 	if mapa.laboratorio:
 		# en el laboratorio de la torre no baja el helicóptero: se abre la puerta del helipuerto y se sube por ella
 		mapa.laboratorio.abrir_salida(subir_al_helicoptero)
-		decir(Idioma.t("¡La puerta del helipuerto se ha abierto! Sube por ella"), 4.0)
+		decir(Idioma.t("¡El ascensor del helipuerto se ha abierto! Sube por él"), 4.0)
 		return
 	var heli := Helicoptero.new()
 	heli.destino = planta.sitios[aqui].get("helipuerto", johnny.position)
@@ -1357,16 +1367,18 @@ func aviso_una_vez(clave: String, texto: String) -> void:
 # Lo que dice Johnny ante la puerta del jefe o la salida de incendios cerradas: le falta la llave (o el código). En el
 # centro comercial, también ante las tiendas y la sala de mantenimiento, hasta coger la llave maestra
 func falta_llave() -> String:
-	return {"codigo": Idioma.t("¡¡¡NECESITO EL CÓDIGO!!!")}.get(ed.cerrojo, Idioma.t("¡¡¡NECESITO UNA LLAVE!!!"))
+	return {"codigo": Idioma.t("¡¡¡NECESITO EL CÓDIGO!!!"), "tarjeta": Idioma.t("¡¡¡NECESITO UNA TARJETA!!!")}.get(
+		ed.cerrojo, Idioma.t("¡¡¡NECESITO UNA LLAVE!!!"))
 
 
 func _al_coger_llave() -> void:
 	planta.tiene_llave = true
 	Sonido.tocar("compra")
-	if ed.cerrojo == "maestra":
-		# la llave maestra: abre todas las puertas de la planta a la vez (sus luces se ponen verdes) y solo se grita
+	if ed.cerrojo in ["maestra", "tarjeta"]:
+		# la llave maestra (o la tarjeta de la torre): abre todas las puertas de la planta a la vez (sus luces se ponen
+		# verdes) y solo se grita
 		actualizar_puertas()
-		gran_aviso(Idioma.t("¡¡¡LA LLAVE!!!"))
+		gran_aviso(Idioma.t("¡¡¡LA TARJETA!!!") if ed.cerrojo == "tarjeta" else Idioma.t("¡¡¡LA LLAVE!!!"))
 	else:
 		decir(Idioma.t("Has cogido la llave del %s") % nombre_jefa(), 3.0)
 		gran_aviso(Idioma.t("¡¡¡LA LLAVE!!!"))   # un grito grande encima de Johnny, para que se vea que la ha cogido

@@ -99,6 +99,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | materiales (cuerpo a cuerpo, a distancia, especial, arrojable) · materiales de fabricación (antes «piezas de mejora», 11 nov) | materiais (corpo a corpo, à distância, especial, arremessável) · materiais de fabricação |
 | perdigones · montón (de arrojables) · hueco / casilla | chumbinhos · pilha · espaço |
 | llave maestra («Maestra» en la mochila) · llave dorada · llave · cámara acorazada · cerradura blindada · apertura de emergencia | chave mestra («Mestra») · chave dourada · chave · cofre · fechadura blindada · abertura de emergência |
+| Torre (6 dic): Sótano (la planta del laboratorio) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Subsolo · cartão · Nível 1 |
 | rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | disco de combinação (do cofre) · disco |
 | desfibrilador · escudo | desfibrilador · escudo |
 

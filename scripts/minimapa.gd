@@ -120,7 +120,7 @@ func casillas() -> Array:
 				var icono := ""
 				# (en el centro comercial, hasta coger la llave maestra del guardia, las cuatro salas con candado; con ella,
 				# la del jefe con una calavera, como en los demás edificios)
-				var maestra: bool = partida.ed.cerrojo == "maestra"
+				var maestra: bool = partida.ed.cerrojo in ["maestra", "tarjeta"]   # (la tarjeta de la torre, igual)
 				if s.cerrojo in ["llave", "maestra"] and not (maestra and planta.tiene_llave):
 					icono = "candado"
 				elif sitio.tipo == "mantenimiento":

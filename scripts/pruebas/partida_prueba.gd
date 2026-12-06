@@ -361,9 +361,9 @@
 #   --dependientas      (con --edificio centro) en 200 plantas, que cada tienda de ropa tiene justo una dependienta [prueba_sitios.gd]
 #   --puerta-dependienta (con --edificio centro; --tipo X, otra tienda: ropa si no) la dependienta (112 px) delante de
 #                       cada puerta de frente de la tienda y dentro del hueco, con Johnny al lado: si cabe [prueba_sitios.gd]
-#   --torre             (con --edificio torre) Torre Velaria, el esqueleto (tercer edificio, parte 1): sus plantas, sus
-#                       departamentos, el código y sus ordenadores, con fotos (la del tutorial «Torre Velaria»:
-#                       captura-torre-terminal-cerca.png)                                     [prueba_sitios.gd]
+#   --torre             (con --edificio torre) Torre Velaria, de arriba abajo: sus plantas (40, 30, 20, 10 y el
+#                       sótano), sus departamentos y las puertas con la tarjeta de nivel 1 y sin ella, con fotos
+#                       (captura-torre-pasillo.png y captura-torre-sin-tarjeta.png)           [prueba_sitios.gd]
 #   --departamentos     (con --edificio torre; --tipo X, solo ese) los pasillos de la torre y sus departamentos, con la puerta abajo
 #                       y arriba, sin zombis: sus muebles y una foto de cada                 [prueba_sitios.gd]
 #   --viento            (con --edificio torre) el ventanal roto de Marketing: cuánto arrastra a Johnny, el borde y los

@@ -110,7 +110,7 @@ const DOSIERES := {
 			{"id": "cc_recogida", "cuerpo": "Auxiliar de la gerencia del centro",   # [traducir]
 				"look": {"skin": Color("#f1c27d"), "hair": Color("#6e6a64")},
 				"tipo": "ORDEN DE RECOGIDA · URGENTE", "titulo": "Recogida del Sujeto 0",   # [traducir]
-				"texto": "Lugar: helipuerto de la azotea del centro comercial. Hora: en cuanto avise el gerente.\n\nCarga: el Sujeto 0, el conserje del 14. Vivo. No gastéis VD-7 con él: no le hace nada.\n\nDestino: Torre Velaria, nuestra sede. Directo al laboratorio de la planta 40. Él ya lo conoce, aunque no se acuerde.\n\nEl gerente no viaja. Lo que pidió no se le entrega. Mandadle una jeringa para que aguante hasta que lleguemos.",   # [traducir]
+				"texto": "Lugar: helipuerto de la azotea del centro comercial. Hora: en cuanto avise el gerente.\n\nCarga: el Sujeto 0, el conserje del 14. Vivo. No gastéis VD-7 con él: no le hace nada.\n\nDestino: Torre Velaria, nuestra sede. Directo al laboratorio del sótano. Él ya lo conoce, aunque no se acuerde.\n\nEl gerente no viaja. Lo que pidió no se le entrega. Mandadle una jeringa para que aguante hasta que lleguemos.",   # [traducir]
 				"nota": "Me prometieron la dosis buena. Solo vino esto."},   # [traducir]
 		],
 	},
@@ -126,12 +126,12 @@ const DOSIERES := {
 			{"id": "tv_visitas", "cuerpo": "Dra. Nuria Castell, médica de guardia de Velaria",   # [traducir]
 				"look": {"skin": Color("#e0ac69"), "hair": Color("#1d1b2c")},
 				"tipo": "LIBRO DE VISITAS · HACE 11 AÑOS", "titulo": "Visitas del turno de noche",   # [traducir]
-				"texto": "14 de marzo. 23:40. Dr. H. Salas. Planta 40.\n\n14 de marzo. 23:52. J. Rush, voluntario. Planta 40. Le acompaña seguridad. Firma con buena letra.\n\n15 de marzo. J. Rush no firma la salida.\n\n(Las tres semanas siguientes, arrancadas.)\n\n4 de abril. 06:10. J. Rush sale. Firma con una X. Le acompaña seguridad. Destino: «número 14, conserje».",   # [traducir]
+				"texto": "14 de marzo. 23:40. Dr. H. Salas. Sótano.\n\n14 de marzo. 23:52. J. Rush, voluntario. Sótano. Le acompaña seguridad. Firma con buena letra.\n\n15 de marzo. J. Rush no firma la salida.\n\n(Las tres semanas siguientes, arrancadas.)\n\n4 de abril. 06:10. J. Rush sale. Firma con una X. Le acompaña seguridad. Destino: «número 14, conserje».",   # [traducir]
 				"nota": "Es el conserje de las noticias. Ya estuvo aquí."},   # [traducir]
 			{"id": "tv_bienestar", "cuerpo": "Dra. Marina Ortega, médica de empresa",   # [traducir]
 				"look": {"skin": Color("#ffd2a8"), "hair": Color("#8a5a2b")},
 				"tipo": "CIRCULAR DE RECURSOS HUMANOS", "titulo": "Programa Bienestar",   # [traducir]
-				"texto": "Para toda la plantilla de Torre Velaria: desde el lunes, la torre estrena aire acondicionado. Más fresco, más descanso, mejor ambiente. Gracias por vuestro esfuerzo.\n\nANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las cuarenta plantas. Empleados más tranquilos, más horas, ninguna queja.\n\nSi alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo sube a la planta 40.",   # [traducir]
+				"texto": "Para toda la plantilla de Torre Velaria: desde el lunes, la torre estrena aire acondicionado. Más fresco, más descanso, mejor ambiente. Gracias por vuestro esfuerzo.\n\nANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las cuarenta plantas. Empleados más tranquilos, más horas, ninguna queja.\n\nSi alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo baja al sótano.",   # [traducir]
 				"nota": "40 bajas «por cansancio». Me pongo mascarilla."},   # [traducir]
 			{"id": "tv_guion", "cuerpo": "Dr. Pablo Ferrer, asesor científico de la presentación",   # [traducir]
 				"look": {"skin": Color("#c68642"), "hair": Color("#2b2b2b")},
@@ -140,7 +140,7 @@ const DOSIERES := {
 				"nota": "Quieren que escriba que es seguro. Yo lo he visto."},   # [traducir]
 			{"id": "tv_sujeto_1", "cuerpo": "Dr. Andrés Lin, investigador del laboratorio",   # [traducir]
 				"look": {"skin": Color("#f1c27d"), "hair": Color("#9b93a0")},
-				"tipo": "INFORME · LABORATORIO 40", "titulo": "Sujeto 1",   # [traducir]
+				"tipo": "INFORME · SÓTANO", "titulo": "Sujeto 1",   # [traducir]
 				"texto": "Origen: la sangre del Sujeto 0, sacada una vez al mes durante once años, en sus «revisiones médicas de empresa».\n\nResultado: dos metros y medio. No duerme. No se cansa. No se convierte.\n\nImita lo que ve. Le pusimos vídeos del Sujeto 0 trabajando y ahora friega el suelo del laboratorio.\n\nProblema: no obedece. Ha roto dos cápsulas y a tres técnicos.\n\nLa presidenta dice que da igual: se presenta el viernes.",   # [traducir]
 				"nota": "Ayer me dijo «turno de noche». Como el conserje."},   # [traducir]
 			{"id": "tv_sujeto_cero", "cuerpo": "Asistente de la presidencia de Velaria",   # [traducir]
@@ -203,7 +203,7 @@ const NOTICIAS := [
 		"texto": "Buenas noches. Les hablo desde la puerta de Torre Velaria. Esta noche, Velaria presenta aquí «el futuro del trabajo», en directo para todo el país. Hay focos, alfombra roja y colas de invitados. La presidenta, Clara Velar, promete «una sorpresa que cambiará los lunes para siempre». Del conserje, ni una palabra."},
 	{"id": "n_simulacro", "sitio": "torre",
 		"titular": "La torre cierra «por un simulacro»",
-		"texto": "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Planta 40»."},
+		"texto": "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Sótano»."},
 	{"id": "n_dormidos", "sitio": "torre",
 		"titular": "Dormidos en la puerta giratoria",
 		"texto": "Esta madrugada, varios empleados de la torre han salido por la puerta giratoria... con los ojos cerrados. Dan vueltas y vueltas y vuelven a entrar. Velaria dice que es su nuevo programa de bienestar: «Descansar sin dejar de trabajar». Nuestra fuente dice que el VD-7 va en el aire acondicionado."},
@@ -246,7 +246,7 @@ const RELATOS := {
 		"Esta vez Johnny no se suelta.",
 		"Sube, se sienta y se pone la fregona entre las rodillas. El piloto le ofrece un café. Dice que no.",
 		"Abajo, los cajeros siguen cobrando a nadie.",
-		"Delante se acerca Torre Velaria. «Planta 40», dice la radio. «Ya conoce el camino.»",
+		"Delante se acerca Torre Velaria. «Al sótano», dice la radio. «Ya conoce el camino.»",
 		"Johnny no recuerda haber estado allí.",
 		"Cuarenta plantas de moqueta. Alguien tendrá que limpiarlas.",
 	],

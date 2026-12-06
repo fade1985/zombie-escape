@@ -8,8 +8,10 @@
 #   sitios            cómo se llaman esos sitios en los avisos ("apartamentos", "tiendas")
 #   cerrojo           cómo se abre el sitio del jefe: "llave" (la lleva un zombi al azar de los otros sitios), "maestra" (la llave
 #                     maestra, que lleva el guardia de seguridad que ronda el pasillo: zombi_guardia.gd; hasta cogerla, todas
-#                     las puertas del pasillo están cerradas y, con ella, todas abiertas) o "codigo" (sus tres cifras, en tres
-#                     ordenadores encendidos de los departamentos: terminal.gd)
+#                     las puertas del pasillo están cerradas y, con ella, todas abiertas), "codigo" (sus tres cifras, en tres
+#                     ordenadores encendidos de los departamentos: terminal.gd; sin usar desde el 6 dic) o "tarjeta" (la
+#                     torre, desde el 6 dic: la tarjeta de nivel 1 abre todas las puertas del pasillo, como la maestra, y
+#                     Johnny la lleva siempre encima: partida.gd, tiene_tarjeta)
 #   jefe, el_jefe     el zombi jefe de cada planta (una escena de partida.gd, ZOMBIS) y cómo se le nombra
 #   minijefes         los minijefes de las plantas (las de tiendas en el centro comercial), uno por planta desde la baja:
 #                     la partida los sortea (sin repetir) y en las plantas de más, o si aún no existe el que toca,
@@ -67,17 +69,17 @@ const LISTA := {
 	"torre": {
 		"nombre": "Torre Velaria",
 		"el_nombre": "Torre Velaria",
-		"desc": "Oficinas de moqueta, empleados que no duermen y un laboratorio en la planta 40",
+		"desc": "Oficinas de moqueta, empleados que no duermen y un laboratorio en el sótano",
 		"generador": "departamento",
 		"sitios": "departamentos",
-		"cerrojo": "codigo",
+		"cerrojo": "tarjeta",       # (6 dic, el dueño: fuera el código de tres cifras «de momento»)
 		"jefe": "portera",          # donde le toque a un minijefe sin hacer (y en la planta 40, mientras no esté el Sujeto 1)
 		"el_jefe": "la portera",
 		"minijefes": ["directora", "informatico", "presentador", "becario"],
 		"azotea": true,
 		"final": "sujeto_1",
 		"el_final": "el Sujeto 1",
-		"objetivo": "limpia los departamentos y busca las tres cifras del código en sus ordenadores",
+		"objetivo": "limpia los departamentos y baja planta a planta hasta el laboratorio del sótano",
 		"abre": "centro",
 		"pasillo": "torre",
 	},

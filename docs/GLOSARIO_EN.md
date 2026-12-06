@@ -126,6 +126,7 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | durmiente · noctámbulo | sleeper · nightwalker |
 | Sujeto 0 · «Asunto:» | Subject 0 · «Subject:» |
 | Torre Velaria · Turno infinito · Dirección · SOLO DIRECCIÓN · Velaria Noche | Velaria Tower · Endless Shift · Head Office · DIRECTOR ONLY · Velaria Night |
+| Torre (6 dic): Sótano (la planta del laboratorio) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Basement · keycard · Level 1 |
 | Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! (bala en el chaleco) | the Office Worker · the Velaria Bodyguard · TOK! |
 | Canal 8 | Channel 8 |
 | almacén · cámara (frigorífica) · rebotica · probadores · taquillas | storeroom · freezer · back room · fitting rooms · lockers |
