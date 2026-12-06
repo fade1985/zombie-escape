@@ -10,13 +10,15 @@ assets/sources/superviviente-<id>160-48/:
   caido/       la caída (solo south), igual
   forzar/      arreglar el cable (south y north), igual: el 0, el quieto; el 1, agacharse; del 2 al 8, el bucle
   cojear/      (la farmacéutica herida, modo esqueleto como el andar) arrastrando la pierna, 8 fotogramas de 48 × 48
+  teclear/, hablar/, encogido/  (el científico de Velaria, south y north) como forzar: el 0, el quieto, y 8 más
 Todo se reduce con la MISMA escala y con la rejilla puesta en el mismo sitio respecto al cuerpo que el dibujo quieto
 (cada animación se coloca a 160 midiendo dónde quedó su fotograma 0, que es el quieto), para que no cambie de tamaño
 ni tiemble al pasar de uno a otro. Se reduce mezclando colores, como los muebles, con el borde de Johnny
 (tools/reducir.py). El fotograma 0 de cada animación es el dibujo quieto ya reducido, tal cual.
 
 Uso: py tools/superviviente_160_montar.py tecnico
-     (o py tools/superviviente_160_montar.py assets/sources/tropa-elite-gpt/ → assets/sources/tropa-elite-48)
+     (o py tools/superviviente_160_montar.py assets/sources/tropa-elite-gpt/ → assets/sources/tropa-elite-48;
+      el científico de Velaria: assets/sources/cientifico-gpt/ → assets/sources/cientifico-48)
      py tools/superviviente.py tecnico160
      py tools/hacer_frames.py assets/sprites/superviviente-tecnico160
 """
@@ -76,7 +78,7 @@ def donde_quieto(f0, rot):
 
 
 shutil.rmtree(A, ignore_errors=True)
-for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear"):
+for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido"):
     os.makedirs(f"{A}/{c}")
 
 rot160, rot48 = {}, {}
@@ -117,7 +119,10 @@ for anim, carpeta in (("andar", "walk"), ("cojear", "cojear")):
         print(f"{anim:6s} {d:11s} 8 fotogramas")
 
 # las de 9 fotogramas (el 0, el quieto): en un lienzo de 96 con el quieto en (24, 32), como las de superviviente.py
-for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido", ["south"]), ("cable", "forzar", ["south", "north"])):
+# (y las del científico de Velaria, 6 dic: teclear en el panel, gritar y encogerse de miedo, de frente y de espaldas)
+for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido", ["south"]), ("cable", "forzar", ["south", "north"]),
+                              ("teclear", "teclear", ["south", "north"]), ("hablar", "hablar", ["south", "north"]),
+                              ("encogido", "encogido", ["south", "north"])):
     for d in vistas:
         if not os.path.isdir(f"{DE}/{anim}/{d}"):
             print(f"(falta {anim}/{d})")
@@ -134,7 +139,7 @@ for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido",
 
 # lo que no tiene (la farmacéutica no tiene acción; el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
 # monta todo lo que encuentra
-for c in ("walk", "accion", "caido", "forzar", "cojear"):
+for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido"):
     if not os.listdir(f"{A}/{c}"):
         os.rmdir(f"{A}/{c}")
 

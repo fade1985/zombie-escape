@@ -1,0 +1,13 @@
+TEXTO PARA GPT: LOS CIENTÍFICOS DE VELARIA, VIVOS (6 dic)
+Enemigo de Torre Velaria, además de las tropas de élite: la versión viva de los científicos muertos de los dos primeros
+edificios (scripts/mapa/cientifico.gd: bata blanca, pantalón oscuro, zapatos negros).
+Se adjuntan tres imágenes, en este orden: capturas/referencia-estilo-militar.png (el estilo),
+assets/sources/cientifico-gpt/referencia-cientifico.png (la foto del dueño) y
+assets/sources/cientifico-gpt/logo-velaria-grande.png (el logo de Velaria). Lo que sale, aquí como personaje.webp.
+Luego, como las tropas de élite: referencias de 160 (py tools/superviviente_referencia.py assets/sources/cientifico-gpt/ 160) y PixelLab.
+
+Using the first attached image as the STYLE reference, the second attached image as the CHARACTER reference and the third attached image as the LOGO, draw a new character sheet: the same character in exactly five views side by side in one row, on a pure black background (#000000), in the same order as the style reference: 1) facing the viewer, 2) three-quarter front view facing down and to the right, 3) side view facing right, 4) three-quarter back view facing up and to the right, 5) seen from behind. Copy the style reference exactly: the same pixel-art look, the same proportions and size of the figure, the same thin dark outline, the same lighting and shading, the same camera angle and the same spacing between the views. Do not copy the soldier's clothes, helmet or weapon.
+
+The character: a scientist of a private corporation, dressed like the man in the character reference, but standing in a relaxed pose with both arms hanging down at his sides and empty hands (not with the arms stretched out): short dark brown hair combed up, a short full beard, thin gold-rimmed glasses; a long clean white lab coat reaching below the knees, buttoned, with wide lapels, two big lower pockets and a breast pocket with a blue pen in it; a white shirt with a blue tie; black trousers; black leather shoes. Clipped to the breast pocket of the coat, a small white plastic ID card with the logo exactly as in the third image (a purple crescent moon inside a thin dark navy circle), simple and clearly readable, visible in the front, three-quarter front and side views. Give him as much detail as possible within the style: folds and seams on the coat, the buttons, the pockets, a soft shine on the glasses and on the shoes.
+
+No text, no labels, no blood, no shadow on the ground and nothing in the background: only the five figures on pure black, all the same height, with their feet on the same line.

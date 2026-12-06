@@ -1,0 +1,25 @@
+TEXTOS PARA PIXELLAB: LOS CIENTÍFICOS DE VELARIA, VIVOS (160 px, 6 dic)
+Como las tropas de élite (assets/sources/tropa-elite-gpt/textos-pixellab.txt).
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT con la foto del dueño, el logo y texto-gpt.txt,
+con py tools/superviviente_referencia.py assets/sources/cientifico-gpt/ 160). personaje.webp está recortado a 600 de
+alto (personaje-original.webp es el de GPT: algo pegado al borde de abajo alargaba la vista de tres cuartos de frente).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images): PixelLab solo dibuja las
+tres del oeste, que en el juego salen en espejo.
+Personaje: «Científico Velaria 160», id 886f526d-085c-4ad7-89a0-e39446b9c511 (6 dic, 4 generaciones).
+Las animaciones, cuando el dueño diga qué hace en el juego.
+
+==================== 1. EL PERSONAJE ====================
+
+create_character, modo v3, con la referencia (160 × 160) y las 4 direcciones de GPT · 4 generaciones
+Descripción:
+scientist of a private corporation, short dark brown hair combed up, short full beard, thin gold-rimmed glasses, long clean white lab coat below the knees, buttoned, wide lapels, two big lower pockets, breast pocket with a blue pen and a small white ID card with a purple crescent moon, white shirt with a blue tie, black trousers, black leather shoes, arms hanging relaxed at the sides, empty hands
+
+==================== 2. ANIMACIONES (6 dic) ====================
+Teclear, hablar y encogido: modo v3, 8 fotogramas, abajo (south) y arriba (north), 6 por dirección (12 cada una).
+Los textos de cada dirección van en el direction_prompts de su grupo (PixelLab los guarda):
+  teclear  203e9343-6eea-4b73-a842-fc8a070c367e  «typing quickly on a control panel keyboard»
+  hablar   3d2cb66d-3b19-4c29-b1c2-8238053861be  «shouting a threat and pointing forward» («¡¡¡NUNCA NOS DETENDRÉIS!!!»)
+  encogido da13892b-d0d7-404f-8c37-de6151c69cb1  «cowering on the floor in fear, covering his head and trembling»
+Andar: skeleton-v3, walking-8-frames, stride 1.15, las 5 direcciones, 3 cada una (15):
+  andar    86d5d9c5-4a77-4107-9e1b-fa2456882b4f
+Todo junto, 51 generaciones (más las 4 del personaje). Bajado en pixellab/descarga.zip (backblaze no respondía).
