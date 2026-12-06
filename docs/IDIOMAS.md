@@ -220,7 +220,7 @@ variaciones y con el espaciado del propio `FontFile` y no se mueve.
    árabe...) necesitan otra fuente en `Tema`. Si cambia la
    gramática (el género, `de` + artículo, mayúsculas de los nombres), mirar los sitios que arman frases con nombres traducidos:
    `Idioma.minusculas()` ya deja los nombres alemanes con su mayúscula.
-5. Lo dibujado en imágenes: la palabra del cartel de planta en `tools/cartel_planta_idiomas.py` (`PALABRAS`) y su juego de carteles en
+5. Lo dibujado en imágenes (sin usar desde el 6 dic: los ascensores ya no llevan cartel de planta): la palabra del cartel de planta en `tools/cartel_planta_idiomas.py` (`PALABRAS`) y su juego de carteles en
    `mapa/puerta.gd` (`CARTELES_POR_IDIOMA`).
 6. **Cómo cuenta las plantas:** en España (y en Alemania, Francia o Brasil) la de la calle es la «planta baja» y la de encima, la 1ª; en
    Estados Unidos, Rusia o China la de la calle ya es la 1ª. Si cuenta como estos, su código va en `Planta.CALLE_ES_LA_PRIMERA` (y en la

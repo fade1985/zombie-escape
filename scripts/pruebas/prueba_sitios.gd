@@ -3552,7 +3552,8 @@ func probar_torre() -> void:
 # Con "--captura --edificio torre --departamentos" (tercer edificio, parte 2: cómo se ve; --tipo X, solo ese): el pasillo del
 # vestíbulo y el de la planta 10, enteros y sin penumbra, y cada departamento, con la puerta abajo y arriba, sin zombis: cuántos
 # muebles lleva (esperado: los puestos a mano en Catalogo.SALAS "<sala>-<tipo>"; los "libre" cuentan igual) y su foto
-# (captura-torre-<tipo>-<lado>.png). Luego se cierra
+# (captura-torre-<tipo>-<lado>.png); en la planta 10, también las alarmas del ascensor encendidas (captura-torre-pasillo-alarma.png)
+# y, delante de la primera puerta, el cartel del HUD con el departamento de detrás (captura-torre-pasillo-cartel.png). Luego se cierra
 func probar_departamentos() -> void:
 	var args := OS.get_cmdline_user_args()
 	var solo: String = args[args.find("--tipo") + 1] if "--tipo" in args else ""
@@ -3571,6 +3572,27 @@ func probar_departamentos() -> void:
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.5).timeout
 				Captura.foto("captura-torre-pasillo-%d-%s.png" % [num, lado])
+			if num == 2:   # (y las alarmas del ascensor y de los lectores, encendidas: captura-torre-pasillo-alarma.png)
+				var neon: Node = get_tree().get_first_node_in_group("neon_torre")
+				print("Pasillo de la torre: alarmas %d (esperado: 4)" % neon.alarmas.size())
+				johnny.position = Vector2(planta.sitios[0].ancho * 0.5, planta.sitios[0].alto / 2.0)
+				johnny.get_node("Camara").reset_smoothing()
+				await get_tree().create_timer(0.3).timeout
+				neon.tiempo = 0.0
+				await get_tree().create_timer(0.15).timeout   # (encendida hasta los 0,6 s)
+				Captura.foto("captura-torre-pasillo-alarma.png")
+				# (y delante de la primera puerta, el cartel del HUD dice qué departamento hay detrás: captura-torre-pasillo-cartel.png)
+				var primera: Node2D = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].dir == "arriba" 					and planta.sitios[0].salidas[p.indice].tipo == "puerta")[0]
+				var dentro: Dictionary = planta.sitios[planta.sitios[0].salidas[primera.indice].a]
+				johnny.position = primera.position + Vector2(0, 60)
+				johnny.get_node("Camara").reset_smoothing()
+				await get_tree().create_timer(0.3).timeout
+				print("Pasillo de la torre: delante de la puerta de %s, el cartel dice «%s» (esperado: PLANTA 10 · %s)" % [dentro.tienda,
+					lugar.text, Tienda.nombre(dentro.tienda).to_upper()])
+				Captura.foto("captura-torre-pasillo-cartel.png")
+				johnny.position.x += 200
+				await get_tree().create_timer(0.2).timeout
+				print("Pasillo de la torre: lejos de las puertas, «%s» (esperado: PLANTA 10)" % lugar.text)
 	for tipo in Tienda.de_edificio("torre"):
 		if solo != "" and tipo != solo:
 			continue

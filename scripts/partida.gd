@@ -868,7 +868,9 @@ func cartel_sencillo(sitio: Dictionary) -> String:
 	var edificio: String = planta.get("edificio", "apartamentos")
 	if sitio.tipo == "pasillo":
 		if edificio == "torre":
-			return Planta.nombre_torre(planta.num)
+			# (6 dic, el dueño) las puertas de la torre no tienen rótulo: delante de una, qué departamento hay detrás
+			var detras := departamento_cerca()
+			return Planta.nombre_torre(planta.num) + ("" if detras == "" else " · " + detras)
 		return Planta.nombre_planta(1) if planta.num == 1 else Idioma.t("Planta %d") % Planta.numero_visible(planta.num)
 	if sitio.tipo in ["apartamento", "jefe"] and sitio.has("apt"):
 		match edificio:
@@ -878,6 +880,20 @@ func cartel_sencillo(sitio: Dictionary) -> String:
 				return Idioma.t("Oficina %d") % numero_oficina(sitio)
 			_:
 				return Planta.nombre_de_sitio(sitio)   # (la tienda del centro comercial, como en su ficha)
+	return ""
+
+
+# En el pasillo de Torre Velaria, el departamento que hay detrás de la puerta de la pared de arriba a la que está
+# Johnny delante (cerca de ella, a menos de 2 casillas de su centro y de 4 de la pared), ya traducido: «Informática»,
+# «Recursos Humanos»... Las puertas no llevan rótulo (6 dic, el dueño): lo dice el cartel del HUD (cartel_sencillo). "" si no
+func departamento_cerca() -> String:
+	for puerta in mapa.puertas:
+		var salida: Dictionary = planta.sitios[aqui].salidas[puerta.indice]
+		if salida.dir != "arriba" or salida.get("tipo", "") != "puerta" or salida.get("a", -1) < 0:
+			continue
+		if absf(johnny.position.x - puerta.position.x) < 64.0 and johnny.position.y < puerta.position.y + 128.0:
+			var tipo: String = planta.sitios[salida.a].get("tienda", "")
+			return Tienda.nombre(tipo) if Tienda.TIPOS.has(tipo) else ""
 	return ""
 
 

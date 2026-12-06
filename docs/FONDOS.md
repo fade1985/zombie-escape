@@ -218,5 +218,8 @@ paredes) y `assets/sources/salas/torre/` (muebles). Mismas herramientas que el c
   mesa de dirección, librería, mesa de mezclas, pared de monitores, armero, mesa de entrevistas, cocina del office y maqueta de la
   torre; de lado, solo cubículo, escritorio, sofá, mesa de dirección y de entrevistas. Puestos en las mismas casillas que los de
   la tienda del centro cuyo plano usan (`py tools/muebles_torre.py`, que ya no hace falta: se retoca a mano en `catalogo.gd`).
-- **Con código:** el rótulo del departamento (`neon.gd`, placa blanca y fría iluminada; con `iluminado`), el ventanal con la ciudad
-  de noche (`ventanal.gd`) y el cartel del número de planta junto al ascensor (`puerta.gd`, `cartel_torre`).
+- **Con código:** el rótulo del departamento (`neon.gd`, placa blanca y fría iluminada; con `iluminado`; ya no en el pasillo).
+- **El pasillo (6 dic, rehecho con GPT a partir de la foto del dueño):** suelo y pared de `tools/pasillo_torre_gpt.py`
+  (`suelo/pared/techo-pasillo-torre`), cristaleras oscuras de arriba abajo (`escaparate-cristalera-a/b/c`), kentias, fuentes
+  de agua, lectores de tarjeta y alarmas (`tools/muebles_gpt.py`; originales en `assets/sources/torre-pasillo-gpt/`), y las dos
+  líneas de neón dibujadas con código (`neon_torre.gd`). Sin ventanal a la calle ni cartel de planta. Igual en todas las plantas.

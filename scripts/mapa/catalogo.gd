@@ -86,6 +86,10 @@ const MUEBLES := {
 	"plantapasillo": {"len": 48, "dep": 36, "paredes": "todas", "archivo": "planta-pasillo-gpt"},
 	# la de la galería del centro comercial, de GPT (tools/muebles_gpt.py): una palmera en su maceta alta de piedra blanca
 	"palmera":    {"len": 84,  "dep": 36,  "paredes": "todas", "archivo": "palmera-gpt"},
+	# la del pasillo de Torre Velaria, de GPT (tools/muebles_gpt.py; 6 dic, el dueño): una kentia en su maceta de metal labrado
+	"kentia":     {"len": 80,  "dep": 36,  "paredes": "todas", "archivo": "planta-kentia-gpt"},
+	# y su fuente de agua (6 dic, el dueño; GPT, tools/muebles_gpt.py): gris y blanca, con la garrafa azul
+	"fuentetorre": {"len": 28,  "dep": 24,  "paredes": "todas", "archivo": "fuente-agua-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1470,16 +1474,14 @@ const SALAS := {
 		]},
 	},
 	# Los pasillos de Torre Velaria (tercer edificio), puestos a mano como la galería (mismas casillas: las puertas de los
-	# departamentos, en la 12 y la 40; el ascensor, en la 26, con su cartel a la izquierda, en la 22-24): el distribuidor de
-	# oficina de las plantas 10 a 40, con fuentes de agua, sofás y plantas; y el vestíbulo de la planta baja (que no tiene la
-	# puerta de la 12), con la recepción, la maqueta de la torre y los tornos de acceso
+	# departamentos, en la 12 y la 40; el ascensor, en la 26, con su cartel a la izquierda, en la 22-24): el pasillo de
+	# laboratorio de las plantas 10 a 40, casi vacío (6 dic, el dueño: que se vean las cristaleras de arriba abajo, planta.gd
+	# cristaleras_torre): solo cuatro kentias, delante del trozo de pared blanca que hay entre cada par de cristaleras (en x
+	# 236, 677, 1125 y 1566), y una fuente de agua a la izquierda de cada puerta, en la pared blanca entre la cristalera y la
+	# puerta (en x 401 y 1297; si cambian las cristaleras o las puertas, cambiar esto); y el vestíbulo de la planta baja (que no tiene la puerta de la 12), con la recepción, la maqueta de la torre y los
+	# tornos de acceso
 	"torre": {
-		"colocados": {"abajo": [
-			["plant", 1.0], ["watercooler", 5.0], ["lobbysofa", 18.5], ["plant", 21.5], ["watercooler", 30.0], ["lobbysofa", 34.0],
-			["plant", 37.5], ["lobbysofa", 47.5], ["plant", 51.0],
-			["plant", 1.0, "abajo"], ["watercooler", 19.0, "abajo"], ["plant", 26.0, "abajo"], ["watercooler", 33.0, "abajo"],
-			["plant", 51.0, "abajo"],
-		]},
+		"colocados": {"abajo": [["kentia", 5.375], ["fuentetorre", 10.53125], ["kentia", 19.15625], ["kentia", 33.15625], ["fuentetorre", 38.53125], ["kentia", 46.9375]]},
 	},
 	"vestibulo": {
 		"colocados": {"abajo": [

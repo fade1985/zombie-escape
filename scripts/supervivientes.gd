@@ -300,7 +300,9 @@ func preparar(p: Node) -> void:
 # empieza ya en el equipo
 func elegir() -> void:
 	var s := Guardado.cargar()
-	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados)
+	# (la recepcionista no sale desde el 6 dic, el dueño: su mostrador era el del vestíbulo, que ya no está; vuelve cuando se
+	# decida dónde va con las plantas nuevas de la torre, que se recorren de arriba abajo. Si ya estaba rescatada, sigue igual)
+	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados and not DATOS[id].has("mostrador"))
 	Planta.tienda_fija = {}
 	Planta.mostrador_fijo = 0
 	Planta.rescate_planta = 0

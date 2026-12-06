@@ -18,6 +18,8 @@ const FERRETERIA := preload("res://assets/sprites/puerta-ferreteria.png")
 # y la misma con el cartel rojo de «CERRADO» (24 nov, el dueño; tools/puerta_ferreteria.py ferreteria-cerrado): la salida de la
 # ferretería inversa vista desde dentro
 const FERRETERIA_CERRADO := preload("res://assets/sprites/puerta-ferreteria-cerrado.png")
+# y sin cartel (la de GPT reducida, de la que salen las otras dos): las del pasillo de Torre Velaria (6 dic, el dueño)
+const FERRETERIA_SIN_CARTEL := preload("res://assets/sprites/puerta-ferreteria-entera.png")
 # La misma, un poco más pequeña, de la tienda de electrónica, dentro de un marco de neón rosa y cian (neon_galeria.gd; 17 nov, el dueño)
 const ELECTRONICA := preload("res://assets/sprites/puerta-electronica.png")
 # La puerta doble de cristal sin marco del restaurante (17 nov, el dueño; de GPT, muebles_gpt.py puerta_restaurante): 36 × 43 píxeles
@@ -62,26 +64,6 @@ const ABAJO_SUPER_HOJAS := preload("res://assets/sprites/puerta-abajo-super-hoja
 const ABAJO_METAL := preload("res://assets/sprites/puerta-abajo-metal.png")
 # la misma con la hoja en gris marengo metalizado (tools/puerta_abajo_metal.py): la puerta de la calle del portal de los Apartamentos
 const ABAJO_MARENGO := preload("res://assets/sprites/puerta-abajo-marengo.png")
-# El número de la planta pintado en la pared junto al ascensor (de suelo a moldura): 28 × 42 píxeles, 56 × 84 unidades.
-# Planta baja (0) a 3ª (la azotea no tiene ascensor)
-const CARTELES := [preload("res://assets/sprites/cartel-planta-0.png"), preload("res://assets/sprites/cartel-planta-1.png"),
-	preload("res://assets/sprites/cartel-planta-2.png"), preload("res://assets/sprites/cartel-planta-3.png")]
-# Los mismos con la palabra de cada idioma en vez de «PLANTA» (FLOOR, ANDAR, ETAGE: tools/cartel_planta_idiomas.py); en español,
-# CARTELES. En inglés, ruso y chino la planta de la calle ya es la 1ª (Planta.CALLE_ES_LA_PRIMERA): sus carteles van del 1 al 4
-const CARTELES_POR_IDIOMA := {
-	"en": [preload("res://assets/sprites/cartel-planta-0-en.png"), preload("res://assets/sprites/cartel-planta-1-en.png"),
-		preload("res://assets/sprites/cartel-planta-2-en.png"), preload("res://assets/sprites/cartel-planta-3-en.png")],
-	"pt_BR": [preload("res://assets/sprites/cartel-planta-0-pt_BR.png"), preload("res://assets/sprites/cartel-planta-1-pt_BR.png"),
-		preload("res://assets/sprites/cartel-planta-2-pt_BR.png"), preload("res://assets/sprites/cartel-planta-3-pt_BR.png")],
-	"de": [preload("res://assets/sprites/cartel-planta-0-de.png"), preload("res://assets/sprites/cartel-planta-1-de.png"),
-		preload("res://assets/sprites/cartel-planta-2-de.png"), preload("res://assets/sprites/cartel-planta-3-de.png")],
-	"fr": [preload("res://assets/sprites/cartel-planta-0-fr.png"), preload("res://assets/sprites/cartel-planta-1-fr.png"),
-		preload("res://assets/sprites/cartel-planta-2-fr.png"), preload("res://assets/sprites/cartel-planta-3-fr.png")],
-	"ru": [preload("res://assets/sprites/cartel-planta-0-ru.png"), preload("res://assets/sprites/cartel-planta-1-ru.png"),
-		preload("res://assets/sprites/cartel-planta-2-ru.png"), preload("res://assets/sprites/cartel-planta-3-ru.png")],
-	"zh_CN": [preload("res://assets/sprites/cartel-planta-0-zh_CN.png"), preload("res://assets/sprites/cartel-planta-1-zh_CN.png"),
-		preload("res://assets/sprites/cartel-planta-2-zh_CN.png"), preload("res://assets/sprites/cartel-planta-3-zh_CN.png")],
-}
 # La salida de incendios del fondo del pasillo (las escaleras, en el muro de la derecha): una hoja de chapa roja metida en el
 # hueco, vista de canto desde arriba, con su barra antipánico larga sobresaliendo hacia el pasillo y las escaleras detrás.
 # 36 × 36 píxeles (72 × 72 unidades): los 4 primeros píxeles son del suelo del pasillo, por donde sobresale la barra
@@ -94,11 +76,10 @@ const HUECO := Color("1a1410")
 # columnas de la plancha), y el marco, del color de su contorno
 const HOJA_ACERO := preload("res://assets/sprites/puerta-metal-lado-cerrada.png")
 const MARCO_ACERO := Color("1d1b2c")
-# El ascensor (elevatorFront de src/render.js): acero, su marco y la cinta de peligro amarilla y negra
-const ACERO := {"luz": Color("76807c"), "medio": Color("566060"), "sombra": Color("3d4545"), "filo": Color("1e2324")}
-const OSCURO := Color("0c0a0e")
-const CINTA := Color("c9a227")
-const CINTA_RAYA := Color("1a1712")
+# El ascensor: la sombra de su cinta de peligro (ascensor_portal)
+# El lector de tarjetas de las puertas del pasillo de la torre (lector)
+const LECTOR_ROJO := preload("res://assets/sprites/lector-tarjeta-rojo.png")
+const LECTOR_VERDE := preload("res://assets/sprites/lector-tarjeta-verde.png")
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
 # Las placas del pasillo, como en un edificio de verdad: la letra de cada piso junto a su puerta, de latón y rota, torcida en
 # su sitio en la pared de arriba y arrancada y tirada en el suelo en la de abajo (tools/placas_rotas.py: A, B, C y D, una al lado de
@@ -143,6 +124,8 @@ var galeria := false     # si es del pasillo de las tiendas del centro comercial
 var limpia := false      # si es de una zona segura (lo pone mapa.gd: ZONAS_SEGURAS): sin sangre
 var metal := false       # si es de chapa gris como la de fuera (lo pone mapa.gd): las de la sala de mantenimiento y la de las viviendas a ella
 var marengo := false     # con la hoja gris marengo (lo pone mapa.gd): la de la calle del portal de los Apartamentos
+var lector := false      # con el lector de tarjetas a su derecha (lo pone mapa.gd): las del pasillo de Torre Velaria
+var placa_centro := 0.0   # la placa de la sala de mantenimiento, centrada aquí (x desde la puerta; 0 = a la derecha del marco, como siempre). En la torre la pone mapa.gd
 var cartel: Node2D = null   # las escaleras: su cartel EXIT de la pared de arriba (cartel_salida.gd, lo pone mapa.gd)
 var abierta := true:     # si se puede pasar
 	set(valor):
@@ -319,16 +302,24 @@ func _draw() -> void:
 			if dibujo == "piso":
 				var modelo: int = {"A": 0, "B": 1}.get(salida.get("placa", ""), 2)
 				draw_texture_rect_region(PISO, Rect2(-36, -86, 72, 86), Rect2(Vector2(modelo * PISO_DIBUJO.x, 0), PISO_DIBUJO))
+			elif lector:
+				# (las del pasillo de la torre: la de la ferretería, de cristal y de una hoja, sin el cartel de «OPEN»; 6 dic, el dueño)
+				draw_texture_rect(FERRETERIA_SIN_CARTEL, Rect2(-30, -86, 60, 86), false)
 			else:
 				draw_texture_rect(DIBUJO[dibujo], Rect2(-36, -86, 72, 86), false)
 			if dibujo == "servicio":
-				cartel_mantenimiento(Vector2(46, -64))   # a la derecha del marco, a la altura del de TRASTEROS
+				# a la derecha del marco, a la altura del de TRASTEROS (en la torre, en el centro de la pared blanca: placa_centro)
+				cartel_mantenimiento(Vector2(46 if placa_centro == 0.0 else placa_centro - PLACA_MANTENIMIENTO.get_width(), -64))
 			elif salida.get("placa", "") == "llave":
 				placa_de_piso(Vector2(42, -78), PLACA_PARED, Vector2(38, -80))
 			elif salida.has("placa"):
 				# la letra del piso en una placa azul pequeña como la de la planta (la del ascensor), a la derecha del marco y
 				# a la altura de los ojos (antes, una de latón rota y torcida: PLACA_PARED)
 				cartel_azul(salida.placa, Vector2(42, -64), PLACA_AZUL)
+			if lector:
+				# el lector de tarjetas (de GPT, muebles_gpt.py lector_rojo/verde; 6 dic, el dueño), a la derecha del marco y a la
+				# altura de la mano: con la luz roja si está cerrada (la del jefe, hasta tener el código) y verde si se puede pasar
+				draw_texture_rect(LECTOR_VERDE if abierta else LECTOR_ROJO, Rect2(38, -54, 16, 32), false)
 		"abajo":
 			# Vista desde arriba: el hueco en el muro de abajo, con el marco y la hoja
 			# (y la entrada de la electrónica normal vista desde dentro: una puerta metálica de una hoja con su pomo; 28 nov, el dueño)
@@ -390,39 +381,12 @@ func _draw() -> void:
 			draw_rect(Rect2(borde, -32, 8, 64), HOJA)
 
 
-# El ascensor averiado, de frente: más ancho que una puerta, con su marco, dos hojas de acero cerradas, la
-# lucecita de encima apagada en rojo y una cinta de peligro horizontal, de lado a lado a media altura, que lo
-# bloquea. Ya arreglado (al caer el jefe de la planta, ver arreglar_ascensor en partida.gd), sin la cinta y con la
-# lucecita encendida en verde
+# El ascensor averiado, de frente: el de los Apartamentos (abajo, ascensor_portal) en los tres edificios (6 dic, el dueño: el del
+# centro comercial y el de la torre, antes pintados con código, desentonaban con el estilo del juego), con la lucecita de encima
+# apagada en rojo y la cinta de peligro que lo bloquea. Ya arreglado (al caer el jefe de la planta, ver arreglar_ascensor en
+# partida.gd), sin la cinta y con la lucecita encendida en verde
 func ascensor() -> void:
-	if not centro and not salida.has("planta_torre"):
-		ascensor_portal()
-		return
-	var w := 80.0
-	var alto := 80.0
-	var x0 := -w / 2.0
-	var arriba := -alto
-	# el marco
-	draw_rect(Rect2(x0 - 8, arriba - 8, w + 16, alto + 8), ACERO.filo)
-	draw_rect(Rect2(x0 - 6, arriba - 6, w + 12, alto + 6), ACERO.medio)
-	draw_rect(Rect2(x0 - 6, arriba - 6, w + 12, 2), ACERO.luz)
-	draw_rect(Rect2(x0 - 6, arriba - 4, 2, alto + 4), ACERO.luz)
-	draw_rect(Rect2(x0 + w + 4, arriba - 4, 2, alto + 4), ACERO.sombra)
-	draw_rect(Rect2(x0, arriba, w, alto), OSCURO)
-	# las dos hojas cerradas
-	draw_rect(Rect2(x0, arriba, w, alto), ACERO.medio)
-	draw_rect(Rect2(x0, arriba, w, 2), ACERO.luz)
-	draw_rect(Rect2(-1, arriba, 2, alto), ACERO.filo)
-	draw_rect(Rect2(x0, -4, w, 4), ACERO.sombra)
-	# la lucecita de encima: apagada en rojo o, ya arreglado, encendida en verde
-	draw_rect(Rect2(-6, arriba - 6, 12, 4), ACERO.filo)
-	draw_rect(Rect2(-4, arriba - 6, 8, 2), Color("5fd35a") if abierta else Color("6a1c1c"))
-	if not abierta:
-		# la cinta, a media altura de las hojas y sin llegar al cartel de la planta (que acaba 18 a la izquierda de ellas)
-		draw_rect(Rect2(x0 - 10, -34, w + 20, 2), CINTA_SOMBRA)
-		cinta(x0 - 10, -44, w + 20)
-	if salida.has("planta") and not salida.get("sin_cartel", false):   # (la galería del centro comercial, sin él: planta.gd)
-		cartel_planta()
+	ascensor_portal()
 
 
 # El de los Apartamentos, de GPT (tools/ascensor_gpt.py): acero sucio y arañado, de 41 × 46 píxeles (82 × 92 unidades), con
@@ -441,9 +405,9 @@ func ascensor_portal() -> void:
 			var largo := minf(96.0, 51.0 - x)
 			draw_texture_rect_region(CINTA_GPT, Rect2(x, -46, largo, 12), Rect2(0, 0, largo / 2.0, 6))
 			x += largo
-	if salida.get("planta", -1) >= 0:
+	if salida.get("planta", -1) >= 0 and not salida.get("sin_cartel", false):   # (la galería y la torre, sin ella: planta.gd)
 		# a su derecha, la placa azul de la planta, como la de MANTENIMIENTO: «PLANTA 0» (en inglés, ruso y chino la de la
-		# calle ya es la 1ª: Planta.CALLE_ES_LA_PRIMERA). Antes, el número grande pintado a la izquierda (cartel_planta)
+		# calle ya es la 1ª: Planta.CALLE_ES_LA_PRIMERA). Antes, el número grande pintado a la izquierda
 		var num: int = salida.planta + (1 if Idioma.actual in Planta.CALLE_ES_LA_PRIMERA else 0)
 		# (en español, la de la calle es «PLANTA BAJA», como en el nombre de la planta; en los demás idiomas, con su número)
 		var texto: String = "PLANTA BAJA" if Idioma.actual == "es" and num == 0 else (Idioma.t("Planta %d") % num).to_upper()   # no-tr (solo en español)
@@ -500,42 +464,6 @@ func placa_de_piso(acero: Vector2, rota: Dictionary, laton: Vector2) -> void:
 	draw_texture_rect_region(rota.hoja, Rect2(laton, tam * 2), Rect2("ABCD".find(salida.placa) * tam.x, 0, tam.x, tam.y))   # no-tr (las letras de las placas, para buscar su dibujo)
 
 
-# El cartel de la planta, junto al ascensor, a su izquierda (a 10 unidades del marco): el número pintado con plantilla
-# en la pared, con «PLANTA» pequeño encima (en otro idioma, su palabra: CARTELES_POR_IDIOMA), de suelo a moldura (la planta baja, el 0,
-# como en los botones de los ascensores). Las pinturas son de PixelLab (tools/guias_cartel.py)
-func cartel_planta() -> void:
-	if salida.has("planta_torre"):
-		cartel_torre(salida.planta_torre)
-		return
-	var planta: int = salida.planta
-	var carteles: Array = CARTELES_POR_IDIOMA.get(Idioma.actual, CARTELES)
-	if planta >= 0 and planta < carteles.size():
-		draw_texture_rect(carteles[planta], Rect2(-114, -84, 56, 84), false)
-
-
-# El cartel de Torre Velaria (0, 10, 20, 30 o 40: el ascensor solo para cada diez plantas), en el mismo sitio que los demás: el
-# número pintado con plantilla en una placa clara, hecho con código (cada píxel del dibujo, 8 unidades)
-const CIFRAS := {"0": ["XXX", "X.X", "X.X", "X.X", "XXX"], "1": [".X.", "XX.", ".X.", ".X.", "XXX"],
-	"2": ["XXX", "..X", "XXX", "X..", "XXX"], "3": ["XXX", "..X", "XXX", "..X", "XXX"], "4": ["X.X", "X.X", "XXX", "..X", "..X"]}
-const PINTURA := Color("1f2430")        # los números, pintados en oscuro
-const PLACA_TORRE := Color("c9cdd3")    # la placa clara de detrás (el cristal esmerilado y la piedra son casi de su color)
-func cartel_torre(numero: int) -> void:
-	var texto := str(numero)
-	var px := 8.0
-	var ancho := texto.length() * 3 * px + (texto.length() - 1) * px
-	var x := -86.0 - ancho / 2.0   # centrado en el sitio del cartel (de -114 a -58)
-	var y := -56.0
-	draw_rect(Rect2(-114, -80, 56, 68), PINTURA)
-	draw_rect(Rect2(-112, -78, 52, 64), PLACA_TORRE)
-	for ch in texto:
-		var filas: Array = CIFRAS[ch]
-		for f in 5:
-			for c in 3:
-				if filas[f][c] == "X":
-					draw_rect(Rect2(x + c * px, y + f * px, px, px), PINTURA)
-		x += 4 * px
-
-
 # Una placa: el borde oscuro y el metal, con su brillo arriba y a la izquierda y su sombra abajo y a la derecha
 func placa(r: Rect2, metal: Dictionary) -> void:
 	draw_rect(r, metal.filo)
@@ -553,13 +481,3 @@ func letra(filas: Array, donde: Vector2, px: float, color: Color) -> void:
 		for c in filas[f].length():
 			if filas[f][c] == "X":
 				draw_rect(Rect2(donde + Vector2(c, f) * px, Vector2(px, px)), color)
-
-
-# Cinta de peligro: franja amarilla con rayas negras en diagonal, hecha a escalones de píxel
-func cinta(x: float, y: float, largo: float) -> void:
-	draw_rect(Rect2(x, y, largo, 10), CINTA)
-	for sx in range(0, int(largo), 12):
-		for j in 5:
-			var px := sx + j * 2
-			if px + 4 <= largo:
-				draw_rect(Rect2(x + px, y + 8 - j * 2, 4, 2), CINTA_RAYA)

@@ -920,10 +920,14 @@ en una línea.
   `docs/PLAN_TERCER_EDIFICIO.md`) también son tipos de `Tienda.TIPOS`, con `"edificio": "torre"`: toman el plano de una
   tienda del centro (`"presta"`, `Tienda.plano_de`), pero con muebles propios (`colocados` de `<sala>-<tipo>`, puestos con
   `py tools/muebles_torre.py` a partir de los de esa tienda), suelos y paredes propios (`Mapa.ESTILO_TIENDA`) y su rótulo
-  iluminado en vez del neón (`neon.gd`, `iluminado`); su pasillo es el de `Catalogo.SALAS["torre"]` y el vestíbulo, el de
-  `"vestibulo"` (`Planta.generar`, `estilo_pasillo`), con el ventanal de la ciudad de noche (`ventanal.gd`) en vez de
-  escaparates y el cartel de la planta (0, 10...40) dibujado en `puerta.gd` (`cartel_torre`); se miran con
-  `--edificio torre --torre` y `--edificio torre --departamentos` (`--tipo X`);
+  iluminado en vez del neón (`neon.gd`, `iluminado`). Su pasillo (6 dic), el mismo en todas las plantas, también la baja: el de
+  `Catalogo.SALAS["torre"]` (cuatro kentias y dos fuentes de agua), suelo y pared de GPT (`tools/pasillo_torre_gpt.py`),
+  cristaleras de arriba abajo en la pared de arriba (`Planta.cristaleras_torre`, en `escaparates`), dos líneas de neón con
+  sus luces y las alarmas rojas que se encienden y se apagan (`neon_torre.gd`, a los lados del ascensor y encima del lector de
+  cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos: delante de una puerta,
+  el cartel del HUD dice qué departamento hay detrás (`partida.departamento_cerca`). El vestíbulo de mármol
+  (`"vestibulo"`) y el mostrador de la recepcionista quedan sin usar (la recepcionista no sale: `Supervivientes.elegir`). Se
+  miran con `--edificio torre --torre` y `--edificio torre --departamentos` (`--tipo X`);
   `viviendas.gd`, el pasillo de los rescatados (nueve habitaciones: las de la torre, `TORRE`, la cuarta de arriba, la
   cuarta de abajo y la del fondo, con su puerta de lado; las de quien aún no está en `Supervivientes.DATOS`, cerradas). Se ve como una casa por dentro desde arriba ("cajas" en el sitio): cada
   habitación y el pasillo, cerrados por sus tabiques de una casilla de grueso, lisos y de un gris muy oscuro (`tabique.gd` y
@@ -1005,7 +1009,7 @@ en una línea.
   queda verde vivo, sin que le afecte la penumbra, con halo y una luz verde de verdad (la de `lampara.gd`); si Johnny
   vuelve a una planta ya pasada, nace encendido. Dibujados a mano con `py tools/puerta_salida.py` (a esa anchura PixelLab
   no dibuja). Se prueba con `--salida`.
-- `cara_pared.gd`, `neon.gd` (el letrero de neón de las tiendas y el rótulo iluminado de los departamentos de la torre), `ventanal.gd` (el ventanal con la ciudad de noche del pasillo de la torre); `tele_salon.gd` (M91: la tele de un salón que enseña las noticias, ver abajo), `ordenador.gd` (la mesa; `novedades(s)` dice qué programas tienen algo nuevo), `arrimable.gd`, `zona_usar.gd` (la zona de delante de esos muebles: con Johnny en ella, se abren con la acción `usar` (E, B en el mando, el botón del móvil; desde el 13 nov atacar solo ataca, también delante de ellos); `johnny.ante_mueble` dice delante de cuál está; `--armarito-clic`),
+- `cara_pared.gd`, `neon.gd` (el letrero de neón de las tiendas y el rótulo iluminado de los departamentos de la torre), `neon_torre.gd` (las dos líneas de neón y las alarmas del pasillo de la torre); `tele_salon.gd` (M91: la tele de un salón que enseña las noticias, ver abajo), `ordenador.gd` (la mesa; `novedades(s)` dice qué programas tienen algo nuevo), `arrimable.gd`, `zona_usar.gd` (la zona de delante de esos muebles: con Johnny en ella, se abren con la acción `usar` (E, B en el mando, el botón del móvil; desde el 13 nov atacar solo ataca, también delante de ellos); `johnny.ante_mueble` dice delante de cuál está; `--armarito-clic`),
   `exclamacion.gd` (el «!» que bota encima de la mesa del ordenador y de la taquilla mientras haya algo nuevo, y encima
   del banco, el baúl y la puerta de los trasteros mientras no se haya visto su tutorial; se
   pone con una `condicion` y se mira cada segundo; su dibujo, de GPT, `assets/sprites/exclamacion.png`, y el pequeño de los
@@ -1079,7 +1083,8 @@ en una línea.
 - **El trailer:** `trailer.py` lo graba con el Movie Maker de Godot y lo monta con ffmpeg (ver `docs/TRAILER.md`).
 - **El bot:** `bot.py` lanza al jugador automático (contra los jefes, partidas enteras o carreras) y hace los resúmenes
   (ver `docs/BOT.md`).
-- **Lo dibujado en otro idioma:** `cartel_planta_idiomas.py` hace los carteles de planta con la palabra de cada idioma («FLOOR»,
+- **Lo dibujado en otro idioma** (sin usar desde el 6 dic: ningún ascensor lleva ya cartel de planta, que se lee en el HUD):
+  `cartel_planta_idiomas.py` hace los carteles de planta con la palabra de cada idioma («FLOOR»,
   «ANDAR», «ETAGE»: `cartel-planta-N-<idioma>.png`).
 - **El número de la planta, gastado:** los carteles limpios están en `assets/sources/cartel/limpios/` (ahí escriben `guias_cartel.py sprites`
   y `cartel_planta_idiomas.py`) y `cartel_roto.py` saca de ellos los del juego (`assets/sprites/cartel-planta-*.png`), con la pintura

@@ -316,6 +316,15 @@ MUEBLES = {
     # la palmera de la galería del centro comercial (17 nov, catalogo.gd: "palmera"): una areca en su maceta alta de piedra
     # blanca con motas; algo más alta que Johnny (48)
     "palmera": ("assets/sources/palmera-gpt.webp", "assets/sprites/mueble-palmera.png", 42, 65, True),
+    # la del pasillo de Torre Velaria (6 dic, el dueño, de su foto; catalogo.gd: "kentia"): una kentia en su maceta abombada de
+    # metal plateado labrado, con alguna hoja seca
+    "kentia": ("assets/sources/torre-pasillo-gpt/planta-kentia-gpt.webp", "assets/sprites/mueble-kentia.png", 40, 60, True),
+    # la fuente de agua del pasillo de Torre Velaria (6 dic, el dueño, de su foto; catalogo.gd: "fuentetorre"): gris y blanca, con
+    # los grifos rojo y azul y la garrafa azul encima; a 14 de ancho para que quepa en la pared blanca entre la cristalera y la puerta
+    "fuentetorre": ("assets/sources/torre-pasillo-gpt/fuente-agua-gpt.webp", "assets/sprites/mueble-fuentetorre.png", 14, 52, True),
+    # la luz de alarma de la pared del pasillo de Torre Velaria, encendida y apagada (6 dic, el dueño, de su foto; neon_torre.gd)
+    "alarma_on": ("assets/sources/torre-pasillo-gpt/alarma-encendida-gpt.webp", "assets/sprites/alarma-torre-encendida.png", 12, 12, False),
+    "alarma_off": ("assets/sources/torre-pasillo-gpt/alarma-apagada-gpt.webp", "assets/sprites/alarma-torre-apagada.png", 12, 12, False),
     # el banco de la galería del centro comercial (17 nov, catalogo.gd: "bancogaleria"): acero inoxidable y listones de
     # madera, en medio del pasillo delante de las dos tiendas de abajo. Los huecos entre los listones del respaldo y bajo
     # el asiento, todo el negro puro (el contorno es casi negro)
@@ -402,6 +411,16 @@ MUEBLES = {
     # el de «CERRADO», rojo (24 nov, el dueño): el de la salida de la ferretería inversa vista desde dentro (tools/puerta_ferreteria.py
     # ferreteria-cerrado); casi tan ancho como el cristal, para que se note (las siete letras no llegan a leerse)
     "cartel_cerrado": ("assets/sources/centro/cartel-cerrado-gpt.webp", "assets/sprites/cartel-cerrado.png", 24, 18, False),
+    # las cristaleras del pasillo de Torre Velaria (2 dic, el dueño, de su foto de un pasillo de laboratorio): la sala de detrás, a
+    # oscuras (no se ve nada); entera (a), agrietada (b) y con el pilotito verde de emergencia (c). Las pone planta.gd en la pared
+    # de arriba, como los escaparates de la galería
+    "cristalera_a": ("assets/sources/torre-pasillo-gpt/cristalera-a-gpt.webp", "assets/sprites/escaparate-cristalera-a.png", 64, 48, False),
+    "cristalera_b": ("assets/sources/torre-pasillo-gpt/cristalera-b-gpt.webp", "assets/sprites/escaparate-cristalera-b.png", 64, 48, False),
+    "cristalera_c": ("assets/sources/torre-pasillo-gpt/cristalera-c-gpt.webp", "assets/sprites/escaparate-cristalera-c.png", 64, 48, False),
+    # el lector de tarjetas de las puertas de ese pasillo (6 dic, el dueño, de su foto): con la luz roja (cerrada) y con la verde
+    # (abierta); lo pinta puerta.gd a la derecha de cada puerta
+    "lector_rojo": ("assets/sources/torre-pasillo-gpt/control-acceso-rojo-gpt.webp", "assets/sprites/lector-tarjeta-rojo.png", 8, 16, False),
+    "lector_verde": ("assets/sources/torre-pasillo-gpt/control-acceso-verde-gpt.webp", "assets/sprites/lector-tarjeta-verde.png", 8, 16, False),
 }
 
 

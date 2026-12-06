@@ -263,8 +263,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		"jefe": su_jefe if su_jefe != "" else ed.jefe, "el_jefe": mini.get("el", ed.el_jefe)}
 	var ancho := PASILLO_COLS * CASILLA
 	var alto := PASILLO_FILAS * CASILLA
-	# en la torre, el vestíbulo (la planta baja) tiene el suyo, de mármol; las demás plantas, el distribuidor de oficina
-	var estilo_pasillo: String = "vestibulo" if edificio == "torre" and num == 1 else ed.pasillo
+	# (en la torre, desde el 6 dic, el dueño, todas las plantas con el mismo pasillo de cristaleras, también la baja: se van a
+	# recorrer de arriba abajo. El vestíbulo de mármol, con la recepción y los tornos, se queda en Catalogo.SALAS "vestibulo"
+	# sin usar, como el mostrador de la recepcionista: la recepcionista no sale mientras tanto, supervivientes.gd elegir)
+	var estilo_pasillo: String = ed.pasillo
 	var pasillo := {"tipo": "pasillo", "nombre": planta.nombre, "ancho": ancho, "alto": alto, "salidas": [],
 		"zombis": [], "limpio": true, "visitado": true, "dueno": Muebles.plano_rectangular(PASILLO_COLS, PASILLO_FILAS),
 		"surtido": rng.randi(), "estilo": estilo_pasillo, "escaparates": []}
@@ -414,7 +416,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if estilo_pasillo == "galeria":
 		pasillo.salidas.back().sin_cartel = true   # (17 nov: sin el número de la planta en la pared, mientras el dueño la rehace)
 	if edificio == "torre":
-		pasillo.salidas.back().planta_torre = (num - 1) * 10   # su cartel (0, 10, 20...), pintado con código (puerta.gd)
+		# (sin cartel desde el 6 dic, el dueño: la planta ya se lee en el HUD de abajo. "planta_torre" queda para que puerta.gd
+		# pinte el ascensor de acero del centro y no el del portal)
+		pasillo.salidas.back().planta_torre = (num - 1) * 10
+		pasillo.salidas.back().sin_cartel = true
 	# por donde se ha llegado: solo en la planta baja, el portal del edificio, a la izquierda. En las demás plantas no hay otra
 	# puerta: se llega por las escaleras de la derecha, las mismas por las que se salió de la planta de abajo (como en un
 	# edificio de verdad, que no hay que rodear); y por ellas se sigue subiendo
@@ -455,6 +460,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		# (17 nov: la galería, sin apliques mientras el dueño la rehace. Se sortean igual y se quitan después, para no
 		# cambiar lo que sale al azar en el resto de la planta)
 		pasillo.apliques = []
+	if estilo_pasillo == "torre":
+		# (2 dic: las cristaleras de la torre, con los apliques entre ellas. Se sortean igual y se cambian después, para no
+		# cambiar lo que sale al azar en el resto de la planta)
+		cristaleras_torre(pasillo, ancho)
 	# los muebles del pasillo, sin tapar ninguna puerta ni escaparate y dejando ir de una punta a la otra
 	var delante_escaparates: Array = pasillo.escaparates.map(func(e): return Rect2(e.x - ESCAPARATE_MEDIO, MURO,
 		ESCAPARATE_MEDIO * 2, 60))
@@ -470,6 +479,18 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		var borde := MURO / CASILLA
 		pasillo.muebles = Muebles.colocados(Catalogo.SALAS[estilo_pasillo].colocados.abajo, {"id": 0, "c0": borde, "f0": borde,
 			"ancho": PASILLO_COLS - 2 * borde, "fondo": PASILLO_FILAS - 2 * borde})
+	if estilo_pasillo == "torre":
+		# (6 dic, el dueño) la puerta de la sala de mantenimiento es más ancha que las de cristal: su fuente de agua, en el
+		# centro de la pared blanca que queda entre la cristalera y su marco (la placa, al otro lado: mapa.gd)
+		for s in pasillo.salidas:
+			if s.dir == "arriba" and s.get("placa", "") == "llave":
+				var desde := float(MURO)
+				for e in pasillo.escaparates:
+					if e.x < s.en:
+						desde = maxf(desde, e.x + CRISTALERA / 2.0)
+				for m in pasillo.muebles:
+					if m.tipo == "fuentetorre" and absf(m.x - s.en) < 80.0:
+						m.x = roundf((desde + s.en - 36.0) / 4.0) * 2.0
 	if estilo_pasillo == "pasillo":
 		# las plantas del pasillo de los Apartamentos (un ficus mustio de GPT), puestas a mano contra la pared de arriba: a la
 		# izquierda del ascensor, a la izquierda de las puertas de los pisos A y B y, en la planta baja, a la izquierda de la de la sala de
@@ -613,6 +634,46 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		planta.sitios.append(Viviendas.generar(rng.randi(), planta.mantenimiento, 1))
 		planta.sitios[planta.mantenimiento].salidas[1].a = planta.viviendas
 	return planta
+
+
+# Las cristaleras del pasillo de Torre Velaria (2 y 6 dic, el dueño, de su foto de un pasillo de laboratorio farmacéutico):
+# ventanas de arriba abajo de la pared con la sala de detrás a oscuras (de GPT, tools/muebles_gpt.py cristalera_a/b/c), en la pared
+# de arriba, en cada tramo libre entre la pared de la izquierda, las puertas, el ascensor y la pared de la derecha:
+# tantas como quepan, separadas por un trozo de pared blanca; si en un tramo solo cabe una, pegada a su derecha. Van en "escaparates" (mapa.gd, poner_escaparates, que les
+# pone a veces sangre en el cristal), apoyadas en el suelo ("pie"). Casi todas enteras; alguna agrietada o con el pilotito verde
+const CRISTALERA := 128.0       # su ancho, en unidades (64 píxeles; de alto, 48: toda la pared)
+const CRISTALERA_HUECO := 40.0  # la pared blanca entre dos cristaleras
+static func cristaleras_torre(pasillo: Dictionary, ancho: float) -> void:
+	var estorbos: Array = [[0.0, MURO]]   # la pared de la izquierda
+	for s in pasillo.salidas:
+		if s.dir == "arriba":
+			# (las puertas, con el lector de tarjetas a su derecha: puerta.gd)
+			estorbos.append([s.en - 50, s.en + 50] if s.tipo == "ascensor" else [s.en - 40, s.en + 60])
+	estorbos.append([ancho - MURO, ancho])
+	estorbos.sort_custom(func(p, q): return p[0] < q[0])
+	var cual := 0
+	for i in range(estorbos.size() - 1):
+		var a: float = estorbos[i][1] + 12.0
+		var b: float = estorbos[i + 1][0] - 12.0
+		var largo := b - a
+		if largo < 40.0:
+			continue
+		var n := int((largo + CRISTALERA_HUECO) / (CRISTALERA + CRISTALERA_HUECO))
+		if n == 0:
+			continue
+		var ocupa := n * CRISTALERA + (n - 1) * CRISTALERA_HUECO
+		var x0 := a + (largo - ocupa) / 2.0
+		if n == 1 and (largo - ocupa) / 2.0 >= 50.0:
+			x0 = b - ocupa   # (pegada a la derecha del tramo)
+		for k in n:
+			var medio := x0 + CRISTALERA / 2.0 + k * (CRISTALERA + CRISTALERA_HUECO)
+			var dado := posmod(int(pasillo.get("surtido", 0)) + cual * 7, 5)
+			pasillo.escaparates.append({"x": roundf(medio), "tienda": ["cristalera-a", "cristalera-a", "cristalera-a",
+				"cristalera-b", "cristalera-c"][dado], "pie": 1.0})   # no-tr (nombres de archivo)
+			cual += 1
+	# (sin apliques desde el 6 dic, el dueño: la luz la dan las dos líneas de neón de la pared, mapa.gd poner_neon_torre; los
+	# huecos de pared blanca entre las cristaleras se quedan)
+	pasillo.apliques = []
 
 
 # El código de la sala del jefe en Torre Velaria (cerrojo "codigo"): tres cifras al azar, cada una en un ordenador

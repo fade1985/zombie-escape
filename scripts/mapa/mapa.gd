@@ -229,8 +229,7 @@ const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # l
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const FELPUDO_CENTRO := preload("res://assets/sprites/felpudo-centro.png")   # el de la entrada del centro comercial (galería)
-const VENTANAL := preload("res://scripts/mapa/ventanal.gd")
-const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 40 de la torre (el Sujeto 1)   # el ventanal con la ciudad de noche del pasillo de la torre
+const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 40 de la torre (el Sujeto 1)
 # Los peligros de las tiendas del centro comercial, y la porquería del Glotón (peligros.gd): cada uno con su nodo
 const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": preload("res://scripts/peligros/fuego.gd"),
 	"agua": preload("res://scripts/peligros/agua.gd"),
@@ -330,7 +329,9 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 		dueno = sitio.dueno
 		if sitio.tipo == "pasillo":
 			var estilo: String = sitio.get("estilo", "pasillo")
-			estilos[0] = textura(estilo, "")
+			# (el de la torre, terrazo y paneles blancos de GPT, tools/pasillo_torre_gpt.py: suelo-torre es la moqueta de
+			# los departamentos)
+			estilos[0] = textura("pasillo-torre" if estilo == "torre" else estilo, "")
 			tapa = load("res://assets/sprites/tapa-%s.png" % PASILLOS[estilo].tapa)
 			if sitio.get("alfombra", false):   # M95: la del pasillo de la planta baja de los Apartamentos (planta.gd)
 				alfombra = load("res://assets/sprites/alfombra-baja.png")
@@ -412,7 +413,8 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 
 	centro = sitio.get("tienda", "") != "" or sitio.get("estilo", "") in ["galeria", "azotea", "torre", "vestibulo", "laboratorio"]
 	galeria = sitio.get("estilo", "") == "galeria"
-	limpio = galeria or Tienda.TIPOS.get(sitio.get("tienda", ""), {}).get("limpia", false)
+	# (y el pasillo de la torre, mientras se rehace: 6 dic, el dueño)
+	limpio = galeria or sitio.get("estilo", "") == "torre" or Tienda.TIPOS.get(sitio.get("tienda", ""), {}).get("limpia", false)
 	if centro:
 		dado_restos.seed = int(sitio.get("surtido", 0)) + 7
 		if not limpio:
@@ -453,6 +455,8 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_escaparates()
 	if galeria:
 		poner_neones_galeria()
+	if sitio.get("estilo", "") == "torre":
+		poner_neon_torre()
 	poner_colgados()
 	poner_peligros()
 	if sitio.has("laboratorio"):
@@ -1157,6 +1161,9 @@ func poner_puertas() -> void:
 		puerta.centro = centro
 		puerta.tienda = sitio.get("tienda", "")
 		puerta.galeria = sitio.get("estilo", "") == "galeria"
+		# (el lector de tarjetas, en las puertas de los departamentos de la torre; la de la sala de mantenimiento, con su placa,
+		# se queda con su puerta de servicio)
+		puerta.lector = sitio.get("estilo", "") == "torre" and salida.dir == "arriba" and salida.tipo == "puerta" 			and salida.get("placa", "") != "llave"
 		puerta.limpia = sitio.tipo in ZONAS_SEGURAS
 		# las de chapa gris: las de la sala de mantenimiento y la de las viviendas que vuelve a ella (la de la izquierda)
 		# y la de la calle del portal de los Apartamentos (la de llegada de la planta baja), igual pero gris marengo
@@ -1173,7 +1180,9 @@ func poner_puertas() -> void:
 			# delante de la cara del muro (que tiene su pie en la misma "y")
 			puerta.position.y += 1
 			cosas.add_child(puerta)
-			if salida.has("neon"):
+			# (en el pasillo de Torre Velaria, sin rótulo encima de las puertas desde el 6 dic, el dueño: qué hay detrás se dirá al
+			# acercarse)
+			if salida.has("neon") and sitio.get("estilo", "") != "torre":
 				# la fachada de una tienda del centro comercial: su letrero de neón encima de la puerta
 				var neon := NEON.new()
 				neon.texto = Tienda.neon(salida.neon)   # (ya traducido)
@@ -1433,6 +1442,36 @@ func poner_apliques() -> void:
 		cosas.add_child(luz)
 
 
+# Las dos líneas de neón de la pared de arriba del pasillo de Torre Velaria (neon_torre.gd; 6 dic, el dueño), que hacen de
+# lámparas: de punta a punta, y la de abajo sin pasar por las puertas ni el ascensor
+const NEON_TORRE := preload("res://scripts/mapa/neon_torre.gd")
+func poner_neon_torre() -> void:
+	var neon := NEON_TORRE.new()
+	neon.position = Vector2(0, MURO + 1)
+	neon.desde = MURO
+	neon.hasta = sitio.ancho - MURO
+	for s in sitio.salidas:
+		if s.dir == "arriba":
+			neon.huecos.append([s.en - 50.0, s.en + 50.0] if s.tipo == "ascensor" else [s.en - 38.0, s.en + 38.0])
+			if s.tipo == "ascensor":   # (y las alarmas, arriba en la pared blanca: a los lados del ascensor
+				neon.alarmas.append_array([s.en - 56.0, s.en + 56.0])
+			else:   # y en medio de la pared blanca de la derecha de cada puerta, entre su marco y la cristalera de al lado,
+				# encima del lector de tarjetas, puerta.gd; no en la de la sala de mantenimiento, que ahí, en el mismo sitio, tiene
+				# su placa)
+				var hasta: float = sitio.ancho - MURO
+				for e in sitio.get("escaparates", []):
+					if e.x > s.en:
+						hasta = minf(hasta, e.x - Planta.CRISTALERA / 2.0)
+				if s.get("placa", "") == "llave":
+					for p in puertas:
+						if p.indice == sitio.salidas.find(s):
+							p.placa_centro = roundf((s.en + 36.0 + hasta) / 4.0) * 2.0 - s.en
+							p.queue_redraw()
+				else:
+					neon.alarmas.append(roundf((s.en + 30.0 + hasta) / 4.0) * 2.0)
+	cosas.add_child(neon)
+
+
 # Los tres neones de la galería del centro comercial (neon_galeria.gd), que hacen de lámparas: en medio de los tres huecos
 # de la pared de arriba que eligió el dueño (17 nov): de la pared de la izquierda al escaparate izquierdo de la primera
 # tienda (el casete), del escaparate derecho de esa tienda al ascensor (el radiocasete) y del ascensor al escaparate
@@ -1511,11 +1550,6 @@ const ESCAPARATES_NEON := {"farmacia": [["farmacia-cruz", Color("#3dff7a"), 51.0
 # rodapié y, a veces, un salpicón o unas huellas de sangre en el cristal. Van en el pie de la cara del muro, como
 # los apliques, para ordenarse con ella.
 func poner_escaparates() -> void:
-	if sitio.get("estilo", "") in ["torre", "vestibulo"]:
-		# en Torre Velaria, en vez de escaparates, el ventanal de la punta del pasillo, con la ciudad de noche detrás
-		var ventanal := VENTANAL.new()
-		ventanal.position = Vector2(MURO + 120, MURO + 1)
-		cosas.add_child(ventanal)
 	for e in sitio.get("escaparates", []):
 		var su_puerta: Array = sitio.salidas.filter(func(s): return s.dir == "arriba" and s.get("neon", "") == e.tienda)
 		var a_la_derecha: bool = not su_puerta.is_empty() and e.x > su_puerta[0].en
@@ -1573,7 +1607,8 @@ func poner_escaparates() -> void:
 		dibujo.centered = false
 		dibujo.scale = Vector2(2, 2)
 		var t := dibujo.texture.get_size()
-		dibujo.position = Vector2(-t.x, -9 - t.y * 2)   # el pie, 4 píxeles por encima del suelo (el rodapié)
+		# el pie, 4 píxeles por encima del suelo (el rodapié); las cristaleras de la torre, más arriba (planta.gd, "pie")
+		dibujo.position = Vector2(-t.x, -e.get("pie", 9.0) - t.y * 2)
 		nodo.add_child(dibujo)
 		if not limpio and dado_restos.randf() < 0.6:
 			var mancha := Sprite2D.new()

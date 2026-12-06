@@ -297,8 +297,11 @@ Con el modelo que toca según `CLAUDE.md` (Opus para lo nuevo o difícil; Sonnet
      para más adelante.
    - El pasillo de la torre y el vestíbulo tienen sus muebles puestos a mano (`"torre"` y `"vestibulo"` de `Catalogo.SALAS`):
      fuentes de agua, sofás, plantas, y en el vestíbulo, la recepción, la maqueta de la torre y dos tornos.
-   - Rótulos iluminados (`neon.gd`, `iluminado`), ventanal con la ciudad de noche a la punta izquierda del pasillo
-     (`ventanal.gd`) y el cartel del número de planta junto al ascensor (0, 10, 20, 30 y 40, `puerta.gd`).
+   - Rótulos iluminados (`neon.gd`, `iluminado`). (6 dic, el dueño: el pasillo, rehecho igual en todas las plantas, con
+     cristaleras, neón, alarmas, lectores de tarjeta, kentias y fuentes; sin ventanal, sin rótulos en las puertas y sin cartel de
+     planta; el vestíbulo de mármol ya no sale. Ver `docs/FONDOS.md`.) **Cambio de diseño (6 dic):** la torre se recorrerá de
+     arriba abajo: cinco plantas y la azotea; la primera vez, una cinemática en la azotea (la contará el dueño) y luego se
+     empieza en la planta de arriba, con la sala de mantenimiento, bajando hasta el jefe final en la de abajo. Aún sin hacer.
    - Sin hacer (opcional): cambiar el ordenador del código (`terminal.gd`) por uno de PixelLab.
    - Prueba: `--captura --edificio torre --departamentos` (`--tipo X`) y `--torre`.
 3. **Los peligros** (Opus): viento, cámaras y gas. ✅ **Hecho el 5 nov, con el visto bueno del dueño.** Lo que ha quedado
