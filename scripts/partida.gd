@@ -142,6 +142,8 @@ const FRASES_DESPERTAR := [   # lo que dice al levantarse (una al azar), encima 
 const ARRIBA_EXTRA := 44   # lo que la cámara deja ver por encima del mapa (la cara del muro de arriba y su moldura)
 
 var planta: Dictionary
+var planta_real := {}       # la llegada a la torre (llegada_torre.gd): la Planta 40 mientras se ve la azotea de la cinemática
+var llegada: Node = null    # la llegada a la torre, mientras dura (llegada_torre.gd)
 var aqui := 0              # el sitio de la planta en el que está Johnny
 var mapa: Node2D
 # Los mapas de los sitios de esta planta en los que ya se ha entrado (sitio -> mapa). El que no está en uso se queda
@@ -354,9 +356,12 @@ func _ready() -> void:
 	planta_pagina5 = randi_range(1, Planta.PLANTAS - 1)   # (la 5, si ya toca, en una sola planta al azar)
 	if captura:
 		ordenar_jefes_prueba()   # el jefe que se quiere ver, en la 1ª planta
-	if guarda_partida:
+	if guarda_partida and not llegada_pendiente():   # (en la llegada a la torre, al acabarla: llegada_torre.gd)
 		PartidaGuardada.apuntar(self, 1)
 	nueva_planta(1)
+	if llegada_pendiente():
+		await llegada_torre()
+		return
 	# en la sala de mantenimiento, en medio (en medio del despacho)
 	montar(planta.mantenimiento, 0, false)
 	johnny.position = Vector2(planta.sitios[aqui].ancho / 2.0, planta.sitios[aqui].alto / 2.0)
@@ -505,10 +510,34 @@ func nueva_planta(num: int) -> void:
 
 
 # ¿Lleva Johnny la tarjeta de nivel 1 de Torre Velaria? (6 dic, el dueño) Abre todas las puertas del pasillo de cada
-# planta, como la llave maestra del centro. La primera vez se gana en el evento de la llegada a la torre; en las partidas
-# siguientes se empieza con ella. (Mientras el evento no esté hecho, siempre)
+# planta, como la llave maestra del centro. La primera vez se gana en el evento de la llegada a la torre (llegada_torre.gd);
+# en las partidas siguientes se empieza con ella
 func tiene_tarjeta() -> bool:
-	return true
+	return not llegada_pendiente()
+
+
+# ¿Toca la llegada a la torre? La primera vez que se juega la torre, hasta superarla ("llegada_torre" en el guardado). En
+# las pruebas, solo en la suya (--llegada): las demás de la torre empiezan como si ya estuviera hecha
+func llegada_pendiente() -> bool:
+	if edificio != "torre" or Garaje.activo or Guardado.cargar().get("llegada_torre", false):
+		return false
+	return not captura or "--llegada" in OS.get_cmdline_user_args()
+
+
+# La llegada a la torre (llegada_torre.gd): en vez de empezar en la sala de mantenimiento, la cinemática en la azotea (si
+# no se ha visto) y el evento de la Planta 40. El final del centro comercial sale antes, sobre el negro
+const LLEGADA := preload("res://scripts/llegada_torre.gd")
+func llegada_torre() -> void:
+	llegada = LLEGADA.new()
+	llegada.partida = self
+	add_child(llegada)
+	await llegada.montar_inicio()
+	if RELATO_AL_EMPEZAR.has(edificio):
+		await ver_relato(RELATO_AL_EMPEZAR[edificio])
+	if captura:
+		empezar_prueba()   # (la prueba --llegada la juega ella: prueba_varias.gd)
+		return
+	llegada.jugar()
 
 
 # El minijefe de la planta "num": el que le tocó en el sorteo, si ya está hecho (tiene su
@@ -2410,6 +2439,9 @@ func meter_zombi(tipo: String, donde: Vector2) -> Node2D:
 		else:
 			llenar_mutageno(mutageno_de(tipo))
 			for i in (2 if randf() < Skins.doble(johnny.skin) else 1):
+				if zombi.has_meta("sin_municion"):   # (la horda de la llegada a la torre: llegada_torre.gd)
+					soltar_billetes(1, zombi.position)
+				else:
 				soltar_premio_durmiente(zombi.position)
 		# Caníbal: cada zombi que matas te cura
 		if johnny.stats.canibal > 0.0:

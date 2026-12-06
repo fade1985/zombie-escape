@@ -2207,6 +2207,26 @@ msgstr "Köder"
 msgid "Congeladora"
 msgstr "Eisbombe"
 
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NO TE MUEVAS!!!"
+msgstr "KEINE BEWEGUNG!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡HAZ LO QUE TE DIGAMOS!!!"
+msgstr "TU, WAS WIR SAGEN!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NI UNA TONTERÍA!!!"
+msgstr "KEINE DUMMHEITEN!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡DISPARAD!!!"
+msgstr "FEUER!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡POR FIN PUEDO MOVERME!!!"
+msgstr "ENDLICH KANN ICH MICH BEWEGEN!!!"
+
 #: scripts/logros.gd
 msgid "Con ayudas encendidas, en esta partida ya no se consiguen logros"
 msgstr "Mit eingeschalteten Hilfen gibt es in dieser Runde keine Erfolge mehr"
@@ -5642,6 +5662,22 @@ msgstr "Wenn dich eine Kamera sieht, geht der Alarm los und Leibwächter kommen:
 #: scripts/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "Das Gas schläfert die Schläfer ein, aber sie wachen rasend wieder auf. Dir tut es nichts; ein Ventil dreht es ab."
+
+#: scripts/tutoriales.gd
+msgid "La llegada a la torre"
+msgstr "Die Ankunft im Turm"
+
+#: scripts/tutoriales.gd
+msgid "Al quitarte las esposas en la Planta 40"
+msgstr "Wenn du im 40. Stock die Handschellen los bist"
+
+#: scripts/tutoriales.gd
+msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgstr "Erledige alle: die Schläfer und auch die Elitetruppen von Velaria. Die Truppen schießen nur auf die Schläfer."
+
+#: scripts/tutoriales.gd
+msgid "Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."
+msgstr "Wenn keiner mehr steht, erscheint die Karte der Stufe 1: Sie öffnet die Flurtüren auf jedem Stockwerk."
 
 #: scripts/tutoriales.gd
 msgid "Compuesto VD-7 y Reto del día"

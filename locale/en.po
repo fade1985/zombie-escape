@@ -2207,6 +2207,26 @@ msgstr "Decoy"
 msgid "Congeladora"
 msgstr "Freeze bomb"
 
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NO TE MUEVAS!!!"
+msgstr "DON'T MOVE!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡HAZ LO QUE TE DIGAMOS!!!"
+msgstr "DO AS YOU'RE TOLD!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NI UNA TONTERÍA!!!"
+msgstr "NO FUNNY BUSINESS!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡DISPARAD!!!"
+msgstr "OPEN FIRE!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡POR FIN PUEDO MOVERME!!!"
+msgstr "FINALLY, I CAN MOVE!!!"
+
 #: scripts/logros.gd
 msgid "Con ayudas encendidas, en esta partida ya no se consiguen logros"
 msgstr "With assists on, this run can no longer earn achievements"
@@ -5642,6 +5662,22 @@ msgstr "If a camera sees you, the alarm goes off and bodyguards arrive: shoot it
 #: scripts/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "The gas puts sleepers to sleep, but they wake up in a frenzy. It does nothing to you; a valve shuts it off."
+
+#: scripts/tutoriales.gd
+msgid "La llegada a la torre"
+msgstr "Arriving at the tower"
+
+#: scripts/tutoriales.gd
+msgid "Al quitarte las esposas en la Planta 40"
+msgstr "When you get the handcuffs off on Floor 40"
+
+#: scripts/tutoriales.gd
+msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgstr "Take them all down: the sleepers and Velaria's elite troops too. The troops only shoot at the sleepers."
+
+#: scripts/tutoriales.gd
+msgid "Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."
+msgstr "Once none are left, the level 1 keycard will appear: it opens the hallway doors on every floor."
 
 #: scripts/tutoriales.gd
 msgid "Compuesto VD-7 y Reto del día"

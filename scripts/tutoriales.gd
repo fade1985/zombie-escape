@@ -280,6 +280,11 @@ const LISTA := {
 		"lineas": ["Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando.",
 			"Si una cámara te ve, salta la alarma y llegan escoltas: rómpela de un tiro antes.",
 			"El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."]},
+	# (6 dic: la llegada a la torre, llegada_torre.gd, al quitarse Johnny las esposas)
+	"llegada": {"grupo": "Más edificios", "titulo": "La llegada a la torre", "icono": "torre",
+		"cuando": "Al quitarte las esposas en la Planta 40",
+		"lineas": ["Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes.",
+			"Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."]},
 	# (16 nov, M121: la alerta pasa a ser la mejora del compuesto VD-7, sin premios)
 	"alerta": {"grupo": "Más edificios", "titulo": "Compuesto VD-7 y Reto del día", "icono": "trofeo",
 		"cuando": "Al completar el primer edificio",

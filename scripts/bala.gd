@@ -18,6 +18,7 @@ const PARED := Color("#8f8a96")   # el color de los trocitos de pared (Impacto)
 var velocidad := Vector2.ZERO
 var dano := 0
 var empuje := 1.0
+var sin_encoger := false   # (las de las élites de la torre, elite.gd: no paran al zombi, que la horda tiene que llegarles)
 var radio := 4.0
 var critico := false        # las críticas se ven más rojizas (y saltan más chispas)
 var calidad := 0            # la calidad del arma de Johnny que la dispara (Armas.CALIDADES): su trazadora, del color de la calidad
@@ -71,7 +72,7 @@ func _physics_process(delta: float) -> void:
 
 	# ¿Ha dado a algún zombi?
 	for zombi in get_tree().get_nodes_in_group("zombis"):
-		if zombi in tocados:
+		if zombi in tocados or (de_aliado and zombi.is_in_group("elites")):   # (las élites no se dan entre ellas: elite.gd)
 			continue
 		# (la burbuja del jefe de bomberos para la bala en su borde, tal como se ve: bombero.gd, escudo_toca)
 		var escudo: bool = zombi.has_method("escudo_toca") and zombi.escudo_toca(global_position + Vector2(0, -altura))
@@ -83,12 +84,14 @@ func _physics_process(delta: float) -> void:
 			var fuerza := velocidad.normalized() * EMPUJE * empuje
 			Zombi.critico = critico   # (su número sale en amarillo)
 			Zombi.de_bala = true
+			Zombi.sin_encoger = sin_encoger
 			if de_aliado and zombi is Minijefe:
 				zombi.recibir_golpe(dano, fuerza, false, true)
 			else:
 				zombi.recibir_golpe(dano, fuerza)
 			Zombi.critico = false
 			Zombi.de_bala = false
+			Zombi.sin_encoger = false
 			if escudo:
 				rebotar(zombi)
 				return

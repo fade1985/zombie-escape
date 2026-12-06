@@ -30,6 +30,7 @@ var luces: Array = []   # [{x0, x1, luz}]
 var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los lados del ascensor y encima de los lectores)
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
 var tiempo := 0.0
+var alarma := true      # si las alarmas parpadean (en la llegada a la torre, apagadas hasta que suena la alarma: llegada_torre.gd)
 
 
 func _ready() -> void:
@@ -81,7 +82,7 @@ func _process(delta: float) -> void:
 
 
 func alarma_encendida() -> bool:
-	return fposmod(tiempo, ALARMA_CICLO) < ALARMA_CICLO / 2.0
+	return alarma and fposmod(tiempo, ALARMA_CICLO) < ALARMA_CICLO / 2.0
 
 
 func _draw() -> void:

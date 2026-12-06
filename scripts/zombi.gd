@@ -250,6 +250,17 @@ func objetivo() -> Node2D:
 	var presa := get_tree().get_first_node_in_group("presa")
 	if presa and johnny and not dormido and presa.presa_de(self, johnny, Supervivientes.HORDA.lejos):
 		return presa
+	# la llegada a la torre (llegada_torre.gd): las élites de Velaria. Van a por la más cercana si les pilla más cerca que
+	# Johnny (o siempre, mientras Johnny sigue esposado). Las élites no van a por nadie
+	if not dormido and not is_in_group("elites"):
+		var elite: Node2D = null
+		var cerca := INF
+		for e in get_tree().get_nodes_in_group("elites"):
+			if e.estado != "muerto" and global_position.distance_to(e.global_position) < cerca:
+				cerca = global_position.distance_to(e.global_position)
+				elite = e
+		if elite and (johnny == null or johnny.get("esposado") or cerca < global_position.distance_to(johnny.global_position)):
+			return elite
 	return johnny
 
 
@@ -553,7 +564,7 @@ func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 		# de un golpe fuerte: un crítico, uno que empuja tanto como una explosión o uno que le sobra media vida
 		muerte_fuerte = Zombi.critico or fuerza.length() >= MUERTE_FUERTE or -vida >= vida_max / 2
 		morir()
-	else:
+	elif not Zombi.sin_encoger:
 		encogerse()
 
 
@@ -1007,6 +1018,7 @@ func numero_flotante(cantidad: int, hielo := false) -> void:
 # El número de un golpe o una bala (en los zombis y los jefes): blanco o, si es crítico, amarillo, grande y con «!», para
 # que se note (M15). "critico" lo pone quien pega (johnny.golpear y bala.gd) justo antes de recibir_golpe y lo quita después
 static var critico := false
+static var sin_encoger := false   # lo pone bala.gd con las balas de las élites de la torre (elite.gd): duelen, pero no le paran
 static var de_bala := false   # lo pone bala.gd mientras da a un zombi (el chaleco del escolta de Velaria solo para balas)
 const MUERTE_FUERTE := 360.0   # el empuje de un golpe que revienta al zombi si lo mata (la explosión empuja 374)
 const CRITICO := Color("#ffd23f")

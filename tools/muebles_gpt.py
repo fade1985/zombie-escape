@@ -51,6 +51,9 @@ MUEBLES = {
     # llave maestra cogida (minimapa.gd). Se centran en un lienzo de 32x32 al final de este archivo
     "mapa_candado": ("assets/sources/candado-gpt.webp", "assets/ui/iconos/candado.png", 16, 23, False, (), [(640, 350)]),
     "mapa_calavera": ("assets/sources/calavera-gpt.webp", "assets/ui/iconos/calavera.png", 18, 24, False),
+    # la tarjeta de acceso de Velaria (la de nivel 1 de la torre, 6 dic): en el suelo (mapa.gd, poner_llave) y en la mochila
+    # (inventario.gd), en vez de la llave. Plástico blanco con el logo de Velaria en grande, de la foto del dueño
+    "objeto_tarjeta": ("assets/sources/tarjeta-gpt.webp", "assets/ui/iconos/tarjeta.png", 28, 18, False),
     # el «!» de las novedades (M3, 9 nov): degradado de amarillo a naranja con contorno oscuro, sin globo. El grande,
     # encima de la mesa del ordenador y de la taquilla (mapa/exclamacion.gd); el pequeño, en los iconos del escritorio de
     # ConserjeOS y en los apartados de Logros (ui/ordenador.gd, ui/archivador_logros.gd)
@@ -474,7 +477,7 @@ if "fregona" in (sys.argv[1:] or ["fregona"]):
     lienzo.save("assets/ui/tienda/fregona.png")
 
 # los materiales, la comida y los iconos del mapa, centrados en un lienzo de 32x32 (los iconos de los objetos son todos de 32x32: partida.soltar_objeto)
-for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n.startswith(("pieza_", "comida_", "mapa_"))]:
+for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n.startswith(("pieza_", "comida_", "mapa_", "objeto_"))]:
     ruta = MUEBLES[nombre][1]
     pequena = Image.open(ruta).convert("RGBA")
     lienzo = Image.new("RGBA", (32, 32), (0, 0, 0, 0))

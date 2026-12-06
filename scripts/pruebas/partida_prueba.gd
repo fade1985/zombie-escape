@@ -344,6 +344,10 @@
 #                       (distintos, 4 en la baja y 5 en las demás), y el extintor bajo el EXIT de cada planta (M94;
 #                       la foto, con --salida)                                             [prueba_sitios.gd]
 #   --llegada           por dónde se llega a cada planta: el portal a la izquierda, las demás (y la azotea) por la derecha [prueba_sitios.gd]
+#   --llegada           (con --edificio torre) la primera llegada a Torre Velaria (llegada_torre.gd): la cinemática en la
+#                       azotea (el helicóptero se posa, la escolta, la media luna, hacia la escalera) y el evento de la
+#                       Planta 40 (alarma, horda, las élites disparando, la llave y las armas, Johnny suelto y la tarjeta al
+#                       final), con fotos captura-llegada-*.png                               [prueba_varias.gd]
 #   --portal            el felpudo de rejilla metálica del portal, delante de la puerta de la calle [prueba_sitios.gd]
 #   --salida            la salida de incendios del fondo del pasillo (escaleras): cerrada y, al caer la jefa, abierta [prueba_sitios.gd]
 #   --piso              el piso de los apartamentos (siempre el mismo): puerta abajo y arriba, y su pasillo con las
@@ -1317,6 +1321,9 @@ func empezar_prueba() -> void:
 	elif "--pasillo-baja" in args:
 		set_process(false)   # sin la prueba larga
 		probar_pasillo_baja()
+	elif "--llegada" in args and edificio == "torre":
+		set_process(false)   # sin la prueba larga
+		probar_llegada_torre()
 	elif "--llegada" in args:
 		set_process(false)   # sin la prueba larga
 		probar_llegada()

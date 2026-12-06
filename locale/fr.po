@@ -2207,6 +2207,26 @@ msgstr "Leurre"
 msgid "Congeladora"
 msgstr "Bombe gel"
 
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NO TE MUEVAS!!!"
+msgstr "PLUS UN GESTE !!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡HAZ LO QUE TE DIGAMOS!!!"
+msgstr "FAIS CE QU'ON TE DIT !!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NI UNA TONTERÍA!!!"
+msgstr "PAS D'ENTOURLOUPE !!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡DISPARAD!!!"
+msgstr "FEU !!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡POR FIN PUEDO MOVERME!!!"
+msgstr "ENFIN, JE PEUX BOUGER !!!"
+
 #: scripts/logros.gd
 msgid "Con ayudas encendidas, en esta partida ya no se consiguen logros"
 msgstr "Avec des aides activées, cette partie ne peut plus débloquer de succès"
@@ -5642,6 +5662,22 @@ msgstr "Si une caméra te voit, l'alarme se déclenche et des gardes du corps ar
 #: scripts/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "Le gaz endort les dormeurs, mais ils se réveillent en furie. Il ne t'affecte pas ; une vanne le coupe."
+
+#: scripts/tutoriales.gd
+msgid "La llegada a la torre"
+msgstr "L'arrivée à la tour"
+
+#: scripts/tutoriales.gd
+msgid "Al quitarte las esposas en la Planta 40"
+msgstr "En retirant les menottes à l'étage 40"
+
+#: scripts/tutoriales.gd
+msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgstr "Élimine-les tous : les dormeurs et aussi les troupes d'élite de Velaria. Elles ne tirent que sur les dormeurs."
+
+#: scripts/tutoriales.gd
+msgid "Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."
+msgstr "Quand il n'en reste plus aucun, le badge de niveau 1 apparaît : il ouvre les portes du couloir à chaque étage."
 
 #: scripts/tutoriales.gd
 msgid "Compuesto VD-7 y Reto del día"

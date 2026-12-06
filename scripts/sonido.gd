@@ -236,7 +236,8 @@ func _ready() -> void:
 		add_child(v)
 		voces.append(v)
 	final = reproductor_musica()
-	if Captura.activa() and not "--trailer" in OS.get_cmdline_user_args():   # (el trailer se graba con sus sonidos)
+	# (el trailer se graba con sus sonidos, y cualquier prueba con --grabar: para grabarla con el Movie Maker, --write-movie)
+	if Captura.activa() and not ("--trailer" in OS.get_cmdline_user_args() or "--grabar" in OS.get_cmdline_user_args()):
 		silenciar(true)
 	musica_si(Guardado.cargar().ajustes.musica)
 	poner_volumen()

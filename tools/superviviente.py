@@ -29,6 +29,7 @@ movimiento): cada tira se coloca por su fotograma 0, que es el dibujo quieto.
 
 Uso (desde la carpeta del proyecto; necesita Python con Pillow):
   py tools/superviviente.py policia                 rehace assets/sprites/superviviente-policia.png y .json
+  py tools/superviviente.py tropa-elite            (otro personaje: de assets/sources/tropa-elite-48/ a assets/sprites/tropa-elite)
   py tools/superviviente.py policia --gif carpeta   además guarda GIF de comprobación y la vista previa del reposo
 """
 import json, os, sys
@@ -39,6 +40,10 @@ ID = sys.argv[1]
 DIRS = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west']
 SRC = f'assets/sources/superviviente-{ID}-48'
 OUT = f'assets/sprites/superviviente-{ID}'
+if not os.path.isdir(SRC) and os.path.isdir(f'assets/sources/{ID}-48'):
+    # otros personajes con los mismos dibujos que un superviviente (la tropa de élite de Velaria: tropa-elite)
+    SRC = f'assets/sources/{ID}-48'
+    OUT = f'assets/sprites/{ID}'
 cfg = json.load(open(f'{SRC}/superviviente.json', encoding='utf-8')) if os.path.exists(f'{SRC}/superviviente.json') else {}
 CW, CH = 96, 96          # la casilla
 PX, PY = 48, 78          # los pies dentro de la casilla
@@ -296,11 +301,13 @@ for d in (DIRS if os.path.isdir(f'{SRC}/accion') else []):
           + (f', boca en {muzzle[d]}' if TIRADOR else '') + (f'; sin el tinte amarillo: {fixed}' if fixed else ''))
 
 # ═════════════ Caído: solo mirando al sur; el fotograma 0 es el quieto ═════════════
-fs = load('caido', 'south')
-assert len(fs) == 9, 'el caído debería tener 9 fotogramas (el quieto y 8 más)'
-ox, oy = offset(fs, 'south', 'caido')
-fall = {'south': [placed(fs[n], ox, oy, 'south', n, 'caido') for n in range(1, 9)]}
-print(f'caido  south       lienzo {fs[0].size}, desplazado ({ox}, {oy}), 8 fotogramas; se queda en el último')
+fall = {}
+if os.path.isdir(f'{SRC}/caido'):   # (opcional: el Johnny sin armas de la llegada a la torre, conserje-manos, no lo tiene)
+    fs = load('caido', 'south')
+    assert len(fs) == 9, 'el caído debería tener 9 fotogramas (el quieto y 8 más)'
+    ox, oy = offset(fs, 'south', 'caido')
+    fall = {'south': [placed(fs[n], ox, oy, 'south', n, 'caido') for n in range(1, 9)]}
+    print(f'caido  south       lienzo {fs[0].size}, desplazado ({ox}, {oy}), 8 fotogramas; se queda en el último')
 
 # ═════════════ Forzar la cerradura (solo GPT): de frente y de espaldas; 0 es el quieto, 1 el de pie (para medir) ═════════════
 forzar = {}

@@ -56,6 +56,8 @@ const LINEA_TRASTERO := preload("res://assets/sprites/linea-trastero.png")   # l
 const LAMPARA := preload("res://escenas/luces/lampara.tscn")
 const APLIQUE := preload("res://assets/sprites/aplique-pared.png")
 const LLAVE := preload("res://assets/sprites/objeto-llave-puerta.png")
+# la tarjeta de acceso de Velaria (la de nivel 1 de Torre Velaria, 6 dic: tools/muebles_gpt.py, de GPT): en la torre, en vez de la llave
+const TARJETA := preload("res://assets/ui/iconos/tarjeta.png")
 const MANCHAS := preload("res://assets/sprites/manchas-suelo.png")
 const AZOTEA := preload("res://assets/sprites/azotea-gpt.png")   # la azotea entera, de GPT (tools/azotea_gpt.py)
 const GARAJE := preload("res://assets/sprites/garaje-gpt.png")   # el garaje del reto del día entero, de GPT (tools/garaje_gpt.py)
@@ -2117,7 +2119,7 @@ func poner_llave(pos: Vector2) -> void:
 	resplandor.position = Vector2(0, -16)
 	zona.add_child(resplandor)
 	var dibujo := Sprite2D.new()
-	dibujo.texture = LLAVE
+	dibujo.texture = TARJETA if Edificios.datos(Edificios.elegido).get("cerrojo", "") == "tarjeta" else LLAVE
 	# la llave (32×32), al tamaño de un bidón de ácido en el suelo
 	dibujo.offset = Vector2(0, -16)
 	zona.add_child(dibujo)

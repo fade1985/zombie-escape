@@ -5795,3 +5795,69 @@ func probar_unas() -> void:
 	print("Retrato del bestiario: %s (esperado: (25.0, 67.0))" % retrato.get_size())
 	retrato.get_image().save_png(Captura.CARPETA + "captura-unas-retrato.png")
 	get_tree().quit()
+
+
+# Con "--captura --edificio torre --llegada": la primera llegada a Torre Velaria (llegada_torre.gd), entera y sola, con
+# fotos de cada momento (captura-llegada-*.png). Johnny, una vez suelto, ataca solo (el disparo asistido de las pruebas);
+# si a los 45 s aún queda alguien en pie, se le tumba para ver el final. Luego se cierra
+func probar_llegada_torre() -> void:
+	print("Llegada: empieza en %s (esperado: la azotea), Johnny esposado %s, tarjeta %s (esperado: true, false)" % [
+		Planta.nombre_de_sitio(mapa.sitio), johnny.esposado, tiene_tarjeta()])
+	llegada.jugar()
+	await get_tree().create_timer(3.0).timeout
+	Captura.foto("captura-llegada-1-helicoptero.png")
+	await hasta_que(func(): return llegada.elites.size() >= 6, 15.0)
+	await get_tree().create_timer(1.5).timeout
+	Captura.foto("captura-llegada-2-bajan.png")
+	await get_tree().create_timer(1.6).timeout
+	Captura.foto("captura-llegada-3-no-te-muevas.png")
+	await get_tree().create_timer(5.5).timeout
+	Captura.foto("captura-llegada-4-escalera.png")
+	await hasta_que(func(): return not mapa.sitio.get("azotea", false), 20.0)
+	print("Llegada: ya en %s (esperado: Planta 40), élites %d (esperado: 6), azotea vista %s (esperado: true)" % [
+		Planta.nombre_de(planta), llegada.elites.size(), Guardado.cargar().llegada_azotea])
+	await get_tree().create_timer(2.0).timeout
+	Captura.foto("captura-llegada-5-ni-una-tonteria.png")
+	await get_tree().create_timer(3.4).timeout
+	Captura.foto("captura-llegada-6-alarma.png")
+	await hasta_que(func(): return llegada.elites[0].modo == "combate", 15.0)
+	await get_tree().create_timer(0.5).timeout
+	Captura.foto("captura-llegada-7-disparad.png")
+	await hasta_que(func(): return llegada.soltado, 60.0)
+	print("Llegada: cae la primera élite; Johnny esposado %s (esperado: true), vida %d/%d" % [johnny.esposado, johnny.vida,
+		johnny.vida_tope()])
+	await get_tree().create_timer(0.35).timeout
+	Captura.foto("captura-llegada-8-llave.png")
+	await hasta_que(func(): return llegada.liberado, 10.0)
+	await get_tree().create_timer(0.5).timeout
+	Captura.foto("captura-llegada-9-libre.png")
+	await get_tree().create_timer(1.5).timeout
+	print("Llegada: suelto %s; lleva %s (esperado: mp5 y bate, Normal); élites en pie %d; vecinos %d" % [llegada.liberado,
+		johnny.huecos, llegada.elites.filter(func(e): return e.estado != "muerto").size(),
+		get_tree().get_nodes_in_group("zombis").filter(func(z): return not z.is_in_group("elites")).size()])
+	print("Llegada: la MP5 con %d balas en el cargador y reserva %s (esperado: solo el cargador, reserva vacía)" % [
+		johnny.balas, johnny.municion])
+	# Johnny, quieto detrás: mientras quede una élite en pie, la horda va a por ellas, no a por él
+	await hasta_que(func(): return llegada.elites.all(func(e): return e.estado == "muerto"), 30.0)
+	print("Llegada: élites en pie %d; Johnny, vida %d/%d (esperado: entera, nadie va a por él mientras haya élites)" % [
+		llegada.elites.filter(func(e): return e.estado != "muerto").size(), johnny.vida, johnny.vida_tope()])
+	johnny.invulnerable = 999.0   # (en la prueba no se mueve: que aguante hasta el final)
+	await hasta_que(func(): return llegada.acabado, 45.0)
+	if not llegada.acabado:
+		print("Llegada: a los 45 s quedan %d en pie: se les tumba" % get_tree().get_nodes_in_group("zombis").size())
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.recibir_golpe(9999, Vector2.ZERO)
+		await hasta_que(func(): return llegada.acabado, 5.0)
+	await get_tree().create_timer(1.6).timeout
+	Captura.foto("captura-llegada-10-tarjeta.png")
+	print("Llegada: acabada %s, guardado llegada_torre %s (esperado: true), tarjeta en el suelo %s, Johnny vivo %s" % [
+		llegada.acabado, Guardado.cargar().llegada_torre, planta.llave.get("sitio", -1) == aqui, johnny.vivo])
+	get_tree().quit()
+
+
+# Espera a que se cumpla algo, como mucho "tope" segundos
+func hasta_que(cond: Callable, tope: float) -> void:
+	var t := 0.0
+	while t < tope and not cond.call():
+		await get_tree().create_timer(0.1).timeout
+		t += 0.1

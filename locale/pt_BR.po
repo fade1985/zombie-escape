@@ -2207,6 +2207,26 @@ msgstr "Isca"
 msgid "Congeladora"
 msgstr "Bomba de gelo"
 
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NO TE MUEVAS!!!"
+msgstr "NÃO SE MEXA!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡HAZ LO QUE TE DIGAMOS!!!"
+msgstr "FAÇA O QUE MANDARMOS!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NI UNA TONTERÍA!!!"
+msgstr "NADA DE GRACINHAS!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡DISPARAD!!!"
+msgstr "FOGO!!!"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡POR FIN PUEDO MOVERME!!!"
+msgstr "FINALMENTE POSSO ME MEXER!!!"
+
 #: scripts/logros.gd
 msgid "Con ayudas encendidas, en esta partida ya no se consiguen logros"
 msgstr "Com ajudas ligadas, esta partida já não libera conquistas"
@@ -5642,6 +5662,22 @@ msgstr "Se uma câmera te vê, o alarme dispara e chegam guarda-costas: quebre-a
 #: scripts/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "O gás faz os adormecidos dormirem, mas eles acordam frenéticos. Em você ele não faz nada; uma válvula o corta."
+
+#: scripts/tutoriales.gd
+msgid "La llegada a la torre"
+msgstr "A chegada à torre"
+
+#: scripts/tutoriales.gd
+msgid "Al quitarte las esposas en la Planta 40"
+msgstr "Ao tirar as algemas no Andar 40"
+
+#: scripts/tutoriales.gd
+msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgstr "Acabe com todos: os adormecidos e também as tropas de elite da Velaria. Elas só atiram nos adormecidos."
+
+#: scripts/tutoriales.gd
+msgid "Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."
+msgstr "Quando não sobrar nenhum, aparecerá o cartão de nível 1: ele abre as portas do corredor de cada andar."
 
 #: scripts/tutoriales.gd
 msgid "Compuesto VD-7 y Reto del día"

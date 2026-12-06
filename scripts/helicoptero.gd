@@ -12,6 +12,7 @@ extends Node2D
 
 signal escalera_lista   # la escalera ya llega al suelo
 signal agarrada         # Johnny ha llegado a la punta de la escalera
+signal posado           # (aterrizando) ya está en el suelo
 
 const ALTURA := 170.0              # a qué altura se queda encima del helipuerto
 const LLEGADA := 4.0               # lo que tarda en llegar desde fuera
@@ -51,6 +52,9 @@ var rotor_t := 0.0                 # para el ruido del rotor
 var quieto := 0.0                  # lo que lleva ya en su sitio, para soltar la escalera
 var escalera := 0.0                # cuánto ha bajado la escalera: 0, recogida; 1, hasta el suelo
 var cogida := false                # si ya se ha agarrado Johnny (solo una vez)
+# La llegada a la torre (llegada_torre.gd): en vez de quedarse en el aire y soltar la escalera, se posa en el helipuerto
+var aterrizar := false
+const POSADO := 46.0               # la altura del dibujo con los patines tocando el suelo (su fila de abajo, 23 píxeles bajo ORIGEN)
 
 
 func _ready() -> void:
@@ -78,6 +82,13 @@ func _process(delta: float) -> void:
 		inclinado = -0.16 * (1.0 - e)
 		if k >= 1.0:
 			llegado = true
+	elif aterrizar:
+		inclinado = 0.0
+		if altura > POSADO:
+			altura = move_toward(altura, POSADO, delta * 75.0)   # baja despacio hasta tocar el suelo
+			if altura <= POSADO:
+				Sonido.tocar("clonc")
+				posado.emit()
 	else:
 		altura = ALTURA + sin(t * 2.0) * 4.0   # se mece un poco en el aire
 		inclinado = 0.0   # (quieto, recto: un dibujo de píxeles girado tan poco sale con dientes)

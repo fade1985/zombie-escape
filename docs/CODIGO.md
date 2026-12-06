@@ -230,7 +230,22 @@ en una línea.
     espalda, `RAICES`, y se mueven con el cuerpo en cada fotograma del latigazo, `MUEVE`) y `cientifico_jefe.gd`
     (el doctor Salas; las lenguas de la criatura, `lengua.gd`; lo seguido que ataca la criatura se mide con `--criatura`). `helicoptero.gd`: el que llega al final (su cuerpo,
     `helicoptero.png`, de GPT con `tools/helicoptero_gpt.py`, que le quita las aspas; los rotores y la luz de la aleta, por código) y suelta su escalera de cuerda sobre
-    el helipuerto; al llegar Johnny a ella (`agarrada`) se acaba el edificio (`partida.subir_al_helicoptero`).
+    el helipuerto; al llegar Johnny a ella (`agarrada`) se acaba el edificio (`partida.subir_al_helicoptero`). Con
+    `aterrizar` se posa en el helipuerto en vez (`posado`): la llegada a la torre.
+- **La llegada a Torre Velaria** (6 dic): `llegada_torre.gd` (la monta `partida.llegada_torre` la primera vez, mientras
+  `llegada_pendiente()`: hasta superarla, "llegada_torre" en el guardado; la cinemática en la azotea, solo una vez,
+  "llegada_azotea"). La cinemática en la azotea del centro (el helicóptero se posa, la escolta, la media luna; Esc la
+  salta) y el evento del pasillo de la Planta 40 (alarma, `neon_torre.alarma`; tres tandas de vecinos por la izquierda; al
+  caer la primera élite, la llave de las esposas, la MP5, solo con su cargador, y el bate; los vecinos de la horda no sueltan
+  munición, meta "sin_municion"; al acabar, la tarjeta de nivel 1 como la llave de la
+  planta, y `tiene_tarjeta()` ya es cierto; su dibujo, `assets/ui/iconos/tarjeta.png`, de GPT con `tools/muebles_gpt.py`,
+  en el suelo y en la mochila de la torre). Johnny va solo mientras tanto (`johnny.escena`, `escena_meta`, `esposado`), con las
+  manos vacías (`poner_sin_armas`: la hoja `conserje-manos`, `py tools/superviviente.py conserje-manos`). Al irse de la
+  azotea, la fila pasa por encima del aire acondicionado y baja por el hueco hasta la puerta (`recorrer`).
+  `elite.gd` (`tropa_elite.tscn`): la tropa de élite de Velaria, un zombi por dentro (las armas le hacen daño) que no
+  persigue a nadie: anda en las escenas y en "combate" dispara ráfagas a los durmientes; sus balas no le dan a otra élite
+  ni empujan ni paran (`bala.sin_encoger`, `Zombi.sin_encoger`). Los durmientes van a por la élite más cercana
+  (`Zombi.objetivo`). Su hoja, `py tools/superviviente.py tropa-elite`. Prueba: `--captura --edificio torre --llegada`.
 - `bala_zombi.gd` (el agua sucia de la portera, gotas de pixel art, rojiza si está enfadada; el polvo de su giro; los
   alfileres de la modista; las tazas y grapadoras del oficinista, que dan vueltas; las uñas de hueso del de las uñas,
   `dibujar_una`), `salpicadura.gd`

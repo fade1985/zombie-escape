@@ -68,6 +68,9 @@ const NUEVO := {
 	                      # {"jefes": 3, "victorias": 1, "armas": ["fregona"], "reglas": ["cuerpo"]}
 	"paginas": [],        # páginas del dosier encontradas (ids de Historia.DOSIERES): no se vuelven a encontrar
 	"videos_vistos": [],   # noticias ya vistas en la tele de un salón (ids de Historia.NOTICIAS): salen en VIDEOS.EXE y la tele enseña la siguiente
+	"llegada_torre": false,   # ya se ha superado el evento de la llegada a Torre Velaria (llegada_torre.gd): desde
+	                          # entonces la torre empieza en la sala de mantenimiento, con la tarjeta de nivel 1
+	"llegada_azotea": false,  # ya se ha visto su cinemática en la azotea: si Johnny muere en el evento, se repite desde la Planta 40
 	"pesadilla": false,   # la última partida acabó en derrota: la siguiente empieza con Johnny despertándose (partida.despertar)
 	"relatos": [],        # los textos de la historia ya salidos (claves de Historia.RELATOS): cada uno sale una sola vez
 	"encontrados": [],    # objetos cogidos alguna vez (ids de Objetos.NOMBRES): Colecciones del ordenador

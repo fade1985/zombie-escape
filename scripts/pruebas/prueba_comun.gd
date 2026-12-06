@@ -28,7 +28,12 @@ func preparar_prueba() -> void:
 	Guardado.cambiar(func(g): g.ajustes.disparo_asistido = true)
 	# Johnny ya no empieza con la pistola (Armas.SIEMPRE): las pruebas sí, como antes, con el regalo de bienvenida ya
 	# cogido (si no, no saldría de la sala de mantenimiento). Salvo la del regalo (--regalo, prueba_sitios.gd)
-	if not "--regalo" in OS.get_cmdline_user_args():
+	# (la llegada a la torre, --llegada con --edificio torre: Johnny llega sin nada, y desde el principio, con la azotea)
+	if "--llegada" in OS.get_cmdline_user_args():
+		Guardado.cambiar(func(g):
+			g.llegada_torre = false
+			g.llegada_azotea = false)
+	if not "--regalo" in OS.get_cmdline_user_args() and not ("--llegada" in OS.get_cmdline_user_args() and edificio == "torre"):
 		Guardado.cambiar(func(g):
 			g.regalo_cogido = true
 			g.regalos_lanzables = preload("res://scripts/ui/tienda_armas.gd").REGALO_LANZABLES.duplicate())

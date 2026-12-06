@@ -135,6 +135,11 @@ var con_adrenalina := false  # Adrenalina: si en el paso de antes estaba por deb
 var sin_mandos := 0.0      # lo que le queda sin hacer caso a los mandos: tras un relato (ver_relato, en partida.gd) o
 						   # petrificado por el rugido del jefe de seguridad (zombi_guardia.gd)
 var caido_t := 0.0        # lo que le queda tirado en el suelo por un tropezón (caer; 0 = de pie)
+# La llegada a la torre (llegada_torre.gd): en sus escenas no hace caso a los mandos y anda solo hasta "escena_meta" (INF:
+# quieto); "esposado", hasta que coge la llave de las esposas (los zombis van antes a por las élites: zombi.gd)
+var escena := false
+var escena_meta := Vector2.INF
+var esposado := false
 var dormido := false       # tirado en el suelo al despertarse tras una derrota (despertar): sin estrellitas
 var caido_max := 0.0       # lo que dura ese tropezón
 var levantado_t := 0.0     # lo que le queda sin poder volver a tropezar
@@ -533,6 +538,9 @@ func _physics_process(delta: float) -> void:
 	if caido_t > 0.0:
 		seguir_caido(delta)
 		return
+	if escena:
+		andar_en_escena(delta)
+		return
 	# Recién cerrado un relato (la pantalla negra con texto): quieto y sin hacer caso a los mandos un momento, para que
 	# el clic o la tecla con que se ha pasado el texto no le haga atacar ni moverse (10 nov)
 	if sin_mandos > 0.0:
@@ -617,6 +625,36 @@ func _physics_process(delta: float) -> void:
 
 	animar()
 	gotear()
+
+
+# En una escena (la llegada a la torre): anda derecho hasta escena_meta, sin chocar con nadie, y luego se queda quieto
+func andar_en_escena(delta: float) -> void:
+	velocity = Vector2.ZERO
+	if escena_meta != Vector2.INF:
+		var falta := escena_meta - global_position
+		if falta.length() > 2.0:
+			velocity = falta.normalized() * escena_rapidez
+			global_position += falta.limit_length(escena_rapidez * delta)
+			direccion = direccion_de(falta)
+		else:
+			escena_meta = Vector2.INF
+	animar()
+
+
+var escena_rapidez := 120.0   # lo deprisa que anda en las escenas (como las élites que le escoltan)
+# Johnny sin nada en las manos (6 dic, el dueño: en la llegada a la torre va desarmado, ni la fregona): el Johnny de
+# PixelLab de siempre (assets/sources/conserje-48/walk), montado con py tools/superviviente.py conserje-manos
+const HOJA_MANOS := preload("res://assets/sprites/conserje-manos.tres")
+const PIES_MANOS := Vector2(48, 78)   # (los pies en su casilla, como los de los supervivientes)
+
+
+# Con las manos vacías (la llegada a la torre): hasta volver a su hoja (volver_a_su_hoja o sostener)
+func poner_sin_armas() -> void:
+	partir_cintura(false)
+	efectos.hide()
+	sprite.sprite_frames = Skins.hoja(HOJA_MANOS, skin)
+	sprite.offset = -PIES_MANOS
+	sprite.play("reposo_" + direccion)
 
 
 # La esquiva: sale lanzado hacia donde se mueve (o, quieto, hacia donde mira) y un momento no le hacen daño

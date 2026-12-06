@@ -400,12 +400,13 @@ func hueco_llave() -> void:
 	caja.modulate = Color.WHITE if tiene else Color(0.5, 0.48, 0.45)
 	lienzo.add_child(caja)
 	caja.position = Vector2(118, 504) - ORIGEN
-	var icono := dibujo(caja, "llave", Vector2(42, 40), 8.0)
+	var icono := dibujo(caja, "tarjeta" if partida.ed.cerrojo == "tarjeta" else "llave", Vector2(42, 40), 8.0)   # (la de la torre, una tarjeta)
 	icono.modulate.a = 1.0 if tiene else 0.35
 	var nombre: String = Idioma.t("Llave")
 	if tiene:
 		nombre = {"maestra": Idioma.t("Maestra"), "tarjeta": Idioma.t("Nivel 1")}.get(partida.ed.cerrojo, partida.nombre_jefa())
-	var t := rotulo(lienzo, nombre, 160, 513, TINTA_BANCO, HORIZONTAL_ALIGNMENT_LEFT, 0.0)
+	# (con la tarjeta de la torre, más baja que la llave, el nombre un poco más abajo: a la altura de su mitad, 6 dic)
+	var t := rotulo(lienzo, nombre, 160, 517 if partida.ed.cerrojo == "tarjeta" else 513, TINTA_BANCO, HORIZONTAL_ALIGNMENT_LEFT, 0.0)
 	if not tiene:
 		t.modulate.a = 0.45
 	# (lo que no cabe antes del ojal, con la letra más pequeña)

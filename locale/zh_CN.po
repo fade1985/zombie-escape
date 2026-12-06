@@ -2204,6 +2204,26 @@ msgstr "诱饵弹"
 msgid "Congeladora"
 msgstr "冰冻弹"
 
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NO TE MUEVAS!!!"
+msgstr "不许动！！！"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡HAZ LO QUE TE DIGAMOS!!!"
+msgstr "照我们说的做！！！"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡NI UNA TONTERÍA!!!"
+msgstr "别耍花样！！！"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡DISPARAD!!!"
+msgstr "开火！！！"
+
+#: scripts/llegada_torre.gd
+msgid "¡¡¡POR FIN PUEDO MOVERME!!!"
+msgstr "终于能动了！！！"
+
 #: scripts/logros.gd
 msgid "Con ayudas encendidas, en esta partida ya no se consiguen logros"
 msgstr "开启了辅助功能，本局无法再获得成就"
@@ -5634,6 +5654,22 @@ msgstr "如果摄像头发现你，警报响起，保镖赶来：先一枪把它
 #: scripts/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "毒气会让沉睡者睡着，但它们醒来会狂暴。对你没有效果；关上阀门就能切断。"
+
+#: scripts/tutoriales.gd
+msgid "La llegada a la torre"
+msgstr "抵达大楼"
+
+#: scripts/tutoriales.gd
+msgid "Al quitarte las esposas en la Planta 40"
+msgstr "在40楼解开手铐时"
+
+#: scripts/tutoriales.gd
+msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgstr "把他们全部解决：沉睡者，还有Velaria的精英部队。部队只会朝沉睡者开枪。"
+
+#: scripts/tutoriales.gd
+msgid "Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."
+msgstr "一个不剩时，1级门卡就会出现：它能打开每层走廊的门。"
 
 #: scripts/tutoriales.gd
 msgid "Compuesto VD-7 y Reto del día"
