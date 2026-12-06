@@ -41,6 +41,9 @@ func montar_inicio() -> void:
 	ver_hud(false)
 	partida.johnny.escena = true
 	partida.johnny.esposado = true
+	# sin skin: le han quitado todo; hasta que se ponga una en la taquilla de la sala de mantenimiento (6 dic, el dueño)
+	Skins.poner("")
+	partida.johnny.skin = ""
 	partida.johnny.poner_sin_armas()   # (desarmado: ni la fregona, hasta quitarse las esposas)
 	if not Guardado.cargar().get("llegada_azotea", false):
 		await montar_azotea()

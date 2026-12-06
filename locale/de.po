@@ -5636,12 +5636,12 @@ msgid "Al llegar a Torre Velaria"
 msgstr "Bei der Ankunft im Velaria-Turm"
 
 #: scripts/tutoriales.gd
-msgid "La sala del jefe se abre con un código de tres cifras. Cada cifra está en un ordenador encendido (brilla en verde) de algún departamento."
-msgstr "Der Bossraum öffnet sich mit einem dreistelligen Code. Jede Ziffer steckt in einem eingeschalteten Computer (er leuchtet grün) in irgendeiner Abteilung."
+msgid "Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 40; desde entonces la llevas siempre."
+msgstr "Die Flurtüren auf jedem Stockwerk öffnen sich mit der Karte der Stufe 1 von Velaria. Beim ersten Mal bekommst du sie im 40. Stock; danach hast du sie immer dabei."
 
 #: scripts/tutoriales.gd
-msgid "Ponte delante para leerla, pero salta el «control de productividad» y se despiertan los durmientes."
-msgstr "Stell dich davor, um sie zu lesen, aber die \"Leistungskontrolle\" schlägt an, und die Schläfer wachen auf."
+msgid "La torre se baja de arriba abajo: de la Planta 40 hasta el sótano, el laboratorio del Sujeto 1."
+msgstr "Der Turm geht von oben nach unten: vom 40. Stock bis in den Keller, das Labor von Proband 1."
 
 #: scripts/tutoriales.gd
 msgid "Peligros de la torre"

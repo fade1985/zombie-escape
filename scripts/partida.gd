@@ -1060,8 +1060,7 @@ func cruzar(i: int) -> void:
 	await montar(salida.a, salida.vuelta)
 	if planta.sitios[aqui].tipo != "pasillo":
 		return
-	if ed.cerrojo != "tarjeta":   # (el tutorial «Torre Velaria» habla del código, que ya no está: 6 dic)
-		tutorial({"maestra": "centro", "codigo": "torre"}.get(ed.cerrojo, "apartamentos"))
+	tutorial({"maestra": "centro", "codigo": "torre", "tarjeta": "torre"}.get(ed.cerrojo, "apartamentos"))
 	# (M123, 16 nov) al salir con la llave del jefe a la planta baja, donde está la sala de mantenimiento: que pase por ella
 	# antes de la pelea; y al salir de la sala sin ningún lanzable encima, que los lleve
 	if planta.tiene_llave and planta.num == 1:

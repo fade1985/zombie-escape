@@ -32,7 +32,9 @@ func preparar_prueba() -> void:
 	if "--llegada" in OS.get_cmdline_user_args():
 		Guardado.cambiar(func(g):
 			g.llegada_torre = false
-			g.llegada_azotea = false)
+			g.llegada_azotea = false
+			g.skin = "portero")   # (con una skin puesta: la llegada se la quita hasta la taquilla)
+		johnny.skin = "portero"
 	if not "--regalo" in OS.get_cmdline_user_args() and not ("--llegada" in OS.get_cmdline_user_args() and edificio == "torre"):
 		Guardado.cambiar(func(g):
 			g.regalo_cogido = true

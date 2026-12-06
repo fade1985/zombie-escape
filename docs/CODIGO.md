@@ -240,7 +240,8 @@ en una línea.
   munición, meta "sin_municion"; al acabar, la tarjeta de nivel 1 como la llave de la
   planta, y `tiene_tarjeta()` ya es cierto; su dibujo, `assets/ui/iconos/tarjeta.png`, de GPT con `tools/muebles_gpt.py`,
   en el suelo y en la mochila de la torre). Johnny va solo mientras tanto (`johnny.escena`, `escena_meta`, `esposado`), con las
-  manos vacías (`poner_sin_armas`: la hoja `conserje-manos`, `py tools/superviviente.py conserje-manos`). Al irse de la
+  manos vacías (`poner_sin_armas`: la hoja `conserje-manos`, `py tools/superviviente.py conserje-manos`). Llega sin skin
+  (`Skins.poner("")`): sin ninguna hasta que se ponga una en la taquilla. Al irse de la
   azotea, la fila pasa por encima del aire acondicionado y baja por el hueco hasta la puerta (`recorrer`).
   `elite.gd` (`tropa_elite.tscn`): la tropa de élite de Velaria, un zombi por dentro (las armas le hacen daño) que no
   persigue a nadie: anda en las escenas y en "combate" dispara ráfagas a los durmientes; sus balas no le dan a otra élite

@@ -1244,6 +1244,11 @@ func probar_tutoriales_torre() -> void:
 	tutorial("torre")
 	await get_tree().create_timer(0.8).timeout
 	var t: Tutorial = ventana.call()
+	# (los que ya estaban en la cola, como «Cambiar de arma» al coger la pistola, salen antes: se cierran)
+	while t and t.id != "torre":
+		t.cerrar()
+		await get_tree().create_timer(0.6).timeout
+		t = ventana.call()
 	print("Tutorial torre · abierta: %s (esperado: torre)" % (t.id if t else "ninguna"))
 	Captura.foto("captura-tutorial-torre.png")
 	if t:
@@ -1266,6 +1271,10 @@ func probar_tutoriales_torre() -> void:
 	await montar(idx, 0, false)
 	await get_tree().create_timer(1.0).timeout
 	t = ventana.call()
+	while t and t.id != "peligros_torre":
+		t.cerrar()
+		await get_tree().create_timer(0.6).timeout
+		t = ventana.call()
 	print("Tutorial torre · al entrar en %s (peligros %s): %s (esperado: peligros_torre)" % [planta.sitios[idx].nombre,
 		planta.sitios[idx].peligros.map(func(p): return p.tipo), t.id if t else "ninguna"])
 	Captura.foto("captura-tutorial-peligros_torre.png")
@@ -5837,6 +5846,8 @@ func probar_llegada_torre() -> void:
 		get_tree().get_nodes_in_group("zombis").filter(func(z): return not z.is_in_group("elites")).size()])
 	print("Llegada: la MP5 con %d balas en el cargador y reserva %s (esperado: solo el cargador, reserva vacía)" % [
 		johnny.balas, johnny.municion])
+	print("Llegada: skin «%s», guardada «%s» (esperado: ninguna, «» y «», hasta la taquilla; se empezó con la del portero)" % [
+		johnny.skin, Guardado.cargar().skin])
 	# Johnny, quieto detrás: mientras quede una élite en pie, la horda va a por ellas, no a por él
 	await hasta_que(func(): return llegada.elites.all(func(e): return e.estado == "muerto"), 30.0)
 	print("Llegada: élites en pie %d; Johnny, vida %d/%d (esperado: entera, nadie va a por él mientras haya élites)" % [
