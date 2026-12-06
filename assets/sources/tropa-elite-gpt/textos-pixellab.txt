@@ -1,0 +1,57 @@
+TEXTOS PARA PIXELLAB: LAS TROPAS DE ÉLITE DE VELARIA (160 px, 6 dic)
+Como el técnico y el ferretero (assets/sources/superviviente-ferretero-gpt/textos-pixellab.txt).
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT con la foto del dueño, el logo y texto-gpt.txt,
+con py tools/superviviente_referencia.py assets/sources/tropa-elite-gpt/ 160).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images): PixelLab solo dibuja las
+tres del oeste, que en el juego salen en espejo.
+Cinco direcciones: abajo (south), abajo-derecha (south-east), derecha (east), arriba-derecha (north-east) y arriba (north).
+En el juego se reduce hasta el alto de Johnny.
+Personaje: «Tropa élite Velaria 160», id 33dc312c-455e-44dd-aabf-578954199a66 (6 dic, a la primera: 4 + 15 + 30 + 1 = 50
+generaciones). Grupos: andar esqueleto 6b390132-8740-44d0-8560-994bc8199887, disparar 439eea67-9231-43b3-977f-a426e91108bd,
+caida c8130d94-376e-4b10-b45d-44f9ac415fea. El disparo de espaldas (north) apuntaba de lado: repetido como «disparar arriba 2»
+(grupo 865f8789-dc50-4668-9b30-3adeb1a91f0a, 6 más), que apunta hacia delante; para el norte vale ese. Bajado a descarga/ (el zip de PixelLab, sin montar aún).
+
+
+==================== 1. EL PERSONAJE ====================
+
+create_character, modo v3, con la referencia (160 × 160) y las 4 direcciones de GPT · unas 5 generaciones
+Descripción:
+elite tactical soldier of a private corporation, tall and strong, all in matte black: black tactical helmet with a clear face shield lowered over a dark balaclava, black long-sleeve combat uniform, black plate carrier vest with pouches, straps and a groin protector flap, black tactical gloves, black knee pads, a pistol in a holster on the right thigh, black combat boots, a round patch with a purple crescent moon on each shoulder and a large one in the middle of the back, holding a black compact assault rifle with an underbarrel grenade launcher in both hands in a low-ready position, muzzle pointing down
+
+
+==================== 2. ANDAR (8 fotogramas, las 5 direcciones) ====================
+
+Modo esqueleto, como el técnico y el ferretero: skeleton-v3, plantilla walking-8-frames,
+motion_adjustments {"stride": 1.15, "arm_swing": 0.2} (poco braceo: lleva el fusil en las dos manos), una sola llamada
+para las 5 · 3 por dirección (15)
+
+
+==================== 3. DISPARAR (8 fotogramas, modo v3) · unas 6 por dirección (30) ====================
+
+action_description «raising the assault rifle to the shoulder and firing a short burst»
+
+ABAJO
+elite soldier facing the viewer raises the black assault rifle from the low-ready position up to his shoulder, aims straight ahead towards the viewer and fires a short burst with a small muzzle flash and a slight recoil, then lowers the rifle back to the low-ready position; both feet stay planted in place without stepping, he does not turn sideways and he keeps facing the viewer the whole time
+
+ABAJO-DERECHA
+elite soldier seen in three-quarter view, facing down and to the right, raises the black assault rifle from the low-ready position up to his shoulder, aims down and to the right and fires a short burst with a small muzzle flash and a slight recoil, then lowers the rifle back to the low-ready position; both feet stay planted in place without stepping, he does not turn and he keeps facing down and to the right the whole time
+
+DERECHA
+elite soldier seen in side view, facing right, raises the black assault rifle from the low-ready position up to his shoulder, aims to the right and fires a short burst with a small muzzle flash and a slight recoil, then lowers the rifle back to the low-ready position; both feet stay planted in place without stepping, he does not turn and he keeps facing right the whole time
+
+ARRIBA-DERECHA
+elite soldier seen from behind in three-quarter view, facing up and to the right, away from the viewer, raises the black assault rifle from the low-ready position up to his shoulder, aims up and to the right and fires a short burst with a small muzzle flash and a slight recoil, then lowers the rifle back to the low-ready position; both feet stay planted in place without stepping, the crescent moon patch on his back stays visible and he keeps facing up and to the right the whole time
+
+ARRIBA
+elite soldier seen from behind, facing away from the viewer, raises the black assault rifle from the low-ready position up to his shoulder, aims straight ahead away from the viewer and fires a short burst with a small muzzle flash and a slight recoil, then lowers the rifle back to the low-ready position; both feet stay planted in place without stepping, the crescent moon patch on his back stays visible and he keeps facing away from the viewer the whole time
+
+(Las tres del oeste, que no se generan, llevan el mismo texto con «left» en vez de «right»: la llamada pide las 8.)
+
+
+==================== 4. CAÍDA (solo abajo, 8 fotogramas, modo barato pixminimax) · 1 ====================
+
+Lo que es: an elite soldier all in black with a helmet and face shield, a plate carrier vest and an assault rifle
+Pose de partida: standing upright facing the viewer, holding an assault rifle in both hands in a low-ready position
+ABAJO
+elite soldier facing the viewer loses his balance and collapses: he staggers backwards, the rifle slips from his hands, he drops to his knees, then falls over onto his side and ends lying still on the ground; he stays in place and does not walk
+(sin «is struck»: pinta marcas de cómic en las caídas)

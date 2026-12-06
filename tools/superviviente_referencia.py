@@ -6,6 +6,7 @@
 # A PixelLab va la de frente como referencia (south) y las otras cuatro como sus direcciones (direction_images): así
 # solo dibuja las tres del oeste, que en el juego salen en espejo.
 # Uso: py tools/superviviente_referencia.py tecnico 160
+#      py tools/superviviente_referencia.py assets/sources/tropa-elite-gpt/ 160   (otro que no es superviviente: su carpeta)
 #      (salen referencia-160-south.png, -south-east, -east, -north-east y -north en la carpeta de GPT)
 import sys
 from PIL import Image
@@ -16,7 +17,7 @@ import zombi_gpt   # (sin_fondo y separar; su FONDO, el gris hasta el que es fon
 
 QUIEN = args[0] if args else "tecnico"
 LADO = int(args[1]) if len(args) > 1 else 160
-CARPETA = f"assets/sources/superviviente-{QUIEN}-gpt/"
+CARPETA = QUIEN if QUIEN.endswith("/") else f"assets/sources/superviviente-{QUIEN}-gpt/"   # (o una carpeta: las tropas de élite)
 PIES = LADO - 2                    # la fila de los pies
 ALTO = round(LADO * 107 / 112)     # lo que mide de alto la de frente (a 160, 153)
 VISTAS = ["south", "south-east", "east", "north-east", "north"]

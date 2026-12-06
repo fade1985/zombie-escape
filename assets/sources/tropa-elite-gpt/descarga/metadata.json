@@ -1,0 +1,172 @@
+{
+  "group_id": "f9dfc725-e778-4856-95d0-fa07e4b83dbd",
+  "states": [
+    {
+      "character": {
+        "id": "33dc312c-455e-44dd-aabf-578954199a66",
+        "name": "Idle",
+        "prompt": "elite tactical soldier of a private corporation, tall and strong, all in matte black: black tactical helmet with a clear face shield lowered over a dark balaclava, black long-sleeve combat uniform, black plate carrier vest with pouches, straps and a groin protector flap, black tactical gloves, black knee pads, a pistol in a holster on the right thigh, black combat boots, a round patch with a purple crescent moon on each shoulder and a large one in the middle of the back, holding a black compact assault rifle with an underbarrel grenade launcher in both hands in a low-ready position, muzzle pointing down",
+        "size": {
+          "width": 160,
+          "height": 160
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-06T14:57:55.292613+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "disparar": {
+            "south-east": [
+              "Idle/animations/disparar/south-east/frame_000.png",
+              "Idle/animations/disparar/south-east/frame_001.png",
+              "Idle/animations/disparar/south-east/frame_002.png",
+              "Idle/animations/disparar/south-east/frame_003.png",
+              "Idle/animations/disparar/south-east/frame_004.png",
+              "Idle/animations/disparar/south-east/frame_005.png",
+              "Idle/animations/disparar/south-east/frame_006.png",
+              "Idle/animations/disparar/south-east/frame_007.png",
+              "Idle/animations/disparar/south-east/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/disparar/north/frame_000.png",
+              "Idle/animations/disparar/north/frame_001.png",
+              "Idle/animations/disparar/north/frame_002.png",
+              "Idle/animations/disparar/north/frame_003.png",
+              "Idle/animations/disparar/north/frame_004.png",
+              "Idle/animations/disparar/north/frame_005.png",
+              "Idle/animations/disparar/north/frame_006.png",
+              "Idle/animations/disparar/north/frame_007.png",
+              "Idle/animations/disparar/north/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/disparar/south/frame_000.png",
+              "Idle/animations/disparar/south/frame_001.png",
+              "Idle/animations/disparar/south/frame_002.png",
+              "Idle/animations/disparar/south/frame_003.png",
+              "Idle/animations/disparar/south/frame_004.png",
+              "Idle/animations/disparar/south/frame_005.png",
+              "Idle/animations/disparar/south/frame_006.png",
+              "Idle/animations/disparar/south/frame_007.png",
+              "Idle/animations/disparar/south/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/disparar/north-east/frame_000.png",
+              "Idle/animations/disparar/north-east/frame_001.png",
+              "Idle/animations/disparar/north-east/frame_002.png",
+              "Idle/animations/disparar/north-east/frame_003.png",
+              "Idle/animations/disparar/north-east/frame_004.png",
+              "Idle/animations/disparar/north-east/frame_005.png",
+              "Idle/animations/disparar/north-east/frame_006.png",
+              "Idle/animations/disparar/north-east/frame_007.png",
+              "Idle/animations/disparar/north-east/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/disparar/east/frame_000.png",
+              "Idle/animations/disparar/east/frame_001.png",
+              "Idle/animations/disparar/east/frame_002.png",
+              "Idle/animations/disparar/east/frame_003.png",
+              "Idle/animations/disparar/east/frame_004.png",
+              "Idle/animations/disparar/east/frame_005.png",
+              "Idle/animations/disparar/east/frame_006.png",
+              "Idle/animations/disparar/east/frame_007.png",
+              "Idle/animations/disparar/east/frame_008.png"
+            ]
+          },
+          "andar_esqueleto": {
+            "north": [
+              "Idle/animations/andar_esqueleto/north/frame_000.png",
+              "Idle/animations/andar_esqueleto/north/frame_001.png",
+              "Idle/animations/andar_esqueleto/north/frame_002.png",
+              "Idle/animations/andar_esqueleto/north/frame_003.png",
+              "Idle/animations/andar_esqueleto/north/frame_004.png",
+              "Idle/animations/andar_esqueleto/north/frame_005.png",
+              "Idle/animations/andar_esqueleto/north/frame_006.png",
+              "Idle/animations/andar_esqueleto/north/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/andar_esqueleto/south/frame_000.png",
+              "Idle/animations/andar_esqueleto/south/frame_001.png",
+              "Idle/animations/andar_esqueleto/south/frame_002.png",
+              "Idle/animations/andar_esqueleto/south/frame_003.png",
+              "Idle/animations/andar_esqueleto/south/frame_004.png",
+              "Idle/animations/andar_esqueleto/south/frame_005.png",
+              "Idle/animations/andar_esqueleto/south/frame_006.png",
+              "Idle/animations/andar_esqueleto/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/andar_esqueleto/south-east/frame_000.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_001.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_002.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_003.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_004.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_005.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_006.png",
+              "Idle/animations/andar_esqueleto/south-east/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/andar_esqueleto/north-east/frame_000.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_001.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_002.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_003.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_004.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_005.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_006.png",
+              "Idle/animations/andar_esqueleto/north-east/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/andar_esqueleto/east/frame_000.png",
+              "Idle/animations/andar_esqueleto/east/frame_001.png",
+              "Idle/animations/andar_esqueleto/east/frame_002.png",
+              "Idle/animations/andar_esqueleto/east/frame_003.png",
+              "Idle/animations/andar_esqueleto/east/frame_004.png",
+              "Idle/animations/andar_esqueleto/east/frame_005.png",
+              "Idle/animations/andar_esqueleto/east/frame_006.png",
+              "Idle/animations/andar_esqueleto/east/frame_007.png"
+            ]
+          },
+          "disparar_arriba_2": {
+            "north": [
+              "Idle/animations/disparar_arriba_2/north/frame_000.png",
+              "Idle/animations/disparar_arriba_2/north/frame_001.png",
+              "Idle/animations/disparar_arriba_2/north/frame_002.png",
+              "Idle/animations/disparar_arriba_2/north/frame_003.png",
+              "Idle/animations/disparar_arriba_2/north/frame_004.png",
+              "Idle/animations/disparar_arriba_2/north/frame_005.png",
+              "Idle/animations/disparar_arriba_2/north/frame_006.png",
+              "Idle/animations/disparar_arriba_2/north/frame_007.png",
+              "Idle/animations/disparar_arriba_2/north/frame_008.png"
+            ]
+          },
+          "caida": {
+            "south": [
+              "Idle/animations/caida/south/frame_000.png",
+              "Idle/animations/caida/south/frame_001.png",
+              "Idle/animations/caida/south/frame_002.png",
+              "Idle/animations/caida/south/frame_003.png",
+              "Idle/animations/caida/south/frame_004.png",
+              "Idle/animations/caida/south/frame_005.png",
+              "Idle/animations/caida/south/frame_006.png",
+              "Idle/animations/caida/south/frame_007.png",
+              "Idle/animations/caida/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-06T15:03:11.381966"
+}

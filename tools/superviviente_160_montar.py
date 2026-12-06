@@ -16,6 +16,7 @@ ni tiemble al pasar de uno a otro. Se reduce mezclando colores, como los muebles
 (tools/reducir.py). El fotograma 0 de cada animación es el dibujo quieto ya reducido, tal cual.
 
 Uso: py tools/superviviente_160_montar.py tecnico
+     (o py tools/superviviente_160_montar.py assets/sources/tropa-elite-gpt/ → assets/sources/tropa-elite-48)
      py tools/superviviente.py tecnico160
      py tools/hacer_frames.py assets/sprites/superviviente-tecnico160
 """
@@ -26,6 +27,8 @@ from reducir import reducida
 QUIEN = sys.argv[1] if len(sys.argv) > 1 else "tecnico"
 DE = f"assets/sources/superviviente-{QUIEN}-gpt/animaciones"
 A = f"assets/sources/superviviente-{QUIEN}160-48"
+if QUIEN.endswith("/"):   # (otro que no es superviviente, por su carpeta: las tropas de élite de Velaria, 6 dic)
+    DE, A = QUIEN + "animaciones", QUIEN.rstrip("/").removesuffix("-gpt") + "-48"
 VISTAS = ["south", "south-east", "east", "north-east", "north"]
 ESPEJO = {"south-west": "south-east", "west": "east", "north-west": "north-east"}
 # El contorno negro de PixelLab, fuera antes de reducir (1 dic, lo vio el dueño): reducido se mezclaba con el borde de
