@@ -32,6 +32,8 @@
 #               {tipo, sala, camaras ([{x, y (el pie de la pared), mira (ángulo del centro de su barrido), rota, llamo}]), avisado}
 #   gas.gd      las rejillas del gas de la sala grande (Recursos Humanos)   {tipo, sala, rejillas ([{x, y, fase}]),
 #               valvula ({x, y, alcance, sala}: valvula.gd, en la pared del archivo o de otra habitación de dentro), abierto, avisado}
+#   especimenes.gd  la escena de la Sala de especímenes: el científico de Velaria rompe los tanques de mutágeno
+#               {tipo, sala, tipos (los durmientes de los tanques), hecho}
 class_name Peligros
 
 const CASILLA := 32
@@ -193,6 +195,10 @@ static func de_tienda(sitio: Dictionary) -> Array:
 			torre = camaras(sitio)
 		"rrhh":
 			torre = gas(sitio, rng)
+		"especimenes":
+			# (6 dic, el dueño) la escena del científico de Velaria y los tanques de mutágeno (especimenes.gd). "tipos": los
+			# durmientes que saldrán de los tanques (los pone planta.gd con los de la horda); "hecho": ya han salido
+			torre = {"tipo": "especimenes", "sala": sitio.apt.salas[0].id, "tipos": [], "hecho": false}
 	if not torre.is_empty():
 		lista.append(torre)
 	return lista

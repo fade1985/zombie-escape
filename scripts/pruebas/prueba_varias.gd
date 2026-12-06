@@ -5806,6 +5806,193 @@ func probar_unas() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --sala-entera": la Sala de especímenes entera, con la puerta abajo y con la puerta
+# arriba, antes y después de que revienten los tanques (el durmiente grande ya fuera): captura-sala-<lado>-antes.png y
+# captura-sala-<lado>-despues.png
+func probar_sala_entera() -> void:
+	for num in [1, 2, 3]:
+		var pl: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+		for sit in pl.sitios:
+			if sit.tipo == "pasillo":
+				var xs: Array = sit.salidas.filter(func(q): return q.dir == "arriba").map(func(q): return [q.tipo, q.en])
+				var ws: Array = sit.escaparates.map(func(q): return q.x)
+				print("PASILLO planta %d: ancho %s; salidas arriba %s; cristaleras %s" % [num, sit.ancho, xs, ws])
+	Planta.departamento_forzado = "especimenes"
+	for lado in ["abajo", "arriba"]:
+		var sitio := await ir_a_departamento("especimenes", lado)
+		if sitio.is_empty():
+			continue
+		var e: Node = peligro_de("especimenes")
+		johnny.invencible = true
+		print("Sala entera (%s): Johnny en %s, sala %s x %s" % [lado, johnny.position, sitio.ancho, sitio.alto])
+		for sal in sitio.salidas:
+			print("Sala entera (%s): puerta en %s (%s)" % [lado, sal.en, sal.dir])
+		for m in mapa.muebles:
+			if m.datos.tipo == "armariodatos":
+				print("Sala entera (%s): armario en x=%s" % [lado, m.position.x])
+			if m.datos.tipo in ["panelmandos", "panelmandos_detras", "tanque_ancho"]:
+				print("Sala entera (%s): %s en x=%s, ancho %s (centro %s)" % [lado, m.datos.tipo, m.position.x, m.datos.get("len", 0), m.position.x])
+		for tw in get_tree().get_processed_tweens():   # (el viaje de la cámara hasta el científico, que si no desencuadra la foto)
+			tw.kill()
+		await get_tree().create_timer(1.5).timeout
+		print("Sala entera (%s): puerta cerrada %s, limpio %s, puertas abiertas %s" % [lado, cerrada, sitio.limpio, mapa.puertas.map(func(p): return p.abierta)])
+		sitio["arriba_extra"] = 140.0   # (la sala entera, con la pared que sube por encima de la de arriba)
+		await foto_entera(sitio, "captura-sala-%s-antes.png" % lado)
+		var t := 0.0
+		while not e.datos.hecho and t < 15.0:
+			await get_tree().create_timer(0.2).timeout
+			t += 0.2
+		await get_tree().create_timer(1.5).timeout
+		await foto_entera(sitio, "captura-sala-%s-despues.png" % lado)
+	Planta.departamento_forzado = ""
+	get_tree().quit()
+
+
+# Con "-- --captura --boca-gatling" (7 dic): la gatling disparando hacia los 8 lados, con Johnny quieto en la sala de pruebas: una
+# foto en el primer disparo de cada dirección (captura-boca-<dir>.png) para ver que el fogonazo y la bala salen por la boca del
+# cañón, y en la terminal dónde sale (Johnny, boca de la tabla y salida real)
+func probar_boca_gatling() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	await get_tree().create_timer(0.5).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	llevar_arma("gatling", 0, true, true, 9999)
+	johnny.municion["cinta"] = 5000
+	johnny.balas = johnny.base("gatling").cargador
+	johnny.modo = "quieto"
+	johnny.invencible = true
+	var dirs := ["e", "se", "s", "so", "o", "no", "n", "ne"]
+	for k in 8:
+		var ang := k * PI / 4.0
+		var antes: int = johnny.disparos
+		var t := 0.0
+		while johnny.disparos < antes + 3 and t < 3.0:
+			johnny.intentar_atacar(ang)
+			await get_tree().physics_frame
+			t += get_physics_process_delta_time()
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-boca-%s.png" % dirs[k])
+		print("Boca gatling %s: Johnny mira %s (esperado %s), boca de la tabla %s" % [dirs[k], johnny.direccion, dirs[k], Armas.datos("gatling").boca[johnny.direccion]])
+		await get_tree().create_timer(0.4).timeout
+	get_tree().quit()
+
+
+# Con "-- --captura --gigante": el durmiente grande de la Sala de especímenes (6 dic, zombi_gigante.gd). En la sala de
+# pruebas, con Johnny quieto e invencible: primero su tamaño (al lado del vecino, el gordo y el de las uñas:
+# captura-gigante-tamano.png); luego uno pegado a Johnny que le suelta el puñetazo (el aviso rojo y el golpe: fotos
+# captura-gigante-puno-N.png; esperado: aviso_puno, puno, y un golpe a Johnny); otro lejos que salta (en el aire, sin
+# poder pegarle, y al caer; captura-gigante-salto-N.png); y las ampollas: un tiro le quita vida y salpica ácido hacia
+# Johnny, con su charco (captura-gigante-acido.png)
+func probar_gigante() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	var sala: SalaArmas = null
+	for n in mapa.get_children():
+		if n is SalaArmas:
+			sala = n
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	if not SalaArmas.escondido:
+		await pulsar_y_esperar(KEY_MINUS)
+	johnny.modo = "quieto"
+	johnny.invencible = true
+	var sitio: Vector2 = sala.diana.global_position + Vector2(0, 230)
+	johnny.global_position = sitio
+	johnny.direccion = "s"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	# ── el tamaño: en fila, todos de frente ──
+	var fila: Array = []
+	var tipos := ["normal", "venenoso", "unas", "gigante"]
+	for i in tipos.size():
+		var z: Node2D = meter_zombi(tipos[i], sitio + Vector2(70 + i * 100, 0))
+		z.process_mode = Node.PROCESS_MODE_DISABLED
+		fila.append(z)
+	for z in fila:
+		for hijo in z.get_children():
+			if hijo is CanvasItem and hijo != z.sprite:
+				hijo.visible = false
+		z.sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+		z.sprite.play("quieto_s" if z.sprite.sprite_frames.has_animation("quieto_s") else "reposo_s")
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-gigante-tamano.png")
+	for z in fila:
+		z.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	# ── el puñetazo ──
+	var g: Node2D = meter_zombi("gigante", sitio + Vector2(90, -20))
+	g.espera_salto = 99.0   # (solo el puñetazo)
+	var estados: Array = []
+	var golpes := 0
+	var fotos := 0
+	for paso in 300:   # 5 s
+		await get_tree().physics_frame
+		if estados.is_empty() or estados[-1] != g.estado:
+			estados.append(g.estado)
+		if johnny.invulnerable > 0.0:
+			golpes += 1
+			johnny.invulnerable = 0.0
+		johnny.global_position = sitio
+		if fotos < 4 and ((g.estado == "aviso_puno" and g.t > 0.5 and fotos == 0) or (g.estado == "puno" and g.t > 0.12 and fotos == 1)
+				or (g.estado == "puno" and g.t > 0.35 and fotos == 2)):
+			fotos += 1
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-gigante-puno-%d.png" % fotos)
+	print("Gigante, puñetazo: estados %s, golpes a Johnny %d (esperado: andar, aviso_puno, puno..., y al menos 1 golpe)" % [estados, golpes])
+	g.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	# ── el salto ──
+	g = meter_zombi("gigante", sitio + Vector2(380, -60))
+	g.espera_salto = 0.0
+	g.espera_puno = 99.0
+	estados = []
+	golpes = 0
+	fotos = 0
+	var en_aire := 0.0
+	for paso in 360:   # 6 s
+		await get_tree().physics_frame
+		if estados.is_empty() or estados[-1] != g.estado:
+			estados.append(g.estado)
+		if g.estado == "salto":
+			en_aire += 1.0 / 60.0
+		if johnny.invulnerable > 0.0:
+			golpes += 1
+			johnny.invulnerable = 0.0
+		johnny.global_position = sitio
+		if fotos < 3 and ((g.estado == "agacharse" and g.t > 0.3 and fotos == 0) or (g.estado == "salto" and g.t > 0.4 and fotos == 1)
+				or (g.estado == "aterrizar" and g.t > 0.1 and fotos == 2)):
+			fotos += 1
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-gigante-salto-%d.png" % fotos)
+	print("Gigante, salto: estados %s, %.1f s en el aire (esperado: ~0,9), golpes a Johnny %d" % [estados, en_aire, golpes])
+	g.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	# ── las ampollas ──
+	g = meter_zombi("gigante", sitio + Vector2(0, -190))
+	g.process_mode = Node.PROCESS_MODE_DISABLED
+	var charcos_antes := get_tree().get_nodes_in_group("charcos").size()
+	var vida_antes: int = g.vida
+	g.process_mode = Node.PROCESS_MODE_INHERIT
+	g.recibir_golpe(5, Vector2(0, 100))
+	await get_tree().create_timer(0.35).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-gigante-acido-1.png")
+	await get_tree().create_timer(0.9).timeout
+	Captura.foto("captura-gigante-acido-2.png")
+	print("Gigante, ampollas: vida %d -> %d; charcos %d -> %d (esperado: menos vida y un charco más)" % [vida_antes, g.vida,
+		charcos_antes, get_tree().get_nodes_in_group("charcos").size()])
+	g.herir(9999.0)
+	for k in 3:   # (cayendo, y en el suelo: captura-gigante-muerto-N.png)
+		await get_tree().create_timer(0.35 if k < 2 else 1.5).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-gigante-muerto-%d.png" % (k + 1))
+	print("Gigante, muerte: animación %s (esperado: muerte_*)" % g.sprite.animation)
+	get_tree().quit()
+
+
 # Con "--captura --edificio torre --llegada": la primera llegada a Torre Velaria (llegada_torre.gd), entera y sola, con
 # fotos de cada momento (captura-llegada-*.png). Johnny, una vez suelto, ataca solo (el disparo asistido de las pruebas);
 # si a los 45 s aún queda alguien en pie, se le tumba para ver el final. Luego se cierra

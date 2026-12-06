@@ -50,6 +50,7 @@ const ZOMBIS := {
 	"oficinista": preload("res://escenas/personajes/zombi_oficinista.tscn"),   # los de Torre Velaria
 	"escolta": preload("res://escenas/personajes/zombi_escolta.tscn"),
 	"unas": preload("res://escenas/personajes/zombi_unas.tscn"),   # el de las uñas: en todos los edificios desde el nivel 3
+	"gigante": preload("res://escenas/personajes/zombi_gigante.tscn"),   # el durmiente grande de la Sala de especímenes (especimenes.gd)
 	"antidisturbios": preload("res://escenas/personajes/antidisturbios.tscn"),   # minijefes del centro comercial
 	"mascota": preload("res://escenas/personajes/mascota.tscn"),
 	"cocinero": preload("res://escenas/personajes/cocinero.tscn"),
@@ -95,7 +96,7 @@ const VIDA_EDIFICIO_JEFE := {"apartamentos": 1.0, "centro": 1.3, "torre": 1.6}
 const JEFE_POR_PLANTA := 1.35     # los jefes de planta, su vida por cada planta que se sube (M72: antes 1,25)
 const ZOMBI_POR_PLANTA := 0.1     # los demás zombis, vida y zarpazo de más por cada planta (M72: antes, nada)
 const BILLETE_ZOMBI := 0.8         # lo que suelta cada durmiente además del mutágeno (15 nov, lo pidió el dueño): un billete
-                                   # el 80 % de las veces (soltar_premio_durmiente; antes, un 7 %)
+								   # el 80 % de las veces (soltar_premio_durmiente; antes, un 7 %)
 # La sangre de cada tipo de zombi: el color de su piel (los trozos al reventar) y el de su mancha (del JS)
 const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido": Color("#9ed36d"),
 	"explosivo": Color("#c3d96b"), "tentaculos": Color("#86b8aa"), "venenoso": Color("#b5e655"), "portera": Color("#cbb994"),
@@ -109,10 +110,10 @@ const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido"
 const MANCHAS := {"explosivo": Color("#2b2633"), "venenoso": Color("#8fd13f"), "tentaculos": Color("#7b4fa0")}
 const SANGRE := Color("#7a1f1a")   # la sangre de los demás: rojo oscuro (antes, verde oliva #5b7d3a)
 const MUNICION_ZOMBI := 0.1        # ...y el 10 %, munición de un arma de fuego que lleve (sin ninguna, el billete; 16 nov: antes
-                                   # 0,2; 15 nov: antes 0,06, y solo si no había soltado otra cosa)
+								   # 0,2; 15 nov: antes 0,06, y solo si no había soltado otra cosa)
 const ICONO_MP5 := preload("res://assets/ui/iconos/municion-mp5.png")   # la caja de munición con la MP5 en la mano
 const BILLETES_JEFA := 10          # lo único que suelta cada jefe al caer, también el de la azotea (16 nov: antes 8, más
-                                   # munición, dos objetos y, fuera de los Apartamentos, cuatro materiales; hasta el 27 oct, 3)
+								   # munición, dos objetos y, fuera de los Apartamentos, cuatro materiales; hasta el 27 oct, 3)
 # El mutágeno ya no cae al suelo (19 nov, lo pidió el dueño): cada zombi que matas llena una barra, encima de la de vida
 # (hud.gd), y cada vez que llega al 100 % da un mutágeno y vuelve a empezar (llenar_mutageno). Lo que llena cada uno, en
 # puntos de la barra (el que no está, como el vecino: dependienta, vigilante, oficinista, escolta, maniquí...). Los jefes
@@ -184,30 +185,30 @@ var joyeria := Joyeria.new()       # la cámara acorazada de la joyería del cen
 var guia := Guia.new()             # el tutorial disimulado de la primera partida (guia.gd)
 var mochila: Array = []    # los objetos recogidos en esta partida (objetos.gd), uno por cada: al baúl si ganas
 var orden_casillas := {}   # en qué casilla del inventario va cada cosa, si el jugador las ha movido u ordenado: {"objetos",
-                           # "municion", "curas": [nombre de lo de cada casilla, ...]} (ui/inventario.gd, colocar; 16 nov)
+						   # "municion", "curas": [nombre de lo de cada casilla, ...]} (ui/inventario.gd, colocar; 16 nov)
 var armas_guardadas: Array = []   # las de repuesto: como mucho una de cuerpo a cuerpo y una a distancia (llevar_arma)
 var ahorrados := 0         # los dólares guardados de otras partidas
 var dolares := 0           # los recogidos en esta partida
 var mutageno := 0          # el mutágeno cogido en esta partida (15 nov): lo da la barra (llenar_mutageno) y se gasta en los
-                           # talentos del ordenador. Al completar el edificio, el que quede pasa al guardado; si caes
-                           # o abandonas, se pierde (terminar)
+						   # talentos del ordenador. Al completar el edificio, el que quede pasa al guardado; si caes
+						   # o abandonas, se pierde (terminar)
 var mutageno_barra := 0    # lo que lleva llena la barra del mutágeno, de 0 a 99 (llenar_mutageno)
 var mutageno_ahorrado := 0 # el mutágeno guardado de otras partidas ("mutageno" del guardado): se ve sumado al de esta
-                           # (mutageno_total) y al comprar talentos se gasta después del de esta (Talentos.subir)
+						   # (mutageno_total) y al comprar talentos se gasta después del de esta (Talentos.subir)
 var muertos := 0           # zombis matados en esta partida
 var matados := {}          # los mismos, por tipo ({"normal": 12, ...}): al acabar, a los de siempre (Colecciones)
 var duracion := 0.0        # segundos jugados (sin contar la pausa)
 var raton := Raton.new()
 var terminada := false
 var al_empezar := {}       # lo que ya se tenía al empezar (logros, skins, páginas...): el cartel del final enseña lo
-                           # nuevo (conseguido())
+						   # nuevo (conseguido())
 var avisos_dichos := {}   # los avisos de Johnny que solo salen una vez (aviso_una_vez): «portal», «ascensor_2»...
 var cola_tutoriales: Array = []   # los tutoriales que esperan a salir (tutorial()); el primero, el que sale o va a salir
 var tutoriales_prueba := false    # en la partida de prueba no salen, salvo en la suya (--tutorial)
 var guiado_prueba := false        # ni la guía de la primera partida, salvo en la suya (--guiado)
 var relatos_prueba := false       # ni los textos de la historia, salvo en la suya (--relato)
 var guarda_partida := true        # si se apunta la partida a medias al empezar cada planta (partida_guardada.gd; la de
-                                  # prueba, no, salvo en la suya: --continuar)
+								  # prueba, no, salvo en la suya: --continuar)
 var semilla_propia := false       # si la semilla de las plantas (Planta.semilla) la ha puesto esta partida: se quita al salir
 
 @onready var johnny := $Johnny

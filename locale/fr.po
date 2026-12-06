@@ -2922,6 +2922,14 @@ msgid "DIRECCION"
 msgstr "DIRECTION"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de especímenes"
+msgstr "Salle des spécimens"
+
+#: scripts/mapa/tienda.gd
+msgid "ESPECIMENES"
+msgstr "SPÉCIMENS"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Réserve"
 
@@ -3588,6 +3596,10 @@ msgstr "La pièce est en feu ! Éloigne-toi des murs"
 #: scripts/peligros/cuadro.gd scripts/ui/inventario.gd
 msgid "Usar"
 msgstr "Utiliser"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡NUNCA NOS DETENDRÉIS!!!"
+msgstr "VOUS NE NOUS ARRÊTEREZ JAMAIS !!!"
 
 #: scripts/peligros/frio.gd
 msgid "¡Brrr! Qué frío hace en la cámara"

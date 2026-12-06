@@ -90,6 +90,24 @@ const MUEBLES := {
 	"kentia":     {"len": 80,  "dep": 36,  "paredes": "todas", "archivo": "planta-kentia-gpt"},
 	# y su fuente de agua (6 dic, el dueño; GPT, tools/muebles_gpt.py): gris y blanca, con la garrafa azul
 	"fuentetorre": {"len": 28,  "dep": 24,  "paredes": "todas", "archivo": "fuente-agua-gpt"},
+	# los tanques de mutágeno de la Sala de especímenes de Torre Velaria, cerrado y roto (6 dic, el dueño; GPT, tools/muebles_gpt.py
+	# y tools/tanques_especimenes.py): redondos, se ven igual desde cualquier lado
+	# (con su luz morada en el suelo; y lo que luce, aparte y sin oscuridad: mueble-<tipo>-luz.png)
+	"tanque":     {"len": 80,  "dep": 44,  "paredes": "todas", "archivo": "tanque-cerrado-gpt", "luz": Color("#a35cff")},
+	"tanque_roto": {"len": 80, "dep": 44,  "paredes": "todas", "archivo": "tanque-roto-gpt", "luz": Color("#7a3dc8")},
+	# el tanque ancho, para el durmiente grande, detrás del panel (revienta con los demás y suelta al durmiente grande: especimenes.gd)
+	"tanque_ancho": {"len": 136, "dep": 44, "paredes": "todas", "archivo": "tanque-ancho-gpt", "luz": Color("#a35cff")},
+	"tanque_ancho_roto": {"len": 136, "dep": 44, "paredes": "todas", "archivo": "tanque-ancho-roto-gpt", "luz": Color("#7a3dc8")},
+	# y el anclaje de pared de las mangueras de mutágeno (6 dic, el dueño; GPT, tools/tubos_especimenes.py): uno por tanque, en la pared de arriba
+	"anclaje": {"len": 56, "dep": 10, "alzado": 16.0, "paredes": "", "archivo": "anclaje-gpt"},
+	# y las tuberías de acero de las paredes de izquierda y derecha de la sala (GPT): un trozo de 6 casillas que se repite (5 por pared)
+	"tubosala": {"len": 192, "dep": 48, "paredes": "lados", "archivo": "tuberias-pared-gpt"},
+	# y el armario de bases de datos (GPT), en los huecos de la pared de arriba entre los conectores
+	"armariodatos": {"len": 40, "dep": 16, "paredes": "", "archivo": "armario-gpt"},
+	# y el panel de mandos del científico, en medio de la sala (6 dic, el dueño; GPT, tools/muebles_gpt.py): de frente, hacia abajo
+	"panelmandos": {"len": 112, "dep": 44, "paredes": "", "archivo": "panel-mandos-gpt"},
+	# el mismo panel visto por detrás: en la sala con la puerta arriba mira hacia ella (el científico, entre la puerta y el panel)
+	"panelmandos_detras": {"len": 112, "dep": 44, "paredes": "", "archivo": "panel-detras-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1200,6 +1218,24 @@ const SALAS := {
 			],
 		},
 	},
+	# (6 dic, el dueño) la Sala de especímenes de la torre, diáfana: doce tanques de mutágeno: cuatro en una fila cerca de la pared de arriba y, de cada
+	# uno, una columna de tres (con él) hacia abajo, alineados; el tanque ancho detrás del panel; dos columnas a cada lado del panel de mandos, que va en medio de la sala
+	# (peligros/especimenes.gd), y el panel de mandos del científico en medio de la sala (de frente, el
+	# científico delante, de espaldas)
+	"tienda-especimenes": {"colocados": {
+		"abajo": [["tubosala", -1.0, "izquierda"], ["tubosala", -1.0, "derecha"], ["tubosala", 5.0, "izquierda"], ["tubosala", 5.0, "derecha"], ["tubosala", 11.0, "izquierda"], ["tubosala", 11.0, "derecha"], ["tubosala", 17.0, "izquierda"], ["tubosala", 17.0, "derecha"], ["tubosala", 23.0, "izquierda"], ["tubosala", 23.0, "derecha"],
+			["armariodatos", 2.3], ["armariodatos", 10.0], ["armariodatos", 18.2], ["armariodatos", 19.5], ["armariodatos", 20.8], ["armariodatos", 25.2],
+			["armariodatos", 26.5], ["armariodatos", 27.8], ["armariodatos", 36.0], ["armariodatos", 43.7], ["tanque", 6.0, "libre", 5.5], ["tanque", 14.0, "libre", 5.5],
+			["tanque", 32.0, "libre", 5.5], ["tanque", 40.0, "libre", 5.5], ["panelmandos", 23.0, "libre", 14.5], ["tanque_ancho", 23.0, "libre", 8.0], ["tanque", 6.0, "libre", 12.0],
+			["tanque", 6.0, "libre", 18.5], ["tanque", 14.0, "libre", 12.0], ["tanque", 14.0, "libre", 18.5], ["tanque", 32.0, "libre", 12.0], ["tanque", 32.0, "libre", 18.5],
+			["tanque", 40.0, "libre", 12.0], ["tanque", 40.0, "libre", 18.5], ["anclaje", 4.0], ["anclaje", 6.0], ["anclaje", 8.0],
+			["anclaje", 12.0], ["anclaje", 14.0], ["anclaje", 16.0], ["anclaje", 30.0], ["anclaje", 32.0],
+			["anclaje", 34.0], ["anclaje", 38.0], ["anclaje", 40.0], ["anclaje", 42.0], ["anclaje", 23.0]],
+		"arriba": [["tubosala", -1.0, "izquierda"], ["tubosala", -1.0, "derecha"], ["tubosala", 5.0, "izquierda"], ["tubosala", 5.0, "derecha"], ["tubosala", 11.0, "izquierda"], ["tubosala", 11.0, "derecha"], ["tubosala", 17.0, "izquierda"], ["tubosala", 17.0, "derecha"], ["tubosala", 23.0, "izquierda"], ["tubosala", 23.0, "derecha"], ["armariodatos", 2.344], ["armariodatos", 3.719], ["armariodatos", 9.844], ["armariodatos", 11.219], ["armariodatos", 12.594], ["armariodatos", 18.406], ["armariodatos", 19.781], ["armariodatos", 21.156], ["armariodatos", 24.844], ["armariodatos", 26.219], ["armariodatos", 27.594], ["armariodatos", 33.406], ["armariodatos", 34.781], ["armariodatos", 36.156], ["armariodatos", 42.281], ["armariodatos", 43.656],
+			
+			["tanque", 6.0, "libre", 9.5], ["tanque", 14.0, "libre", 9.5], ["tanque", 32.0, "libre", 9.5], ["tanque", 40.0, "libre", 9.5],
+			["panelmandos_detras", 23.0, "libre", 12.5], ["tanque_ancho", 23.0, "libre", 19.5], ["tanque", 6.0, "libre", 16.0], ["tanque", 6.0, "libre", 22.5], ["tanque", 14.0, "libre", 16.0],
+			["tanque", 14.0, "libre", 22.5], ["tanque", 32.0, "libre", 16.0], ["tanque", 32.0, "libre", 22.5], ["tanque", 40.0, "libre", 16.0], ["tanque", 40.0, "libre", 22.5]]}},
 	"servidores-informatica": {"colocados": {
 		"abajo": [["serverrack", 1.75], ["serverrack", 5.0], ["serverrack", 8.25], ["watercooler", 4.5, "derecha"]],
 		"arriba": [["serverrack", 1.75], ["serverrack", 8.25], ["watercooler", 4.5, "derecha"], ["watercooler", 4.5, "izquierda"]],

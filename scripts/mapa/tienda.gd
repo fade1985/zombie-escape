@@ -98,6 +98,12 @@ const TIPOS := {
 	"direccion": {"nombre": "Dirección", "neon": "DIRECCION", "salas": ["despacho", "juntas", "bano"],   # [traducir]
 		"color": Color("#fff3b0"), "edificio": "torre", "desde": 3,
 		"presta": {"tipo": "ropa", "plano": "ropa-antigua", "usos": {"despacho": "almacen", "juntas": "probadores"}}},
+	# (6 dic, el dueño) la Sala de especímenes: la del científico de Velaria y los tanques de mutágeno. Del tamaño de las tiendas
+	# del centro, pero diáfana (solo la sala grande, sin habitaciones: su plano, PLANOS "especimenes"), limpia, con su suelo y
+	# pared de GPT (tools/especimenes_gpt.py) y los neones del pasillo en la pared de arriba (mapa.gd, poner_neon_torre).
+	# Sale en el sorteo de los departamentos como uno más; se mira sola con --departamentos --tipo especimenes
+	"especimenes": {"nombre": "Sala de especímenes", "neon": "ESPECIMENES", "salas": [],   # [traducir]
+		"color": Color("#c9fff4"), "edificio": "torre", "limpia": true},
 }
 # [traducir]
 const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "taller": "Taller", "taquillas": "Taquillas",
@@ -151,6 +157,39 @@ const PLANOS := {
 		"##BBBBBBB#AAAAAAAAAAAAAAAAA#KKKKKKKKKKKKKKKKKKKK##",
 		"##BBBBBBB#AAAAAAAAAAAAAAAAA#KKKKKKKKKKKKKKKKKKKK##",
 		"#################  ##################  ###########",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (6 dic, el dueño) la Sala de especímenes de la torre: 50 × 30 como las tiendas, pero un solo rectángulo, sin habitaciones
+	"especimenes": [
+		"##################################################",
+		"##################################################",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
@@ -699,6 +738,8 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 		t.agua = agua if lado == "abajo" else agua.map(func(k): return Vector2i(k.x, filas - 1 - k.y))
 	describir(t)
 	var malos := Apartamento.fallos(t)
+	if t.salas.size() == 1:   # (la Sala de especímenes, diáfana: su única sala no tiene puertas a otras)
+		malos = malos.filter(func(m): return not m.ends_with(" sin puerta"))   # no-tr
 	if not malos.is_empty():
 		push_error("El plano de la tienda %s (Tienda.PLANOS) está mal: %s" % [tipo, ", ".join(malos)])
 	if lado == "arriba":

@@ -16,14 +16,20 @@ const PESO := 620.0          # lo que tira hacia abajo (el de Particulas)
 const SANGRE := Color("#7a1f1a")
 
 var lista: Array[Dictionary] = []
+var hoja: Texture2D = DIBUJOS   # los dibujos de los cachos, en fila (6 dic: los cristales de los tanques de mutágeno, cachos-cristal.png)
+var color := SANGRE             # lo que sueltan (gotas, manchas y salpicones)
 var volando := 0             # cuántos siguen en el aire (mientras, se pintan por encima de los personajes)
 
 
-# Un reventón: "n" cachos que salen de "donde" (el suelo bajo el zombi) hacia todos los lados
-static func lanzar(sala: Node, donde: Vector2, n := 14) -> Cachos:
+# Un reventón: "n" cachos que salen de "donde" (el suelo bajo el zombi) hacia todos los lados. "op" (para otros reventones que no
+# son de carne): "hoja" (sus dibujos, en fila de casillas de CELDA), "color" (lo que sueltan), "efecto" (el reventón del suelo,
+# de EfectoSuelo; "" ninguno), "salpicones" (cuántos) y "mancha" (el radio de la mancha de en medio, 0 ninguna)
+static func lanzar(sala: Node, donde: Vector2, n := 14, op := {}) -> Cachos:
 	var c := Cachos.new()
+	c.hoja = op.get("hoja", DIBUJOS)
+	c.color = op.get("color", SANGRE)
 	c.material = Recorte.material("vuela")   # (ni encima de un muro ni al otro lado, ni por encima de una pared: recorte.gd)
-	var cuantos := DIBUJOS.get_width() / CELDA
+	var cuantos := c.hoja.get_width() / CELDA
 	var orden := range(cuantos)
 	orden.shuffle()
 	for i in n:
@@ -39,12 +45,16 @@ static func lanzar(sala: Node, donde: Vector2, n := 14) -> Cachos:
 	sala.add_child(c)
 	# la sangre del reventón, en el sitio: el reventón de sangre (el de los golpes fuertes, EfectoSuelo), una mancha
 	# roja en medio y salpicaduras alrededor, hacia todos los lados (19 nov: el dueño quería más sangre)
-	EfectoSuelo.soltar(sala, "sangre", donde, 1.4)
-	Mancha.sangre(sala, donde, randf_range(20.0, 26.0), SANGRE)
+	var efecto: String = op.get("efecto", "sangre")
+	if efecto != "":
+		EfectoSuelo.soltar(sala, efecto, donde, 1.4)
+	if op.get("mancha", 1.0) > 0.0:
+		Mancha.sangre(sala, donde, randf_range(20.0, 26.0) * op.get("mancha", 1.0), c.color)
 	var espacio := c.get_world_2d().direct_space_state
 	var rayo := PhysicsRayQueryParameters2D.create(donde, donde, 1)
-	for i in 18:
-		var hacia := Vector2.from_angle(TAU * (i + randf()) / 18.0)
+	var salpicones: int = op.get("salpicones", 18)
+	for i in salpicones:
+		var hacia := Vector2.from_angle(TAU * (i + randf()) / salpicones)
 		var lejos := randf_range(10.0, 56.0)
 		# (si de camino hay una pared o un mueble, se queda junto a él: no pasa al otro lado; 20 nov)
 		var cae := donde + Vector2(hacia.x, hacia.y * 0.6) * lejos
@@ -52,7 +62,7 @@ static func lanzar(sala: Node, donde: Vector2, n := 14) -> Cachos:
 		var choque := espacio.intersect_ray(rayo)
 		if choque:
 			cae = choque.position + choque.normal * 4.0
-		Mancha.salpicon(sala, cae, SANGRE, hacia * randf_range(150.0, 400.0), 8.0 if randf() < 0.3 else 2.0)
+		Mancha.salpicon(sala, cae, c.color, hacia * randf_range(150.0, 400.0), 8.0 if randf() < 0.3 else 2.0)
 	return c
 
 
@@ -86,8 +96,8 @@ func _process(delta: float) -> void:
 		q.gota -= delta
 		if q.gota <= 0.0 and q.z > 4.0:
 			q.gota = randf_range(0.02, 0.05)
-			Particulas.volar(self, q.p, q.z, q.v * 0.3, randf_range(0.0, 60.0), SANGRE, 2.0, get_parent(),
-				Color(SANGRE, randf_range(0.6, 0.85)), Vector2.ONE * 4.0)
+			Particulas.volar(self, q.p, q.z, q.v * 0.3, randf_range(0.0, 60.0), color, 2.0, get_parent(),
+				Color(color, randf_range(0.6, 0.85)), Vector2.ONE * 4.0)
 		# sube y cae; al tocar el suelo deja su salpicón, rebota (cada vez con menos fuerza) y al final se queda
 		q.vz -= PESO * delta
 		q.z += q.vz * delta
@@ -103,10 +113,10 @@ func _process(delta: float) -> void:
 		q.z = 0.0
 		if q.v.length() > 20.0 or q.vz < -120.0:
 			# el golpe: una mancha gorda y salpicaduras finas hacia todos los lados, alrededor del cacho
-			Mancha.salpicon(get_parent(), q.p, SANGRE, q.v + Vector2(0, 1), 10.0)
+			Mancha.salpicon(get_parent(), q.p, color, q.v + Vector2(0, 1), 10.0)
 			for k in randi_range(5, 8):
 				var hacia := Vector2.from_angle(randf() * TAU)
-				Mancha.salpicon(get_parent(), q.p + hacia * randf_range(8.0, 16.0), SANGRE, hacia * randf_range(120.0, 320.0), 2.0)
+				Mancha.salpicon(get_parent(), q.p + hacia * randf_range(8.0, 16.0), color, hacia * randf_range(120.0, 320.0), 2.0)
 		if q.rebotes > 0:
 			q.rebotes -= 1
 			q.vz = -q.vz * 0.3
@@ -124,6 +134,6 @@ func _draw() -> void:
 		var p: Vector2 = (donde / 2.0).round() * 2.0   # en píxeles enteros del dibujo
 		draw_set_transform(p, q.giro * PI / 2.0, Vector2(2, 2))
 		# (la altura, en el rojo: recorte_vuela.gdshader mira el suelo de debajo de cada píxel)
-		draw_texture_rect_region(DIBUJOS, Rect2(-CELDA / 2.0, -CELDA / 2.0, CELDA, CELDA),
+		draw_texture_rect_region(hoja, Rect2(-CELDA / 2.0, -CELDA / 2.0, CELDA, CELDA),
 			Rect2(q.cual * CELDA, 0, CELDA, CELDA), Color(clampf(q.z / 256.0, 0.0, 1.0), 1.0, 1.0))
 	draw_set_transform(Vector2.ZERO)

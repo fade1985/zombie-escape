@@ -171,6 +171,16 @@
           "frames": 8
         }
       }
+    },
+    "morir": {
+      "fps": 10,
+      "loop": false,
+      "dirs": {
+        "south": {
+          "row": 23,
+          "frames": 8
+        }
+      }
     }
   },
   "source": "Hecha con tools/superviviente.py a partir de assets/sources/cientifico-48/"

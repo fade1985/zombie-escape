@@ -2926,6 +2926,14 @@ msgid "DIRECCION"
 msgstr "ДИРЕКЦИЯ"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de especímenes"
+msgstr "Зал образцов"
+
+#: scripts/mapa/tienda.gd
+msgid "ESPECIMENES"
+msgstr "ОБРАЗЦЫ"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -3596,6 +3604,10 @@ msgstr "Комната в огне! Держись подальше от сте�
 #: scripts/peligros/cuadro.gd scripts/ui/inventario.gd
 msgid "Usar"
 msgstr "Применить"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡NUNCA NOS DETENDRÉIS!!!"
+msgstr "ВАМ НАС НЕ ОСТАНОВИТЬ!!!"
 
 #: scripts/peligros/frio.gd
 msgid "¡Brrr! Qué frío hace en la cámara"

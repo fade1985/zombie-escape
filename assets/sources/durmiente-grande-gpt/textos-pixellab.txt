@@ -1,0 +1,26 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE GRANDE (160 px, 6 dic)
+Referencia: referencia-160.png (de frente.webp, de GPT, con py tools/durmiente_grande_referencia.py 160).
+Personaje «Durmiente grande 160», id 7f082f91-3404-4825-9be1-284393b0d50a (v3 con referencia, 4 generaciones).
+Poses de pie: animaciones/rotaciones (south, south-east, east, north-east, north; las del oeste, en espejo).
+Pendiente: andar (esqueleto, 3 x 5), golpe de puños de arriba abajo (v3, 6 x 5), salto (barato).
+
+ANDAR (hecho, 15 generaciones): animate_character skeleton-v3, walking-8-frames, animation_name «andar», motion_adjustments
+{"stride": 1.0, "arm_swing": 0.6}, 5 direcciones, grupo 0403f041-664e-4623-8c26-1b02affa4714. Bajado a animaciones/andar/<dir>/frame_NNN.png (224x224).
+
+GOLPE (hecho, 31 generaciones): animate_character v3, animation_name «golpe», 8 fotogramas + el 0 de partida (9), 5 direcciones,
+grupo 4fac960f-3151-447c-bc2e-6f4c63ec0870. Texto: "huge zombie brute raises both closed fists high above his head, then slams them down
+hard together in front of him in a crushing overhead double-fist smash, bending forward, then slowly straightens up"
+(y un texto por dirección en direction_prompts). Bajado a animaciones/golpe/<dir>/frame_NNN.png (216-224 px).
+Fotogramas: 0 pie, 3-4 puños arriba, 5-6 golpe abajo, 7-8 se levanta.
+
+SALTO (hecho, 6 generaciones, pixminimax): animation_name «salto», 12 fotogramas + el 0 (13), 5 direcciones, grupo ef52b199-cbae-4aad-9ed4-11db40b563a9.
+Texto: "huge zombie brute crouches down deeply bending his knees with arms hanging, then leaps high into the air with legs tucked and arms up,
+stays in the air, then lands heavily crouching and finally stands up again". Fotogramas: 1-4 se agacha, 5-9 en el aire, 10-12 cae y se levanta.
+TOTAL PixelLab: 4 + 15 + 31 + 6 = 56 generaciones.
+
+MUERTE (hecha, 6 generaciones, pixminimax): animation_name «muerte», 12 fotogramas + el 0 (13), 5 direcciones,
+grupo 6f58ae1a-5cf9-4c18-a645-3fb12ab74594. Texto por dirección (los de la muerte de las uñas, con «huge heavy body» y «giant tree
+toppling over»): «killed by a headshot: ... its head snaps back and the huge heavy body falls BACKWARD ... like a giant tree toppling
+over; ... it ends lying flat on its back ...; it never falls forward ...; no blood splashes». Salieron manchas rojas del tiro en los
+fotogramas 1-4: se quitan con "sangre" en hoja.json (como la muerte del de las uñas).
+TOTAL PixelLab: 4 + 15 + 31 + 6 + 6 = 62 generaciones.

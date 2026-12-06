@@ -81,6 +81,9 @@ static var rescate_planta := 0
 # La joyería del centro comercial (parte 9): una por partida, en esta planta (la pone partida.gd al empezar; 0 =
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
+# Para las pruebas: un departamento de la torre que sale en la primera puerta de cada planta aunque no entre en el sorteo
+# (Tienda.TIPOS "fuera": la Sala de especímenes, mientras se hace)
+static var departamento_forzado := ""
 
 # Dónde va la tele de las noticias de cada planta (M91; en el centro y la torre, M92), según el edificio: en qué tienda
 # ("" en los apartamentos), qué mueble y en qué habitación. En los apartamentos, una tele de un salón; en el centro
@@ -299,8 +302,11 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# toca esta planta (tienda_fija) o, si no, cualquiera (desde la M81 todas tienen su aseo de empleados)
 	# (la joyería no se sortea; en la torre, sus departamentos: Dirección, solo de la planta 20 arriba)
 	var tipos: Array = Tienda.de_edificio("torre" if ed.generador == "departamento" else "centro").filter(func(t):
-		return Tienda.TIPOS[t].get("desde", 1) <= num)
+		return Tienda.TIPOS[t].get("desde", 1) <= num and not Tienda.TIPOS[t].get("fuera", false))
 	tipos.shuffle()
+	if departamento_forzado != "" and ed.generador == "departamento":
+		tipos.erase(departamento_forzado)
+		tipos.push_front(departamento_forzado)
 	var tipo_de := {}
 	var fija: Dictionary = tienda_fija if tiendas and tienda_fija.get("planta", -1) == num else {}
 	var primera: String = fija.tienda if not fija.is_empty() else tipos[0]
@@ -574,6 +580,11 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	for orden in normales.size():
 		var sitio: Dictionary = planta.sitios[normales[orden]]
 		sitio.zombis = horda(sitio, orden + 1, num, planta.superviviente.sala if normales[orden] == de_superv and not planta.superviviente.is_empty() else -1)
+		# (la Sala de especímenes de la torre: no hay nadie esperando; los de su horda salen de los tanques, especimenes.gd)
+		for p in sitio.get("peligros", []):
+			if p.tipo == "especimenes":
+				p.tipos = sitio.zombis.map(func(z): return z.tipo)
+				sitio.zombis = []
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En
@@ -589,8 +600,12 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		planta.llave = {"sitio": -1, "pos": Vector2.ZERO}
 		planta.guardia = {"vivo": true, "vida": -1, "alerta": false}
 	# La llave de la jefa, en una habitación (que no sea el salón ni un baño) de un apartamento normal
-	var donde: int = normales[rng.randi() % normales.size()]
+	# (de los que tienen alguna: la Sala de especímenes de la torre es solo la sala grande)
+	var con_sala: Array = normales.filter(func(i): return planta.sitios[i].apt.salas.any(func(s): return not s.uso in ["salon", "tienda", "bano"]))
+	var donde: int = con_sala[rng.randi() % con_sala.size()] if not con_sala.is_empty() else normales[rng.randi() % normales.size()]
 	var salas: Array = planta.sitios[donde].apt.salas.filter(func(s): return s.uso != "salon" and s.uso != "tienda" and s.uso != "bano")
+	if salas.is_empty():
+		salas = planta.sitios[donde].apt.salas
 	var sala: Dictionary = salas[rng.randi() % salas.size()]
 	# en el centro de la habitación o, si ahí hay un mueble, en otro sitio libre de ella
 	var pos: Vector2 = sala.centro
@@ -623,15 +638,18 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	var otros: Array = sin_evento.filter(func(i): return i != donde)
 	if otros.is_empty():
 		otros = sin_evento
-	var de_cientifico: int = otros[rng.randi() % otros.size()]
-	var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
-		# (ni en la cámara acorazada de la joyería, que está cerrada)
-		return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
-			or s.id != planta.superviviente.sala) and s.uso != "acorazada"))
-	var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
-	# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
-	var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)
-	planta.cientifico = {"sitio": de_cientifico, "pos": cuarto.centro if en == Vector2.INF else en, "cogida": false}
+	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd)
+	otros = otros.filter(func(i): return planta.sitios[i].get("tienda", "") != "especimenes")
+	if not otros.is_empty():
+		var de_cientifico: int = otros[rng.randi() % otros.size()]
+		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
+			# (ni en la cámara acorazada de la joyería, que está cerrada)
+			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
+				or s.id != planta.superviviente.sala) and s.uso != "acorazada"))
+		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
+		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
+		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)
+		planta.cientifico = {"sitio": de_cientifico, "pos": cuarto.centro if en == Vector2.INF else en, "cogida": false}
 	# Con el código (la torre), sus tres cifras en tres ordenadores encendidos de los departamentos normales
 	if ed.cerrojo == "codigo":
 		planta.llave = {"sitio": -1, "pos": Vector2.ZERO}   # (no hay llave en el suelo)

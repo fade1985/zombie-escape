@@ -88,6 +88,8 @@
 #   --marcas            las marcas en el suelo de lo que lanzan los jefes (molotov, sartén, probeta, café y cubo),
 #                       en pleno vuelo y a punto de caer                                    [prueba_jefes_salas.gd]
 #   --ir-jefe           derecho a la habitación de cada jefe (Glotón, Gymbro, portera, bombero) [prueba_jefes_salas.gd]
+#   --sala-bot          (con --edificio torre) el bot intenta pasarse la Sala de especímenes con la puerta abajo y arriba
+#                       (la pelea con los durmientes y el grande; sale por la puerta si gana) [prueba_bot.gd]
 #   --bot-jefes         el jugador automático (bot.gd) pelea solo con cada jefe del edificio, a tres niveles, y apunta
 #                       cada pelea en capturas/bot/ (--peleas, --niveles, --jefes, --semilla; docs/BOT.md)  [prueba_bot.gd]
 #   --bot-partida       el bot juega una partida entera, de la sala de mantenimiento hasta morir o acabar el edificio
@@ -368,6 +370,8 @@
 #   --torre             (con --edificio torre) Torre Velaria, de arriba abajo: sus plantas (40, 30, 20, 10 y el
 #                       sótano), sus departamentos y las puertas con la tarjeta de nivel 1 y sin ella, con fotos
 #                       (captura-torre-pasillo.png y captura-torre-sin-tarjeta.png)           [prueba_sitios.gd]
+#   --especimenes       (con --edificio torre; --arriba, con la puerta arriba) la Sala de especímenes: la escena del científico de
+#                       Velaria y los ocho tanques de mutágeno, jugada entera con Johnny quieto, con fotos de cada momento [prueba_sitios.gd]
 #   --departamentos     (con --edificio torre; --tipo X, solo ese) los pasillos de la torre y sus departamentos, con la puerta abajo
 #                       y arriba, sin zombis: sus muebles y una foto de cada                 [prueba_sitios.gd]
 #   --viento            (con --edificio torre) el ventanal roto de Marketing: cuánto arrastra a Johnny, el borde y los
@@ -569,6 +573,11 @@
 #                       hacia Johnny desde seis lados (fotos para un GIF) [prueba_varias.gd]
 #   --unas              el de las uñas (23 nov) al lado de Johnny y de otros zombis; tres disparándole (3 uñas en
 #                       abanico, cuántas le dan y cuántas se paran), uno muerto y su retrato del bestiario [prueba_varias.gd]
+#   --sala-entera       (con --edificio torre) la Sala de especímenes entera, puerta abajo y arriba, antes y después de que
+#                       revienten los tanques (captura-sala-<lado>-antes/despues.png)             [prueba_varias.gd]
+#   --boca-gatling      la gatling disparando hacia los 8 lados: el fogonazo y la bala salen por la boca del cañón [prueba_varias.gd]
+#   --gigante           el durmiente grande de la Sala de especímenes (6 dic): su tamaño al lado de otros, el puñetazo con su aviso,
+#                       el salto, y las ampollas (un tiro salpica ácido hacia Johnny y deja su charco) [prueba_varias.gd]
 #   --vecina            la vecina hecha con GPT (en todas las vistas) junto al vecino: andar, atacar, golpe y muerte [prueba_varias.gd]
 #   --vecino-gpt        el vecino rehecho con GPT junto al de PixelLab, quietos en dos filas en sus 8 direcciones:
 #                       andar, atacar, golpe y muerte (el de GPT es el vecino del juego desde el 8 nov) [prueba_varias.gd]
@@ -661,6 +670,9 @@ func empezar_prueba() -> void:
 		lanzables.tipo = "molotov"
 	if "--trailer" in args:
 		grabar_trailer()
+	elif "--sala-bot" in args:
+		set_process(false)   # sin la prueba larga
+		probar_sala_bot()
 	elif "--bot-jefes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_bot_jefes()
@@ -1393,6 +1405,9 @@ func empezar_prueba() -> void:
 	elif "--gas" in args:
 		set_process(false)   # sin la prueba larga
 		probar_gas()
+	elif "--especimenes" in args:
+		set_process(false)   # sin la prueba larga
+		probar_especimenes()
 	elif "--oficinista" in args:
 		set_process(false)   # sin la prueba larga
 		probar_oficinista()
@@ -1546,6 +1561,15 @@ func empezar_prueba() -> void:
 	elif "--unas" in args:
 		set_process(false)   # sin la prueba larga
 		probar_unas()
+	elif "--sala-entera" in args:
+		set_process(false)   # sin la prueba larga
+		probar_sala_entera()
+	elif "--boca-gatling" in args:
+		set_process(false)   # sin la prueba larga
+		probar_boca_gatling()
+	elif "--gigante" in args:
+		set_process(false)   # sin la prueba larga
+		probar_gigante()
 	elif "--vecina" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vecina()

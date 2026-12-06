@@ -78,7 +78,7 @@ def donde_quieto(f0, rot):
 
 
 shutil.rmtree(A, ignore_errors=True)
-for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido"):
+for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir"):
     os.makedirs(f"{A}/{c}")
 
 rot160, rot48 = {}, {}
@@ -137,9 +137,25 @@ for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido",
             guardar(carpeta, d, n, reducir(fs[n], pies, 96, (48, 78)))
         print(f"{anim:8s} {d:11s} 9 fotogramas, quieto en {pies} del lienzo {fs[0].size}")
 
+# (6 dic, el dueño) y morir, del científico: de encogido a tendido en el suelo (solo south, de PixelLab con pixminimax, empezando
+# en el último fotograma de encogido). Su fotograma 0 es ese encogido, no el quieto: los pies se ponen donde los del encogido,
+# movidos lo que se movió el dibujo en el lienzo de PixelLab; y se guarda, como las demás, el quieto en el 0
+if os.path.isdir(f"{DE}/morir/south"):
+    fs, enc = frames("morir", "south"), frames("encogido", "south")
+    assert len(fs) == 9, f"morir/south tiene {len(fs)} fotogramas, no 9"
+    px, py = donde_quieto(enc[0], rot160["south"])
+    a, b = pelar(fs[0]).getbbox(), pelar(enc[-1]).getbbox()
+    pies = (px + a[0] - b[0], py + a[3] - b[3])
+    cuadro = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
+    cuadro.paste(rot48["south"], (24, 32))
+    guardar("morir", "south", 0, cuadro)
+    for n in range(1, 9):
+        guardar("morir", "south", n, reducir(fs[n], pies, 96, (48, 78)))
+    print(f"morir    south       9 fotogramas, pies en {pies} (como el encogido)")
+
 # lo que no tiene (la farmacéutica no tiene acción; el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
 # monta todo lo que encuentra
-for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido"):
+for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir"):
     if not os.listdir(f"{A}/{c}"):
         os.rmdir(f"{A}/{c}")
 

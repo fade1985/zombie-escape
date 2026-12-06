@@ -48,6 +48,9 @@ const TIPOS := {
 	# el hielo de un zombi que muere congelado, derretido (zombi.reventar_hielo): solo se ve (ni resbala ni daña) y se seca
 	"deshielo": {"burbujas": "agua", "radio": 36.0, "vida": 5.0, "estados": {}},
 	"agua": {"burbujas": "agua", "radio": 54.0, "vida": 99999.0, "estados": {"resbaladizo": {}}},
+	# el mutágeno que rodea los tanques de la Sala de especímenes (6 dic, el dueño: como el ácido, pero morado y sin hacer daño;
+	# peligros/especimenes.gd): no pone ningún estado y no se seca
+	"mutageno": {"burbujas": "mutageno", "radio": 104.0, "vida": 99999.0, "estados": {}},
 }
 # Los colores de los charcos que burbujean: del borde al centro, los brillos, la burbuja (y su brillo), el vapor y
 # la mancha que dejan al secarse
@@ -65,6 +68,9 @@ const BURBUJEO := {
 	"lejia": {"borde": Color("#76888e"), "oscuro": Color("#a8b8bc"), "medio": Color("#cfdcdd"), "centro": Color("#e9f0ee"),
 		"brillo": Color("#ffffff"), "burbuja": Color("#fbfdfc"), "luz": Color("#ffffff"), "vapor": Color(0.95, 0.97, 0.97, 0.3),
 		"mancha": Color("#3a4246", 0.4)},
+	# el mutágeno (el de los tanques): el morado de la barra de Johnny, con brillos claros, burbujas y sin vapor; no se seca
+	"mutageno": {"borde": Color("#2a1050"), "oscuro": Color("#52267a"), "medio": Color("#7a3dc8"), "centro": Color("#a35cff"),
+		"brillo": Color("#e2c4ff"), "burbuja": Color("#b57cff"), "luz": Color("#f3e6ff"), "no_seca": true},
 	# el agua (los aspersores y los cubos; también el charco con corriente de Electrónica, agua.gd): azul, con brillos
 	# pero sin burbujas ni vapor, y al secarse no deja mancha
 	"agua": {"borde": Color("#1d3f6a"), "oscuro": Color("#2e609d"), "medio": Color("#4f8fd0"), "centro": Color("#7dbbf3"),

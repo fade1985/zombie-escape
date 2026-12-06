@@ -46,6 +46,9 @@ func chispas(fuerza: Vector2) -> void:
 
 # El táser: si le da de verdad (no estaba Johnny esquivando ni recién golpeado), lo deja tieso, con su chispazo
 func dar_zarpazo(johnny: Node2D) -> void:
+	if not johnny.is_in_group("jugador"):   # (el científico vivo de la Sala de especímenes: a él, un zarpazo normal)
+		super(johnny)
+		return
 	var antes: int = johnny.vida
 	var podia: bool = johnny.invulnerable <= 0.0
 	super(johnny)

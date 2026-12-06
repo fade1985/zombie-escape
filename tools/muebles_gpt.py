@@ -327,6 +327,26 @@ MUEBLES = {
     "fuentetorre": ("assets/sources/torre-pasillo-gpt/fuente-agua-gpt.webp", "assets/sprites/mueble-fuentetorre.png", 14, 52, True),
     # la luz de alarma de la pared del pasillo de Torre Velaria, encendida y apagada (6 dic, el dueño, de su foto; neon_torre.gd)
     "alarma_on": ("assets/sources/torre-pasillo-gpt/alarma-encendida-gpt.webp", "assets/sprites/alarma-torre-encendida.png", 12, 12, False),
+    # los tanques de mutágeno de la Sala de especímenes de Torre Velaria (6 dic, el dueño, de su foto; catalogo.gd: "tanque" y
+    # "tanque_roto"): grandes, casi el doble que Johnny, con el líquido en el morado del mutágeno (tools/tanques_especimenes.py)
+    "tanque": ("assets/sources/sala-especimenes-gpt/tanque-cerrado-morado.png", "assets/sprites/mueble-tanque.png", 40, 94, True),
+    "tanque_roto": ("assets/sources/sala-especimenes-gpt/tanque-roto-morado.png", "assets/sprites/mueble-tanque_roto.png", 40, 94, True),
+    # el tanque ancho, para el durmiente grande, detrás del panel de mandos (6 dic, el dueño; catalogo.gd: "tanque_ancho")
+    "tanque_ancho": ("assets/sources/sala-especimenes-gpt/tanque-ancho-morado.png", "assets/sprites/mueble-tanque_ancho.png", 68, 85, True),
+    "tanque_ancho_roto": ("assets/sources/sala-especimenes-gpt/tanque-ancho-roto-morado.png", "assets/sprites/mueble-tanque_ancho_roto.png", 68, 85, True),
+    # el anclaje de pared de las mangueras de mutágeno (6 dic, el dueño; catalogo.gd: "anclaje"; tools/tubos_especimenes.py corta la imagen)
+    "anclaje": ("assets/sources/sala-especimenes-gpt/anclaje-corto.png", "assets/sprites/mueble-anclaje.png", 28, 33, True),
+    # las tuberías de las paredes de izquierda y derecha de la Sala de especímenes (6 dic, el dueño; catalogo.gd: "tubosala"): un trozo
+    # que se repite hacia abajo (5 por pared); de lado, pegado a la pared por la izquierda (a la derecha, en espejo)
+    "tubosala": ("assets/sources/sala-especimenes-gpt/tuberias-pared-gpt.webp", "assets/sprites/mueble-tubosala-lado.png", 24, 96, True),
+    # el armario de bases de datos de la pared de arriba de la Sala de especímenes (6 dic, el dueño, de su foto; catalogo.gd: "armariodatos"):
+    # negro, con la puerta de cristal ahumado y luces azules
+    "armariodatos": ("assets/sources/sala-especimenes-gpt/armario-gpt.webp", "assets/sprites/mueble-armariodatos.png", 20, 54, True),
+    # el panel de mandos del científico, en medio de la Sala de especímenes (6 dic, el dueño, de su foto; catalogo.gd: "panelmandos"):
+    # banco de pruebas gris con el panel de módulos entre dos postes azules, de frente
+    "panelmandos": ("assets/sources/sala-especimenes-gpt/panel-gpt.webp", "assets/sprites/mueble-panelmandos.png", 56, 49, True),
+    # y por detrás, para la sala con la puerta arriba (el panel mira hacia ella; catalogo.gd: "panelmandos_detras")
+    "panelmandos_detras": ("assets/sources/sala-especimenes-gpt/panel-detras-gpt.webp", "assets/sprites/mueble-panelmandos_detras.png", 56, 49, True),
     "alarma_off": ("assets/sources/torre-pasillo-gpt/alarma-apagada-gpt.webp", "assets/sprites/alarma-torre-apagada.png", 12, 12, False),
     # el banco de la galería del centro comercial (17 nov, catalogo.gd: "bancogaleria"): acero inoxidable y listones de
     # madera, en medio del pasillo delante de las dos tiendas de abajo. Los huecos entre los listones del respaldo y bajo

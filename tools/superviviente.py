@@ -336,8 +336,9 @@ for d in (DIRS if os.path.isdir(f'{SRC}/cojear') else []):
 # miedo, solo mirando al sur y al norte. Los 8 fotogramas que siguen al quieto; el juego repite teclear entero y, del
 # encogido, los últimos (tiembla)
 escenas = {}
-for nombre in ('teclear', 'hablar', 'encogido'):
-    for d in (['south', 'north'] if os.path.isdir(f'{SRC}/{nombre}') else []):
+# (y morir, solo mirando al sur: de encogido a tendido en el suelo)
+for nombre in ('teclear', 'hablar', 'encogido', 'morir'):
+    for d in [x for x in ('south', 'north') if os.path.exists(f'{SRC}/{nombre}/{x}-0.png')]:
         fs = load(nombre, d)
         assert len(fs) == 9, f'{nombre} de {d} debería tener 9 fotogramas'
         ox, oy = offset(fs, d, nombre)
@@ -363,7 +364,7 @@ for name, b in blocks:
         dirs[d] = {'row': row, 'frames': len(b[d])}
         row += 1
     fps = {'idle': IDLE_FPS, 'walk': WALK_FPS, 'attack': ATK_FPS, 'fall': FALL_FPS, 'forzar': 10, 'cojear': 8,
-           'teclear': 10, 'hablar': 10, 'encogido': 10}[name]
+           'teclear': 10, 'hablar': 10, 'encogido': 10, 'morir': 10}[name]
     anims[name] = {'fps': fps, 'loop': name in ('idle', 'walk', 'forzar', 'cojear', 'teclear'), 'dirs': dirs}
 # en qué punto de la acción (de 0 a 1) llega el fogonazo o el pinchazo (el juego saca la bala o cura ahí)
 if attack:

@@ -100,6 +100,83 @@ func probar_bot_jefes() -> void:
 	get_tree().quit()
 
 
+# Con "--captura --edificio torre --sala-bot" (6 dic): el bot (nivel "bueno", o --niveles X) intenta pasarse la Sala de
+# especímenes con la puerta abajo y con la puerta arriba: entra, deja que revienten los tanques, pelea con los durmientes y con
+# el durmiente grande y, si los vence, sale por la puerta. Dice en la terminal (SALA-BOT-EMPIEZA fotograma) cuándo empieza cada
+# sala, para cortar el vídeo si se graba con --write-movie (tools/video_sala.py)
+func probar_sala_bot() -> void:
+	con_bot = true
+	Guardado.cambiar(func(g):
+		g.ajustes.temblor = 0
+		g.ajustes.disparo_asistido = false
+		g.acompanante = "")
+	municion_inicial = johnny.municion.duplicate()
+	var tipo_pistola: String = johnny.base("pistola").municion
+	municion_inicial[tipo_pistola] = maxi(int(municion_inicial.get(tipo_pistola, 0)), MUNICION_BOT)
+	seed(int(Captura.dato("--semilla", "7")))
+	bot = BOT.new()
+	bot.partida = self
+	bot.johnny = johnny
+	add_child(bot)
+	var nivel: String = Captura.dato("--niveles", "bueno")
+	Planta.departamento_forzado = "especimenes"
+	for lado in ["abajo", "arriba"]:
+		var sitio := await ir_a_departamento("especimenes", lado)
+		if sitio.is_empty():
+			continue
+		sitio.limpio = false   # (ir_a_departamento lo deja limpio: en el juego no, y entonces la puerta se cierra al entrar)
+		reponer_johnny()
+		# la gatling con cinta de sobra (para el vídeo; --arma pistola, la de siempre)
+		var arma_bot: String = Captura.dato("--arma", "gatling")
+		if arma_bot != "pistola":
+			llevar_arma(arma_bot, 0, true, true, 9999)
+			var tipo_municion: String = Armas.datos(arma_bot).get("municion", "")
+			if tipo_municion != "":
+				johnny.municion[tipo_municion] = 5000
+			johnny.balas = johnny.base(arma_bot).cargador
+		await get_tree().create_timer(0.3).timeout
+		var e: Node = peligro_de("especimenes")
+		while not is_instance_valid(e):
+			await get_tree().physics_frame
+			e = peligro_de("especimenes")
+		print("SALA-BOT-EMPIEZA %d %s" % [Engine.get_frames_drawn(), lado])
+		bot.empezar(nivel)
+		var t := 0.0
+		var sin_enemigos := 0.0
+		# (hasta 90 s: que haya salido todo el mundo y no quede nadie, o que Johnny caiga)
+		while t < 90.0 and johnny.vivo:
+			await get_tree().physics_frame
+			t += get_physics_process_delta_time()
+			if is_instance_valid(e) and e.datos.hecho:
+				var quedan := get_tree().get_nodes_in_group("zombis").filter(func(z): return bot.vale(z) and z.get("estado") != "muerto").size()
+				sin_enemigos = sin_enemigos + get_physics_process_delta_time() if quedan == 0 else 0.0
+				if sin_enemigos > 1.5:
+					break
+		var gana: bool = johnny.vivo and t < 90.0
+		print("SALA-BOT: puerta %s: %s en %d s, vida %d de %d" % [lado, "SE LA PASA" if gana else ("MUERE" if not johnny.vivo else "NO ACABA"),
+			roundi(t), johnny.vida, johnny.stats.vida_max])
+		if not gana and johnny.vivo:
+			for z in get_tree().get_nodes_in_group("zombis"):
+				if bot.vale(z):
+					print("SALA-BOT: queda %s en %s, estado %s, vida %s, dormido %s" % [z.get_meta("tipo", z.name), z.global_position.round(), z.get("estado"), z.get("vida"), z.get("dormido")])
+		if gana:
+			# y sale por la puerta
+			var puerta: Dictionary = sitio.salidas[0]
+			bot.meta = mapa.to_global(Vector2(puerta.en, 90.0 if puerta.dir == "arriba" else sitio.alto - 90.0))
+			var salida_t := 0.0
+			while salida_t < 12.0 and johnny.global_position.distance_to(bot.meta) > 40.0 and johnny.vivo:
+				await get_tree().physics_frame
+				salida_t += get_physics_process_delta_time()
+			await get_tree().create_timer(1.0).timeout
+		else:
+			await get_tree().create_timer(2.0).timeout
+		bot.parar()
+		print("SALA-BOT-ACABA %d %s" % [Engine.get_frames_drawn(), lado])
+	Planta.departamento_forzado = ""
+	print("SALA-BOT: TERMINADO")
+	get_tree().quit()
+
+
 # Johnny como al empezar: con toda la vida, sin nada encima y con la munición del principio
 func reponer_johnny() -> void:
 	johnny.vida = johnny.stats.vida_max

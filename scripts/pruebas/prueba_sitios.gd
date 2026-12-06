@@ -3584,6 +3584,8 @@ func probar_departamentos() -> void:
 			for s in t.salas:
 				esperado += Catalogo.SALAS.get("%s-%s" % [s.uso, tipo], {}).get("colocados", {}).get(lado, []).size()
 			var hallada := {}
+			if Tienda.TIPOS[tipo].get("fuera", false):   # (los que aún no salen en el sorteo: la Sala de especímenes)
+				Planta.departamento_forzado = tipo
 			for i in 300:
 				Planta.semilla = 3500 + i
 				var num := 1 + i % 4
@@ -3596,11 +3598,13 @@ func probar_departamentos() -> void:
 					break
 			if hallada.is_empty():
 				Planta.semilla = 0
+				Planta.departamento_forzado = ""
 				print("Departamento %s (puerta %s): no sale en ninguna planta" % [tipo, lado])
 				continue
 			Planta.semilla = hallada.semilla
 			nueva_planta(hallada.num)
 			Planta.semilla = 0
+			Planta.departamento_forzado = ""
 			var sitio: Dictionary = planta.sitios[hallada.idx]
 			sitio.limpio = true
 			await montar(hallada.idx, 0, false)
@@ -3608,6 +3612,11 @@ func probar_departamentos() -> void:
 			print("Departamento %s (puerta %s): muebles %d (esperado: %d)" % [tipo, lado, get_tree().get_nodes_in_group("muebles").size(), esperado])
 			johnny.position = Vector2(sitio.ancho / 2.0, sitio.alto / 2.0)
 			await foto_entera(sitio, "captura-torre-%s-%s.png" % [tipo, lado])
+			if tipo == "especimenes":   # (y de cerca, junto a la pared de arriba: sus neones)
+				johnny.position = Vector2(sitio.ancho / 2.0 - 200.0, 64.0 + 150.0)
+				johnny.get_node("Camara").reset_smoothing()
+				await get_tree().create_timer(0.4).timeout
+				Captura.foto("captura-torre-%s-%s-pared.png" % [tipo, lado])
 	get_tree().quit()
 
 
@@ -3637,6 +3646,52 @@ func ir_a_departamento(tipo: String, lado := "arriba") -> Dictionary:
 	Planta.semilla = 0
 	print("Departamento %s (puerta %s): no sale en ninguna planta" % [tipo, lado])
 	return {}
+
+
+# (6 dic, el dueño) la Sala de especímenes: la escena del científico de Velaria y los tanques de mutágeno (especimenes.gd),
+# jugada entera con Johnny quieto (y sin que le hagan daño), con la puerta abajo (con --arriba, arriba). Fotos de cada momento
+func probar_especimenes() -> void:
+	var args := OS.get_cmdline_user_args()
+	Planta.departamento_forzado = "especimenes"   # (aún no sale en el sorteo)
+	var sitio := await ir_a_departamento("especimenes", "arriba" if "--arriba" in args else "abajo")
+	Planta.departamento_forzado = ""
+	var e: Node = peligro_de("especimenes")
+	if sitio.is_empty() or e == null or e.cientifico == null:
+		print("Especímenes: no se ha montado (sitio %s, escena %s)" % [not sitio.is_empty(), e != null])
+		get_tree().quit(1)
+		return
+	johnny.invencible = true
+	var c: Node2D = e.cientifico
+	print("Especímenes: %d tanques, durmientes %s, científico %s (esperado: 12, tipos de la torre, teclear)" % [e.tanques.size(),
+		e.datos.tipos, c.modo])
+	Captura.foto("captura-especimenes-1-teclea.png")
+	await get_tree().create_timer(e.PRIMERO + e.GRITO * 0.4 - 0.3).timeout
+	print("Especímenes: Johnny quieto %s, el científico %s (esperado: true y hablar)" % [johnny.escena, c.modo])
+	Captura.foto("captura-especimenes-2-grito.png")
+	await get_tree().create_timer(e.GRITO * 0.6 + e.TECLEA + 0.3).timeout
+	print("Especímenes: rotos %d, durmientes fuera %d, Johnny quieto %s (esperado: 12, 12 y false: todos a la vez)" % [
+		e.tanques.filter(func(t): return t.datos.tipo == "tanque_roto").size(),
+		get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size(), johnny.escena])
+	Captura.foto("captura-especimenes-3-tanques.png")
+	await get_tree().create_timer(0.8).timeout
+	print("Especímenes: rotos %d, durmientes %d, Johnny quieto %s, el científico %s (esperado: 12, 12, false y encogido)" % [
+		e.tanques.filter(func(t): return t.datos.tipo == "tanque_roto").size(),
+		get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size(), johnny.escena, c.modo])
+	Captura.foto("captura-especimenes-4-encogido.png")
+	# los durmientes, primero a por el científico
+	var vida: int = johnny.vida
+	var t := 0.0
+	while c.estado != "muerto" and t < 12.0:
+		await get_tree().create_timer(0.2).timeout
+		t += 0.2
+	print("Especímenes: el científico muerto a los %.1f s, Johnny sin tocar %s (esperado: unos segundos y true)" % [t, johnny.vida == vida])
+	await get_tree().create_timer(0.6).timeout
+	Captura.foto("captura-especimenes-5-muerto.png")
+	await get_tree().create_timer(2.0).timeout
+	var a_por: Array = get_tree().get_nodes_in_group("zombis").map(func(z): return z.objetivo() == johnny)
+	print("Especímenes: después, a por Johnny %d de %d (esperado: todos)" % [a_por.count(true), a_por.size()])
+	Captura.foto("captura-especimenes-6-a-por-johnny.png")
+	get_tree().quit()
 
 
 func peligro_de(tipo: String) -> Node:

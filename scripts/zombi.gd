@@ -250,6 +250,11 @@ func objetivo() -> Node2D:
 	var presa := get_tree().get_first_node_in_group("presa")
 	if presa and johnny and not dormido and presa.presa_de(self, johnny, Supervivientes.HORDA.lejos):
 		return presa
+	# el científico de Velaria de la Sala de especímenes (cientifico_vivo.gd, grupo "primero"): mientras viva, todos a por él
+	if not dormido:
+		for p in get_tree().get_nodes_in_group("primero"):
+			if p.estado != "muerto":
+				return p
 	# la llegada a la torre (llegada_torre.gd): las élites de Velaria. Van a por la más cercana si les pilla más cerca que
 	# Johnny (o siempre, mientras Johnny sigue esposado). Las élites no van a por nadie
 	if not dormido and not is_in_group("elites"):

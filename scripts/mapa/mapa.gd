@@ -141,7 +141,9 @@ const ESTILO_TIENDA := {
 	"impresoras": [["torre"], "oficina"], "office": [["cocinaind"], "cocinaind"], "servidores": [["datos"], "datos"],
 	"archivo": [["torre"], "oficina"], "entrevistas": [["torre"], "oficina"], "estudio": [["datos"], "oficina"],
 	"camaras": [["datos"], "datos"], "armero": [["almacen"], "almacen"], "despacho": [["direccion"], "direccion"],
-	"juntas": [["direccion"], "direccion"]}
+	"juntas": [["direccion"], "direccion"],
+	# (6 dic, el dueño) la Sala de especímenes: resina gris moteada sin juntas y pared blanca con zócalo de resina (tools/especimenes_gpt.py)
+	"tienda-especimenes": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -242,7 +244,8 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"luz_jefe": preload("res://scripts/peligros/luz_jefe.gd"),   # (no es un peligro: la luz fija de las habitaciones de los jefes de los Apartamentos)
 	# los de los departamentos de Torre Velaria: el ventanal roto, las cámaras de seguridad y el gas de las rejillas
 	"viento": preload("res://scripts/peligros/viento.gd"), "camaras": preload("res://scripts/peligros/camaras.gd"),
-	"gas": preload("res://scripts/peligros/gas.gd")}
+	"gas": preload("res://scripts/peligros/gas.gd"),
+	"especimenes": preload("res://scripts/peligros/especimenes.gd")}   # (la escena del científico y los tanques de mutágeno)
 # Lo que cuelga de la pared de arriba del cuarto de la limpieza de la portera (tools/guias_limpieza.py): fregonas
 # (las que más) y cubos, uno detrás de otro con este hueco entre ellos (en píxeles del dibujo, [mínimo, máximo])
 const COLGADOS := [preload("res://assets/sprites/colgado-fregona.png"), preload("res://assets/sprites/colgado-fregona.png"),
@@ -457,8 +460,8 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_escaparates()
 	if galeria:
 		poner_neones_galeria()
-	if sitio.get("estilo", "") == "torre":
-		poner_neon_torre()
+	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") == "especimenes":
+		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas)
 	poner_colgados()
 	poner_peligros()
 	if sitio.has("laboratorio"):
@@ -1455,6 +1458,8 @@ func poner_neon_torre() -> void:
 	for s in sitio.salidas:
 		if s.dir == "arriba":
 			neon.huecos.append([s.en - 50.0, s.en + 50.0] if s.tipo == "ascensor" else [s.en - 38.0, s.en + 38.0])
+			if sitio.get("tienda", "") != "":
+				continue
 			if s.tipo == "ascensor":   # (y las alarmas, arriba en la pared blanca: a los lados del ascensor
 				neon.alarmas.append_array([s.en - 56.0, s.en + 56.0])
 			else:   # y en medio de la pared blanca de la derecha de cada puerta, entre su marco y la cristalera de al lado,

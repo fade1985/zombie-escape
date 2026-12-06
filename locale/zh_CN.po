@@ -2918,6 +2918,14 @@ msgid "DIRECCION"
 msgstr "总部"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de especímenes"
+msgstr "标本室"
+
+#: scripts/mapa/tienda.gd
+msgid "ESPECIMENES"
+msgstr "标本"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -3580,6 +3588,10 @@ msgstr "房间着火了！离墙远点"
 #: scripts/peligros/cuadro.gd scripts/ui/inventario.gd
 msgid "Usar"
 msgstr "使用"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡NUNCA NOS DETENDRÉIS!!!"
+msgstr "你们永远阻止不了我们！！！"
 
 #: scripts/peligros/frio.gd
 msgid "¡Brrr! Qué frío hace en la cámara"

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/personajes/zombi_normal.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/zombi_gigante.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-gigante.tres" id="ropa"]
+
+[sub_resource type="CircleShape2D" id="cuerpo"]
+radius = 18.0
+
+[node name="Zombi" instance=ExtResource("base")]
+script = ExtResource("script")
+vida_max = 220
+velocidad = 55.0
+dano = 0
+radio = 40.0
+empuje = 0.3
+altura = 150.0
+aguanta_acido = true
+ropas = Array[SpriteFrames]([ExtResource("ropa")])
+
+[node name="Sombra" parent="." index="0"]
+position = Vector2(0, 28)
+ancho = 110.0
+alto = 28.0
+
+[node name="Choque" parent="." index="1"]
+shape = SubResource("cuerpo")
+
+[node name="Sprite" parent="." index="2"]
+position = Vector2(0, 34)
+sprite_frames = ExtResource("ropa")
+offset = Vector2(-50, -85)
+
+[node name="Agente" parent="." index="3"]
+max_speed = 55.0

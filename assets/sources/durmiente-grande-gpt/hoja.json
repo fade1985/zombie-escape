@@ -1,0 +1,123 @@
+{
+  "sprite": "zombi-gigante",
+  "lienzo": {
+    "casilla": 220,
+    "pose": 160
+  },
+  "reposo": {
+    "cintura": 100,
+    "baja": 3
+  },
+  "reducir": {
+    "casilla": 100,
+    "k": 0.45,
+    "pies": [
+      50,
+      85
+    ],
+    "borde": "#050202"
+  },
+  "animaciones": {
+    "walk": {
+      "de": "andar",
+      "fps": 8
+    },
+    "attack": {
+      "de": "golpe",
+      "desde": 1,
+      "duracion": 1.0,
+      "impacto": 4
+    },
+    "salto": {
+      "de": "salto",
+      "desde": 1,
+      "duracion": 1.2
+    },
+    "death": {
+      "de": "muerte",
+      "desde": 2,
+      "duracion": 1.0,
+      "alinear": true
+    }
+  },
+  "sangre": {
+    "muerte/south/1": [
+      92,
+      41,
+      126,
+      110
+    ],
+    "muerte/south/2": [
+      79,
+      33,
+      139,
+      124
+    ],
+    "muerte/south-east/1": [
+      66,
+      47,
+      204,
+      158
+    ],
+    "muerte/south-east/2": [
+      66,
+      27,
+      189,
+      143
+    ],
+    "muerte/south-east/3": [
+      60,
+      27,
+      201,
+      136
+    ],
+    "muerte/east/1": [
+      121,
+      32,
+      170,
+      72
+    ],
+    "muerte/east/2": [
+      125,
+      28,
+      186,
+      80
+    ],
+    "muerte/north-east/1": [
+      125,
+      22,
+      170,
+      66
+    ],
+    "muerte/north-east/2": [
+      114,
+      20,
+      180,
+      77
+    ],
+    "muerte/north-east/3": [
+      112,
+      21,
+      188,
+      76
+    ],
+    "muerte/north/1": [
+      70,
+      25,
+      144,
+      48
+    ],
+    "muerte/north/2": [
+      62,
+      28,
+      150,
+      54
+    ],
+    "muerte/north/3": [
+      56,
+      28,
+      155,
+      59
+    ]
+  }
+}

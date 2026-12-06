@@ -69,7 +69,7 @@ func montar(m: Dictionary, surtido: int) -> void:
 	sprite.centered = false
 	sprite.flip_h = queda[1] != m.get("espejo", false)   # (con "espejo", el dibujo del revés: muebles.gd, colocados)
 	var t := sprite.texture.get_size()
-	sprite.offset = Vector2(-floorf(t.x / 2.0), -t.y)
+	sprite.offset = Vector2(-floorf(t.x / 2.0), -t.y - Catalogo.MUEBLES.get(m.tipo, {}).get("alzado", 0.0) / escala)   # ("alzado": dibujado más arriba que su pie, como el anclaje de las mangueras de la pared)
 	add_child(sprite)
 	# (27 nov) si tiene lo que luce aparte (mueble-<tipo>-luz.png: las torres y pantallas de los puestos de juego), encima y sin
 	# oscuridad (luz_mueble.gd)
