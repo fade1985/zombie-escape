@@ -2442,7 +2442,7 @@ func meter_zombi(tipo: String, donde: Vector2) -> Node2D:
 				if zombi.has_meta("sin_municion"):   # (la horda de la llegada a la torre: llegada_torre.gd)
 					soltar_billetes(1, zombi.position)
 				else:
-				soltar_premio_durmiente(zombi.position)
+					soltar_premio_durmiente(zombi.position)
 		# Caníbal: cada zombi que matas te cura
 		if johnny.stats.canibal > 0.0:
 			johnny.curar(maxi(1, roundi(johnny.stats.canibal * johnny.stats.vida_max)))
