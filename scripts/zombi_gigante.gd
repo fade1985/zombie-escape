@@ -1,5 +1,5 @@
 # El durmiente grande de la Sala de especímenes de Torre Velaria (6 dic, el dueño): un durmiente enorme, calvo y con
-# ampollas de ácido, con el cuerpo y la actitud del Gymbro y solo unos calzoncillos. Sale del tanque ancho que hay
+# ampollas de ácido, con el cuerpo y la actitud del Gymbro, verde y sin ropa (7 dic, el dueño: como el engendro). Sale del tanque ancho que hay
 # detrás del panel de mandos (especimenes.gd) y no es de la horda normal. Es un zombi de los de siempre (hereda de
 # zombi.gd) con tres cosas suyas:
 #   - Puñetazo de arriba abajo: si Johnny está cerca, levanta los dos puños cerrados y los estampa. Avisa en el suelo con

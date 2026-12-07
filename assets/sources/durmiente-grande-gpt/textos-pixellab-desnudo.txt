@@ -1,0 +1,49 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE GRANDE DESNUDO (160 px, 7 dic)
+Dibujo: GPT (frente-desnudo.webp, con texto-gpt-desnudo.txt): igual que el de antes, pero desnudo y liso como un maniquí, verde
+y con las ampollas moradas. Referencia: py tools/durmiente_grande_referencia.py 160 desnudo → referencia-desnudo-160.png.
+Se hace todo igual que la primera vez (textos-pixellab.txt), con el personaje nuevo. El viejo («Durmiente grande 160») se queda.
+
+PERSONAJE (v3 con referencia, 4 generaciones): «Durmiente grande desnudo 160»
+huge hulking bald zombie brute, extremely muscular wide body with massive arms hanging down to the knees and huge closed fists,
+olive green zombie skin with dark red scratches, no beard, glowing white eyes and open fanged mouth, large glossy purple blisters
+(pustules) dripping purple slime on the shoulders, back, arms and fists, no clothes at all, plain smooth mannequin-like hips with
+no details, bare feet
+
+ANDAR (skeleton-v3, walking-8-frames, {"stride": 1.0, "arm_swing": 0.6}, todas las direcciones; 3 por dirección): unas 15.
+
+GOLPE (v3, 8 fotogramas + el 0, 5 direcciones; unas 6 por dirección): unas 30.
+Texto general: huge zombie brute raises both closed fists high above his head, then slams them down hard together in front of him
+in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+Por dirección (las del oeste, en espejo de las del este):
+  south: seen from the front, facing the viewer: he raises both closed fists high above his head, then slams them down hard together in front of him toward the bottom of the image in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+  south-east: seen in three-quarter view facing down and to the right: he raises both closed fists high above his head, then slams them down hard together in front of him toward the bottom right in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+  east: seen from the side in profile facing right: he raises both closed fists high above his head, then slams them down hard together in front of him toward the right in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+  north-east: seen in three-quarter view from behind, facing up and to the right: he raises both closed fists high above his head, then slams them down hard together in front of him toward the top right in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+  north: seen from behind, facing away from the viewer: he raises both closed fists high above his head, then slams them down hard together in front of him toward the top of the image in a crushing overhead double-fist smash, bending forward, then slowly straightens up
+
+SALTO (pixminimax, 12 fotogramas + el 0, 5 direcciones; 1 por dirección): unas 5.
+huge zombie brute crouches down deeply bending his knees with arms hanging, then leaps high into the air with legs tucked and arms up,
+stays in the air, then lands heavily crouching and finally stands up again
+
+MUERTE (pixminimax, 12 fotogramas + el 0, 5 direcciones; 1 por dirección): unas 5.
+  south: killed by a headshot: it is seen from the front, facing the viewer; the shot hits its face from the front, so its head snaps back and the huge heavy body falls BACKWARD away from the viewer, like a giant tree toppling over toward the top of the image; its back and the back of its head hit the floor first; it ends lying flat on its back on the floor, face up looking at the ceiling, its head toward the top of the image and its feet toward the bottom; because it now lies flat on the floor seen from above, its whole body looks much shorter than when it stood, about half its standing height, huge arms spread limp, completely still; it never falls forward, never falls to the side and never lands face down; no blood splashes
+  south-east: killed by a headshot: it is seen in three-quarter view facing down and to the right; the shot hits its face from the bottom right, so its head snaps back and the huge heavy body falls BACKWARD toward the top left, away from where it faces, like a giant tree toppling over; its back and the back of its head hit the floor first; it ends lying flat on its back, face up looking at the ceiling, its head toward the top left and its feet toward the bottom right, huge arms spread limp, completely still; it never falls forward and never lands face down; no blood splashes
+  east: killed by a headshot: it is seen from the side in profile, facing right; the shot hits its face from the right, so its head snaps back and the huge heavy body falls BACKWARD toward the left, away from where it faces, like a giant tree toppling over; its back and the back of its head hit the floor first; it ends lying flat on its back, face up looking at the ceiling, its head toward the left and its feet toward the right, huge arms spread limp, completely still; it never falls forward and never lands face down; no blood splashes
+  north-east: killed by a headshot: it is seen in three-quarter view from behind, facing up and to the right; the shot hits its face from the top right, so its head snaps back and the huge heavy body falls BACKWARD toward the bottom left, away from where it faces, like a giant tree toppling over; its back and the back of its head hit the floor first; it ends lying flat on its back, face up looking at the ceiling, its head toward the bottom left and its feet toward the top right, huge arms spread limp, completely still; it never falls forward and never lands face down; no blood splashes
+  north: killed by a headshot: it is seen from behind, facing away from the camera; the shot hits its face from the front, so its head snaps back and the huge heavy body falls BACKWARD toward the camera, like a giant tree toppling over toward the bottom of the image; its back and the back of its head hit the floor first; it ends lying flat on its back on the floor, face up looking at the ceiling, its head toward the bottom of the image and its feet toward the top; because it now lies flat on the floor seen from above, its whole body looks much shorter than when it stood, about half its standing height, huge arms spread limp, completely still; it never falls forward, never falls to the side and never lands face down; no blood splashes
+
+TOTAL previsto: 4 + 15 + 30 + 5 + 5 = unas 59 generaciones (62 si hay que repetir alguna dirección). Quedan 4067 este mes.
+
+HECHO (7 dic): personaje «Durmiente grande desnudo 160», id 07b39687-bfec-4f39-81a3-d88d435d189e (8 direcciones, 4 generaciones).
+  andar: grupo 8278780e-179f-4749-9753-0493de0834fc (15)
+  golpe: grupo 6a690331-110c-4627-83f6-a4588c1cf405 (30; lienzo 220). De perfil (east) apenas subía los puños: se repitió
+  aparte como «golpe-lado» (grupo 2872987e-d5f1-4b4e-b3f5-aa1e1d47e6dc, 6 generaciones), solo east, con el texto «seen from the side in
+  profile facing right: the huge brute lifts both arms straight up and raises both big closed fists high above the top of his head,
+  clearly visible high in the air over his head, holds them up for a moment, then swings them down hard in a big arc in front of him
+  toward the right in a crushing overhead double-fist smash at the floor, bending forward at the waist, then slowly straightens up again».
+  Esa toma es la de animaciones/golpe/east (puños arriba 3-5, golpe 6); pinta rayas blancas en 6-8: "efectos" en la ficha.
+  salto: grupo 20ff9360-e793-4652-aace-07392b1f1328 (5)
+  muerte: grupo 95ee5790-48c7-4842-9db8-b9d7bb126db3 (5). Vuelve a pintar el chorro de sangre del tiro (fotogramas 1-6): se quita
+  con "efectos" (lo rojo puro) y "sangre" (recuadros de las gotas sueltas, sacados midiendo los trozos rojos sueltos de cada fotograma).
+TOTAL: 4 + 15 + 30 + 5 + 5 + 6 (golpe de lado) = 65 generaciones. Todo bajado a animaciones/; las de antes, en animaciones-con-ropa/ (fuera de git: siguen en
+el historial de git y en el personaje viejo de PixelLab).
