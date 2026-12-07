@@ -47,3 +47,6 @@ HECHO (7 dic): personaje «Durmiente grande desnudo 160», id 07b39687-bfec-4f39
   con "efectos" (lo rojo puro) y "sangre" (recuadros de las gotas sueltas, sacados midiendo los trozos rojos sueltos de cada fotograma).
 TOTAL: 4 + 15 + 30 + 5 + 5 + 6 (golpe de lado) = 65 generaciones. Todo bajado a animaciones/; las de antes, en animaciones-con-ropa/ (fuera de git: siguen en
 el historial de git y en el personaje viejo de PixelLab).
+Golpe de perfil (7 dic): "efectos" quitaba las rayas blancas pero dejaba sus bordes como líneas oscuras sobre el brazo. Los fotogramas
+6-8 de animaciones/golpe/east están limpiados con py tools/sin_estelas.py --blanco <carpeta> 6 8 (el blanco casi puro, también encima
+del cuerpo, relleno con la piel de al lado).

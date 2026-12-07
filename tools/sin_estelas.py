@@ -8,7 +8,7 @@
 # Y, estén donde estén, los colores que el cuerpo no tiene nunca (chillon(): morado casi sin verde y amarillo puro).
 # Lo que asoma al aire se borra; lo que tapa el cuerpo se rellena con el color de al lado. Al final, los trocitos sueltos
 # (menos de 40 píxeles) se van.
-# Uso: py tools/sin_estelas.py carpeta_de_fotogramas [desde] [hasta] [x0 y0 x1 y1]   (cambia los frame_NNN.png de esa
+# Uso: py tools/sin_estelas.py [--blanco] carpeta_de_fotogramas [desde] [hasta] [x0 y0 x1 y1]   (cambia los frame_NNN.png de esa
 # carpeta). Con un recuadro, dentro de él todo lo que no es piel verde ni contorno oscuro cuenta como estela (para los
 # arcos gruesos que pasan por encima del cuerpo gordo; las manchas moradas de dentro del recuadro también se van).
 import colorsys
@@ -18,6 +18,11 @@ import sys
 from collections import Counter
 from PIL import Image, ImageFilter
 
+# --blanco: también el blanco casi puro, esté donde esté (las rayas blancas del golpe que pasan por encima del cuerpo; el
+# durmiente grande, 7 dic). Los ojos blancos de un fotograma tocado también se irían: usarlo solo en los fotogramas del golpe.
+BLANCO = '--blanco' in sys.argv
+if BLANCO:
+    sys.argv.remove('--blanco')
 carpeta = sys.argv[1]
 desde = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 hasta = int(sys.argv[3]) if len(sys.argv) > 3 else 99
@@ -44,7 +49,8 @@ def chillon(c):
     cuerpo llevan algo de verde, 69 o más) y el amarillo puro."""
     morado = c[1] < 50 and c[0] > 100 and c[2] > 130
     amarillo = c[0] > 200 and c[1] > 200 and c[2] < 90
-    return morado or amarillo
+    blanco = BLANCO and min(c[:3]) >= 150 and max(c[:3]) - min(c[:3]) < 40
+    return morado or amarillo or blanco
 
 
 def limpiar(ruta):
@@ -64,7 +70,9 @@ def limpiar(ruta):
                          if (i or j) and 0 <= x + i < W and 0 <= y + j < H and (x + i, y + j) not in estela]
             solidos = [c for c in alrededor if c[3]]
             if len(alrededor) >= 3:
-                hecho[(x, y)] = Counter(solidos).most_common(1)[0][0] if len(solidos) >= 6 else (0, 0, 0, 0)
+                # dentro del cuerpo gordo basta con 2 vecinos (las rayas finas que lo cruzan); fuera, 6
+                hecho[(x, y)] = (Counter(solidos).most_common(1)[0][0]
+                                 if len(solidos) >= (2 if gordo[x, y] else 6) else (0, 0, 0, 0))
         for q, c in hecho.items():
             px[q] = c
         estela -= set(hecho)
