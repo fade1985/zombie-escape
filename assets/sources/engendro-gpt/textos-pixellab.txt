@@ -13,3 +13,31 @@ los fotogramas 1-3: quitarlo con "sangre" en la ficha (o empezar en el 3, como e
 Bajado todo a animaciones/<anim>/<dir>/frame_NNN.png (lienzos de 152 y 160). TOTAL: 2 + 15 + 16 + 5 = 38 generaciones.
 FALTA: la ficha hoja.json (reducido al alto de Johnny, como la dependienta), su escena y su script (un durmiente normal), y meterlo en
 la sala (que salga de los tanques pequeños).
+
+ZARPAZO DE PERFIL, REPETIDO (7 dic, el dueño: el de antes era una zancada larga, como de esgrima, sin zarpazo y sin volver a ponerse
+derecho). Solo east, v3, 8 + el 0, 4 generaciones cada intento:
+  1.º «zarpazo-lado» (grupo 3b72d1e9-e40d-47db-b34d-18a15cf4f2d8): buen movimiento, pero con rayos azules y un destello que blanquea el
+     cuerpo en 4-7. No vale.
+  2.º «zarpazo-lado-2» (grupo 4f687bc7-3f4b-4979-957f-bd7228016ce3), el que vale: «seen from the side in profile facing right: the thin
+     creature takes one short step forward, lifts its longer arm high above its head with the long bony fingers spread like claws, then
+     scratches downward hard in a big diagonal swipe in front of its chest, then lowers the arm and returns to standing upright; the
+     legs stay close together under the body, never a long lunge; a purely physical scratch: no glow, no magic, no electricity, no
+     sparks, no light flash, no motion trails, the skin keeps exactly the same green colour in every frame». Brazo arriba en 4, zarpazo
+     en 5, y vuelve a ponerse derecho en 7-8. El 6 traía un halo blanco y azulado del movimiento: en animaciones/zarpazo/east/ el 6 es
+     una copia del 5 (se aguanta el zarpazo un instante).
+TOTAL del engendro: 38 + 8 = 46 generaciones.
+
+ZARPAZO NUEVO EN LAS 5 DIRECCIONES (7 dic, el dueño: con solo el de perfil cambiado, cada vista hacía un gesto distinto).
+  3.º «zarpazo-nuevo» (v3, grupo f0d96d14-3f7f-4f59-bcf5-9f8dbc9f9369, 16 generaciones): el mismo texto de «zarpazo-lado-2» en cada
+     dirección. Salió con estelas de colores (cian, blancas, amarillas, rosas) en casi todos los fotogramas y de perfil otra vez la
+     zancada. No vale.
+  4.º «zarpazo-mm» (pixminimax, grupo 8462959a-533e-473d-a579-06b3d36974a6, 5 generaciones: 1 por dirección), EL QUE VALE, en las 5:
+     «the thin creature takes one short step forward, lifts its longer arm high above its head with the long bony fingers spread like
+     claws, then brings the arm down hard in a big diagonal clawing motion in front of its chest, then lowers the arm and returns to
+     standing upright; the legs stay close together under the body; no effects of any kind, no trails, no glow» (con «seen from the
+     front, facing the viewer: ...» y demás delante en cada dirección). Garra arriba en 3-4, la baja agachándose en 5-6 y vuelve a
+     ponerse derecho en 7-8. Pintó unos arcos morados y amarillos del golpe en 4-6 (y alguna mota en 7): se quitaron con
+     py tools/sin_estelas.py <carpeta> 4 6 (y 7 7 en south y east), y los dos arcos gruesos con su recuadro:
+     sin_estelas.py .../south 5 5 108 40 135 118 y sin_estelas.py .../north-east 5 5 112 68 132 100. Lo limpio, en
+     animaciones/zarpazo/<dir>/ (las tomas tal cual siguen en PixelLab).
+TOTAL del engendro: 38 + 8 + 16 + 5 = 67 generaciones.
