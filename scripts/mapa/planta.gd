@@ -580,7 +580,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	for orden in normales.size():
 		var sitio: Dictionary = planta.sitios[normales[orden]]
 		sitio.zombis = horda(sitio, orden + 1, num, planta.superviviente.sala if normales[orden] == de_superv and not planta.superviviente.is_empty() else -1)
-		# (la Sala de especímenes de la torre: no hay nadie esperando; los de su horda salen de los tanques, especimenes.gd)
+		# (la Sala de especímenes de la torre: no hay nadie esperando; de los tanques salen engendros, especimenes.gd)
 		for p in sitio.get("peligros", []):
 			if p.tipo == "especimenes":
 				p.tipos = sitio.zombis.map(func(z): return z.tipo)

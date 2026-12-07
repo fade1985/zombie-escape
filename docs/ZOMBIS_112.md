@@ -85,6 +85,9 @@ El dueño elige cada animación. Lo elegido va a `assets/sources/<carpeta>/anima
   tiene que medir lo mismo que la del zombi normal (tono unos 83 grados, saturación unos 0,65, luz unos 0,5).
 - **La muerte**: sin la sangre suelta y con el fotograma 0 en la pose de pie limpia. La sangre pegada al cuerpo que
   quede se quita con `"sangre"` en la ficha (abajo).
+- **Los efectos que PixelLab pinta solo** (el engendro, 7 dic: rayas y fogonazos blancos en el zarpazo, chorro de sangre roja
+  pura en la muerte): `"efectos": {"zarpazo/south": [3, 4, 5]}` en la ficha los quita de esos fotogramas sin tocar el
+  cuerpo (las heridas granates y los ojos se quedan).
 - El fotograma 0 de `zarpazo`, `golpe` y `muerte` es la pose de pie: no se usa (`"desde": 1`), ya está en el quieto.
 
 ## 3. Montar la hoja

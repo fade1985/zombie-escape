@@ -5806,6 +5806,92 @@ func probar_unas() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --engendro": el engendro de la Sala de especímenes (7 dic, de prueba; zombi_engendro.tscn). En la sala
+# de pruebas, con Johnny quieto e invencible: su tamaño, quieto de frente al lado de Johnny, del vecino y de la vecina
+# (captura-engendro-tamano.png); seis andando hacia Johnny desde seis lados (captura-engendro-andar-N.png); dándole
+# zarpazos (captura-engendro-ataque-N.png, sin las rayas blancas que pintó PixelLab); cayendo (captura-engendro-muriendo-N.png,
+# sin el chorro de sangre) y ya muertos (captura-engendro-muertos.png)
+func probar_engendro() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	var sala: SalaArmas = null
+	for n in mapa.get_children():
+		if n is SalaArmas:
+			sala = n
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):   # (que el que le acompaña no tape las fotos)
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	if not SalaArmas.escondido:   # ni el panel de daño ni las líneas
+		await pulsar_y_esperar(KEY_MINUS)
+	johnny.modo = "quieto"
+	johnny.invencible = true
+	johnny.global_position = sala.diana.global_position + Vector2(0, 230)
+	johnny.direccion = "s"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	# ── el tamaño: en fila, todos de frente ──
+	var fila: Array = []
+	var tipos := ["normal", "vecina", "engendro", "engendro"]
+	for i in tipos.size():
+		var z: Node2D = meter_zombi(tipos[i], johnny.position + Vector2(70 + i * 75, 0))
+		z.process_mode = Node.PROCESS_MODE_DISABLED   # (quietos: ni andan ni atacan)
+		fila.append(z)
+	for i in fila.size():
+		var z: Node2D = fila[i]
+		for hijo in z.get_children():   # (parado así, su sombra y lo demás no se ponen en su sitio: solo el dibujo)
+			if hijo is CanvasItem and hijo != z.sprite:
+				hijo.visible = false
+		z.sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+		z.sprite.play("quieto_e" if i == 3 else "quieto_s")   # (el último, de perfil)
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-engendro-tamano.png")
+	for z in fila:
+		z.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	# ── andando hacia Johnny desde seis lados, y luego dándole zarpazos ──
+	var lados := [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1), Vector2(-1, 0)]
+	var ellos: Array = []
+	for v in lados:
+		var z: Node2D = meter_zombi("engendro", johnny.position + v.normalized() * 260.0)
+		z.dormido = false
+		ellos.append(z)
+	var vistas := {}
+	var andar := 0
+	var ataque := 0
+	for paso in 360:   # 6 s
+		await get_tree().physics_frame
+		for z in ellos:
+			vistas[str(z.sprite.animation).get_slice("_", 0)] = true
+		var andando := ellos.any(func(z): return str(z.sprite.animation).begins_with("andar"))
+		var atacando := ellos.any(func(z): return str(z.sprite.animation).begins_with("ataque"))
+		if andando and andar < 4 and paso % 12 == 0:
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-engendro-andar-%d.png" % andar)
+			andar += 1
+		elif atacando and ataque < 4 and paso % 4 == 0:
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-engendro-ataque-%d.png" % ataque)
+			ataque += 1
+		if ataque >= 4:
+			break
+	print("Engendro: animaciones vistas %s (esperado: andar y ataque)" % [vistas.keys()])
+	if ataque == 0:
+		Captura.fallar("ningún engendro ha atacado a Johnny")
+		return
+	# ── cayendo y muertos ──
+	for z in ellos:
+		z.herir(999.0)
+	for k in 4:
+		await get_tree().create_timer(0.18).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-engendro-muriendo-%d.png" % k)
+	await get_tree().create_timer(2.0).timeout
+	Captura.foto("captura-engendro-muertos.png")
+	print("Engendro: TODO BIEN")
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --sala-entera": la Sala de especímenes entera, con la puerta abajo y con la puerta
 # arriba, antes y después de que revienten los tanques (el durmiente grande ya fuera): captura-sala-<lado>-antes.png y
 # captura-sala-<lado>-despues.png

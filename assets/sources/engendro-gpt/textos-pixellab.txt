@@ -1,0 +1,15 @@
+TEXTOS PARA PIXELLAB: EL ENGENDRO DE LA SALA DE ESPECÍMENES (112 px, 7 dic; de prueba)
+Dibujo: GPT (sala-especimenes-gpt/engendro-frente-gpt.webp, 4º intento: los tres primeros, rechazados por «violencia»; el texto que valió,
+en sala-especimenes-gpt/texto-gpt.txt), pasado al verde del vecino con las manchas oscuras en rojo (py tools/engendro_verde.py heridas →
+engendro-frente-verde-heridas.png, copiado aquí como frente.png). Referencia: py tools/engendro_referencia.py 112 → referencia-112.png.
+Personaje «Engendro 112», id 5be4d303-cdde-467e-9cd0-874c1e543267 (v3 con referencia, 2 generaciones).
+
+ANDAR: skeleton-v3, walking-8-frames, {"stride": 1.0, "arm_swing": 0.6, "posture": 1}, 5 direcciones, 15 generaciones.
+ZARPAZO: v3, 8 fotogramas + el 0, 16 generaciones; texto «thin creature lunges forward and slashes down with its long clawed fingers in a
+quick swipe, then pulls back to standing», uno por dirección. Ojo: de frente pinta rayas blancas del golpe (fotogramas 3-5) y de perfil una
+mancha blanca (7): hay que quitarlas al montar la hoja.
+MUERTE: pixminimax, 12 + el 0, 5 generaciones; los textos de la muerte del durmiente grande (cae hacia atrás). Ojo: chorro de sangre en
+los fotogramas 1-3: quitarlo con "sangre" en la ficha (o empezar en el 3, como el grande).
+Bajado todo a animaciones/<anim>/<dir>/frame_NNN.png (lienzos de 152 y 160). TOTAL: 2 + 15 + 16 + 5 = 38 generaciones.
+FALTA: la ficha hoja.json (reducido al alto de Johnny, como la dependienta), su escena y su script (un durmiente normal), y meterlo en
+la sala (que salga de los tanques pequeños).

@@ -1,0 +1,21 @@
+{
+  "sprite": "zombi-engendro",
+  "lienzo": {"casilla": 152, "pose": 112},
+  "reposo": {"cintura": 58, "baja": 2},
+  "ampollas": {"tono": [270, 332], "viveza": [0.25, 1]},
+  "reducir": {"casilla": 64, "pies": [32, 55], "borde": "#050202"},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 10},
+    "attack": {"de": "zarpazo", "desde": 1, "duracion": 0.55, "impacto": 4},
+    "death": {"de": "muerte", "desde": 1, "duracion": 0.9, "alinear": true}
+  },
+  "efectos": {
+    "zarpazo/south": [3, 4, 5, 6],
+    "zarpazo/east": [4, 5, 6, 7, 8],
+    "muerte/south": [1, 2, 3, 4, 5, 6],
+    "muerte/south-east": [1, 2, 3, 4, 5, 6],
+    "muerte/east": [1, 2, 3, 4, 5, 6],
+    "muerte/north-east": [1, 2, 3, 4, 5, 6],
+    "muerte/north": [1, 2, 3, 4, 5, 6]
+  }
+}

@@ -8,8 +8,9 @@
 #   4. entonces el científico se encoge temblando, Johnny ya se puede mover y los durmientes van primero a por el
 #      científico (grupo "primero", zombi.gd) y, cuando cae, a por Johnny.
 # Ya hecho ("hecho" en sus datos, que se quedan en la planta), no se repite: los tanques siguen rotos.
-# Los tanques y el panel son muebles de la sala (Catalogo.SALAS "tienda-especimenes"); los durmientes que salen, los de la
-# horda de la sala (planta.gd los pasa a "tipos"; si son menos que los tanques, se repiten). Lo monta mapa.gd (PELIGROS).
+# Los tanques y el panel son muebles de la sala (Catalogo.SALAS "tienda-especimenes"); de cada tanque pequeño sale un
+# engendro (zombi_engendro.tscn; 7 dic, lo pidió el dueño: solo engendros, la horda de la sala no se usa). Lo monta mapa.gd
+# (PELIGROS).
 extends Node2D
 
 const CIENTIFICO := preload("res://escenas/personajes/cientifico_vivo.tscn")
@@ -312,21 +313,13 @@ func escena(johnny: Node2D) -> void:
 		return
 	cientifico.poner_modo("teclear")
 	await esperar(TECLEA)
-	# (variados: primero uno de cada tipo de la horda, luego los demás)
-	var tipos: Array = []
-	for tipo in datos.tipos:
-		if not tipo in tipos:
-			tipos.append(tipo)
-	tipos += datos.tipos
-	if tipos.is_empty():
-		tipos = ["normal"]
 	for i in tanques.size():
 		var t: Node2D = tanques[i]
 		romper(t)
 		if partida and partida.has_method("meter_zombi"):
 			var centro: Vector2 = mapa.sitio.ancho / 2.0 * Vector2.RIGHT + mapa.sitio.alto / 2.0 * Vector2.DOWN
 			var donde: Vector2 = t.position + (centro - t.position).normalized() * SALE
-			var z: Node2D = partida.meter_zombi(tipos[i % tipos.size()], donde)
+			var z: Node2D = partida.meter_zombi("engendro", donde)   # (7 dic, el dueño: de los tanques pequeños, solo engendros)
 			z.zona = mapa.zona_en(z.position)
 			z.dormido = false
 			z.espabilando = (tanques.size() - i) * CADA + 0.4   # (aturdidos hasta que han salido todos)

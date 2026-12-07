@@ -20,6 +20,11 @@ La ficha (hoja.json), por ejemplo la de la dependienta:
      "death":  {"de": "muerte", "desde": 1, "duracion": 0.9, "alinear": true},
      "roar":   {"de": "grito", "duracion": 1.2, "solo_de_cara": true}},
    "sangre": {"muerte/south/1": [60, 28, 102, 48]}}   lo rojo dentro de ese recuadro (en el lienzo de 152) se quita
+  - "ampollas": {"tono": [52, 75], "viveza": [0.5, 1]}: esos colores (las ampollas), del morado del mutágeno (ver ampollas()).
+  - "sin_ropa": {...}: la ropa casi sin color (los calzoncillos negros del grande), borrada y repintada con la piel de
+    alrededor (ver sin_ropa()).
+  - "efectos": {"zarpazo/south": [3, 4, 5]}: en esos fotogramas se quitan el chorro de sangre roja pura y los
+    fogonazos y las rayas blancas que PixelLab pinta solo (ver sin_efectos(); el engendro, 7 dic).
   - Los nombres (walk, attack, hurt, death, roar...) son los de hacer_frames.py (roar = «grito» en el juego).
   - "desde": el primer fotograma que se usa (el 0 de zarpazo, golpe y muerte es la pose de pie: ya está en el quieto).
   - "alinear": mueve la animación entera para que su fotograma 0 caiga encima del dibujo quieto (en la muerte de la
@@ -230,8 +235,106 @@ def es_piel(c):
     return 50 <= h * 360 <= 150 and s >= 0.3 and v >= 0.3
 
 
+AMPOLLAS = FICHA.get('ampollas')
+_morados = {}
+
+
+def ampollas(f):
+    """Las ampollas, del morado del mutágeno de la barra de Johnny (hud.gd, MORADOS_MUTAGENO: #52267a, unos 273 grados;
+    7 dic, lo pidió el dueño para el engendro y el durmiente grande). "ampollas": {"tono": [h0, h1], "viveza": [s0, s1],
+    "claridad": [l0, l1]} dice qué colores son ampollas (tono en grados; viveza y claridad de 0 a 1, como en piel_verde.py);
+    van al tono del mutágeno, con su viveza como mucho la de la barra (0,55) y la claridad un 15 % más baja, para que no
+    salga lila chillón. Se hace antes que la piel (piel_verde no las toca: no son verdes)."""
+    if not AMPOLLAS:
+        return f
+    px = f.load()
+    o = AMPOLLAS
+    en = lambda v, r: r[0] <= v <= r[1]
+    for y in range(f.height):
+        for x in range(f.width):
+            c = px[x, y]
+            if not c[3]:
+                continue
+            if c not in _morados:
+                h, l, s = colorsys.rgb_to_hls(c[0] / 255, c[1] / 255, c[2] / 255)
+                if en(h * 360, o['tono']) and en(s, o.get('viveza', [0, 1])) and en(l, o.get('claridad', [0, 1])):
+                    r, g, b = colorsys.hls_to_rgb(273 / 360, l * 0.85, min(s, 0.55))
+                    _morados[c] = (round(r * 255), round(g * 255), round(b * 255), c[3])
+                else:
+                    _morados[c] = c
+            px[x, y] = _morados[c]
+    return f
+
+
+SIN_ROPA = FICHA.get('sin_ropa')
+
+
+def sin_ropa(f):
+    """Quita la ropa y la repinta con la piel de alrededor (el durmiente grande, 7 dic: el dueño lo quería sin
+    calzoncillos, todo verde, liso y sin partes, como el engendro, y sin que se note que llevó nada).
+    "sin_ropa": {"viveza": [0, 0.12], "claridad": [0.04, 0.5], "ensancha": 2, "suaviza": 40}:
+      - la ropa son los colores casi sin color de dentro del dibujo (los calzoncillos negros); el borde de fuera (lo que
+        toca el aire) no, que es el contorno;
+      - se ensancha "ensancha" píxeles por lo oscuro de al lado (las sombras que dejaba el borde de la tela en la piel);
+      - se borra y se rellena de fuera hacia dentro con la media de la piel que la rodea, y luego se alisa "suaviza"
+        veces (cada píxel, la media de sus cuatro vecinos), así no quedan ni el borde, ni la cinturilla, ni las arrugas:
+        una cadera lisa con la luz de la piel de alrededor. Luego piel_verde la pasa al verde con el resto."""
+    if not SIN_ROPA:
+        return f
+    import numpy as np
+    o = SIN_ROPA
+    a = np.asarray(f, dtype=np.float64).copy()
+    rgb, op = a[..., :3] / 255, a[..., 3] > 0
+    mx, mn = rgb.max(2), rgb.min(2)
+    l = (mx + mn) / 2
+    s = np.where(mx > mn, (mx - mn) / np.maximum(1e-9, 1 - np.abs(2 * l - 1)), 0)
+    dentro = op.copy()
+    dentro[0, :] = dentro[-1, :] = dentro[:, 0] = dentro[:, -1] = False
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        dentro &= np.roll(op, (dy, dx), (0, 1))
+    v0, v1 = o.get('viveza', [0, 0.12])
+    c0, c1 = o.get('claridad', [0.04, 0.5])
+    ropa = dentro & (s >= v0) & (s <= v1) & (l >= c0) & (l <= c1)
+    if not ropa.any():
+        return f
+    vecinos8 = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+    for _ in range(o.get('ensancha', 2)):
+        junto = np.zeros_like(ropa)
+        for dy, dx in vecinos8:
+            junto |= np.roll(ropa, (dy, dx), (0, 1))
+        ropa |= junto & dentro & (l < 0.3)
+    color = a[..., :3].copy()
+    # (de dónde se coge el color: solo piel con luz, no el contorno ni las sombras oscuras, que la dejaban como una mancha)
+    piel = op & ~ropa & (l >= o.get('piel_luz', 0.28)) & (s >= 0.12)
+    sabe = piel.copy()
+    falta = ropa.copy()
+    while falta.any():
+        suma = np.zeros_like(color)
+        n = np.zeros(ropa.shape)
+        for dy, dx in vecinos8:
+            k = np.roll(sabe, (dy, dx), (0, 1))
+            suma += np.roll(color, (dy, dx), (0, 1)) * k[..., None]
+            n += k
+        listos = falta & (n >= 3)
+        if not listos.any():
+            listos = falta & (n >= 1)
+            if not listos.any():
+                break
+        color[listos] = suma[listos] / n[listos][:, None]
+        sabe |= listos
+        falta &= ~listos
+    vale = (piel | ropa).astype(np.float64)
+    cuantos = np.maximum(1, sum(np.roll(vale, (dy, dx), (0, 1)) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+    for _ in range(o.get('suaviza', 40)):
+        media = sum(np.roll(color * vale[..., None], (dy, dx), (0, 1)) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        media /= cuantos[..., None]
+        color[ropa] = media[ropa]
+    a[..., :3] = np.where(ropa[..., None], np.round(color), a[..., :3])
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
 def preparar(f):
-    return cabeza(luz(piel(sin_parche(f))))
+    return cabeza(luz(piel(sin_parche(sin_ropa(ampollas(f))))))
 
 
 def encajar(f):
@@ -299,6 +402,62 @@ def sin_sangre(f, caja):
     return out
 
 
+EFECTOS = FICHA.get('efectos', {})
+
+
+def sin_efectos(f):
+    """Quita los efectos que PixelLab pinta sin pedírselos (el engendro, 7 dic): el chorro de sangre roja pura de la
+    muerte (rojo con casi nada de verde ni de azul: las heridas del cuerpo tiran a granate y no se tocan) y las rayas y
+    los fogonazos blancos del golpe (manchas blancas de 10 píxeles o más: los ojos, más pequeños, se quedan). Como con
+    la sangre, lo que asoma al aire se borra y lo que tapa el cuerpo se rellena con el color de al lado. Al final se
+    borran los trocitos sueltos (menos de 40 píxeles sin tocar el cuerpo): gotas y restos del contorno del efecto."""
+    out = f.copy()
+    px = out.load()
+    W, H = out.size
+    roja = lambda c: c[0] >= 90 and c[1] < 30 and c[2] < 30
+    blanca = lambda c: min(c[:3]) >= 180 and max(c[:3]) - min(c[:3]) < 50
+
+    def grupos(puntos):
+        puntos, res = set(puntos), []
+        while puntos:
+            grupo, pila = set(), [puntos.pop()]
+            while pila:
+                q = pila.pop()
+                grupo.add(q)
+                for n in ((q[0] + a, q[1] + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                    if n in puntos:
+                        puntos.discard(n)
+                        pila.append(n)
+            res.append(grupo)
+        return res
+
+    todos = [(x, y) for y in range(1, H - 1) for x in range(1, W - 1) if px[x, y][3]]
+    fx = {q for q in todos if roja(px[q])}
+    for g in grupos(q for q in todos if blanca(px[q])):
+        if len(g) >= 10:
+            fx |= g
+    for _ in range(12):
+        hecho = {}
+        for (x, y) in fx:
+            alrededor = [px[x + i, y + j] for i in (-1, 0, 1) for j in (-1, 0, 1)
+                         if (i or j) and (x + i, y + j) not in fx]
+            solidos = [c for c in alrededor if c[3]]
+            if len(alrededor) >= 3:
+                hecho[(x, y)] = Counter(solidos).most_common(1)[0][0] if len(solidos) >= 5 else (0, 0, 0, 0)
+        for q, c in hecho.items():
+            px[q] = c
+        fx -= set(hecho)
+        if not fx:
+            break
+    for q in fx:
+        px[q] = (0, 0, 0, 0)
+    for g in grupos((x, y) for y in range(1, H - 1) for x in range(1, W - 1) if px[x, y][3]):
+        if len(g) < 40:
+            for q in g:
+                px[q] = (0, 0, 0, 0)
+    return out
+
+
 def con_oeste(por_dir):
     for d, de in ESPEJO.items():
         por_dir[d] = [ImageOps.mirror(f) for f in por_dir[de]]
@@ -329,6 +488,8 @@ for nombre, a in FICHA['animaciones'].items():
         for n in range(len(fs)):
             if f"{a['de']}/{d}/{n}" in SANGRE:
                 fs[n] = sin_sangre(fs[n], SANGRE[f"{a['de']}/{d}/{n}"])
+            if n in EFECTOS.get(f"{a['de']}/{d}", []):
+                fs[n] = sin_efectos(fs[n])
         if a.get('alinear'):
             p, q = fs[0].getbbox(), quieto[d][0].getbbox()
             dx, dy = q[0] - p[0], q[3] - p[3]

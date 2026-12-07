@@ -575,6 +575,8 @@
 #                       abanico, cuántas le dan y cuántas se paran), uno muerto y su retrato del bestiario [prueba_varias.gd]
 #   --sala-entera       (con --edificio torre) la Sala de especímenes entera, puerta abajo y arriba, antes y después de que
 #                       revienten los tanques (captura-sala-<lado>-antes/despues.png)             [prueba_varias.gd]
+#   --engendro          el engendro de la Sala de especímenes (7 dic, de prueba): su tamaño al lado de Johnny y de los vecinos,
+#                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
 #   --boca-gatling      la gatling disparando hacia los 8 lados: el fogonazo y la bala salen por la boca del cañón [prueba_varias.gd]
 #   --gigante           el durmiente grande de la Sala de especímenes (6 dic): su tamaño al lado de otros, el puñetazo con su aviso,
 #                       el salto, y las ampollas (un tiro salpica ácido hacia Johnny y deja su charco) [prueba_varias.gd]
@@ -1564,6 +1566,9 @@ func empezar_prueba() -> void:
 	elif "--sala-entera" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_entera()
+	elif "--engendro" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro()
 	elif "--boca-gatling" in args:
 		set_process(false)   # sin la prueba larga
 		probar_boca_gatling()
