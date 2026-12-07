@@ -3146,6 +3146,17 @@ func probar_sala_pruebas() -> void:
 		"zombi_lento" in nuevos, "gloton" in nuevos, 1 + PANEL_PRUEBAS.cuantos])
 	await get_tree().create_timer(0.5).timeout
 	Captura.foto("captura-sala-pruebas-atajos.png")
+	# los durmientes de la Sala de especímenes (7 dic), con sus botones de la pestaña «Zombis»
+	for tipo in ["gigante", "engendro"]:
+		abrir_panel_pruebas()
+		panel_pruebas.elegir("Zombis")
+		pulsar_en_panel(PANEL_PRUEBAS.ZOMBIS[tipo])
+		await get_tree().create_timer(0.3).timeout
+	nuevos = get_tree().get_nodes_in_group("zombis").map(func(z): return z.scene_file_path.get_file().get_basename())
+	print("Panel, Zombis: durmiente grande %s, engendro %s (esperado: true, true)" % ["zombi_gigante" in nuevos,
+		"zombi_engendro" in nuevos])
+	await get_tree().create_timer(0.5).timeout
+	Captura.foto("captura-sala-pruebas-especimenes.png")
 	await pulsar_y_esperar(KEY_F9)
 	await get_tree().create_timer(0.3).timeout
 	print("De vuelta: al mismo sitio %s, al mismo punto %s · el baúl de verdad, %d cosas (esperado: true, true, %d)" % [
