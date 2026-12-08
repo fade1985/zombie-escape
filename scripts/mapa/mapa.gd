@@ -133,15 +133,8 @@ const ESTILO_TIENDA := {
 	"taller-ferreteria": [["taller-ferreteria-d1"], "taller-ferreteria-d1", "almacen"],
 	# y su almacén, como el pasillo de los trasteros pero sin la línea amarilla (hormigón y chapa; el techo, el de los trasteros)
 	"almacen-ropa": [["trastero"], "trastero-pasillo", "trastero"], "trastienda": [["linoleo"], "almacen"], "acorazada": [["acorazada"], "almacen"],
-	# los departamentos de Torre Velaria (tercer edificio): la sala grande con moqueta gris de oficina (suelo-torre), su pared
-	# de tabique claro (pared-oficina) y, en cada departamento, lo suyo: el centro de datos de Informática, el parquet y la
-	# madera de Dirección (parte 2 del plan). Las habitaciones de dentro, con los suyos
-	"tienda-atencion": [["torre"], "oficina"], "tienda-informatica": [["torre"], "oficina"], "tienda-rrhh": [["torre"], "oficina"],
-	"tienda-marketing": [["torre"], "oficina"], "tienda-seguridad": [["torre"], "oficina"], "tienda-direccion": [["direccion"], "direccion"],
-	"impresoras": [["torre"], "oficina"], "office": [["cocinaind"], "cocinaind"], "servidores": [["datos"], "datos"],
-	"archivo": [["torre"], "oficina"], "entrevistas": [["torre"], "oficina"], "estudio": [["datos"], "oficina"],
-	"camaras": [["datos"], "datos"], "armero": [["almacen"], "almacen"], "despacho": [["direccion"], "direccion"],
-	"juntas": [["direccion"], "direccion"],
+	# las salas de Torre Velaria (tercer edificio). (9 dic, el dueño: sus departamentos de oficina, con la moqueta, el tabique, el
+	# centro de datos y el parquet de la parte 2 del plan, se quitaron para rehacerlos uno a uno; están en git)
 	# (6 dic, el dueño) la Sala de especímenes: resina gris moteada sin juntas y pared blanca con zócalo de resina (tools/especimenes_gpt.py)
 	"tienda-especimenes": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
@@ -242,7 +235,8 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"cerco": preload("res://scripts/peligros/cerco.gd"),   # (el borde en llamas de la habitación del jefe de bomberos)
 	"bidones": preload("res://scripts/peligros/bidones.gd"),   # (los bidones de fuego del Glotón y de ácido del bombero, M16)
 	"luz_jefe": preload("res://scripts/peligros/luz_jefe.gd"),   # (no es un peligro: la luz fija de las habitaciones de los jefes de los Apartamentos)
-	# los de los departamentos de Torre Velaria: el ventanal roto, las cámaras de seguridad y el gas de las rejillas
+	# los de las salas de Torre Velaria: el ventanal roto, las cámaras de seguridad y el gas de las rejillas (9 dic: dormidos
+	# desde que se quitaron los departamentos que los tenían, Peligros.de_tienda)
 	"viento": preload("res://scripts/peligros/viento.gd"), "camaras": preload("res://scripts/peligros/camaras.gd"),
 	"gas": preload("res://scripts/peligros/gas.gd"),
 	"especimenes": preload("res://scripts/peligros/especimenes.gd")}   # (la escena del científico y los tanques de mutágeno)
@@ -334,8 +328,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 		dueno = sitio.dueno
 		if sitio.tipo == "pasillo":
 			var estilo: String = sitio.get("estilo", "pasillo")
-			# (el de la torre, terrazo y paneles blancos de GPT, tools/pasillo_torre_gpt.py: suelo-torre es la moqueta de
-			# los departamentos)
+			# (el de la torre, terrazo y paneles blancos de GPT, tools/pasillo_torre_gpt.py)
 			estilos[0] = textura("pasillo-torre" if estilo == "torre" else estilo, "")
 			tapa = load("res://assets/sprites/tapa-%s.png" % PASILLOS[estilo].tapa)
 			if sitio.get("alfombra", false):   # M95: la del pasillo de la planta baja de los Apartamentos (planta.gd)
@@ -1166,8 +1159,8 @@ func poner_puertas() -> void:
 		puerta.centro = centro
 		puerta.tienda = sitio.get("tienda", "")
 		puerta.galeria = sitio.get("estilo", "") == "galeria"
-		# (el lector de tarjetas, en las puertas de los departamentos de la torre; la de la sala de mantenimiento, con su placa,
-		# se queda con su puerta de servicio)
+		# (el lector de tarjetas, en las puertas de las salas de la torre, también en las cerradas; la de la sala de
+		# mantenimiento, con su placa, se queda con su puerta de servicio)
 		puerta.lector = sitio.get("estilo", "") == "torre" and salida.dir == "arriba" and salida.tipo == "puerta" 			and salida.get("placa", "") != "llave"
 		puerta.limpia = sitio.tipo in ZONAS_SEGURAS
 		# las de chapa gris: las de la sala de mantenimiento y la de las viviendas que vuelve a ella (la de la izquierda)

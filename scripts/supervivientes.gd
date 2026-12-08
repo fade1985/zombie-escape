@@ -104,9 +104,11 @@ const DATOS := {
 	# informático joven (id "programador": "informatico" es el minijefe del centro de datos), el que hacía las prácticas
 	# con el becario: en la sala de servidores de Informática, protegerle mientras copia los archivos (copia.gd). Con él
 	# cerca, las cámaras no ven a Johnny (camaras.gd) y el teclado de la sala del jefe se abre sin código (partida.gd);
-	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio)
+	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio).
+	# "dormido" (9 dic, el dueño): no sale mientras no haya una sala de la torre donde esconderse (su sala de servidores era
+	# de Informática, que se quitó con los demás departamentos); si ya estaba rescatado, sigue igual
 	"programador": {"id": "programador", "comida": "pizza", "edificio": "torre", "color": Color("#b48cff"), "arma": "",
-		"tienda": "informatica", "sala": "servidores",
+		"dormido": true,
 		"look": {"skin": Color("#e0b48a"), "hair": Color("#3a2618"), "shirt": Color("#8a8f99"), "pants": Color("#33405c"),
 			"shoes": Color("#e8e8e8"), "tarjeta": true},
 		"soy": "¡SOY INFORMÁTICO!",   # [traducir]
@@ -116,11 +118,12 @@ const DATOS := {
 		"desc": "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven",   # [traducir]
 		"habilidad": {"tipo": "aturdir", "cada": 4.0, "segundos": 1.0, "alcance": 220.0},
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
-	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de Recursos Humanos, lleno de gas;
-	# hay que cerrar las tres válvulas del departamento para que pueda salir (valvulas.gd). Ya rescatada, le arregla la
-	# fregona a Johnny (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca
+	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala, lleno de gas; hay que
+	# cerrar las tres válvulas de la sala para que pueda salir (valvulas.gd). Ya rescatada, le arregla la fregona a Johnny
+	# (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca. "dormido" (9 dic, el dueño), como el
+	# informático joven: su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
 	"limpiadora": {"id": "limpiadora", "comida": "cafe", "edificio": "torre", "color": Color("#7fb8ff"), "arma": "",
-		"tienda": "rrhh", "sala": "bano", "cuarto": "limpieza",
+		"dormido": true,
 		"look": {"skin": Color("#c99a72"), "hair": Color("#2b211c"), "shirt": Color("#8fb8e0"), "pants": Color("#5a5f6a"),
 			"shoes": Color("#22222a"), "peinado": "moño"},   # no-tr (un id: el peinado, persona.gd)
 		"soy": "¡SOY LIMPIADORA!",   # [traducir]
@@ -302,7 +305,8 @@ func elegir() -> void:
 	var s := Guardado.cargar()
 	# (la recepcionista no sale desde el 6 dic, el dueño: su mostrador era el del vestíbulo, que ya no está; vuelve cuando se
 	# decida dónde va con las plantas nuevas de la torre, que se recorren de arriba abajo. Si ya estaba rescatada, sigue igual)
-	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados and not DATOS[id].has("mostrador"))
+	# (ni los "dormido", que no tienen dónde esconderse: el informático joven y la limpiadora de la torre, 9 dic)
+	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados and not DATOS[id].has("mostrador") and not DATOS[id].get("dormido", false))
 	Planta.tienda_fija = {}
 	Planta.mostrador_fijo = 0
 	Planta.rescate_planta = 0
@@ -1000,7 +1004,7 @@ func probar_aqui(fundir := true, quien := "") -> void:
 	if rescate.get("rescatado", false):
 		partida.decir("Ya lo has rescatado en esta partida")   # no-tr
 		return
-	var propios := de_edificio(partida.edificio)
+	var propios := de_edificio(partida.edificio).filter(func(id): return not DATOS[id].get("dormido", false))
 	var num: int = partida.planta.num
 	if DATOS[propios[0]].has("tienda"):
 		var i: int = (propios.find(rescate.def.id) + 1) % propios.size() if not rescate.is_empty() else 0

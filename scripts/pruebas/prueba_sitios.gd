@@ -2259,20 +2259,6 @@ func sala_mas_lejana(sala: int, hueco: Dictionary, desde: Vector2) -> Vector2:
 # acompañar y volver, y desde la 1ª planta por el ascensor (supervivientes.gd: probar_viviendas); luego los seis a la
 # vez. Cada línea de la terminal dice lo esperado. Deja el guardado
 # como estaba y se cierra
-# Con "--captura --edificio torre --programador": el informático joven (copia.gd)
-func probar_programador() -> void:
-	await get_tree().create_timer(0.3).timeout
-	await supervivientes.copia.probar()
-	get_tree().quit()
-
-
-# Con "--captura --edificio torre --limpiadora": la limpiadora de noche (valvulas.gd)
-func probar_limpiadora() -> void:
-	await get_tree().create_timer(0.3).timeout
-	await supervivientes.valvulas.probar()
-	get_tree().quit()
-
-
 # Con "--captura --edificio torre --recepcionista": la recepcionista (tornos.gd)
 func probar_recepcionista() -> void:
 	await get_tree().create_timer(0.3).timeout
@@ -3491,9 +3477,10 @@ func probar_maestra() -> void:
 
 
 # Con "--captura --edificio torre --torre" (tercer edificio): de cada planta de Torre Velaria, de arriba abajo (6 dic, el
-# dueño), su nombre (esperado: Planta 40, 30, 20, 10 y Sótano) y sus departamentos; luego, en la primera (la 40, con la sala
-# de mantenimiento), las puertas del pasillo con la tarjeta de nivel 1 (todas abiertas: captura-torre-pasillo.png) y sin ella
-# (todas cerradas: captura-torre-sin-tarjeta.png, y lo que grita Johnny al empujar una). Luego se cierra
+# dueño), su nombre (esperado: Planta 40, 30, 20, 10 y Sótano) y sus salas (9 dic: la del jefe, una Sala de especímenes y las
+# demás puertas cerradas); luego, en la primera (la 40, con la sala de mantenimiento), las puertas del pasillo con la tarjeta
+# de nivel 1 (abiertas, menos las cerradas: captura-torre-pasillo.png) y sin ella (todas cerradas: captura-torre-sin-tarjeta.png,
+# y lo que grita Johnny al empujar una). Luego se cierra
 func probar_torre() -> void:
 	var nombres := []
 	for num in range(1, Planta.PLANTAS + 1):
@@ -3503,8 +3490,9 @@ func probar_torre() -> void:
 		for s in p.sitios:
 			if s.tipo in ["apartamento", "jefe"] and not s.get("azotea", false):
 				lista.append("%s%s (%s)" % ["[jefe] " if s.tipo == "jefe" else "", s.nombre, ", ".join(s.apt.salas.map(func(x): return x.nombre))])
-		print("Torre, %s (%s): mantenimiento %s · %s" % [Planta.nombre_de(p), p.nombre, p.mantenimiento >= 0,
-			" · ".join(lista) if not lista.is_empty() else "sin departamentos"])
+		print("Torre, %s (%s): mantenimiento %s · %s · cerradas %d (esperado: el jefe, una Sala de especímenes y el resto cerradas)" % [
+			Planta.nombre_de(p), p.nombre, p.mantenimiento >= 0, " · ".join(lista) if not lista.is_empty() else "sin salas",
+			p.sitios[0].salidas.filter(func(s): return s.get("cerrada_sala", false)).size()])
 		nombres.append(Planta.nombre_de(p))
 	print("Torre: plantas %s (esperado: Planta 40, Planta 30, Planta 20, Planta 10 y Sótano)" % ", ".join(nombres))
 	Planta.semilla = 4101
@@ -3515,7 +3503,7 @@ func probar_torre() -> void:
 	var puertas: Array = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].tipo == "puerta")
 	print("Torre: lugar «%s» (esperado: Planta 40), tiene_llave %s (esperado: true), código %s (esperado: false)" % [lugar.text,
 		planta.tiene_llave, planta.has("codigo")])
-	print("Torre: con la tarjeta, puertas %s · abiertas %s (esperado: todas «maestra»/«llave» y abiertas)" % [
+	print("Torre: con la tarjeta, puertas %s · abiertas %s (esperado: «maestra»/«llave» abiertas y «nunca», las cerradas, no)" % [
 		puertas.map(func(p): return planta.sitios[0].salidas[p.indice].cerrojo), puertas.map(func(p): return p.abierta)])
 	johnny.position = Vector2(planta.sitios[0].ancho * 0.3, planta.sitios[0].alto / 2.0)
 	johnny.get_node("Camara").reset_smoothing()
@@ -3532,10 +3520,12 @@ func probar_torre() -> void:
 
 
 # Con "--captura --edificio torre --departamentos" (tercer edificio, parte 2: cómo se ve; --tipo X, solo ese): el pasillo de
-# la planta 40 y el de la 30 (desde el 6 dic se baja), enteros y sin penumbra, y cada departamento, con la puerta abajo y arriba, sin zombis: cuántos
+# la planta 40 y el de la 30 (desde el 6 dic se baja), enteros y sin penumbra, con sus puertas (la del jefe, la de la Sala de
+# especímenes y las demás cerradas con su cartel: 9 dic), y cada sala de la torre, con la puerta abajo y arriba, sin zombis: cuántos
 # muebles lleva (esperado: los puestos a mano en Catalogo.SALAS "<sala>-<tipo>"; los "libre" cuentan igual) y su foto
-# (captura-torre-<tipo>-<lado>.png); en la planta 10, también las alarmas del ascensor encendidas (captura-torre-pasillo-alarma.png)
-# y, delante de la primera puerta, el cartel del HUD con el departamento de detrás (captura-torre-pasillo-cartel.png). Luego se cierra
+# (captura-torre-<tipo>-<lado>.png); en la planta 30, también las alarmas del ascensor encendidas (captura-torre-pasillo-alarma.png),
+# el cartel del HUD delante de cada puerta de arriba (captura-torre-pasillo-cartel.png, delante de una cerrada) y lo que pasa al
+# empujar una cerrada (captura-torre-pasillo-cerrada.png). Luego se cierra
 func probar_departamentos() -> void:
 	var args := OS.get_cmdline_user_args()
 	var solo: String = args[args.find("--tipo") + 1] if "--tipo" in args else ""
@@ -3563,15 +3553,49 @@ func probar_departamentos() -> void:
 				neon.tiempo = 0.0
 				await get_tree().create_timer(0.15).timeout   # (encendida hasta los 0,6 s)
 				Captura.foto("captura-torre-pasillo-alarma.png")
-				# (y delante de la primera puerta, el cartel del HUD dice qué departamento hay detrás: captura-torre-pasillo-cartel.png)
-				var primera: Node2D = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].dir == "arriba" 					and planta.sitios[0].salidas[p.indice].tipo == "puerta")[0]
-				var dentro: Dictionary = planta.sitios[planta.sitios[0].salidas[primera.indice].a]
-				johnny.position = primera.position + Vector2(0, 60)
-				johnny.get_node("Camara").reset_smoothing()
-				await get_tree().create_timer(0.3).timeout
-				print("Pasillo de la torre: delante de la puerta de %s, el cartel dice «%s» (esperado: PLANTA 30 · %s)" % [dentro.tienda,
-					lugar.text, Tienda.nombre(dentro.tienda).to_upper()])
-				Captura.foto("captura-torre-pasillo-cartel.png")
+				# (una planta 30 con alguna puerta cerrada en la pared de arriba, la de cristal con su cartel)
+				for i in 60:
+					Planta.semilla = 3400 + i
+					var con_cerrada: Dictionary = Planta.generar(2, edificio, jefe_de(2))
+					if con_cerrada.sitios[0].salidas.any(func(s): return s.get("cerrada_sala", false) and s.dir == "arriba"):
+						nueva_planta(2)
+						planta.sitios[0].limpio = true
+						await montar(0, 0, false)
+						await get_tree().create_timer(0.4).timeout
+						break
+				Planta.semilla = 0
+				# (y delante de cada puerta de arriba, el cartel del HUD dice qué hay detrás: la sala, «Cerrado» en las que no se abren
+				# o nada en la del jefe; 9 dic. Foto delante de una cerrada: captura-torre-pasillo-cartel.png; y empujarla)
+				for puerta in mapa.puertas:
+					var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
+					if salida.dir != "arriba" or salida.tipo != "puerta" or salida.get("placa", "") == "llave":
+						continue
+					var cerrada_sala: bool = salida.get("cerrada_sala", false)
+					var dentro: Dictionary = {} if cerrada_sala else planta.sitios[salida.a]
+					var esperado: String = "PLANTA 30 · CERRADO" if cerrada_sala else "PLANTA 30" if dentro.tipo == "jefe" \
+						else "PLANTA 30 · " + Tienda.nombre(dentro.tienda).to_upper()
+					johnny.position = puerta.position + Vector2(0, 60)
+					johnny.get_node("Camara").reset_smoothing()
+					await get_tree().create_timer(0.3).timeout
+					print("Pasillo de la torre: delante de la puerta de %s, el cartel dice «%s» (esperado: %s)" % [
+						"una cerrada" if cerrada_sala else dentro.tienda, lugar.text, esperado])
+					if cerrada_sala:
+						Captura.foto("captura-torre-pasillo-cartel.png")
+				# (y una cerrada, de arriba o de abajo, de cerca y al empujarla: captura-torre-pasillo-cerrada.png)
+				var cerradas: Array = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].get("cerrada_sala", false))
+				cerradas.sort_custom(func(p, q): return planta.sitios[0].salidas[p.indice].dir == "arriba" and planta.sitios[0].salidas[q.indice].dir != "arriba")
+				print("Pasillo de la torre: puertas cerradas %d (esperado: 1 o 2)" % cerradas.size())
+				if not cerradas.is_empty():
+					var cerrada: Node2D = cerradas[0]
+					var arriba: bool = planta.sitios[0].salidas[cerrada.indice].dir == "arriba"
+					johnny.position = cerrada.position + Vector2(0, 60 if arriba else -60)
+					johnny.get_node("Camara").reset_smoothing()
+					await get_tree().create_timer(0.3).timeout
+					cruzar(cerrada.indice)
+					await get_tree().create_timer(0.2).timeout
+					print("Pasillo de la torre: al empujar una cerrada (%s), sigue en el pasillo %s, cerrojo «%s», dice «%s» (esperado: true, nunca y Cerrado)" % [
+						"arriba" if arriba else "abajo", aqui == 0, planta.sitios[0].salidas[cerrada.indice].cerrojo, aviso.text])
+					Captura.foto("captura-torre-pasillo-cerrada.png")
 				johnny.position.x += 200
 				await get_tree().create_timer(0.2).timeout
 				print("Pasillo de la torre: lejos de las puertas, «%s» (esperado: PLANTA 30)" % lugar.text)
@@ -3584,8 +3608,6 @@ func probar_departamentos() -> void:
 			for s in t.salas:
 				esperado += Catalogo.SALAS.get("%s-%s" % [s.uso, tipo], {}).get("colocados", {}).get(lado, []).size()
 			var hallada := {}
-			if Tienda.TIPOS[tipo].get("fuera", false):   # (los que aún no salen en el sorteo: la Sala de especímenes)
-				Planta.departamento_forzado = tipo
 			for i in 300:
 				Planta.semilla = 3500 + i
 				var num := 1 + i % 4
@@ -3598,13 +3620,11 @@ func probar_departamentos() -> void:
 					break
 			if hallada.is_empty():
 				Planta.semilla = 0
-				Planta.departamento_forzado = ""
 				print("Departamento %s (puerta %s): no sale en ninguna planta" % [tipo, lado])
 				continue
 			Planta.semilla = hallada.semilla
 			nueva_planta(hallada.num)
 			Planta.semilla = 0
-			Planta.departamento_forzado = ""
 			var sitio: Dictionary = planta.sitios[hallada.idx]
 			sitio.limpio = true
 			await montar(hallada.idx, 0, false)
@@ -3622,9 +3642,10 @@ func probar_departamentos() -> void:
 
 # ── Los peligros de Torre Velaria (parte 3) ──
 
-# Monta un departamento de ese tipo, con la puerta "lado" y sin zombis (busca una planta en la que salga). Devuelve el sitio
+# Monta una sala de la torre de ese tipo, con la puerta "lado" y sin zombis (busca una planta en la que salga). Devuelve el sitio
 # (vacío si no sale en ninguna) y deja todas sus salas vistas
-func ir_a_departamento(tipo: String, lado := "arriba") -> Dictionary:
+# (con "sin_escena", la de la Sala de especímenes, ya hecha: sin el científico ni los durmientes de los tanques)
+func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false) -> Dictionary:
 	for i in 300:
 		Planta.semilla = 3500 + i
 		var num := 1 + i % 4
@@ -3636,6 +3657,10 @@ func ir_a_departamento(tipo: String, lado := "arriba") -> Dictionary:
 				Planta.semilla = 0
 				var sitio: Dictionary = planta.sitios[idx]
 				sitio.limpio = true
+				if sin_escena:
+					for pe in sitio.get("peligros", []):
+						if pe.tipo == "especimenes":
+							pe.hecho = true
 				await montar(idx, 0, false)
 				for sala in sitio.apt.salas:
 					mapa.vistas[sala.id] = true
@@ -3652,9 +3677,7 @@ func ir_a_departamento(tipo: String, lado := "arriba") -> Dictionary:
 # jugada entera con Johnny quieto (y sin que le hagan daño), con la puerta abajo (con --arriba, arriba). Fotos de cada momento
 func probar_especimenes() -> void:
 	var args := OS.get_cmdline_user_args()
-	Planta.departamento_forzado = "especimenes"   # (aún no sale en el sorteo)
 	var sitio := await ir_a_departamento("especimenes", "arriba" if "--arriba" in args else "abajo")
-	Planta.departamento_forzado = ""
 	var e: Node = peligro_de("especimenes")
 	if sitio.is_empty() or e == null or e.cientifico == null:
 		print("Especímenes: no se ha montado (sitio %s, escena %s)" % [not sitio.is_empty(), e != null])
@@ -3701,166 +3724,8 @@ func peligro_de(tipo: String) -> Node:
 	return null
 
 
-# Con "--captura --edificio torre --viento": el ventanal roto de Marketing. Johnny en medio de la sala, quieto, y dos
-# zombis despiertos cerca del ventanal: dice cuánto arrastra el viento a Johnny (al aire y al abrigo de un mueble), si se
-# agarra al borde (y lo que le quita) y si los zombis salen volando (cuentan como muertos). Fotos: captura-torre-viento-1.png
-# (los zombis cerca del ventanal) y -2.png (ya fuera). Luego se cierra
-func probar_viento() -> void:
-	var sitio: Dictionary = await ir_a_departamento("marketing")
-	var v: Node = peligro_de("viento")
-	print("Viento: %s (esperado: el ventanal en un lado de la sala grande)" % (v.datos if v else "NO HAY"))
-	if v == null:
-		get_tree().quit(1)
-		return
-	var sala: Dictionary = sitio.apt.salas[0]
-	var medio_y: float = (v.datos.y0 + v.datos.y1) / 2.0
-	var hacia: float = v.hacia
-	# Johnny, a media sala: sin moverse, ¿cuánto le arrastra en 2 s?
-	johnny.position = Vector2((sala.c0 + sala.ancho / 2.0) * 32.0, medio_y)
-	johnny.invulnerable = 0.0
-	v.t = Peligros.VIENTO.calma - 0.5   # (a punto de empezar una racha)
-	var antes: float = johnny.position.x
-	var muertos_antes: int = muertos
-	var z1 := meter_zombi("normal", Vector2(v.datos.x - hacia * 90.0, medio_y - 20.0))
-	var z2 := meter_zombi("lento", Vector2(v.datos.x - hacia * 130.0, medio_y + 30.0))
-	await get_tree().create_timer(0.7).timeout
-	Captura.foto("captura-torre-viento-1.png")
-	await get_tree().create_timer(1.5).timeout
-	print("Viento: Johnny arrastrado %.0f unidades hacia el ventanal en 2 s (esperado: unas 60-120)" % ((johnny.position.x - antes) * hacia))
-	print("Viento: zombis tirados por la ventana %d de 2, muertos contados %d (esperado: 2 y 2)" % [
-		[z1, z2].filter(func(z): return z.has_meta("ventana")).size(), muertos - muertos_antes])
-	johnny.position = Vector2(v.datos.x - hacia * 300.0, medio_y)   # (la foto, con el ventanal en medio)
-	await get_tree().create_timer(0.1).timeout
-	Captura.foto("captura-torre-viento-2.png")
-	# al borde: se agarra
-	var vida: int = johnny.vida
-	johnny.invulnerable = 0.0
-	johnny.position = Vector2(v.datos.x - hacia * 20.0, medio_y)
-	await get_tree().create_timer(0.3).timeout
-	print("Viento: en el borde, vida %d -> %d (esperado: %d menos) y lo echa hacia dentro: a %.0f del muro (esperado: más de 30)" % [
-		vida, johnny.vida, Peligros.VIENTO.dano, absf(johnny.position.x - v.datos.x)])
-	# al abrigo: un mueble entre Johnny y el ventanal, pegado a él
-	var abrigo := Vector2.ZERO
-	for m in get_tree().get_nodes_in_group("muebles"):
-		var p: Vector2 = m.global_position - mapa.global_position + Vector2(-hacia * 40.0, 0)
-		if sala.c0 * 32.0 < p.x and p.x < (sala.c0 + sala.ancho) * 32.0 and sala.f0 * 32.0 < p.y and p.y < (sala.f0 + sala.fondo) * 32.0 \
-				and v.empuje(p, johnny) == Vector2.ZERO:
-			abrigo = p
-			break
-	print("Viento: al abrigo de un mueble en %s, empuje %s (esperado: (0, 0))" % [abrigo, v.empuje(abrigo, johnny) if abrigo != Vector2.ZERO else "SIN SITIO"])
-	get_tree().quit()
-
-
-# Con "--captura --edificio torre --camaras": las cámaras de Seguridad corporativa (3). Un zombi dormido en la sala y
-# Johnny delante de una cámara, en su cono: dice cuándo salta la alarma (esperado: en 0,6 s), si despierta al zombi y
-# cuántos refuerzos llegan por la puerta (2; la segunda alarma de la misma cámara, ninguno). Luego le pega un tiro a la
-# pared junto a una cámara y dice si se rompe. Fotos: captura-torre-camaras-1.png (vigilando, con la barrita llenándose),
-# -2.png (la alarma) y -3.png (una rota). Luego se cierra
-func probar_camaras() -> void:
-	var sitio: Dictionary = await ir_a_departamento("seguridad")
-	var c: Node = peligro_de("camaras")
-	print("Cámaras: %d (esperado: 3)" % (c.datos.camaras.size() if c else 0))
-	if c == null:
-		get_tree().quit(1)
-		return
-	var sala: Dictionary = sitio.apt.salas[0]
-	var dormido := meter_zombi("normal", Vector2((sala.c0 + sala.ancho / 2.0) * 32.0, (sala.f0 + sala.fondo - 2) * 32.0))
-	dormido.dormido = true
-	var zombis_antes: int = get_tree().get_nodes_in_group("zombis").size()
-	# Johnny, en el cono de la primera, donde mira ahora mismo
-	c.t = 0.0
-	johnny.position = c.ojo(0) + Vector2.from_angle(c.angulo(0)) * 150.0
-	var ve: bool = c.ve(0, johnny.global_position, johnny)
-	# con la skin del informático (skins.gd), en el mismo sitio no le ve
-	var skin_antes: String = johnny.skin
-	johnny.skin = "informatico"
-	print("Cámaras: con la skin del informático, le ve %s (esperado: false)" % c.ve(0, johnny.global_position, johnny))
-	johnny.skin = skin_antes
-	await get_tree().create_timer(0.3).timeout
-	Captura.foto("captura-torre-camaras-1.png")
-	await get_tree().create_timer(0.4).timeout
-	print("Cámaras: le ve %s; alarma %s, zombi despierto %s, refuerzos %d (esperado: true, true, true, 2)" % [ve,
-		c.alarma > 0.0, not dormido.dormido, get_tree().get_nodes_in_group("zombis").size() - zombis_antes])
-	Captura.foto("captura-torre-camaras-2.png")
-	var escoltas := get_tree().get_nodes_in_group("zombis").filter(func(z): return z.get_meta("tipo", "") == "escolta").size()
-	print("Cámaras: escoltas de Velaria entre los refuerzos %d (esperado: 2)" % escoltas)
-	# otra alarma de la misma cámara: ya no llama a nadie más
-	var ahora: int = get_tree().get_nodes_in_group("zombis").size()
-	c.alarma = 0.0
-	c.saltar(0)
-	await get_tree().create_timer(0.2).timeout
-	print("Cámaras: la segunda alarma de la misma, refuerzos %d (esperado: 0)" % (get_tree().get_nodes_in_group("zombis").size() - ahora))
-	# un tiro a la pared junto a la segunda
-	for z in get_tree().get_nodes_in_group("zombis"):
-		z.queue_free()
-	c.alarma = 0.0
-	var cam: Dictionary = c.datos.camaras[c.datos.camaras.size() - 1]
-	johnny.position = Vector2(cam.x, cam.y + 140.0)
-	var bala: Node2D = load("res://escenas/armas/bala.tscn").instantiate()
-	bala.position = Vector2(cam.x, cam.y + 60.0)
-	bala.velocidad = Vector2(0, -900)
-	mapa.add_child(bala)
-	await get_tree().create_timer(0.3).timeout
-	print("Cámaras: tiro a la pared junto a la última, rota %s (esperado: true); ve a Johnny %s (esperado: false)" % [cam.rota,
-		c.ve(c.datos.camaras.size() - 1, johnny.global_position, johnny)])
-	johnny.position = Vector2(cam.x + 120.0, cam.y + 120.0)
-	await get_tree().create_timer(0.3).timeout
-	Captura.foto("captura-torre-camaras-3.png")
-	# salir del departamento (el mapa se guarda fuera de la escena, partida.gd dejar_mapa) y volver: las cámaras
-	# siguen en la pared (antes se borraban al salir y, al volver, el juego se paraba con un error)
-	var guardado: Node = mapa
-	remove_child(guardado)
-	await get_tree().physics_frame
-	add_child(guardado)
-	await get_tree().create_timer(0.3).timeout
-	print("Cámaras: tras salir y volver, dibujos enteros %s (esperado: true)" % c.cuerpos.all(func(n): return is_instance_valid(n)))
-	get_tree().quit()
-
-
-# Con "--captura --edificio torre --gas": el gas de Recursos Humanos. Un zombi despierto encima de una rejilla que echa
-# gas: dice si se duerme (y a Johnny, encima de otra, no le pasa nada) y si al rato despierta frenético (más rápido).
-# Luego Johnny va a la válvula del archivo y dice si corta el gas. Fotos: captura-torre-gas-1.png (la nube con el zombi
-# dormido), -2.png (frenético) y -3.png (la válvula cerrada). Luego se cierra
-func probar_gas() -> void:
-	await ir_a_departamento("rrhh")
-	var g: Node = peligro_de("gas")
-	print("Gas: %d rejillas, válvula %s (esperado: 3 y en el archivo)" % [g.datos.rejillas.size() if g else 0,
-		g.datos.valvula if g else "NO HAY"])
-	if g == null:
-		get_tree().quit(1)
-		return
-	# las dos primeras, echando gas ya
-	var r0: Dictionary = g.datos.rejillas[0]
-	g.t = Peligros.GAS.parada - r0.fase + 0.2
-	for i in g.nubes.size():
-		g.nubes[i] = 1.0 if g.echando(i) else 0.0
-	var zombi := meter_zombi("normal", Vector2(r0.x, r0.y))
-	johnny.position = Vector2(r0.x + 160.0, r0.y)
-	var vida: int = johnny.vida
-	var velocidad: float = zombi.agente.max_speed
-	await get_tree().create_timer(0.6).timeout
-	print("Gas: echando %s, zombi dormido %s (esperado: true y true)" % [g.echando(0), zombi.gaseado > 0.0])
-	johnny.position = Vector2(r0.x + 40.0, r0.y + 10.0)
-	await get_tree().create_timer(0.6).timeout
-	Captura.foto("captura-torre-gas-1.png")
-	print("Gas: Johnny dentro de la nube %s, vida %d -> %d (esperado: true y la misma)" % [g.dentro(johnny.global_position), vida, johnny.vida])
-	johnny.position = Vector2(r0.x + 260.0, r0.y)
-	await get_tree().create_timer(Peligros.GAS.duerme - 0.8).timeout
-	print("Gas: frenético %s, rapidez %.0f -> %.0f (esperado: true y x%.1f)" % [zombi.frenesi > 0.0, velocidad, zombi.agente.max_speed,
-		Peligros.GAS.rapido])
-	Captura.foto("captura-torre-gas-2.png")
-	zombi.queue_free()
-	# la válvula: Johnny se planta delante
-	var val: Dictionary = g.datos.valvula
-	johnny.position = Vector2(val.x, val.y + 30.0)
-	await get_tree().create_timer(0.4).timeout
-	print("Gas: con Johnny en la válvula, abierto %s; echa la primera %s (esperado: false y false)" % [g.datos.abierto, g.echando(0)])
-	Captura.foto("captura-torre-gas-3.png")
-	get_tree().quit()
-
-
-# Cuántos oficinistas y escoltas de Velaria salen en cada tipo de departamento de la torre (tercer edificio, parte 4):
-# genera 30 plantas de cada número y cuenta lo que pone Planta.horda en cada departamento. Lo usan --oficinista y --escolta
+# Cuántos oficinistas y escoltas de Velaria salen en cada tipo de sala de la torre (tercer edificio, parte 4): genera 30
+# plantas de cada número y cuenta lo que pone Planta.horda en cada una. Lo usan --oficinista y --escolta
 func contar_torre(tipo_zombi: String) -> void:
 	var cuenta := {}
 	for i in 30:
@@ -3881,26 +3746,36 @@ func contar_torre(tipo_zombi: String) -> void:
 	var claves := cuenta.keys()
 	claves.sort()
 	for clave in claves:
-		print("%s: %s en %s, de media %.1f, como mínimo %d" % [tipo_zombi.capitalize(), clave, "%d departamentos" % cuenta[clave][0],
+		print("%s: %s en %s, de media %.1f, como mínimo %d" % [tipo_zombi.capitalize(), clave, "%d salas" % cuenta[clave][0],
 			float(cuenta[clave][1]) / cuenta[clave][0], cuenta[clave][2]])
 
 
-# El centro de la habitación más grande de un sitio (la sala grande del departamento), en una casilla sin mueble
+# Un sitio de pelea en la Sala de especímenes (la puerta abajo, ir_a_peleas): en medio de lo ancho y a 5 casillas de la pared de
+# abajo, el pasillo libre entre los tanques de abajo y la puerta (en medio están el panel de mandos y el tanque grande)
 func centro_sala_grande(sitio: Dictionary) -> Vector2:
 	var sala: Dictionary = sitio.apt.salas[0]
-	for s in sitio.apt.salas:
-		if s.casillas > sala.casillas:
-			sala = s
-	return Vector2((sala.c0 + sala.ancho / 2.0) * 32.0, (sala.f0 + sala.fondo / 2.0) * 32.0)
+	return Vector2((sala.c0 + sala.ancho / 2.0) * 32.0, (sala.f0 + sala.fondo - 5) * 32.0)
 
 
-# Con "--captura --edificio torre --oficinista": el oficinista. Cuenta cuántos salen en cada departamento; luego, en Atención
-# al cliente, uno despierto a media distancia de Johnny (quieto): dice si le tira algo y cuánto le quita, y, con Johnny
+# Para --oficinista y --escolta (9 dic): la Sala de especímenes con la puerta abajo, con su escena ya hecha (sin el científico
+# ni los durmientes de los tanques) y sin zombis, para meter los de la prueba
+func ir_a_peleas() -> Dictionary:
+	var sitio: Dictionary = await ir_a_departamento("especimenes", "abajo", true)
+	if sitio.is_empty():
+		return sitio
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.queue_free()
+	await get_tree().create_timer(0.1).timeout
+	return sitio
+
+
+# Con "--captura --edificio torre --oficinista": el oficinista. Cuenta cuántos salen en cada sala; luego, en la Sala de
+# especímenes (ir_a_peleas), uno despierto a media distancia de Johnny (quieto): dice si le tira algo y cuánto le quita, y, con Johnny
 # pegado a él, si se aparta. Fotos: captura-torre-oficinista-1.png (la taza o la grapadora volando) y -2.png (apartándose).
 # Luego se cierra
 func probar_oficinista() -> void:
 	contar_torre("oficinista")
-	var sitio: Dictionary = await ir_a_departamento("atencion")
+	var sitio: Dictionary = await ir_a_peleas()
 	if sitio.is_empty():
 		get_tree().quit(1)
 		return
@@ -3930,23 +3805,20 @@ func probar_oficinista() -> void:
 	get_tree().quit()
 
 
-# Con "--captura --edificio torre --escolta": el escolta de Velaria. Cuenta cuántos salen en cada departamento; luego, en
-# Seguridad corporativa, uno quieto (de diana) mirando a Johnny: dice cuánto le hace una bala de frente y una por la espalda
+# Con "--captura --edificio torre --escolta": el escolta de Velaria. Cuenta cuántos salen en cada sala; luego, en la Sala de
+# especímenes (ir_a_peleas), uno quieto (de diana) mirando a Johnny: dice cuánto le hace una bala de frente y una por la espalda
 # (la de frente, la mitad: el chaleco); luego, despierto y pegado a Johnny, si el táser le quita vida y lo deja tieso.
 # Fotos: captura-torre-escolta-1.png (la bala en el chaleco) y -2.png (Johnny tieso). Luego se cierra
 func probar_escolta() -> void:
 	contar_torre("escolta")
-	var sitio: Dictionary = await ir_a_departamento("seguridad")
+	var sitio: Dictionary = await ir_a_peleas()
 	if sitio.is_empty():
 		get_tree().quit(1)
 		return
 	for a in get_tree().get_nodes_in_group("aliados"):   # (que el que le acompaña no dispare ni tape en las fotos)
 		a.process_mode = Node.PROCESS_MODE_DISABLED
 		a.visible = false
-	var c: Node = peligro_de("camaras")
-	if c:
-		c.queue_free()   # (que no salte la alarma y lleguen más)
-	var centro := centro_sala_grande(sitio)
+	var centro := centro_sala_grande(sitio) + Vector2(0, -130)
 	johnny.position = centro + Vector2(0, 130)
 	johnny.set_physics_process(false)   # quieto y sin pegar (si no, le dispara solo y lo gira)
 	var zombi := meter_zombi("escolta", centro)

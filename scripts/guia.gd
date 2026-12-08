@@ -70,7 +70,7 @@ func nueva_planta() -> void:
 			desde_x = s.en
 	var mejor := INF
 	for s in pasillo.salidas:
-		if s.tipo == "puerta" and planta.sitios[s.a].tipo == "apartamento" and absf(s.en - desde_x) < mejor:
+		if s.tipo == "puerta" and s.a >= 0 and planta.sitios[s.a].tipo == "apartamento" and absf(s.en - desde_x) < mejor:
 			mejor = absf(s.en - desde_x)
 			facil = s.a
 	if facil < 0:

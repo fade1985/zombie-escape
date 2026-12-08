@@ -359,10 +359,6 @@
     "huella": "cd71de23898c827c",
     "sprite": "mueble-filecabinet"
   },
-  "torre/armero.png": {
-    "huella": "d218596cc0768bba",
-    "sprite": "mueble-armory"
-  },
   "torre/atril.png": {
     "huella": "21cfff7954f1523f",
     "sprite": "mueble-lectern"
@@ -378,14 +374,6 @@
   "torre/capsula.png": {
     "huella": "1f46ee8d66902f08",
     "sprite": "mueble-capsule"
-  },
-  "torre/cubiculo-lado.png": {
-    "huella": "029f22aa4e2c392d",
-    "sprite": "mueble-cubicle-lado"
-  },
-  "torre/cubiculo.png": {
-    "huella": "2b358e439cbb3800",
-    "sprite": "mueble-cubicle"
   },
   "torre/escritorio-lado.png": {
     "huella": "40a846c01654c857",
@@ -427,37 +415,13 @@
     "huella": "9597dee67baac5f5",
     "sprite": "mueble-execdesk"
   },
-  "torre/mesa-entrevistas-lado.png": {
-    "huella": "84097af5219e7bfe",
-    "sprite": "mueble-interviewtable-lado"
-  },
-  "torre/mesa-entrevistas.png": {
-    "huella": "e4d7d556bf0f692a",
-    "sprite": "mueble-interviewtable"
-  },
-  "torre/mesa-juntas.png": {
-    "huella": "1b2f886bd480f669",
-    "sprite": "mueble-boardtable"
-  },
   "torre/mesa-laboratorio.png": {
     "huella": "62c6e83536c37ab8",
     "sprite": "mueble-labbench"
   },
-  "torre/mesa-mezclas.png": {
-    "huella": "7a5ed4910112ee7c",
-    "sprite": "mueble-mixerdesk"
-  },
-  "torre/office-cocina.png": {
-    "huella": "29f74f5076714ead",
-    "sprite": "mueble-officekitchen"
-  },
   "torre/pantalla-plato.png": {
     "huella": "dae83982e33cce57",
     "sprite": "mueble-stagescreen"
-  },
-  "torre/pared-monitores.png": {
-    "huella": "7b96d83faab3f26f",
-    "sprite": "mueble-monitorwall"
   },
   "torre/rack-servidores.png": {
     "huella": "063af26f20e2cbe5",

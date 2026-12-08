@@ -205,6 +205,7 @@ func dibujar(capa: Control) -> void:
 
 # ═════════════ Para probar ═════════════
 
+# (Dormido desde el 9 dic, con su prueba quitada: el informático no sale hasta que se rehaga su sala.)
 # Con --captura --edificio torre --programador (prueba_supervivientes.gd): el informático en su sala de servidores; al
 # unirse, la copia con su barra (captura-programador-copia.png) y que no deja salir; una cámara que salta
 # (captura-programador-alarma.png); tumbarlo y levantarlo; acabar (captura-programador-fin.png). Luego lo suyo: la

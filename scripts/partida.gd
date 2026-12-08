@@ -925,17 +925,21 @@ func cartel_sencillo(sitio: Dictionary) -> String:
 	return ""
 
 
-# En el pasillo de Torre Velaria, el departamento que hay detrás de la puerta de la pared de arriba a la que está
-# Johnny delante (cerca de ella, a menos de 2 casillas de su centro y de 4 de la pared), ya traducido: «Informática»,
-# «Recursos Humanos»... Las puertas no llevan rótulo (6 dic, el dueño): lo dice el cartel del HUD (cartel_sencillo). "" si no
+# En el pasillo de Torre Velaria, la sala que hay detrás de la puerta de la pared de arriba a la que está Johnny delante
+# (cerca de ella, a menos de 2 casillas de su centro y de 4 de la pared), ya traducido: «Sala de especímenes», o «Cerrado» en
+# las que no se abren (9 dic, el dueño: Planta.generar). Las puertas no llevan rótulo (6 dic, el dueño): lo dice el cartel
+# del HUD (cartel_sencillo). "" si no (y en la del jefe, que no se dice qué hay detrás)
 func departamento_cerca() -> String:
 	for puerta in mapa.puertas:
 		var salida: Dictionary = planta.sitios[aqui].salidas[puerta.indice]
-		if salida.dir != "arriba" or salida.get("tipo", "") != "puerta" or salida.get("a", -1) < 0:
+		if salida.dir != "arriba" or salida.get("tipo", "") != "puerta":
 			continue
-		if absf(johnny.position.x - puerta.position.x) < 64.0 and johnny.position.y < puerta.position.y + 128.0:
-			var tipo: String = planta.sitios[salida.a].get("tienda", "")
-			return Tienda.nombre(tipo) if Tienda.TIPOS.has(tipo) else ""
+		if salida.get("cerrada_sala", false) or salida.get("a", -1) >= 0:
+			if absf(johnny.position.x - puerta.position.x) < 64.0 and johnny.position.y < puerta.position.y + 128.0:
+				if salida.get("cerrada_sala", false):
+					return Idioma.t("Cerrado")
+				var tipo: String = planta.sitios[salida.a].get("tienda", "")
+				return Tienda.nombre(tipo) if Tienda.TIPOS.has(tipo) and planta.sitios[salida.a].tipo != "jefe" else ""
 	return ""
 
 
@@ -1024,6 +1028,11 @@ func cruzar(i: int) -> void:
 				aviso_una_vez("ascensor_%d" % planta.num, Idioma.t("¡¡¡TENGO QUE REPARARLO!!!"))
 			elif salida.tipo == "llegada" and not sitio.get("azotea", false):
 				aviso_una_vez("portal", Idioma.t("¡¡¡ESTÁ BLOQUEADO!!!"))   # (el portal de la planta baja)
+			elif salida.get("cerrada_sala", false):
+				# (las puertas cerradas de la torre, sin nada detrás: Planta.generar, 9 dic. Cada vez, como «¡¡¡SE HA ATASCADO!!!»)
+				decir(Planta.aviso_de(salida))   # (el aviso de abajo, escondido: el que leen las pruebas)
+				gran_aviso(Idioma.t("¡¡¡ESTÁ CERRADO!!!"))
+				Sonido.tocar("no")
 			else:
 				decir(Planta.aviso_de(salida))   # (ya traducido)
 				Sonido.tocar("no")

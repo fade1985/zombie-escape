@@ -169,6 +169,7 @@ class Nube extends Node2D:
 
 # ═════════════ Para probar ═════════════
 
+# (Dormida desde el 9 dic, con su prueba quitada: la limpiadora no sale hasta que se rehaga su sala.)
 # Con --captura --edificio torre --limpiadora (prueba_sitios.gd): la limpiadora en el cuarto de la limpieza de Recursos
 # Humanos, con el gas dentro y los zombis dormidos (captura-limpiadora-cuarto.png); cerrar la primera válvula, que
 # despierta frenéticos a los de cerca (captura-limpiadora-valvula.png); las otras dos y la puerta que se abre

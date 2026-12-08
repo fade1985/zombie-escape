@@ -2709,7 +2709,7 @@ msgstr "%d%s"
 msgid "Vestuario"
 msgstr "更衣室"
 
-#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
+#: scripts/mapa/planta.gd
 msgid "Despacho"
 msgstr "办公室"
 
@@ -2733,7 +2733,11 @@ msgstr "4楼"
 msgid "4ª planta"
 msgstr "5楼"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/partida.gd
+msgid "Cerrado"
+msgstr "已关闭"
+
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Oficina destrozada"
 msgstr "被毁的办公室"
 
@@ -2784,6 +2788,10 @@ msgstr "实验室"
 #: scripts/mapa/planta.gd
 msgid "Mantenimiento"
 msgstr "维修间"
+
+#: scripts/mapa/puerta.gd
+msgid "CERRADO"
+msgstr "关闭"
 
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
@@ -2870,54 +2878,6 @@ msgid "JOYAS"
 msgstr "珠宝"
 
 #: scripts/mapa/tienda.gd
-msgid "Atención al cliente"
-msgstr "客服部"
-
-#: scripts/mapa/tienda.gd
-msgid "CLIENTES"
-msgstr "客服"
-
-#: scripts/mapa/tienda.gd
-msgid "Informática"
-msgstr "信息部"
-
-#: scripts/mapa/tienda.gd
-msgid "INFORMATICA"
-msgstr "信息部"
-
-#: scripts/mapa/tienda.gd
-msgid "Recursos Humanos"
-msgstr "人力资源部"
-
-#: scripts/mapa/tienda.gd
-msgid "RR.HH."
-msgstr "人事"
-
-#: scripts/mapa/tienda.gd
-msgid "Marketing"
-msgstr "市场部"
-
-#: scripts/mapa/tienda.gd
-msgid "MARKETING"
-msgstr "市场部"
-
-#: scripts/mapa/tienda.gd
-msgid "Seguridad corporativa"
-msgstr "企业安保部"
-
-#: scripts/mapa/tienda.gd
-msgid "SEGURIDAD"
-msgstr "安保"
-
-#: scripts/mapa/tienda.gd
-msgid "Dirección"
-msgstr "总部"
-
-#: scripts/mapa/tienda.gd
-msgid "DIRECCION"
-msgstr "总部"
-
-#: scripts/mapa/tienda.gd
 msgid "Sala de especímenes"
 msgstr "标本室"
 
@@ -2956,42 +2916,6 @@ msgstr "库房"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "金库"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de impresoras"
-msgstr "打印室"
-
-#: scripts/mapa/tienda.gd
-msgid "Office"
-msgstr "茶水间"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de servidores"
-msgstr "机房"
-
-#: scripts/mapa/tienda.gd
-msgid "Archivo"
-msgstr "档案室"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de entrevistas"
-msgstr "面试室"
-
-#: scripts/mapa/tienda.gd
-msgid "Estudio de grabación"
-msgstr "录音棚"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de cámaras"
-msgstr "监控室"
-
-#: scripts/mapa/tienda.gd
-msgid "Armero"
-msgstr "武器库"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de juntas"
-msgstr "会议室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
@@ -3320,6 +3244,10 @@ msgstr "我得把它修好！！！"
 #: scripts/partida.gd
 msgid "¡¡¡ESTÁ BLOQUEADO!!!"
 msgstr "被封住了！！！"
+
+#: scripts/partida.gd
+msgid "¡¡¡ESTÁ CERRADO!!!"
+msgstr "关着呢！！！"
 
 #: scripts/partida.gd
 msgid "El informático joven se salta el teclado: la puerta se abre"

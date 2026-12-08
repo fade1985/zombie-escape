@@ -122,9 +122,10 @@ const BIDONES := {
 }
 
 
-# El ventanal roto de Marketing y Dirección (viento.gd): a treinta plantas de altura, la corriente empuja hacia él. A
+# El ventanal roto (viento.gd; lo tenían Marketing y Dirección): a treinta plantas de altura, la corriente empuja hacia él. A
 # Johnny lo arrastra poco a poco y, si llega al borde, se agarra (le quita vida y sale despedido hacia dentro); a los
-# zombis despiertos los tira por la ventana. Detrás de un mueble no sopla: se cruza pegado a las mesas
+# zombis despiertos los tira por la ventana. Detrás de un mueble no sopla: se cruza pegado a las mesas.
+# (9 dic, el dueño: dormido desde que se quitaron los departamentos de la torre, que se rehacen uno a uno; sin sala que lo ponga)
 const VIENTO := {
 	"cerca": 90.0,       # lo que empuja pegado al ventanal (unidades por segundo; Johnny anda a 210)...
 	"lejos": 30.0,       # ...y en la otra punta de la sala
@@ -138,11 +139,10 @@ const VIENTO := {
 	"rebote": 1100.0,    # ...y el empujón hacia dentro (más que el fregonazo de la portera: que no vuelva a caer enseguida)
 	"casillas": 4,       # lo alto que es el hueco del ventanal
 }
-# Las cámaras de seguridad de Informática y Seguridad corporativa (camaras.gd): en las esquinas de arriba de la sala
-# grande, barren el suelo con su cono de luz. Si ven a Johnny un rato, salta la alarma: se despiertan los zombis del
-# departamento y llegan refuerzos por la puerta. Se rompen de un disparo
+# Las cámaras de seguridad (camaras.gd; las tenían Informática y Seguridad corporativa): en las esquinas de arriba de la sala
+# grande, barren el suelo con su cono de luz. Si ven a Johnny un rato, salta la alarma: se despiertan los zombis de la
+# sala y llegan refuerzos por la puerta. Se rompen de un disparo. (9 dic, el dueño: dormido desde que se quitaron los departamentos de la torre, que se rehacen uno a uno; sin sala que lo ponga)
 const CAMARAS := {
-	"cuantas": {"informatica": 2, "seguridad": 3},
 	"alcance": 288.0,    # lo largo que es el cono (9 casillas)
 	"abre": 0.32,        # la mitad de lo ancho que es (en radianes: unos 18 grados a cada lado)
 	"barre": 0.6,        # lo que gira a cada lado del centro de su barrido (unos 35 grados)...
@@ -151,11 +151,11 @@ const CAMARAS := {
 	"alarma": 6.0,       # lo que suena la alarma
 	"descanso": 4.0,     # después, lo que tarda en volver a vigilar
 	"refuerzos": 2,      # los escoltas de Velaria que llegan por la puerta (una vez por cámara)
-	"lejos_puerta": 3,   # la cámara del medio (Seguridad), a estas casillas como poco de una puerta
+	"lejos_puerta": 3,   # la cámara del medio (camaras con "en_medio"), a estas casillas como poco de una puerta
 }
-# El gas de las rejillas de Recursos Humanos (gas.gd): el VD-7 del aire acondicionado. A ratos, cada rejilla echa una
+# El gas de las rejillas (gas.gd; lo tenía Recursos Humanos): el VD-7 del aire acondicionado. A ratos, cada rejilla echa una
 # nube morada. A Johnny no le hace nada (es el Sujeto 0); a los zombis despiertos los duerme un rato y luego despiertan
-# frenéticos. Se corta (y se vuelve a abrir) con la válvula del archivo (valvula.gd)
+# frenéticos. Se corta (y se vuelve a abrir) con la válvula del archivo (valvula.gd). (9 dic, el dueño: dormido desde que se quitaron los departamentos de la torre, que se rehacen uno a uno; sin sala que lo ponga)
 const GAS := {
 	"rejillas": 3,       # cuántas en la sala grande
 	"separadas": 5,      # casillas como poco entre una y otra
@@ -186,15 +186,10 @@ static func de_tienda(sitio: Dictionary) -> Array:
 		var a := agua(sitio, rng)
 		if not a.is_empty():
 			lista.append(a)
-	# los de los departamentos de Torre Velaria, en la sala grande
+	# los de las salas de Torre Velaria, en la sala grande. (Hasta el 9 dic, también los de sus departamentos: el viento del
+	# ventanal, las cámaras y el gas de las rejillas, que se quedan aquí, dormidos, para las salas que se rehagan)
 	var torre := {}
 	match sitio.tienda:
-		"marketing", "direccion":
-			torre = viento(sitio)
-		"informatica", "seguridad":
-			torre = camaras(sitio)
-		"rrhh":
-			torre = gas(sitio, rng)
 		"especimenes":
 			# (6 dic, el dueño) la escena del científico de Velaria y los tanques de mutágeno (especimenes.gd). "tipos": los
 			# durmientes que saldrán de los tanques (los pone planta.gd con los de la horda); "hecho": ya han salido
@@ -676,10 +671,10 @@ static func viento(sitio: Dictionary) -> Dictionary:
 		"y1": float((f0 + alto) * CASILLA), "avisado": false}
 
 
-# Las cámaras: cerca de las dos esquinas de arriba de la sala grande, colgadas en la pared y mirando hacia el centro; en
-# Seguridad, una más en medio de la pared de arriba, mirando hacia abajo. Nunca encima de una puerta (ni de la de entrada)
+# Las cámaras: cerca de las dos esquinas de arriba de la sala grande, colgadas en la pared y mirando hacia el centro; con
+# "en_medio" (la tenía Seguridad corporativa), una más en medio de la pared de arriba, mirando hacia abajo. Nunca encima de una puerta (ni de la de entrada)
 # ni tapadas por un mueble alto pegado a la pared (los racks, los armarios): se corren hacia dentro hasta un hueco libre
-static func camaras(sitio: Dictionary) -> Dictionary:
+static func camaras(sitio: Dictionary, en_medio := false) -> Dictionary:
 	var apt: Dictionary = sitio.apt
 	var sala: Dictionary = apt.salas[0]
 	var y := float(sala.f0 * CASILLA)
@@ -704,7 +699,7 @@ static func camaras(sitio: Dictionary) -> Dictionary:
 				var p := Vector2((c + 0.5) * CASILLA, y)
 				lista.append({"x": p.x, "y": y, "mira": (medio - p).angle(), "rota": false, "llamo": false})
 				break
-	if CAMARAS.cuantas.get(sitio.tienda, 2) > 2:
+	if en_medio:
 		var mitad: float = sala.c0 + sala.ancho / 2.0
 		var mejor := -1
 		for c in range(sala.c0 + 3, sala.c0 + sala.ancho - 3):

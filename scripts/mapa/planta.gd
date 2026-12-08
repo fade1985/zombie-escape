@@ -81,18 +81,18 @@ static var rescate_planta := 0
 # La joyería del centro comercial (parte 9): una por partida, en esta planta (la pone partida.gd al empezar; 0 =
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
-# Para las pruebas: un departamento de la torre que sale en la primera puerta de cada planta aunque no entre en el sorteo
-# (Tienda.TIPOS "fuera": la Sala de especímenes, mientras se hace)
+# Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
 # Dónde va la tele de las noticias de cada planta (M91; en el centro y la torre, M92), según el edificio: en qué tienda
 # ("" en los apartamentos), qué mueble y en qué habitación. En los apartamentos, una tele de un salón; en el centro
-# comercial, una estantería de teles de la sala de venta de Electrónica; en la torre, la tele del Office de Atención al
-# cliente. Esa tienda sale siempre en todas las plantas (generar) para que ninguna se quede sin tele
+# comercial, una estantería de teles de la sala de venta de Electrónica. Esa tienda sale siempre en todas las plantas
+# (generar) para que ninguna se quede sin tele. En la torre, de momento ninguna (9 dic, el dueño: estaba en el Office de
+# Atención al cliente, que se quitó con los demás departamentos; vuelve cuando se rehaga una sala con tele)
 const TELE_EN := {
 	"apartamentos": {"tienda": "", "mueble": "tv", "sala": "salon"},
 	"centro": {"tienda": "electronica", "mueble": "tvshelf", "sala": "tienda"},
-	"torre": {"tienda": "atencion", "mueble": "tv", "sala": "office"},
+	"torre": {"tienda": "-", "mueble": "", "sala": ""},   # (ninguna: "-" no es el tipo de ninguna sala)
 }
 
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
@@ -105,8 +105,10 @@ const POR_NIVEL := 1.1
 # Zombis de más en cada habitación de un apartamento, aparte del presupuesto: los más baratos, para que se sienta
 # una horda. Solo los que caben
 const EXTRA_POR_SALA := 2
-const OFICINISTAS := 2          # Torre Velaria: los oficinistas que salen como mucho en cada departamento
-const ESCOLTAS_SEGURIDAD := 2   # y los escoltas de Velaria que hacen guardia en Seguridad corporativa
+const OFICINISTAS := 2          # Torre Velaria: los oficinistas que salen como mucho en cada sala
+# y los escoltas de Velaria que hacen guardia en una sala de tipo "seguridad" (9 dic, el dueño: dormido hasta que se rehaga
+# Seguridad corporativa; ahora ninguna sala es de ese tipo)
+const ESCOLTAS_SEGURIDAD := 2
 # Y en las tiendas del centro comercial (M84: con el presupuesto solo salían unos 9 por tienda; así, unos 27, como un
 # piso): en la sala de venta, en los baños y en las demás salas (almacén, cocina, rebotica...)
 const EXTRA_TIENDA := {"tienda": 14, "bano": 1, "otra": 3}
@@ -298,35 +300,49 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	for h in libres:
 		if nombre_puerta(num, h.letra) == "4ºB" and not tiendas:
 			de_jefa = h
-	# en el centro comercial, cada puerta una tienda distinta; la primera tienda normal, la del superviviente si le
-	# toca esta planta (tienda_fija) o, si no, cualquiera (desde la M81 todas tienen su aseo de empleados)
-	# (la joyería no se sortea; en la torre, sus departamentos: Dirección, solo de la planta 20 arriba)
-	var tipos: Array = Tienda.de_edificio("torre" if ed.generador == "departamento" else "centro").filter(func(t):
-		return Tienda.TIPOS[t].get("desde", 1) <= num and not Tienda.TIPOS[t].get("fuera", false))
-	tipos.shuffle()
-	if departamento_forzado != "" and ed.generador == "departamento":
-		tipos.erase(departamento_forzado)
-		tipos.push_front(departamento_forzado)
 	var tipo_de := {}
 	var fija: Dictionary = tienda_fija if tiendas and tienda_fija.get("planta", -1) == num else {}
-	var primera: String = fija.tienda if not fija.is_empty() else tipos[0]
-	# la tienda de la tele de las noticias (TELE_EN, M92), en todas las plantas: si no es la primera, la segunda puerta normal
-	var de_la_tele: String = TELE_EN.get(edificio, {}).get("tienda", "") if tiendas else ""
-	# (la joyería y la tienda de la tele no caben las dos en una planta con solo dos tiendas normales, la baja: ahí, la
-	# joyería. En la partida nunca le toca la baja; solo en la prueba --joyeria, que la pone ahí: prueba_comun.gd)
-	if tiendas and joyeria_planta == num and libres.size() < 4:
-		de_la_tele = ""
-	for h in libres.filter(func(h): return h != de_jefa) + [de_jefa]:
-		if tipo_de.is_empty():
-			tipo_de[h.letra] = primera
-		elif de_la_tele in tipos and h != de_jefa and not de_la_tele in tipo_de.values():
-			tipo_de[h.letra] = de_la_tele
-		elif tiendas and joyeria_planta == num and h != de_jefa and not "joyeria" in tipo_de.values():
-			tipo_de[h.letra] = "joyeria"   # la joyería de la partida: la segunda puerta normal de su planta
-		else:
-			tipo_de[h.letra] = tipos.filter(func(t): return t not in tipo_de.values())[0]
+	var cerradas := []   # (en la torre) los huecos que se quedan con la puerta cerrada
+	if ed.generador == "departamento":
+		# (9 dic, el dueño) en Torre Velaria, mientras se rehacen sus departamentos uno a uno: la sala del jefe (Tienda.TIPOS
+		# "oficina": el local destrozado de Tienda.generar), una Sala de especímenes (o, en las pruebas, departamento_forzado)
+		# en la primera puerta normal y las demás, cerradas con su cartel de «CERRADO» (puerta.gd)
+		for h in libres:
+			if h == de_jefa:
+				tipo_de[h.letra] = "oficina"
+			elif not tipo_de.values().any(func(t): return t != "oficina"):
+				tipo_de[h.letra] = departamento_forzado if departamento_forzado != "" else "especimenes"
+			else:
+				cerradas.append(h)
+	else:
+		# en el centro comercial, cada puerta una tienda distinta; la primera tienda normal, la del superviviente si le
+		# toca esta planta (tienda_fija) o, si no, cualquiera (desde la M81 todas tienen su aseo de empleados)
+		# (la joyería no se sortea)
+		var tipos: Array = Tienda.de_edificio("centro").filter(func(t): return not Tienda.TIPOS[t].get("fuera", false))
+		tipos.shuffle()
+		var primera: String = fija.tienda if not fija.is_empty() else tipos[0]
+		# la tienda de la tele de las noticias (TELE_EN, M92), en todas las plantas: si no es la primera, la segunda puerta normal
+		var de_la_tele: String = TELE_EN.get(edificio, {}).get("tienda", "") if tiendas else ""
+		# (la joyería y la tienda de la tele no caben las dos en una planta con solo dos tiendas normales, la baja: ahí, la
+		# joyería. En la partida nunca le toca la baja; solo en la prueba --joyeria, que la pone ahí: prueba_comun.gd)
+		if tiendas and joyeria_planta == num and libres.size() < 4:
+			de_la_tele = ""
+		for h in libres.filter(func(h): return h != de_jefa) + [de_jefa]:
+			if tipo_de.is_empty():
+				tipo_de[h.letra] = primera
+			elif de_la_tele in tipos and h != de_jefa and not de_la_tele in tipo_de.values():
+				tipo_de[h.letra] = de_la_tele
+			elif tiendas and joyeria_planta == num and h != de_jefa and not "joyeria" in tipo_de.values():
+				tipo_de[h.letra] = "joyeria"   # la joyería de la partida: la segunda puerta normal de su planta
+			else:
+				tipo_de[h.letra] = tipos.filter(func(t): return t not in tipo_de.values())[0]
 
 	for h in huecos:
+		if h in cerradas:
+			# sin nada detrás: no se abre nunca, con la luz roja de su lector de tarjetas y el cartel de «CERRADO» (puerta.gd)
+			pasillo.salidas.append({"dir": h.dir, "en": h.en, "tipo": "puerta", "a": -1, "vuelta": -1, "cerrojo": "nunca",
+				"aviso": "Cerrado", "cerrada_sala": true})   # [traducir]
+			continue
 		var nombre := nombre_puerta(num, h.letra)
 		var tipo_tienda: String = tipo_de[h.letra] if tiendas and h in libres else ""
 		if tipo_tienda != "":
@@ -589,7 +605,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En
 	# las tiendas, la tele puede estar en la del superviviente (él, escondido al fondo; la tele, en la sala de venta o
-	# en el Office): la tele solo va en su tienda (TELE_EN), y así esa planta no se queda sin ella
+	# en su sala, TELE_EN): la tele solo va en su tienda, y así esa planta no se queda sin ella
 	var de_sos: int = planta.superviviente.sitio if rescate_planta == num and not planta.superviviente.is_empty() else -1
 	var de_tele := tele_de_la_planta(planta, normales.filter(func(i): return i != de_sos or tiendas), rng)
 
@@ -991,9 +1007,9 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 			tipos.append("vigilante")
 		if sitio.tienda == "joyeria":   # la joyería tiene más seguridad: más vigilantes
 			tipos += ["vigilante", "vigilante"]
-	# en los departamentos de Torre Velaria (parte 4 del plan), los suyos: el oficinista en todos desde el vestíbulo (como
-	# mucho OFICINISTAS por departamento) y el escolta de Velaria en Seguridad corporativa (ESCOLTAS_SEGURIDAD, seguros) y, de
-	# la planta 20 arriba, alguno suelto en los demás (como mucho uno)
+	# en las salas de Torre Velaria (parte 4 del plan), los suyos: el oficinista en todas (como mucho OFICINISTAS por sala) y,
+	# de la planta 20 arriba, algún escolta de Velaria suelto (como mucho uno). En Seguridad corporativa, ESCOLTAS_SEGURIDAD
+	# seguros (dormido desde el 9 dic: se quitó con los demás departamentos y aún no hay sala "seguridad")
 	var cupo := {}   # cuántos quedan por salir de cada tipo con tope
 	if sitio.get("tienda", "") != "" and Tienda.TIPOS[sitio.tienda].get("edificio", "") == "torre":
 		tipos.append("oficinista")
@@ -1114,16 +1130,17 @@ static func mostrador(pasillo: Dictionary) -> Dictionary:
 		"tornos": tornos}
 
 
-# Torre Velaria: la limpiadora de noche se ha encerrado en el aseo de Recursos Humanos, que en su planta es el cuarto de
-# la limpieza (supervivientes.gd: "cuarto"): sin váter ni lavabo, con el carro de limpieza y un cubo de basura
-# (Catalogo.SALAS, "limpieza-rrhh") y fregonas y cubos colgados de la pared (mapa.gd, colgados). Y el gas del
-# departamento, con tres válvulas en vez de una (Peligros.gas): hay que cerrarlas todas para sacarla (valvulas.gd)
+# Torre Velaria: la limpiadora de noche se ha encerrado en el aseo de su sala, que en su planta es el cuarto de la limpieza
+# (supervivientes.gd: "cuarto"): sin váter ni lavabo, con el carro de limpieza y un cubo de basura (Catalogo.SALAS,
+# "limpieza-limpiadora") y fregonas y cubos colgados de la pared (mapa.gd, colgados). Y el gas de la sala, con tres válvulas
+# en vez de una (Peligros.gas): hay que cerrarlas todas para sacarla (valvulas.gd). (9 dic, el dueño: dormido, como ella,
+# desde que se quitó Recursos Humanos, donde estaba, con los demás departamentos de la torre)
 static func cuarto_limpieza(sitio: Dictionary, sala: Dictionary, rng: RandomNumberGenerator) -> void:
 	sala.nombre = "Cuarto de la limpieza"   # [traducir]
 	sitio.cuarto_limpieza = sala.id
 	var lado: String = sitio.apt.entrada.lado
 	sitio.muebles = sitio.muebles.filter(func(m): return m.zona != sala.id) + Muebles.colocados(
-		Catalogo.SALAS["limpieza-rrhh"].colocados[lado], sala)
+		Catalogo.SALAS["limpieza-limpiadora"].colocados[lado], sala)
 	Muebles.repasar(sitio)
 	var otros: Array = sitio.peligros.filter(func(p): return p.tipo != "gas")
 	var gas := Peligros.gas(sitio, rng, true)

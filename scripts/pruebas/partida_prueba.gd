@@ -368,19 +368,15 @@
 #   --puerta-dependienta (con --edificio centro; --tipo X, otra tienda: ropa si no) la dependienta (112 px) delante de
 #                       cada puerta de frente de la tienda y dentro del hueco, con Johnny al lado: si cabe [prueba_sitios.gd]
 #   --torre             (con --edificio torre) Torre Velaria, de arriba abajo: sus plantas (40, 30, 20, 10 y el
-#                       sótano), sus departamentos y las puertas con la tarjeta de nivel 1 y sin ella, con fotos
-#                       (captura-torre-pasillo.png y captura-torre-sin-tarjeta.png)           [prueba_sitios.gd]
+#                       sótano), sus salas (el jefe, una Sala de especímenes y las demás puertas cerradas) y las puertas
+#                       con la tarjeta de nivel 1 y sin ella, con fotos (captura-torre-pasillo.png y
+#                       captura-torre-sin-tarjeta.png)                                       [prueba_sitios.gd]
 #   --especimenes       (con --edificio torre; --arriba, con la puerta arriba) la Sala de especímenes: la escena del científico de
 #                       Velaria y los ocho tanques de mutágeno, jugada entera con Johnny quieto, con fotos de cada momento [prueba_sitios.gd]
-#   --departamentos     (con --edificio torre; --tipo X, solo ese) los pasillos de la torre y sus departamentos, con la puerta abajo
-#                       y arriba, sin zombis: sus muebles y una foto de cada                 [prueba_sitios.gd]
-#   --viento            (con --edificio torre) el ventanal roto de Marketing: cuánto arrastra a Johnny, el borde y los
-#                       zombis que salen volando por la ventana, con fotos (tercer edificio, parte 3) [prueba_sitios.gd]
-#   --camaras           (con --edificio torre) las cámaras de Seguridad corporativa: la alarma, los refuerzos y una rota
-#                       de un tiro, con fotos                                                  [prueba_sitios.gd]
-#   --gas               (con --edificio torre) el gas de Recursos Humanos: duerme al zombi, no a Johnny, lo despierta
-#                       frenético y la válvula del archivo lo corta, con fotos                 [prueba_sitios.gd]
-#   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada departamento,
+#   --departamentos     (con --edificio torre; --tipo X, solo ese) los pasillos de la torre, con sus puertas cerradas (su
+#                       cartel, el del HUD y empujar una), y sus salas, con la puerta abajo y arriba, sin zombis: sus
+#                       muebles y una foto de cada                                           [prueba_sitios.gd]
+#   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada sala,
 #                       si tira tazas y grapadoras y si se aparta de Johnny, con fotos      [prueba_sitios.gd]
 #   --escolta           (con --edificio torre) el escolta de Velaria: cuántos salen, el chaleco (media bala de frente)
 #                       y el táser que deja tieso, con fotos                                 [prueba_sitios.gd]
@@ -401,13 +397,6 @@
 #   --sujeto            (con --edificio torre --jefe sujeto_1) el Sujeto 1, el jefe final de la torre (parte 6): el
 #                       fregonazo, los cubos de agua, rodar, partirse en dos, una mitad enfadada y la puerta del
 #                       helipuerto al caer las dos, con fotos                              [prueba_jefes.gd]
-#   --programador       (con --edificio torre) el informático joven, superviviente de la torre (parte 7): su sala de
-#                       servidores, la copia de 60 s (la barra, una cámara que salta, tumbarlo y levantarlo), el
-#                       precio de empleado, las cámaras ciegas, el código del jefe y su habitación, con fotos [prueba_sitios.gd]
-#   --limpiadora        (con --edificio torre) la limpiadora de noche, superviviente de la torre (parte 7): su cuarto
-#                       de la limpieza lleno de gas, los zombis dormidos, las tres válvulas (despiertan frenéticos),
-#                       la puerta que se abre, unirse, fregar charcos, la fregona ancha y su habitación, con fotos
-#                                                                                         [prueba_sitios.gd]
 #   --recepcionista     (con --edificio torre) la recepcionista, superviviente de la torre (parte 7): la persiana
 #                       bajada del mostrador del vestíbulo, subirla, abrir los tornos 60 s (la barra, los tornos que
 #                       frenan, tumbarla y levantarla), el aviso de la planta, el «¡Detrás!» y su habitación, con fotos
@@ -495,8 +484,8 @@
 #                       la de los supervivientes (con --edificio centro o torre, los de allí; 16 nov) [prueba_varias.gd]
 #   --tutoriales-alto   la ventana de cada tutorial, una a una: que la más alta quepa en la pantalla (con --lang, en
 #                       otro idioma)                                                    [prueba_varias.gd]
-#   --tutoriales-torre  (con --edificio torre) los dos tutoriales de la torre: «Torre Velaria» (el código) y
-#                       «Peligros de la torre», que sale solo al entrar en el primer departamento con peligro [prueba_varias.gd]
+#   --tutoriales-torre  (con --edificio torre) el tutorial «Torre Velaria» (el código). (El de «Peligros de la torre», dormido
+#                       desde el 9 dic con el viento, las cámaras y el gas de los departamentos) [prueba_varias.gd]
 #   --relato            los textos de la historia sobre negro: la introducción, los dos finales, cómo se pasan y se
 #                       saltan, el cartel del final y que quedan apuntados (mirarlos también con --lang ru y
 #                       --lang zh_CN, por si se sale alguna línea)                           [prueba_varias.gd]
@@ -1275,12 +1264,6 @@ func empezar_prueba() -> void:
 		set_process(false)   # sin la prueba larga
 		await supervivientes.escolta.probar()
 		get_tree().quit()
-	elif "--programador" in args:
-		set_process(false)   # sin la prueba larga
-		probar_programador()
-	elif "--limpiadora" in args:
-		set_process(false)   # sin la prueba larga
-		probar_limpiadora()
 	elif "--recepcionista" in args:
 		set_process(false)   # sin la prueba larga
 		probar_recepcionista()
@@ -1398,15 +1381,6 @@ func empezar_prueba() -> void:
 	elif "--torre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_torre()
-	elif "--viento" in args:
-		set_process(false)   # sin la prueba larga
-		probar_viento()
-	elif "--camaras" in args:
-		set_process(false)   # sin la prueba larga
-		probar_camaras()
-	elif "--gas" in args:
-		set_process(false)   # sin la prueba larga
-		probar_gas()
 	elif "--especimenes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_especimenes()

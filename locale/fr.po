@@ -2713,7 +2713,7 @@ msgstr "%d%s"
 msgid "Vestuario"
 msgstr "Vestiaire"
 
-#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
+#: scripts/mapa/planta.gd
 msgid "Despacho"
 msgstr "Bureau"
 
@@ -2737,7 +2737,11 @@ msgstr "3e étage"
 msgid "4ª planta"
 msgstr "4e étage"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/partida.gd
+msgid "Cerrado"
+msgstr "Fermé"
+
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Oficina destrozada"
 msgstr "Bureau saccagé"
 
@@ -2788,6 +2792,10 @@ msgstr "Laboratoire"
 #: scripts/mapa/planta.gd
 msgid "Mantenimiento"
 msgstr "Maintenance"
+
+#: scripts/mapa/puerta.gd
+msgid "CERRADO"
+msgstr "FERMÉ"
 
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
@@ -2874,54 +2882,6 @@ msgid "JOYAS"
 msgstr "BIJOUX"
 
 #: scripts/mapa/tienda.gd
-msgid "Atención al cliente"
-msgstr "Service client"
-
-#: scripts/mapa/tienda.gd
-msgid "CLIENTES"
-msgstr "CLIENTS"
-
-#: scripts/mapa/tienda.gd
-msgid "Informática"
-msgstr "Informatique"
-
-#: scripts/mapa/tienda.gd
-msgid "INFORMATICA"
-msgstr "INFORMATIQUE"
-
-#: scripts/mapa/tienda.gd
-msgid "Recursos Humanos"
-msgstr "Ressources humaines"
-
-#: scripts/mapa/tienda.gd
-msgid "RR.HH."
-msgstr "RH"
-
-#: scripts/mapa/tienda.gd
-msgid "Marketing"
-msgstr "Marketing"
-
-#: scripts/mapa/tienda.gd
-msgid "MARKETING"
-msgstr "MARKETING"
-
-#: scripts/mapa/tienda.gd
-msgid "Seguridad corporativa"
-msgstr "Sécurité"
-
-#: scripts/mapa/tienda.gd
-msgid "SEGURIDAD"
-msgstr "SÉCURITÉ"
-
-#: scripts/mapa/tienda.gd
-msgid "Dirección"
-msgstr "Direction"
-
-#: scripts/mapa/tienda.gd
-msgid "DIRECCION"
-msgstr "DIRECTION"
-
-#: scripts/mapa/tienda.gd
 msgid "Sala de especímenes"
 msgstr "Salle des spécimens"
 
@@ -2960,42 +2920,6 @@ msgstr "Arrière-boutique"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "Salle forte"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de impresoras"
-msgstr "Salle des imprimantes"
-
-#: scripts/mapa/tienda.gd
-msgid "Office"
-msgstr "Coin café"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de servidores"
-msgstr "Salle des serveurs"
-
-#: scripts/mapa/tienda.gd
-msgid "Archivo"
-msgstr "Archives"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de entrevistas"
-msgstr "Salle d'entretien"
-
-#: scripts/mapa/tienda.gd
-msgid "Estudio de grabación"
-msgstr "Studio d'enregistrement"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de cámaras"
-msgstr "Salle des caméras"
-
-#: scripts/mapa/tienda.gd
-msgid "Armero"
-msgstr "Armurerie"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de juntas"
-msgstr "Salle du conseil"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
@@ -3324,6 +3248,10 @@ msgstr "JE DOIS LE RÉPARER !!!"
 #: scripts/partida.gd
 msgid "¡¡¡ESTÁ BLOQUEADO!!!"
 msgstr "C'EST BLOQUÉ !!!"
+
+#: scripts/partida.gd
+msgid "¡¡¡ESTÁ CERRADO!!!"
+msgstr "C'EST FERMÉ !!!"
 
 #: scripts/partida.gd
 msgid "El informático joven se salta el teclado: la puerta se abre"

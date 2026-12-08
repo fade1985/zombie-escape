@@ -145,8 +145,9 @@ en una línea.
   Los de Torre Velaria: `zombi_oficinista.gd` (guarda las distancias y tira tazas y grapadoras, `bala_zombi.gd`) y
   `zombi_escolta.gd` (el chaleco para media bala de frente, con `Zombi.de_bala`, que pone `bala.gd`; el táser deja a Johnny
   tieso con el `"calambre"` de `estados.gd`, desde `dar_zarpazo`, que cualquier tipo puede cambiar). Salen en los
-  departamentos (`planta.gd`, `horda`: `OFICINISTAS` y `ESCOLTAS_SEGURIDAD`) y los escoltas, con la alarma de las cámaras.
-  Pruebas: `--captura --edificio torre --oficinista` y `--escolta`.
+  salas de la torre (`planta.gd`, `horda`: `OFICINISTAS`; los escoltas, desde la planta 30; los `ESCOLTAS_SEGURIDAD` fijos de
+  una sala `"seguridad"`, dormidos desde el 9 dic hasta que se rehaga Seguridad corporativa). Pruebas: `--captura --edificio
+  torre --oficinista` y `--escolta` (en la Sala de especímenes ya hecha, `ir_a_peleas`).
   `zombi_unas.gd`, el de las uñas (23 nov; su dibujo, en `docs/ZOMBIS_112.md`): copiado del oficinista, guarda las
   distancias y cada 2,5-3 s, si ve a Johnny y hay paso libre, se planta y dispara 3 uñas en abanico (12° entre una y
   otra; `bala_zombi.gd`, forma `"una"`, a la altura de su mano, `alto`). Sin zarpazo: acorralado, dispara a quemarropa.
@@ -392,11 +393,12 @@ en una línea.
   contra la pared. De un solo uso. Contra la burbuja del giro del bombero no le hacen nada. Dibujos `bidon-<fuego|acido>[-tumbado].png`,
   de `tools/bidones.py`: de GPT si está `assets/sources/bidon-…-gpt.webp`, si no, provisionales. Prueba:
   `--captura --jefe gloton --bidon` o `--jefe bombero --bidon`).
-  De los departamentos de Torre Velaria: `viento.gd` (el ventanal roto de Marketing y Dirección: arrastra a Johnny y tira a
-  los zombis por la ventana, que cuentan sin cuerpo ni botín: `partida.gd`, meta `"ventana"`), `camaras.gd` (Informática y
-  Seguridad: la alarma y los refuerzos, dos escoltas de Velaria; se rompen de un tiro desde `bala.gd`, `romper_en`), `gas.gd` y `valvula.gd`
-  (Recursos Humanos: duerme a los zombis y los despierta frenéticos, `zombi.gd` `gasear`; a Johnny no le hace nada).
-  Pruebas: `--captura --edificio torre --viento`, `--camaras` y `--gas`.
+  De los antiguos departamentos de Torre Velaria, **dormidos** desde el 9 dic (el dueño quitó los seis departamentos para
+  rehacer las salas una a una; el código sigue, pero ninguna sala los pone, y sus pruebas se quitaron): `viento.gd` (un
+  ventanal roto: arrastra a Johnny y tira a los zombis por la ventana, que cuentan sin cuerpo ni botín: `partida.gd`, meta
+  `"ventana"`), `camaras.gd` (la alarma y los refuerzos, dos escoltas de Velaria; se rompen de un tiro desde `bala.gd`,
+  `romper_en`), `gas.gd` y `valvula.gd` (duerme a los zombis y los despierta frenéticos, `zombi.gd` `gasear`; a Johnny no le
+  hace nada). Están a la espera de las salas nuevas: para volver a usarlos, `Peligros.de_tienda` con el tipo de la sala nueva.
   **Sala de especímenes** (6 dic, `peligros/especimenes.gd`; tipo `especimenes` de `Tienda.TIPOS`, sala diáfana de 50×30 con suelo/pared/techo de GPT, `tools/especimenes_gpt.py`): 8 tanques de mutágeno (muebles `tanque`/`tanque_roto`, `tools/tanques_especimenes.py`) con un engendro cada uno (`zombi_engendro.tscn`; 7 dic, el dueño: solo engendros) y el panel de mandos; el científico vivo (`cientifico_vivo.gd`, un Zombi por dentro como las élites, grupo "primero") grita «¡¡¡NUNCA NOS DETENDRÉIS!!!», revienta los tanques y se encoge; si le matan, cae con la animación `morir`. Detrás del panel, el tanque ancho (`tanque_ancho`) revienta a la vez y suelta al durmiente grande (`zombi_gigante.gd`). En la pared lucen, sin oscuridad (capas `-luz`, `tools/luces_especimenes.py`), las lucecitas verdes y rojas de los armarios de bases de datos (`armariodatos`) y las mirillas de mutágeno de las tuberías de los lados (`tubosala`) y la rayita morada de los conectores de las mangueras (`anclaje`); el panel de mandos (de frente y por detrás) tiene lucecitas que parpadean y una pantalla con una gráfica: su capa `-luz` trae 8 cuadros uno al lado del otro y `luz_mueble.gd` los turna (vale para cualquier mueble: si la capa mide varias veces el ancho del dibujo, `mueble.gd` le pone esos cuadros). Prueba: `--captura --edificio torre --especimenes` (y `--arriba`), y la sala vacía con `--departamentos --tipo especimenes`.
   Y `laboratorio.gd`, la planta 40 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
@@ -637,14 +639,15 @@ en una línea.
   ventana de los tercios sí sale con la guía, al perder el primero (M35; `--guiado --tercios`).
 - `supervivientes.gd` (el encerrado en su baño, la horda, los vecinos; la horda dura 1 minuto de cerradura con unos 150 zombis en grupos cada vez más seguidos y por tramos de 20 s, `HORDA` y `TIPOS`, M40) y `aliado.gd` (cada superviviente que te
   acompaña; sus hojas, en `HOJAS`; sus disparos despiertan a los zombis dormidos, como los de Johnny, M43, `--oido-aliados`; en la horda, delante de la puerta, trastea en la cerradura: echado hacia ella, a empujones, con chispitas que lucen a oscuras y un clic, `trastear`, M63). Los rescates propios: `escolta.gd` (farmacéutica), `averia.gd` (técnico),
-  `barricada.gd` (ferretero) y `copia.gd` (el informático joven de la torre, id `programador`: protegerle 60 s mientras
-  copia los archivos, con las cámaras saltando; su precio de empleado, `Supervivientes.precio`, y lo de acompañar:
-  `abre_codigo` y `informatico_cerca`, que ciega las cámaras; `--edificio torre --programador`) y `valvulas.gd` (la
-  limpiadora de noche, id `limpiadora`: encerrada en el aseo de Recursos Humanos, que en su planta es el cuarto de la
-  limpieza, `Planta.cuarto_limpieza`, con el gas dentro; hay que cerrar las tres válvulas del departamento, una por rejilla
+  `barricada.gd` (ferretero) y, **dormidos** desde el 9 dic (`"dormido"` en `Supervivientes.DATOS`: no salen hasta que se
+  rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `copia.gd` (el informático joven de la
+  torre, id `programador`: protegerle 60 s mientras copia los archivos, con las cámaras saltando; su precio de empleado,
+  `Supervivientes.precio`, y lo de acompañar: `abre_codigo` y `informatico_cerca`, que ciega las cámaras) y `valvulas.gd` (la
+  limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza, `Planta.cuarto_limpieza` con
+  `Catalogo.SALAS["limpieza-limpiadora"]`, con el gas dentro; hay que cerrar las tres válvulas, una por rejilla
   y para siempre (`Peligros.gas` con `tres`), con los zombis dormidos por el gas que despiertan frenéticos al cerrar una cerca
   o con un golpe, `Zombi.espabilar_gas`; ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
-  acompañando, friega los charcos de `Charco.FREGABLES` con su gesto, `Aliado.fregar`; `--edificio torre --limpiadora`) y
+  acompañando, friega los charcos de `Charco.FREGABLES` con su gesto, `Aliado.fregar`) y
   `tornos.gd` (la recepcionista, id `recepcionista`: siempre en el vestíbulo, la planta 1, detrás del mostrador con la
   persiana bajada, `Planta.mostrador`, `Planta.mostrador_fijo` y `Tornos.Persiana`; sube al llegar Johnny; al unirse, abre
   los tornos con su tarjeta 60 s mientras entran zombis por las puertas del vestíbulo, y los tornos los frenan a 0,45,
@@ -928,18 +931,21 @@ en una línea.
   cada puerta y dentro del hueco, con lo alto de cada uno); desde el 18 nov la tienda de ropa tiene **plano nuevo** (50 × 30: el aseo de
   7 × 12, el almacén de 17 × 12 y tres probadores de 6 × 8 en la pared de arriba; sin el pasillo del medio) y está
   **vacía** mientras el dueño la rehace (sin muebles: los `colocados` de `*-ropa`, vacíos; y sin restos de sangre y
-  pintadas, `"limpia"` en `Tienda.TIPOS` y `mapa.limpio`, como la galería; el botiquín del aseo sigue). Su plano de
-  antes, `"ropa-antigua"`, solo lo usan Recursos Humanos y Dirección de la torre (`"plano"` en su `"presta"`); la galería, igual
+  pintadas, `"limpia"` en `Tienda.TIPOS` y `mapa.limpio`, como la galería; el botiquín del aseo sigue); la galería, igual
   (`colocados` de `"galeria"`, se mira con `--galeria`; desde el 17 nov vacía mientras el dueño la rehace: sin muebles ni restos
   sueltos de sangre y pintadas, `mapa.galeria`; solo las puertas de las tiendas, sus escaparates y letreros, el ascensor, las
   salidas; tampoco apliques: se sortean y se quitan en `planta.gd`; ni el número de la planta junto al ascensor, `sin_cartel`; la luz la dan tres neones dibujados de GPT en los huecos de
   la pared de arriba, un casete, un radiocasete y un tocadiscos, que parpadean como los apliques: `neon_galeria.gd`, puestos
   por `mapa.poner_neones_galeria`, de `tools/neones_galeria.py`, encendidos y apagados; `--galeria` saca también
-  `captura-galeria-<planta>-luz.png`, con la penumbra). Los departamentos de Torre Velaria (el tercer edificio,
-  `docs/PLAN_TERCER_EDIFICIO.md`) también son tipos de `Tienda.TIPOS`, con `"edificio": "torre"`: toman el plano de una
-  tienda del centro (`"presta"`, `Tienda.plano_de`), pero con muebles propios (`colocados` de `<sala>-<tipo>`, puestos con
-  `py tools/muebles_torre.py` a partir de los de esa tienda), suelos y paredes propios (`Mapa.ESTILO_TIENDA`) y su rótulo
-  iluminado en vez del neón (`neon.gd`, `iluminado`). Su pasillo (6 dic), el mismo en todas las plantas, también la baja: el de
+  `captura-galeria-<planta>-luz.png`, con la penumbra). Las salas de Torre Velaria (el tercer edificio,
+  `docs/PLAN_TERCER_EDIFICIO.md`) también son tipos de `Tienda.TIPOS`, con `"edificio": "torre"`. Desde el 9 dic (el dueño)
+  solo queda la **Sala de especímenes**: los seis departamentos de antes (Atención al cliente, Informática, Recursos Humanos,
+  Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
+  para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del
+  jefe (tipo `"oficina"`, «Oficina destrozada», `"solo_jefe"`: no sale en el sorteo, `Tienda.de_edificio`), una Sala de
+  especímenes (o `Planta.departamento_forzado`) y las demás **cerradas**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
+  `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD
+  (`partida.departamento_cerca`) y «¡¡¡ESTÁ CERRADO!!!» al empujarla (`partida.cruzar`). Su pasillo (6 dic), el mismo en todas las plantas, también la baja: el de
   `Catalogo.SALAS["torre"]` (cuatro kentias y dos fuentes de agua), suelo y pared de GPT (`tools/pasillo_torre_gpt.py`),
   cristaleras de arriba abajo en la pared de arriba (`Planta.cristaleras_torre`, en `escaparates`), dos líneas de neón con
   sus luces y las alarmas rojas que se encienden y se apagan (`neon_torre.gd`, a los lados del ascensor y encima del lector de
@@ -1187,8 +1193,8 @@ en una línea.
   Johnny de la pared y entre ellos, pero no dejan rincones encerrados. Prueba: `--tiendas-fijas --tipo farmacia` y `--rodear-muebles --tipo farmacia`.
 - **El supermercado, rehecho por dentro** (25 y 26 nov, el dueño; terminado): con la misma distribución y tamaño que la farmacia (50 × 30):
   arriba, el aseo (7 × 12), el almacén (17 × 12) y la cámara frigorífica (20 × 12, en el sitio del taller, con su puerta en medio y su frío,
-  `Peligros.FRIO`); abajo, la sala de venta (46 × 13). El plano de antes queda como `supermercado-antiguo`, porque lo usa Atención al cliente
-  en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no cambian). El aseo y el almacén, como los de la farmacia: su suelo y pared
+  `Peligros.FRIO`); abajo, la sala de venta (46 × 13). (Su plano de antes, `supermercado-antiguo`, lo usó Atención al cliente en la torre
+  hasta el 9 dic: ya no está.) El aseo y el almacén, como los de la farmacia: su suelo y pared
   destrozados (`ESTILO_TIENDA`/`MEZCLA_TIENDA` "bano-supermercado" y "almacen-supermercado"), la sangre, sus puertas metálicas (también la de
   la cámara a la sala de venta) y sin toalla ni balda; el almacén, colocado como el de la ropa, con sus propios muebles (26 nov: ver abajo). El suelo y la pared de la sala
   de venta (de una foto del dueño: porcelánico gris claro y, en la pared, listones verticales de madera clara sobre un panel de porcelánico
@@ -1226,8 +1232,8 @@ en una línea.
 - **La electrónica, rehecha por dentro** (26 a 28 nov, el dueño; terminada): con la misma distribución y tamaño que el supermercado (50 × 30):
   arriba, el aseo (7 × 12), el almacén (17 × 12) y las taquillas (20 × 12, en el sitio del taller, con su puerta en medio); abajo, la sala de
   venta (46 × 13), con el charco con corriente (`~` en el plano, `Peligros.agua`) a la izquierda, del mismo tamaño que antes (31 casillas).
-  El cuadro eléctrico sigue saliendo en la pared de arriba del almacén o de las taquillas. El plano de antes queda como `electronica-antigua`,
-  porque lo usa Informática en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no cambian). El aseo y el almacén, como los del súper:
+  El cuadro eléctrico sigue saliendo en la pared de arriba del almacén o de las taquillas. (Su plano de antes, `electronica-antigua`, lo usó
+  Informática en la torre hasta el 9 dic: ya no está.) El aseo y el almacén, como los del súper:
   su suelo y pared destrozados (`ESTILO_TIENDA`/`MEZCLA_TIENDA` "bano-electronica" y "almacen-electronica"), la sangre, sus puertas metálicas
   (también la de las taquillas a la sala de venta) y sin toalla ni balda; el almacén, colocado como el de la ropa, con sus propios
   muebles (28 nov, el dueño; de GPT, con los de la ferretería y la ropa de referencia; `tools/muebles_electronica_gpt.py`, con el doble de
@@ -1361,16 +1367,15 @@ en una línea.
   alto (`mapa.puerta_de_lado`, en `cara_de_caja`; antes faltaba ese trozo de tabique). En el comedor, junto a la entrada al pasillo, el cartel de los baños (WC, de GPT:
   `restaurante-cartel-wc-gpt.webp`, a `mueble-comedorcartelwc.png`, 40 × 40; colgado en `PANELES_TIENDA`, solo en la normal: en la
   inversa el pasillo es tan ancho como su puerta y no queda pared al lado).
-  Para hacer sitio al pasillo, la cámara, 3 casillas más estrecha (las cuatro estanterías, de dos en dos con el aparato del frío en medio). El plano de
-  antes queda como `restaurante-antiguo`, porque lo usa Seguridad corporativa en la torre (`Tienda.TIPOS` "presta" "plano"; sus muebles no
-  cambian). El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
+  Para hacer sitio al pasillo, la cámara, 3 casillas más estrecha (las cuatro estanterías, de dos en dos con el aparato del frío en medio). (Su plano de
+  antes, `restaurante-antiguo`, lo usó Seguridad corporativa en la torre hasta el 9 dic: ya no está.) El aseo, como el de las demás (suelo, pared, sangre, puerta metálica, sin toalla ni balda: `ESTILO_TIENDA`/`MEZCLA_TIENDA`
   "bano-restaurante"), y la cámara, **igual que la del súper** (lo eligió el dueño): su suelo y pared (`camara-supermercado-d1..3`), sus
   muebles (`Catalogo.SALAS` "camara-restaurante") y el aparato del frío (`PANELES_TIENDA`). La puerta de la cocina al
   comedor, de madera, la de siempre (28 nov, el dueño; antes, metálica: `mapa.poner_hojas`); a la cámara (28 nov, el dueño) ya no se entra desde el comedor sino desde la cocina, por una
   puerta metálica en el tabique entre las dos (en las filas 5 y 6 de dentro,
   centrada en lo que se ve de la cocina; el fogón que había en esa pared, quitado; en la inversa, las estanterías de la cámara, como en
   la normal, y la burra y el palé, más abajo). La cocina y el comedor, con sus muebles de GPT (abajo). (29 nov, el dueño: terminado) ya no va `"despejadas"`: restos, sangre y suciedad por el suelo y cosas en las paredes. Prueba:
-  `--tiendas-fijas --tipo restaurante` (y `--edificio torre --departamentos --tipo seguridad`, que sale igual).
+  `--tiendas-fijas --tipo restaurante`.
   El suelo y la pared del comedor (de una foto del dueño de una terraza: tarima de madera marrón oscura rojiza y pared de yeso melocotón
   con rodapié blanco), destrozados, tres de cada, de GPT: `py tools/suelos_restaurante_gpt.py` (`assets/sources/suelos/comedor-restaurante-suelo-destrozado<N>-gpt.webp`
   y `-pared-destrozada<N>-`, a `suelo-`/`pared-comedor-restaurante-d<N>.png`). El suelo, como la tarima de la ropa (`ropa_gpt.py`: 16 filas de

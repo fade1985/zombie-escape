@@ -75,44 +75,25 @@ const TIPOS := {
 		# (30 nov, el dueño) y la cámara acorazada, igual. (1 dic, el dueño: terminada) ya no va "despejadas": restos, sangre y
 		# suciedad por el suelo y cosas en las paredes, y la trastienda, destrozada como el almacén de las demás
 		"destrozada": ["bano", "trastienda", "tienda", "acorazada"]},
-	# Los departamentos de Torre Velaria (el tercer edificio: docs/PLAN_TERCER_EDIFICIO.md). Son tiendas para el código
-	# (un local con su sala grande delante y sus habitaciones al fondo), pero de la torre ("edificio"); el "neon" es su
-	# rótulo iluminado. "desde": la planta desde la que sale (Dirección, solo de la planta 20 arriba). "presta": el plano de la
-	# tienda del centro que usan (y qué habitación de ella hace de cada una suya); los muebles, suelos y paredes son propios
-	# (Catalogo.SALAS "<sala>-<tipo>", Mapa.ESTILO_TIENDA)
-	"atencion": {"nombre": "Atención al cliente", "neon": "CLIENTES", "salas": ["impresoras", "office", "bano"],   # [traducir]
-		"color": Color("#dff1ff"), "edificio": "torre",
-		"presta": {"tipo": "supermercado", "plano": "supermercado-antiguo", "usos": {"impresoras": "camara", "office": "almacen"}}},
-	"informatica": {"nombre": "Informática", "neon": "INFORMATICA", "salas": ["servidores", "almacen", "bano"],   # [traducir]
-		"color": Color("#9fd8ff"), "edificio": "torre",
-		"presta": {"tipo": "electronica", "plano": "electronica-antigua", "usos": {"servidores": "taquillas"}}},
-	"rrhh": {"nombre": "Recursos Humanos", "neon": "RR.HH.", "salas": ["archivo", "entrevistas", "bano"],   # [traducir]
-		"color": Color("#ffe9c9"), "edificio": "torre",
-		"presta": {"tipo": "ropa", "plano": "ropa-antigua", "usos": {"archivo": "almacen", "entrevistas": "probadores"}}},
-	"marketing": {"nombre": "Marketing", "neon": "MARKETING", "salas": ["almacen", "estudio", "bano"],   # [traducir]
-		"color": Color("#ffc6ef"), "edificio": "torre",
-		"presta": {"tipo": "ferreteria", "plano": "ferreteria-antigua", "usos": {"estudio": "taller"}}},
-	"seguridad": {"nombre": "Seguridad corporativa", "neon": "SEGURIDAD", "salas": ["camaras", "armero", "bano"],   # [traducir]
-		"color": Color("#c9ffd8"), "edificio": "torre",
-		"presta": {"tipo": "restaurante", "plano": "restaurante-antiguo", "usos": {"camaras": "cocina", "armero": "camara"}}},
-	"direccion": {"nombre": "Dirección", "neon": "DIRECCION", "salas": ["despacho", "juntas", "bano"],   # [traducir]
-		"color": Color("#fff3b0"), "edificio": "torre", "desde": 3,
-		"presta": {"tipo": "ropa", "plano": "ropa-antigua", "usos": {"despacho": "almacen", "juntas": "probadores"}}},
+	# Torre Velaria (el tercer edificio: docs/PLAN_TERCER_EDIFICIO.md): sus salas son tiendas para el código, pero de la torre
+	# ("edificio"); el "neon" es su rótulo iluminado. (9 dic, el dueño) sus seis departamentos de oficina (Atención al cliente,
+	# Informática, Recursos Humanos, Marketing, Seguridad corporativa y Dirección), que tomaban prestado el plano de una tienda
+	# del centro, se quitaron para rehacerlos uno a uno como la Sala de especímenes (están en git)
 	# (6 dic, el dueño) la Sala de especímenes: la del científico de Velaria y los tanques de mutágeno. Del tamaño de las tiendas
 	# del centro, pero diáfana (solo la sala grande, sin habitaciones: su plano, PLANOS "especimenes"), limpia, con su suelo y
 	# pared de GPT (tools/especimenes_gpt.py) y los neones del pasillo en la pared de arriba (mapa.gd, poner_neon_torre).
-	# Sale en el sorteo de los departamentos como uno más; se mira sola con --departamentos --tipo especimenes
+	# (9 dic, el dueño) sale una en cada planta (Planta.generar); se mira sola con --departamentos --tipo especimenes
 	"especimenes": {"nombre": "Sala de especímenes", "neon": "ESPECIMENES", "salas": [],   # [traducir]
 		"color": Color("#c9fff4"), "edificio": "torre", "limpia": true},
+	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
+	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
+	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
+		"color": Color("#dff1ff"), "edificio": "torre", "solo_jefe": true},
 }
 # [traducir]
 const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "taller": "Taller", "taquillas": "Taquillas",
 	"cocina": "Cocina", "probadores": "Probadores", "rebotica": "Rebotica", "bano": "Aseo de empleados",
-	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo",
-	# las de los departamentos de Torre Velaria
-	"impresoras": "Sala de impresoras", "office": "Office", "servidores": "Sala de servidores", "archivo": "Archivo",
-	"entrevistas": "Sala de entrevistas", "estudio": "Estudio de grabación", "camaras": "Sala de cámaras",
-	"armero": "Armero", "despacho": "Despacho", "juntas": "Sala de juntas"}
+	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -131,10 +112,6 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "almacen"}, "B": {"uso": "bano"},
 	"T": {"uso": "taller"}, "Q": {"uso": "taquillas"}, "O": {"uso": "cocina"}, "P": {"uso": "probadores"},
 	"R": {"uso": "rebotica"}, "Z": {"uso": "trastienda"}, "X": {"uso": "acorazada"},
-	# las de los departamentos de Torre Velaria
-	"I": {"uso": "impresoras"}, "F": {"uso": "office"}, "S": {"uso": "servidores"}, "H": {"uso": "archivo"},
-	"N": {"uso": "entrevistas"}, "U": {"uso": "estudio"}, "C": {"uso": "camaras"}, "Y": {"uso": "armero"},
-	"D": {"uso": "despacho"}, "J": {"uso": "juntas"},
 	# (28 nov) el pasillo de los aseos de los clientes del restaurante ("pasaje": "pasillo" es el de las viviendas, con su propio suelo)
 	"L": {"uso": "pasaje"}}
 const PLANOS := {
@@ -206,40 +183,6 @@ const PLANOS := {
 		"########################EE########################",
 		"########################EE########################",
 	],
-	# el supermercado de antes (M77, hasta el 25 nov): la cámara a la izquierda y el almacén a la derecha, con el aseo en su
-	# rincón; entre los dos, un trozo de sala de venta que llega hasta el fondo. Ahora solo lo usa Atención al cliente (TIPOS "presta")
-	"supermercado-antiguo": [
-		"############################################",
-		"############################################",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA BBBBBBB##",   # no-tr (el plano, no es un texto)
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA BBBBBBB##",   # no-tr
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"##KKKKKKKKKKKK#VVVVVVVV#AAAAAAAAAA#BBBBBBB##",
-		"#######  ######VVVVVVVV#AAAAAAAAAA##########",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVV#AAAAAAAAAAAAAAAAAA##",
-		"##VVVVVVVVVVVVVVVVVVVVV#AAAAAAAAAAAAAAAAAA##",
-		"##VVVVVVVVVVVVVVVVVVVVV#####  ##############",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"#####################EE#####################",
-		"#####################EE#####################",
-	],
 	# la ferretería: arriba, de izquierda a derecha, el aseo de empleados, el almacén (el aseo se abre a él) y el taller, pared con
 	# pared; abajo, la sala de venta. Desde el 20 nov (el dueño), el aseo y el almacén, como los de la tienda de ropa: las
 	# habitaciones de arriba, de 12 de alto; el aseo, 7 × 12, y el almacén, 17 × 12, con sus puertas en los mismos sitios; sin el
@@ -277,39 +220,6 @@ const PLANOS := {
 		"########################EE########################",
 		"########################EE########################",
 	],
-	# la ferretería de antes (M77, hasta el 20 nov): ahora solo la usa Marketing (TIPOS "presta")
-	"ferreteria-antigua": [
-		"########################################",
-		"########################################",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",   # no-tr
-		"##BBBBBBB AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",   # no-tr
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##BBBBBBB#AAAAAAAAA#VVVVV#TTTTTTTTTTTT##",
-		"##############  ####VVVVV#####  ########",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"###################EE###################",
-		"###################EE###################",
-	],
 	# la electrónica (26 nov, el dueño: rehecha como el supermercado, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y las taquillas (20 × 12, con su puerta en medio, en el sitio del taller);
 	# abajo, la sala de venta (46 × 13). (27 nov, el dueño) inundada: su agua con corriente, el laberinto de LABERINTOS
@@ -344,41 +254,6 @@ const PLANOS := {
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"########################EE########################",
 		"########################EE########################",
-	],
-	# la electrónica de antes (M77, hasta el 26 nov): a la izquierda, las taquillas; a la derecha, el almacén y el aseo de empleados;
-	# entre los dos, un trozo de sala de venta hasta el fondo, con el charco con corriente (~) delante de las taquillas. Ahora solo la usa
-	# Informática (TIPOS "presta", que no lleva el charco)
-	"electronica-antigua": [
-		"########################################",
-		"########################################",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA BBBBBBB##",   # no-tr
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA BBBBBBB##",   # no-tr
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"##QQQQQQQQQQ#VVVVVVV#AAAAAAAAA#BBBBBBB##",
-		"######  #####VVVVVVV####  ##############",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVV~~~~VVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVV~~~~~~VVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVV~~~~~~~~VVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVV~~~~~~~~VVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVV~~~~~VVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"###################EE###################",
-		"###################EE###################",
 	],
 	# el restaurante (28 nov, el dueño: rehecho como el supermercado, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), la cocina (17 × 12, en el sitio del almacén; el aseo se abre a ella; el fuego empieza delante de sus fogones y freidoras)
@@ -419,40 +294,6 @@ const PLANOS := {
 		"########################EE########################",
 		"########################EE########################",
 	],
-	# el restaurante de antes (M77, hasta el 28 nov): a la izquierda, el aseo de empleados y la cocina (el aseo se abre a ella); a la
-	# derecha, la cámara; entre las dos, un trozo de comedor hasta el fondo. Ahora solo lo usa Seguridad corporativa (TIPOS "presta")
-	"restaurante-antiguo": [
-		"############################################",
-		"############################################",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",   # no-tr
-		"##BBBBBBB OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",   # no-tr
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"##BBBBBBB#OOOOOOOOOOOO#VVVVVVVV#KKKKKKKKKK##",
-		"###############  ######VVVVVVVV#####  ######",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"#####################EE#####################",
-		"#####################EE#####################",
-	],
 	# la tienda de ropa: a la izquierda, el aseo de empleados y el almacén (el aseo se abre a él); a la derecha, los
 	# probadores; entre los dos, un trozo de tienda hasta el fondo, con el escaparate de maniquíes
 	# la tienda de ropa (18 nov, el dueño: la primera que se rehace por dentro): 50 × 30, con la pared alta (TIPOS "sube").
@@ -489,39 +330,6 @@ const PLANOS := {
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"########################EE########################",
 		"########################EE########################",
-	],
-	# la tienda de ropa de antes (M77, hasta el 18 nov): ahora solo la usan Recursos Humanos y Dirección (TIPOS "presta")
-	"ropa-antigua": [
-		"########################################",
-		"########################################",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",   # no-tr
-		"##BBBBBBB AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",   # no-tr
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"##BBBBBBB#AAAAAAAAA#VVVVVVV#PPPPPPPPPP##",
-		"#############  #####VVVVVVV#####  ######",   # no-tr
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"###################EE###################",
-		"###################EE###################",
 	],
 	# la farmacia: arriba, de izquierda a derecha, el aseo de empleados, el almacén (el aseo se abre a él) y la rebotica (con la
 	# farmacéutica escondida, detrás de su puerta a la sala de venta); abajo, la sala de venta. Desde el 24 nov (el dueño), con la
@@ -644,35 +452,15 @@ const LABERINTOS := {
 	},
 }
 
-# Los tipos de local de ese edificio ("centro": las tiendas; "torre": los departamentos), sin la joyería (no se sortea)
+# Los tipos de local de ese edificio ("centro": las tiendas; "torre": sus salas), sin la joyería (no se sortea) ni la
+# sala del jefe de la torre ("solo_jefe")
 static func de_edificio(edificio: String) -> Array:
-	return TIPOS.keys().filter(func(t): return t != "joyeria" and TIPOS[t].get("edificio", "centro") == edificio)
+	return TIPOS.keys().filter(func(t): return t != "joyeria" and not TIPOS[t].get("solo_jefe", false) and TIPOS[t].get("edificio", "centro") == edificio)
 
 
-# El plano de un local: el suyo o, en un departamento de la torre que aún no lo tiene, el de la tienda que le presta el
-# suyo ("plano", si no es el de ahora de esa tienda: Recursos Humanos y Dirección siguen con el de antes de la ropa), con
-# las letras de sus habitaciones cambiadas por las de las suyas
+# El plano de un local (PLANOS)
 static func plano_de(tipo: String) -> Array:
-	if PLANOS.has(tipo):
-		return PLANOS[tipo]
-	var presta: Dictionary = TIPOS[tipo].presta
-	var cambio := {}   # letra de la tienda -> letra del departamento
-	for uso in presta.usos:
-		cambio[letra_de(presta.usos[uso])] = letra_de(uso)
-	var plano := []
-	for fila in PLANOS[presta.get("plano", presta.tipo)]:
-		var nueva := ""
-		for c in fila:
-			nueva += cambio.get(c, "V" if c == "~" else c)   # (sin el charco con corriente de la electrónica)
-		plano.append(nueva)
-	return plano
-
-
-static func letra_de(uso: String) -> String:
-	for l in LETRAS:
-		if LETRAS[l].uso == uso:
-			return l
-	return ""
+	return PLANOS[tipo]
 
 
 # El nombre de una tienda ("supermercado"...), ya traducido: para enseñarlo

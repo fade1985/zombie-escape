@@ -80,6 +80,11 @@ const MARCO_ACERO := Color("1d1b2c")
 # El lector de tarjetas de las puertas del pasillo de la torre (lector)
 const LECTOR_ROJO := preload("res://assets/sprites/lector-tarjeta-rojo.png")
 const LECTOR_VERDE := preload("res://assets/sprites/lector-tarjeta-verde.png")
+# El cartel con el símbolo de la sala, colgado en su puerta del pasillo de Torre Velaria en vez del nombre (9 dic, el dueño;
+# de GPT: tools/muebles_gpt.py, "cartel_<símbolo>"), por el tipo de sala de la puerta ("neon"): el de biopeligro, la Sala de
+# especímenes, y el del matraz, el laboratorio. Como el de «CERRADO», en medio de la puerta
+const CARTELES_SALA := {"especimenes": preload("res://assets/sprites/cartel-biopeligro.png"),
+	"laboratorio": preload("res://assets/sprites/cartel-matraz.png")}
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
 # Las placas del pasillo, como en un edificio de verdad: la letra de cada piso junto a su puerta, de latón y rota, torcida en
 # su sitio en la pared de arriba y arrancada y tirada en el suelo en la de abajo (tools/placas_rotas.py: A, B, C y D, una al lado de
@@ -326,6 +331,10 @@ func _draw() -> void:
 				# el lector de tarjetas (de GPT, muebles_gpt.py lector_rojo/verde; 6 dic, el dueño), a la derecha del marco y a la
 				# altura de la mano: con la luz roja si está cerrada (la del jefe, hasta tener el código) y verde si se puede pasar
 				draw_texture_rect(LECTOR_VERDE if abierta else LECTOR_ROJO, Rect2(38, -54, 16, 32), false)
+			if salida.get("neon", "") in CARTELES_SALA:   # (el símbolo de la sala, en medio de la puerta)
+				cartel_sala(Vector2(0, -64))
+			if salida.get("cerrada_sala", false):
+				cartel_cerrado(Vector2(0, -64))
 		"abajo":
 			# Vista desde arriba: el hueco en el muro de abajo, con el marco y la hoja
 			# (y la entrada de la electrónica normal vista desde dentro: una puerta metálica de una hoja con su pomo; 28 nov, el dueño)
@@ -342,6 +351,10 @@ func _draw() -> void:
 			else:
 				var modelo := 2 if centro else (1 if limpia else 0)
 				draw_texture_rect_region(ABAJO, Rect2(-36, 0, 72, 64), Rect2(Vector2(modelo * ABAJO_DIBUJO.x, 0), ABAJO_DIBUJO))
+			if salida.get("neon", "") in CARTELES_SALA:
+				cartel_sala(Vector2(0, 32))
+			if salida.get("cerrada_sala", false):
+				cartel_cerrado(Vector2(0, 32))
 			if salida.get("placa", "") == "llave":
 				# la de acero, encima del muro, a la derecha del hueco (las de latón tiradas en el suelo de los pisos C y D, PLACA_SUELO,
 				# ya no salen: esos pisos se quedan sin placa)
@@ -433,9 +446,25 @@ func cartel_mantenimiento(en: Vector2) -> void:
 	draw_texture_rect(PLACA_MANTENIMIENTO, r, false)
 
 
-# La placa azul esmaltada (la de MANTENIMIENTO) con "texto", del largo que pida: "en", el medio de su lado izquierdo.
-# "alto", lo alto de la placa (las puntas, con sus tornillos, y el margen, a su escala; la letra, siempre a 16)
-func cartel_azul(texto: String, en: Vector2, alto := MANT_ALTO) -> void:
+# El cartel con el símbolo de la sala (CARTELES_SALA), con su sombra, como los demás: "en", su centro
+func cartel_sala(en: Vector2) -> void:
+	var dibujo: Texture2D = CARTELES_SALA[salida.neon]
+	var tam := dibujo.get_size() * 2.0
+	var r := Rect2(en - tam / 2.0, tam)
+	draw_rect(Rect2(r.position + Vector2(2, 2), r.size), Color(0, 0, 0, 0.25))
+	draw_texture_rect(dibujo, r, false)
+
+
+# El cartel de «CERRADO» de las puertas de la torre que no se abren (9 dic, el dueño: Planta.generar, "cerrada_sala"), colgado
+# en la puerta: la placa azul de MANTENIMIENTO, un poco más baja, con la palabra ya traducida. "en", su centro
+func cartel_cerrado(en: Vector2) -> void:
+	cartel_azul(Idioma.t("CERRADO"), en, 24.0, true)
+
+
+# La placa azul esmaltada (la de MANTENIMIENTO) con "texto", del largo que pida: "en", el medio de su lado izquierdo (con
+# "centrado", su centro). "alto", lo alto de la placa (las puntas, con sus tornillos, y el margen, a su escala; la letra,
+# siempre a 16)
+func cartel_azul(texto: String, en: Vector2, alto := MANT_ALTO, centrado := false) -> void:
 	var escala := alto / MANT_ALTO
 	var margen := roundf(MANT_MARGEN * escala / 2.0) * 2.0
 	var letra := 16
@@ -445,6 +474,8 @@ func cartel_azul(texto: String, en: Vector2, alto := MANT_ALTO) -> void:
 		mant_fuente.spacing_glyph = -1
 	var letras := ceilf(mant_fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, letra).x / 2.0) * 2.0
 	var r := Rect2(en.x, en.y - alto / 2.0, letras + margen * 2.0, alto)
+	if centrado:
+		r.position.x = roundf((en.x - r.size.x / 2.0) / 2.0) * 2.0
 	draw_rect(Rect2(r.position + Vector2(2, 2), r.size), Color(0, 0, 0, 0.25))   # su sombra en la pared, como el de TRASTEROS
 	var tam := CARTEL_MANT_LISO.get_size()
 	var punta := roundf(MANT_PUNTA * 2.0 * escala / 2.0) * 2.0

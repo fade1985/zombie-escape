@@ -728,7 +728,7 @@ func foto_caras(skin: String) -> void:
 #   - la cara de cada una en las 8 direcciones y con las otras armas (captura-skins-caras-<id>.png)
 #   - la directora («Despido»): un zombi dormido muere del primer golpe, también uno dormido por el gas
 #     (captura-skins-torre-despido.png); sin la skin, o despierto, no
-#   - el informático: la linterna llega un 50 % más lejos (las cámaras que no le ven, en --camaras)
+#   - el informático: la linterna llega un 50 % más lejos (las cámaras que no le ven: dormidas desde el 9 dic)
 #   - el presentador: una caja de munición da un 30 % más, de verdad
 #   - el becario («Copia de seguridad»): al caer se levanta con 25 de vida, una sola vez
 #     (captura-skins-torre-copia.png); sin la skin, no

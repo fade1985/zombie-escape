@@ -55,12 +55,12 @@ const PIEZA_PARA := {
 # Los muebles que se abren como el armarito del baño (mueble.gd, partida.abrir_mueble). En los Apartamentos, el armario,
 # la mesilla, el escritorio y la librería; en el centro comercial (16 nov, al dejar los jefes de soltarlos), la caja
 # registradora, el perchero de ropa, el mueble de las teles, las taquillas y el mostrador de la farmacia; en la torre,
-# el archivador, la mesa del despacho, la librería, el armero y el armario de los servidores. Más o menos los mismos por
+# el archivador, la mesa del despacho, la librería y el armario de los servidores. Más o menos los mismos por
 # planta en los tres (unos 15-16 de media). Cada uno se abre una vez y, PIEZA_MUEBLE de las veces, suelta un material
 # (cada familia, un 25 %); si no, está vacío
 const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	"checkout", "clothesrack", "tvshelf", "lockers", "pharmacycounter",
-	"filecabinet", "execdesk", "bookcase", "armory", "serverrack",
+	"filecabinet", "execdesk", "bookcase", "serverrack",
 	# (19 nov, el dueño) la tienda de ropa: todos los de la sala de venta menos los maniquíes, la taquilla del aseo y las estanterías y cajas del almacén
 	"ropamodulo", "ropabarra", "ropazapatos", "ropavitrina", "ropaoval", "ropaperchero1", "ropaperchero2", "roparuedas",
 	"ropamesa", "ropatarimas", "ropamostrador",

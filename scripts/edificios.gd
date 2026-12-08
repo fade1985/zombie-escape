@@ -127,7 +127,7 @@ static func abierto(s: Dictionary, id: String) -> bool:
 
 # Lo que pide un edificio para abrirse, todo del edificio de antes ("abre"): completarlo, conseguir todas las páginas de
 # su dosier y ver todos sus vídeos (las noticias de la tele de cada planta, VIDEOS.EXE: en los salones de los
-# Apartamentos, en Electrónica del centro comercial y en el Office de Atención al cliente de la torre, Planta.TELE_EN).
+# Apartamentos y en Electrónica del centro comercial; en la torre, de momento ninguna: Planta.TELE_EN).
 # Salen en su tarjeta de «Elige edificio», uno por renglón. Cada uno: {"texto" (ya traducido), "hecho", "cuenta" ("3/5";
 # "" en el de completarlo)}
 static func requisitos(s: Dictionary, id: String) -> Array:

@@ -2717,7 +2717,7 @@ msgstr "%d%s"
 msgid "Vestuario"
 msgstr "Раздевалка"
 
-#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
+#: scripts/mapa/planta.gd
 msgid "Despacho"
 msgstr "Кабинет"
 
@@ -2741,7 +2741,11 @@ msgstr "Этаж 4"
 msgid "4ª planta"
 msgstr "Этаж 5"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/partida.gd
+msgid "Cerrado"
+msgstr "Закрыто"
+
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Oficina destrozada"
 msgstr "Разгромленный офис"
 
@@ -2792,6 +2796,10 @@ msgstr "Лаборатория"
 #: scripts/mapa/planta.gd
 msgid "Mantenimiento"
 msgstr "Дворницкая"
+
+#: scripts/mapa/puerta.gd
+msgid "CERRADO"
+msgstr "ЗАКРЫТО"
 
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
@@ -2878,54 +2886,6 @@ msgid "JOYAS"
 msgstr "ЗОЛОТО"
 
 #: scripts/mapa/tienda.gd
-msgid "Atención al cliente"
-msgstr "Служба поддержки"
-
-#: scripts/mapa/tienda.gd
-msgid "CLIENTES"
-msgstr "ПОДДЕРЖКА"
-
-#: scripts/mapa/tienda.gd
-msgid "Informática"
-msgstr "ИТ-отдел"
-
-#: scripts/mapa/tienda.gd
-msgid "INFORMATICA"
-msgstr "ИТ"
-
-#: scripts/mapa/tienda.gd
-msgid "Recursos Humanos"
-msgstr "Отдел кадров"
-
-#: scripts/mapa/tienda.gd
-msgid "RR.HH."
-msgstr "КАДРЫ"
-
-#: scripts/mapa/tienda.gd
-msgid "Marketing"
-msgstr "Маркетинг"
-
-#: scripts/mapa/tienda.gd
-msgid "MARKETING"
-msgstr "МАРКЕТИНГ"
-
-#: scripts/mapa/tienda.gd
-msgid "Seguridad corporativa"
-msgstr "Служба безопасности"
-
-#: scripts/mapa/tienda.gd
-msgid "SEGURIDAD"
-msgstr "ОХРАНА"
-
-#: scripts/mapa/tienda.gd
-msgid "Dirección"
-msgstr "Дирекция"
-
-#: scripts/mapa/tienda.gd
-msgid "DIRECCION"
-msgstr "ДИРЕКЦИЯ"
-
-#: scripts/mapa/tienda.gd
 msgid "Sala de especímenes"
 msgstr "Зал образцов"
 
@@ -2964,42 +2924,6 @@ msgstr "Кладовая"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "Хранилище"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de impresoras"
-msgstr "Принтерная"
-
-#: scripts/mapa/tienda.gd
-msgid "Office"
-msgstr "Кухня"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de servidores"
-msgstr "Серверная"
-
-#: scripts/mapa/tienda.gd
-msgid "Archivo"
-msgstr "Архив"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de entrevistas"
-msgstr "Переговорная"
-
-#: scripts/mapa/tienda.gd
-msgid "Estudio de grabación"
-msgstr "Студия звукозаписи"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de cámaras"
-msgstr "Комната видеонаблюдения"
-
-#: scripts/mapa/tienda.gd
-msgid "Armero"
-msgstr "Оружейная"
-
-#: scripts/mapa/tienda.gd
-msgid "Sala de juntas"
-msgstr "Зал совещаний"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
@@ -3328,6 +3252,10 @@ msgstr "НАДО ЕГО ПОЧИНИТЬ!!!"
 #: scripts/partida.gd
 msgid "¡¡¡ESTÁ BLOQUEADO!!!"
 msgstr "ЗАПЕРТО!!!"
+
+#: scripts/partida.gd
+msgid "¡¡¡ESTÁ CERRADO!!!"
+msgstr "ЗАКРЫТО!!!"
 
 #: scripts/partida.gd
 msgid "El informático joven se salta el teclado: la puerta se abre"

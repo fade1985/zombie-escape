@@ -1229,9 +1229,7 @@ func probar_relato() -> void:
 # pausa (con su botón: captura-tutorial-pausa.png), con los vistos y los «???» (captura-tutorial-lista.png). El del
 # baúl sale antes de abrirlo y, al cerrarlo, se abre el baúl; con la casilla de Ayudas apagada no sale ninguno. Y el
 # texto de una ficha con teclado y en el móvil
-# Con "--captura --edificio torre --tutoriales-torre": la ficha «Torre Velaria» (captura-tutorial-torre.png) y, al
-# entrar en el primer departamento con peligro (viento, cámaras o gas), la de «Peligros de la torre», que sale sola
-# (captura-tutorial-peligros_torre.png). Luego se cierra
+# Con "--captura --edificio torre --tutoriales-torre": la ficha «Torre Velaria» (captura-tutorial-torre.png). Luego se cierra
 func probar_tutoriales_torre() -> void:
 	Tutoriales.olvidar()
 	tutoriales_prueba = true
@@ -1254,33 +1252,8 @@ func probar_tutoriales_torre() -> void:
 	if t:
 		t.cerrar()
 	await get_tree().create_timer(0.5).timeout
-	# el primer departamento con peligro de la torre (en esta planta o, si no hay, en la siguiente)
-	var con_peligro := func() -> int:
-		for i in planta.sitios.size():
-			if planta.sitios[i].get("peligros", []).any(func(p): return p.tipo in ["viento", "camaras", "gas"]):
-				return i
-		return -1
-	var idx: int = con_peligro.call()
-	if idx < 0:
-		planta = Planta.generar(3, edificio, jefe_de(3))
-		idx = con_peligro.call()
-	if idx < 0:
-		print("Tutorial torre · ERROR: ningún departamento con peligro")
-		get_tree().quit()
-		return
-	await montar(idx, 0, false)
-	await get_tree().create_timer(1.0).timeout
-	t = ventana.call()
-	while t and t.id != "peligros_torre":
-		t.cerrar()
-		await get_tree().create_timer(0.6).timeout
-		t = ventana.call()
-	print("Tutorial torre · al entrar en %s (peligros %s): %s (esperado: peligros_torre)" % [planta.sitios[idx].nombre,
-		planta.sitios[idx].peligros.map(func(p): return p.tipo), t.id if t else "ninguna"])
-	Captura.foto("captura-tutorial-peligros_torre.png")
-	if t:
-		t.cerrar()
-	await get_tree().create_timer(0.5).timeout
+	# (hasta el 9 dic, también el de «Peligros de la torre» al entrar en el primer departamento con viento, cámaras o gas:
+	# dormido desde que se quitaron los departamentos)
 	get_tree().quit()
 
 

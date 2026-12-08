@@ -213,11 +213,11 @@ paredes) y `assets/sources/salas/torre/` (muebles). Mismas herramientas que el c
 - **Qué va en cada sala:** `ESTILO_TIENDA` de `mapa.gd` (sala grande de cada departamento y habitaciones de dentro); el pasillo,
   por la ficha del edificio (`"pasillo": "torre"`) y `PASILLOS` de `mapa.gd`; el vestíbulo (planta 1 de la torre) usa el estilo
   `vestibulo`.
-- **Muebles** (`py tools/guias_torre.py` → PixelLab → `guias_torre.py quita` → `py tools/importar.py`): cubículo, escritorio,
-  impresora, fotocopiadora, rack de servidores, fuente de agua, sofá del vestíbulo, recepción, torno, archivador, mesa de juntas,
-  mesa de dirección, librería, mesa de mezclas, pared de monitores, armero, mesa de entrevistas, cocina del office y maqueta de la
-  torre; de lado, solo cubículo, escritorio, sofá, mesa de dirección y de entrevistas. Puestos en las mismas casillas que los de
-  la tienda del centro cuyo plano usan (`py tools/muebles_torre.py`, que ya no hace falta: se retoca a mano en `catalogo.gd`).
+- **Muebles** (`py tools/guias_torre.py` → PixelLab → `guias_torre.py quita` → `py tools/importar.py`): escritorio,
+  impresora, fotocopiadora, rack de servidores, fuente de agua, sofá del vestíbulo, recepción, torno, archivador,
+  mesa de dirección, librería y maqueta de la torre; de lado, solo escritorio, sofá y mesa de dirección. (El 9 dic se quitaron,
+  con los seis departamentos, el cubículo, la mesa de juntas, la de mezclas, la pared de monitores, el armero, la mesa de
+  entrevistas, la cocina del office y los suelos y paredes de oficina, datos y dirección: siguen en git.)
 - **Con código:** el rótulo del departamento (`neon.gd`, placa blanca y fría iluminada; con `iluminado`; ya no en el pasillo).
 - **El pasillo (6 dic, rehecho con GPT a partir de la foto del dueño):** suelo y pared de `tools/pasillo_torre_gpt.py`
   (`suelo/pared/techo-pasillo-torre`), cristaleras oscuras de arriba abajo (`escaparate-cristalera-a/b/c`), kentias, fuentes
