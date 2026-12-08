@@ -574,7 +574,7 @@
 #   --unas              el de las uñas (23 nov) al lado de Johnny y de otros zombis; tres disparándole (3 uñas en
 #                       abanico, cuántas le dan y cuántas se paran), uno muerto y su retrato del bestiario [prueba_varias.gd]
 #   --sala-entera       (con --edificio torre) la Sala de especímenes entera, puerta abajo y arriba, antes y después de que
-#                       revienten los tanques (captura-sala-<lado>-antes/despues.png)             [prueba_varias.gd]
+#                       revienten los tanques (captura-sala-<lado>-antes/despues.png; a oscuras, -oscuras.png)             [prueba_varias.gd]
 #   --engendro          el engendro de la Sala de especímenes (7 dic, de prueba): su tamaño al lado de Johnny y de los vecinos,
 #                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
 #   --boca-gatling      la gatling disparando hacia los 8 lados: el fogonazo y la bala salen por la boca del cañón [prueba_varias.gd]

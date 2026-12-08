@@ -5894,7 +5894,7 @@ func probar_engendro() -> void:
 
 # Con "-- --captura --edificio torre --sala-entera": la Sala de especímenes entera, con la puerta abajo y con la puerta
 # arriba, antes y después de que revienten los tanques (el durmiente grande ya fuera): captura-sala-<lado>-antes.png y
-# captura-sala-<lado>-despues.png
+# captura-sala-<lado>-despues.png, y antes, con la penumbra del juego: captura-sala-<lado>-oscuras.png
 func probar_sala_entera() -> void:
 	for num in [1, 2, 3]:
 		var pl: Dictionary = Planta.generar(num, edificio, jefe_de(num))
@@ -5924,6 +5924,7 @@ func probar_sala_entera() -> void:
 		print("Sala entera (%s): puerta cerrada %s, limpio %s, puertas abiertas %s" % [lado, cerrada, sitio.limpio, mapa.puertas.map(func(p): return p.abierta)])
 		sitio["arriba_extra"] = 140.0   # (la sala entera, con la pared que sube por encima de la de arriba)
 		await foto_entera(sitio, "captura-sala-%s-antes.png" % lado)
+		await foto_entera(sitio, "captura-sala-%s-oscuras.png" % lado, true)   # (9 dic: con la penumbra del juego, lo que luce)
 		var t := 0.0
 		while not e.datos.hecho and t < 15.0:
 			await get_tree().create_timer(0.2).timeout
