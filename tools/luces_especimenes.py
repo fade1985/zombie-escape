@@ -4,7 +4,8 @@
 #    las de un servidor: las de la izquierda de cada bandeja, verdes; la columna de la derecha, rojas las moradas y verdes las
 #    azules; cada una con un halo flojito de su color alrededor
 #  - las tuberías de las paredes de los lados: las mirillas de mutágeno, del mismo morado que el líquido de los tanques
-# Se lanza después de reducir los muebles (py tools/muebles_gpt.py armariodatos tubosala): py tools/luces_especimenes.py
+#  - los conectores de las mangueras de la pared de arriba (anclaje): su rayita morada
+# Se lanza después de reducir los muebles (py tools/muebles_gpt.py armariodatos tubosala anclaje): py tools/luces_especimenes.py
 import colorsys
 import numpy as np
 from PIL import Image
@@ -56,5 +57,21 @@ def tuberias():
     print('tubosala', int(luce.sum()), 'píxeles que lucen')
 
 
+def anclaje():
+    # (9 dic, el dueño) la rayita morada de arriba de los conectores de las mangueras: lo morado claro y vivo, tal cual, y el
+    # morado más apagado de su borde, a medias, como un halo
+    ruta = 'assets/sprites/mueble-anclaje.png'
+    im = Image.open(ruta).convert('RGBA')
+    hsv = np.asarray(im.convert('RGB').convert('HSV')).astype(float)
+    a = np.asarray(im).copy()
+    h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    luce = (h > 240) & (h < 310) & (s > 0.3) & (v > 0.45) & (a[..., 3] > 0)
+    borde = ~luce & (h > 240) & (h < 330) & (s > 0.2) & (a[..., 3] > 0)
+    a[..., 3] = np.where(luce, a[..., 3], np.where(borde, 110, 0))
+    Image.fromarray(a).save(ruta.replace('.png', '-luz.png'))
+    print('anclaje', int(luce.sum()), 'píxeles que lucen y', int(borde.sum()), 'de halo')
+
+
 armario()
 tuberias()
+anclaje()
