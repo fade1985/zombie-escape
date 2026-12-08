@@ -81,7 +81,8 @@ const MAPA_FRANJA := 2.0 / 3.0   # el minimapa en la franja, a esta parte de su 
 var escala := ESCALA_FRANJA     # la de ahora (ESCALA en el móvil)
 var fondo := Control.new()      # el fondo de la franja
 const GRANDE := 52.0      # la casilla del arma en la mano (casilla-grande.png, de 22 píxeles, con los lados estirados)
-const MEDIANA := 36.0     # la de la otra arma y la de cada lanzable (casilla-mediana.png, de 18, al doble)
+const BAJAR_CURAS := 12.0  # las curas, más abajo que el centro de la franja: así no tapan el número de balas
+const MEDIANA := 36.0    # la de la otra arma y la de cada lanzable (casilla-mediana.png, de 18, al doble)
 const MARCOS := {
 	"grande": preload("res://assets/ui/casilla-grande.png"),
 	"mediana": preload("res://assets/ui/casilla-mediana.png"),
@@ -240,10 +241,11 @@ func colocar(pantalla: Vector2) -> void:
 	fondo.queue_redraw()
 	# la barra de vida, abajo (las balas, el mutágeno y el escudo se pintan por encima de ella)
 	fila.position = Vector2(14, roundf(pantalla.y - ABAJO_FRANJA - fila.size.y * escala))
-	# las curas, a su derecha y en medio de la franja (con el borde de la primera casilla a 16 de la barra)
+	# las curas, a su derecha y en medio de la franja (con el borde de la primera casilla a 16 de la barra), bajadas
+	# BAJAR_CURAS para que su tecla no tape el número de balas («+500»), que con mucha munición llega hasta ellas
 	var x_curas := fila.position.x + ANCHO * escala + 16.0
 	curas.position = Vector2(roundf(x_curas - sitio_cura(0).position.x * escala),
-		roundf(arriba + 4.0 + (dentro - curas.size.y * escala) / 2.0))
+		roundf(arriba + 4.0 + (dentro - curas.size.y * escala) / 2.0 + BAJAR_CURAS * escala))
 	# las casillas de la derecha, en la esquina y en medio de la franja (sus dibujos dejan 2 de aire debajo)
 	var x := pantalla.x - 14 - derecha.size.x * escala
 	derecha.position = Vector2(roundf(x), roundf(arriba + 4.0 + (dentro - (derecha.size.y - 2) * escala) / 2.0))
