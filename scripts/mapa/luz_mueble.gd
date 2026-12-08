@@ -4,6 +4,8 @@
 # de vez en cuando, parpadea un momento, como una pantalla que falla
 extends Sprite2D
 
+const CUADRO := 0.35   # (si la capa trae varios cuadros, uno al lado del otro: lo que dura cada uno)
+
 var tiempo := 0.0
 var fallo := 0.0
 var proximo_fallo := 0.0
@@ -26,3 +28,5 @@ func _process(delta: float) -> void:
 		proximo_fallo = randf_range(5.0, 16.0)
 	fallo = maxf(fallo - delta, 0.0)
 	modulate.a = 0.35 if fallo > 0.0 else 0.92 + 0.08 * sin(tiempo * 23.0) * sin(tiempo * 3.1)
+	if hframes > 1:   # (con varios cuadros, se turnan: lucecitas que parpadean, una gráfica que corre)
+		frame = int(tiempo / CUADRO) % hframes

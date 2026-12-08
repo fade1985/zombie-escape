@@ -79,6 +79,11 @@ func montar(m: Dictionary, surtido: int) -> void:
 		luz.name = "Luz"
 		luz.set_script(LUZ)
 		luz.texture = load(capa)
+		# (9 dic) si mide varias veces el ancho del dibujo, son otros tantos cuadros que se turnan (las lucecitas que
+		# parpadean del panel de mandos de la Sala de especímenes: luz_mueble.gd)
+		var cuadros := int(round(luz.texture.get_width() / t.x))
+		if cuadros > 1:
+			luz.hframes = cuadros
 		luz.scale = sprite.scale
 		luz.centered = false
 		luz.flip_h = sprite.flip_h
