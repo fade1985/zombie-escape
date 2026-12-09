@@ -121,6 +121,8 @@ const MUEBLES := {
 	"labmicroscopio": {"len": 144, "dep": 44, "paredes": "", "archivo": "mesa-microscopio-gpt"},
 	"labtubos": {"len": 96, "dep": 36, "paredes": "", "archivo": "mesa-tubos-gpt"},
 	"labreactor": {"len": 96, "dep": 44, "paredes": "", "archivo": "reactor-gpt"},
+	# y la cabina de guantes (aislador), sobre su bastidor de patas
+	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
 	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
 	"labsilla_lado": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-lado-gpt"},
@@ -1188,18 +1190,21 @@ const SALAS := {
 	# para la puerta de la sala con la puerta arriba), una campana extractora, dos estanterías de reactivos y la cabina robótica;
 	# por la sala, en espejo y con el pasillo del medio libre, tres filas: las líneas de envasado (con su panel de pie y su
 	# contenedor de cápsulas), las mesas del brazo robótico y del microscopio, y los reactores y las mesas de tubos de ensayo; las
-	# sillas, de espaldas delante de las del microscopio y de lado junto a las de tubos, por el lado del pasillo
+	# sillas, de espaldas delante de las del microscopio y de lado junto a las de tubos, por el lado del pasillo; y en la última
+	# fila, a cada lado del pasillo del medio, una cabina de guantes (la de la derecha, en espejo: la escotilla, hacia el pasillo)
 	"tienda-laboratorio": {"colocados": {
 		"abajo": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
 			["labcapsulas", 5.0, "libre", 8.0], ["lablinea", 11.0, "libre", 8.0], ["labpanel", 15.75, "libre", 8.0], ["labpanel", 30.25, "libre", 8.0], ["lablinea", 35.0, "libre", 8.0], ["labcapsulas", 41.0, "libre", 8.0],
 			["labbrazo", 5.5, "libre", 14.0], ["labmicroscopio", 13.0, "libre", 14.0], ["labmicroscopio", 33.0, "libre", 14.0], ["labbrazo", 40.5, "libre", 14.0],
 			["labreactor", 5.0, "libre", 20.0], ["labtubos", 11.0, "libre", 20.0], ["labtubos", 35.0, "libre", 20.0], ["labreactor", 41.0, "libre", 20.0],
-			["labsilla_detras", 13.0, "libre", 15.4], ["labsilla_detras", 33.0, "libre", 15.4], ["labsilla_lado", 13.2, "libre", 20.0], ["labsilla_lado", 32.8, "libre", 20.0, "espejo"]],
+			["labsilla_detras", 13.0, "libre", 15.4], ["labsilla_detras", 33.0, "libre", 15.4], ["labsilla_lado", 13.2, "libre", 20.0], ["labsilla_lado", 32.8, "libre", 20.0, "espejo"],
+			["labguantes", 17.5, "libre", 20.0], ["labguantes", 28.5, "libre", 20.0, "espejo"]],
 		"arriba": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
 			["labcapsulas", 5.0, "libre", 10.5], ["lablinea", 11.0, "libre", 10.5], ["labpanel", 15.75, "libre", 10.5], ["labpanel", 30.25, "libre", 10.5], ["lablinea", 35.0, "libre", 10.5], ["labcapsulas", 41.0, "libre", 10.5],
 			["labbrazo", 5.5, "libre", 16.5], ["labmicroscopio", 13.0, "libre", 16.5], ["labmicroscopio", 33.0, "libre", 16.5], ["labbrazo", 40.5, "libre", 16.5],
 			["labreactor", 5.0, "libre", 22.5], ["labtubos", 11.0, "libre", 22.5], ["labtubos", 35.0, "libre", 22.5], ["labreactor", 41.0, "libre", 22.5],
-			["labsilla_detras", 13.0, "libre", 17.9], ["labsilla_detras", 33.0, "libre", 17.9], ["labsilla_lado", 13.2, "libre", 22.5], ["labsilla_lado", 32.8, "libre", 22.5, "espejo"]]}},
+			["labsilla_detras", 13.0, "libre", 17.9], ["labsilla_detras", 33.0, "libre", 17.9], ["labsilla_lado", 13.2, "libre", 22.5], ["labsilla_lado", 32.8, "libre", 22.5, "espejo"],
+			["labguantes", 17.5, "libre", 22.5], ["labguantes", 28.5, "libre", 22.5, "espejo"]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

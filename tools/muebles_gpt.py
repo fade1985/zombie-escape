@@ -465,6 +465,8 @@ MUEBLES = {
     "labsilla": ("assets/sources/laboratorio-gpt/silla-frente-gpt.webp", "assets/sprites/mueble-labsilla.png", 14, 28, True),
     "labsilla_lado": ("assets/sources/laboratorio-gpt/silla-lado-gpt.webp", "assets/sprites/mueble-labsilla_lado.png", 14, 28, True),
     "labsilla_detras": ("assets/sources/laboratorio-gpt/silla-detras-gpt.webp", "assets/sprites/mueble-labsilla_detras.png", 14, 28, True),
+    # y la cabina de guantes (9 dic, el dueño, de su foto): el negro de entre las patas, encerrado por los travesaños, también se vacía
+    "labguantes": ("assets/sources/laboratorio-gpt/cabina-guantes-gpt.webp", "assets/sprites/mueble-labguantes.png", 56, 65, True, (), "negro"),
     "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 42, 66, True),
 }
 
