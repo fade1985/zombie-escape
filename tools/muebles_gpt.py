@@ -468,6 +468,14 @@ MUEBLES = {
     # y la cabina de guantes (9 dic, el dueño, de su foto): el negro de entre las patas, encerrado por los travesaños, también se vacía
     "labguantes": ("assets/sources/laboratorio-gpt/cabina-guantes-gpt.webp", "assets/sprites/mueble-labguantes.png", 56, 65, True, (), "negro"),
     "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 42, 66, True),
+    # (9 dic, el dueño) los del vestuario y esclusa del laboratorio, de su foto (referencias/vestuario.webp): el lavamanos de acero con
+    # sus dos dispensadores de jabón, el armario de ropa limpia con los monos colgados y el banco de cambio con barandilla (con
+    # "negro": los huecos de entre la barandilla y el asiento, que el fondo no alcanza desde el borde)
+    "labvlavamanos": ("assets/sources/laboratorio-gpt/lavamanos-gpt.webp", "assets/sprites/mueble-labvlavamanos.png", 44, 66, True),
+    "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 44, 72, True),
+    "labvbanco": ("assets/sources/laboratorio-gpt/banco-cambio-gpt.webp", "assets/sprites/mueble-labvbanco.png", 64, 30, True, (), "negro"),
+    # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
+    "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }
 
 

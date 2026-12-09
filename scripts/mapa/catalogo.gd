@@ -127,6 +127,11 @@ const MUEBLES := {
 	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
 	"labsilla_lado": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-lado-gpt"},
 	"labsilla_detras": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-detras-gpt"},
+	# (9 dic, el dueño) y los del vestuario y esclusa, de su foto: el lavamanos de acero con sus dispensadores de jabón y el armario de
+	# ropa limpia, en la pared de arriba, y el banco de cambio con barandilla, suelto (tools/muebles_gpt.py "labv*")
+	"labvlavamanos": {"len": 88, "dep": 24, "paredes": "", "archivo": "lavamanos-gpt"},
+	"labvarmario": {"len": 88, "dep": 24, "paredes": "", "archivo": "armario-batas-gpt"},
+	"labvbanco": {"len": 128, "dep": 30, "paredes": "", "archivo": "banco-cambio-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1217,6 +1222,12 @@ const SALAS := {
 			["labreactor", 3.0, "libre", 10.5], ["labreactor", 9.0, "libre", 10.5]]}},
 	# la cámara fría y almacén (17 × 10): las otras dos estanterías de reactivos, en la pared de arriba, y los dos contenedores de
 	# cápsulas (lo que sale de las líneas de envasado); su puerta, a producción, a la derecha
+	# el vestuario y esclusa (10 × 10; se entra por él): en la pared de arriba, a cada lado de la puerta (a producción con la puerta abajo;
+	# la del pasillo con la puerta arriba), el armario de ropa limpia y el lavamanos; y el banco de cambio con barandilla, a la izquierda,
+	# dejando libre el paso recto de la entrada a producción y el de la puerta del lavado, a la derecha
+	"esclusa-laboratorio": {"colocados": {
+		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
+		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
