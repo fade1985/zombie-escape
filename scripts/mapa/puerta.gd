@@ -82,7 +82,8 @@ const LECTOR_ROJO := preload("res://assets/sprites/lector-tarjeta-rojo.png")
 const LECTOR_VERDE := preload("res://assets/sprites/lector-tarjeta-verde.png")
 # El cartel con el símbolo de la sala, colgado en su puerta del pasillo de Torre Velaria en vez del nombre (9 dic, el dueño;
 # de GPT: tools/muebles_gpt.py, "cartel_<símbolo>"), por el tipo de sala de la puerta ("neon"): el de biopeligro, la Sala de
-# especímenes, y el del matraz, el laboratorio. Como el de «CERRADO», en medio de la puerta
+# especímenes, y el del matraz, el laboratorio. En la pared blanca de la izquierda de la puerta (cartel_centro), donde estaba
+# la fuente de agua (9 dic, el dueño; antes, en medio de la puerta como el de «CERRADO»)
 const CARTELES_SALA := {"especimenes": preload("res://assets/sprites/cartel-biopeligro.png"),
 	"laboratorio": preload("res://assets/sprites/cartel-matraz.png")}
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
@@ -130,6 +131,7 @@ var limpia := false      # si es de una zona segura (lo pone mapa.gd: ZONAS_SEGU
 var metal := false       # si es de chapa gris como la de fuera (lo pone mapa.gd): las de la sala de mantenimiento y la de las viviendas a ella
 var marengo := false     # con la hoja gris marengo (lo pone mapa.gd): la de la calle del portal de los Apartamentos
 var lector := false      # con el lector de tarjetas a su derecha (lo pone mapa.gd): las del pasillo de Torre Velaria
+var cartel_centro := -52.0   # el cartel con el símbolo de la sala (CARTELES_SALA), centrado aquí (x desde la puerta), a su izquierda. En la torre lo pone mapa.gd
 var placa_centro := 0.0   # la placa de la sala de mantenimiento, centrada aquí (x desde la puerta; 0 = a la derecha del marco, como siempre). En la torre la pone mapa.gd
 var cartel: Node2D = null   # las escaleras: su cartel EXIT de la pared de arriba (cartel_salida.gd, lo pone mapa.gd)
 var abierta := true:     # si se puede pasar
@@ -331,8 +333,8 @@ func _draw() -> void:
 				# el lector de tarjetas (de GPT, muebles_gpt.py lector_rojo/verde; 6 dic, el dueño), a la derecha del marco y a la
 				# altura de la mano: con la luz roja si está cerrada (la del jefe, hasta tener el código) y verde si se puede pasar
 				draw_texture_rect(LECTOR_VERDE if abierta else LECTOR_ROJO, Rect2(38, -54, 16, 32), false)
-			if salida.get("neon", "") in CARTELES_SALA:   # (el símbolo de la sala, en medio de la puerta)
-				cartel_sala(Vector2(0, -64))
+			if salida.get("neon", "") in CARTELES_SALA:   # (el símbolo de la sala, a la izquierda, a la altura de los ojos)
+				cartel_sala(Vector2(cartel_centro, -64))
 			if salida.get("cerrada_sala", false):
 				cartel_cerrado(Vector2(0, -64))
 		"abajo":
@@ -351,8 +353,8 @@ func _draw() -> void:
 			else:
 				var modelo := 2 if centro else (1 if limpia else 0)
 				draw_texture_rect_region(ABAJO, Rect2(-36, 0, 72, 64), Rect2(Vector2(modelo * ABAJO_DIBUJO.x, 0), ABAJO_DIBUJO))
-			if salida.get("neon", "") in CARTELES_SALA:
-				cartel_sala(Vector2(0, 32))
+			if salida.get("neon", "") in CARTELES_SALA:   # (encima del muro, a la izquierda del hueco)
+				cartel_sala(Vector2(-58, 32))
 			if salida.get("cerrada_sala", false):
 				cartel_cerrado(Vector2(0, 32))
 			if salida.get("placa", "") == "llave":

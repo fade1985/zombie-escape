@@ -508,18 +508,6 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		var borde := MURO / CASILLA
 		pasillo.muebles = Muebles.colocados(Catalogo.SALAS[estilo_pasillo].colocados.abajo, {"id": 0, "c0": borde, "f0": borde,
 			"ancho": PASILLO_COLS - 2 * borde, "fondo": PASILLO_FILAS - 2 * borde})
-	if estilo_pasillo == "torre":
-		# (6 dic, el dueño) la puerta de la sala de mantenimiento es más ancha que las de cristal: su fuente de agua, en el
-		# centro de la pared blanca que queda entre la cristalera y su marco (la placa, al otro lado: mapa.gd)
-		for s in pasillo.salidas:
-			if s.dir == "arriba" and s.get("placa", "") == "llave":
-				var desde := float(MURO)
-				for e in pasillo.escaparates:
-					if e.x < s.en:
-						desde = maxf(desde, e.x + CRISTALERA / 2.0)
-				for m in pasillo.muebles:
-					if m.tipo == "fuentetorre" and absf(m.x - s.en) < 80.0:
-						m.x = roundf((desde + s.en - 36.0) / 4.0) * 2.0
 	if estilo_pasillo == "pasillo":
 		# las plantas del pasillo de los Apartamentos (un ficus mustio de GPT), puestas a mano contra la pared de arriba: a la
 		# izquierda del ascensor, a la izquierda de las puertas de los pisos A y B y, en la planta baja, a la izquierda de la de la sala de

@@ -1469,6 +1469,16 @@ func poner_neon_torre() -> void:
 							p.queue_redraw()
 				else:
 					neon.alarmas.append(roundf((s.en + 30.0 + hasta) / 4.0) * 2.0)
+					# (y el cartel con el símbolo de la sala, en medio de la pared blanca de la izquierda, entre la cristalera y
+					# el marco, donde estaba la fuente de agua: puerta.gd, cartel_centro; 9 dic, el dueño)
+					var desde := float(MURO)
+					for e in sitio.get("escaparates", []):
+						if e.x < s.en:
+							desde = maxf(desde, e.x + Planta.CRISTALERA / 2.0)
+					for p in puertas:
+						if p.indice == sitio.salidas.find(s):
+							p.cartel_centro = roundf((desde + s.en - 30.0) / 4.0) * 2.0 - s.en
+							p.queue_redraw()
 	cosas.add_child(neon)
 
 

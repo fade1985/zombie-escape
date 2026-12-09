@@ -1285,11 +1285,11 @@ const SALAS := {
 	# departamentos, en la 12 y la 40; el ascensor, en la 26, con su cartel a la izquierda, en la 22-24): el pasillo de
 	# laboratorio de las plantas 10 a 40, casi vacío (6 dic, el dueño: que se vean las cristaleras de arriba abajo, planta.gd
 	# cristaleras_torre): solo cuatro kentias, delante del trozo de pared blanca que hay entre cada par de cristaleras (en x
-	# 236, 677, 1125 y 1566), y una fuente de agua a la izquierda de cada puerta, en la pared blanca entre la cristalera y la
-	# puerta (en x 401 y 1297; si cambian las cristaleras o las puertas, cambiar esto); y el vestíbulo de la planta baja (que no tiene la puerta de la 12), con la recepción, la maqueta de la torre y los
+	# 236, 677, 1125 y 1566) (las fuentes de agua de la izquierda de cada puerta, quitadas el 9 dic, el dueño: ahí va el cartel
+	# con el símbolo de la sala, puerta.gd); y el vestíbulo de la planta baja (que no tiene la puerta de la 12), con la recepción, la maqueta de la torre y los
 	# tornos de acceso
 	"torre": {
-		"colocados": {"abajo": [["kentia", 5.375], ["fuentetorre", 10.53125], ["kentia", 19.15625], ["kentia", 33.15625], ["fuentetorre", 38.53125], ["kentia", 46.9375]]},
+		"colocados": {"abajo": [["kentia", 5.375], ["kentia", 19.15625], ["kentia", 33.15625], ["kentia", 46.9375]]},
 	},
 	"vestibulo": {
 		"colocados": {"abajo": [

@@ -946,11 +946,12 @@ en una línea.
   especímenes (o `Planta.departamento_forzado`) y las demás **cerradas**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
   `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD
   (`partida.departamento_cerca`) y «¡¡¡ESTÁ CERRADO!!!» al empujarla (`partida.cruzar`). Su pasillo (6 dic), el mismo en todas las plantas, también la baja: el de
-  `Catalogo.SALAS["torre"]` (cuatro kentias y dos fuentes de agua), suelo y pared de GPT (`tools/pasillo_torre_gpt.py`),
+  `Catalogo.SALAS["torre"]` (cuatro kentias; las dos fuentes de agua, quitadas el 9 dic), suelo y pared de GPT (`tools/pasillo_torre_gpt.py`),
   cristaleras de arriba abajo en la pared de arriba (`Planta.cristaleras_torre`, en `escaparates`), dos líneas de neón con
   sus luces y las alarmas rojas que se encienden y se apagan (`neon_torre.gd`, a los lados del ascensor y encima del lector de
-  cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos (en la puerta de
-  algunas salas, un cartel con su símbolo, 18 × 18 de GPT: `puerta.gd` `CARTELES_SALA`, el de biopeligro en la Sala de
+  cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos (a la izquierda de la
+  puerta de algunas salas, donde estaba la fuente de agua, un cartel con su símbolo, 18 × 18 de GPT: `puerta.gd` `CARTELES_SALA` y
+  `cartel_centro`, que pone `mapa.poner_neon_torre`; el de biopeligro en la Sala de
   especímenes y el del matraz para el laboratorio; `tools/muebles_gpt.py` `cartel_*`, 9 dic): delante de una puerta,
   el cartel del HUD dice qué departamento hay detrás (`partida.departamento_cerca`). El vestíbulo de mármol
   (`"vestibulo"`) y el mostrador de la recepcionista quedan sin usar (la recepcionista no sale: `Supervivientes.elegir`). Se
