@@ -3,7 +3,7 @@ suya de carne cruda, referencia-carne.jpg). Los hizo PixelLab (create_image_pixf
 pixellab/carne-a.png, con los colores de la foto); GPT no quiso hacerlos.
 
 Recorta cada cacho (cada mancha suelta del dibujo), lo reduce (REDUCIR), le pone el borde negro de Johnny (#050202) y los pone en fila, cada
-uno en el centro de una casilla de CELDA × CELDA, en assets/sprites/cachos-carne.png (los usa scripts/cachos.gd, a
+uno en el centro de una casilla de CELDA × CELDA, en assets/sprites/cachos-carne.png (los usa scripts/efectos/cachos.gd, a
 escala 2 como todos los dibujos).
 
     py -I assets/sources/zombi-explosivo-gpt/carne.py
