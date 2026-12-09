@@ -3596,14 +3596,16 @@ func probar_departamentos() -> void:
 					print("Pasillo de la torre: al empujar una cerrada (%s), sigue en el pasillo %s, cerrojo «%s», dice «%s» (esperado: true, nunca y Cerrado)" % [
 						"arriba" if arriba else "abajo", aqui == 0, planta.sitios[0].salidas[cerrada.indice].cerrojo, aviso.text])
 					Captura.foto("captura-torre-pasillo-cerrada.png")
-				# (y la puerta del laboratorio, con el cartel del matraz a su izquierda: captura-torre-pasillo-laboratorio.png; 9 dic)
+				# (y la puerta del laboratorio, con el cartel del matraz a su izquierda si está en la pared de arriba (en la de abajo,
+				# sin cartel: 9 dic, el dueño): captura-torre-pasillo-laboratorio.png)
 				for puerta in mapa.puertas:
 					var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
-					if salida.get("neon", "") == "laboratorio":
+					if salida.get("a", 0) > 0 and planta.sitios[salida.a].get("tienda", "") == "laboratorio":
 						johnny.position = puerta.position + Vector2(0, 60 if salida.dir == "arriba" else -60)
 						johnny.get_node("Camara").reset_smoothing()
 						await get_tree().create_timer(0.3).timeout
-						print("Pasillo de la torre: la puerta del laboratorio, %s, con su cartel (esperado: el del matraz)" % salida.dir)
+						print("Pasillo de la torre: la puerta del laboratorio, %s, cartel %s (esperado: el del matraz solo si es la de arriba)" % [
+							salida.dir, salida.get("neon", "") in puerta.CARTELES_SALA])
 						Captura.foto("captura-torre-pasillo-laboratorio.png")
 				johnny.position.x += 200
 				await get_tree().create_timer(0.2).timeout

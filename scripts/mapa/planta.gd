@@ -429,8 +429,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			"cerrojo": "maestra" if ed.cerrojo in ["maestra", "tarjeta"] else "", "aviso": ""}
 		if tipo_tienda == "":
 			puerta.placa = h.letra   # los pisos, como en un edificio de verdad: su letra en una placa junto a la puerta
-		# (y en la torre, también las de abajo: el cartel con el símbolo de la sala, puerta.gd CARTELES_SALA; 9 dic)
-		if tipo_tienda != "" and (h.dir == "arriba" or ed.generador == "departamento") and not (jefe and not mini.is_empty()):
+		if tipo_tienda != "" and h.dir == "arriba" and not (jefe and not mini.is_empty()):
 			# en la pared de arriba se ve la fachada de la tienda: su letrero de neón y un escaparate a cada lado de la
 			# puerta (mapa.gd)
 			puerta.neon = tipo_tienda

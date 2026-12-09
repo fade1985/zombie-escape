@@ -402,8 +402,8 @@ en una línea.
   **Sala de especímenes** (6 dic, `peligros/especimenes.gd`; tipo `especimenes` de `Tienda.TIPOS`, sala diáfana de 50×30 con suelo/pared/techo de GPT, `tools/especimenes_gpt.py`): 8 tanques de mutágeno (muebles `tanque`/`tanque_roto`, `tools/tanques_especimenes.py`) con un engendro cada uno (`zombi_engendro.tscn`; 7 dic, el dueño: solo engendros) y el panel de mandos; el científico vivo (`cientifico_vivo.gd`, un Zombi por dentro como las élites, grupo "primero") grita «¡¡¡NUNCA NOS DETENDRÉIS!!!», revienta los tanques y se encoge; si le matan, cae con la animación `morir`. Detrás del panel, el tanque ancho (`tanque_ancho`) revienta a la vez y suelta al durmiente grande (`zombi_gigante.gd`). En la pared lucen, sin oscuridad (capas `-luz`, `tools/luces_especimenes.py`), las lucecitas verdes y rojas de los armarios de bases de datos (`armariodatos`) y las mirillas de mutágeno de las tuberías de los lados (`tubosala`) y la rayita morada de los conectores de las mangueras (`anclaje`); el panel de mandos (de frente y por detrás) tiene lucecitas que parpadean y una pantalla con una gráfica: su capa `-luz` trae 8 cuadros uno al lado del otro y `luz_mueble.gd` los turna (vale para cualquier mueble: si la capa mide varias veces el ancho del dibujo, `mueble.gd` le pone esos cuadros). Prueba: `--captura --edificio torre --especimenes` (y `--arriba`), y la sala vacía con `--departamentos --tipo especimenes`.
   **Laboratorio** (9 dic, tipo `laboratorio` de `Tienda.TIPOS`; no confundir con el de la planta 40, `laboratorio.gd`): del
   tamaño de la Sala de especímenes y con su mismo suelo y pared (`"plano": "especimenes"`, `Tienda.plano_de`; `Mapa.ESTILO_TIENDA`
-  `tienda-laboratorio`), de momento vacío. Sale en cada planta en la segunda puerta normal (`Planta.generar`); en su puerta, el
-  cartel del matraz. Prueba: `--captura --edificio torre --departamentos` (`--tipo laboratorio`, solo la sala;
+  `tienda-laboratorio`), de momento vacío. Sale en cada planta en la segunda puerta normal (`Planta.generar`); en su puerta (si es
+  de las de arriba), el cartel del matraz. Prueba: `--captura --edificio torre --departamentos` (`--tipo laboratorio`, solo la sala;
   `captura-torre-pasillo-laboratorio.png`, su puerta).
   Y `laboratorio.gd`, la planta 40 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
@@ -955,7 +955,7 @@ en una línea.
   cristaleras de arriba abajo en la pared de arriba (`Planta.cristaleras_torre`, en `escaparates`), dos líneas de neón con
   sus luces y las alarmas rojas que se encienden y se apagan (`neon_torre.gd`, a los lados del ascensor y encima del lector de
   cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos (a la izquierda de la
-  puerta de algunas salas, donde estaba la fuente de agua, un cartel con su símbolo, 18 × 18 de GPT: `puerta.gd` `CARTELES_SALA` y
+  puerta de arriba de algunas salas (las de abajo, sin él: 9 dic, el dueño), donde estaba la fuente de agua, un cartel con su símbolo, 18 × 18 de GPT: `puerta.gd` `CARTELES_SALA` y
   `cartel_centro`, que pone `mapa.poner_neon_torre`; el de biopeligro en la Sala de
   especímenes y el del matraz para el laboratorio; `tools/muebles_gpt.py` `cartel_*`, 9 dic): delante de una puerta,
   el cartel del HUD dice qué departamento hay detrás (`partida.departamento_cerca`). El vestíbulo de mármol

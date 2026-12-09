@@ -354,8 +354,6 @@ func _draw() -> void:
 			else:
 				var modelo := 2 if centro else (1 if limpia else 0)
 				draw_texture_rect_region(ABAJO, Rect2(-36, 0, 72, 64), Rect2(Vector2(modelo * ABAJO_DIBUJO.x, 0), ABAJO_DIBUJO))
-			if salida.get("neon", "") in CARTELES_SALA:   # (encima del muro, a la izquierda del hueco)
-				cartel_sala(Vector2(-58, 32))
 			if salida.get("cerrada_sala", false):
 				cartel_cerrado(Vector2(0, 32))
 			if salida.get("placa", "") == "llave":
