@@ -202,11 +202,11 @@ msgstr "Ледомет"
 msgid "Lanza rayos"
 msgstr "Молниемет"
 
-#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/mochila.gd scripts/ui/inventario/piezas.gd scripts/ui/tienda_armas.gd
 msgid "Cuerpo a cuerpo"
 msgstr "Ближний бой"
 
-#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd scripts/ui/inventario/mochila.gd scripts/ui/inventario/piezas.gd scripts/ui/tienda_armas.gd
 msgid "A distancia"
 msgstr "Дальний бой"
 
@@ -1145,7 +1145,7 @@ msgstr "Бой"
 msgid "Armas y mutaciones"
 msgstr "Оружие и мутации"
 
-#: scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/tienda_armas.gd
 msgid "Especiales"
 msgstr "Особое"
 
@@ -1245,7 +1245,7 @@ msgstr "выпадает из толстяка"
 msgid "lo suelta cualquier durmiente"
 msgstr "выпадает из любого спящего"
 
-#: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario.gd scripts/ui/ordenador.gd
+#: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario/baul_guardar.gd scripts/ui/ordenador.gd
 msgid "%s y %s"
 msgstr "%s и %s"
 
@@ -3701,7 +3701,7 @@ msgstr "+патроны"
 msgid "¡¡¡NO PUEDO LLEVAR MÁS!!!"
 msgstr "БОЛЬШЕ НЕ УНЕСУ!!!"
 
-#: scripts/nucleo/partida.gd scripts/ui/inventario.gd
+#: scripts/nucleo/partida.gd scripts/ui/inventario/baul_guardar.gd
 msgid "%s: es su última partida; al acabarla, se destruye."
 msgstr "%s: это последний забег; после него сломается."
 
@@ -3865,7 +3865,7 @@ msgstr "%s или %s"
 msgid "Lo básico"
 msgstr "Основы"
 
-#: scripts/nucleo/tutoriales.gd scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/opciones.gd
+#: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/menus.gd scripts/ui/opciones.gd
 msgid "Armas"
 msgstr "Оружие"
 
@@ -4101,7 +4101,7 @@ msgstr "Без патронов Джонни достает оружие бли�
 msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."
 msgstr "Осторожно! Выстрелы в квартире будят всех спящих."
 
-#: scripts/nucleo/tutoriales.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd scripts/ui/tienda_armas.gd
 msgid "Lanzables"
 msgstr "Метательное"
 
@@ -4941,7 +4941,7 @@ msgstr "Меня заметили! Идут..."
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "Комната в огне! Держись подальше от стен"
 
-#: scripts/peligros/cuadro.gd scripts/ui/inventario.gd
+#: scripts/peligros/cuadro.gd scripts/ui/inventario/arrastrar.gd scripts/ui/inventario/ficha.gd
 msgid "Usar"
 msgstr "Применить"
 
@@ -5963,703 +5963,703 @@ msgid "Vacía"
 msgstr "Пусто"
 
 #: scripts/ui/inventario.gd
-msgid "Equipada"
-msgstr "Экипировано"
-
-#: scripts/ui/inventario.gd
-msgid "Guardada"
-msgstr "Убрано"
-
-#: scripts/ui/inventario.gd
-msgid "Objetos"
-msgstr "Предметы"
-
-#: scripts/ui/inventario.gd
-msgid "Munición"
-msgstr "Патроны"
-
-#: scripts/ui/inventario.gd
-msgid "Curas"
-msgstr "Лечение"
-
-#: scripts/ui/inventario.gd
-msgid "Ordenar"
-msgstr "Разложить"
-
-#: scripts/ui/inventario.gd
-msgctxt "inventario"
-msgid "Seguir"
-msgstr "В игру"
-
-#: scripts/ui/inventario.gd
-msgid "Efecto secundario"
-msgstr "Побочный эффект"
-
-#: scripts/ui/inventario.gd
-msgid "Llave"
-msgstr "Ключ"
-
-#: scripts/ui/inventario.gd
-msgid "Maestra"
-msgstr "Мастер"
-
-#: scripts/ui/inventario.gd
-msgid "Nivel 1"
-msgstr "Уровень 1"
-
-#: scripts/ui/inventario.gd
-msgid "tirar"
-msgstr "выбросить"
-
-#: scripts/ui/inventario.gd
-msgid "elegir"
-msgstr "выбрать"
-
-#: scripts/ui/inventario.gd scripts/ui/ordenador.gd
-msgid "Cancelar"
-msgstr "Отмена"
-
-#: scripts/ui/inventario.gd
-msgid "cerrar"
-msgstr "закрыть"
-
-#: scripts/ui/inventario.gd
-msgid "Ratón o dedo: tocar o arrastrar"
-msgstr "Мышь или палец: нажми или перетащи"
-
-#: scripts/ui/inventario.gd
-msgid "Especial"
-msgstr "Особое"
-
-#: scripts/ui/inventario.gd
-msgid "La pistola se ha quedado en el baúl y no llevas otra arma a distancia. Sácala de allí para volver a disparar."
-msgstr "Пистолет остался в сундуке, а другого оружия дальнего боя у тебя нет. Достань его оттуда, чтобы снова стрелять."
-
-#: scripts/ui/inventario.gd
-msgid "Depósito: %d de %d s"
-msgstr "Бак: %d из %d с"
-
-#: scripts/ui/inventario.gd
-msgid "Cargador %d de %d"
-msgstr "Магазин %d из %d"
-
-#: scripts/ui/inventario.gd
-msgid "Reserva: %s"
-msgstr "Запас: %s"
-
-#: scripts/ui/inventario.gd
-msgid "Ponérmela"
-msgstr "Взять"
-
-#: scripts/ui/inventario.gd
-msgid "Tirar al suelo"
-msgstr "Выбросить"
-
-#: scripts/ui/inventario.gd
-msgid "Si la tiras, la de repuesto pasa a la mano."
-msgstr "Если выбросишь, в руку перейдет запасное."
-
-#: scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
-msgid "Daño"
-msgstr "Урон"
-
-#: scripts/ui/inventario.gd
-msgid "Cadencia"
-msgstr "Частота"
-
-#: scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
-msgid "Alcance"
-msgstr "Дальность"
-
-#: scripts/ui/inventario.gd
-msgid "Empuje"
-msgstr "Толчок"
-
-#: scripts/ui/inventario.gd
-msgid "Recarga"
-msgstr "Перезарядка"
-
-#: scripts/ui/inventario.gd
-msgid "Para curar"
-msgstr "Лечение"
-
-#: scripts/ui/inventario.gd
-msgid "Material de fabricación · Mejora armas"
-msgstr "Материал для изготовления · Улучшает оружие"
-
-#: scripts/ui/inventario.gd
-msgid "Objeto · Común"
-msgstr "Предмет · Обычный"
-
-#: scripts/ui/inventario.gd
-msgid "Llevas %d"
-msgstr "С собой: %d"
-
-#: scripts/ui/inventario.gd
-msgid "Te devuelve un tercio de vida perdido y te cura %d."
-msgstr "Возвращает потерянную треть здоровья и лечит на %d."
-
-#: scripts/ui/inventario.gd
-msgid "Te cura %d de vida, sin pasar del tercio en el que estás."
-msgstr "Лечит на %d, но не выше текущей трети."
-
-#: scripts/ui/inventario.gd
-msgid "Sin abrir el inventario, se usa con la tecla %s. Se llevan como mucho %d. Si caes, se pierde (en el baúl queda a salvo)."
-msgstr "Без инвентаря используется клавишей %s. Можно носить не больше %d. Если падешь, пропадет (в сундуке — в сохранности)."
-
-#: scripts/ui/inventario.gd
-msgid "Destruir"
-msgstr "Уничтожить"
-
-#: scripts/ui/inventario.gd
-msgid "Si caes, se pierde (en el baúl queda a salvo)."
-msgstr "Если падешь, пропадет (в сундуке — в сохранности)."
-
-#: scripts/ui/inventario.gd
-msgid "Sirve para mejorar %s en el banco de trabajo del taller."
-msgstr "Нужна, чтобы улучшать %s на верстаке в мастерской."
-
-#: scripts/ui/inventario.gd
-msgid "%d en este hueco · llevas %d"
-msgstr "%d в этой ячейке · всего %d"
-
-#: scripts/ui/inventario.gd
-msgid "La gastan %s (caben %d en cada hueco). Al tirarlo, el hueco entero se queda en el suelo en una caja."
-msgstr "Для оружия: %s (по %d в ячейке). Если выбросить, вся ячейка останется на полу в ящике."
-
-#: scripts/ui/inventario.gd
-msgid "Llena %s (caben %d en cada hueco). Se tira de uno en uno."
-msgstr "Заправляет: %s (по %d в ячейке). Выбрасывается по одному."
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable"
-msgstr "Метательное"
-
-#: scripts/ui/inventario.gd
-msgid "Te quedan %d de %d · %d en total"
-msgstr "Осталось %d из %d · всего %d"
-
-#: scripts/ui/inventario.gd
-msgid "Te quedan %d de %d"
-msgstr "Осталось %d из %d"
-
-#: scripts/ui/inventario.gd
-msgid "Es lo que lanzas ahora."
-msgstr "Это ты сейчас бросаешь."
-
-#: scripts/ui/inventario.gd
-msgid "Con F lo eliges para lanzarlo."
-msgstr "Клавишей F выбираешь его для броска."
-
-#: scripts/ui/inventario.gd
-msgid "Cuando se acabe, entra otro montón de los de repuesto."
-msgstr "Когда закончится, в дело пойдет стопка из запаса."
-
-#: scripts/ui/inventario.gd
-msgid "Al repuesto"
-msgstr "В запас"
-
-#: scripts/ui/inventario.gd
-msgid "Ya llevas a mano un montón lleno de estos: entrará cuando se acabe."
-msgstr "В руке уже полная стопка таких: эта пойдет в дело, когда та закончится."
-
-#: scripts/ui/inventario.gd
-msgid "«A la mano» llena con estos el montón que llevas a mano."
-msgstr "«В руку» пополняет этими стопку в руке."
-
-#: scripts/ui/inventario.gd
-msgid "«A la mano» lo cambia por %s, que pasa aquí."
-msgstr "«В руку» поменяет его местами с тем, что сейчас в руке: %s."
-
-#: scripts/ui/inventario.gd
-msgid "A la mano"
-msgstr "В руку"
-
-#: scripts/ui/inventario.gd
 msgid "Te has curado %d de vida."
 msgstr "Восстановлено здоровья: %d."
 
-#: scripts/ui/inventario.gd
-msgid "Baúl"
-msgstr "Сундук"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "Suelta aquí"
+msgstr "Отпусти здесь"
 
-#: scripts/ui/inventario.gd
-msgid "Lo que llevas"
-msgstr "При тебе"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para guardarlo en el baúl"
+msgstr "чтобы убрать в сундук"
 
-#: scripts/ui/inventario.gd
-msgid "Objetos  %d / %d"
-msgstr "Предметы  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para sacar uno"
+msgstr "чтобы взять одну штуку"
 
-#: scripts/ui/inventario.gd
-msgid "Munición  %d / %d"
-msgstr "Патроны  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para sacarla"
+msgstr "чтобы достать"
 
-#: scripts/ui/inventario.gd
-msgid "Curas %d/%d"
-msgstr "Лечение %d/%d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para tirarlo al suelo"
+msgstr "чтобы выбросить на пол"
 
-#: scripts/ui/inventario.gd
-msgid "Baúl  %d / %d"
-msgstr "Сундук  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "se queda a tus pies"
+msgstr "останется у твоих ног"
 
-#: scripts/ui/inventario.gd
-msgid "Objetos, armas y lanzables"
-msgstr "Предметы, оружие и метательное"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "y la de repuesto pasa a la mano"
+msgstr "а запасное перейдет в руку"
 
-#: scripts/ui/inventario.gd
-msgid "Guardar todo"
-msgstr "Убрать все"
-
-#: scripts/ui/inventario.gd scripts/ui/tactil.gd scripts/ui/taquilla.gd
-msgid "Cerrar"
-msgstr "Закрыть"
-
-#: scripts/ui/inventario.gd
-msgid "En la mano"
-msgstr "В руках"
-
-#: scripts/ui/inventario.gd
-msgid "De repuesto"
-msgstr "Запас"
-
-#: scripts/ui/inventario.gd
-msgid "Guardar en el baúl"
-msgstr "В сундук"
-
-#: scripts/ui/inventario.gd
-msgid "La %s Normal solo va al baúl si llevas otra arma cuerpo a cuerpo de repuesto: sin ella no tendrías con qué pegar."
-msgstr "Обычное оружие (%s) кладется в сундук, только если у тебя есть запасное оружие ближнего боя: иначе тебе будет нечем бить."
-
-#: scripts/ui/inventario.gd
-msgid "Depósito %d de %d s"
-msgstr "Бак %d из %d с"
-
-#: scripts/ui/inventario.gd
-msgid "%s · reserva %d"
-msgstr "%s · запас %d"
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable · %s · %s"
-msgstr "Метательное · %s · %s"
-
-#: scripts/ui/inventario.gd
-msgid "A mano"
-msgstr "В руке"
-
-#: scripts/ui/inventario.gd
-msgid "El baúl está lleno: haz sitio sacando algo."
-msgstr "Сундук полон: освободи место, достав что-нибудь."
-
-#: scripts/ui/inventario.gd
-msgid "Solo caben %d más en el baúl (%d por casilla): el resto se queda contigo."
-msgstr "В сундук влезет еще только %d (по %d в ячейке): остальное останется у тебя."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda el montón entero, con los que ya haya de estos."
-msgstr "Кладётся вся стопка, вместе с такими же, что уже есть."
-
-#: scripts/ui/inventario.gd
-msgid "%s · En la mochila"
-msgstr "%s · В рюкзаке"
-
-#: scripts/ui/inventario.gd
-msgid "Material"
-msgstr "Материал"
-
-#: scripts/ui/inventario.gd
-msgid "Objeto"
-msgstr "Предмет"
-
-#: scripts/ui/inventario.gd
-msgid "Munición · La llevas"
-msgstr "Патроны · При тебе"
-
-#: scripts/ui/inventario.gd
-msgid "Llena %s."
-msgstr "Заправляет: %s."
-
-#: scripts/ui/inventario.gd
-msgid "Es para %s."
-msgstr "Для оружия: %s."
-
-#: scripts/ui/inventario.gd
-msgid "%s · En el baúl"
-msgstr "%s · В сундуке"
-
-#: scripts/ui/inventario.gd
-msgid "Hay %d en el baúl"
-msgstr "В сундуке: %d"
-
-#: scripts/ui/inventario.gd
-msgid "Hay %d en esta casilla · %d en el baúl"
-msgstr "%d в этой ячейке · %d в сундуке"
-
-#: scripts/ui/inventario.gd
-msgid "Sacar uno"
-msgstr "Достать 1"
-
-#: scripts/ui/inventario.gd
-msgid "Sacar %d"
-msgstr "Достать %d"
-
-#: scripts/ui/inventario.gd
-msgid "Salen hasta %d de una vez a tu munición."
-msgstr "За раз выходит до %d в твои патроны."
-
-#: scripts/ui/inventario.gd
-msgid "Al acabar la partida se pierde toda la munición, también la del baúl."
-msgstr "В конце забега пропадают все патроны, даже те, что в сундуке."
-
-#: scripts/ui/inventario.gd
-msgid "Sale de uno en uno a tu munición."
-msgstr "Выходит по одному в твои патроны."
-
-#: scripts/ui/inventario.gd
-msgid "Sale de uno en uno a tu mochila; fuera del baúl, se pierde si caes."
-msgstr "Выходит по одному в рюкзак; вне сундука пропадет, если падешь."
-
-#: scripts/ui/inventario.gd
-msgid "No te cabe: tienes llenos los huecos de munición."
-msgstr "Не влезает: ячейки для патронов заполнены."
-
-#: scripts/ui/inventario.gd
-msgid "No te cabe: tienes la mochila llena."
-msgstr "Не влезает: рюкзак полон."
-
-#: scripts/ui/inventario.gd
-msgid "Sacar"
-msgstr "Достать"
-
-#: scripts/ui/inventario.gd
-msgid "%s · %s · En el baúl"
-msgstr "%s · %s · В сундуке"
-
-#: scripts/ui/inventario.gd
-msgid "Ya llevas una: se cambian, esta ocupa su sitio y la tuya entra en el baúl en su lugar."
-msgstr "Такое уже при тебе: они поменяются — это займет его место, а твое уйдет в сундук."
-
-#: scripts/ui/inventario.gd
-msgid "Sale a la mano; la que llevas pasa al repuesto (si ya llevas dos, la de la mano entra en el baúl en su lugar)."
-msgstr "Пойдет в руку; то, что в руке, станет запасным (если у тебя уже два, то, что в руке, уйдет в сундук)."
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable · %s · En el baúl"
-msgstr "Метательное · %s · В сундуке"
-
-#: scripts/ui/inventario.gd
-msgid "Salen de montón en montón, %d cada vez (los que te quepan)."
-msgstr "Выходят стопками, по %d за раз (сколько поместится)."
-
-#: scripts/ui/inventario.gd
-msgid "No te caben: tus montones de estos están llenos y no te queda hueco para otro."
-msgstr "Не влезают: твои стопки таких полны, и места для новой нет."
-
-#: scripts/ui/inventario.gd
-msgid "Te quedas sin arma a distancia hasta que la saques."
-msgstr "Без оружия дальнего боя ты останешься, пока не достанешь его."
-
-#: scripts/ui/inventario.gd
-msgid "En su lugar, a la mano, la %s de siempre."
-msgstr "Взамен в руке — то, что всегда при тебе: %s."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda en el baúl, con las partidas que le quedan."
-msgstr "Уходит в сундук с оставшимися забегами."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de este hueco."
-msgstr "Убирается все из этой ячейки (%d)."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda en el baúl."
-msgstr "Убирается в сундук."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de este hueco, y en el baúl quedan a salvo aunque caigas."
-msgstr "Убирается все из этой ячейки (%d), и в сундуке оно в сохранности, даже если падешь."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de esta casilla, y en el baúl quedan a salvo aunque caigas."
-msgstr "Убирается все из этой ячейки (%d), и в сундуке оно в сохранности, даже если падешь."
-
-#: scripts/ui/inventario.gd
-msgid "En el baúl queda a salvo aunque caigas."
-msgstr "В сундуке будет в сохранности, даже если падешь."
-
-#: scripts/ui/inventario.gd
-msgid "%s al repuesto; %s entra en el baúl en su lugar."
-msgstr "%s — в запас, а %s уходит в сундук."
-
-#: scripts/ui/inventario.gd
-msgid "%s a la mano; %s entra en el baúl en su lugar."
-msgstr "%s — в руку, а %s уходит в сундук."
-
-#: scripts/ui/inventario.gd
-msgid "El baúl no admite más: contigo se quedan %d de %s."
-msgstr "Сундук больше не вмещает: у тебя остается %d (%s)."
-
-#: scripts/ui/inventario.gd
-msgid "El baúl está lleno: contigo se quedan %s."
-msgstr "Сундук полон. Остается у тебя: %s."
-
-#: scripts/ui/inventario.gd
-msgid "¿Destruir %s? Se pierde para siempre: no se puede deshacer."
-msgstr "Уничтожить: %s? Пропадет навсегда, это не отменить."
-
-#: scripts/ui/inventario.gd
-msgid "Destruido: %s."
-msgstr "Уничтожено: %s."
-
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Banco de trabajo"
 msgstr "Верстак"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Materiales"
 msgstr "Материалы"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "Lo que llevas"
+msgstr "При тебе"
+
+#: scripts/ui/inventario/banco.gd
 msgid "En el baúl"
 msgstr "В сундуке"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Armas y lanzables"
 msgstr "Оружие и метательное"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/tactil.gd scripts/ui/taquilla.gd
+msgid "Cerrar"
+msgstr "Закрыть"
+
+#: scripts/ui/inventario/banco.gd
 msgid "Tienes %d"
 msgstr "У тебя: %d"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Te quedan %d de %d: se mejora uno y va al baúl"
 msgstr "Осталось %d из %d: одно улучшается и уходит в сундук"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Hay %d en el baúl: se mejora uno"
 msgstr "В сундуке %d: улучшается одно"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "Hay %d en el baúl"
+msgstr "В сундуке: %d"
+
+#: scripts/ui/inventario/banco.gd
 msgid "Sube a %s"
 msgstr "После улучшения — %s"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Cuesta %s."
 msgstr "Цена %s."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Ya es Épica"
 msgstr "Уже Эпическое"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Mejorar a %s"
 msgstr "Улучшить: %s"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "En la mano"
+msgstr "В руках"
+
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "De repuesto"
+msgstr "Запас"
+
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "A mano"
+msgstr "В руке"
+
+#: scripts/ui/inventario/banco.gd
 msgid "No llevas arma a distancia que mejorar."
 msgstr "Нет оружия дальнего боя, которое можно улучшить."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Ya es Épica: no se puede mejorar más."
 msgstr "Уже Эпическое: улучшать больше некуда."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "El baúl está lleno: haz sitio para poder mejorarlo."
 msgstr "Сундук полон: освободи место, чтобы улучшить."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material cuerpo a cuerpo"
 msgid_plural "%d materiales cuerpo a cuerpo"
 msgstr[0] "%d материал ближнего боя"
 msgstr[1] "%d материала ближнего боя"
 msgstr[2] "%d материалов ближнего боя"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material a distancia"
 msgid_plural "%d materiales a distancia"
 msgstr[0] "%d материал дальнего боя"
 msgstr[1] "%d материала дальнего боя"
 msgstr[2] "%d материалов дальнего боя"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material especial"
 msgid_plural "%d materiales especiales"
 msgstr[0] "%d особый материал"
 msgstr[1] "%d особых материала"
 msgstr[2] "%d особых материалов"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material lanzable"
 msgid_plural "%d materiales lanzables"
 msgstr[0] "%d метательный материал"
 msgstr[1] "%d метательных материала"
 msgstr[2] "%d метательных материалов"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
+msgid "¡Mejorado! Ahora es %s."
+msgstr "Улучшено! Теперь: %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Baúl"
+msgstr "Сундук"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objetos  %d / %d"
+msgstr "Предметы  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Munición  %d / %d"
+msgstr "Патроны  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Curas %d/%d"
+msgstr "Лечение %d/%d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Baúl  %d / %d"
+msgstr "Сундук  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objetos, armas y lanzables"
+msgstr "Предметы, оружие и метательное"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd
+msgid "Ordenar"
+msgstr "Разложить"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Guardar todo"
+msgstr "Убрать все"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Destruir"
+msgstr "Уничтожить"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "La pistola se ha quedado en el baúl y no llevas otra arma a distancia. Sácala de allí para volver a disparar."
+msgstr "Пистолет остался в сундуке, а другого оружия дальнего боя у тебя нет. Достань его оттуда, чтобы снова стрелять."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Guardar en el baúl"
+msgstr "В сундук"
+
+#: scripts/ui/inventario/baul.gd
+msgid "La %s Normal solo va al baúl si llevas otra arma cuerpo a cuerpo de repuesto: sin ella no tendrías con qué pegar."
+msgstr "Обычное оружие (%s) кладется в сундук, только если у тебя есть запасное оружие ближнего боя: иначе тебе будет нечем бить."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Depósito %d de %d s"
+msgstr "Бак %d из %d с"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Cargador %d de %d"
+msgstr "Магазин %d из %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · reserva %d"
+msgstr "%s · запас %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Lanzable · %s · %s"
+msgstr "Метательное · %s · %s"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Te quedan %d de %d"
+msgstr "Осталось %d из %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "El baúl está lleno: haz sitio sacando algo."
+msgstr "Сундук полон: освободи место, достав что-нибудь."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Solo caben %d más en el baúl (%d por casilla): el resto se queda contigo."
+msgstr "В сундук влезет еще только %d (по %d в ячейке): остальное останется у тебя."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda el montón entero, con los que ya haya de estos."
+msgstr "Кладётся вся стопка, вместе с такими же, что уже есть."
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · En la mochila"
+msgstr "%s · В рюкзаке"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Material"
+msgstr "Материал"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Para curar"
+msgstr "Лечение"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objeto"
+msgstr "Предмет"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Llevas %d"
+msgstr "С собой: %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Munición · La llevas"
+msgstr "Патроны · При тебе"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "%d en este hueco · llevas %d"
+msgstr "%d в этой ячейке · всего %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Llena %s."
+msgstr "Заправляет: %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Es para %s."
+msgstr "Для оружия: %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · En el baúl"
+msgstr "%s · В сундуке"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd scripts/ui/inventario/mochila.gd
+msgid "Munición"
+msgstr "Патроны"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Hay %d en esta casilla · %d en el baúl"
+msgstr "%d в этой ячейке · %d в сундуке"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar uno"
+msgstr "Достать 1"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar %d"
+msgstr "Достать %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Salen hasta %d de una vez a tu munición."
+msgstr "За раз выходит до %d в твои патроны."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Al acabar la partida se pierde toda la munición, también la del baúl."
+msgstr "В конце забега пропадают все патроны, даже те, что в сундуке."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale de uno en uno a tu munición."
+msgstr "Выходит по одному в твои патроны."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale de uno en uno a tu mochila; fuera del baúl, se pierde si caes."
+msgstr "Выходит по одному в рюкзак; вне сундука пропадет, если падешь."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te cabe: tienes llenos los huecos de munición."
+msgstr "Не влезает: ячейки для патронов заполнены."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te cabe: tienes la mochila llena."
+msgstr "Не влезает: рюкзак полон."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar"
+msgstr "Достать"
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · %s · En el baúl"
+msgstr "%s · %s · В сундуке"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Ya llevas una: se cambian, esta ocupa su sitio y la tuya entra en el baúl en su lugar."
+msgstr "Такое уже при тебе: они поменяются — это займет его место, а твое уйдет в сундук."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale a la mano; la que llevas pasa al repuesto (si ya llevas dos, la de la mano entra en el baúl en su lugar)."
+msgstr "Пойдет в руку; то, что в руке, станет запасным (если у тебя уже два, то, что в руке, уйдет в сундук)."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Lanzable · %s · En el baúl"
+msgstr "Метательное · %s · В сундуке"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Salen de montón en montón, %d cada vez (los que te quepan)."
+msgstr "Выходят стопками, по %d за раз (сколько поместится)."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te caben: tus montones de estos están llenos y no te queda hueco para otro."
+msgstr "Не влезают: твои стопки таких полны, и места для новой нет."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Te quedas sin arma a distancia hasta que la saques."
+msgstr "Без оружия дальнего боя ты останешься, пока не достанешь его."
+
+#: scripts/ui/inventario/baul.gd
+msgid "En su lugar, a la mano, la %s de siempre."
+msgstr "Взамен в руке — то, что всегда при тебе: %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda en el baúl, con las partidas que le quedan."
+msgstr "Уходит в сундук с оставшимися забегами."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de este hueco."
+msgstr "Убирается все из этой ячейки (%d)."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda en el baúl."
+msgstr "Убирается в сундук."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de este hueco, y en el baúl quedan a salvo aunque caigas."
+msgstr "Убирается все из этой ячейки (%d), и в сундуке оно в сохранности, даже если падешь."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de esta casilla, y en el baúl quedan a salvo aunque caigas."
+msgstr "Убирается все из этой ячейки (%d), и в сундуке оно в сохранности, даже если падешь."
+
+#: scripts/ui/inventario/baul.gd
+msgid "En el baúl queda a salvo aunque caigas."
+msgstr "В сундуке будет в сохранности, даже если падешь."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "%s al repuesto; %s entra en el baúl en su lugar."
+msgstr "%s — в запас, а %s уходит в сундук."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "%s a la mano; %s entra en el baúl en su lugar."
+msgstr "%s — в руку, а %s уходит в сундук."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "El baúl no admite más: contigo se quedan %d de %s."
+msgstr "Сундук больше не вмещает: у тебя остается %d (%s)."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "El baúl está lleno: contigo se quedan %s."
+msgstr "Сундук полон. Остается у тебя: %s."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "¿Destruir %s? Se pierde para siempre: no se puede deshacer."
+msgstr "Уничтожить: %s? Пропадет навсегда, это не отменить."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "Destruido: %s."
+msgstr "Уничтожено: %s."
+
+#: scripts/ui/inventario/colocar.gd scripts/ui/inventario/ficha.gd scripts/ui/ordenador.gd
+msgid "Cancelar"
+msgstr "Отмена"
+
+#: scripts/ui/inventario/colocar.gd
+msgid "Mover"
+msgstr "Переложить"
+
+#: scripts/ui/inventario/colocar.gd
+msgid "Elige su casilla nueva con las flechas o la cruceta y pulsa A o Intro. Si tiene algo, se cambian."
+msgstr "Выбери новую ячейку стрелками или крестовиной и нажми A или Enter. Если там что-то есть, они поменяются местами."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "tirar"
+msgstr "выбросить"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "elegir"
+msgstr "выбрать"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "cerrar"
+msgstr "закрыть"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ratón o dedo: tocar o arrastrar"
+msgstr "Мышь или палец: нажми или перетащи"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Depósito: %d de %d s"
+msgstr "Бак: %d из %d с"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Reserva: %s"
+msgstr "Запас: %s"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ponérmela"
+msgstr "Взять"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Tirar al suelo"
+msgstr "Выбросить"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Si la tiras, la de repuesto pasa a la mano."
+msgstr "Если выбросишь, в руку перейдет запасное."
+
+#: scripts/ui/inventario/ficha.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
+msgid "Daño"
+msgstr "Урон"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Cadencia"
+msgstr "Частота"
+
+#: scripts/ui/inventario/ficha.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
+msgid "Alcance"
+msgstr "Дальность"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Empuje"
+msgstr "Толчок"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Recarga"
+msgstr "Перезарядка"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Material de fabricación · Mejora armas"
+msgstr "Материал для изготовления · Улучшает оружие"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Objeto · Común"
+msgstr "Предмет · Обычный"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te devuelve un tercio de vida perdido y te cura %d."
+msgstr "Возвращает потерянную треть здоровья и лечит на %d."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te cura %d de vida, sin pasar del tercio en el que estás."
+msgstr "Лечит на %d, но не выше текущей трети."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Sin abrir el inventario, se usa con la tecla %s. Se llevan como mucho %d. Si caes, se pierde (en el baúl queda a salvo)."
+msgstr "Без инвентаря используется клавишей %s. Можно носить не больше %d. Если падешь, пропадет (в сундуке — в сохранности)."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Si caes, se pierde (en el baúl queda a salvo)."
+msgstr "Если падешь, пропадет (в сундуке — в сохранности)."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "La gastan %s (caben %d en cada hueco). Al tirarlo, el hueco entero se queda en el suelo en una caja."
+msgstr "Для оружия: %s (по %d в ячейке). Если выбросить, вся ячейка останется на полу в ящике."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Llena %s (caben %d en cada hueco). Se tira de uno en uno."
+msgstr "Заправляет: %s (по %d в ячейке). Выбрасывается по одному."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Lanzable"
+msgstr "Метательное"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te quedan %d de %d · %d en total"
+msgstr "Осталось %d из %d · всего %d"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Es lo que lanzas ahora."
+msgstr "Это ты сейчас бросаешь."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Con F lo eliges para lanzarlo."
+msgstr "Клавишей F выбираешь его для броска."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Cuando se acabe, entra otro montón de los de repuesto."
+msgstr "Когда закончится, в дело пойдет стопка из запаса."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Al repuesto"
+msgstr "В запас"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ya llevas a mano un montón lleno de estos: entrará cuando se acabe."
+msgstr "В руке уже полная стопка таких: эта пойдет в дело, когда та закончится."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "«A la mano» llena con estos el montón que llevas a mano."
+msgstr "«В руку» пополняет этими стопку в руке."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "«A la mano» lo cambia por %s, que pasa aquí."
+msgstr "«В руку» поменяет его местами с тем, что сейчас в руке: %s."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "A la mano"
+msgstr "В руку"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Equipada"
+msgstr "Экипировано"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Guardada"
+msgstr "Убрано"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Objetos"
+msgstr "Предметы"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Curas"
+msgstr "Лечение"
+
+#: scripts/ui/inventario/mochila.gd
+msgctxt "inventario"
+msgid "Seguir"
+msgstr "В игру"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Efecto secundario"
+msgstr "Побочный эффект"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Llave"
+msgstr "Ключ"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Maestra"
+msgstr "Мастер"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Nivel 1"
+msgstr "Уровень 1"
+
+#: scripts/ui/inventario/piezas.gd
+msgid "Especial"
+msgstr "Особое"
+
+#: scripts/ui/inventario/piezas.gd
+msgid "Sirve para mejorar %s en el banco de trabajo del taller."
+msgstr "Нужна, чтобы улучшать %s на верстаке в мастерской."
+
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bala"
 msgid_plural "%d balas"
 msgstr[0] "%d пуля"
 msgstr[1] "%d пули"
 msgstr[2] "%d пуль"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d cartucho"
 msgid_plural "%d cartuchos"
 msgstr[0] "%d заряд дроби"
 msgstr[1] "%d заряда дроби"
 msgstr[2] "%d зарядов дроби"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bala de cinta"
 msgid_plural "%d balas de cinta"
 msgstr[0] "%d патрон в ленте"
 msgstr[1] "%d патрона в ленте"
 msgstr[2] "%d патронов в ленте"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d granada de 40 mm"
 msgid_plural "%d granadas de 40 mm"
 msgstr[0] "%d граната 40 мм"
 msgstr[1] "%d гранаты 40 мм"
 msgstr[2] "%d гранат 40 мм"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d gasolina"
 msgid_plural "%d gasolinas"
 msgstr[0] "%d канистра бензина"
 msgstr[1] "%d канистры бензина"
 msgstr[2] "%d канистр бензина"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bidón de ácido"
 msgid_plural "%d bidones de ácido"
 msgstr[0] "%d бочка кислоты"
 msgstr[1] "%d бочки кислоты"
 msgstr[2] "%d бочек кислоты"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bombona de nitrógeno"
 msgid_plural "%d bombonas de nitrógeno"
 msgstr[0] "%d баллон азота"
 msgstr[1] "%d баллона азота"
 msgstr[2] "%d баллонов азота"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d batería"
 msgid_plural "%d baterías"
 msgstr[0] "%d батарея"
 msgstr[1] "%d батареи"
 msgstr[2] "%d батарей"
 
-#: scripts/ui/inventario.gd
-msgid "¡Mejorado! Ahora es %s."
-msgstr "Улучшено! Теперь: %s."
-
-#: scripts/ui/inventario.gd
-msgid "Suelta aquí"
-msgstr "Отпусти здесь"
-
-#: scripts/ui/inventario.gd
-msgid "para guardarlo en el baúl"
-msgstr "чтобы убрать в сундук"
-
-#: scripts/ui/inventario.gd
-msgid "para sacar uno"
-msgstr "чтобы взять одну штуку"
-
-#: scripts/ui/inventario.gd
-msgid "para sacarla"
-msgstr "чтобы достать"
-
-#: scripts/ui/inventario.gd
-msgid "para tirarlo al suelo"
-msgstr "чтобы выбросить на пол"
-
-#: scripts/ui/inventario.gd
-msgid "se queda a tus pies"
-msgstr "останется у твоих ног"
-
-#: scripts/ui/inventario.gd
-msgid "y la de repuesto pasa a la mano"
-msgstr "а запасное перейдет в руку"
-
-#: scripts/ui/inventario.gd
-msgid "Mover"
-msgstr "Переложить"
-
-#: scripts/ui/inventario.gd
-msgid "Elige su casilla nueva con las flechas o la cruceta y pulsa A o Intro. Si tiene algo, se cambian."
-msgstr "Выбери новую ячейку стрелками или крестовиной и нажми A или Enter. Если там что-то есть, они поменяются местами."
-
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Barre un abanico muy ancho y echa lejos a los durmientes."
 msgstr "Метет очень широким веером и отбрасывает спящих далеко."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Un golpe fuerte que empuja a los durmientes."
 msgstr "Мощный удар, отталкивающий спящих."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Muy rápido, pero hay que arrimarse."
 msgstr "Очень быстрый, но надо подойти вплотную."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Lenta, pero un durmiente normal cae de un solo golpe. Llega lejos, recto hacia delante."
 msgstr "Медленная, но обычный спящий падает с одного удара. Бьёт далеко, прямо вперёд."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Desenvaina de golpe y corta de abajo arriba. Rápida, con un abanico medio."
 msgstr "Выхватывается молниеносно и рубит снизу вверх. Быстрая, бьёт средним веером."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Dispara de una en una, recto y lejos."
 msgstr "Стреляет по одной пуле, прямо и далеко."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Cinco perdigones en abanico. Se recarga de cartucho en cartucho."
 msgstr "Пять дробин веером. Заряжается по одному патрону."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Ráfagas muy rápidas. Gasta las mismas balas que la pistola."
 msgstr "Очень быстрые очереди. Тратит те же пули, что и пистолет."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Tarda un momento en arrancar y luego no para. Pesa: andas más despacio. Gasta cinta de balas."
 msgstr "Раскручивается не сразу, но потом не останавливается. Тяжёлый: идёшь медленнее. Тратит пулемётную ленту."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Granadas que revientan al tocar algo y hacen daño alrededor (¡también a ti!). Se recarga de una en una."
 msgstr "Гранаты взрываются от касания и ранят всех вокруг (и тебя тоже!). Заряжается по одной."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Llamarada continua que quema a todos. Se llena con gasolina."
 msgstr "Непрерывное пламя, которое жжет всех. Заправляется бензином."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Chorro de ácido continuo que corroe a todos. Se llena con bidones de ácido."
 msgstr "Непрерывная струя кислоты, разъедающая всех. Заправляется бочками кислоты."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Nube helada que no hace daño: enfría a todos hasta congelarlos, y luego se rematan con otra arma. Se llena con bombonas de nitrógeno."
 msgstr "Ледяное облако без урона: охлаждает всех, пока они не замерзнут, а потом их добивают другим оружием. Заправляется баллонами азота."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Rayo continuo que aturde y salta al durmiente de al lado. Se llena con baterías."
 msgstr "Непрерывный луч оглушает и перескакивает на соседнего спящего. Заряжается батареями."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Se rompe y deja un charco de fuego que quema a los durmientes."
 msgstr "Разбивается и оставляет лужу огня, которая жжет спящих."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Bota, rueda y explota a los 2 segundos."
 msgstr "Отскакивает, катится и взрывается через 2 секунды."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Suena, atrae a los durmientes 3 s y explota."
 msgstr "Шумит, 3 с приманивает спящих и взрывается."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Explota y deja a los durmientes congelados 3 s."
 msgstr "Взрывается и замораживает спящих на 3 с."
 

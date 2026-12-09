@@ -201,11 +201,11 @@ msgstr "Lança-gelo"
 msgid "Lanza rayos"
 msgstr "Lança-raios"
 
-#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/mochila.gd scripts/ui/inventario/piezas.gd scripts/ui/tienda_armas.gd
 msgid "Cuerpo a cuerpo"
 msgstr "Corpo a corpo"
 
-#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/armas.gd scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd scripts/ui/inventario/mochila.gd scripts/ui/inventario/piezas.gd scripts/ui/tienda_armas.gd
 msgid "A distancia"
 msgstr "À distância"
 
@@ -1143,7 +1143,7 @@ msgstr "Combate"
 msgid "Armas y mutaciones"
 msgstr "Armas e mutações"
 
-#: scripts/datos/logros.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/datos/logros.gd scripts/ui/inventario/banco.gd scripts/ui/tienda_armas.gd
 msgid "Especiales"
 msgstr "Especiais"
 
@@ -1243,7 +1243,7 @@ msgstr "o gordo deixa cair"
 msgid "lo suelta cualquier durmiente"
 msgstr "qualquer adormecido deixa cair"
 
-#: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario.gd scripts/ui/ordenador.gd
+#: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario/baul_guardar.gd scripts/ui/ordenador.gd
 msgid "%s y %s"
 msgstr "%s e %s"
 
@@ -3697,7 +3697,7 @@ msgstr "+munição"
 msgid "¡¡¡NO PUEDO LLEVAR MÁS!!!"
 msgstr "NÃO CONSIGO CARREGAR MAIS!!!"
 
-#: scripts/nucleo/partida.gd scripts/ui/inventario.gd
+#: scripts/nucleo/partida.gd scripts/ui/inventario/baul_guardar.gd
 msgid "%s: es su última partida; al acabarla, se destruye."
 msgstr "%s: é a sua última partida; ao terminar, se destrói."
 
@@ -3857,7 +3857,7 @@ msgstr "%s ou %s"
 msgid "Lo básico"
 msgstr "O básico"
 
-#: scripts/nucleo/tutoriales.gd scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/opciones.gd
+#: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/menus.gd scripts/ui/opciones.gd
 msgid "Armas"
 msgstr "Armas"
 
@@ -4093,7 +4093,7 @@ msgstr "Sem munição, Johnny saca a arma de corpo a corpo."
 msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."
 msgstr "Cuidado! Atirar dentro de um apartamento acorda todos os adormecidos."
 
-#: scripts/nucleo/tutoriales.gd scripts/ui/inventario.gd scripts/ui/tienda_armas.gd
+#: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd scripts/ui/tienda_armas.gd
 msgid "Lanzables"
 msgstr "Arremessáveis"
 
@@ -4933,7 +4933,7 @@ msgstr "Me viram! Lá vêm eles..."
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "O cômodo está em chamas! Longe das paredes"
 
-#: scripts/peligros/cuadro.gd scripts/ui/inventario.gd
+#: scripts/peligros/cuadro.gd scripts/ui/inventario/arrastrar.gd scripts/ui/inventario/ficha.gd
 msgid "Usar"
 msgstr "Usar"
 
@@ -5954,691 +5954,691 @@ msgid "Vacía"
 msgstr "Vazio"
 
 #: scripts/ui/inventario.gd
-msgid "Equipada"
-msgstr "Equipada"
-
-#: scripts/ui/inventario.gd
-msgid "Guardada"
-msgstr "Guardada"
-
-#: scripts/ui/inventario.gd
-msgid "Objetos"
-msgstr "Objetos"
-
-#: scripts/ui/inventario.gd
-msgid "Munición"
-msgstr "Munição"
-
-#: scripts/ui/inventario.gd
-msgid "Curas"
-msgstr "Curas"
-
-#: scripts/ui/inventario.gd
-msgid "Ordenar"
-msgstr "Organizar"
-
-#: scripts/ui/inventario.gd
-msgctxt "inventario"
-msgid "Seguir"
-msgstr "Continuar"
-
-#: scripts/ui/inventario.gd
-msgid "Efecto secundario"
-msgstr "Efeito colateral"
-
-#: scripts/ui/inventario.gd
-msgid "Llave"
-msgstr "Chave"
-
-#: scripts/ui/inventario.gd
-msgid "Maestra"
-msgstr "Mestra"
-
-#: scripts/ui/inventario.gd
-msgid "Nivel 1"
-msgstr "Nível 1"
-
-#: scripts/ui/inventario.gd
-msgid "tirar"
-msgstr "largar"
-
-#: scripts/ui/inventario.gd
-msgid "elegir"
-msgstr "escolher"
-
-#: scripts/ui/inventario.gd scripts/ui/ordenador.gd
-msgid "Cancelar"
-msgstr "Cancelar"
-
-#: scripts/ui/inventario.gd
-msgid "cerrar"
-msgstr "fechar"
-
-#: scripts/ui/inventario.gd
-msgid "Ratón o dedo: tocar o arrastrar"
-msgstr "Mouse ou dedo: tocar ou arrastar"
-
-#: scripts/ui/inventario.gd
-msgid "Especial"
-msgstr "Especial"
-
-#: scripts/ui/inventario.gd
-msgid "La pistola se ha quedado en el baúl y no llevas otra arma a distancia. Sácala de allí para volver a disparar."
-msgstr "A pistola ficou no baú e você não leva outra arma à distância. Tire-a de lá para voltar a atirar."
-
-#: scripts/ui/inventario.gd
-msgid "Depósito: %d de %d s"
-msgstr "Tanque: %d de %d s"
-
-#: scripts/ui/inventario.gd
-msgid "Cargador %d de %d"
-msgstr "Pente %d de %d"
-
-#: scripts/ui/inventario.gd
-msgid "Reserva: %s"
-msgstr "Reserva: %s"
-
-#: scripts/ui/inventario.gd
-msgid "Ponérmela"
-msgstr "Equipar"
-
-#: scripts/ui/inventario.gd
-msgid "Tirar al suelo"
-msgstr "Largar no chão"
-
-#: scripts/ui/inventario.gd
-msgid "Si la tiras, la de repuesto pasa a la mano."
-msgstr "Se você largar, a de reserva vai para a mão."
-
-#: scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
-msgid "Daño"
-msgstr "Dano"
-
-#: scripts/ui/inventario.gd
-msgid "Cadencia"
-msgstr "Cadência"
-
-#: scripts/ui/inventario.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
-msgid "Alcance"
-msgstr "Alcance"
-
-#: scripts/ui/inventario.gd
-msgid "Empuje"
-msgstr "Empurrão"
-
-#: scripts/ui/inventario.gd
-msgid "Recarga"
-msgstr "Recarga"
-
-#: scripts/ui/inventario.gd
-msgid "Para curar"
-msgstr "Para curar"
-
-#: scripts/ui/inventario.gd
-msgid "Material de fabricación · Mejora armas"
-msgstr "Material de fabricação · Melhora armas"
-
-#: scripts/ui/inventario.gd
-msgid "Objeto · Común"
-msgstr "Objeto · Comum"
-
-#: scripts/ui/inventario.gd
-msgid "Llevas %d"
-msgstr "Você tem %d"
-
-#: scripts/ui/inventario.gd
-msgid "Te devuelve un tercio de vida perdido y te cura %d."
-msgstr "Devolve um terço de vida perdido e te cura %d."
-
-#: scripts/ui/inventario.gd
-msgid "Te cura %d de vida, sin pasar del tercio en el que estás."
-msgstr "Te cura %d de vida, sem passar do terço em que você está."
-
-#: scripts/ui/inventario.gd
-msgid "Sin abrir el inventario, se usa con la tecla %s. Se llevan como mucho %d. Si caes, se pierde (en el baúl queda a salvo)."
-msgstr "Sem abrir o inventário, use com a tecla %s. Dá para levar no máximo %d. Se você cair, perde (no baú fica a salvo)."
-
-#: scripts/ui/inventario.gd
-msgid "Destruir"
-msgstr "Destruir"
-
-#: scripts/ui/inventario.gd
-msgid "Si caes, se pierde (en el baúl queda a salvo)."
-msgstr "Se você cair, perde (no baú fica a salvo)."
-
-#: scripts/ui/inventario.gd
-msgid "Sirve para mejorar %s en el banco de trabajo del taller."
-msgstr "Serve para melhorar %s na bancada da oficina."
-
-#: scripts/ui/inventario.gd
-msgid "%d en este hueco · llevas %d"
-msgstr "%d neste espaço · você tem %d"
-
-#: scripts/ui/inventario.gd
-msgid "La gastan %s (caben %d en cada hueco). Al tirarlo, el hueco entero se queda en el suelo en una caja."
-msgstr "Quem usa: %s (cabem %d em cada espaço). Ao largar, o espaço inteiro fica no chão numa caixa."
-
-#: scripts/ui/inventario.gd
-msgid "Llena %s (caben %d en cada hueco). Se tira de uno en uno."
-msgstr "Abastece %s (cabem %d em cada espaço). Ao largar, sai um por vez."
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable"
-msgstr "Arremessável"
-
-#: scripts/ui/inventario.gd
-msgid "Te quedan %d de %d · %d en total"
-msgstr "Restam %d de %d · %d no total"
-
-#: scripts/ui/inventario.gd
-msgid "Te quedan %d de %d"
-msgstr "Restam %d de %d"
-
-#: scripts/ui/inventario.gd
-msgid "Es lo que lanzas ahora."
-msgstr "É o que você arremessa agora."
-
-#: scripts/ui/inventario.gd
-msgid "Con F lo eliges para lanzarlo."
-msgstr "Com F você escolhe para arremessar."
-
-#: scripts/ui/inventario.gd
-msgid "Cuando se acabe, entra otro montón de los de repuesto."
-msgstr "Quando acabar, entra outra pilha da reserva."
-
-#: scripts/ui/inventario.gd
-msgid "Al repuesto"
-msgstr "Para a reserva"
-
-#: scripts/ui/inventario.gd
-msgid "Ya llevas a mano un montón lleno de estos: entrará cuando se acabe."
-msgstr "Você já tem na mão uma pilha cheia destes: esta entra quando aquela acabar."
-
-#: scripts/ui/inventario.gd
-msgid "«A la mano» llena con estos el montón que llevas a mano."
-msgstr "\"Para a mão\" completa com estes a pilha que você tem na mão."
-
-#: scripts/ui/inventario.gd
-msgid "«A la mano» lo cambia por %s, que pasa aquí."
-msgstr "\"Para a mão\" troca de lugar com %s, que vem para cá."
-
-#: scripts/ui/inventario.gd
-msgid "A la mano"
-msgstr "Para a mão"
-
-#: scripts/ui/inventario.gd
 msgid "Te has curado %d de vida."
 msgstr "Você recuperou %d de vida."
 
-#: scripts/ui/inventario.gd
-msgid "Baúl"
-msgstr "Baú"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "Suelta aquí"
+msgstr "Solte aqui"
 
-#: scripts/ui/inventario.gd
-msgid "Lo que llevas"
-msgstr "O que você leva"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para guardarlo en el baúl"
+msgstr "para guardar no baú"
 
-#: scripts/ui/inventario.gd
-msgid "Objetos  %d / %d"
-msgstr "Objetos  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para sacar uno"
+msgstr "para retirar um"
 
-#: scripts/ui/inventario.gd
-msgid "Munición  %d / %d"
-msgstr "Munição  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para sacarla"
+msgstr "para retirar"
 
-#: scripts/ui/inventario.gd
-msgid "Curas %d/%d"
-msgstr "Curas %d/%d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "para tirarlo al suelo"
+msgstr "para largar no chão"
 
-#: scripts/ui/inventario.gd
-msgid "Baúl  %d / %d"
-msgstr "Baú  %d / %d"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "se queda a tus pies"
+msgstr "fica aos seus pés"
 
-#: scripts/ui/inventario.gd
-msgid "Objetos, armas y lanzables"
-msgstr "Objetos, armas e arremessáveis"
+#: scripts/ui/inventario/arrastrar.gd
+msgid "y la de repuesto pasa a la mano"
+msgstr "e a de reserva vai para a mão"
 
-#: scripts/ui/inventario.gd
-msgid "Guardar todo"
-msgstr "Guardar tudo"
-
-#: scripts/ui/inventario.gd scripts/ui/tactil.gd scripts/ui/taquilla.gd
-msgid "Cerrar"
-msgstr "Fechar"
-
-#: scripts/ui/inventario.gd
-msgid "En la mano"
-msgstr "Na mão"
-
-#: scripts/ui/inventario.gd
-msgid "De repuesto"
-msgstr "Reserva"
-
-#: scripts/ui/inventario.gd
-msgid "Guardar en el baúl"
-msgstr "Guardar no baú"
-
-#: scripts/ui/inventario.gd
-msgid "La %s Normal solo va al baúl si llevas otra arma cuerpo a cuerpo de repuesto: sin ella no tendrías con qué pegar."
-msgstr "A arma Normal (%s) só vai para o baú se você levar outra arma corpo a corpo de reserva: sem ela, não teria com o que bater."
-
-#: scripts/ui/inventario.gd
-msgid "Depósito %d de %d s"
-msgstr "Tanque %d de %d s"
-
-#: scripts/ui/inventario.gd
-msgid "%s · reserva %d"
-msgstr "%s · reserva %d"
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable · %s · %s"
-msgstr "Arremessável · %s · %s"
-
-#: scripts/ui/inventario.gd
-msgid "A mano"
-msgstr "Na mão"
-
-#: scripts/ui/inventario.gd
-msgid "El baúl está lleno: haz sitio sacando algo."
-msgstr "O baú está cheio: abra espaço tirando algo."
-
-#: scripts/ui/inventario.gd
-msgid "Solo caben %d más en el baúl (%d por casilla): el resto se queda contigo."
-msgstr "Só cabem mais %d no baú (%d por espaço): o resto fica com você."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda el montón entero, con los que ya haya de estos."
-msgstr "Guarda-se o monte inteiro, junto com os que já houver destes."
-
-#: scripts/ui/inventario.gd
-msgid "%s · En la mochila"
-msgstr "%s · Na mochila"
-
-#: scripts/ui/inventario.gd
-msgid "Material"
-msgstr "Material"
-
-#: scripts/ui/inventario.gd
-msgid "Objeto"
-msgstr "Objeto"
-
-#: scripts/ui/inventario.gd
-msgid "Munición · La llevas"
-msgstr "Munição · Com você"
-
-#: scripts/ui/inventario.gd
-msgid "Llena %s."
-msgstr "Abastece %s."
-
-#: scripts/ui/inventario.gd
-msgid "Es para %s."
-msgstr "É para %s."
-
-#: scripts/ui/inventario.gd
-msgid "%s · En el baúl"
-msgstr "%s · No baú"
-
-#: scripts/ui/inventario.gd
-msgid "Hay %d en el baúl"
-msgstr "Tem %d no baú"
-
-#: scripts/ui/inventario.gd
-msgid "Hay %d en esta casilla · %d en el baúl"
-msgstr "Tem %d neste espaço · %d no baú"
-
-#: scripts/ui/inventario.gd
-msgid "Sacar uno"
-msgstr "Retirar um"
-
-#: scripts/ui/inventario.gd
-msgid "Sacar %d"
-msgstr "Retirar %d"
-
-#: scripts/ui/inventario.gd
-msgid "Salen hasta %d de una vez a tu munición."
-msgstr "Saem até %d de uma vez para a sua munição."
-
-#: scripts/ui/inventario.gd
-msgid "Al acabar la partida se pierde toda la munición, también la del baúl."
-msgstr "Ao terminar a partida, toda a munição se perde, inclusive a do baú."
-
-#: scripts/ui/inventario.gd
-msgid "Sale de uno en uno a tu munición."
-msgstr "Sai de um em um para a sua munição."
-
-#: scripts/ui/inventario.gd
-msgid "Sale de uno en uno a tu mochila; fuera del baúl, se pierde si caes."
-msgstr "Sai de um em um para a sua mochila; fora do baú, se perde se você cair."
-
-#: scripts/ui/inventario.gd
-msgid "No te cabe: tienes llenos los huecos de munición."
-msgstr "Não cabe: seus espaços de munição estão cheios."
-
-#: scripts/ui/inventario.gd
-msgid "No te cabe: tienes la mochila llena."
-msgstr "Não cabe: sua mochila está cheia."
-
-#: scripts/ui/inventario.gd
-msgid "Sacar"
-msgstr "Retirar"
-
-#: scripts/ui/inventario.gd
-msgid "%s · %s · En el baúl"
-msgstr "%s · %s · No baú"
-
-#: scripts/ui/inventario.gd
-msgid "Ya llevas una: se cambian, esta ocupa su sitio y la tuya entra en el baúl en su lugar."
-msgstr "Você já leva uma: elas trocam, esta ocupa o lugar e a sua entra no baú."
-
-#: scripts/ui/inventario.gd
-msgid "Sale a la mano; la que llevas pasa al repuesto (si ya llevas dos, la de la mano entra en el baúl en su lugar)."
-msgstr "Vai para a mão; a que você leva passa para a reserva (se já levar duas, a da mão entra no baú no lugar dela)."
-
-#: scripts/ui/inventario.gd
-msgid "Lanzable · %s · En el baúl"
-msgstr "Arremessável · %s · No baú"
-
-#: scripts/ui/inventario.gd
-msgid "Salen de montón en montón, %d cada vez (los que te quepan)."
-msgstr "Saem de monte em monte, %d de cada vez (os que couberem)."
-
-#: scripts/ui/inventario.gd
-msgid "No te caben: tus montones de estos están llenos y no te queda hueco para otro."
-msgstr "Não cabem: suas pilhas destes estão cheias e não sobra espaço para outra."
-
-#: scripts/ui/inventario.gd
-msgid "Te quedas sin arma a distancia hasta que la saques."
-msgstr "Você fica sem arma à distância até tirá-la."
-
-#: scripts/ui/inventario.gd
-msgid "En su lugar, a la mano, la %s de siempre."
-msgstr "Na mão, no lugar dela, volta a de sempre: %s."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda en el baúl, con las partidas que le quedan."
-msgstr "Vai para o baú com as partidas que lhe restam."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de este hueco."
-msgstr "Os %d deste espaço são guardados."
-
-#: scripts/ui/inventario.gd
-msgid "Se guarda en el baúl."
-msgstr "É guardado no baú."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de este hueco, y en el baúl quedan a salvo aunque caigas."
-msgstr "Os %d deste espaço são guardados, e no baú ficam a salvo mesmo se você cair."
-
-#: scripts/ui/inventario.gd
-msgid "Se guardan los %d de esta casilla, y en el baúl quedan a salvo aunque caigas."
-msgstr "Os %d deste espaço são guardados, e no baú ficam a salvo mesmo se você cair."
-
-#: scripts/ui/inventario.gd
-msgid "En el baúl queda a salvo aunque caigas."
-msgstr "No baú fica a salvo mesmo se você cair."
-
-#: scripts/ui/inventario.gd
-msgid "%s al repuesto; %s entra en el baúl en su lugar."
-msgstr "%s vai para a reserva; %s entra no baú no lugar."
-
-#: scripts/ui/inventario.gd
-msgid "%s a la mano; %s entra en el baúl en su lugar."
-msgstr "%s vai para a mão; %s entra no baú no lugar."
-
-#: scripts/ui/inventario.gd
-msgid "El baúl no admite más: contigo se quedan %d de %s."
-msgstr "O baú não aceita mais: ficam com você %d de %s."
-
-#: scripts/ui/inventario.gd
-msgid "El baúl está lleno: contigo se quedan %s."
-msgstr "O baú está cheio: ficam com você %s."
-
-#: scripts/ui/inventario.gd
-msgid "¿Destruir %s? Se pierde para siempre: no se puede deshacer."
-msgstr "Destruir %s? Some para sempre: não dá para desfazer."
-
-#: scripts/ui/inventario.gd
-msgid "Destruido: %s."
-msgstr "Você destruiu: %s."
-
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Banco de trabajo"
 msgstr "Bancada"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Materiales"
 msgstr "Materiais"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "Lo que llevas"
+msgstr "O que você leva"
+
+#: scripts/ui/inventario/banco.gd
 msgid "En el baúl"
 msgstr "No baú"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Armas y lanzables"
 msgstr "Armas e arremessáveis"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/tactil.gd scripts/ui/taquilla.gd
+msgid "Cerrar"
+msgstr "Fechar"
+
+#: scripts/ui/inventario/banco.gd
 msgid "Tienes %d"
 msgstr "Você tem %d"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Te quedan %d de %d: se mejora uno y va al baúl"
 msgstr "Restam %d de %d: um é melhorado e vai para o baú"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Hay %d en el baúl: se mejora uno"
 msgstr "Há %d no baú: um é melhorado"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "Hay %d en el baúl"
+msgstr "Tem %d no baú"
+
+#: scripts/ui/inventario/banco.gd
 msgid "Sube a %s"
 msgstr "Sobe para %s"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Cuesta %s."
 msgstr "Custa %s."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Ya es Épica"
 msgstr "Já é Épica"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Mejorar a %s"
 msgstr "Melhorar para %s"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "En la mano"
+msgstr "Na mão"
+
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "De repuesto"
+msgstr "Reserva"
+
+#: scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd
+msgid "A mano"
+msgstr "Na mão"
+
+#: scripts/ui/inventario/banco.gd
 msgid "No llevas arma a distancia que mejorar."
 msgstr "Você não tem arma à distância para melhorar."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "Ya es Épica: no se puede mejorar más."
 msgstr "Já é Épica: não dá para melhorar mais."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "El baúl está lleno: haz sitio para poder mejorarlo."
 msgstr "O baú está cheio: abra espaço para poder melhorá-lo."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material cuerpo a cuerpo"
 msgid_plural "%d materiales cuerpo a cuerpo"
 msgstr[0] "%d material corpo a corpo"
 msgstr[1] "%d materiais corpo a corpo"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material a distancia"
 msgid_plural "%d materiales a distancia"
 msgstr[0] "%d material à distância"
 msgstr[1] "%d materiais à distância"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material especial"
 msgid_plural "%d materiales especiales"
 msgstr[0] "%d material especial"
 msgstr[1] "%d materiais especiais"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
 msgid "%d material lanzable"
 msgid_plural "%d materiales lanzables"
 msgstr[0] "%d material arremessável"
 msgstr[1] "%d materiais arremessáveis"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/banco.gd
+msgid "¡Mejorado! Ahora es %s."
+msgstr "Melhorado! Agora é %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Baúl"
+msgstr "Baú"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objetos  %d / %d"
+msgstr "Objetos  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Munición  %d / %d"
+msgstr "Munição  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Curas %d/%d"
+msgstr "Curas %d/%d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Baúl  %d / %d"
+msgstr "Baú  %d / %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objetos, armas y lanzables"
+msgstr "Objetos, armas e arremessáveis"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd
+msgid "Ordenar"
+msgstr "Organizar"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Guardar todo"
+msgstr "Guardar tudo"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Destruir"
+msgstr "Destruir"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "La pistola se ha quedado en el baúl y no llevas otra arma a distancia. Sácala de allí para volver a disparar."
+msgstr "A pistola ficou no baú e você não leva outra arma à distância. Tire-a de lá para voltar a atirar."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Guardar en el baúl"
+msgstr "Guardar no baú"
+
+#: scripts/ui/inventario/baul.gd
+msgid "La %s Normal solo va al baúl si llevas otra arma cuerpo a cuerpo de repuesto: sin ella no tendrías con qué pegar."
+msgstr "A arma Normal (%s) só vai para o baú se você levar outra arma corpo a corpo de reserva: sem ela, não teria com o que bater."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Depósito %d de %d s"
+msgstr "Tanque %d de %d s"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Cargador %d de %d"
+msgstr "Pente %d de %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · reserva %d"
+msgstr "%s · reserva %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Lanzable · %s · %s"
+msgstr "Arremessável · %s · %s"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Te quedan %d de %d"
+msgstr "Restam %d de %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "El baúl está lleno: haz sitio sacando algo."
+msgstr "O baú está cheio: abra espaço tirando algo."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Solo caben %d más en el baúl (%d por casilla): el resto se queda contigo."
+msgstr "Só cabem mais %d no baú (%d por espaço): o resto fica com você."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda el montón entero, con los que ya haya de estos."
+msgstr "Guarda-se o monte inteiro, junto com os que já houver destes."
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · En la mochila"
+msgstr "%s · Na mochila"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Material"
+msgstr "Material"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Para curar"
+msgstr "Para curar"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Objeto"
+msgstr "Objeto"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "Llevas %d"
+msgstr "Você tem %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Munición · La llevas"
+msgstr "Munição · Com você"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd
+msgid "%d en este hueco · llevas %d"
+msgstr "%d neste espaço · você tem %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Llena %s."
+msgstr "Abastece %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Es para %s."
+msgstr "É para %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · En el baúl"
+msgstr "%s · No baú"
+
+#: scripts/ui/inventario/baul.gd scripts/ui/inventario/ficha.gd scripts/ui/inventario/mochila.gd
+msgid "Munición"
+msgstr "Munição"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Hay %d en esta casilla · %d en el baúl"
+msgstr "Tem %d neste espaço · %d no baú"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar uno"
+msgstr "Retirar um"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar %d"
+msgstr "Retirar %d"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Salen hasta %d de una vez a tu munición."
+msgstr "Saem até %d de uma vez para a sua munição."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Al acabar la partida se pierde toda la munición, también la del baúl."
+msgstr "Ao terminar a partida, toda a munição se perde, inclusive a do baú."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale de uno en uno a tu munición."
+msgstr "Sai de um em um para a sua munição."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale de uno en uno a tu mochila; fuera del baúl, se pierde si caes."
+msgstr "Sai de um em um para a sua mochila; fora do baú, se perde se você cair."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te cabe: tienes llenos los huecos de munición."
+msgstr "Não cabe: seus espaços de munição estão cheios."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te cabe: tienes la mochila llena."
+msgstr "Não cabe: sua mochila está cheia."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sacar"
+msgstr "Retirar"
+
+#: scripts/ui/inventario/baul.gd
+msgid "%s · %s · En el baúl"
+msgstr "%s · %s · No baú"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Ya llevas una: se cambian, esta ocupa su sitio y la tuya entra en el baúl en su lugar."
+msgstr "Você já leva uma: elas trocam, esta ocupa o lugar e a sua entra no baú."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Sale a la mano; la que llevas pasa al repuesto (si ya llevas dos, la de la mano entra en el baúl en su lugar)."
+msgstr "Vai para a mão; a que você leva passa para a reserva (se já levar duas, a da mão entra no baú no lugar dela)."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Lanzable · %s · En el baúl"
+msgstr "Arremessável · %s · No baú"
+
+#: scripts/ui/inventario/baul.gd
+msgid "Salen de montón en montón, %d cada vez (los que te quepan)."
+msgstr "Saem de monte em monte, %d de cada vez (os que couberem)."
+
+#: scripts/ui/inventario/baul.gd
+msgid "No te caben: tus montones de estos están llenos y no te queda hueco para otro."
+msgstr "Não cabem: suas pilhas destes estão cheias e não sobra espaço para outra."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Te quedas sin arma a distancia hasta que la saques."
+msgstr "Você fica sem arma à distância até tirá-la."
+
+#: scripts/ui/inventario/baul.gd
+msgid "En su lugar, a la mano, la %s de siempre."
+msgstr "Na mão, no lugar dela, volta a de sempre: %s."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda en el baúl, con las partidas que le quedan."
+msgstr "Vai para o baú com as partidas que lhe restam."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de este hueco."
+msgstr "Os %d deste espaço são guardados."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guarda en el baúl."
+msgstr "É guardado no baú."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de este hueco, y en el baúl quedan a salvo aunque caigas."
+msgstr "Os %d deste espaço são guardados, e no baú ficam a salvo mesmo se você cair."
+
+#: scripts/ui/inventario/baul.gd
+msgid "Se guardan los %d de esta casilla, y en el baúl quedan a salvo aunque caigas."
+msgstr "Os %d deste espaço são guardados, e no baú ficam a salvo mesmo se você cair."
+
+#: scripts/ui/inventario/baul.gd
+msgid "En el baúl queda a salvo aunque caigas."
+msgstr "No baú fica a salvo mesmo se você cair."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "%s al repuesto; %s entra en el baúl en su lugar."
+msgstr "%s vai para a reserva; %s entra no baú no lugar."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "%s a la mano; %s entra en el baúl en su lugar."
+msgstr "%s vai para a mão; %s entra no baú no lugar."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "El baúl no admite más: contigo se quedan %d de %s."
+msgstr "O baú não aceita mais: ficam com você %d de %s."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "El baúl está lleno: contigo se quedan %s."
+msgstr "O baú está cheio: ficam com você %s."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "¿Destruir %s? Se pierde para siempre: no se puede deshacer."
+msgstr "Destruir %s? Some para sempre: não dá para desfazer."
+
+#: scripts/ui/inventario/baul_guardar.gd
+msgid "Destruido: %s."
+msgstr "Você destruiu: %s."
+
+#: scripts/ui/inventario/colocar.gd scripts/ui/inventario/ficha.gd scripts/ui/ordenador.gd
+msgid "Cancelar"
+msgstr "Cancelar"
+
+#: scripts/ui/inventario/colocar.gd
+msgid "Mover"
+msgstr "Mover"
+
+#: scripts/ui/inventario/colocar.gd
+msgid "Elige su casilla nueva con las flechas o la cruceta y pulsa A o Intro. Si tiene algo, se cambian."
+msgstr "Escolha o novo espaço com as setas ou o direcional e aperte A ou Enter. Se tiver algo, eles trocam de lugar."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "tirar"
+msgstr "largar"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "elegir"
+msgstr "escolher"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "cerrar"
+msgstr "fechar"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ratón o dedo: tocar o arrastrar"
+msgstr "Mouse ou dedo: tocar ou arrastar"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Depósito: %d de %d s"
+msgstr "Tanque: %d de %d s"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Reserva: %s"
+msgstr "Reserva: %s"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ponérmela"
+msgstr "Equipar"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Tirar al suelo"
+msgstr "Largar no chão"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Si la tiras, la de repuesto pasa a la mano."
+msgstr "Se você largar, a de reserva vai para a mão."
+
+#: scripts/ui/inventario/ficha.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
+msgid "Daño"
+msgstr "Dano"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Cadencia"
+msgstr "Cadência"
+
+#: scripts/ui/inventario/ficha.gd scripts/ui/menus.gd scripts/ui/tienda_armas.gd
+msgid "Alcance"
+msgstr "Alcance"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Empuje"
+msgstr "Empurrão"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Recarga"
+msgstr "Recarga"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Material de fabricación · Mejora armas"
+msgstr "Material de fabricação · Melhora armas"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Objeto · Común"
+msgstr "Objeto · Comum"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te devuelve un tercio de vida perdido y te cura %d."
+msgstr "Devolve um terço de vida perdido e te cura %d."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te cura %d de vida, sin pasar del tercio en el que estás."
+msgstr "Te cura %d de vida, sem passar do terço em que você está."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Sin abrir el inventario, se usa con la tecla %s. Se llevan como mucho %d. Si caes, se pierde (en el baúl queda a salvo)."
+msgstr "Sem abrir o inventário, use com a tecla %s. Dá para levar no máximo %d. Se você cair, perde (no baú fica a salvo)."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Si caes, se pierde (en el baúl queda a salvo)."
+msgstr "Se você cair, perde (no baú fica a salvo)."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "La gastan %s (caben %d en cada hueco). Al tirarlo, el hueco entero se queda en el suelo en una caja."
+msgstr "Quem usa: %s (cabem %d em cada espaço). Ao largar, o espaço inteiro fica no chão numa caixa."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Llena %s (caben %d en cada hueco). Se tira de uno en uno."
+msgstr "Abastece %s (cabem %d em cada espaço). Ao largar, sai um por vez."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Lanzable"
+msgstr "Arremessável"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Te quedan %d de %d · %d en total"
+msgstr "Restam %d de %d · %d no total"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Es lo que lanzas ahora."
+msgstr "É o que você arremessa agora."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Con F lo eliges para lanzarlo."
+msgstr "Com F você escolhe para arremessar."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Cuando se acabe, entra otro montón de los de repuesto."
+msgstr "Quando acabar, entra outra pilha da reserva."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Al repuesto"
+msgstr "Para a reserva"
+
+#: scripts/ui/inventario/ficha.gd
+msgid "Ya llevas a mano un montón lleno de estos: entrará cuando se acabe."
+msgstr "Você já tem na mão uma pilha cheia destes: esta entra quando aquela acabar."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "«A la mano» llena con estos el montón que llevas a mano."
+msgstr "\"Para a mão\" completa com estes a pilha que você tem na mão."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "«A la mano» lo cambia por %s, que pasa aquí."
+msgstr "\"Para a mão\" troca de lugar com %s, que vem para cá."
+
+#: scripts/ui/inventario/ficha.gd
+msgid "A la mano"
+msgstr "Para a mão"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Equipada"
+msgstr "Equipada"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Guardada"
+msgstr "Guardada"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Objetos"
+msgstr "Objetos"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Curas"
+msgstr "Curas"
+
+#: scripts/ui/inventario/mochila.gd
+msgctxt "inventario"
+msgid "Seguir"
+msgstr "Continuar"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Efecto secundario"
+msgstr "Efeito colateral"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Llave"
+msgstr "Chave"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Maestra"
+msgstr "Mestra"
+
+#: scripts/ui/inventario/mochila.gd
+msgid "Nivel 1"
+msgstr "Nível 1"
+
+#: scripts/ui/inventario/piezas.gd
+msgid "Especial"
+msgstr "Especial"
+
+#: scripts/ui/inventario/piezas.gd
+msgid "Sirve para mejorar %s en el banco de trabajo del taller."
+msgstr "Serve para melhorar %s na bancada da oficina."
+
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bala"
 msgid_plural "%d balas"
 msgstr[0] "%d bala"
 msgstr[1] "%d balas"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d cartucho"
 msgid_plural "%d cartuchos"
 msgstr[0] "%d cartucho"
 msgstr[1] "%d cartuchos"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bala de cinta"
 msgid_plural "%d balas de cinta"
 msgstr[0] "%d bala de cinta"
 msgstr[1] "%d balas de cinta"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d granada de 40 mm"
 msgid_plural "%d granadas de 40 mm"
 msgstr[0] "%d granada de 40 mm"
 msgstr[1] "%d granadas de 40 mm"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d gasolina"
 msgid_plural "%d gasolinas"
 msgstr[0] "%d galão de gasolina"
 msgstr[1] "%d galões de gasolina"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bidón de ácido"
 msgid_plural "%d bidones de ácido"
 msgstr[0] "%d galão de ácido"
 msgstr[1] "%d galões de ácido"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d bombona de nitrógeno"
 msgid_plural "%d bombonas de nitrógeno"
 msgstr[0] "%d cilindro de nitrogênio"
 msgstr[1] "%d cilindros de nitrogênio"
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "%d batería"
 msgid_plural "%d baterías"
 msgstr[0] "%d bateria"
 msgstr[1] "%d baterias"
 
-#: scripts/ui/inventario.gd
-msgid "¡Mejorado! Ahora es %s."
-msgstr "Melhorado! Agora é %s."
-
-#: scripts/ui/inventario.gd
-msgid "Suelta aquí"
-msgstr "Solte aqui"
-
-#: scripts/ui/inventario.gd
-msgid "para guardarlo en el baúl"
-msgstr "para guardar no baú"
-
-#: scripts/ui/inventario.gd
-msgid "para sacar uno"
-msgstr "para retirar um"
-
-#: scripts/ui/inventario.gd
-msgid "para sacarla"
-msgstr "para retirar"
-
-#: scripts/ui/inventario.gd
-msgid "para tirarlo al suelo"
-msgstr "para largar no chão"
-
-#: scripts/ui/inventario.gd
-msgid "se queda a tus pies"
-msgstr "fica aos seus pés"
-
-#: scripts/ui/inventario.gd
-msgid "y la de repuesto pasa a la mano"
-msgstr "e a de reserva vai para a mão"
-
-#: scripts/ui/inventario.gd
-msgid "Mover"
-msgstr "Mover"
-
-#: scripts/ui/inventario.gd
-msgid "Elige su casilla nueva con las flechas o la cruceta y pulsa A o Intro. Si tiene algo, se cambian."
-msgstr "Escolha o novo espaço com as setas ou o direcional e aperte A ou Enter. Se tiver algo, eles trocam de lugar."
-
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Barre un abanico muy ancho y echa lejos a los durmientes."
 msgstr "Varre um leque bem largo e joga os adormecidos longe."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Un golpe fuerte que empuja a los durmientes."
 msgstr "Um golpe forte que empurra os adormecidos."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Muy rápido, pero hay que arrimarse."
 msgstr "Muito rápida, mas tem que chegar perto."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Lenta, pero un durmiente normal cae de un solo golpe. Llega lejos, recto hacia delante."
 msgstr "Lenta, mas um adormecido normal cai com um só golpe. Alcança longe, em linha reta à frente."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Desenvaina de golpe y corta de abajo arriba. Rápida, con un abanico medio."
 msgstr "Saca de uma vez e corta de baixo para cima. Rápida, com um leque médio."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Dispara de una en una, recto y lejos."
 msgstr "Dá um tiro por vez, reto e longe."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Cinco perdigones en abanico. Se recarga de cartucho en cartucho."
 msgstr "Cinco chumbinhos em leque. Recarrega de cartucho em cartucho."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Ráfagas muy rápidas. Gasta las mismas balas que la pistola."
 msgstr "Rajadas muito rápidas. Gasta as mesmas balas que a pistola."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Tarda un momento en arrancar y luego no para. Pesa: andas más despacio. Gasta cinta de balas."
 msgstr "Demora um pouco para girar e depois não para. É pesada: você anda mais devagar. Gasta cinta de balas."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Granadas que revientan al tocar algo y hacen daño alrededor (¡también a ti!). Se recarga de una en una."
 msgstr "Granadas que explodem ao tocar em algo e ferem tudo ao redor (você também!). Recarrega uma por uma."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Llamarada continua que quema a todos. Se llena con gasolina."
 msgstr "Labareda contínua que queima todos. Abastece com gasolina."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Chorro de ácido continuo que corroe a todos. Se llena con bidones de ácido."
 msgstr "Jato de ácido contínuo que corrói todos. Abastece com galões de ácido."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Nube helada que no hace daño: enfría a todos hasta congelarlos, y luego se rematan con otra arma. Se llena con bombonas de nitrógeno."
 msgstr "Nuvem gelada que não causa dano: esfria todos até congelá-los, e depois você acaba com eles com outra arma. Abastece com cilindros de nitrogênio."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Rayo continuo que aturde y salta al durmiente de al lado. Se llena con baterías."
 msgstr "Raio contínuo que atordoa e pula para o adormecido do lado. Abastece com baterias."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Se rompe y deja un charco de fuego que quema a los durmientes."
 msgstr "Quebra e deixa uma poça de fogo que queima os adormecidos."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Bota, rueda y explota a los 2 segundos."
 msgstr "Quica, rola e explode em 2 segundos."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Suena, atrae a los durmientes 3 s y explota."
 msgstr "Faz barulho, atrai os adormecidos por 3 s e explode."
 
-#: scripts/ui/inventario.gd
+#: scripts/ui/inventario/piezas.gd
 msgid "Explota y deja a los durmientes congelados 3 s."
 msgstr "Explode e deixa os adormecidos congelados por 3 s."
 

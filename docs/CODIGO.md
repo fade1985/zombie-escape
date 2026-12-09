@@ -53,6 +53,7 @@ en una línea.
   `llamarada`, `goteo`, `fogonazo`, `aura_arma`, `tajo`).
 - `efectos/`: partículas, llamas, charcos, explosiones, rayos y ayudas de dibujo (`formas`, `poligono`, `lienzo_pixelado`, `recorte`).
 - `mapa/` (también `sala_armas`, `garaje` y `joyeria`), `peligros/`, `luz/`, `ui/` (también `minimapa`) y `pruebas/`, como antes.
+- `ui/inventario/`: las 8 piezas de abajo de `ui/inventario.gd` (10 dic; ver `inventario.gd`, más abajo).
 
 **Johnny y sus armas**
 - `johnny.gd`: moverse (18 nov: si se queda encajado más de 1 s, `desatascar` lo saca al hueco libre más cercano; `--atasco-johnny`), vida, apuntar y atacar (`tiro`, `blanco_en_linea`), recibir daño (`recibir_dano(cantidad,
@@ -874,7 +875,33 @@ en una línea.
   sale con el edificio completado, y en una sola planta por partida (`partida.planta_pagina5`, sorteada al empezar). La noticia N
   se hace con la página N: la tele solo se enciende si has cogido la página de esa planta (`partida.tele_con_pagina`; o si en esa
   planta no hay página que coger) y queda alguna noticia cuya página ya tienes. Se prueba con `--dosier-plantas`. Al coger la página con el apartamento de la tele ya limpio, se enciende al momento.
-- `inventario.gd`: el inventario «todo a la vista», desde el M100 (13 nov) dentro de una mochila abierta de GPT (la
+- `inventario.gd`: **partido en 9 piezas** (10 dic; antes, un solo archivo de 3.200 líneas). Son 9 archivos encadenados:
+  cada uno «se apoya» en el anterior (`extends`), como las pruebas, y el de arriba del todo, `ui/inventario.gd`, es el que
+  usa el juego (`partida.gd`, las pruebas, la tienda de armas y el ordenador lo cargan igual que antes). Para el juego es una sola
+  cosa: lo de una pieza se usa desde cualquier otra con su nombre, sin más. Dónde está cada cosa, de abajo arriba:
+  - `ui/inventario/piezas.gd`: lo que recuerda la pantalla abierta (`abierto`, `sel`, `arrastre`, `llevando`…), las
+    medidas y los dibujos (`ORIGEN`, `FICHA`, `MOCHILA`, los colores del banco, `QUE_HACE`), los «ladrillos» (`boton`,
+    `rotulo`, `cinta`, `casilla_inv`, `dibujo`, `estampa`, `renglon`, `tecla`, `estilo`…) y las reglas pequeñas que miran
+    todas (`existe`, `elegido`, `no_vale`, `se_saca`, `que_hace`, `cosas_baul`, `color_barra`, `familia_nombre`…).
+    Y una lista de **avisos**: las funciones de más arriba que también llaman las de abajo (`pintar`, `tocar`, `cerrar`,
+    `usar`, `tirar`, `pintar_ficha`, `levantar`…). Una pieza solo ve lo suyo y lo de debajo, así que esas se repiten ahí
+    vacías y la de verdad ocupa su lugar: **si se cambia lo que recibe una, se cambia también su aviso** (si no, Godot
+    se queja al arrancar). Una función nueva que se use desde una pieza de más abajo, igual: su aviso en esa lista.
+  - `colocar.gd`: en qué casilla va cada cosa (`colocar`, `pintar_grupo`, `colocar_en`), «Mover» (`llevando`,
+    `mover_marca`) y «Ordenar».
+  - `mochila.gd`: la pantalla del inventario (`pintar_inventario`, partida en `johnny_y_sus_armas`, `lanzables_a_mano`,
+    `llave_y_marcadores` y `grupos_del_centro`), las mutaciones, Johnny (`muneco`) y los arrojables.
+  - `baul_guardar.gd`: guardar y sacar del baúl (`guardar`, `sacar`, `guardar_todo`, `meter_en_baul`…) y «Destruir».
+  - `baul.gd`: la pantalla del baúl y su ficha (`ficha_baul`, con un trozo por cosa: `ficha_baul_arma`,
+    `ficha_baul_lanzables`, `ficha_baul_mochila`, `ficha_baul_municion`, `ficha_baul_guardado`).
+  - `banco.gd`: el banco de trabajo y `mejorar`.
+  - `ficha.gd`: la ficha del inventario (`pintar_ficha`, `ficha_arma` con sus barras, `ficha_objeto`…) y la línea de teclas.
+  - `arrastrar.gd`: arrastrar con el ratón o el dedo (`levantar`, `destinos`, `soltar_en`, los saltitos).
+  - `ui/inventario.gd` (la puerta): abrir, cerrar, `pintar`, el foco, tocar una casilla, el teclado y el mando (`_input`)
+    y lo que hacen los botones del inventario (`usar`, `poner_guardada`, `mover_lanzable` y `tirar`, con un trozo por
+    cosa: `tirar_municion`, `tirar_de_la_mochila`, `tirar_lanzables`, `tirar_guardada`, `tirar_de_la_mano`).
+
+  El inventario «todo a la vista», desde el M100 (13 nov) dentro de una mochila abierta de GPT (la
   referencia vaciada, `assets/ui/inventario-mochila.png`; sin el marco gris ni el título), más pequeño que antes para que
   se vea la mochila entera (casillas de 48, armas de 64, Johnny a ×3; la letra, igual), con la ficha en un papel
   cuadriculado con clip (`FICHA`, letra oscura), los títulos de grupo en tiras de cinta (`cinta`) y la llave en una
