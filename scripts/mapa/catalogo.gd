@@ -111,9 +111,9 @@ const MUEBLES := {
 	# Los muebles del laboratorio de Torre Velaria (9 dic, el dueño; GPT, tools/muebles_gpt.py "lab*"): limpios y funcionando, sin
 	# destrozar. En la pared de arriba, la campana extractora, la estantería de reactivos y la cabina robótica; sueltos por la sala,
 	# las líneas de envasado con su panel de control de pie y su contenedor de cápsulas, las mesas y los reactores
-	"labcabina": {"len": 176, "dep": 48, "paredes": "", "archivo": "cabina-robot-gpt"},
-	"labestanteria": {"len": 96, "dep": 24, "paredes": "", "archivo": "estanteria-reactivos-gpt"},
-	"labcampana": {"len": 84, "dep": 32, "paredes": "", "archivo": "campana-gpt"},
+	"labcabina": {"len": 164, "dep": 48, "paredes": "", "archivo": "cabina-robot-gpt"},
+	"labestanteria": {"len": 94, "dep": 24, "paredes": "", "archivo": "estanteria-reactivos-gpt"},
+	"labcampana": {"len": 82, "dep": 32, "paredes": "", "archivo": "campana-gpt"},
 	"lablinea": {"len": 240, "dep": 40, "paredes": "", "archivo": "linea-envasado-gpt"},
 	"labpanel": {"len": 28, "dep": 16, "paredes": "", "archivo": "panel-pie-gpt"},
 	"labcapsulas": {"len": 60, "dep": 32, "paredes": "", "archivo": "contenedor-capsulas-gpt"},
@@ -129,8 +129,8 @@ const MUEBLES := {
 	"labsilla_detras": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-detras-gpt"},
 	# (9 dic, el dueño) y los del vestuario y esclusa, de su foto: el lavamanos de acero con sus dispensadores de jabón y el armario de
 	# ropa limpia, en la pared de arriba, y el banco de cambio con barandilla, suelto (tools/muebles_gpt.py "labv*")
-	"labvlavamanos": {"len": 88, "dep": 24, "paredes": "", "archivo": "lavamanos-gpt"},
-	"labvarmario": {"len": 88, "dep": 24, "paredes": "", "archivo": "armario-batas-gpt"},
+	"labvlavamanos": {"len": 80, "dep": 24, "paredes": "", "archivo": "lavamanos-gpt"},
+	"labvarmario": {"len": 74, "dep": 24, "paredes": "", "archivo": "armario-batas-gpt"},
 	"labvbanco": {"len": 128, "dep": 30, "paredes": "", "archivo": "banco-cambio-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},

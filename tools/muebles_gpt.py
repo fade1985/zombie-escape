@@ -451,11 +451,11 @@ MUEBLES = {
     "cartel_matraz": ("assets/sources/carteles-simbolo-gpt/matraz-gpt.webp", "assets/sprites/cartel-matraz.png", 18, 18, False),
     # los muebles del laboratorio de Torre Velaria (9 dic, el dueño, de sus fotos: assets/sources/laboratorio-gpt, con los textos de
     # GPT): limpios y funcionando, sin destrozar (la mutación aún no ha soltado durmientes); catalogo.gd "lab*", Catalogo.SALAS "tienda-laboratorio"
-    "labcabina": ("assets/sources/laboratorio-gpt/cabina-robot-gpt.webp", "assets/sprites/mueble-labcabina.png", 88, 77, True),
+    "labcabina": ("assets/sources/laboratorio-gpt/cabina-robot-gpt.webp", "assets/sprites/mueble-labcabina.png", 82, 72, True),
     "lablinea": ("assets/sources/laboratorio-gpt/linea-envasado-gpt.webp", "assets/sprites/mueble-lablinea.png", 120, 45, True),
     "labbrazo": ("assets/sources/laboratorio-gpt/mesa-brazo-gpt.webp", "assets/sprites/mueble-labbrazo.png", 56, 58, True),
     "labreactor": ("assets/sources/laboratorio-gpt/reactor-gpt.webp", "assets/sprites/mueble-labreactor.png", 48, 82, True),
-    "labestanteria": ("assets/sources/laboratorio-gpt/estanteria-reactivos-gpt.webp", "assets/sprites/mueble-labestanteria.png", 48, 61, True),
+    "labestanteria": ("assets/sources/laboratorio-gpt/estanteria-reactivos-gpt.webp", "assets/sprites/mueble-labestanteria.png", 47, 60, True),
     "labmicroscopio": ("assets/sources/laboratorio-gpt/mesa-microscopio-gpt.webp", "assets/sprites/mueble-labmicroscopio.png", 72, 47, True),
     "labtubos": ("assets/sources/laboratorio-gpt/mesa-tubos-gpt.webp", "assets/sprites/mueble-labtubos.png", 48, 33, True),
     "labcapsulas": ("assets/sources/laboratorio-gpt/contenedor-capsulas-gpt.webp", "assets/sprites/mueble-labcapsulas.png", 30, 34, True),
@@ -467,12 +467,14 @@ MUEBLES = {
     "labsilla_detras": ("assets/sources/laboratorio-gpt/silla-detras-gpt.webp", "assets/sprites/mueble-labsilla_detras.png", 14, 28, True),
     # y la cabina de guantes (9 dic, el dueño, de su foto): el negro de entre las patas, encerrado por los travesaños, también se vacía
     "labguantes": ("assets/sources/laboratorio-gpt/cabina-guantes-gpt.webp", "assets/sprites/mueble-labguantes.png", 56, 65, True, (), "negro"),
-    "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 42, 66, True),
+    "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 41, 64, True),
+    # (9 dic, el dueño) los de la pared de arriba, no más altos que su pared: el dibujo (al doble) menos lo que ocupa en el suelo, 96
+    # como mucho (el tabique; más, y se sale por encima de él, por la tapa, hasta la sala de detrás)
     # (9 dic, el dueño) los del vestuario y esclusa del laboratorio, de su foto (referencias/vestuario.webp): el lavamanos de acero con
     # sus dos dispensadores de jabón, el armario de ropa limpia con los monos colgados y el banco de cambio con barandilla (con
     # "negro": los huecos de entre la barandilla y el asiento, que el fondo no alcanza desde el borde)
-    "labvlavamanos": ("assets/sources/laboratorio-gpt/lavamanos-gpt.webp", "assets/sprites/mueble-labvlavamanos.png", 44, 66, True),
-    "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 44, 72, True),
+    "labvlavamanos": ("assets/sources/laboratorio-gpt/lavamanos-gpt.webp", "assets/sprites/mueble-labvlavamanos.png", 40, 60, True),
+    "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 37, 60, True),
     "labvbanco": ("assets/sources/laboratorio-gpt/banco-cambio-gpt.webp", "assets/sprites/mueble-labvbanco.png", 64, 30, True, (), "negro"),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
