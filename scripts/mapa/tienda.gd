@@ -85,6 +85,11 @@ const TIPOS := {
 	# (9 dic, el dueño) sale una en cada planta (Planta.generar); se mira sola con --departamentos --tipo especimenes
 	"especimenes": {"nombre": "Sala de especímenes", "neon": "ESPECIMENES", "salas": [],   # [traducir]
 		"color": Color("#c9fff4"), "edificio": "torre", "limpia": true},
+	# (9 dic, el dueño) el laboratorio: del mismo tamaño que la Sala de especímenes y con su mismo suelo y pared ("plano": el de
+	# ella; Mapa.ESTILO_TIENDA "tienda-laboratorio"). De momento vacío, sin muebles (Catalogo.SALAS "tienda-laboratorio") ni
+	# escena. En la puerta, el cartel del matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
+	"laboratorio": {"nombre": "Laboratorio", "neon": "LABORATORIO", "salas": [], "plano": "especimenes",   # [traducir]
+		"color": Color("#e6f7ff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -458,9 +463,9 @@ static func de_edificio(edificio: String) -> Array:
 	return TIPOS.keys().filter(func(t): return t != "joyeria" and not TIPOS[t].get("solo_jefe", false) and TIPOS[t].get("edificio", "centro") == edificio)
 
 
-# El plano de un local (PLANOS)
+# El plano de un local (PLANOS; el de otro tipo si lo dice su "plano": el laboratorio, el de la Sala de especímenes)
 static func plano_de(tipo: String) -> Array:
-	return PLANOS[tipo]
+	return PLANOS[TIPOS.get(tipo, {}).get("plano", tipo)]
 
 
 # El nombre de una tienda ("supermercado"...), ya traducido: para enseñarlo

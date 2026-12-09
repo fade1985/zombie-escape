@@ -2789,7 +2789,7 @@ msgstr "Лестница перекрыта. Сначала одолей: %s"
 msgid "Ya no hay vuelta atrás"
 msgstr "Пути назад нет"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Laboratorio"
 msgstr "Лаборатория"
 
@@ -2892,6 +2892,10 @@ msgstr "Зал образцов"
 #: scripts/mapa/tienda.gd
 msgid "ESPECIMENES"
 msgstr "ОБРАЗЦЫ"
+
+#: scripts/mapa/tienda.gd
+msgid "LABORATORIO"
+msgstr "ЛАБОРАТОРИЯ"
 
 #: scripts/mapa/tienda.gd
 msgid "Almacén"

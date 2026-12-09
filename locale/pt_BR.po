@@ -2785,7 +2785,7 @@ msgstr "Bloqueadas: primeiro acabe com %s"
 msgid "Ya no hay vuelta atrás"
 msgstr "Não tem mais volta"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Laboratorio"
 msgstr "Laboratório"
 
@@ -2888,6 +2888,10 @@ msgstr "Sala de Espécimes"
 #: scripts/mapa/tienda.gd
 msgid "ESPECIMENES"
 msgstr "ESPÉCIMES"
+
+#: scripts/mapa/tienda.gd
+msgid "LABORATORIO"
+msgstr "LABORATÓRIO"
 
 #: scripts/mapa/tienda.gd
 msgid "Almacén"

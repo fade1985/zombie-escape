@@ -306,12 +306,14 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if ed.generador == "departamento":
 		# (9 dic, el dueño) en Torre Velaria, mientras se rehacen sus departamentos uno a uno: la sala del jefe (Tienda.TIPOS
 		# "oficina": el local destrozado de Tienda.generar), una Sala de especímenes (o, en las pruebas, departamento_forzado)
-		# en la primera puerta normal y las demás, cerradas con su cartel de «CERRADO» (puerta.gd)
+		# en la primera puerta normal, el laboratorio en la segunda (9 dic, el dueño)
+		# y las demás, cerradas con su cartel de «CERRADO» (puerta.gd)
+		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else ["especimenes", "laboratorio"]
 		for h in libres:
 			if h == de_jefa:
 				tipo_de[h.letra] = "oficina"
-			elif not tipo_de.values().any(func(t): return t != "oficina"):
-				tipo_de[h.letra] = departamento_forzado if departamento_forzado != "" else "especimenes"
+			elif tipo_de.size() - (1 if tipo_de.values().has("oficina") else 0) < salas_torre.size():
+				tipo_de[h.letra] = salas_torre[tipo_de.size() - (1 if tipo_de.values().has("oficina") else 0)]
 			else:
 				cerradas.append(h)
 	else:
@@ -427,7 +429,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			"cerrojo": "maestra" if ed.cerrojo in ["maestra", "tarjeta"] else "", "aviso": ""}
 		if tipo_tienda == "":
 			puerta.placa = h.letra   # los pisos, como en un edificio de verdad: su letra en una placa junto a la puerta
-		if tipo_tienda != "" and h.dir == "arriba" and not (jefe and not mini.is_empty()):
+		# (y en la torre, también las de abajo: el cartel con el símbolo de la sala, puerta.gd CARTELES_SALA; 9 dic)
+		if tipo_tienda != "" and (h.dir == "arriba" or ed.generador == "departamento") and not (jefe and not mini.is_empty()):
 			# en la pared de arriba se ve la fachada de la tienda: su letrero de neón y un escaparate a cada lado de la
 			# puerta (mapa.gd)
 			puerta.neon = tipo_tienda

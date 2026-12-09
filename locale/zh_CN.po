@@ -2781,7 +2781,7 @@ msgstr "被封住了：先解决%s"
 msgid "Ya no hay vuelta atrás"
 msgstr "已经没有回头路了"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Laboratorio"
 msgstr "实验室"
 
@@ -2884,6 +2884,10 @@ msgstr "标本室"
 #: scripts/mapa/tienda.gd
 msgid "ESPECIMENES"
 msgstr "标本"
+
+#: scripts/mapa/tienda.gd
+msgid "LABORATORIO"
+msgstr "实验室"
 
 #: scripts/mapa/tienda.gd
 msgid "Almacén"

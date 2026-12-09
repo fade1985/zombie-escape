@@ -3490,7 +3490,7 @@ func probar_torre() -> void:
 		for s in p.sitios:
 			if s.tipo in ["apartamento", "jefe"] and not s.get("azotea", false):
 				lista.append("%s%s (%s)" % ["[jefe] " if s.tipo == "jefe" else "", s.nombre, ", ".join(s.apt.salas.map(func(x): return x.nombre))])
-		print("Torre, %s (%s): mantenimiento %s · %s · cerradas %d (esperado: el jefe, una Sala de especímenes y el resto cerradas)" % [
+		print("Torre, %s (%s): mantenimiento %s · %s · cerradas %d (esperado: el jefe, una Sala de especímenes, un laboratorio y el resto cerradas)" % [
 			Planta.nombre_de(p), p.nombre, p.mantenimiento >= 0, " · ".join(lista) if not lista.is_empty() else "sin salas",
 			p.sitios[0].salidas.filter(func(s): return s.get("cerrada_sala", false)).size()])
 		nombres.append(Planta.nombre_de(p))
@@ -3584,7 +3584,7 @@ func probar_departamentos() -> void:
 				# (y una cerrada, de arriba o de abajo, de cerca y al empujarla: captura-torre-pasillo-cerrada.png)
 				var cerradas: Array = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].get("cerrada_sala", false))
 				cerradas.sort_custom(func(p, q): return planta.sitios[0].salidas[p.indice].dir == "arriba" and planta.sitios[0].salidas[q.indice].dir != "arriba")
-				print("Pasillo de la torre: puertas cerradas %d (esperado: 1 o 2)" % cerradas.size())
+				print("Pasillo de la torre: puertas cerradas %d (esperado: 0 o 1)" % cerradas.size())
 				if not cerradas.is_empty():
 					var cerrada: Node2D = cerradas[0]
 					var arriba: bool = planta.sitios[0].salidas[cerrada.indice].dir == "arriba"
@@ -3596,6 +3596,15 @@ func probar_departamentos() -> void:
 					print("Pasillo de la torre: al empujar una cerrada (%s), sigue en el pasillo %s, cerrojo «%s», dice «%s» (esperado: true, nunca y Cerrado)" % [
 						"arriba" if arriba else "abajo", aqui == 0, planta.sitios[0].salidas[cerrada.indice].cerrojo, aviso.text])
 					Captura.foto("captura-torre-pasillo-cerrada.png")
+				# (y la puerta del laboratorio, con el cartel del matraz a su izquierda: captura-torre-pasillo-laboratorio.png; 9 dic)
+				for puerta in mapa.puertas:
+					var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
+					if salida.get("neon", "") == "laboratorio":
+						johnny.position = puerta.position + Vector2(0, 60 if salida.dir == "arriba" else -60)
+						johnny.get_node("Camara").reset_smoothing()
+						await get_tree().create_timer(0.3).timeout
+						print("Pasillo de la torre: la puerta del laboratorio, %s, con su cartel (esperado: el del matraz)" % salida.dir)
+						Captura.foto("captura-torre-pasillo-laboratorio.png")
 				johnny.position.x += 200
 				await get_tree().create_timer(0.2).timeout
 				print("Pasillo de la torre: lejos de las puertas, «%s» (esperado: PLANTA 30)" % lugar.text)
@@ -3632,7 +3641,7 @@ func probar_departamentos() -> void:
 			print("Departamento %s (puerta %s): muebles %d (esperado: %d)" % [tipo, lado, get_tree().get_nodes_in_group("muebles").size(), esperado])
 			johnny.position = Vector2(sitio.ancho / 2.0, sitio.alto / 2.0)
 			await foto_entera(sitio, "captura-torre-%s-%s.png" % [tipo, lado])
-			if tipo == "especimenes":   # (y de cerca, junto a la pared de arriba: sus neones)
+			if tipo in ["especimenes", "laboratorio"]:   # (y de cerca, junto a la pared de arriba: sus neones)
 				johnny.position = Vector2(sitio.ancho / 2.0 - 200.0, 64.0 + 150.0)
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.4).timeout

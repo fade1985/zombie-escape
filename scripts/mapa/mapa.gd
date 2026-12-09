@@ -136,7 +136,9 @@ const ESTILO_TIENDA := {
 	# las salas de Torre Velaria (tercer edificio). (9 dic, el dueño: sus departamentos de oficina, con la moqueta, el tabique, el
 	# centro de datos y el parquet de la parte 2 del plan, se quitaron para rehacerlos uno a uno; están en git)
 	# (6 dic, el dueño) la Sala de especímenes: resina gris moteada sin juntas y pared blanca con zócalo de resina (tools/especimenes_gpt.py)
-	"tienda-especimenes": [["especimenes"], "especimenes"]}
+	"tienda-especimenes": [["especimenes"], "especimenes"],
+	# (9 dic, el dueño) y el laboratorio, con el mismo suelo y pared que ella
+	"tienda-laboratorio": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -453,8 +455,8 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_escaparates()
 	if galeria:
 		poner_neones_galeria()
-	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") == "especimenes":
-		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas)
+	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio"]:
+		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas; y del laboratorio)
 	poner_colgados()
 	poner_peligros()
 	if sitio.has("laboratorio"):

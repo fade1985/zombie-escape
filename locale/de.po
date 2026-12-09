@@ -2785,7 +2785,7 @@ msgstr "Gesperrt: Erst muss %s fallen"
 msgid "Ya no hay vuelta atrás"
 msgstr "Jetzt gibt es kein Zurück mehr"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Laboratorio"
 msgstr "Labor"
 
@@ -2888,6 +2888,10 @@ msgstr "Präparateraum"
 #: scripts/mapa/tienda.gd
 msgid "ESPECIMENES"
 msgstr "PRÄPARATE"
+
+#: scripts/mapa/tienda.gd
+msgid "LABORATORIO"
+msgstr "LABOR"
 
 #: scripts/mapa/tienda.gd
 msgid "Almacén"

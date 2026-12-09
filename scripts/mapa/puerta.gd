@@ -305,8 +305,9 @@ func _draw() -> void:
 			if centro and (salida.get("neon", "") == "electronica" or tienda == "electronica"):
 				draw_texture_rect(ELECTRONICA, Rect2(-28, -80, 56, 80), false)
 				return
-			# (y la de la Sala de especímenes inversa, la misma del pasillo de la torre: la de cristal de una hoja; 6 dic, el dueño)
-			if tienda == "especimenes":
+			# (y la de la Sala de especímenes inversa, la misma del pasillo de la torre: la de cristal de una hoja; 6 dic, el dueño;
+			# y la del laboratorio, 9 dic)
+			if tienda in ["especimenes", "laboratorio"]:
 				draw_texture_rect(FERRETERIA_SIN_CARTEL, Rect2(-30, -86, 60, 86), false)
 				# con el lector de tarjetas a su izquierda, a la misma altura y distancia que el del pasillo (a la derecha del marco)
 				draw_texture_rect(LECTOR_VERDE if abierta else LECTOR_ROJO, Rect2(-54, -54, 16, 32), false)
