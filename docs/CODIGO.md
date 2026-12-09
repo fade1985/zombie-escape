@@ -949,7 +949,9 @@ en una línea.
   `Catalogo.SALAS["torre"]` (cuatro kentias y dos fuentes de agua), suelo y pared de GPT (`tools/pasillo_torre_gpt.py`),
   cristaleras de arriba abajo en la pared de arriba (`Planta.cristaleras_torre`, en `escaparates`), dos líneas de neón con
   sus luces y las alarmas rojas que se encienden y se apagan (`neon_torre.gd`, a los lados del ascensor y encima del lector de
-  cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos: delante de una puerta,
+  cada puerta), puertas de cristal con lector de tarjetas (`puerta.gd`, `lector`), limpio y sin rótulos (en la puerta de
+  algunas salas, un cartel con su símbolo, 18 × 18 de GPT: `puerta.gd` `CARTELES_SALA`, el de biopeligro en la Sala de
+  especímenes y el del matraz para el laboratorio; `tools/muebles_gpt.py` `cartel_*`, 9 dic): delante de una puerta,
   el cartel del HUD dice qué departamento hay detrás (`partida.departamento_cerca`). El vestíbulo de mármol
   (`"vestibulo"`) y el mostrador de la recepcionista quedan sin usar (la recepcionista no sale: `Supervivientes.elegir`). Se
   miran con `--edificio torre --torre` y `--edificio torre --departamentos` (`--tipo X`);

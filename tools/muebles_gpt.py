@@ -444,6 +444,11 @@ MUEBLES = {
     # (abierta); lo pinta puerta.gd a la derecha de cada puerta
     "lector_rojo": ("assets/sources/torre-pasillo-gpt/control-acceso-rojo-gpt.webp", "assets/sprites/lector-tarjeta-rojo.png", 8, 16, False),
     "lector_verde": ("assets/sources/torre-pasillo-gpt/control-acceso-verde-gpt.webp", "assets/sprites/lector-tarjeta-verde.png", 8, 16, False),
+    # los carteles con símbolo de las puertas de Torre Velaria (9 dic, el dueño: en vez del nombre de la sala), colgados en la
+    # puerta como el de «CERRADO» (puerta.gd): el de biopeligro, de la Sala de especímenes, y el del matraz, del laboratorio
+    # (assets/sources/carteles-simbolo-gpt, con los textos de GPT)
+    "cartel_biopeligro": ("assets/sources/carteles-simbolo-gpt/biopeligro-gpt.webp", "assets/sprites/cartel-biopeligro.png", 18, 18, False),
+    "cartel_matraz": ("assets/sources/carteles-simbolo-gpt/matraz-gpt.webp", "assets/sprites/cartel-matraz.png", 18, 18, False),
 }
 
 
