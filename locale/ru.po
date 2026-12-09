@@ -2898,6 +2898,10 @@ msgid "LABORATORIO"
 msgstr "ЛАБОРАТОРИЯ"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala limpia de producción"
+msgstr "Чистый цех"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2928,6 +2932,30 @@ msgstr "Кладовая"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "Хранилище"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestuario y esclusa"
+msgstr "Раздевалка и шлюз"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de calidad"
+msgstr "Контроль качества"
+
+#: scripts/mapa/tienda.gd
+msgid "Laboratorio de I+D"
+msgstr "Исследовательская лаборатория"
+
+#: scripts/mapa/tienda.gd
+msgid "Cámara fría y almacén"
+msgstr "Холодильная камера и склад"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado y esterilización"
+msgstr "Мойка и стерилизация"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de residuos"
+msgstr "Комната для отходов"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

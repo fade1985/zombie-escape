@@ -3648,6 +3648,15 @@ func probar_departamentos() -> void:
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.4).timeout
 				Captura.foto("captura-torre-%s-%s-pared.png" % [tipo, lado])
+			if sitio.apt.salas.size() > 1:   # (el laboratorio, en siete estancias, 9 dic: si el plano está bien y una foto de cada una, con Johnny en medio)
+				print("Departamento %s (puerta %s): fallos %s (esperado: []) · %s" % [tipo, lado, Apartamento.fallos(Tienda.generar(0, tipo)),
+					" · ".join(sitio.apt.salas.map(func(s): return "%s %d×%d, %d muebles" % [s.nombre, s.ancho, s.fondo,
+						get_tree().get_nodes_in_group("muebles").filter(func(m): return m.zona == s.id).size()]))])
+				for s in sitio.apt.salas:
+					johnny.position = s.centro
+					johnny.get_node("Camara").reset_smoothing()
+					await get_tree().create_timer(0.4).timeout
+					Captura.foto("captura-torre-%s-%s-%s.png" % [tipo, lado, s.uso])
 	get_tree().quit()
 
 

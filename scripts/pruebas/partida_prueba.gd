@@ -375,7 +375,7 @@
 #                       Velaria y los ocho tanques de mutágeno, jugada entera con Johnny quieto, con fotos de cada momento [prueba_sitios.gd]
 #   --departamentos     (con --edificio torre; --tipo X, solo ese) los pasillos de la torre, con sus puertas cerradas (su
 #                       cartel, el del HUD y empujar una), y sus salas, con la puerta abajo y arriba, sin zombis: sus
-#                       muebles y una foto de cada                                           [prueba_sitios.gd]
+#                       muebles y una foto de cada (y del laboratorio, de cada estancia)     [prueba_sitios.gd]
 #   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada sala,
 #                       si tira tazas y grapadoras y si se aparta de Johnny, con fotos      [prueba_sitios.gd]
 #   --escolta           (con --edificio torre) el escolta de Velaria: cuántos salen, el chaleco (media bala de frente)

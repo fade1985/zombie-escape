@@ -1186,25 +1186,40 @@ const SALAS := {
 			["tanque", 6.0, "libre", 9.5], ["tanque", 14.0, "libre", 9.5], ["tanque", 32.0, "libre", 9.5], ["tanque", 40.0, "libre", 9.5],
 			["panelmandos_detras", 23.0, "libre", 12.5], ["tanque_ancho", 23.0, "libre", 19.5], ["tanque", 6.0, "libre", 16.0], ["tanque", 6.0, "libre", 22.5], ["tanque", 14.0, "libre", 16.0],
 			["tanque", 14.0, "libre", 22.5], ["tanque", 32.0, "libre", 16.0], ["tanque", 32.0, "libre", 22.5], ["tanque", 40.0, "libre", 16.0], ["tanque", 40.0, "libre", 22.5]]}},
-	# (9 dic, el dueño) el laboratorio, del tamaño de la Sala de especímenes: en la pared de arriba, a cada lado (el medio, libre
-	# para la puerta de la sala con la puerta arriba), una campana extractora, dos estanterías de reactivos y la cabina robótica;
-	# por la sala, en espejo y con el pasillo del medio libre, tres filas: las líneas de envasado (con su panel de pie y su
-	# contenedor de cápsulas), las mesas del brazo robótico y del microscopio, y los reactores y las mesas de tubos de ensayo; las
-	# sillas, de espaldas delante de las del microscopio y de lado junto a las de tubos, por el lado del pasillo; y en la última
-	# fila, a cada lado del pasillo del medio, una cabina de guantes (la de la derecha, en espejo: la escotilla, hacia el pasillo)
+	# (9 dic, el dueño) el laboratorio, en siete estancias (Tienda.PLANOS "laboratorio"), cada una con sus muebles de GPT. Con la
+	# puerta abajo, las de arriba (producción, I+D y control de calidad) tienen tapadas por el tabique sus tres últimas filas: sus
+	# muebles van más arriba que con la puerta arriba, que se ven enteras. El vestuario y esclusa, el lavado y esterilización y la
+	# sala de residuos, vacíos de momento (se les harán muebles de GPT)
+	# la sala limpia de producción (20 × 15): en la pared de arriba, las dos cabinas robóticas, a los lados (con la puerta arriba,
+	# esa pared tiene las puertas del vestuario, en medio, y de la cámara fría, a la izquierda); por la sala, en espejo y con el
+	# pasillo del medio libre (de la puerta del vestuario a las de los lados), las dos líneas de envasado con su panel de pie por
+	# fuera y, debajo, las mesas del brazo robótico y las cabinas de guantes (la de la derecha, en espejo: la escotilla, al pasillo)
 	"tienda-laboratorio": {"colocados": {
-		"abajo": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
-			["labcapsulas", 5.0, "libre", 8.0], ["lablinea", 11.0, "libre", 8.0], ["labpanel", 15.75, "libre", 8.0], ["labpanel", 30.25, "libre", 8.0], ["lablinea", 35.0, "libre", 8.0], ["labcapsulas", 41.0, "libre", 8.0],
-			["labbrazo", 5.5, "libre", 14.0], ["labmicroscopio", 13.0, "libre", 14.0], ["labmicroscopio", 33.0, "libre", 14.0], ["labbrazo", 40.5, "libre", 14.0],
-			["labreactor", 5.0, "libre", 20.0], ["labtubos", 11.0, "libre", 20.0], ["labtubos", 35.0, "libre", 20.0], ["labreactor", 41.0, "libre", 20.0],
-			["labsilla_detras", 13.0, "libre", 15.4], ["labsilla_detras", 33.0, "libre", 15.4], ["labsilla_lado", 13.2, "libre", 20.0], ["labsilla_lado", 32.8, "libre", 20.0, "espejo"],
-			["labguantes", 17.5, "libre", 20.0], ["labguantes", 28.5, "libre", 20.0, "espejo"]],
-		"arriba": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
-			["labcapsulas", 5.0, "libre", 10.5], ["lablinea", 11.0, "libre", 10.5], ["labpanel", 15.75, "libre", 10.5], ["labpanel", 30.25, "libre", 10.5], ["lablinea", 35.0, "libre", 10.5], ["labcapsulas", 41.0, "libre", 10.5],
-			["labbrazo", 5.5, "libre", 16.5], ["labmicroscopio", 13.0, "libre", 16.5], ["labmicroscopio", 33.0, "libre", 16.5], ["labbrazo", 40.5, "libre", 16.5],
-			["labreactor", 5.0, "libre", 22.5], ["labtubos", 11.0, "libre", 22.5], ["labtubos", 35.0, "libre", 22.5], ["labreactor", 41.0, "libre", 22.5],
-			["labsilla_detras", 13.0, "libre", 17.9], ["labsilla_detras", 33.0, "libre", 17.9], ["labsilla_lado", 13.2, "libre", 22.5], ["labsilla_lado", 32.8, "libre", 22.5, "espejo"],
-			["labguantes", 17.5, "libre", 22.5], ["labguantes", 28.5, "libre", 22.5, "espejo"]]}},
+		"abajo": [["labcabina", 4.75], ["labcabina", 15.25],
+			["labpanel", 0.75, "libre", 4.5], ["lablinea", 5.2, "libre", 4.5], ["lablinea", 14.8, "libre", 4.5], ["labpanel", 19.25, "libre", 4.5],
+			["labbrazo", 2.6, "libre", 10.2], ["labguantes", 6.6, "libre", 10.2], ["labguantes", 13.4, "libre", 10.2, "espejo"], ["labbrazo", 17.4, "libre", 10.2]],
+		"arriba": [["labcabina", 6.1], ["labcabina", 13.9],
+			["labpanel", 0.75, "libre", 5.0], ["lablinea", 5.2, "libre", 5.0], ["lablinea", 14.8, "libre", 5.0], ["labpanel", 19.25, "libre", 5.0],
+			["labbrazo", 2.6, "libre", 11.5], ["labguantes", 6.6, "libre", 11.5], ["labguantes", 13.4, "libre", 11.5, "espejo"], ["labbrazo", 17.4, "libre", 11.5]]}},
+	# el laboratorio de control de calidad (12 × 15), junto a producción: dos filas, cada una con la mesa del microscopio (con su
+	# silla de espaldas delante) y la de tubos de ensayo (con su silla de lado a la derecha, mirándola)
+	"calidad-laboratorio": {"colocados": {
+		"abajo": [["labmicroscopio", 4.0, "libre", 4.3], ["labtubos", 9.0, "libre", 4.3], ["labsilla_detras", 4.0, "libre", 5.7], ["labsilla_lado", 11.0, "libre", 4.3],
+			["labmicroscopio", 4.0, "libre", 9.8], ["labtubos", 9.0, "libre", 9.8], ["labsilla_detras", 4.0, "libre", 11.2], ["labsilla_lado", 11.0, "libre", 9.8]],
+		"arriba": [["labmicroscopio", 4.0, "libre", 4.5], ["labtubos", 9.0, "libre", 4.5], ["labsilla_detras", 4.0, "libre", 5.9], ["labsilla_lado", 11.0, "libre", 4.5],
+			["labmicroscopio", 4.0, "libre", 11.0], ["labtubos", 9.0, "libre", 11.0], ["labsilla_detras", 4.0, "libre", 12.4], ["labsilla_lado", 11.0, "libre", 11.0]]}},
+	# el laboratorio de I+D (12 × 15): en la pared de arriba, las dos campanas extractoras a los lados y dos estanterías de
+	# reactivos en medio; y los dos reactores
+	"investigacion-laboratorio": {"colocados": {
+		"abajo": [["labcampana", 1.5], ["labestanteria", 4.5], ["labestanteria", 7.5], ["labcampana", 10.5],
+			["labreactor", 3.0, "libre", 9.5], ["labreactor", 9.0, "libre", 9.5]],
+		"arriba": [["labcampana", 1.5], ["labestanteria", 4.5], ["labestanteria", 7.5], ["labcampana", 10.5],
+			["labreactor", 3.0, "libre", 10.5], ["labreactor", 9.0, "libre", 10.5]]}},
+	# la cámara fría y almacén (17 × 10): las otras dos estanterías de reactivos, en la pared de arriba, y los dos contenedores de
+	# cápsulas (lo que sale de las líneas de envasado); su puerta, a producción, a la derecha
+	"camara_fria-laboratorio": {"colocados": {
+		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
+		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

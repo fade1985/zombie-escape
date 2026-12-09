@@ -85,10 +85,12 @@ const TIPOS := {
 	# (9 dic, el dueño) sale una en cada planta (Planta.generar); se mira sola con --departamentos --tipo especimenes
 	"especimenes": {"nombre": "Sala de especímenes", "neon": "ESPECIMENES", "salas": [],   # [traducir]
 		"color": Color("#c9fff4"), "edificio": "torre", "limpia": true},
-	# (9 dic, el dueño) el laboratorio: del mismo tamaño que la Sala de especímenes y con su mismo suelo y pared ("plano": el de
-	# ella; Mapa.ESTILO_TIENDA "tienda-laboratorio"). Con sus muebles de GPT, limpios (Catalogo.SALAS "tienda-laboratorio");
-	# de momento sin escena. En la puerta, el cartel del matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
-	"laboratorio": {"nombre": "Laboratorio", "neon": "LABORATORIO", "salas": [], "plano": "especimenes",   # [traducir]
+	# (9 dic, el dueño) el laboratorio: del mismo tamaño que la Sala de especímenes y con su mismo suelo y pared en todas sus
+	# estancias (Mapa.ESTILO_TIENDA "<estancia>-laboratorio"). Desde el 9 dic, en siete estancias (su plano, PLANOS "laboratorio"):
+	# la sala grande es la sala limpia de producción ("venta": el nombre de la sala grande, si no es el de la tienda). Con sus
+	# muebles de GPT, limpios (Catalogo.SALAS "<estancia>-laboratorio"); de momento sin escena. En la puerta, el cartel del
+	# matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
+	"laboratorio": {"nombre": "Laboratorio", "neon": "LABORATORIO", "salas": ["esclusa", "calidad", "investigacion", "camara_fria", "lavado", "residuos"], "venta": "Sala limpia de producción",   # [traducir]
 		"color": Color("#e6f7ff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
@@ -98,7 +100,10 @@ const TIPOS := {
 # [traducir]
 const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "taller": "Taller", "taquillas": "Taquillas",
 	"cocina": "Cocina", "probadores": "Probadores", "rebotica": "Rebotica", "bano": "Aseo de empleados",
-	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo"}
+	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo",
+	# (9 dic, el dueño) las estancias del laboratorio de la torre
+	"esclusa": "Vestuario y esclusa", "calidad": "Control de calidad", "investigacion": "Laboratorio de I+D",
+	"camara_fria": "Cámara fría y almacén", "lavado": "Lavado y esterilización", "residuos": "Sala de residuos"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -110,6 +115,8 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   T  taller           Q  taquillas             O  cocina         que da su puerta, con su botiquín en el armarito)
 #   P  probadores       R  rebotica              Z  trastienda  X  cámara acorazada
 #   L  pasaje (el pasillo de los aseos de los clientes del restaurante)
+#   las estancias del laboratorio de la torre (9 dic):  G  vestuario y esclusa   C  control de calidad   D  laboratorio de I+D
+#   F  cámara fría y almacén   H  lavado y esterilización   U  sala de residuos (la sala limpia de producción es la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -118,7 +125,10 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	"T": {"uso": "taller"}, "Q": {"uso": "taquillas"}, "O": {"uso": "cocina"}, "P": {"uso": "probadores"},
 	"R": {"uso": "rebotica"}, "Z": {"uso": "trastienda"}, "X": {"uso": "acorazada"},
 	# (28 nov) el pasillo de los aseos de los clientes del restaurante ("pasaje": "pasillo" es el de las viviendas, con su propio suelo)
-	"L": {"uso": "pasaje"}}
+	"L": {"uso": "pasaje"},
+	# (9 dic) las estancias del laboratorio de la torre (no se llaman como las de las tiendas: "camara" lleva el frío, Peligros.de_tienda)
+	"G": {"uso": "esclusa"}, "C": {"uso": "calidad"}, "D": {"uso": "investigacion"}, "F": {"uso": "camara_fria"},
+	"H": {"uso": "lavado"}, "U": {"uso": "residuos"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -185,6 +195,45 @@ const PLANOS := {
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (9 dic, el dueño) el laboratorio de la torre, 50 × 30, en siete estancias como un laboratorio farmacéutico de verdad.
+	# Arriba, de izquierda a derecha, el de I+D (D, 12 × 15), la sala limpia de producción (V, 20 × 15: la grande, en medio,
+	# con puerta a las otras dos y a la cámara fría) y el de control de calidad (C, 12 × 15, junto a producción). Abajo, la
+	# cámara fría y almacén (F, 17 × 10, junto a producción y a I+D), el vestuario y esclusa (G, 10 × 10: se entra por él y su
+	# puerta del fondo da a producción, en línea con la entrada: lo sucio fuera, lo limpio dentro), y en la parte sucia, sin
+	# pasar por producción, el lavado y esterilización (H, 9 × 10, se abre al vestuario) y los residuos (U, 7 × 10, al fondo,
+	# se abren al lavado). Las puertas de los tabiques de los lados, donde se ven con la puerta abajo y con la puerta arriba
+	"laboratorio": [
+		"##################################################",
+		"##################################################",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD VVVVVVVVVVVVVVVVVVVV CCCCCCCCCCCC##",   # no-tr
+		"##DDDDDDDDDDDD VVVVVVVVVVVVVVVVVVVV CCCCCCCCCCCC##",   # no-tr
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"##DDDDDDDDDDDD#VVVVVVVVVVVVVVVVVVVV#CCCCCCCCCCCC##",
+		"################  ######  ########################",   # no-tr
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG HHHHHHHHH UUUUUUU##",   # no-tr
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG HHHHHHHHH UUUUUUU##",   # no-tr
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
 		"########################EE########################",
 		"########################EE########################",
 	],
@@ -463,7 +512,7 @@ static func de_edificio(edificio: String) -> Array:
 	return TIPOS.keys().filter(func(t): return t != "joyeria" and not TIPOS[t].get("solo_jefe", false) and TIPOS[t].get("edificio", "centro") == edificio)
 
 
-# El plano de un local (PLANOS; el de otro tipo si lo dice su "plano": el laboratorio, el de la Sala de especímenes)
+# El plano de un local (PLANOS; el de otro tipo si lo dice su "plano")
 static func plano_de(tipo: String) -> Array:
 	return PLANOS[TIPOS.get(tipo, {}).get("plano", tipo)]
 
@@ -566,6 +615,6 @@ static func describir(t: Dictionary) -> void:
 	for s in t.salas:
 		s.uso = s.uso_real
 		s.erase("uso_real")
-		s.nombre = TIPOS[t.tipo].nombre if s.uso == "tienda" else NOMBRES[s.uso]
+		s.nombre = TIPOS[t.tipo].get("venta", TIPOS[t.tipo].nombre) if s.uso == "tienda" else NOMBRES[s.uso]
 		if t.tipo == "restaurante" and s.uso == "bano":   # (28 nov) los dos aseos del restaurante son de los clientes
 			s.nombre = "Baño"

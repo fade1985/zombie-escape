@@ -401,10 +401,22 @@ en una línea.
   hace nada). Están a la espera de las salas nuevas: para volver a usarlos, `Peligros.de_tienda` con el tipo de la sala nueva.
   **Sala de especímenes** (6 dic, `peligros/especimenes.gd`; tipo `especimenes` de `Tienda.TIPOS`, sala diáfana de 50×30 con suelo/pared/techo de GPT, `tools/especimenes_gpt.py`): 8 tanques de mutágeno (muebles `tanque`/`tanque_roto`, `tools/tanques_especimenes.py`) con un engendro cada uno (`zombi_engendro.tscn`; 7 dic, el dueño: solo engendros) y el panel de mandos; el científico vivo (`cientifico_vivo.gd`, un Zombi por dentro como las élites, grupo "primero") grita «¡¡¡NUNCA NOS DETENDRÉIS!!!», revienta los tanques y se encoge; si le matan, cae con la animación `morir`. Detrás del panel, el tanque ancho (`tanque_ancho`) revienta a la vez y suelta al durmiente grande (`zombi_gigante.gd`). En la pared lucen, sin oscuridad (capas `-luz`, `tools/luces_especimenes.py`), las lucecitas verdes y rojas de los armarios de bases de datos (`armariodatos`) y las mirillas de mutágeno de las tuberías de los lados (`tubosala`) y la rayita morada de los conectores de las mangueras (`anclaje`); el panel de mandos (de frente y por detrás) tiene lucecitas que parpadean y una pantalla con una gráfica: su capa `-luz` trae 8 cuadros uno al lado del otro y `luz_mueble.gd` los turna (vale para cualquier mueble: si la capa mide varias veces el ancho del dibujo, `mueble.gd` le pone esos cuadros). Prueba: `--captura --edificio torre --especimenes` (y `--arriba`), y la sala vacía con `--departamentos --tipo especimenes`.
   **Laboratorio** (9 dic, tipo `laboratorio` de `Tienda.TIPOS`; no confundir con el de la planta 40, `laboratorio.gd`): del
-  tamaño de la Sala de especímenes y con su mismo suelo y pared (`"plano": "especimenes"`, `Tienda.plano_de`; `Mapa.ESTILO_TIENDA`
-  `tienda-laboratorio`), con sus muebles de GPT, limpios (`lab*` del catálogo, `Catalogo.SALAS` `tienda-laboratorio`; `tools/muebles_gpt.py`). Sale en cada planta en la segunda puerta normal (`Planta.generar`); en su puerta (si es
-  de las de arriba), el cartel del matraz. Prueba: `--captura --edificio torre --departamentos` (`--tipo laboratorio`, solo la sala;
-  `captura-torre-pasillo-laboratorio.png`, su puerta).
+  tamaño de la Sala de especímenes (50×30) y con su mismo suelo y pared en todo él (`Mapa.ESTILO_TIENDA` `<estancia>-laboratorio`).
+  Desde el 9 dic, en **siete estancias** como un laboratorio farmacéutico de verdad (su plano, `Tienda.PLANOS` `laboratorio`, letras
+  `G C D F H U` de `Tienda.LETRAS`; nombres en `Tienda.NOMBRES`): arriba, el **Laboratorio de I+D** (`investigacion`), la **Sala limpia
+  de producción** (la sala grande, uso `tienda`: se llama así por el `"venta"` de su tipo) y el **Control de calidad** (`calidad`);
+  abajo, la **Cámara fría y almacén** (`camara_fria`; sin el frío de la `camara` de las tiendas), el **Vestuario y esclusa**
+  (`esclusa`: se entra por él y su puerta del fondo da a producción, en línea con la entrada) y, en la parte sucia, sin pasar por
+  producción, el **Lavado y esterilización** (`lavado`, se abre al vestuario) y la **Sala de residuos** (`residuos`, se abre al
+  lavado). Producción tiene puerta a I+D, a control de calidad y a la cámara fría. Sus muebles de GPT, limpios (`lab*` del
+  catálogo, `Catalogo.SALAS` `<estancia>-laboratorio`; `tools/muebles_gpt.py`): en producción, las cabinas robóticas, las líneas
+  de envasado con su panel, los brazos robóticos y las cabinas de guantes; en calidad, los microscopios, los tubos de ensayo y
+  las sillas; en I+D, las campanas, dos estanterías de reactivos y los reactores; en la cámara fría, las otras dos estanterías y
+  los contenedores de cápsulas; el vestuario, el lavado y los residuos, vacíos (se les harán muebles de GPT). Las estancias con
+  un tabique encima llevan también los tubos de luz de la torre en él (`mapa.poner_neon_tabiques`). Sale en cada planta en la
+  segunda puerta normal (`Planta.generar`); en su puerta (si es de las de arriba), el cartel del matraz. Prueba: `--captura
+  --edificio torre --departamentos` (`--tipo laboratorio`, solo el laboratorio: dice si el plano está bien, los muebles de cada
+  estancia y saca `captura-torre-laboratorio-<lado>-<estancia>.png`, Johnny en cada una; `captura-torre-pasillo-laboratorio.png`, su puerta).
   Y `laboratorio.gd`, la planta 40 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

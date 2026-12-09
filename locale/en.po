@@ -2894,6 +2894,10 @@ msgid "LABORATORIO"
 msgstr "LABORATORY"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala limpia de producción"
+msgstr "Production Clean Room"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2924,6 +2928,30 @@ msgstr "Stockroom"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "Vault"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestuario y esclusa"
+msgstr "Changing Room and Airlock"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de calidad"
+msgstr "Quality Control"
+
+#: scripts/mapa/tienda.gd
+msgid "Laboratorio de I+D"
+msgstr "Research Lab"
+
+#: scripts/mapa/tienda.gd
+msgid "Cámara fría y almacén"
+msgstr "Cold Room and Storeroom"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado y esterilización"
+msgstr "Washing and Sterilization"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de residuos"
+msgstr "Waste Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

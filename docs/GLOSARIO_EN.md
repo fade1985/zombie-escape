@@ -160,6 +160,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | IT Kid · Night Cleaner · Receptionist |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | IT · Human Resources · Marketing · Corporate Security |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Server Room · Archive · Data Center · Copy Room · Laboratory |
+| Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Production Clean Room · Changing Room and Airlock · Quality Control · Research Lab · Cold Room and Storeroom · Washing and Sterilization · Waste Room |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
 | control de productividad · escolta(s) | productivity check · bodyguard(s) |

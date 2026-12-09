@@ -2894,6 +2894,10 @@ msgid "LABORATORIO"
 msgstr "LABORATOIRE"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala limpia de producción"
+msgstr "Salle blanche de production"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Réserve"
 
@@ -2924,6 +2928,30 @@ msgstr "Arrière-boutique"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "Salle forte"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestuario y esclusa"
+msgstr "Vestiaire et sas"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de calidad"
+msgstr "Contrôle qualité"
+
+#: scripts/mapa/tienda.gd
+msgid "Laboratorio de I+D"
+msgstr "Laboratoire de recherche"
+
+#: scripts/mapa/tienda.gd
+msgid "Cámara fría y almacén"
+msgstr "Chambre froide et réserve"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado y esterilización"
+msgstr "Lavage et stérilisation"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de residuos"
+msgstr "Local à déchets"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

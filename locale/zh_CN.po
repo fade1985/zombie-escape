@@ -2890,6 +2890,10 @@ msgid "LABORATORIO"
 msgstr "实验室"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala limpia de producción"
+msgstr "生产洁净室"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2920,6 +2924,30 @@ msgstr "库房"
 #: scripts/mapa/tienda.gd
 msgid "Cámara acorazada"
 msgstr "金库"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestuario y esclusa"
+msgstr "更衣室和缓冲间"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de calidad"
+msgstr "质检室"
+
+#: scripts/mapa/tienda.gd
+msgid "Laboratorio de I+D"
+msgstr "研发实验室"
+
+#: scripts/mapa/tienda.gd
+msgid "Cámara fría y almacén"
+msgstr "冷库和仓库"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado y esterilización"
+msgstr "清洗灭菌间"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de residuos"
+msgstr "废物间"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

@@ -137,8 +137,11 @@ const ESTILO_TIENDA := {
 	# centro de datos y el parquet de la parte 2 del plan, se quitaron para rehacerlos uno a uno; están en git)
 	# (6 dic, el dueño) la Sala de especímenes: resina gris moteada sin juntas y pared blanca con zócalo de resina (tools/especimenes_gpt.py)
 	"tienda-especimenes": [["especimenes"], "especimenes"],
-	# (9 dic, el dueño) y el laboratorio, con el mismo suelo y pared que ella
-	"tienda-laboratorio": [["especimenes"], "especimenes"]}
+	# (9 dic, el dueño) y el laboratorio, con el mismo suelo y pared que ella en sus siete estancias (Tienda.PLANOS "laboratorio")
+	"tienda-laboratorio": [["especimenes"], "especimenes"], "esclusa-laboratorio": [["especimenes"], "especimenes"],
+	"calidad-laboratorio": [["especimenes"], "especimenes"], "investigacion-laboratorio": [["especimenes"], "especimenes"],
+	"camara_fria-laboratorio": [["especimenes"], "especimenes"], "lavado-laboratorio": [["especimenes"], "especimenes"],
+	"residuos-laboratorio": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -457,6 +460,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 		poner_neones_galeria()
 	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio"]:
 		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas; y del laboratorio)
+		poner_neon_tabiques()   # (y en la de las estancias del laboratorio que tienen un tabique arriba)
 	poner_colgados()
 	poner_peligros()
 	if sitio.has("laboratorio"):
@@ -1482,6 +1486,26 @@ func poner_neon_torre() -> void:
 							p.cartel_centro = roundf((desde + s.en - 30.0) / 4.0) * 2.0 - s.en
 							p.queue_redraw()
 	cosas.add_child(neon)
+
+
+# (9 dic, el dueño) los mismos tubos en la pared de arriba de las estancias del laboratorio de la torre que no dan al muro de fuera
+# (tienen un tabique encima: Tienda.PLANOS "laboratorio"), de punta a punta de su pared, sin tapar sus puertas
+func poner_neon_tabiques() -> void:
+	if not sitio.has("apt") or sitio.apt.salas.size() < 2:
+		return
+	for s in sitio.apt.salas:
+		if s.f0 <= Tienda.BORDE:
+			continue
+		var neon := NEON_TORRE.new()
+		neon.alarma = false
+		neon.position = Vector2(0, s.f0 * CASILLA + 1)
+		neon.desde = s.c0 * CASILLA
+		neon.hasta = (s.c0 + s.ancho) * CASILLA
+		for p in s.puertas:
+			if p.ancho > 1 and p.f == s.f0 - 1:   # (las puertas de ese tabique)
+				var en: float = (p.c + p.ancho / 2.0) * CASILLA
+				neon.huecos.append([en - 38.0, en + 38.0])
+		cosas.add_child(neon)
 
 
 # Los tres neones de la galería del centro comercial (neon_galeria.gd), que hacen de lámparas: en medio de los tres huecos

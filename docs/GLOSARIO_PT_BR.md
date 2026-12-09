@@ -201,6 +201,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | Garoto da TI · Faxineira da noite · Recepcionista |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | TI · Recursos Humanos · Marketing · Segurança corporativa |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Sala dos servidores · Arquivo · Data center · Sala de cópias · Laboratório |
+| Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Sala limpa de produção · Vestiário e antecâmara · Controle de qualidade · Laboratório de pesquisa · Câmara fria e estoque · Lavagem e esterilização · Sala de resíduos |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
 | control de productividad · escolta(s) | controle de produtividade · guarda-costas |
