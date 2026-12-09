@@ -2330,7 +2330,7 @@ func probar_sala() -> void:
 		var a := get_viewport().get_canvas_transform() * Vector2((s.c0 - 1) * Planta.CASILLA, -48.0) * escala
 		var b := get_viewport().get_canvas_transform() * Vector2((s.c0 + s.ancho + 1) * Planta.CASILLA, sitio.alto) * escala
 		var trozo := Rect2i(Vector2i(a), Vector2i(b - a)).intersection(Rect2i(Vector2i.ZERO, pantalla.get_size()))
-		pantalla.get_region(trozo).save_png("res://captura-sala-%s.png" % s.uso)
+		pantalla.get_region(trozo).save_png(Captura.CARPETA + "captura-sala-%s.png" % s.uso)
 	$Pantalla.show()
 	# el banco y el baúl, con la estantería en medio: delante de cada sitio, qué se usaría
 	var en_zona := func(m: Node) -> bool: return johnny.ante_mueble == m.zona
