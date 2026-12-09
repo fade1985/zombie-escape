@@ -460,6 +460,11 @@ MUEBLES = {
     "labtubos": ("assets/sources/laboratorio-gpt/mesa-tubos-gpt.webp", "assets/sprites/mueble-labtubos.png", 48, 33, True),
     "labcapsulas": ("assets/sources/laboratorio-gpt/contenedor-capsulas-gpt.webp", "assets/sprites/mueble-labcapsulas.png", 30, 34, True),
     "labpanel": ("assets/sources/laboratorio-gpt/panel-pie-gpt.webp", "assets/sprites/mueble-labpanel.png", 14, 46, True),
+    # y la silla de laboratorio (9 dic, el dueño, de sus fotos, con lo azul en negro): de frente, de lado (mirando a la izquierda;
+    # a la derecha, en espejo) y por detrás
+    "labsilla": ("assets/sources/laboratorio-gpt/silla-frente-gpt.webp", "assets/sprites/mueble-labsilla.png", 14, 28, True),
+    "labsilla_lado": ("assets/sources/laboratorio-gpt/silla-lado-gpt.webp", "assets/sprites/mueble-labsilla_lado.png", 14, 28, True),
+    "labsilla_detras": ("assets/sources/laboratorio-gpt/silla-detras-gpt.webp", "assets/sprites/mueble-labsilla_detras.png", 14, 28, True),
     "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 42, 66, True),
 }
 
