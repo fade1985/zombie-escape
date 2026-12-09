@@ -118,7 +118,7 @@ var a_golpes := false      # si el último daño fue un golpe o una bala (no fue
 var rastro := 0.0          # lo que ha avanzado desde la última marca del rastro
 # El destello blanco al recibir un golpe: un shader que mezcla el dibujo con blanco
 const DESTELLO := preload("res://escenas/personajes/destello.gdshader")
-const BARRA := preload("res://scripts/barra_zombi.gd")
+const BARRA := preload("res://scripts/personajes/barra_zombi.gd")
 const CHARCO := preload("res://escenas/armas/charco.tscn")
 const BOOM := preload("res://escenas/armas/explosion.tscn")   # la de Mezcla explosiva
 const FURIA := 1.25         # la furia: por cuánto se multiplican lo que anda, lo deprisa que ataca y la vida

@@ -10,7 +10,7 @@
 #     herida que sangra, la de los clavos de la bomba de clavos, se quitó del juego con ella el 25 oct.)
 class_name ArmasCreadas
 
-const CHORRO := preload("res://scripts/chorro.gd")
+const CHORRO := preload("res://scripts/efectos/chorro.gd")
 const EMPUJE := 170.0   # empuje base, como el de las balas
 # Los efectos de las armas que queman: el lanzallamas (con la skin del bombero, +50 %: johnny.gd, arma_de())
 const QUEMAN := ["llama"]

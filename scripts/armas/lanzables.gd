@@ -95,7 +95,7 @@ const PRECIOS := {"molotov": 5, "granada": 5, "atraedora": 10, "congeladora": 10
 const COLORES := {"molotov": Color("#ff9f1c"), "granada": Color("#9bbd5a"), "atraedora": Color("#ffd23f"),
 	"congeladora": Color("#9fe8ff")}   # (los de ARROJADIZAS)
 const PROYECTIL := preload("res://escenas/armas/proyectil.tscn")
-const BOMBA := preload("res://scripts/granada.gd")
+const BOMBA := preload("res://scripts/armas/granada.gd")
 const MANO := 3            # los montones que lleva a mano (F cambia entre ellos)
 const REPUESTO := 0        # y los de repuesto: ninguno desde el 13 nov (M67: antes 4; y antes aún, 8). El código de
                            # repuesto sigue, pero no se usa: solo se llevan los 3 a mano (los que sobran de una partida

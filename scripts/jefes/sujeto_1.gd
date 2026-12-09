@@ -55,7 +55,7 @@ const SEPARA := 70.0                     # lo que se separan las dos mitades al 
 const VERDE := Color("#b6ff6a")          # el VD-7
 const PALIDO := Color("#d6d2c4")         # su piel (las chispas al partirse)
 const ESCENA := "res://escenas/personajes/sujeto_1.tscn"
-const PROYECTIL := preload("res://scripts/proyectil.gd")   # (el dibujo del cubo)
+const PROYECTIL := preload("res://scripts/armas/proyectil.gd")   # (el dibujo del cubo)
 
 var mitad := false                       # es una de las dos mitades de la fase partida
 var mando: Node2D = null                 # (las mitades) el grande, que suma su vida

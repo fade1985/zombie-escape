@@ -4,7 +4,7 @@
 #   "C:\Godot\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe" --path . tools/ver_dibujos.tscn
 extends Node
 
-const SUPERVIVIENTES := preload("res://scripts/supervivientes.gd")
+const SUPERVIVIENTES := preload("res://scripts/supervivientes/supervivientes.gd")
 
 
 func _ready() -> void:

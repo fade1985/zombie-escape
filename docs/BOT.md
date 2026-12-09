@@ -164,7 +164,7 @@ El resumen sale en `capturas/bot/resumen-carreras-<semilla>.md` (también con `-
 py tools/bot.py --garaje 4 --edificios apartamentos --niveles normal,bueno
 ```
 
-Mide lo difícil que es el garaje (M125, `scripts/garaje.gd`): **hasta qué oleada llega** Johnny según lo mejorado que
+Mide lo difícil que es el garaje (M125, `scripts/mapa/garaje.gd`): **hasta qué oleada llega** Johnny según lo mejorado que
 esté. Lo hace `prueba_bot.gd` (`--bot-garaje`): Johnny entra en el garaje con el equipo de un **perfil de mejoras** y
 pelea oleada tras oleada hasta caer o superar las 25. Los perfiles (`PERFILES_GARAJE`):
 

@@ -38,6 +38,22 @@ en una línea.
 
 ## scripts/
 
+**Las carpetas** (9 dic: antes había 136 scripts sueltos en `scripts/`; abajo se nombran sin carpeta, búscalos aquí):
+- `nucleo/`: la partida y lo que la sostiene (`partida`, `partida_guardada`, `guardado`, los autoloads `idioma`,
+  `pantalla`, `registro`, `sonido` y `temblor`, `controles`, `calentador`, `eventos`, `historia`, `guia`, `tutoriales`,
+  `contacto`, `llegada_torre`).
+- `datos/`: tablas y reglas sin dibujo (`armas`, `edificios`, `mejoras`, `mutaciones`, `talentos`, `skins`, `estados`,
+  `objetos`, `logros`, `bestiario`, `alerta`).
+- `personajes/`: Johnny y lo que comparten todos los cuerpos (`persona`, `sombra`, `cuerpo`, `quemado`, `disuelto`, `barra_zombi`).
+- `zombis/`: `zombi` y todos los que heredan de él (`zombi_*`, `elite`, `cientifico_vivo`) y `bala_zombi`.
+- `jefes/`: `minijefe`, `portera`, cada jefe y `maniqui_vivo`; `jefes/ataques/`: lo que lanzan o ponen en su sala
+  (cuchillos, sartenes, confeti, el helicóptero, los avisos del suelo, el vapor de la rabia…).
+- `supervivientes/`: `supervivientes`, `aliado` y el rescate propio de cada uno (`averia`, `barricada`, `copia`, `escolta`, `tornos`, `valvulas`).
+- `armas/`: lo que dispara o lanza Johnny (`bala`, `granada`, `granada_40`, `proyectil`, `armas_creadas`, `lanzables`,
+  `llamarada`, `goteo`, `fogonazo`, `aura_arma`, `tajo`).
+- `efectos/`: partículas, llamas, charcos, explosiones, rayos y ayudas de dibujo (`formas`, `poligono`, `lienzo_pixelado`, `recorte`).
+- `mapa/` (también `sala_armas`, `garaje` y `joyeria`), `peligros/`, `luz/`, `ui/` (también `minimapa`) y `pruebas/`, como antes.
+
 **Johnny y sus armas**
 - `johnny.gd`: moverse (18 nov: si se queda encajado más de 1 s, `desatascar` lo saca al hueco libre más cercano; `--atasco-johnny`), vida, apuntar y atacar (`tiro`, `blanco_en_linea`), recibir daño (`recibir_dano(cantidad,
   quien, peligro)`; quién le ha quitado vida la última vez queda en `golpe_de`: un enemigo, por su meta `"tipo"`, que

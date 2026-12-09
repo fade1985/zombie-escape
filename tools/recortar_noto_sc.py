@@ -1,5 +1,5 @@
 # Recorta Noto Sans SC (el chino liso que acompaña a Rubik, la letra de los tutoriales y del aviso de fotosensibilidad) a los
-# caracteres que usa la traducción china (locale/zh_CN.po), los nombres de los idiomas (scripts/idioma.gd, IDIOMAS: los botones de
+# caracteres que usa la traducción china (locale/zh_CN.po), los nombres de los idiomas (scripts/nucleo/idioma.gd, IDIOMAS: los botones de
 # la lista de idiomas de Opciones, con esta letra desde el 12 nov) y unos signos, y la guarda en assets/fuentes/noto-sans-sc-recortada.woff2.
 # La entera pesa 17 MB; recortada, unos 400 KB (sigue siendo variable: tiene todos los grosores, para los títulos en negrita).
 # Hay que lanzarlo otra vez cuando la traducción china traiga caracteres nuevos (si no, esos salen con Unifont, pixelados).
@@ -40,7 +40,7 @@ opciones.layout_features = ["*"]
 opciones.name_IDs = ["*"]
 opciones.notdef_outline = True
 recorte = subset.Subsetter(opciones)
-recorte.populate(text=letras_de_la_traduccion("locale/zh_CN.po") + letras_de_los_idiomas("scripts/idioma.gd") + SIGNOS)
+recorte.populate(text=letras_de_la_traduccion("locale/zh_CN.po") + letras_de_los_idiomas("scripts/nucleo/idioma.gd") + SIGNOS)
 recorte.subset(fuente)
 subset.save_font(fuente, DESTINO, opciones)
 print("Guardada", DESTINO, "con", len(fuente.getBestCmap()), "caracteres")

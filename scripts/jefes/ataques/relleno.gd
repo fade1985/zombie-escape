@@ -17,7 +17,7 @@ const DURA_FUEGO := 0.9     # (× 4 s del fuego: 3,6 s)
 const GOTA := 2.0           # un píxel del dibujo
 const COLORES := [Color("#f4f0e4"), Color("#e2dccb"), Color("#ffffff"), Color("#d6cfbd")]
 const SOMBRA := Color("#5a5040", 0.55)
-const EXPLOSION_GD := preload("res://scripts/explosion.gd")
+const EXPLOSION_GD := preload("res://scripts/efectos/explosion.gd")
 
 var t := 0.0
 var prende := -1.0          # cuenta atrás para prender (-1: no)

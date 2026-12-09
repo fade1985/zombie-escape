@@ -74,8 +74,8 @@ const ZOMBIS := {
 const JEFES := ["portera", "antidisturbios", "cocinero", "modista", "mascota", "gerente", "gloton", "gymbro", "bombero",
 	"cientifico_jefe", "directora", "informatico", "presentador", "becario", "sujeto_1"]
 const MAPA := preload("res://scripts/mapa/mapa.gd")
-const MINIMAPA := preload("res://scripts/minimapa.gd")
-const BILLETE := preload("res://scripts/billete.gd")
+const MINIMAPA := preload("res://scripts/ui/minimapa.gd")
+const BILLETE := preload("res://scripts/efectos/billete.gd")
 const HUD := preload("res://scripts/ui/hud.gd")
 const AMBIENTE := preload("res://scripts/ui/ambiente.gd")
 const MENUS := preload("res://scripts/ui/menus.gd")
@@ -530,7 +530,7 @@ func llegada_pendiente() -> bool:
 
 # La llegada a la torre (llegada_torre.gd): en vez de empezar en la sala de mantenimiento, la cinemática en la azotea (si
 # no se ha visto) y el evento de la Planta 40. El final del centro comercial sale antes, sobre el negro
-const LLEGADA := preload("res://scripts/llegada_torre.gd")
+const LLEGADA := preload("res://scripts/nucleo/llegada_torre.gd")
 func llegada_torre() -> void:
 	llegada = LLEGADA.new()
 	llegada.partida = self
@@ -1458,7 +1458,7 @@ func guardias_del_rugido() -> int:
 func _al_rugir() -> void:
 	# Johnny, petrificado por el rugido (zombi_guardia.gd): lo dice encima de la cabeza, para que se entienda por qué
 	# no se mueve (dura lo mismo que el rugido)
-	gran_aviso(Idioma.t("¡¡¡QUÉ SUSTO!!!"), Tema.AMARILLO, 110.0, preload("res://scripts/zombi_guardia.gd").RUGIDO_DURA)
+	gran_aviso(Idioma.t("¡¡¡QUÉ SUSTO!!!"), Tema.AMARILLO, 110.0, preload("res://scripts/zombis/zombi_guardia.gd").RUGIDO_DURA)
 	var sitio: Dictionary = planta.sitios[aqui]
 	for i in guardias_del_rugido():
 		var x: float = Planta.MURO + 50 if i % 2 == 0 else sitio.ancho - Planta.MURO - 50

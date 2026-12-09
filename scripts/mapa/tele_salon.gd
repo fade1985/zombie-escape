@@ -10,7 +10,7 @@ signal usar
 
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
 const EXCLAMACION := preload("res://scripts/mapa/exclamacion.gd")
-const POLIGONO := preload("res://scripts/poligono.gd")   # (no un Polygon2D: ver poligono.gd)
+const POLIGONO := preload("res://scripts/efectos/poligono.gd")   # (no un Polygon2D: ver poligono.gd)
 
 # La pantalla de cada mueble que hace de tele (Planta.TELE_EN), en unidades locales (el dibujo, a escala 2 y con el pie abajo
 # en medio): [la pantalla, lo que se le recortan las esquinas, lo alto que es el dibujo (el «!», encima)]. La tele de un

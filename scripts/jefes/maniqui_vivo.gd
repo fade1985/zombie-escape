@@ -107,7 +107,7 @@ func _pintar_ojos() -> void:
 	var k := (minf(1.0, t / DESPERTAR) if estado == "despertar" else 1.0) * 0.75 * (0.85 + 0.15 * sin(tiempo * 7.0))
 	for p in OJOS:
 		var q: Vector2 = Vector2(-p.x - 4.0, p.y) if sprite.flip_h else p
-		load("res://scripts/modista.gd").pintar_ojo(ojos, q, k)
+		load("res://scripts/jefes/modista.gd").pintar_ojo(ojos, q, k)
 
 
 # ¿Lo está mirando Johnny? (lo tiene por delante, no muy lejos y sin nada en medio)

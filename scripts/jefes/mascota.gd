@@ -41,8 +41,8 @@
 #   - Las cajas sorpresa siguen ahí, pero se queda en el suelo menos (SORPRESA_2).
 extends Minijefe
 
-const PELOTA := preload("res://scripts/pelota_goma.gd")
-const CAJA := preload("res://scripts/caja_sorpresa.gd")
+const PELOTA := preload("res://scripts/jefes/ataques/pelota_goma.gd")
+const CAJA := preload("res://scripts/jefes/ataques/caja_sorpresa.gd")
 const PELOTAS_PARED := 2
 const MAX_PELOTAS := 12
 const VELOCIDAD_PELOTA := 240.0
@@ -54,11 +54,11 @@ const MAS_SORPRESA := 1.5              # lo que le entra así
 const REVIENTA_CERCA := 140.0          # las pelotas que revientan a menos de esto le hacen daño...
 const DANO_REVIENTA := 12              # ...esto cada una
 const REPONE_CAJA := 6.0               # lo que tarda en caer otra caja cuando una se va
-const REGALO := preload("res://scripts/regalo.gd")
-const TREN := preload("res://scripts/tren_juguete.gd")
-const RELLENO := preload("res://scripts/relleno.gd")
-const TARTA := preload("res://scripts/tarta.gd")
-const GLOBO := preload("res://scripts/globo.gd")
+const REGALO := preload("res://scripts/jefes/ataques/regalo.gd")
+const TREN := preload("res://scripts/jefes/ataques/tren_juguete.gd")
+const RELLENO := preload("res://scripts/jefes/ataques/relleno.gd")
+const TARTA := preload("res://scripts/jefes/ataques/tarta.gd")
+const GLOBO := preload("res://scripts/jefes/ataques/globo.gd")
 const HOJA_DESCOSIDA := preload("res://assets/sprites/jefe-mascota-descosida.tres")
 const OFFSET_DESCOSIDA := Vector2(-41, -72)
 const VELOCIDAD_2 := 215.0             # fase 2: corre mucho más

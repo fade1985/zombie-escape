@@ -1,6 +1,6 @@
 # Lo común de la partida de prueba: el guardado de prueba, la alerta, el evento y el jefe que se piden.
 # Es el primer eslabón de la cadena de archivos de la partida de prueba (ver partida_prueba.gd).
-extends "res://scripts/partida.gd"
+extends "res://scripts/nucleo/partida.gd"
 
 
 func _ready() -> void:

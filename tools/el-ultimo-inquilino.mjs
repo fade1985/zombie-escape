@@ -9,7 +9,7 @@
 //  siempre pasa por mi bemol mayor, el acorde «raro» que da el escalofrío.
 //
 //  En el juego es la música de los menús y de explorar las plantas, partida en dos capas que suenan a la vez
-//  (scripts/sonido.gd): la base (cajita, bajo, reloj, campana y melodía), que suena siempre, y la batería, que solo se
+//  (scripts/nucleo/sonido.gd): la base (cajita, bajo, reloj, campana y melodía), que suena siempre, y la batería, que solo se
 //  sube con zombis despiertos (y por eso lleva, solo en su capa, un latido y un pulso donde la canción no tenía batería).
 //
 //  node tools/el-ultimo-inquilino.mjs   → tools/efectos/el-ultimo-inquilino.wav (entera, para oírla), un .wav por

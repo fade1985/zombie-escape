@@ -1133,7 +1133,7 @@ func probar_bala_pared() -> void:
 	johnny.get_node("Camara").reset_smoothing()
 	Luz.evento = 0.5
 	var balas := func() -> Array:
-		return johnny.get_parent().get_children().filter(func(n): return n.get_script() == preload("res://scripts/bala.gd"))
+		return johnny.get_parent().get_children().filter(func(n): return n.get_script() == preload("res://scripts/armas/bala.gd"))
 	for id in ["pistola", "mp5", "escopeta"]:
 		llevar_arma(id, 0, true, false)
 		await get_tree().create_timer(0.5).timeout
@@ -2242,7 +2242,7 @@ func probar_impactos() -> void:
 	johnny.visible = false
 	var efectos := func() -> Array:
 		return johnny.get_parent().get_children().filter(func(n): return n is EfectoSuelo and n.tipo in ["pisoton", "golpe-pared"] and not n.de_calentar)
-	var onda: float = load("res://scripts/gymbro.gd").RADIO_SALTO
+	var onda: float = load("res://scripts/jefes/gymbro.gd").RADIO_SALTO
 	EfectoSuelo.soltar(johnny.get_parent(), "pisoton", johnny.position + Vector2(-110, 0), onda / EfectoSuelo.ONDA_PISOTON)
 	EfectoSuelo.soltar(johnny.get_parent(), "golpe-pared", johnny.position + Vector2(190, 0))
 	await get_tree().process_frame
@@ -3026,7 +3026,7 @@ func probar_trazadora() -> void:
 	sala.diana.remove_from_group("zombis")
 	Luz.evento = 0.5
 	var balas := func() -> Array:
-		return johnny.get_parent().get_children().filter(func(n): return n.get_script() == preload("res://scripts/bala.gd"))
+		return johnny.get_parent().get_children().filter(func(n): return n.get_script() == preload("res://scripts/armas/bala.gd"))
 	# [foto, arma, calidad, crítica, ángulo, dirección]
 	var casos := [["pistola-0", "pistola", 0, false, 0.0, "e"], ["pistola-1", "pistola", 1, false, 0.0, "e"],
 		["pistola-2", "pistola", 2, false, 0.0, "e"], ["pistola-3", "pistola", 3, false, 0.0, "e"],
@@ -4692,7 +4692,7 @@ func probar_lanzagranadas() -> void:
 	await get_tree().create_timer(0.15).timeout
 	var explota := false
 	for n in johnny.get_parent().get_children():
-		if n.get_script() == preload("res://scripts/explosion.gd"):
+		if n.get_script() == preload("res://scripts/efectos/explosion.gd"):
 			explota = true
 	print("Al alcance: volaba justo antes %s, explosión después %s (esperado: sí, sí)" % [
 		"sí" if vuela else "no", "sí" if explota else "no"])

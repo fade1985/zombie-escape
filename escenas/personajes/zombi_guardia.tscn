@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://escenas/personajes/zombi_normal.tscn" id="base"]
-[ext_resource type="Script" path="res://scripts/zombi_guardia.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/zombis/zombi_guardia.gd" id="script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-guardia.tres" id="ropa"]
 
 [node name="Zombi" instance=ExtResource("base")]

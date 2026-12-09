@@ -111,7 +111,7 @@ web importa). En Godot cada fotograma sigue midiendo la casilla entera gracias a
 - En su escena (`escenas/personajes/zombi_<tipo>.tscn`), en el nodo `Sprite`: `scale = Vector2(1, 1)` y
   `offset = Vector2(-76, -130)`; y `altura` (dónde salen sus números de daño) unos 12 por encima de la cabeza (la
   dependienta, 98).
-- En `scripts/bestiario.gd`, su `"escala": 1`, y el recorte con `py tools/recortes_bestiario.py`.
+- En `scripts/datos/bestiario.gd`, su `"escala": 1`, y el recorte con `py tools/recortes_bestiario.py`.
 - Si tiene una animación propia (como el `grito`), en `hacer_frames.py` (`ESTADOS`) está el nombre que lleva en el
   juego, y su script la pone con `poner_animacion("grito", true)`.
 

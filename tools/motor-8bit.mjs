@@ -12,7 +12,7 @@
 //
 //  Por capas: si los instrumentos dicen su «capa» (base, ritmo, melodía...), guardar() saca además un .wav por
 //  capa, todos igual de largos y al mismo volumen, que sumados suenan como la canción entera. El juego los toca a
-//  la vez y sube o baja cada uno según lo que pasa (scripts/sonido.gd).
+//  la vez y sube o baja cada uno según lo que pasa (scripts/nucleo/sonido.gd).
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';

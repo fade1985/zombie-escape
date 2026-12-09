@@ -1,4 +1,4 @@
-# Las skins de Johnny (scripts/skins.gd): pega la cabeza nueva de una skin en todos los dibujos de sus hojas.
+# Las skins de Johnny (scripts/datos/skins.gd): pega la cabeza nueva de una skin en todos los dibujos de sus hojas.
 # PixelLab dibujó la cabeza nueva una sola vez, sobre los 8 dibujos de Johnny quieto (edit_image con las rotaciones
 # de conserje-48; assets/pixellab.json → "skin-<id>"), y están en assets/sources/skin-<id>/quietos/<dirección>.png.
 # Rehacer con PixelLab los ~1.850 dibujos de Johnny costaría miles de generaciones; esto es gratis.

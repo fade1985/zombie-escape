@@ -29,7 +29,7 @@
 # largo) y, solo de frente, aturdida y desfile.
 extends Minijefe
 
-const VIVO := preload("res://scripts/maniqui_vivo.gd")
+const VIVO := preload("res://scripts/jefes/maniqui_vivo.gd")
 const BALA := preload("res://escenas/armas/bala_zombi.tscn")
 const MANIQUI := "tallmannequin"   # los maniquíes de su tienda (catalogo.gd)
 const VELOCIDAD := [90.0, 120.0]

@@ -100,7 +100,7 @@
   más de un segundo**. Así pasaba con el latigazo del Glotón (6 lenguas × unos 290 dibujos, casi todo círculos): el juego
   «se ralentizaba y se paraba» (5 fotogramas seguidos de 1 s; en el ordenador, 7 ms). Los rectángulos, las líneas y
   `draw_primitive` aguantan muchísimo más (12 800 rectángulos: 17 ms; un anillo o un abanico de triángulos, hasta
-  unos 10 000 trozos). Por eso `scripts/formas.gd` (`Formas.disco`, `arco`, `poligono`, `polilinea`) pinta esas
+  unos 10 000 trozos). Por eso `scripts/efectos/formas.gd` (`Formas.disco`, `arco`, `poligono`, `polilinea`) pinta esas
   cuatro formas con primitivas, y `Tentaculo.pintar` (lenguas y tentáculos) pinta cada trozo con un solo
   `draw_primitive` (`Tentaculo.trozos`). **Con una forma nueva, usar `Formas`, no las funciones de CanvasItem.**
   Pintan igual que antes: `-- --captura --formas` compara los dos modos píxel a píxel (0,13 % de píxeles distintos, todos
@@ -108,7 +108,7 @@
 - **Shaders que se montan a mitad de partida.** La primera vez que se dibuja con un shader, la tarjeta lo monta y el juego se
   para hasta que acaba. En el ordenador casi ni se nota, pero en la web (Windows, con ANGLE) cada uno de los grandes tarda de
   100 a 300 ms, y cada forma de dibujarlo (con luz, sin luz) se monta aparte. Así, el primer zombi que ardía dejaba el juego
-  parado casi 2 s (F17). Por eso `scripts/calentador.gd` los monta al abrir el menú. **Con un shader grande nuevo, añadirlo a
+  parado casi 2 s (F17). Por eso `scripts/nucleo/calentador.gd` los monta al abrir el menú. **Con un shader grande nuevo, añadirlo a
   su lista.** `py tools/medir_web.py` dice qué shaders tardan y cuándo.
 - **Leer una imagen de la tarjeta gráfica (`get_image`).** En la web, unos 18 ms cada lectura, y en un `AtlasTexture` lee la hoja
   entera. Con varios zombis muriendo ardiendo a la vez, el juego se paraba en cada molotov (F17). `quemado.gd` lee cada hoja una

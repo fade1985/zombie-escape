@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/johnny.gd" id="script"]
-[ext_resource type="Script" path="res://scripts/sombra.gd" id="sombra"]
+[ext_resource type="Script" path="res://scripts/personajes/johnny.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/personajes/sombra.gd" id="sombra"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/conserje-48-guardia.tres" id="frames"]
 
 [ext_resource type="Shader" path="res://escenas/personajes/cintura.gdshader" id="cintura"]

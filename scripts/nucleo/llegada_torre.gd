@@ -16,7 +16,7 @@ extends Node
 
 const ELITE := preload("res://escenas/personajes/tropa_elite.tscn")
 const LLAVE := preload("res://assets/sprites/objeto-llave-puerta.png")
-const BILLETE := preload("res://scripts/billete.gd")
+const BILLETE := preload("res://scripts/efectos/billete.gd")
 # La horda: tres tandas de vecinos, de los dos dibujos, que salen fuera de la pantalla por la izquierda
 const TANDAS := [7, 7, 7]
 const TANDA_CADA := 2.5

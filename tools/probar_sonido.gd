@@ -4,7 +4,7 @@ extends SceneTree
 
 
 func _init() -> void:
-	var s: Node = load("res://scripts/sonido.gd").new()
+	var s: Node = load("res://scripts/nucleo/sonido.gd").new()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://tools/efectos"))
 	FileAccess.open("res://tools/efectos/.gdignore", FileAccess.WRITE).close()   # que Godot no los importe
 	for nombre in s.EFECTOS:

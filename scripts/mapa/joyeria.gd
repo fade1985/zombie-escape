@@ -26,7 +26,7 @@ class_name Joyeria
 extends Node
 
 const PUERTA := preload("res://scripts/mapa/puerta_bano.gd")
-const BILLETE := preload("res://scripts/billete.gd")
+const BILLETE := preload("res://scripts/efectos/billete.gd")
 const FAJO := 15              # el fajo de billetes de la cámara...
 const FAJO_POR_PLANTA := 5    # ...y lo que suma por planta
 const EPICA := 3              # la calidad del arma de la vitrina (Armas.CALIDADES)

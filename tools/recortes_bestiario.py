@@ -1,14 +1,14 @@
-# Los recortes de los retratos del bestiario (scripts/bestiario.gd): para cada enemigo, el rectángulo con píxeles
+# Los recortes de los retratos del bestiario (scripts/datos/bestiario.gd): para cada enemigo, el rectángulo con píxeles
 # dibujados dentro de la celda de su fotograma de frente, para que el ordenador no tenga que leer la imagen en el
 # juego (en la web, leer una textura es lento y no siempre va). Lee la LISTA de bestiario.gd, mira cada hoja (.tres +
 # .png) y escribe el campo "recorte" de cada entrada.
-#   py tools/recortes_bestiario.py   → cambia scripts/bestiario.gd (repetir si cambia una hoja)
+#   py tools/recortes_bestiario.py   → cambia scripts/datos/bestiario.gd (repetir si cambia una hoja)
 import re
 from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-GD = RAIZ / "scripts/bestiario.gd"
+GD = RAIZ / "scripts/datos/bestiario.gd"
 
 
 def ruta(res):

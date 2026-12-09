@@ -3,7 +3,7 @@
 // "añadir"). En cada hoja, una variante detrás de otra: los 5 colores (normal, crítica, poco común, rara y épica), y
 // en cada color 5 direcciones (-90° hacia arriba, -45°, 0° a la derecha, 45° y 90° hacia abajo). Hacia la izquierda,
 // el juego la da la vuelta. A 30 fotogramas por segundo, recortadas a lo justo.
-// Al final escribe las medidas que hay que copiar en scripts/chispa.gd (TIPOS).
+// Al final escribe las medidas que hay que copiar en scripts/efectos/chispa.gd (TIPOS).
 // Uso: node tools/pixelfx/exportar_chispa.mjs <carpeta de pixelfx> <carpeta de salida>
 // (pixelfx: git clone https://github.com/patch-gg/pixelfx). Copia el efecto dentro de pixelfx, en src/fx/impacts/.
 import { copyFileSync } from "node:fs";

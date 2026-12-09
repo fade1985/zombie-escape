@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/partida.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/nucleo/partida.gd" id="script"]
 [ext_resource type="PackedScene" path="res://escenas/personajes/johnny.tscn" id="johnny"]
 [ext_resource type="Script" path="res://scripts/ui/barra_jefe.gd" id="barra_jefe"]
 

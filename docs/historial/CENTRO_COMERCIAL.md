@@ -185,7 +185,7 @@ suyo): `assets/pixellab.json` → `centro-comercial-parte4`, vistas en `assets/s
   pisen las pantallas ni la cafetera). El guiño de la cafetera salta la primera vez que Johnny entra en
   la habitación de la farmacéutica (ver «Guiño para la historia»). Prueba: `--captura --viviendas` (fotos
   `captura-viviendas*.png`; la de los seis ahora es `captura-viviendas-seis.png`).
-- ✅ **El rescate propio de la farmacéutica** (21 oct; `scripts/escolta.gd`; números provisionales):
+- ✅ **El rescate propio de la farmacéutica** (21 oct; `scripts/supervivientes/escolta.gd`; números provisionales):
   - Grita desde la rebotica, cerrada, como antes; al limpiar la farmacia se abre y dice «¡Me han mordido la pierna!
     No puedo correr». Al arrimarte se une y empieza **la escolta** (no hay horda): llevarla hasta la puerta de las
     escaleras de su planta. Arriba, «Lleva a la Farmacéutica a las escaleras», y una flecha en el borde hacia las
@@ -212,11 +212,11 @@ suyo): `assets/pixellab.json` → `centro-comercial-parte4`, vistas en `assets/s
     - Se puede **tirar al suelo** como los demás objetos. **No sirve para el banco** ni va al baúl: si no lo usas,
       se pierde al acabar la partida (en la siguiente te prepara otro).
     - Es la base para los objetos de curar de más adelante (vendas, comida): `Objetos.USABLES` en
-      `scripts/objetos.gd` y `partida.usar_objeto()`.
+      `scripts/datos/objetos.gd` y `partida.usar_objeto()`.
     - `--captura --edificio centro` lo prueba (sin ella no hay botiquín; con ella, «Usar» con la vida llena no lo
       gasta y con la vida a medias cura y lo gasta; que no sale en el banco y que se tira) y saca
       `captura-farmaceutica-botiquin.png` (el inventario con el botiquín elegido).
-- ✅ **El rescate propio del técnico y su mejora** (21 oct; `scripts/averia.gd`; números provisionales):
+- ✅ **El rescate propio del técnico y su mejora** (21 oct; `scripts/supervivientes/averia.gd`; números provisionales):
   - Grita desde el almacén de la tienda de electrónica, cerrado, como antes; al limpiar la tienda se abre y dice
     «¡Gracias! Antes de irnos tengo que arreglar ese cable pelado». Al arrimarte se une y pide que bajes la palanca
     del cuadro eléctrico: arriba, «Baja la palanca del cuadro eléctrico», y una flecha en el borde hacia el cuadro.
@@ -244,7 +244,7 @@ suyo): `assets/pixellab.json` → `centro-comercial-parte4`, vistas en `assets/s
   - `--captura --edificio centro` prueba el rescate entero (lo escribe en la terminal) y saca
     `captura-tecnico-palanca.png`, `captura-tecnico-horda.png`, `captura-tecnico-fin.png`,
     `captura-tecnico-minimapa.png` y `captura-tecnico-sala.png`.
-- ✅ **El rescate propio del ferretero** (21 oct; `scripts/barricada.gd`; números provisionales; con el visto bueno
+- ✅ **El rescate propio del ferretero** (21 oct; `scripts/supervivientes/barricada.gd`; números provisionales; con el visto bueno
   del dueño tras probarlo en el móvil):
   - Grita desde el almacén de la ferretería, como antes, pero su puerta tiene **cuatro tablas clavadas** (la
     barricada). Al limpiar la tienda no se abre: dice «¡Espera, que quito la barricada!» y, al segundo, **la entrada
@@ -387,7 +387,7 @@ suyo): `assets/pixellab.json` → `centro-comercial-parte4`, vistas en `assets/s
 
 ### ✅ Hecho (22 oct 2026, parte 10, trozo 2: la cámara acorazada)
 
-- Todo en `scripts/joyeria.gd` (lo engancha `partida.gd` como los eventos: `preparar`, `al_montar`, `recoger`,
+- Todo en `scripts/mapa/joyeria.gd` (lo engancha `partida.gd` como los eventos: `preparar`, `al_montar`, `recoger`,
   `soltar_dorada` y `coger_dorada`). El estado va en `planta.joyeria` (lo crea `planta.gd` al poner la joyería):
   la sala de la cámara, su puerta, si está abierta, dónde anda la tarjeta dorada y los segundos de alarma que
   quedan. La cámara nunca lleva zombis dormidos dentro (no podrían salir) ni al científico muerto.
@@ -433,7 +433,7 @@ suyo): `assets/pixellab.json` → `centro-comercial-parte4`, vistas en `assets/s
 
 > **Retirados el 24 oct 2026** (lo pidió el dueño): los cuatro trajes ya no están en el juego (ni `trajes.gd`, ni los
 > objetos `traje_<id>` de la tienda de ropa, ni el de la modista, ni los colores del shader de la cintura). En su
-> lugar, las **skins desbloqueables** de Johnny (`scripts/skins.gd`, ver `docs/CODIGO.md`), que se eligen en la misma
+> lugar, las **skins desbloqueables** de Johnny (`scripts/datos/skins.gd`, ver `docs/CODIGO.md`), que se eligen en la misma
 > taquilla. Lo de abajo se queda como historia.
 
 ### Decidido con el dueño (22 oct 2026, para la parte 11: los trajes de Johnny)
@@ -640,7 +640,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
 
 ### ✅ Hecho (21 oct, parte 8, trozo 1: niveles de alerta)
 
-- Las reglas y sus números, en `scripts/alerta.gd` (como estaban arriba). La partida solo le pregunta: el
+- Las reglas y sus números, en `scripts/datos/alerta.gd` (como estaban arriba). La partida solo le pregunta: el
   presupuesto de zombis de cada sitio (A1), la velocidad de los que no son jefes (A2), la vida de los jefes y a qué
   parte de ella se enfadan: al 70 % en vez de a la mitad (A3, en `portera.gd` y `minijefe.gd`, así que también en
   los minijefes que vengan), lo que cura el botiquín (A4) y el guardia, y el oído de los zombis: los disparos se oyen
@@ -666,7 +666,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
 
 ### ✅ Hecho (21 oct, parte 8, trozo 2: eventos sorpresa)
 
-- Todo en `scripts/eventos.gd`, con sus números en constantes. En cada
+- Todo en `scripts/nucleo/eventos.gd`, con sus números en constantes. En cada
   planta menos la última, una de cada cuatro veces (25 %): en 2000 partidas sorteadas sale de media uno por partida
   (sin ninguno, 31 %; uno, 43 %; dos, 21 %; tres o cuatro, 5 %). En una partida no se repite ninguno. Con
   `Planta.semilla` (el reto del día) salen los mismos para todos.
@@ -710,9 +710,9 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
 - Las cuentas: los objetos, por edificio, 17 en los Apartamentos y 21 en el centro comercial (los explosivos cuentan
   en los dos: los suelta el zombi explosivo); debajo de cada objeto, dónde sale (en el centro, sus tiendas). Las
   recetas, 15 de los Apartamentos y 9 del centro (las 6 que mezclan los dos edificios y las 3 solo del centro). El
-  bestiario, 17 fichas (`scripts/bestiario.gd`): los seis zombis de siempre, la portera, la dependienta, el vigilante,
+  bestiario, 17 fichas (`scripts/datos/bestiario.gd`): los seis zombis de siempre, la portera, la dependienta, el vigilante,
   el guardia de la tarjeta, los cuatro minijefes, el maniquí, el gerente y el gerente mutado. Los textos del bestiario
-  están en `scripts/bestiario.gd`; el dueño los retocará al verlos en el juego. El dibujo de cada ficha es el fotograma
+  están en `scripts/datos/bestiario.gd`; el dueño los retocará al verlos en el juego. El dibujo de cada ficha es el fotograma
   de frente de su hoja, recortado a lo dibujado (el recorte lo calcula `py tools/recortes_bestiario.py` y queda escrito
   en `bestiario.gd`, para no leer imágenes en el juego); a tamaño del juego, salvo el gerente y su mutación, a la mitad
   para que quepan con la frase.
@@ -766,7 +766,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
 1. ✅ **El esqueleto** (21 oct): pantalla "Elige edificio" (con el candado), el edificio elegido en la partida, el
    generador de plantas con tiendas y sus habitaciones (con suelos y muebles de los que ya hay), la tarjeta de
    acceso y el guardia que la lleva. Lo que ha quedado:
-   - Cada edificio es una ficha en `scripts/edificios.gd` (nombre, generador, cerrojo, jefe, avisos...). Las
+   - Cada edificio es una ficha en `scripts/datos/edificios.gd` (nombre, generador, cerrojo, jefe, avisos...). Las
      partes siguientes añaden datos ahí.
    - Las tiendas (`scripts/mapa/tienda.gd`): sala de venta grande delante y las habitaciones de dentro en fila
      contra la pared del fondo; el aseo, dentro del almacén, la cocina o la rebotica (nunca en la cámara). En
@@ -849,9 +849,9 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
      - **Su tienda** se llama según quién esté (Oficina de seguridad, Cocina central, Taller de costura, Juguetería):
        el cartel de la puerta (sin neón), la sala, el aviso de las escaleras, el de la tarjeta, el de "ha caído" y el
        nombre de la barra. Por dentro, el local destrozado de siempre.
-     - **Lo común** (`scripts/minijefe.gd`): igual que la portera (aparece al entrar, barra grande, +25 % de vida por
+     - **Lo común** (`scripts/jefes/minijefe.gd`): igual que la portera (aparece al entrar, barra grande, +25 % de vida por
        planta, se enfada a media vida con grito y vapor, al caer billetes, munición, objetos y la mutación).
-     - **El antidisturbios** (`scripts/antidisturbios.gd`), con los números del plan. Detalles decididos al hacerlo:
+     - **El antidisturbios** (`scripts/jefes/antidisturbios.gd`), con los números del plan. Detalles decididos al hacerlo:
        el escudo tapa un tercio de la vuelta por delante (y la espalda es otro tercio); a sus pies se ve un arco
        azulado por donde tapa; sigue tapando cuando está atontado. Solo anda hacia delante, así que para seguir a
        Johnny tiene que girarse. La carga avisa 0,8 s (la segunda seguida, 0,5) y corre como mucho 1,3 s; esquivando
@@ -867,7 +867,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
      - Tecla de prueba **K**; también en la exposición (F9, alargada otra vez). `--captura --edificio centro` lo saca en la 1ª planta,
        prueba el escudo (lo escribe en la terminal) y hace `captura-jefe.png`.
    - ✅ **Trozo 3: el cocinero** (21 oct), con sus animaciones y con el visto bueno del dueño (probado en el móvil, tal cual: el molotov sí le quema y el cinto del delantal queda oscuro). Lo que ha quedado:
-     - **Ya sale en el sorteo** como el antidisturbios (su tienda, la Cocina central): `scripts/cocinero.gd` y
+     - **Ya sale en el sorteo** como el antidisturbios (su tienda, la Cocina central): `scripts/jefes/cocinero.gd` y
        `escenas/personajes/cocinero.tscn`, con los números del plan: vida 450 (+25 % por planta), velocidad 60.
      - **A media distancia:** si Johnny se acerca a menos de 200, se aparta (sin dejar de mirarle: anda hacia atrás);
        si se aleja a más de 360 o no le ve, va a por él; entre medias da pasitos de lado.
@@ -910,14 +910,14 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
      - **Su tienda, el Taller de costura**, llena de maniquíes de cuerpo entero (unos 23) con su mismo vestido: un
        mueble nuevo, `tallmannequin` (PixelLab, 1 generación), en filas por la sala y por las paredes ("jefe-modista"
        en `catalogo.gd`). Decidido con el dueño: mejor que el busto de la tienda de ropa, que es más bajo que ella.
-     - **Ella** (`scripts/modista.gd`), con los números del plan. Detalles decididos al hacerlo: al entrar ya está
+     - **Ella** (`scripts/jefes/modista.gd`), con los números del plan. Detalles decididos al hacerlo: al entrar ya está
        escondida en el sitio de un maniquí. Escondida se queda de frente y quieta, sin hacer daño al tocarla; si
        Johnny se acerca a menos de 130 o le pega, da un respingo («¡SSSS!») y salta con el tijeretazo o los
        alfileres. Se cambia de sitio cada 7 s (enfadada, 4,5) con un maniquí lejos de Johnny: le brillan los ojos
        0,6 s (si le pegas entonces, no se va) y otra vez un momento al llegar. La ráfaga son 5 alfileres (7
        enfadada) con una raya en el suelo que sigue a Johnny hasta 0,2 s antes de tirar. Los alfileres y el brillo
        de los ojos, dibujados con código (el brillo se ve también a oscuras).
-     - **Los maniquíes que cobran vida** (`scripts/maniqui_vivo.gd`): al enfadarse, 3 de los de la tienda (si no
+     - **Los maniquíes que cobran vida** (`scripts/jefes/maniqui_vivo.gd`): al enfadarse, 3 de los de la tienda (si no
        hay, aparecen a su alrededor). Tiemblan al despertar; solo se mueven (a 165, bamboleándose) cuando no están
        delante de Johnny o hay algo en medio; si te tocan moviéndose, 10. Vida 45; al caer la modista se caen todos.
      - Tecla de prueba **T**; también en la exposición (F9, alargada otra vez). `--captura --edificio centro --jefe
@@ -934,7 +934,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
        pone algo de perfil a mitad del paso; el tijeretazo lleva un tajo blanco grande (se ha dejado: se lee como el
        corte); en el golpe, el primer fotograma lleva una raya blanca en varias direcciones (el juego se lo salta).
    - ✅ **Trozo 5: la mascota** (21 oct). Lo que ha quedado:
-     - **La mascota** (`scripts/mascota.gd`, `escenas/personajes/mascota.tscn`), con los números del plan (vida 420,
+     - **La mascota** (`scripts/jefes/mascota.gd`, `escenas/personajes/mascota.tscn`), con los números del plan (vida 420,
        +25 % por planta; velocidad 140). **Embestida:** se pone mirando a Johnny, rasca el suelo 0,6 s (enfadada,
        0,4 s) con la franja roja marcando por dónde irá y sale a 520, como mucho 1,1 s; si te pilla, 22 y te tira;
        esquivando se la pasa de largo; si se estrella contra una pared o un mueble, mareada 1,8 s con estrellitas.
@@ -1044,7 +1044,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
    farmacéutica (cada partida, un botiquín en la mochila que se usa desde el inventario).
 6. **Reparto de objetos** y recetas que mezclan edificios (decidido: ver «Objetos»), en dos trozos:
    - ✅ **Trozo A: los objetos** (21 oct). Los nueve nuevos con sus iconos dibujados con código y el reparto por
-     edificio y por tienda (`Objetos.TIENDAS`, en `scripts/objetos.gd`). Las listas que aprobó el dueño:
+     edificio y por tienda (`Objetos.TIENDAS`, en `scripts/datos/objetos.gd`). Las listas que aprobó el dueño:
 
      | Tienda | De siempre | Nuevos |
      |---|---|---|

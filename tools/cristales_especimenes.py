@@ -1,5 +1,5 @@
 # Los cristales que saltan cuando revientan los tanques de mutágeno de la Sala de especímenes (6 dic, el dueño; peligros/especimenes.gd,
-# scripts/cachos.gd). De la hoja de GPT (assets/sources/sala-especimenes-gpt/cristales-gpt.webp: 8 cristales, 4 cristales con una gota
+# scripts/efectos/cachos.gd). De la hoja de GPT (assets/sources/sala-especimenes-gpt/cristales-gpt.webp: 8 cristales, 4 cristales con una gota
 # morada y, abajo, 4 salpicones) se recorta cada cristal (cada mancha suelta, sobre el fondo negro), se reduce mezclando colores (como los
 # muebles) y se le pone un borde oscuro de 1 píxel, y se ponen en fila, cada uno en el centro de una casilla de 16 × 16, en
 # assets/sprites/cachos-cristal.png. Los salpicones de abajo no se recortan: el juego pinta los suyos (Mancha, morados).

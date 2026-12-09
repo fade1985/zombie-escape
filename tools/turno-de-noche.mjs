@@ -3,7 +3,7 @@
 //  (no es arreglo de nada). Johnny limpiando el edificio de madrugada: un arpegio que no para,
 //  un bajo que empuja y una melodía en modo frigio (el fa natural sobre mi le da el aire de miedo).
 //
-//  En el juego es la música de las hordas y los jefes, partida en dos capas que suenan a la vez (scripts/sonido.gd):
+//  En el juego es la música de las hordas y los jefes, partida en dos capas que suenan a la vez (scripts/nucleo/sonido.gd):
 //  la base (arpegio, bajo, batería, sirena y gruñidos), que suena siempre, y la melodía, que entra cuando aprieta.
 //
 //  node tools/turno-de-noche.mjs   → tools/efectos/turno-de-noche.wav (entera, para oírla), un .wav por capa y

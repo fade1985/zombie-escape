@@ -22,7 +22,7 @@ const NIVELES := {
 const LANZA_CADA := 4.0
 const DIRECCIONES := 16      # hacia cuántos lados mira antes de elegir hacia dónde andar
 const MIRA := 0.35           # lo lejos que mira hacia delante al elegir (s andando)
-const PROYECTIL := preload("res://scripts/proyectil.gd")
+const PROYECTIL := preload("res://scripts/armas/proyectil.gd")
 const ANDAR := ["izquierda", "derecha", "arriba", "abajo"]
 
 var partida: Node = null     # (partida.gd)

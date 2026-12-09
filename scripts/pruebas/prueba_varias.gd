@@ -1070,8 +1070,8 @@ func probar_equilibrio() -> void:
 		uno.free()
 	print("Vidas: %s (esperado: bombero 500, cocinero 500, modista 480, mascota 480)" % vidas)
 	print("Bombero gira cada %s s (esperado: [22, 18]) · ácido del Glotón cada %.1f s (esperado: 1.0) · salto del Gymbro %s s (esperado: [1.1, 0.7]) · aviso del rebote de la mascota %.1f s (esperado: 0.3)" % [
-		load("res://scripts/bombero.gd").ESPERA_GIRO, load("res://scripts/gloton.gd").ACIDO_CADA,
-		load("res://scripts/gymbro.gd").VUELO, load("res://scripts/mascota.gd").AVISO_REBOTE])
+		load("res://scripts/jefes/bombero.gd").ESPERA_GIRO, load("res://scripts/jefes/gloton.gd").ACIDO_CADA,
+		load("res://scripts/jefes/gymbro.gd").VUELO, load("res://scripts/jefes/mascota.gd").AVISO_REBOTE])
 	var mut: Dictionary = Mutaciones.MUT
 	print("Mutaciones: Caníbal %.2f · Insensible %.2f · Endurecimiento %d · Ansiedad +%d %% por zombi · Locura cada %.0f s a %.0f (esperado: 0.02, 0.75, 50, 10, 6 y 200)" % [
 		mut.canibal.cura, mut.insensible.dano, mut.endurecimiento.escudo, roundi(mut.ansiedad.cada_zombi * 100),
@@ -3683,14 +3683,14 @@ func probar_cuerpo_pared() -> void:
 	# mismo rectángulo que mira maniqui_vivo.morir): contra las dos paredes del salón
 	var maniquies := []
 	for x in [27.0, 27.0, 27.0, 43.0, 43.0, 43.0]:
-		var m: Node2D = load("res://scripts/maniqui_vivo.gd").new()
+		var m: Node2D = load("res://scripts/jefes/maniqui_vivo.gd").new()
 		m.position = Vector2(x, 21 + maniquies.size()) * c
 		mapa.cosas.add_child(m)
 		await get_tree().physics_frame
 		m.move_and_collide(Vector2(signf(35.0 - x) * -400.0, 0.0))
 		m.morir()
 		maniquies.append(m)
-	await get_tree().create_timer(load("res://scripts/maniqui_vivo.gd").ROMPER + 0.3).timeout
+	await get_tree().create_timer(load("res://scripts/jefes/maniqui_vivo.gd").ROMPER + 0.3).timeout
 	var pisan := 0
 	for m in maniquies:
 		var pies: Vector2 = m.global_position + m.sprite.position

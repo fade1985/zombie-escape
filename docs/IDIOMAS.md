@@ -16,7 +16,7 @@ Cómo va la migración (qué archivos ya están pasados y cuáles faltan): ver e
 - Cada texto del código **es su propia clave**: `Idioma.t("Salir")` devuelve «Salir» en español y «Quit» en inglés,
   que es lo que pone `locale/en.po`. Si a un texto le falta su traducción, se ve en español y no se rompe nada.
 - El español nunca pasa por la tabla (`Idioma.t` lo devuelve tal cual), así que **no puede cambiar** al traducir.
-- `Idioma` es un autoload (`scripts/idioma.gd`): se llama desde cualquier script, también desde los `static`.
+- `Idioma` es un autoload (`scripts/nucleo/idioma.gd`): se llama desde cualquier script, también desde los `static`.
 
 ## Cómo se escribe un texto (al hacer código nuevo)
 

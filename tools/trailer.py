@@ -19,7 +19,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, "exportar", "trailer")
 FOTOGRAMAS = os.path.join(SALIDA, "fotogramas")
 FPS = 60
-# «Turno de noche» entera: sus dos capas (scripts/sonido.gd), que se suman al montar
+# «Turno de noche» entera: sus dos capas (scripts/nucleo/sonido.gd), que se suman al montar
 MUSICA = [os.path.join(RAIZ, "assets", "musica", f"turno-de-noche-{capa}.ogg") for capa in ("base", "melodia")]
 GODOTS = [r"C:\Godot\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe",
 	r"C:\Program Files\Godot\Godot_v4.7.2-stable_win64_console.exe"]

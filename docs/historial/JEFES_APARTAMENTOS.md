@@ -11,7 +11,7 @@ Hoy en los Apartamentos la portera es la jefa de todas las plantas. Pasan a tene
 
 - **Minijefes:** portera, Glotón, Gymbro y jefe de bomberos. **Uno por planta, en orden al azar en cada partida y
   sin repetir** (como `minijefes` del centro en `edificios.gd`). Tamaño de zombi grande (lienzo de 72), como los del
-  centro. Lo común ya está en `scripts/minijefe.gd` (aparece al entrar, barra grande, +25 % de vida por planta, se
+  centro. Lo común ya está en `scripts/jefes/minijefe.gd` (aparece al entrar, barra grande, +25 % de vida por planta, se
   enfada a media vida, botín y mutación al caer). Desde el M3 (23 oct 2026), todos salen en medio de su sala y con
   su presentación: zoom de la cámara, grito y nombre en pantalla (`scripts/ui/presentacion.gd`).
 - **Jefe final, siempre en la azotea:** el científico jefe. **Más grande de lo normal, como el gerente** (lienzo de 128,
@@ -46,7 +46,7 @@ gigante con varias filas de dientes** y **lenguas como látigos** que le salen d
   y sus nombres en `MINIJEFES` (sin tienda: en los Apartamentos el piso del jefe se llama como siempre, «2ºC»).
   Donde toca uno sin hacer (Gymbro, bombero) sale la portera, y en la 4ª planta también (hasta que haya azotea).
   En `--captura` sin `--jefe`, la portera va en la planta baja; con `--jefe gloton`, él en la 1ª.
-- **El Glotón** (`scripts/gloton.gd`, `escenas/personajes/gloton.tscn`). Los números que han quedado (provisionales,
+- **El Glotón** (`scripts/jefes/gloton.gd`, `escenas/personajes/gloton.tscn`). Los números que han quedado (provisionales,
   se ajustan jugando): vida 480 (+25 % por planta), velocidad 55, 8 por contacto.
   - *Latigazo:* si te ve a menos de 330, aviso de 0,6 s (franjas rojas) y 3 lenguas en abanico (separadas 0,4 rad,
     300 de largo; hasta el 23 oct, 250): 16 de daño y empujón. Cada 2,4 s. Las lenguas largas las dibuja el código por encima de él.
@@ -131,7 +131,7 @@ pantalón de chándal y zapatillas deportivas de estilo clásico, **sin marca ni
 
 ### ✅ Hecho (22 oct 2026): el Gymbro, con el visto bueno del dueño
 
-- **El Gymbro** (`scripts/gymbro.gd`, `escenas/personajes/gymbro.tscn`; las pesas, `scripts/pesa.gd`). Ya sale en el
+- **El Gymbro** (`scripts/jefes/gymbro.gd`, `escenas/personajes/gymbro.tscn`; las pesas, `scripts/jefes/ataques/pesa.gd`). Ya sale en el
   sorteo (no la portera en su lugar). Los números que han quedado (provisionales, se ajustan jugando): vida 540 (+25 %
   por planta), velocidad 75, 10 por contacto.
   - *Torbellino:* si está a entre 90 y 460, franja roja tan ancha como sus brazos (0,7 s) y sale girando en línea
@@ -197,8 +197,8 @@ la lumbre.
 
 ### ✅ Hecho (22 oct 2026): el jefe de bomberos, con el visto bueno del dueño
 
-- **El jefe de bomberos** (`scripts/bombero.gd`, `escenas/personajes/bombero.tscn`; las bolas de fuego,
-  `scripts/bola_fuego.gd`). Ya sale en el sorteo (no la portera en su lugar). Los números que han quedado
+- **El jefe de bomberos** (`scripts/jefes/bombero.gd`, `escenas/personajes/bombero.tscn`; las bolas de fuego,
+  `scripts/jefes/ataques/bola_fuego.gd`). Ya sale en el sorteo (no la portera en su lugar). Los números que han quedado
   (provisionales, se ajustan jugando): vida 560 (+25 % por planta), velocidad 70, 10 por contacto.
   - *Inmune al fuego:* el molotov (ni el fogonazo ni el charco), el lanzallamas, el fuego del bate
     de fuego y el aceite ardiendo no le quitan nada; grita «¡INMUNE!». Los golpes, las balas y las explosiones, sí
@@ -287,7 +287,7 @@ lenguas-látigo, puñetazos al suelo con onda expansiva y escupitajos de fuego.
   `py tools/guias_azotea.py apartamentos`; en `catalogo.gd`, `watertank`, `antennas` y `clothesline`) más chimeneas y
   extractores. La última página del dosier («Sujeto 0», `vd7_sujeto_cero` en `historia.gd`) ya no la lleva un
   muerto: la suelta el doctor Salas al caer, y luego llega el helicóptero de Velaria, como con el gerente.
-- **El doctor Salas** (`scripts/cientifico_jefe.gd`, `escenas/personajes/cientifico_jefe.tscn`; hereda de
+- **El doctor Salas** (`scripts/jefes/cientifico_jefe.gd`, `escenas/personajes/cientifico_jefe.tscn`; hereda de
   `minijefe.gd`, con la receta de la jeringa y la mutación del gerente). Vida 1500 justa (sin el 25 % por planta),
   8 por contacto; la barra dice «El doctor Salas». Los números que han quedado (provisionales, se ajustan jugando):
   - *A distancia:* velocidad 95; a más de 430 se acerca y a menos de 220 se aleja (por el mapa de navegación: contra

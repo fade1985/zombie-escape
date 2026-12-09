@@ -27,7 +27,7 @@ class_name SalaArmas
 extends Node2D
 
 const ZOMBI := preload("res://escenas/personajes/zombi_normal.tscn")
-const BALA := preload("res://scripts/bala.gd")
+const BALA := preload("res://scripts/armas/bala.gd")
 const ZOMBI_VIDA := 30     # la vida de un zombi normal (zombi_normal.tscn): la vida de mentira de la diana
 const RASTRO := 2.5        # segundos que se ve el camino de una bala que ya ha acabado
 const VENTANA := 3.0       # el daño por segundo se cuenta con el de los últimos 3 s

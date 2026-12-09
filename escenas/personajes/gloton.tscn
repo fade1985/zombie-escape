@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/gloton.gd" id="script"]
-[ext_resource type="Script" path="res://scripts/sombra.gd" id="sombra"]
+[ext_resource type="Script" path="res://scripts/jefes/gloton.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/personajes/sombra.gd" id="sombra"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/jefe-gloton.tres" id="frames"]
 
 [sub_resource type="CircleShape2D" id="cuerpo"]

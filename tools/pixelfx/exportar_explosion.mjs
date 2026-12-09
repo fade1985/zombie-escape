@@ -1,7 +1,7 @@
 // Exporta la explosión (tools/pixelfx/explosion.js) para Godot: dos hojas (el color y el brillo, que se suma con mezcla
 // "añadir"), con sus dos capas (la de atrás lleva el humo y la marca del suelo), recortadas a lo justo, de los primeros DURA segundos a FPS (lo que sigue es humo casi invisible y la marca
 // del suelo; la granada ya deja su mancha chamuscada). Al final escribe las medidas que hay que copiar en
-// scripts/explosion.gd (HOJA).
+// scripts/efectos/explosion.gd (HOJA).
 // Uso: node tools/pixelfx/exportar_explosion.mjs <carpeta de pixelfx> <carpeta de salida>
 // (pixelfx: git clone https://github.com/patch-gg/pixelfx). Copia el efecto dentro de pixelfx, en src/fx/explosions/.
 import { copyFileSync } from "node:fs";

@@ -1,5 +1,5 @@
 """Las camas de las habitaciones de los supervivientes (viviendas.gd), que son trasteros: un colchón en el suelo, con la
-almohada descolocada y la colcha del color de cada uno (el mismo de Supervivientes.DATOS en scripts/supervivientes.gd),
+almohada descolocada y la colcha del color de cada uno (el mismo de Supervivientes.DATOS en scripts/supervivientes/supervivientes.gd),
 para que se distinga de quién es cada habitación.
 
   py tools/muebles_gpt.py colchon_trastero   (el colchón de GPT, reducido)

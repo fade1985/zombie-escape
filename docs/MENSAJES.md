@@ -8,7 +8,7 @@ No se le pide nada suyo (ni correo ni nombre: el dueño no quiere datos de jugad
 
 ## El camino de un mensaje
 
-1. **El juego** (`scripts/contacto.gd`, la página en `opciones.gd`, `contacto()`) lo manda a
+1. **El juego** (`scripts/nucleo/contacto.gd`, la página en `opciones.gd`, `contacto()`) lo manda a
    `https://zombie-escape-two.vercel.app/api/contacto`. **Solo va el texto**: ni versión, ni sistema, ni registro (el
    dueño lo quiso así el 10 nov; si hace falta saber más, se le pregunta al jugador en otra versión). Vale igual en la web
    y en el `.exe`.

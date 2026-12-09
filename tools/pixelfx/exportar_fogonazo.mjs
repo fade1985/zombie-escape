@@ -6,7 +6,7 @@
 //    forma 1...).
 //  - <arma>-humo: el humo en 5 rumbos (-90°, -45°, 0°, 45° y 90°), a 15 fotogramas por segundo (va despacio), sin girar (sube siempre).
 // Cada variante (forma y ángulo) ocupa sus filas de hasta 16 columnas; todas las hojas, recortadas a lo justo.
-// Al final escribe las medidas que hay que copiar en scripts/fogonazo.gd (TIPOS).
+// Al final escribe las medidas que hay que copiar en scripts/armas/fogonazo.gd (TIPOS).
 // Uso: node tools/pixelfx/exportar_fogonazo.mjs <carpeta de pixelfx> <carpeta de salida>
 // (pixelfx: git clone https://github.com/patch-gg/pixelfx). Copia el efecto dentro de pixelfx, en src/fx/projectiles/.
 import { copyFileSync } from "node:fs";

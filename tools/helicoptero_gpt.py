@@ -1,7 +1,7 @@
 """El helicóptero de Velaria con la imagen de GPT (11 nov, bloque M): assets/sources/helicoptero-gpt.webp, un
 helicóptero ejecutivo azul marino casi negro con líneas color crema y la luna morada de Velaria en la puerta.
 
-En el juego (scripts/helicoptero.gd) el rotor grande y el de la cola los pinta el código, girando, así que aquí se le
+En el juego (scripts/jefes/ataques/helicoptero.gd) el rotor grande y el de la cola los pinta el código, girando, así que aquí se le
 quitan al dibujo: las palas del rotor grande (todo lo que queda por encima del techo, menos el buje) y la hélice de
 la cola (sus palas grises y sus puntas amarillas; donde pasaban por encima de la cola, se pinta la cola). Luego se
 le da la vuelta (llega volando por la derecha, con el morro a la izquierda), se quita el fondo negro y se reduce como

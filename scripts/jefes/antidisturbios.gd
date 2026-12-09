@@ -26,8 +26,8 @@
 #   - Gas: dos botes de cada vez.
 extends Minijefe
 
-const PELOTA := preload("res://scripts/pelota_goma.gd")
-const BARRIDO := preload("res://scripts/barrido_electrico.gd")
+const PELOTA := preload("res://scripts/jefes/ataques/pelota_goma.gd")
+const BARRIDO := preload("res://scripts/jefes/ataques/barrido_electrico.gd")
 const PROYECTIL := preload("res://escenas/armas/proyectil.tscn")
 # la hoja sin escudo (fase 2): se pone cuando acaba de reventar el escudo (animar); su casilla es más pequeña
 const HOJA_SIN := preload("res://assets/sprites/jefe-antidisturbios-sin.tres")

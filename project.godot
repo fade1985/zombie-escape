@@ -24,12 +24,12 @@ driver/mix_rate.web=32000
 
 [autoload]
 
-Registro="*res://scripts/registro.gd"
-Sonido="*res://scripts/sonido.gd"
+Registro="*res://scripts/nucleo/registro.gd"
+Sonido="*res://scripts/nucleo/sonido.gd"
 Botones="*res://scripts/ui/botones.gd"
-Temblor="*res://scripts/temblor.gd"
-Idioma="*res://scripts/idioma.gd"
-Pantalla="*res://scripts/pantalla.gd"
+Temblor="*res://scripts/nucleo/temblor.gd"
+Idioma="*res://scripts/nucleo/idioma.gd"
+Pantalla="*res://scripts/nucleo/pantalla.gd"
 
 [display]
 

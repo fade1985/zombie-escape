@@ -16,7 +16,7 @@ extends CanvasModulate
 # (la sala de mantenimiento y los trasteros, como un apartamento: se alumbran con la linterna y sus apliques)
 const OSCURIDAD_SALA := {"pasillo": 0.8, "apartamento": 0.84, "jefe": 0.5, "mantenimiento": 0.84, "viviendas": 0.84}
 const PASILLO := 0.8                       # la oscuridad de referencia: a esta, las luces lucen a tope
-const POLIGONO := preload("res://scripts/poligono.gd")   # (no un Polygon2D: ver poligono.gd)
+const POLIGONO := preload("res://scripts/efectos/poligono.gd")   # (no un Polygon2D: ver poligono.gd)
 const SOMBRA := Color(0.03, 0.03, 0.1)     # a qué color tiende lo oscuro (azul noche, casi negro)
 # La linterna de Johnny: la típica de pecho. En el suelo, un cono que sale de debajo de ella (de sus pies) hacia
 # donde mira y hace sombras con los muebles; en el pecho, el foco encendido (un brillito que se ve de frente y
