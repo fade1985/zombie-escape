@@ -1,4 +1,4 @@
-# El presentador: el tercer minijefe de Torre Velaria (parte 5 del plan, docs/PLAN_TERCER_EDIFICIO.md, «Los cuatro
+# El presentador: el tercer minijefe de Torre Velaria (parte 5 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md, «Los cuatro
 # minijefes»). El de «el futuro del trabajo»: americana azul brillante, tupé engominado, micrófono de diadema y sonrisa
 # de anuncio. Su sala, el Plató de presentaciones: la pantalla gigante, el atril y dos focos de pie en el escenario y,
 # en el resto, filas de butacas con un público de zombis sentados. Lo común de los minijefes, en minijefe.gd.

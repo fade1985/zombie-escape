@@ -1,4 +1,4 @@
-# El oficinista de Torre Velaria (parte 4 del plan, docs/PLAN_TERCER_EDIFICIO.md, «Los zombis nuevos»): camisa blanca,
+# El oficinista de Torre Velaria (parte 4 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md, «Los zombis nuevos»): camisa blanca,
 # corbata torcida, acreditación y cascos de teleoperador. Es el primer zombi de a pie que ataca de lejos:
 #   - Guarda las distancias, como hacía la dependienta antes del 18 nov: si Johnny se acerca, se aparta; si se va, le sigue; en medio, se planta.
 #   - Cada ESPERA segundos, si le ve, le tira una grapadora o una taza (bala_zombi.gd: va recta y despacio, DANO_TIRO).

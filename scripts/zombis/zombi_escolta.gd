@@ -1,4 +1,4 @@
-# El escolta de Velaria (parte 4 del plan, docs/PLAN_TERCER_EDIFICIO.md, «Los zombis nuevos»): traje negro, chaleco y
+# El escolta de Velaria (parte 4 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md, «Los zombis nuevos»): traje negro, chaleco y
 # pinganillo. El vigilante de la torre: llega cuando una cámara te ve (peligros/camaras.gd) y hace guardia en Seguridad
 # corporativa.
 #   - El chaleco: las balas que le llegan de frente le hacen la mitad (chispas y un «¡TOC!»). De lado, por la espalda,

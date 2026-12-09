@@ -1,4 +1,4 @@
-# El informático: el segundo minijefe de Torre Velaria (parte 5 del plan, docs/PLAN_TERCER_EDIFICIO.md, «Los cuatro
+# El informático: el segundo minijefe de Torre Velaria (parte 5 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md, «Los cuatro
 # minijefes»; su sala, el Centro de datos, con filas de armarios de servidores con lucecitas). Sudadera, gafas, cables
 # colgando del cuello y una taza de café pegada a la mano. Lo común de los minijefes, en minijefe.gd.
 #

@@ -1,4 +1,4 @@
-# El rescate propio del informático joven de Torre Velaria (docs/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»; el
+# El rescate propio del informático joven de Torre Velaria (docs/historial/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»; el
 # que hacía las prácticas con el becario). Está encerrado en la sala de servidores de Informática. Al unirse no se
 # quiere ir sin llevarse los archivos de Velaria: se pone delante de los armarios de servidores, de espaldas, a
 # copiarlos (aliado.gd: "forzando", como el que fuerza la cerradura), la puerta del departamento se cierra y van

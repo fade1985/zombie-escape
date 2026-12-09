@@ -1,4 +1,4 @@
-# El Sujeto 1: el jefe final de Torre Velaria, en el laboratorio de la planta 40 (docs/PLAN_TERCER_EDIFICIO.md,
+# El Sujeto 1: el jefe final de Torre Velaria, en el laboratorio de la planta 40 (docs/historial/PLAN_TERCER_EDIFICIO.md,
 # punto 6). Una copia de Johnny hecha con su sangre: enorme, pálida, con el peto roto y una fregona gigante. Lo común
 # con los minijefes (la vida y su barra, moverse, recibir golpes y morir), en minijefe.gd. Mientras pelea, la
 # presidenta maneja el laboratorio desde su cabina (peligros/laboratorio.gd).

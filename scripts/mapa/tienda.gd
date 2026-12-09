@@ -75,7 +75,7 @@ const TIPOS := {
 		# (30 nov, el dueño) y la cámara acorazada, igual. (1 dic, el dueño: terminada) ya no va "despejadas": restos, sangre y
 		# suciedad por el suelo y cosas en las paredes, y la trastienda, destrozada como el almacén de las demás
 		"destrozada": ["bano", "trastienda", "tienda", "acorazada"]},
-	# Torre Velaria (el tercer edificio: docs/PLAN_TERCER_EDIFICIO.md): sus salas son tiendas para el código, pero de la torre
+	# Torre Velaria (el tercer edificio: docs/historial/PLAN_TERCER_EDIFICIO.md): sus salas son tiendas para el código, pero de la torre
 	# ("edificio"); el "neon" es su rótulo iluminado. (9 dic, el dueño) sus seis departamentos de oficina (Atención al cliente,
 	# Informática, Recursos Humanos, Marketing, Seguridad corporativa y Dirección), que tomaban prestado el plano de una tienda
 	# del centro, se quitaron para rehacerlos uno a uno como la Sala de especímenes (están en git)

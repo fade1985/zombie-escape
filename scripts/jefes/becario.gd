@@ -1,4 +1,4 @@
-# El becario: el cuarto minijefe de Torre Velaria (parte 5 del plan, docs/PLAN_TERCER_EDIFICIO.md, «Los cuatro
+# El becario: el cuarto minijefe de Torre Velaria (parte 5 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md, «Los cuatro
 # minijefes»). Camisa que le queda grande, corbata torcida, acreditación colgada y una pila de fotocopias bajo el
 # brazo. Su sala, la Sala de fotocopias: fotocopiadoras e impresoras en la pared del fondo y mesas con papeles en medio.
 # Lo común de los minijefes, en minijefe.gd.

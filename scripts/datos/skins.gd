@@ -62,7 +62,7 @@
 # Con ella puesta, la mitad de los billetes que coge valen $2 en vez de $1 ("comision"; partida.gd, valor_billete()):
 # de media, un 50 % más de dólares. Los fajos de la joyería y los premios, igual. La esquiva, igual que siempre
 #
-# Las cinco de Torre Velaria (parte 9 de docs/PLAN_TERCER_EDIFICIO.md), una por jefe de la torre, la primera vez que cae:
+# Las cinco de Torre Velaria (parte 9 de docs/historial/PLAN_TERCER_EDIFICIO.md), una por jefe de la torre, la primera vez que cae:
 #   - la directora (la directora de Recursos Humanos): el pelo gris recogido en un moño tirante y gafas de pasta negras,
 #     con su barba. «Despido» ("despido"; zombi.gd, recibir_golpe()): el primer golpe (o disparo, o lo que sea) a un
 #     zombi dormido, también al dormido por el gas, lo mata con un «¡DESPEDIDO!». A los jefes, no

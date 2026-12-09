@@ -63,7 +63,7 @@ const ZOMBIS := {
 	"gymbro": preload("res://escenas/personajes/gymbro.tscn"),
 	"bombero": preload("res://escenas/personajes/bombero.tscn"),
 	"cientifico_jefe": preload("res://escenas/personajes/cientifico_jefe.tscn"),   # el jefe final de los Apartamentos (la azotea)
-	"directora": preload("res://escenas/personajes/directora.tscn"),   # minijefes de Torre Velaria (docs/PLAN_TERCER_EDIFICIO.md)
+	"directora": preload("res://escenas/personajes/directora.tscn"),   # minijefes de Torre Velaria (docs/historial/PLAN_TERCER_EDIFICIO.md)
 	"informatico": preload("res://escenas/personajes/informatico.tscn"),
 	"presentador": preload("res://escenas/personajes/presentador.tscn"),
 	"becario": preload("res://escenas/personajes/becario.tscn"),

@@ -25,7 +25,7 @@
 #                                                                               ovalo, avisado}
 #   bidones.gd    los bidones contra el jefe (M16): de fuego en la del Glotón y de ácido en la del bombero
 #                 (Peligros.bidones)   {tipo, sala, contenido ("fuego"/"acido"), cosas ([{pos, usado}])}
-# Y los de los departamentos de Torre Velaria (docs/PLAN_TERCER_EDIFICIO.md, parte 3), también desde de_tienda:
+# Y los de los departamentos de Torre Velaria (docs/historial/PLAN_TERCER_EDIFICIO.md, parte 3), también desde de_tienda:
 #   viento.gd   el ventanal roto de la sala grande (Marketing y Dirección)   {tipo, sala, lado ("izquierda"/"derecha"),
 #                                                                             x (la cara de dentro del muro), y0, y1, avisado}
 #   camaras.gd  las cámaras de seguridad de la sala grande (Informática y Seguridad corporativa)

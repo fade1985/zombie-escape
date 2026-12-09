@@ -971,7 +971,7 @@ en una línea.
   la pared de arriba, un casete, un radiocasete y un tocadiscos, que parpadean como los apliques: `neon_galeria.gd`, puestos
   por `mapa.poner_neones_galeria`, de `tools/neones_galeria.py`, encendidos y apagados; `--galeria` saca también
   `captura-galeria-<planta>-luz.png`, con la penumbra). Las salas de Torre Velaria (el tercer edificio,
-  `docs/PLAN_TERCER_EDIFICIO.md`) también son tipos de `Tienda.TIPOS`, con `"edificio": "torre"`. Desde el 9 dic (el dueño)
+  `docs/historial/PLAN_TERCER_EDIFICIO.md`) también son tipos de `Tienda.TIPOS`, con `"edificio": "torre"`. Desde el 9 dic (el dueño)
   solo queda la **Sala de especímenes**: los seis departamentos de antes (Atención al cliente, Informática, Recursos Humanos,
   Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
   para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del

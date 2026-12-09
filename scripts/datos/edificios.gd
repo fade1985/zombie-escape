@@ -64,7 +64,7 @@ const LISTA := {
 		"abre": "apartamentos",
 		"pasillo": "galeria",
 	},
-	# El tercer edificio (docs/PLAN_TERCER_EDIFICIO.md): la sede de Velaria, de oficinas. Parte 1, el esqueleto: sus
+	# El tercer edificio (docs/historial/PLAN_TERCER_EDIFICIO.md): la sede de Velaria, de oficinas. Parte 1, el esqueleto: sus
 	# departamentos y el código; el pasillo, de momento, la galería del centro, y la planta 40, de momento, la azotea
 	"torre": {
 		"nombre": "Torre Velaria",

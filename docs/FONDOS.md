@@ -200,7 +200,7 @@ Nada de esto está probado ni decidido.
 - **Preguntas sin contestar:** qué se rompe (todo o solo algunos muebles marcados) y quién lo rompe (Johnny,
   los zombis, las explosiones).
 
-## Torre Velaria (5 nov, parte 2 de `docs/PLAN_TERCER_EDIFICIO.md`)
+## Torre Velaria (5 nov, parte 2 de `docs/historial/PLAN_TERCER_EDIFICIO.md`)
 
 Todo de PixelLab (recetas e ids en `assets/pixellab.json` → `torre-parte2`); originales en `assets/sources/torre/` (suelos y
 paredes) y `assets/sources/salas/torre/` (muebles). Mismas herramientas que el centro.

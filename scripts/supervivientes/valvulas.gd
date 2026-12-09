@@ -1,4 +1,4 @@
-# El rescate propio de la limpiadora de noche de Torre Velaria (docs/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»;
+# El rescate propio de la limpiadora de noche de Torre Velaria (docs/historial/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»;
 # otra como Johnny). Se ha encerrado en el cuarto de la limpieza de Recursos Humanos (planta.gd, cuarto_limpieza) y el
 # gas del aire acondicionado (peligros/gas.gd) se le ha metido dentro: tose y pide que cierren el gas. En su planta, el
 # departamento tiene tres válvulas (peligros.gd, gas con "tres"), una por rejilla: en el archivo, en las entrevistas y

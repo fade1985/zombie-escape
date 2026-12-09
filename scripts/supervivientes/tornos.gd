@@ -1,4 +1,4 @@
-# El rescate propio de la recepcionista de Torre Velaria (docs/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»). No está
+# El rescate propio de la recepcionista de Torre Velaria (docs/historial/PLAN_TERCER_EDIFICIO.md, «Los supervivientes»). No está
 # en un departamento: se esconde en el vestíbulo (el pasillo de la planta baja), detrás del mostrador de recepción, con
 # la persiana metálica bajada (Persiana, aquí abajo; su sitio lo pone planta.gd, mostrador). Grita como los demás y,
 # cuando Johnny llega al mostrador, sube la persiana y sale. Al unirse, quiere abrir los tornos de la entrada con su

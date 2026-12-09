@@ -1,4 +1,4 @@
-# La directora de Recursos Humanos: el primer minijefe de Torre Velaria (parte 5 del plan, docs/PLAN_TERCER_EDIFICIO.md,
+# La directora de Recursos Humanos: el primer minijefe de Torre Velaria (parte 5 del plan, docs/historial/PLAN_TERCER_EDIFICIO.md,
 # «Los cuatro minijefes»; su sala, el Despacho de Recursos Humanos). Traje chaqueta, moño tirante, gafas de pasta y un
 # sello de goma enorme. Lo común de los minijefes, en minijefe.gd.
 #
