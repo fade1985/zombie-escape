@@ -449,6 +449,18 @@ MUEBLES = {
     # (assets/sources/carteles-simbolo-gpt, con los textos de GPT)
     "cartel_biopeligro": ("assets/sources/carteles-simbolo-gpt/biopeligro-gpt.webp", "assets/sprites/cartel-biopeligro.png", 18, 18, False),
     "cartel_matraz": ("assets/sources/carteles-simbolo-gpt/matraz-gpt.webp", "assets/sprites/cartel-matraz.png", 18, 18, False),
+    # los muebles del laboratorio de Torre Velaria (9 dic, el dueño, de sus fotos: assets/sources/laboratorio-gpt, con los textos de
+    # GPT): limpios y funcionando, sin destrozar (la mutación aún no ha soltado durmientes); catalogo.gd "lab*", Catalogo.SALAS "tienda-laboratorio"
+    "labcabina": ("assets/sources/laboratorio-gpt/cabina-robot-gpt.webp", "assets/sprites/mueble-labcabina.png", 88, 77, True),
+    "lablinea": ("assets/sources/laboratorio-gpt/linea-envasado-gpt.webp", "assets/sprites/mueble-lablinea.png", 120, 45, True),
+    "labbrazo": ("assets/sources/laboratorio-gpt/mesa-brazo-gpt.webp", "assets/sprites/mueble-labbrazo.png", 56, 58, True),
+    "labreactor": ("assets/sources/laboratorio-gpt/reactor-gpt.webp", "assets/sprites/mueble-labreactor.png", 48, 82, True),
+    "labestanteria": ("assets/sources/laboratorio-gpt/estanteria-reactivos-gpt.webp", "assets/sprites/mueble-labestanteria.png", 48, 61, True),
+    "labmicroscopio": ("assets/sources/laboratorio-gpt/mesa-microscopio-gpt.webp", "assets/sprites/mueble-labmicroscopio.png", 72, 47, True),
+    "labtubos": ("assets/sources/laboratorio-gpt/mesa-tubos-gpt.webp", "assets/sprites/mueble-labtubos.png", 48, 33, True),
+    "labcapsulas": ("assets/sources/laboratorio-gpt/contenedor-capsulas-gpt.webp", "assets/sprites/mueble-labcapsulas.png", 30, 34, True),
+    "labpanel": ("assets/sources/laboratorio-gpt/panel-pie-gpt.webp", "assets/sprites/mueble-labpanel.png", 14, 46, True),
+    "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 42, 66, True),
 }
 
 

@@ -86,8 +86,8 @@ const TIPOS := {
 	"especimenes": {"nombre": "Sala de especímenes", "neon": "ESPECIMENES", "salas": [],   # [traducir]
 		"color": Color("#c9fff4"), "edificio": "torre", "limpia": true},
 	# (9 dic, el dueño) el laboratorio: del mismo tamaño que la Sala de especímenes y con su mismo suelo y pared ("plano": el de
-	# ella; Mapa.ESTILO_TIENDA "tienda-laboratorio"). De momento vacío, sin muebles (Catalogo.SALAS "tienda-laboratorio") ni
-	# escena. En la puerta, el cartel del matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
+	# ella; Mapa.ESTILO_TIENDA "tienda-laboratorio"). Con sus muebles de GPT, limpios (Catalogo.SALAS "tienda-laboratorio");
+	# de momento sin escena. En la puerta, el cartel del matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
 	"laboratorio": {"nombre": "Laboratorio", "neon": "LABORATORIO", "salas": [], "plano": "especimenes",   # [traducir]
 		"color": Color("#e6f7ff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así

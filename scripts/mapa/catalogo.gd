@@ -108,6 +108,19 @@ const MUEBLES := {
 	"panelmandos": {"len": 112, "dep": 44, "paredes": "", "archivo": "panel-mandos-gpt"},
 	# el mismo panel visto por detrás: en la sala con la puerta arriba mira hacia ella (el científico, entre la puerta y el panel)
 	"panelmandos_detras": {"len": 112, "dep": 44, "paredes": "", "archivo": "panel-detras-gpt"},
+	# Los muebles del laboratorio de Torre Velaria (9 dic, el dueño; GPT, tools/muebles_gpt.py "lab*"): limpios y funcionando, sin
+	# destrozar. En la pared de arriba, la campana extractora, la estantería de reactivos y la cabina robótica; sueltos por la sala,
+	# las líneas de envasado con su panel de control de pie y su contenedor de cápsulas, las mesas y los reactores
+	"labcabina": {"len": 176, "dep": 48, "paredes": "", "archivo": "cabina-robot-gpt"},
+	"labestanteria": {"len": 96, "dep": 24, "paredes": "", "archivo": "estanteria-reactivos-gpt"},
+	"labcampana": {"len": 84, "dep": 32, "paredes": "", "archivo": "campana-gpt"},
+	"lablinea": {"len": 240, "dep": 40, "paredes": "", "archivo": "linea-envasado-gpt"},
+	"labpanel": {"len": 28, "dep": 16, "paredes": "", "archivo": "panel-pie-gpt"},
+	"labcapsulas": {"len": 60, "dep": 32, "paredes": "", "archivo": "contenedor-capsulas-gpt"},
+	"labbrazo": {"len": 112, "dep": 44, "paredes": "", "archivo": "mesa-brazo-gpt"},
+	"labmicroscopio": {"len": 144, "dep": 44, "paredes": "", "archivo": "mesa-microscopio-gpt"},
+	"labtubos": {"len": 96, "dep": 36, "paredes": "", "archivo": "mesa-tubos-gpt"},
+	"labreactor": {"len": 96, "dep": 44, "paredes": "", "archivo": "reactor-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1167,6 +1180,19 @@ const SALAS := {
 			["tanque", 6.0, "libre", 9.5], ["tanque", 14.0, "libre", 9.5], ["tanque", 32.0, "libre", 9.5], ["tanque", 40.0, "libre", 9.5],
 			["panelmandos_detras", 23.0, "libre", 12.5], ["tanque_ancho", 23.0, "libre", 19.5], ["tanque", 6.0, "libre", 16.0], ["tanque", 6.0, "libre", 22.5], ["tanque", 14.0, "libre", 16.0],
 			["tanque", 14.0, "libre", 22.5], ["tanque", 32.0, "libre", 16.0], ["tanque", 32.0, "libre", 22.5], ["tanque", 40.0, "libre", 16.0], ["tanque", 40.0, "libre", 22.5]]}},
+	# (9 dic, el dueño) el laboratorio, del tamaño de la Sala de especímenes: en la pared de arriba, a cada lado (el medio, libre
+	# para la puerta de la sala con la puerta arriba), una campana extractora, dos estanterías de reactivos y la cabina robótica;
+	# por la sala, en espejo y con el pasillo del medio libre, tres filas: las líneas de envasado (con su panel de pie y su
+	# contenedor de cápsulas), las mesas del brazo robótico y del microscopio, y los reactores y las mesas de tubos de ensayo
+	"tienda-laboratorio": {"colocados": {
+		"abajo": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
+			["labcapsulas", 5.0, "libre", 8.0], ["lablinea", 11.0, "libre", 8.0], ["labpanel", 15.75, "libre", 8.0], ["labpanel", 30.25, "libre", 8.0], ["lablinea", 35.0, "libre", 8.0], ["labcapsulas", 41.0, "libre", 8.0],
+			["labbrazo", 5.5, "libre", 14.0], ["labmicroscopio", 13.0, "libre", 14.0], ["labmicroscopio", 33.0, "libre", 14.0], ["labbrazo", 40.5, "libre", 14.0],
+			["labreactor", 5.0, "libre", 20.0], ["labtubos", 11.0, "libre", 20.0], ["labtubos", 35.0, "libre", 20.0], ["labreactor", 41.0, "libre", 20.0]],
+		"arriba": [["labcampana", 2.5], ["labestanteria", 5.75], ["labcabina", 11.25], ["labestanteria", 16.75], ["labestanteria", 29.25], ["labcabina", 34.75], ["labestanteria", 40.25], ["labcampana", 43.5],
+			["labcapsulas", 5.0, "libre", 10.5], ["lablinea", 11.0, "libre", 10.5], ["labpanel", 15.75, "libre", 10.5], ["labpanel", 30.25, "libre", 10.5], ["lablinea", 35.0, "libre", 10.5], ["labcapsulas", 41.0, "libre", 10.5],
+			["labbrazo", 5.5, "libre", 16.5], ["labmicroscopio", 13.0, "libre", 16.5], ["labmicroscopio", 33.0, "libre", 16.5], ["labbrazo", 40.5, "libre", 16.5],
+			["labreactor", 5.0, "libre", 22.5], ["labtubos", 11.0, "libre", 22.5], ["labtubos", 35.0, "libre", 22.5], ["labreactor", 41.0, "libre", 22.5]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
