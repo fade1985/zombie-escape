@@ -656,7 +656,7 @@ existen. Números provisionales (los puso Claude; se ajustan al probar):
   partida, el aviso dice la alerta y su regla; al completar el edificio con la más alta abierta, se abre la
   siguiente y el cartel del final lo celebra.
 - Guardado: `alerta_max` y `alerta` en el progreso de cada edificio. Icono nuevo: `assets/ui/iconos/alerta.png`
-  (`tools/icono_alerta.py`).
+  (`tools/viejos/icono_alerta.py`).
 - Prueba: `--captura --alerta N` (con o sin `--edificio centro`): los números de cada regla en la terminal,
   `captura-alerta.png`, `captura-alerta-llave.png` y `captura-alerta-fin.png`. Para comparar plantas con y sin
   alerta, `Planta.semilla` hace que salgan iguales (servirá también para el reto del día).
