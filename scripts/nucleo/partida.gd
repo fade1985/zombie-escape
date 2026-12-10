@@ -315,6 +315,12 @@ func _ready() -> void:
 	Tutoriales.marcas = not captura   # (los «!» de la sala de mantenimiento: en la partida de prueba, solo en la suya)
 	if captura:
 		preparar_prueba()   # el guardado de prueba, la alerta y el evento que se piden
+	# partida nueva desde la pantalla de carga del menú (partida_guardada.gd): empieza en negro y se aclara al estar
+	# lista (entrar_de_negro)
+	var de_carga := PartidaGuardada.entrada
+	PartidaGuardada.entrada = false
+	if de_carga:
+		negro.modulate.a = 1.0
 	# «Continuar partida» del menú: la partida a medias, al principio de la planta en la que iba (partida_guardada.gd)
 	var foto := PartidaGuardada.continuar
 	PartidaGuardada.continuar = {}
@@ -370,6 +376,14 @@ func _ready() -> void:
 	montar(planta.mantenimiento, 0, false)
 	johnny.position = Vector2(planta.sitios[aqui].ancho / 2.0, planta.sitios[aqui].alto / 2.0)
 	johnny.get_node("Camara").reset_smoothing()
+	if de_carga:
+		# si sale un relato (ya en negro) o Johnny despierta de la pesadilla (despertar: se aclara él), ellos quitan el
+		# negro; si no, la entrada suave
+		var relato: String = "intro" if edificio == "apartamentos" else RELATO_AL_EMPEZAR.get(edificio, "")
+		if relato != "" and puede_relato(relato):
+			negro.modulate.a = 0.0
+		elif not (despierta and not captura):
+			await entrar_de_negro("captura-entrada-nueva.png")
 	# la historia empieza con la introducción: sale ya, en negro desde el primer fotograma. Con el juego parado no corre
 	# nada; la guía, el aviso de abajo y las ventanas empiezan al cerrarla
 	if edificio == "apartamentos":
@@ -410,11 +424,35 @@ func empezar_garaje() -> void:
 	johnny.get_node("Camara").reset_smoothing()
 	johnny.escudo = johnny.stats.escudo + johnny.escudo_mut   # (Acero, como al empezar cada planta)
 	johnny.escudo_tope = johnny.escudo
+	if negro.modulate.a > 0.0:   # (desde la pantalla de carga del menú)
+		await entrar_de_negro("captura-entrada-nueva.png")
 	if captura:
 		empezar_prueba()
 		return
 	garaje.arrancar()
 	tutorial("garaje")   # (con la ventana abierta el juego para: las oleadas esperan a que se cierre)
+
+
+# La entrada desde la pantalla de carga del menú (partida nueva, reto del día o partida continuada), con todo ya montado
+# y la pantalla aún en negro. Primero un fotograma con el juego en marcha: el HUD se coloca solo en su _process (con el
+# juego parado no corre) y, al ponerse su franja de abajo, la cámara se reencuadra; si no, salía al acabar la entrada,
+# de golpe (dos esperas: la señal llega al empezar el fotograma, antes de los _process; la segunda, con ellos ya
+# hechos). Luego, con el juego parado, se va el negro y, un momento después, los zombis empiezan a moverse (antes salía
+# todo de golpe y ya andando). En las pruebas, "foto" a media entrada
+func entrar_de_negro(foto: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	johnny.get_node("Camara").reset_smoothing()
+	get_tree().paused = true
+	var aclarar := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	aclarar.tween_property(negro, "modulate:a", 0.0, 0.6)
+	if captura:
+		await get_tree().create_timer(0.3, true).timeout
+		Captura.foto(foto)
+	await aclarar.finished
+	await get_tree().create_timer(0.4, true).timeout
+	get_tree().paused = false
+	johnny.sin_mandos = 0.2
 
 
 # Empieza con una partida guardada (partida_guardada.gd): todo como estaba al llegar a su planta, sin volver a contar
@@ -446,24 +484,7 @@ func continuar_partida(foto: Dictionary) -> void:
 		johnny.position = Vector2(planta.sitios[aqui].ancho / 2.0, planta.sitios[aqui].alto / 2.0)
 	else:
 		await montar(0, puerta_de_llegada(), false)
-	# un fotograma con el juego en marcha, aún en negro: el HUD se coloca solo en su _process (con el juego parado no
-	# corre) y, al ponerse su franja de abajo, la cámara se reencuadra. Si no, salía al acabar la entrada, de golpe.
-	# (dos esperas: la señal llega al empezar el fotograma, antes de los _process; la segunda, con ellos ya hechos)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	johnny.get_node("Camara").reset_smoothing()
-	# La entrada: con el juego parado se va el negro y, un momento después, los zombis empiezan a moverse (antes salía
-	# todo de golpe y ya andando)
-	get_tree().paused = true
-	var aclarar := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	aclarar.tween_property(negro, "modulate:a", 0.0, 0.6)
-	if captura:   # (la prueba --continuar: una foto a media entrada)
-		await get_tree().create_timer(0.3, true).timeout
-		Captura.foto("captura-continuar-entrada.png")
-	await aclarar.finished
-	await get_tree().create_timer(0.4, true).timeout
-	get_tree().paused = false
-	johnny.sin_mandos = 0.2
+	await entrar_de_negro("captura-continuar-entrada.png")
 	if captura:
 		empezar_prueba()
 		return

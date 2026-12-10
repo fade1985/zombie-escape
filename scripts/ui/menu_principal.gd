@@ -529,10 +529,12 @@ func etiqueta_reto(texto: String, color: Color, partir := false, peso := Tema.PE
 # El reto del día de un edificio: su garaje (garaje.gd), el de hoy, sin la mejora del VD-7. En la prueba,
 # "--condicion X" fuerza esa condición (Garaje.empezar)
 func jugar_reto(id: String) -> void:
+	if PartidaGuardada.cargando:
+		return   # (otra pulsación mientras sale la pantalla de carga)
 	Edificios.elegido = id
 	Alerta.nivel = 0
 	Garaje.empezar()
-	Captura.ir_a_la_partida()
+	PartidaGuardada.ir_con_carga()
 
 
 # La prueba del reto (--reto): el cuadro del botón del primer edificio, como al pasar el ratón (captura-reto-cuadro.png),
@@ -707,9 +709,12 @@ func medir_tarjetas(s: Dictionary) -> float:
 
 
 func jugar_partida(id := "apartamentos") -> void:
+	if PartidaGuardada.cargando:
+		return   # (otra pulsación mientras sale la pantalla de carga)
 	Edificios.elegido = id
 	Alerta.nivel = alertas.get(id, 0)
 	Garaje.quitar()   # (por si la partida anterior fue el reto del día)
-	# con --captura, la partida de prueba: la misma, con las fotos (pruebas/partida_prueba.gd)
-	Captura.ir_a_la_partida()
+	# con «Cargando…» (partida_guardada.gd). Con --captura, la partida de prueba: la misma, con las fotos
+	# (pruebas/partida_prueba.gd)
+	PartidaGuardada.ir_con_carga()
 

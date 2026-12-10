@@ -42,12 +42,25 @@ static func seguir(foto: Dictionary) -> void:
 
 
 static var cargando := false   # mientras sale la pantalla de carga (no se sigue dos veces)
+static var entrada := false    # la partida nueva viene de la pantalla de carga: empieza en negro (partida.gd, entrar_de_negro)
+
+
+# El menú, al empezar una partida nueva o el reto del día (también tras abandonar la de antes): la misma pantalla de
+# carga y la misma entrada desde negro que al continuar. En las pruebas --captura, solo con --cargando (las demás
+# entran como siempre, para que sus fotos no cambien)
+static func ir_con_carga() -> void:
+	if not Captura.activa() or "--cargando" in OS.get_cmdline_user_args():
+		cargando = true
+		entrada = true
+		await pantalla_de_carga("captura-cargando-nueva.png")
+		cargando = false
+	Captura.ir_a_la_partida()
 
 
 # Encima del menú, la pantalla se va a negro con «Cargando…»: generar la planta tarda un poco y, sin esto, el menú se
 # quedaba quieto con el botón pulsado y parecía que el juego se había colgado. La partida empieza también en negro
 # (partida.gd, continuar_partida) y se aclara al estar lista
-static func pantalla_de_carga() -> void:
+static func pantalla_de_carga(foto := "captura-cargando.png") -> void:
 	var arbol := Engine.get_main_loop() as SceneTree
 	var capa := CanvasLayer.new()
 	capa.layer = 100
@@ -68,7 +81,7 @@ static func pantalla_de_carga() -> void:
 	await fondo.create_tween().tween_property(fondo, "modulate:a", 1.0, 0.2).finished
 	if Captura.activa():   # (la prueba --continuar)
 		await arbol.process_frame
-		Captura.foto("captura-cargando.png")
+		Captura.foto(foto)
 	# dos fotogramas, para que el negro y el texto lleguen a la pantalla antes del parón de cargar
 	await arbol.process_frame
 	await arbol.process_frame

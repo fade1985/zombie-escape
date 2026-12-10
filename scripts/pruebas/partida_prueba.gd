@@ -559,6 +559,8 @@
 #   --continuar         la partida a medias: se guarda al subir a la 1ª planta, el menú enseña «Continuar partida» y,
 #                       al continuarla, la planta y lo que se llevaba son iguales (y la sala de mantenimiento y las
 #                       viviendas de la baja); fotos de la pantalla de carga y de la entrada  [prueba_varias.gd]
+#   --cargando          partida nueva desde el menú (y tras abandonar): «Cargando…» y la entrada suave desde negro,
+#                       como al continuar; fotos de la carga, a media entrada y ya dentro     [partida_prueba.gd]
 #   --escudo            el escudo de Acero: se gasta antes que la vida, y su barra encima de la de vida [prueba_varias.gd]
 #   --dependienta       la dependienta (del alto de Johnny desde el 19 nov) al lado de Johnny y de otros zombis, y seis andando
 #                       hacia Johnny desde seis lados (fotos para un GIF) [prueba_varias.gd]
@@ -1467,6 +1469,13 @@ func empezar_prueba() -> void:
 	elif "--continuar" in args:
 		set_process(false)   # sin la prueba larga
 		probar_continuar()
+	elif "--cargando" in args:
+		# (la carga y la entrada ya han pasado al llegar aquí: menu_principal.gd y partida.gd, entrar_de_negro)
+		set_process(false)   # sin la prueba larga
+		await get_tree().create_timer(0.5).timeout
+		Captura.foto("captura-cargando-dentro.png")
+		print("Entrada desde la carga: negro al final = %.2f (esperado: 0.00)" % negro.modulate.a)
+		get_tree().quit()
 	elif "--mutaciones" in args:
 		set_process(false)   # sin la prueba larga
 		probar_mutaciones_solo()
