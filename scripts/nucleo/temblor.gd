@@ -24,10 +24,34 @@ var hasta := 0           # hasta cuándo dura el parón (en milisegundos desde q
 var empezo := 0          # cuándo empezó el parón que dura
 var acabo := -RESPIRO    # cuándo acabó el último
 var camara: Camera2D
+# El encuadre que se dibujó la última vez (ver quitar_ruido)
+var ultimo := Transform2D()
+const RUIDO := 0.01      # lo que se mueve el encuadre de menos sin que cuente (unidades del mundo)
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # sigue aunque el juego esté en pausa o en el parón
+	RenderingServer.frame_pre_draw.connect(quitar_ruido)
+
+
+# Justo antes de dibujar: si la cámara se ha movido menos de RUIDO desde la última imagen, se deja donde estaba.
+# Cuando choca con un borde del mapa (las habitaciones de abajo de un piso), Godot calcula dónde se queda a partir de la
+# posición de Johnny, y le salen restos de redondeo que van y vienen en cada paso (−419,99997, −420,00003...). Al
+# colocar los píxeles se cortan los decimales, así que con algunos tamaños de ventana esos restos la cambiaban de
+# píxel y toda la imagen temblaba arriba y abajo al andar de lado. Un movimiento de verdad pasa siempre (en cada
+# imagen se mueve mucho más que eso)
+func quitar_ruido() -> void:
+	var vista := get_viewport()
+	var ahora := vista.canvas_transform
+	var o := ahora.origin
+	if absf(o.x - ultimo.origin.x) < RUIDO:
+		o.x = ultimo.origin.x
+	if absf(o.y - ultimo.origin.y) < RUIDO:
+		o.y = ultimo.origin.y
+	if o != ahora.origin and ahora.x == ultimo.x and ahora.y == ultimo.y:   # (con el mismo zum)
+		ahora.origin = o
+		vista.canvas_transform = ahora
+	ultimo = ahora
 
 
 func temblar(fuerza: float) -> void:

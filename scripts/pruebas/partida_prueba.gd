@@ -520,6 +520,8 @@
 #   --pantalla          la pantalla completa del ordenador: F11 y Alt+Intro la ponen y la quitan, se guarda, y Esc abre
 #                       y cierra la pausa sin quitarla (la web es cosa del navegador: ver pantalla.gd) [prueba_varias.gd]
 #   --escala            que la imagen llene la ventana: la escala de cada pantalla y al cambiar de tamaño [prueba_varias.gd]
+#   --camara-abajo      Johnny anda por el medio y por el borde de abajo de un piso: cuánto se mueve la imagen en cada
+#                       fotograma (si va a tirones, vibra); con --deck, a la escala de verdad  [prueba_varias.gd]
 #   --guiado            el tutorial disimulado de la primera partida: la ventana «Cómo se juega» (sin atacar) del principio
 #                       (foto captura-guiado-ventana-<idioma>; mirarla con --lang ru y --lang zh_CN), las de la primera
 #                       pelea en orden (Atacar, Lanzables, Cambiar de arma, Munición y recarga, Vendas: fotos
@@ -1611,6 +1613,9 @@ func empezar_prueba() -> void:
 	elif "--escala" in args:
 		set_process(false)   # sin la prueba larga
 		probar_escala()
+	elif "--camara-abajo" in args:
+		set_process(false)   # sin la prueba larga
+		probar_camara_abajo()
 	elif "--sin-hacer" in args:
 		set_process(false)   # sin la prueba larga
 		probar_guia_sin_hacer()

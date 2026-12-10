@@ -6119,3 +6119,111 @@ func hasta_que(cond: Callable, tope: float) -> void:
 	while t < tope and not cond.call():
 		await get_tree().create_timer(0.1).timeout
 		t += 0.1
+
+
+# --camara-abajo: Johnny anda a la derecha por el medio de un piso y luego pegado a su pared de abajo, y en cada
+# fotograma se apunta dónde cae, en píxeles de la pantalla, el mapa (el origen del lienzo) y Johnny. Andando de lado,
+# el mapa ha de correr siempre hacia el mismo lado y Johnny no ha de subir ni bajar: si no, vibra. Se mira con la
+# ventana de un ordenador con barra de tareas (1920×1009, la escala de verdad del juego: ×1,5)
+func probar_camara_abajo() -> void:
+	johnny.vida = 9999
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_size(Vector2i(int(Captura.dato("--ancho", "1920")), int(Captura.dato("--alto", "1009"))))
+	await get_tree().create_timer(0.3).timeout
+	Pantalla.ajustar_escala()
+	var escala := get_window().content_scale_factor
+	var piso := eventos.piso(false)
+	for i in range(1, planta.sitios.size()):   # el piso más ancho: que la cámara tenga que correr de lado
+		var s: Dictionary = planta.sitios[i]
+		if s.has("apt") and s.tipo != "jefe" and not s.tipo in ["viviendas", "mantenimiento"] and s.ancho > planta.sitios[piso].ancho:
+			piso = i
+	var sitio: Dictionary = planta.sitios[piso]
+	await montar(piso, 0, false)
+	await get_tree().create_timer(0.3).timeout
+	print("Cámara abajo · piso de %d×%d" % [sitio.ancho, sitio.alto])
+	print("Cámara abajo · ventana %s, ×%.3f, se ve %s" % [get_window().size, escala, get_viewport_rect().size])
+	var camara: Camera2D = johnny.get_node("Camara")
+	var tramo := func(nombre: String, y: float, bajar: bool, tecla := "derecha", x := -1.0) -> void:
+		johnny.position = Vector2(sitio.ancho * 0.4 if x < 0.0 else x, y)
+		johnny.reset_physics_interpolation()
+		camara.reset_smoothing()
+		if bajar:   # contra la pared de abajo
+			Input.action_press("abajo")
+			await get_tree().create_timer(1.2).timeout
+			if "--suelto" in OS.get_cmdline_user_args():   # (de lado sin seguir empujando hacia abajo)
+				Input.action_release("abajo")
+		await get_tree().create_timer(0.5).timeout
+		Input.action_press(tecla)
+		await get_tree().create_timer(0.8 if tecla == "derecha" else 0.05).timeout   # (que la cámara coja el paso)
+		var mapa_x: Array = []
+		var mapa_y: Array = []
+		var johnny_y: Array = []
+		var centro_y: Array = []
+		var ms: Array = []
+		var reloj := Time.get_ticks_usec()
+		for i in 120:
+			await RenderingServer.frame_pre_draw   # (justo antes de dibujar: lo que se ve de verdad)
+			var o := get_viewport().canvas_transform.origin * escala
+			mapa_x.append(roundi(o.x))
+			mapa_y.append(get_viewport().canvas_transform.origin.y)
+			johnny_y.append(snappedf(johnny.get_global_transform_with_canvas().origin.y * escala, 0.01))
+			centro_y.append(snappedf(camara.get_screen_center_position().y, 0.01))
+			ms.append(snappedf((Time.get_ticks_usec() - reloj) / 1000.0, 0.1))
+			reloj = Time.get_ticks_usec()
+			if i < 40:   # unas cuantas imágenes seguidas, tal cual se ven (para compararlas con tools: ¿se mueve el mapa en vertical?)
+				get_viewport().get_texture().get_image().save_png("res://capturas/camara-%s-%02d.png" % [nombre.replace(" ", "-"), i])
+		Input.action_release(tecla)
+		Input.action_release("abajo")
+		var atras := 0
+		for i in range(1, mapa_x.size()):
+			if mapa_x[i] > mapa_x[i - 1]:
+				atras += 1
+		var sube_baja := 0
+		for i in range(1, mapa_y.size()):
+			if roundi(mapa_y[i]) != roundi(mapa_y[i - 1]) or roundi(johnny_y[i]) != roundi(johnny_y[i - 1]):
+				sube_baja += 1
+		print("Cámara abajo · %s: Johnny en y %.2f (límite de abajo %d), %d fps · de 120 fotogramas, %d con el mapa hacia atrás y %d con el mapa o Johnny subiendo o bajando un píxel (esperado: 0 y 0)" % [
+			nombre, johnny.position.y, camara.limit_bottom, Engine.get_frames_per_second(), atras, sube_baja])
+		var distintos := func(lista: Array) -> Array:
+			var d := []
+			for v in lista:
+				if d.is_empty() or d[-1] != v:
+					d.append(v)
+			return d
+		print("Cámara abajo · %s, distintos: mapa y %s · Johnny y %s · centro y %s" % [nombre, distintos.call(mapa_y), distintos.call(johnny_y), distintos.call(centro_y)])
+		print("Cámara abajo · %s, mapa x (px): %s" % [nombre, mapa_x.slice(0, 50)])
+		print("Cámara abajo · %s, Johnny x al acabar %.1f · ms por fotograma: %s" % [nombre, johnny.position.x, ms.slice(12)])
+		print("Cámara abajo · %s, mapa y (px): %s" % [nombre, mapa_y.slice(0, 50)])
+		print("Cámara abajo · %s, Johnny y (px): %s" % [nombre, johnny_y.slice(0, 50)])
+		print("Cámara abajo · %s, centro de la cámara y: %s" % [nombre, centro_y.slice(0, 50)])
+	# un sitio pegado a la pared de abajo con 300 unidades libres a la derecha
+	var abajo := Vector2(sitio.ancho * 0.4, sitio.alto - 70.0)
+	for x in range(96, int(sitio.ancho) - 400, 16):
+		for y in range(int(sitio.alto) - 30, int(sitio.alto) - 200, -2):
+			var t := Transform2D(0.0, Vector2(x, y))
+			if not johnny.test_move(t, Vector2(0, -1)) and not johnny.test_move(t, Vector2(300, 0)) and johnny.test_move(t, Vector2(0, 4)):
+				abajo = Vector2(x, y)
+				break
+		if abajo.x == x:
+			break
+	print("Cámara abajo · sitio libre abajo: %s" % abajo)
+	# los cadáveres: los zombis del piso, tumbados en fila por donde va a andar Johnny, abajo (el dueño lo nota al pisarlos)
+	var zombis := get_tree().get_nodes_in_group("zombis")
+	for i in zombis.size():
+		var z: Node2D = zombis[i]
+		if i < 6:
+			z.global_position = abajo + Vector2(70 + i * 26, -6 + (i % 2) * 10)
+			z.recibir_golpe(z.vida, Vector2.ZERO)   # (justo lo que le queda: cae entero, sin reventar)
+		else:
+			z.queue_free()
+	await get_tree().create_timer(1.5).timeout
+	for z in zombis.slice(0, 6):
+		if is_instance_valid(z):
+			print("Cámara abajo · cadáver en %s, %s, se ve %s" % [z.global_position.round(), z.estado, z.sprite.visible])
+	await tramo.call("por el medio", sitio.alto * 0.5, false)
+	Captura.foto("captura-camara-medio.png")
+	await tramo.call("por abajo", abajo.y, true, "derecha", abajo.x)
+	Captura.foto("captura-camara-abajo.png")
+	await tramo.call("bajando", abajo.y - 260.0, false, "abajo", abajo.x)
+	await tramo.call("quieto abajo", abajo.y, true, "abajo", abajo.x)
+	get_tree().quit()

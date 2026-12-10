@@ -462,7 +462,9 @@ en una línea.
   también al matar a un jefe, en las explosiones que pillan a alguien y cuando le hacen daño a Johnny. No se suman, tras
   uno hay un respiro sin otro corto y la pausa lo corta; la música y el fundido a negro no se frenan. El ajuste
   «Temblor de pantalla» de Opciones (`ajustes.temblor`: 1, 0,5 o 0; `intensidad()`) multiplica el temblor y lo que dura
-  cada parón: con 0 no hay ninguno de los dos. Se prueba con `--sensacion` y `--temblor`).
+  cada parón: con 0 no hay ninguno de los dos. Se prueba con `--sensacion` y `--temblor`. También quita el ruido de
+  la cámara (`quitar_ruido`): pegada a un borde del mapa, sus restos de redondeo la hacían vibrar un píxel con algunos
+  tamaños de ventana; se prueba con `--camara-abajo --ancho 1366 --alto 705`).
 - `persona.gd`: una persona dibujada con formas, para quien no tenga hoja de PixelLab.
 
 **Partida y progreso**
