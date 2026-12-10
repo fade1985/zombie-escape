@@ -14,11 +14,13 @@ const POLIGONO := preload("res://scripts/efectos/poligono.gd")   # (no un Polygo
 
 # La pantalla de cada mueble que hace de tele (Planta.TELE_EN), en unidades locales (el dibujo, a escala 2 y con el pie abajo
 # en medio): [la pantalla, lo que se le recortan las esquinas, lo alto que es el dibujo (el «!», encima)]. La tele de un
-# salón (mueble-tv.png, 32 × 42 píxeles), también la del Office de la torre; y en la estantería de teles de Electrónica del
-# centro comercial (mueble-tvshelf.png, 58 × 59), la tele de arriba en medio, la apagada (M92)
+# salón (mueble-tv.png, 32 × 42 píxeles); en la estantería de teles de antes de Electrónica del centro comercial
+# (mueble-tvshelf.png, 58 × 59), la tele de arriba en medio, la apagada (M92); y desde el 10 dic, en la pared de teles de la
+# Electrónica nueva (mueble-telespared3.png, 104 × 136, de GPT: un píxel por unidad), la tele grande de la balda del medio
 const PANTALLAS := {
 	"tv": [Rect2(-16, -64, 32, 22), 4.0, 84.0],
 	"tvshelf": [Rect2(-10, -68, 16, 8), 1.0, 118.0],
+	"telespared3": [Rect2(12, -82, 32, 18), 1.0, 136.0],
 }
 
 var datos: Dictionary          # sitio.tele: {"estado"}
@@ -29,7 +31,7 @@ var zona: Area2D
 var t := 0.0
 
 
-# "mueble": el mueble "tv" o "tvshelf" (mueble.gd), donde se cuelga la zona de uso (así el contorno sale de su dibujo); "ancho": lo que
+# "mueble": el mueble "tv", "tvshelf" o "telespared3" (mueble.gd), donde se cuelga la zona de uso (así el contorno sale de su dibujo); "ancho": lo que
 # ocupa en el suelo
 func montar(d: Dictionary, mueble: Node2D, ancho: float) -> void:
 	datos = d
@@ -57,7 +59,7 @@ func montar(d: Dictionary, mueble: Node2D, ancho: float) -> void:
 	marca = EXCLAMACION.new()
 	marca.name = "Exclamacion"   # no-tr
 	marca.condicion = func() -> bool: return datos.estado == "encendida"
-	marca.position = Vector2(0, -cual[2] - 30.0)
+	marca.position = Vector2(r.get_center().x, -cual[2] - 30.0)   # (encima de la pantalla, aunque no esté en medio del mueble)
 	add_child(marca)
 	# la zona de alrededor (delante, detrás y a los lados: una tele contra la pared de abajo se ve de espaldas y Johnny
 	# llega por detrás), donde se para Johnny: se usa con el clic, como los botiquines (zona_usar.gd). Solo desde la

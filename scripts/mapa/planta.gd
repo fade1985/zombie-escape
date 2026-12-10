@@ -86,12 +86,14 @@ static var departamento_forzado := ""
 
 # Dónde va la tele de las noticias de cada planta (M91; en el centro y la torre, M92), según el edificio: en qué tienda
 # ("" en los apartamentos), qué mueble y en qué habitación. En los apartamentos, una tele de un salón; en el centro
-# comercial, una estantería de teles de la sala de venta de Electrónica. Esa tienda sale siempre en todas las plantas
+# comercial, la tele grande de la pared de teles del medio (telespared3) de la sala de venta de Electrónica (10 dic: hasta
+# entonces buscaba la estantería de teles de antes, tvshelf, que ya no sale desde que se rehízo Electrónica el 26 nov, y
+# las plantas se quedaban sin noticias). Esa tienda sale siempre en todas las plantas
 # (generar) para que ninguna se quede sin tele. En la torre, de momento ninguna (9 dic, el dueño: estaba en el Office de
 # Atención al cliente, que se quitó con los demás departamentos; vuelve cuando se rehaga una sala con tele)
 const TELE_EN := {
 	"apartamentos": {"tienda": "", "mueble": "tv", "sala": "salon"},
-	"centro": {"tienda": "electronica", "mueble": "tvshelf", "sala": "tienda"},
+	"centro": {"tienda": "electronica", "mueble": "telespared3", "sala": "tienda"},
 	"torre": {"tienda": "-", "mueble": "", "sala": ""},   # (ninguna: "-" no es el tipo de ninguna sala)
 }
 
