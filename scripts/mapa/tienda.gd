@@ -581,6 +581,11 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 			plano[f] = plano[f].substr(0, 30) + "#" + plano[f].substr(31)
 		for f in ([22, 23] if lado == "abajo" else [25, 26]):
 			plano[f] = plano[f].substr(0, 30) + " " + plano[f].substr(31)
+		# y en la inversa, la del lavado a los residuos, una fila más abajo en el plano (24-25), que al voltearse sube: así no queda
+		# pegada al carro jaula de los residuos (16 dic, el dueño)
+		if lado == "arriba":
+			plano[23] = plano[23].substr(0, 40) + "#" + plano[23].substr(41)
+			plano[25] = plano[25].substr(0, 40) + " " + plano[25].substr(41)
 	var t := Apartamento.del_plano(plano, LETRAS)
 	t.tipo = tipo
 	t.fijo = true

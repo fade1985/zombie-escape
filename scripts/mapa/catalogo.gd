@@ -1260,7 +1260,7 @@ const SALAS := {
 	# derecha (en la inversa, a la altura de lo que se ve; los dos, pegados a las paredes para no dejar rincones sin salida) (16 dic, el dueño)
 	"residuos-laboratorio": {"colocados": {
 		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
-		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 6.2], ["labrbidones", 5.44, "libre", 6.15]]}},
+		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
