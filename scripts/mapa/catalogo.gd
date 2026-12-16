@@ -1325,12 +1325,15 @@ const SALAS := {
 		"islas": {"muebles": ["officedesk"], "fila": 2, "entre": 120, "cada": 230, "arriba": 150.0},
 	},
 	# la Oficina de seguridad del antidisturbios (minijefe; planta.gd pone apt.tipo = "antidisturbios"): taquillas
-	# metálicas sueltas, muy separadas (muebles.gd, islas con su "pasillo"). Contra ellas se le agrieta el escudo al
-	# estrellarse cargando (antidisturbios.gd: a la 3ª, revienta); el resto, libre para la pelea
+	# metálicas sueltas (muebles.gd, islas con su "pasillo"). Contra ellas se le agrieta el escudo al estrellarse
+	# cargando (antidisturbios.gd: a la 3ª, revienta); el resto, libre para la pelea. (16 dic, el dueño: era muy pesado
+	# llevarlo contra ellas) Más: una fila en la pared de arriba (las taquillas solo tienen dibujo de frente: en los
+	# lados no van) y las de en medio, más juntas
 	"jefe-antidisturbios": {
 		"muebles": [],
 		"cuantos": [0, 0],
-		"islas": {"muebles": ["lockers"], "fila": 1, "entre": 0, "cada": 260, "pasillo": 300, "puerta": 120.0,
+		"fijos": {"arriba": ["lockers", "lockers", "lockers", "lockers", "lockers", "lockers"]},
+		"islas": {"muebles": ["lockers"], "fila": 1, "entre": 0, "cada": 200, "pasillo": 190, "puerta": 120.0,
 			"centro": Vector2(170, 110)},
 	},
 	# el Taller de costura de la modista (minijefa): lleno de maniquíes de cuerpo entero, entre los que se esconde

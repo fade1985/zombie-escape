@@ -1990,17 +1990,40 @@ func probar_muro() -> void:
 	var gas := get_tree().get_nodes_in_group("nubes_gas")
 	print("Muro: nubes de gas %d (esperado: 3)" % gas.size())
 	Captura.foto("captura-muro-gas.png")
-	# una carga que choca nada más empezar (la taquilla a 170): frena, sin atontarse ni agrietar (21 nov)
+	# una carga que choca nada más empezar (la taquilla a 170): desde el 16 dic, contra una taquilla, también se agrieta
+	# (antes frenaba sin más). Antes, el aviso: la franja, amarilla porque acaba en la taquilla
 	var taquilla: Node2D = taquillas[0] if not taquillas.is_empty() else null
 	if taquilla:
+		# Johnny delante de la taquilla, con el jefe lejos: prefiere cargar (aunque tenga las pelotas listas)
+		var antes_johnny: Vector2 = johnny.global_position
+		johnny.global_position = taquilla.global_position + Vector2(0, 70)
+		jefe.global_position = taquilla.global_position + Vector2(0, 420)
+		jefe.mirada = Vector2.UP
+		jefe.espera_carga = 0.0
+		jefe.espera_pelotas = 0.0
+		jefe.espera_porrazo = 0.0
+		jefe.cambiar("andar")
+		await get_tree().physics_frame
+		jefe.elegir(johnny, jefe.global_position.distance_to(johnny.global_position), 0.0)
+		print("Muro: Johnny delante de una taquilla: taquilla detrás %s, elige %s (esperado: true, aviso_carga)" % [
+			jefe.taquilla_tras(johnny), jefe.estado])
 		jefe.global_position = taquilla.global_position + Vector2(0, 170)
+		jefe.mirada = Vector2.UP
+		jefe.cambiar("aviso_carga")
+		await get_tree().create_timer(0.4, false).timeout
+		jefe.mirada = Vector2.UP
+		print("Muro: aviso de la carga hacia la taquilla: acaba en taquilla %s (esperado: true) · hacia abajo %s (esperado: false)" % [
+			jefe.carga_a_taquilla(600.0), (func(): jefe.mirada = Vector2.DOWN; var r: bool = jefe.carga_a_taquilla(600.0); jefe.mirada = Vector2.UP; return r).call()])
+		Captura.foto("captura-muro-franja.png")
+		johnny.global_position = antes_johnny
 		jefe.mirada = Vector2.UP
 		jefe.cambiar("carga", {"desde": jefe.global_position})
 		await get_tree().create_timer(0.15, false).timeout
 		print("Muro: cargando, animación «%s» (esperado: correr_..., salvo hacia el noreste)" % jefe.sprite.animation)
 		Captura.foto("captura-muro-carga.png")
 		await get_tree().create_timer(0.8, false).timeout
-		print("Muro: choque nada más empezar la carga: estado %s, grietas %d (esperado: andar o recuperar, 0)" % [jefe.estado, jefe.grietas])
+		print("Muro: choque nada más empezar la carga: estado %s, grietas %d (esperado: atontado, 1)" % [jefe.estado, jefe.grietas])
+		jefe.grietas = 0   # (las tres cargas de abajo cuentan desde cero)
 	# tres cargas contra una taquilla, desde más lejos que media carga: una taquilla y un lado (arriba, abajo, izquierda o
 	# derecha) desde el que llegar a ella corriendo más de media carga sin nada en medio
 	var salida := Vector2.ZERO

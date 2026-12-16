@@ -27,7 +27,7 @@ uniform float k = 0.0;          // lo que lleva (0 a 1)
 uniform float tiempo = 0.0;
 uniform bool choca = false;     // la franja acaba en una pared
 uniform float sombra = 0.0;     // el abanico de un salto: la sombra de quien cae, en el medio (lo que ocupa, 0 a 1)
-uniform vec3 tinte = vec3(1.0, 0.24, 0.35);   // el abanico y la barra: su color (rojo; el aspirado, verde)
+uniform vec3 tinte = vec3(1.0, 0.24, 0.35);   // su color (rojo; el aspirado, verde; la franja de la carga del antidisturbios hacia una taquilla, amarilla)
 uniform float ondas = 0.0;      // el abanico: lo deprisa que van las ondas hacia el jefe (0, sin ondas)
 uniform float rayos[37];        // el abanico: hasta dónde llega cada rayo, de un borde al otro (si n_rayos > 1)
 uniform int n_rayos = 0;
@@ -67,11 +67,11 @@ vec4 tira(float d, float n, float paso, float grosor, bool a_lado) {
 	bool encendida = i < encendidas;
 	if (dentro < grosor && !a_lado) {
 		if (!encendida) {
-			return vec4(ROJO, 0.3);
+			return vec4(tinte, 0.3);
 		} else if (i >= floor(encendidas)) {
 			return vec4(BRILLO, 0.95);   // la última que se ha encendido
 		}
-		return vec4(ROJO, 0.82 + 0.12 * sin(tiempo * 5.0 - i * 0.8));
+		return vec4(tinte, 0.82 + 0.12 * sin(tiempo * 5.0 - i * 0.8));
 	}
 	bool detras = dentro > paso - CELDA;   // el contorno de atrás es de la siguiente
 	if (dentro < grosor + CELDA || (detras && i + 1.0 < n)) {
@@ -123,7 +123,7 @@ vec4 franja(vec2 p) {
 	}
 	// los raíles de los lados: puntos que marcan el ancho
 	if (color.a == 0.0 && u >= 0.0 && u <= largo && a > medio - CELDA && a <= medio && mod(u, 8.0) < 4.0) {
-		color = vec4(ROJO, 0.3 + 0.35 * k);
+		color = vec4(tinte, 0.3 + 0.35 * k);
 	}
 	// la marca del final: aparece a partir de la mitad y va creciendo
 	float aparece = clamp((k - 0.25) / 0.35, 0.0, 1.0);

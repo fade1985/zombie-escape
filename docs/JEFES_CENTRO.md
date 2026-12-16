@@ -108,6 +108,12 @@ Sin escudo ya se le pega por todos lados, así que pelea más rápido y más agr
   el bote (plantilla "throw-object") perdía el escudo: descartada, el gas sigue con el principio del porrazo.
   La carga, además, con zancadas más rápidas, sombras azuladas que deja detrás, polvo y un temblor en cada zancada
   (`estela_carga`): con la animación sola parecía que andaba deprisa.
+- Más fácil estamparlo contra las taquillas (16 dic, el dueño: era muy pesado): contra una taquilla se agrieta aunque
+  haya corrido poco (antes, menos de media carga no contaba) y una taquilla en el camino no le impide cargar; si
+  Johnny está delante de una taquilla, carga antes que nada y más a menudo (cada 1,5 s; `taquilla_tras`); la franja del
+  aviso sale **amarilla** cuando la carga acabará en una taquilla si Johnny se aparta (`carga_a_taquilla`; la franja de
+  `Aviso` ahora usa su `tinte`). Y más taquillas: una fila de 6 en la pared de arriba y las de en medio, más juntas
+  (catalogo.gd, 14 en vez de 7).
 - Pistas para saber que hay que romper el escudo (21 nov): Johnny lo dice al entrar («Ese escudo lo aguanta todo...
   A ver si consigo que se lo estampe contra las taquillas») y junto a la barra de vida hay tres escuditos que se
   agrietan con cada choque (`barra_jefe.gd`, `pintar_escudo`).

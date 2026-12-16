@@ -49,6 +49,8 @@ const DANO_PORRAZO := 18
 const DISTANCIA_PORRAZO := 150.0   # si Johnny está más cerca que esto (y delante), prefiere el porrazo (o el combo)
 const AVISO_CARGA := 0.8
 const VELOCIDAD_CARGA := [400.0, 480.0]
+const TAQUILLA_CERCA := 150.0      # lo cerca que tiene que estar una taquilla de Johnny para que prefiera cargar
+const AMARILLO := Color(1.0, 0.82, 0.2)   # la franja de la carga cuando va a acabar en una taquilla
 const TIEMPO_CARGA := 1.3          # lo que corre como mucho
 const DANO_CARGA := 20
 const ATONTADO := 2.0              # lo que se queda atontado al estrellarse en la azotea (en las tiendas, 5 s: minijefe.gd)
@@ -217,6 +219,13 @@ func elegir_con_escudo(_johnny: Node2D, d: float, desvio: float) -> void:
 		espera_porrazo = 1.5
 		cambiar("aviso_porrazo", {"angulo": mirada.angle()})
 		return
+	# Johnny delante de una taquilla: carga antes que nada, y más a menudo (16 dic, el dueño: era muy pesado
+	# conseguir que se estrellara contra ellas)
+	if d > 150.0 and desvio < 0.9 and espera_carga <= 0.0 and taquilla_tras(_johnny) and carga_libre(_johnny):
+		espera_carga = 1.5
+		cambiar("aviso_carga")
+		gritar(Idioma.t("¡ATRÁS!"), Color("#ff5d73"))
+		return
 	# el silbato (si no quedan ya muchos zombis por ahí)
 	if espera_silbato <= 0.0 and secuaces() <= REFUERZOS:
 		espera_silbato = 13.0
@@ -287,8 +296,10 @@ func cargar(delta: float, johnny: Node2D) -> void:
 	if como == "" and t > 0.05 and toca_taquilla():
 		como = "pared"
 	# hasta haber corrido la mitad, no se estrella (21 nov, el dueño: se golpeaba nada más empezar): si roza algo, sigue;
-	# si se ha comido algo de frente y no puede seguir, frena sin más (ni atontado ni grieta)
-	if como == "pared" and global_position.distance_to(datos.get("desde", global_position)) < media_carga():
+	# si se ha comido algo de frente y no puede seguir, frena sin más (ni atontado ni grieta). Contra una taquilla, sí:
+	# se estrella y se agrieta aunque haya corrido poco (16 dic, el dueño: era muy pesado colocarlo lejos de ellas)
+	if como == "pared" and global_position.distance_to(datos.get("desde", global_position)) < media_carga() \
+			and not (escudo and contra_taquilla()):
 		como = "fin" if get_real_velocity().length() < VELOCIDAD_CARGA[fase - 1] * 0.4 else ""
 	match como:
 		"pillado":
@@ -308,10 +319,58 @@ func media_carga() -> float:
 	return VELOCIDAD_CARGA[fase - 1] * TIEMPO_CARGA / 2.0
 
 
-# Si puede cargar hacia Johnny: sin nada en medio (pared o mueble) en la primera mitad de la carga
+# Si puede cargar hacia Johnny: sin nada en medio (pared o mueble) en la primera mitad de la carga. Con escudo, una
+# taquilla en medio no la impide (16 dic): estrellarse contra ella es lo que se busca
 func carga_libre(johnny: Node2D) -> bool:
 	var hacia := global_position.direction_to(johnny.global_position)
-	return not test_move(global_transform, hacia * media_carga())
+	var choque := move_and_collide(hacia * media_carga(), true)
+	if choque == null:
+		return true
+	var otro := choque.get_collider()
+	return otro is Node and ((otro as Node).is_in_group("jugador") or (escudo and es_taquilla(otro as Node)
+		and choque.get_travel().length() > 40.0))
+
+
+func es_taquilla(n: Node) -> bool:
+	return n.is_in_group("muebles") and n.datos.get("tipo", "") == "lockers"
+
+
+# ¿Hay una taquilla justo detrás de Johnny, mirando desde el jefe? (16 dic: entonces prefiere cargar, y así el
+# jugador aprende a ponerse delante de una)
+func taquilla_tras(johnny: Node2D) -> bool:
+	var hacia := global_position.direction_to(johnny.global_position)
+	for m in get_tree().get_nodes_in_group("muebles"):
+		if es_taquilla(m):
+			var de_johnny: Vector2 = m.global_position - johnny.global_position
+			if de_johnny.length() < TAQUILLA_CERCA and de_johnny.normalized().dot(hacia) > 0.3:
+				return true
+	return false
+
+
+# ¿La carga que prepara acabaría en una taquilla (si Johnny se aparta)? Para pintar la franja de amarillo (16 dic)
+func carga_a_taquilla(largo: float) -> bool:
+	var choque: CollisionShape2D = get_node("Choque")
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = choque.shape
+	q.transform = choque.global_transform
+	q.motion = mirada * largo
+	q.collision_mask = collision_mask
+	var fuera: Array[RID] = [get_rid()]
+	for j in get_tree().get_nodes_in_group("jugador"):
+		if j is CollisionObject2D:
+			fuera.append(j.get_rid())
+	q.exclude = fuera
+	var espacio := get_world_2d().direct_space_state
+	var hasta := espacio.cast_motion(q)
+	if hasta[1] >= 1.0:
+		return false
+	q.transform = q.transform.translated(mirada * largo * hasta[1])
+	q.motion = Vector2.ZERO
+	var info := espacio.get_rest_info(q)
+	if info.is_empty():
+		return false
+	var otro := instance_from_id(info.collider_id)
+	return otro is Node and es_taquilla(otro as Node)
 
 
 # ¿Se ha estrellado contra una taquilla? Donde no hay ninguna (la sala de pruebas), vale cualquier choque
@@ -324,7 +383,7 @@ func contra_taquilla() -> bool:
 func toca_taquilla() -> bool:
 	for i in get_slide_collision_count():
 		var otro := get_slide_collision(i).get_collider()
-		if otro is Node and (otro as Node).is_in_group("muebles") and otro.datos.get("tipo", "") == "lockers":
+		if otro is Node and es_taquilla(otro as Node):
 			return true
 	return false
 
@@ -608,7 +667,10 @@ func _draw() -> void:
 			Aviso.golpe(self, Vector2(0, 6), a, MEDIO_PORRAZO, ALCANCE_PORRAZO,
 				minf(1.0, t / AVISO_COMBO[datos.golpe]), tiempo)
 		"aviso_carga":
-			franja(VELOCIDAD_CARGA[fase - 1] * TIEMPO_CARGA, minf(1.0, t / AVISO_CARGA))
+			var largo: float = VELOCIDAD_CARGA[fase - 1] * TIEMPO_CARGA
+			var av := Aviso.franja(self, Vector2(0, 6), a, largo, radio, minf(1.0, t / AVISO_CARGA), tiempo)
+			if escudo and carga_a_taquilla(largo):
+				av.tinte = AMARILLO   # (16 dic) va a acabar en una taquilla: si Johnny se aparta, se agrieta
 		"aviso_pelotas":
 			for i in PELOTAS:
 				var ai := a + (i - (PELOTAS - 1) / 2.0) * ABRE_PELOTAS
