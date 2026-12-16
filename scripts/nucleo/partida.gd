@@ -2344,8 +2344,19 @@ func conseguido(s: Dictionary) -> Array:
 
 
 func ir_al_menu() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://escenas/menu_principal.tscn")
+	var arbol := get_tree()
+	arbol.paused = false
+	# (16 dic, el dueño: al abandonar en la llegada a la torre, la pantalla se quedó en negro) change_scene_to_file saca la partida del
+	# árbol en el acto, pero no la borra hasta el final del fotograma: lo que estaba esperando un fotograma (los «await
+	# get_tree().process_frame» de llegada_torre.gd, las misiones, los jefes...) seguía en ese rato, ya fuera del árbol, y get_tree()
+	# era null (el error paraba el juego). Ahora la partida se queda en el árbol, quieta, hasta borrarse, y el menú se pone al irse
+	var vieja := arbol.current_scene
+	if vieja == null:
+		arbol.change_scene_to_file("res://escenas/menu_principal.tscn")
+		return
+	vieja.process_mode = Node.PROCESS_MODE_DISABLED
+	vieja.tree_exited.connect(arbol.change_scene_to_file.bind("res://escenas/menu_principal.tscn"), CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	vieja.queue_free()
 
 
 # Al caer un zombi: deja su mancha en el suelo (addDecal del JS) y, si muere a golpes o a tiros (no quemado ni por los

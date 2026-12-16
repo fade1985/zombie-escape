@@ -350,6 +350,8 @@
 #                       azotea (el helicóptero se posa, la escolta, la media luna, hacia la escalera) y el evento de la
 #                       Planta 40 (alarma, horda, las élites disparando, la llave y las armas, Johnny suelto y la tarjeta al
 #                       final), con fotos captura-llegada-*.png                               [prueba_varias.gd]
+#   --llegada --abandonar  (con --edificio torre) abandonar la partida en plena cinemática de la llegada a la torre: sin
+#                       errores (antes se paraba en negro: partida.gd, ir_al_menu)            [prueba_varias.gd]
 #   --portal            el felpudo de rejilla metálica del portal, delante de la puerta de la calle [prueba_sitios.gd]
 #   --salida            la salida de incendios del fondo del pasillo (escaleras): cerrada y, al caer la jefa, abierta [prueba_sitios.gd]
 #   --piso              el piso de los apartamentos (siempre el mismo): puerta abajo y arriba, y su pasillo con las
@@ -1322,6 +1324,9 @@ func empezar_prueba() -> void:
 	elif "--pasillo-baja" in args:
 		set_process(false)   # sin la prueba larga
 		probar_pasillo_baja()
+	elif "--llegada" in args and edificio == "torre" and "--abandonar" in args:
+		set_process(false)   # sin la prueba larga
+		probar_abandonar_llegada()
 	elif "--llegada" in args and edificio == "torre":
 		set_process(false)   # sin la prueba larga
 		probar_llegada_torre()

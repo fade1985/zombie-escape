@@ -6056,6 +6056,20 @@ func probar_gigante() -> void:
 # Con "--captura --edificio torre --llegada": la primera llegada a Torre Velaria (llegada_torre.gd), entera y sola, con
 # fotos de cada momento (captura-llegada-*.png). Johnny, una vez suelto, ataca solo (el disparo asistido de las pruebas);
 # si a los 45 s aún queda alguien en pie, se le tumba para ver el final. Luego se cierra
+# (16 dic) Abandonar la partida en plena cinemática de la llegada a la torre, con la fila andando hacia la escalera de incendios:
+# la partida se va sin errores (antes, get_tree() era null en llegada_torre.gd y el juego se paraba en negro: partida.gd,
+# ir_al_menu) y la prueba se cierra sola al momento (lo apunta el árbol, que la partida ya no está)
+func probar_abandonar_llegada() -> void:
+	llegada.jugar()
+	await hasta_que(func(): return llegada.elites.size() >= 6, 15.0)
+	await get_tree().create_timer(9.0).timeout
+	var escena := get_tree()
+	escena.create_timer(1.5, true, false, true).timeout.connect(escena.quit)
+	print("Abandonar en la llegada: se abandona en %s con la fila andando %s (esperado: true)" % [
+		Planta.nombre_de_sitio(mapa.sitio), llegada.en_cinematica])
+	terminar(false, true)
+
+
 func probar_llegada_torre() -> void:
 	print("Llegada: empieza en %s (esperado: la azotea), Johnny esposado %s, tarjeta %s (esperado: true, false)" % [
 		Planta.nombre_de_sitio(mapa.sitio), johnny.esposado, tiene_tarjeta()])
