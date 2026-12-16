@@ -1236,11 +1236,11 @@ const SALAS := {
 		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
 		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
 	# el lavado y esterilización (9 × 10; se entra desde el vestuario, a la izquierda, y se sigue a los residuos, a la derecha): en la pared
-	# de arriba, la lavadora de material, el fregadero doble y el autoclave, pegado a la derecha (16 dic, el dueño; y sin la ventanilla de
-	# paso, que iba colgada a la izquierda); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
+	# de arriba, la lavadora de material, pegada a la izquierda, el fregadero doble y el autoclave, pegado a la derecha (16 dic, el dueño;
+	# y sin la ventanilla de paso, que iba colgada a la izquierda); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
-		"abajo": [["labllavadora", 3.1], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
-		"arriba": [["labllavadora", 3.1], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
+		"abajo": [["labllavadora", 0.7], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["labllavadora", 0.7], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
