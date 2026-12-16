@@ -1343,7 +1343,7 @@ func poner_hojas() -> void:
 				hoja.metalizada = true
 		# (16 dic, el dueño) las del laboratorio de la torre, todas de acero: la metálica de la sala de mantenimiento
 		if sitio.get("tienda", "") == "laboratorio":
-			hoja.madera = PUERTA_BANO.METAL
+			hoja.madera = PUERTA_BANO.METAL_LAB   # (con su hoja abierta de frente también de acero)
 			hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más
 		# (28 nov, el dueño) la del almacén de la electrónica inundada, atascada por el cortocircuito hasta cortar la luz (atasco.gd):

@@ -59,6 +59,10 @@ const MADERA_SUCIA := {"frente": preload("res://assets/sprites/puerta-bano-sucia
 const METAL := {"frente": preload("res://assets/sprites/puerta-metal.png"), "abierta": ABIERTA,
 	"lado": preload("res://assets/sprites/puerta-metal-abierta-lado.png"),
 	"cerrada": preload("res://assets/sprites/puerta-metal-lado-cerrada.png")}
+# (16 dic, el dueño) y la de las puertas del laboratorio de la torre (mapa.gd, poner_hojas): la misma, con su hoja abierta de frente
+# también de acero (puerta-metal-abierta.png: la abierta de lado dada la vuelta; la de METAL, de madera, solo se ve en las de lado)
+const METAL_LAB := {"frente": METAL.frente, "abierta": preload("res://assets/sprites/puerta-metal-abierta.png"),
+	"lado": METAL.lado, "cerrada": METAL.cerrada}
 # y la misma, destrozada (19 nov, de GPT, tools/puertas_ropa_destrozadas.py, con la forma de la de arriba): la del aseo de la tienda de
 # ropa (mapa.gd, poner_hojas). La sala de mantenimiento sigue con la de arriba
 const METAL_ROPA := {"frente": METAL.frente, "abierta": ABIERTA,

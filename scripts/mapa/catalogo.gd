@@ -145,7 +145,7 @@ const MUEBLES := {
 	"labrestanteria": {"len": 64, "dep": 22, "paredes": "", "archivo": "estanteria-residuos-gpt"},
 	"labrcortantes": {"len": 20, "dep": 16, "paredes": "", "archivo": "cortantes-gpt"},
 	"labrmesa": {"len": 70, "dep": 28, "paredes": "", "archivo": "mesa-cortantes-gpt"},   # (16 dic, el dueño: la mesa de acero con los cortantes encima)
-	"labrcubo": {"len": 30, "dep": 26, "paredes": "", "archivo": "cubo-rojo-gpt"},
+	"labrcubo": {"len": 30, "dep": 26, "paredes": "todas", "archivo": "cubo-rojo-gpt"},
 	"labrbidon": {"len": 34, "dep": 30, "paredes": "todas", "archivo": "bidon-gpt"},
 	"labrbidones": {"len": 98, "dep": 54, "paredes": "", "archivo": "bidon-gpt"},   # (16 dic, el dueño: ocho amontonados en filas; tools/bidones_amontonados.py)
 	"labrcarro": {"len": 72, "dep": 32, "paredes": "", "archivo": "carro-jaula-gpt"},
@@ -1252,15 +1252,18 @@ const SALAS := {
 	# la ventanilla de paso, que iba colgada a la izquierda);
 	# suelto, abajo, el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
-		"abajo": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
-		"arriba": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
+		"abajo": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
 	# la sala de residuos (7 × 10, en la esquina; se entra desde el lavado, por la izquierda): en la pared de arriba, la compactadora, la
 	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo (16 dic, el dueño: sin los dos
 	# bidones azules sueltos de la pared de la derecha); sueltos, abajo, el carro jaula con los contenedores rojos, en la esquina de la izquierda, y ocho bidones amontonados en filas, en la de la
 	# derecha (en la inversa, a la altura de lo que se ve; los dos, pegados a las paredes para no dejar rincones sin salida) (16 dic, el dueño)
+	# (16 dic, el dueño: que las puertas abiertas no choquen con los muebles) las puertas del vestuario al lavado y del lavado a los
+	# residuos, abiertas, suben por la pared hasta la esquina de arriba: ahí la lavadora del lavado y la
+	# compactadora de los residuos, algo apartadas de la esquina, y el cubo rojo, en la pared de la derecha (prueba: --abiertas)
 	"residuos-laboratorio": {"colocados": {
-		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
-		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
+		"abajo": [["labrcompactadora", 1.5], ["labrestanteria", 3.2], ["labrmesa", 5.35], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
+		"arriba": [["labrcompactadora", 1.5], ["labrestanteria", 3.2], ["labrmesa", 5.35], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},

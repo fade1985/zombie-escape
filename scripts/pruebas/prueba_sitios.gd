@@ -3652,11 +3652,20 @@ func probar_departamentos() -> void:
 				print("Departamento %s (puerta %s): fallos %s (esperado: []) · %s" % [tipo, lado, Apartamento.fallos(Tienda.generar(0, tipo)),
 					" · ".join(sitio.apt.salas.map(func(s): return "%s %d×%d, %d muebles" % [s.nombre, s.ancho, s.fondo,
 						get_tree().get_nodes_in_group("muebles").filter(func(m): return m.zona == s.id).size()]))])
+				# (16 dic, el dueño: con "--abiertas", todas las puertas de dentro abiertas, para ver que no chocan con los muebles:
+				# las fotos de cada estancia, captura-torre-<tipo>-<lado>-<estancia>-abiertas.png)
+				var abiertas := "--abiertas" in OS.get_cmdline_user_args()
+				if abiertas:
+					for h in mapa.hojas:
+						h.abrir()
+					await get_tree().create_timer(0.8).timeout
+					print("Departamento %s (puerta %s): puertas abiertas %d de %d" % [tipo, lado,
+						mapa.hojas.filter(func(h): return h.abierta == 1.0).size(), mapa.hojas.size()])
 				for s in sitio.apt.salas:
 					johnny.position = s.centro
 					johnny.get_node("Camara").reset_smoothing()
 					await get_tree().create_timer(0.4).timeout
-					Captura.foto("captura-torre-%s-%s-%s.png" % [tipo, lado, s.uso])
+					Captura.foto("captura-torre-%s-%s-%s%s.png" % [tipo, lado, s.uso, "-abiertas" if abiertas else ""])
 	get_tree().quit()
 
 
