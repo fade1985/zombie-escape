@@ -1255,12 +1255,12 @@ const SALAS := {
 		"abajo": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
 		"arriba": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
 	# la sala de residuos (7 × 10, en la esquina; se entra desde el lavado, por la izquierda): en la pared de arriba, la compactadora, la
-	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo; en la de la derecha, dos bidones azules;
-	# sueltos, abajo, el carro jaula con los contenedores rojos, en la esquina de la izquierda, y cinco bidones amontonados, en la de la
+	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo (16 dic, el dueño: sin los dos
+	# bidones azules sueltos de la pared de la derecha); sueltos, abajo, el carro jaula con los contenedores rojos, en la esquina de la izquierda, y cinco bidones amontonados, en la de la
 	# derecha (en la inversa, a la altura de lo que se ve; los dos, pegados a las paredes para no dejar rincones sin salida) (16 dic, el dueño)
 	"residuos-laboratorio": {"colocados": {
-		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.5, "libre", 9.28]],
-		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 1.15, "libre", 6.2], ["labrbidones", 5.5, "libre", 6.2]]}},
+		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.5, "libre", 9.28]],
+		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrcarro", 1.15, "libre", 6.2], ["labrbidones", 5.5, "libre", 6.2]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
