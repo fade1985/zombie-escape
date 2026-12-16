@@ -1236,9 +1236,8 @@ const SALAS := {
 		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
 		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
 	# el lavado y esterilización (9 × 10; se entra desde el vestuario, a la izquierda, y se sigue a los residuos, a la derecha): en la pared
-	# de arriba, el autoclave, la lavadora de material y el fregadero doble (y a la izquierda, colgada en la pared, la ventanilla de paso:
-	# mapa.gd, PANELES_TIENDA; con la puerta abajo, en el trozo de pared que da a producción); sueltos, abajo, la estantería de material
-	# limpio y el carro, dejando libre el paso de una puerta a la otra
+	# de arriba, el autoclave, la lavadora de material y el fregadero doble (16 dic, el dueño: sin la ventanilla de paso, que iba colgada a
+	# su izquierda); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
 		"abajo": [["lablautoclave", 3.75], ["labllavadora", 5.9], ["lablfregadero", 7.8], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
 		"arriba": [["lablautoclave", 3.75], ["labllavadora", 5.9], ["lablfregadero", 7.8], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
