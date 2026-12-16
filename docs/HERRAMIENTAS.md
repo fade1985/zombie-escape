@@ -20,6 +20,9 @@ ya no usa nadie están en `tools/viejos/`.
 - **Los iconos del escritorio de otro color:** `colorear_iconos.py` pone cada flecha de `escritorio-talentos.png` del color de su
   rama (Militar, Superviviente y Químico, de izquierda a derecha), la mirilla de `escritorio-armas.png` de metal (gris acero), la copa de `escritorio-logros.png` dorada, la carpeta de `escritorio-dosier.png` en marrón, el «play» de `escritorio-videos.png` en azul, el rojo de `escritorio-apagar.png` más oscuro y el cuaderno de `escritorio-colecciones.png` (Sujetos) y la interrogación de los sujetos sin ver (`assets/ui/interrogacion.png`) casi negros. `muebles_gpt.py`
   los saca amarillos: si se regeneran, hay que pasarlo otra vez (lo ya coloreado no lo vuelve a tocar: lo apunta dentro del PNG).
+- **Los bidones amontonados del laboratorio** (16 dic, el dueño): `bidones_amontonados.py` hace `mueble-labrbidones.png` (la sala de
+  residuos del laboratorio de la torre) con el bidón azul de GPT ya reducido (`muebles_gpt.py labrbidon`): tres atrás, algo más oscuros,
+  y dos delante. Si se rehace el bidón, se vuelve a pasar.
 - **La puerta de la pared de abajo:** `puerta_abajo.py` hace `puerta-abajo.png`, el hueco en el muro con su marco y la hoja vista desde arriba
   (esa pared se ve por detrás), en tres modelos: madera sucia, madera limpia y cristal del centro comercial; la pinta `puerta.gd`.
 - **La puerta automática del supermercado** (17 nov; la primera fachada propia de una tienda: se rehacen de una en una): de

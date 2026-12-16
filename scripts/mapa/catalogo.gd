@@ -147,6 +147,7 @@ const MUEBLES := {
 	"labrmesa": {"len": 70, "dep": 28, "paredes": "", "archivo": "mesa-cortantes-gpt"},   # (16 dic, el dueño: la mesa de acero con los cortantes encima)
 	"labrcubo": {"len": 30, "dep": 26, "paredes": "", "archivo": "cubo-rojo-gpt"},
 	"labrbidon": {"len": 34, "dep": 30, "paredes": "todas", "archivo": "bidon-gpt"},
+	"labrbidones": {"len": 94, "dep": 44, "paredes": "", "archivo": "bidon-gpt"},   # (16 dic, el dueño: cinco amontonados; tools/bidones_amontonados.py)
 	"labrcarro": {"len": 72, "dep": 32, "paredes": "", "archivo": "carro-jaula-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
@@ -1254,11 +1255,12 @@ const SALAS := {
 		"abajo": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
 		"arriba": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
 	# la sala de residuos (7 × 10, en la esquina; se entra desde el lavado, por la izquierda): en la pared de arriba, la compactadora, la
-	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo; en la de la derecha, dos bidones azules; suelto, abajo
-	# en el medio, el carro jaula con los contenedores rojos (16 dic, el dueño)
+	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo; en la de la derecha, dos bidones azules;
+	# sueltos, abajo, el carro jaula con los contenedores rojos, en la esquina de la izquierda, y cinco bidones amontonados, en la de la
+	# derecha (en la inversa, a la altura de lo que se ve; los dos, pegados a las paredes para no dejar rincones sin salida) (16 dic, el dueño)
 	"residuos-laboratorio": {"colocados": {
-		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 8.8]],
-		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 6.2]]}},
+		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.5, "libre", 9.28]],
+		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 1.15, "libre", 6.2], ["labrbidones", 5.5, "libre", 6.2]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
