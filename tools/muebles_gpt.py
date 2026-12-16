@@ -490,6 +490,9 @@ MUEBLES = {
     # bidones azules; suelto, el carro jaula con los contenedores rojos (con "negro": los huecos de entre sus barras y los de la compactadora)
     "labrcompactadora": ("assets/sources/laboratorio-gpt/compactadora-gpt.webp", "assets/sprites/mueble-labrcompactadora.png", 20, 56, True, (), "negro"),
     "labrestanteria": ("assets/sources/laboratorio-gpt/estanteria-residuos-gpt.webp", "assets/sprites/mueble-labrestanteria.png", 32, 54, True),
+    # y (16 dic, el dueño) la mesa de acero con dos contenedores de cortantes encima, en lugar del contenedor suelto (con "negro": el hueco
+    # de entre la mesa y su balda)
+    "labrmesa": ("assets/sources/laboratorio-gpt/mesa-cortantes-gpt.webp", "assets/sprites/mueble-labrmesa.png", 35, 34, True, (), "negro"),
     "labrcortantes": ("assets/sources/laboratorio-gpt/cortantes-gpt.webp", "assets/sprites/mueble-labrcortantes.png", 10, 15, True),
     "labrcubo": ("assets/sources/laboratorio-gpt/cubo-rojo-gpt.webp", "assets/sprites/mueble-labrcubo.png", 15, 26, True),
     "labrbidon": ("assets/sources/laboratorio-gpt/bidon-gpt.webp", "assets/sprites/mueble-labrbidon.png", 17, 24, True),

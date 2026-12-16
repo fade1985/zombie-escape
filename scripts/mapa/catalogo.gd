@@ -144,6 +144,7 @@ const MUEBLES := {
 	"labrcompactadora": {"len": 40, "dep": 30, "paredes": "", "archivo": "compactadora-gpt"},
 	"labrestanteria": {"len": 64, "dep": 22, "paredes": "", "archivo": "estanteria-residuos-gpt"},
 	"labrcortantes": {"len": 20, "dep": 16, "paredes": "", "archivo": "cortantes-gpt"},
+	"labrmesa": {"len": 70, "dep": 28, "paredes": "", "archivo": "mesa-cortantes-gpt"},   # (16 dic, el dueño: la mesa de acero con los cortantes encima)
 	"labrcubo": {"len": 30, "dep": 26, "paredes": "", "archivo": "cubo-rojo-gpt"},
 	"labrbidon": {"len": 34, "dep": 30, "paredes": "todas", "archivo": "bidon-gpt"},
 	"labrcarro": {"len": 72, "dep": 32, "paredes": "", "archivo": "carro-jaula-gpt"},
@@ -1253,11 +1254,11 @@ const SALAS := {
 		"abajo": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
 		"arriba": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
 	# la sala de residuos (7 × 10, en la esquina; se entra desde el lavado, por la izquierda): en la pared de arriba, la compactadora, la
-	# estantería con cajas de residuos, el contenedor de cortantes y el cubo rojo; en la de la derecha, dos bidones azules; suelto, abajo
+	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo; en la de la derecha, dos bidones azules; suelto, abajo
 	# en el medio, el carro jaula con los contenedores rojos (16 dic, el dueño)
 	"residuos-laboratorio": {"colocados": {
-		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrcortantes", 4.2], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 8.8]],
-		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrcortantes", 4.2], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 6.2]]}},
+		"abajo": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 8.8]],
+		"arriba": [["labrcompactadora", 0.75], ["labrestanteria", 2.65], ["labrmesa", 4.815], ["labrcubo", 6.45], ["labrbidon", 2.4, "derecha"], ["labrbidon", 4.1, "derecha"], ["labrcarro", 3.5, "libre", 6.2]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
