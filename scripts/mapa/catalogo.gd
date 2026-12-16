@@ -136,7 +136,7 @@ const MUEBLES := {
 	# pared de arriba, y el carro y la estantería de material limpio, sueltos (tools/muebles_gpt.py "labl*")
 	"lablautoclave": {"len": 88, "dep": 40, "paredes": "", "archivo": "autoclave-gpt"},
 	"labllavadora": {"len": 44, "dep": 24, "paredes": "", "archivo": "lavadora-gpt"},
-	"lablfregadero": {"len": 76, "dep": 24, "paredes": "", "archivo": "fregadero-gpt"},
+	"lablfregadero": {"len": 76, "dep": 28, "paredes": "lados", "archivo": "fregadero-gpt"},   # (de lado: fregadero-vertical-gpt)
 	"lablcarro": {"len": 48, "dep": 20, "paredes": "", "archivo": "carro-gpt"},
 	"lablestanteria": {"len": 96, "dep": 22, "paredes": "", "archivo": "estanteria-vidrio-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
@@ -1236,11 +1236,12 @@ const SALAS := {
 		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
 		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
 	# el lavado y esterilización (9 × 10; se entra desde el vestuario, a la izquierda, y se sigue a los residuos, a la derecha): en la pared
-	# de arriba, la lavadora de material, pegada a la izquierda, el fregadero doble y el autoclave, pegado a la derecha (16 dic, el dueño;
-	# y sin la ventanilla de paso, que iba colgada a la izquierda); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
+	# de arriba, la lavadora de material y el autoclave, pegado a la derecha, y el fregadero doble, en vertical, en la pared de la izquierda,
+	# en la esquina de arriba, con la lavadora a su lado (16 dic, el dueño; y sin la ventanilla de paso, que iba colgada a la izquierda;
+	# con la puerta arriba, por debajo del fregadero solo cabe la puerta); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
-		"abajo": [["labllavadora", 0.7], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
-		"arriba": [["labllavadora", 0.7], ["lablfregadero", 5.0], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
+		"abajo": [["lablfregadero", 2.3, "izquierda"], ["labllavadora", 1.65], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["lablfregadero", 1.55, "izquierda"], ["labllavadora", 1.65], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},

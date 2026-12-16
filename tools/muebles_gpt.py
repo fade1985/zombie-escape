@@ -482,6 +482,9 @@ MUEBLES = {
     "lablautoclave": ("assets/sources/laboratorio-gpt/autoclave-gpt.webp", "assets/sprites/mueble-lablautoclave.png", 44, 45, True),
     "labllavadora": ("assets/sources/laboratorio-gpt/lavadora-gpt.webp", "assets/sprites/mueble-labllavadora.png", 22, 60, True),
     "lablfregadero": ("assets/sources/laboratorio-gpt/fregadero-gpt.webp", "assets/sprites/mueble-lablfregadero.png", 38, 26, True),
+    # (16 dic, el dueño) el fregadero en vertical, para la pared de la izquierda (en la de la derecha, en espejo): el que va en el
+    # lavado, en lugar del de frente
+    "lablfregadero_lado": ("assets/sources/laboratorio-gpt/fregadero-vertical-gpt.webp", "assets/sprites/mueble-lablfregadero-lado.png", 16, 58, True),
     "lablcarro": ("assets/sources/laboratorio-gpt/carro-gpt.webp", "assets/sprites/mueble-lablcarro.png", 24, 29, True, (), "negro"),
     "lablestanteria": ("assets/sources/laboratorio-gpt/estanteria-vidrio-gpt.webp", "assets/sprites/mueble-lablestanteria.png", 48, 57, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
