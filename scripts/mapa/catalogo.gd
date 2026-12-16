@@ -1260,10 +1260,12 @@ const SALAS := {
 	# derecha (en la inversa, a la altura de lo que se ve; los dos, pegados a las paredes para no dejar rincones sin salida) (16 dic, el dueño)
 	# (16 dic, el dueño: que las puertas abiertas no choquen con los muebles) las puertas del vestuario al lavado y del lavado a los
 	# residuos, abiertas, suben por la pared hasta la esquina de arriba: ahí la lavadora del lavado y la
-	# compactadora de los residuos, algo apartadas de la esquina, y el cubo rojo, en la pared de la derecha (prueba: --abiertas)
+	# compactadora de los residuos, algo apartadas de la esquina, y el cubo rojo, en la pared de la derecha (prueba: --abiertas).
+	# En los residuos, la compactadora, la estantería y la mesa, repartidas por igual (el dueño): entre la hoja abierta (que entra
+	# 22 en la sala), ellas y la pared de la derecha, 7 de hueco en cada sitio
 	"residuos-laboratorio": {"colocados": {
-		"abajo": [["labrcompactadora", 1.5], ["labrestanteria", 3.2], ["labrmesa", 5.35], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
-		"arriba": [["labrcompactadora", 1.5], ["labrestanteria", 3.2], ["labrmesa", 5.35], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
+		"abajo": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
+		"arriba": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
