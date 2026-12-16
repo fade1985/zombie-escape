@@ -1252,8 +1252,8 @@ const SALAS := {
 	# la ventanilla de paso, que iba colgada a la izquierda);
 	# suelto, abajo, el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
-		"abajo": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 7.3, "libre", 9.0]],
-		"arriba": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 3.825], ["lablcarro", 4.5, "libre", 6.4]]}},
+		"abajo": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 4.21875], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["labllavadora", 1.5], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablestanteria", 4.21875], ["lablcarro", 4.5, "libre", 6.4]]}},
 	# la sala de residuos (7 × 10, en la esquina; se entra desde el lavado, por la izquierda): en la pared de arriba, la compactadora, la
 	# estantería con cajas de residuos, la mesa de acero con los contenedores de cortantes encima y el cubo rojo (16 dic, el dueño: sin los dos
 	# bidones azules sueltos de la pared de la derecha); sueltos, abajo, el carro jaula con los contenedores rojos, en la esquina de la izquierda, y ocho bidones amontonados en filas, en la de la
@@ -1261,6 +1261,7 @@ const SALAS := {
 	# (16 dic, el dueño: que las puertas abiertas no choquen con los muebles) las puertas del vestuario al lavado y del lavado a los
 	# residuos, abiertas, suben por la pared hasta la esquina de arriba: ahí la lavadora del lavado y la
 	# compactadora de los residuos, algo apartadas de la esquina, y el cubo rojo, en la pared de la derecha (prueba: --abiertas).
+	# En el lavado, la estantería, en medio del hueco entre la lavadora y el autoclave (el dueño).
 	# En los residuos, la compactadora, la estantería y la mesa, repartidas por igual (el dueño): entre la hoja abierta (que entra
 	# 22 en la sala), ellas y la pared de la derecha, 7 de hueco en cada sitio
 	"residuos-laboratorio": {"colocados": {
