@@ -485,6 +485,15 @@ MUEBLES = {
     # (16 dic, el dueño) el fregadero en vertical, para la pared de la izquierda (en la de la derecha, en espejo): el que va en el
     # lavado, en lugar del de frente
     "lablfregadero_lado": ("assets/sources/laboratorio-gpt/fregadero-vertical-gpt.webp", "assets/sprites/mueble-lablfregadero-lado.png", 16, 58, True),
+    # (16 dic, el dueño) los de la sala de residuos del laboratorio, de sus fotos (referencias/residuos-*): en la pared de arriba, la
+    # compactadora, la estantería con cajas de residuos, el contenedor de cortantes y el cubo rojo de pedal; en la de la derecha, los
+    # bidones azules; suelto, el carro jaula con los contenedores rojos (con "negro": los huecos de entre sus barras y los de la compactadora)
+    "labrcompactadora": ("assets/sources/laboratorio-gpt/compactadora-gpt.webp", "assets/sprites/mueble-labrcompactadora.png", 20, 56, True, (), "negro"),
+    "labrestanteria": ("assets/sources/laboratorio-gpt/estanteria-residuos-gpt.webp", "assets/sprites/mueble-labrestanteria.png", 32, 54, True),
+    "labrcortantes": ("assets/sources/laboratorio-gpt/cortantes-gpt.webp", "assets/sprites/mueble-labrcortantes.png", 10, 15, True),
+    "labrcubo": ("assets/sources/laboratorio-gpt/cubo-rojo-gpt.webp", "assets/sprites/mueble-labrcubo.png", 15, 26, True),
+    "labrbidon": ("assets/sources/laboratorio-gpt/bidon-gpt.webp", "assets/sprites/mueble-labrbidon.png", 17, 24, True),
+    "labrcarro": ("assets/sources/laboratorio-gpt/carro-jaula-gpt.webp", "assets/sprites/mueble-labrcarro.png", 36, 40, True, (), "negro"),
     "lablcarro": ("assets/sources/laboratorio-gpt/carro-gpt.webp", "assets/sprites/mueble-lablcarro.png", 24, 29, True, (), "negro"),
     "lablestanteria": ("assets/sources/laboratorio-gpt/estanteria-vidrio-gpt.webp", "assets/sprites/mueble-lablestanteria.png", 48, 57, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
