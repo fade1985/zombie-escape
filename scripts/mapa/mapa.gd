@@ -1341,6 +1341,10 @@ func poner_hojas() -> void:
 			elif "camara" in usos_f and "cocina" in usos_f:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
+		# (16 dic, el dueño) las del laboratorio de la torre, todas de acero: la metálica de la sala de mantenimiento
+		if sitio.get("tienda", "") == "laboratorio":
+			hoja.madera = PUERTA_BANO.METAL
+			hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más
 		# (28 nov, el dueño) la del almacén de la electrónica inundada, atascada por el cortocircuito hasta cortar la luz (atasco.gd):
 		# mientras, no es libre (no la abre nadie y la navegación no cuenta con ella) y no deja ver lo de dentro

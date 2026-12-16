@@ -572,6 +572,15 @@ static func del_plano(tipo: String, lado: String) -> Dictionary:
 			plano[f] = plano[f].substr(0, 9) + "#" + plano[f].substr(10)
 		for f in [5, 6, 12, 13]:
 			plano[f] = plano[f].substr(0, 9) + " " + plano[f].substr(10)
+	# la puerta del vestuario al lavado del laboratorio de la torre (16 dic, el dueño: el fregadero, abajo a la izquierda del lavado): en la
+	# normal, una fila más arriba que en el plano (22-23), para que quepa debajo; en la inversa, dos más abajo (25-26), que al voltearse
+	# queda arriba del todo de lo que se ve del lavado (la pared de producción y su cara tapan sus tres filas de abajo), con el fregadero
+	# debajo. La del lavado a los residuos, donde está
+	if tipo == "laboratorio":
+		for f in [23, 24]:
+			plano[f] = plano[f].substr(0, 30) + "#" + plano[f].substr(31)
+		for f in ([22, 23] if lado == "abajo" else [25, 26]):
+			plano[f] = plano[f].substr(0, 30) + " " + plano[f].substr(31)
 	var t := Apartamento.del_plano(plano, LETRAS)
 	t.tipo = tipo
 	t.fijo = true

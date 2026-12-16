@@ -1236,12 +1236,13 @@ const SALAS := {
 		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
 		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
 	# el lavado y esterilización (9 × 10; se entra desde el vestuario, a la izquierda, y se sigue a los residuos, a la derecha): en la pared
-	# de arriba, la lavadora de material y el autoclave, pegado a la derecha, y el fregadero doble, en vertical, en la pared de la izquierda,
-	# en la esquina de arriba, con la lavadora a su lado (16 dic, el dueño; y sin la ventanilla de paso, que iba colgada a la izquierda;
-	# con la puerta arriba, por debajo del fregadero solo cabe la puerta); sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
+	# de arriba, la lavadora de material, pegada a la izquierda, y el autoclave, pegado a la derecha; el fregadero doble, en vertical, abajo
+	# a la izquierda, por debajo de la puerta del vestuario (que para eso está más arriba: tienda.gd, del_plano) (16 dic, el dueño; y sin
+	# la ventanilla de paso, que iba colgada a la izquierda);
+	# sueltos, abajo, la estantería de material limpio y el carro, dejando libre el paso de una puerta a la otra
 	"lavado-laboratorio": {"colocados": {
-		"abajo": [["lablfregadero", 2.3, "izquierda"], ["labllavadora", 1.65], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
-		"arriba": [["lablfregadero", 1.55, "izquierda"], ["labllavadora", 1.65], ["lablautoclave", 7.625], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
+		"abajo": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 8.7, "izquierda"], ["lablestanteria", 3.8, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["labllavadora", 0.7], ["lablautoclave", 7.625], ["lablfregadero", 5.7, "izquierda"], ["lablcarro", 3.8], ["lablestanteria", 4.6, "libre", 6.4]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
