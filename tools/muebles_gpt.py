@@ -476,6 +476,14 @@ MUEBLES = {
     "labvlavamanos": ("assets/sources/laboratorio-gpt/lavamanos-gpt.webp", "assets/sprites/mueble-labvlavamanos.png", 40, 60, True),
     "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 37, 60, True),
     "labvbanco": ("assets/sources/laboratorio-gpt/banco-cambio-gpt.webp", "assets/sprites/mueble-labvbanco.png", 64, 30, True, (), "negro"),
+    # (16 dic, el dueño) los del lavado y esterilización, de sus fotos (referencias/lavado-*): en la pared de arriba, el autoclave, la
+    # lavadora de material y el fregadero doble; sueltos, el carro (con "negro": los huecos de entre las baldas) y la estantería de
+    # material limpio
+    "lablautoclave": ("assets/sources/laboratorio-gpt/autoclave-gpt.webp", "assets/sprites/mueble-lablautoclave.png", 44, 45, True),
+    "labllavadora": ("assets/sources/laboratorio-gpt/lavadora-gpt.webp", "assets/sprites/mueble-labllavadora.png", 22, 60, True),
+    "lablfregadero": ("assets/sources/laboratorio-gpt/fregadero-gpt.webp", "assets/sprites/mueble-lablfregadero.png", 38, 26, True),
+    "lablcarro": ("assets/sources/laboratorio-gpt/carro-gpt.webp", "assets/sprites/mueble-lablcarro.png", 24, 29, True, (), "negro"),
+    "lablestanteria": ("assets/sources/laboratorio-gpt/estanteria-vidrio-gpt.webp", "assets/sprites/mueble-lablestanteria.png", 48, 57, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

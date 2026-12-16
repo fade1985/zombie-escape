@@ -889,7 +889,12 @@ func poner_muros() -> void:
 # (mueble-camaraevaporador.png, de tools/muebles_supermercado_gpt.py), en el hueco entre las dos estanterías de en medio en la
 # normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura (y
 # con un número después, esos píxeles de la cara más abajo)
-const PANELES_TIENDA := {"camara-supermercado": {
+# (16 dic, el dueño) y la ventanilla de paso del lavado y esterilización del laboratorio de la torre (tools/muebles_gpt.py "labventanilla"),
+# a la izquierda de su pared de arriba: con la puerta abajo, el trozo que da a producción, por donde pasa lo ya esterilizado
+const PANELES_TIENDA := {"lavado-laboratorio": {
+	"abajo": [["mueble-labventanilla", 1.2]],
+	"arriba": [["mueble-labventanilla", 1.2]],
+}, "camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
 }, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper; como su puerta ya no da al comedor

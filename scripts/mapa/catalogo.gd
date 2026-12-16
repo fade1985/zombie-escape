@@ -132,6 +132,13 @@ const MUEBLES := {
 	"labvlavamanos": {"len": 80, "dep": 24, "paredes": "", "archivo": "lavamanos-gpt"},
 	"labvarmario": {"len": 74, "dep": 24, "paredes": "", "archivo": "armario-batas-gpt"},
 	"labvbanco": {"len": 128, "dep": 30, "paredes": "", "archivo": "banco-cambio-gpt"},
+	# (16 dic, el dueño) y los del lavado y esterilización, de sus fotos: el autoclave, la lavadora de material y el fregadero doble, en la
+	# pared de arriba, y el carro y la estantería de material limpio, sueltos (tools/muebles_gpt.py "labl*")
+	"lablautoclave": {"len": 88, "dep": 40, "paredes": "", "archivo": "autoclave-gpt"},
+	"labllavadora": {"len": 44, "dep": 24, "paredes": "", "archivo": "lavadora-gpt"},
+	"lablfregadero": {"len": 76, "dep": 24, "paredes": "", "archivo": "fregadero-gpt"},
+	"lablcarro": {"len": 48, "dep": 20, "paredes": "", "archivo": "carro-gpt"},
+	"lablestanteria": {"len": 96, "dep": 22, "paredes": "", "archivo": "estanteria-vidrio-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1228,6 +1235,13 @@ const SALAS := {
 	"esclusa-laboratorio": {"colocados": {
 		"abajo": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 5.5]],
 		"arriba": [["labvarmario", 1.6], ["labvlavamanos", 8.4], ["labvbanco", 2.4, "libre", 4.0]]}},
+	# el lavado y esterilización (9 × 10; se entra desde el vestuario, a la izquierda, y se sigue a los residuos, a la derecha): en la pared
+	# de arriba, el autoclave, la lavadora de material y el fregadero doble (y a la izquierda, colgada en la pared, la ventanilla de paso:
+	# mapa.gd, PANELES_TIENDA; con la puerta abajo, en el trozo de pared que da a producción); sueltos, abajo, la estantería de material
+	# limpio y el carro, dejando libre el paso de una puerta a la otra
+	"lavado-laboratorio": {"colocados": {
+		"abajo": [["lablautoclave", 3.75], ["labllavadora", 5.9], ["lablfregadero", 7.8], ["lablestanteria", 2.0, "libre", 8.9], ["lablcarro", 7.3, "libre", 9.0]],
+		"arriba": [["lablautoclave", 3.75], ["labllavadora", 5.9], ["lablfregadero", 7.8], ["lablestanteria", 2.0, "libre", 6.4], ["lablcarro", 7.3, "libre", 6.4]]}},
 	"camara_fria-laboratorio": {"colocados": {
 		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
 		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
