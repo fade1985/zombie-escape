@@ -2609,6 +2609,25 @@ func probar_fiesta() -> void:
 	await get_tree().physics_frame
 	johnny.global_position = jefe.inicio + Vector2(0, 100)
 	jefe.global_position = jefe.inicio + Vector2(-260, -40)
+	# el turno de ataques (16 dic): como si cada ataque durara 3 s, los 9 primeros; no repite y salen los tres
+	var turnos: Array[String] = []
+	jefe.espera_regalos = 0.0
+	jefe.espera_salto = 0.0
+	jefe.espera_embestida = 0.0
+	for vuelta in 9:
+		jefe.cambiar("andar")
+		jefe.elegir_fiesta(johnny, 300.0)
+		turnos.append(jefe.ultimo)
+		jefe.espera_regalos -= 3.0
+		jefe.espera_salto -= 3.0
+		jefe.espera_embestida -= 3.0
+	print("Fiesta: ataca %s · embestidas %d (esperado: sin dos iguales seguidos, los tres, unas 3 embestidas)" % [", ".join(turnos),
+		turnos.count("embestida")])
+	jefe.cambiar("andar")
+	jefe.dur = 99.0
+	jefe.espera_salto = 99.0
+	jefe.espera_embestida = 99.0
+	jefe.ultimo = ""
 	jefe.espera_regalos = 0.0
 	jefe.elegir_fiesta(johnny, jefe.global_position.distance_to(johnny.global_position))
 	print("Fiesta: con Johnny lejos y los regalos listos, estado %s (esperado: regalos)" % jefe.estado)

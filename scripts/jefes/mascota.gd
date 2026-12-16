@@ -120,6 +120,7 @@ var espera_salto := 3.0
 var espera_crio := 3.0
 var espera_regalos := 3.0
 var espera_soplo := 0.0
+var ultimo := ""               # fase 1: el último ataque que ha hecho (no repite si tiene otro listo)
 var punto := Vector2.INF       # fase 1: el sitio al que va bailando
 var tren: Node2D = null        # el tren de juguete y sus vías
 var espera_tren := 6.0
@@ -274,22 +275,35 @@ func elegir_fiesta(johnny: Node2D, d: float) -> void:
 		marcha = Vector2.ZERO
 		cambiar("aviso_soplo", {"angulo": angulo})
 		return
-	if espera_embestida <= 0.0 and d > 160.0:
-		espera_embestida = ESPERA_EMBESTIDA[0]
-		apuntar(johnny, 1, AVISO_EMBESTIDA[0])
-		gritar(Idioma.t("¡ABRAZOS GRATIS!"), Color("#ff5d73"), 20)
-		return
+	# de los que tiene listos, el que lleva más rato esperando; y no repite el último si tiene otro (16 dic, el dueño:
+	# «solo le veo cargar»: la embestida se recargaba antes de acabar y, mirándose la primera, siempre ganaba)
+	var listos := []   # [nombre, lo que lleva listo]
 	if espera_regalos <= 0.0:
-		espera_regalos = ESPERA_REGALOS
-		marcha = Vector2.ZERO
-		cambiar("regalos")
-		gritar(Idioma.t("¡REGALOS!"), Color("#7ee081"), 20)
-		return
+		listos.append(["regalos", espera_regalos])
 	if espera_salto <= 0.0 and d > 90.0 and d < 420.0:
-		espera_salto = 4.5
-		cambiar("agacharse")
+		listos.append(["salto", espera_salto])
+	if espera_embestida <= 0.0 and d > 160.0:
+		listos.append(["embestida", espera_embestida])
+	if listos.size() > 1:
+		listos = listos.filter(func(l): return l[0] != ultimo)
+	if listos.is_empty():
+		andar(0.4)
 		return
-	andar(0.4)
+	listos.sort_custom(func(a, b): return a[1] < b[1])
+	ultimo = listos[0][0]
+	match ultimo:
+		"regalos":
+			espera_regalos = ESPERA_REGALOS
+			marcha = Vector2.ZERO
+			cambiar("regalos")
+			gritar(Idioma.t("¡REGALOS!"), Color("#7ee081"), 20)
+		"salto":
+			espera_salto = 4.5
+			cambiar("agacharse")
+		"embestida":
+			espera_embestida = ESPERA_EMBESTIDA[0]
+			apuntar(johnny, 1, AVISO_EMBESTIDA[0])
+			gritar(Idioma.t("¡ABRAZOS GRATIS!"), Color("#ff5d73"), 20)
 
 
 # Lo que corre como mucho en una embestida: en la fase 1, hasta chocar con algo

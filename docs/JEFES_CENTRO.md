@@ -303,6 +303,9 @@ Se le rompe la tripa y va soltando relleno.
   2) pita («¡CHU-CHUUU!»), las vías parpadean en rojo 1,3 s y da una vuelta a 400. A Johnny le quita 16 y le aparta a
   un lado (esquivando, no). Si pilla a la mascota mareada o sentada encima de las vías, la atropella: 45 («¡ATROPELLO!»;
   sentada, 68). Las cajas no caen sobre las vías. Prueba: `--captura --edificio centro --jefe mascota --tren`.
+- 16 dic (el dueño: «solo le veo cargar»): en la fase 1 la embestida se recargaba antes de acabar y siempre ganaba. Ahora,
+  de los ataques listos (regalos, salto, embestida) elige el que lleva más rato esperando y no repite el último si tiene
+  otro: se van turnando. El matasuegras sigue saliendo antes que todos si Johnny se acerca.
 - Prueba: `--captura --edificio centro --jefe mascota --fiesta`.
 - Fase 2, «descosida» (25 nov):
   - Transición: en el grito de media vida se dobla y se le raja la barriga (animación de PixelLab `descoserse`, de
