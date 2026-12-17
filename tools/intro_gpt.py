@@ -2,10 +2,9 @@
 # tomando de modelo el fondo del menú. Se reducen «como los muebles» (LANCZOS, como tools/muebles_gpt.py; aquí no hay
 # fondo que quitar ni transparencia) a 480x270, el mismo tamaño de píxel que el fondo del menú (480x320), y se vuelven
 # a agrandar ×4 sin filtro a 1920x1080, para que Kling las reciba con los píxeles cuadrados y nítidos.
-# La del vídeo 4 es el propio fondo del menú, recortado a 16:9 (ver abajo).
+# Las del vídeo 4 salen del fondo del menú (ver abajo).
 # Salen dos de cada: <nombre>-480.png (a tamaño de píxel, para mirarla) y <nombre>-kling.png (la que se sube a Kling).
 #   py tools/intro_gpt.py
-import os
 from PIL import Image
 
 CARPETA = "assets/sources/intro-gpt/"
@@ -42,11 +41,11 @@ def guardar(im, nombre):
 for nombre, origen in IMAGENES.items():
     guardar(a_16_9(Image.open(origen).convert("RGB")), nombre)
 
-# el vídeo 4: el fondo del menú, ya a su tamaño de píxel (480x320), solo recortado. No cabe todo: la luna empieza en
-# y=13 y los pies de Johnny acaban en y≈295 (284 de alto, y en 16:9 caben 270). Se quitan 10 por arriba para que se vea
-# la luna entera; por abajo se cortan las suelas. Si GPT lo ensancha a 16:9 (4-menu-ancho-gpt.webp), se usa ese.
-ANCHO_GPT = CARPETA + "4-menu-ancho-gpt.webp"
-if os.path.exists(ANCHO_GPT):
-    guardar(a_16_9(Image.open(ANCHO_GPT).convert("RGB")), "4-menu")
-else:
-    guardar(a_16_9(Image.open("assets/ui/menu-fondo.png").convert("RGB"), arriba=10), "4-menu")
+# el vídeo 4 va de un plano abierto al del menú, acercándose despacio (Kling con imagen de inicio y de final):
+# - el principio, 4-menu: el fondo del menú ensanchado a 16:9 por GPT (4-menu-ancho-gpt.webp; GPT lo alejó un poco en vez
+#   de solo añadir los lados, y por eso vale como plano abierto)
+# - el final, 4-menu-final: el propio fondo del menú (480x320, ya a su tamaño de píxel), solo recortado. No cabe todo:
+#   la luna empieza en y=13 y los pies de Johnny acaban en y≈295 (284 de alto; en 16:9 caben 270). Se quitan 10 por
+#   arriba para que se vea la luna entera; por abajo se cortan las suelas.
+guardar(a_16_9(Image.open(CARPETA + "4-menu-ancho-gpt.webp").convert("RGB")), "4-menu")
+guardar(a_16_9(Image.open("assets/ui/menu-fondo.png").convert("RGB"), arriba=10), "4-menu-final")
