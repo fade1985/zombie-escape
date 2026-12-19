@@ -1235,12 +1235,14 @@ const SALAS := {
 			["labmicroscopio", 4.0, "libre", 9.8], ["labtubos", 9.0, "libre", 9.8], ["labsilla_detras", 4.0, "libre", 11.2], ["labsilla_lado", 11.0, "libre", 9.8]],
 		"arriba": [["labmicroscopio", 4.0, "libre", 4.5], ["labtubos", 9.0, "libre", 4.5], ["labsilla_detras", 4.0, "libre", 5.9], ["labsilla_lado", 11.0, "libre", 4.5],
 			["labmicroscopio", 4.0, "libre", 11.0], ["labtubos", 9.0, "libre", 11.0], ["labsilla_detras", 4.0, "libre", 12.4], ["labsilla_lado", 11.0, "libre", 11.0]]}},
-	# el laboratorio de I+D (12 × 15): en la pared de arriba, las dos campanas extractoras a los lados y dos estanterías de
+	# el laboratorio de I+D (12 × 15): en la pared de arriba, las dos campanas extractoras a los lados y una estantería de
 	# reactivos en medio; y los dos reactores
+	# (19 dic, el dueño: en la de I+D y en la cámara fría, una sola estantería de reactivos; en el sitio de la otra, la luz de alarma:
+	# personal_laboratorio.gd, ALARMAS)
 	"investigacion-laboratorio": {"colocados": {
-		"abajo": [["labcampana", 1.5], ["labestanteria", 4.5], ["labestanteria", 7.5], ["labcampana", 10.5],
+		"abajo": [["labcampana", 1.5], ["labestanteria", 7.5], ["labcampana", 10.5],
 			["labreactor", 3.0, "libre", 9.5], ["labreactor", 9.0, "libre", 9.5]],
-		"arriba": [["labcampana", 1.5], ["labestanteria", 4.5], ["labestanteria", 7.5], ["labcampana", 10.5],
+		"arriba": [["labcampana", 1.5], ["labestanteria", 7.5], ["labcampana", 10.5],
 			["labreactor", 3.0, "libre", 10.5], ["labreactor", 9.0, "libre", 10.5]]}},
 	# la cámara fría y almacén (17 × 10): las otras dos estanterías de reactivos, en la pared de arriba, y los dos contenedores de
 	# cápsulas (lo que sale de las líneas de envasado); su puerta, a producción, a la derecha
@@ -1272,13 +1274,13 @@ const SALAS := {
 	"residuos-laboratorio": {"colocados": {
 		"abajo": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
 		"arriba": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
-	# la cámara fría y almacén (19 dic, el dueño): en la pared de arriba, la nevera doble, el congelador, las dos estanterías de reactivos y la
-	# de cajas, con el mismo hueco entre ellas (con la puerta abajo, hasta la puerta a producción; con la puerta arriba, la pared entera);
+	# la cámara fría y almacén (19 dic, el dueño): en la pared de arriba, la nevera doble, el congelador, una estantería de reactivos y la
+	# de cajas, repartidas como cuando había otra de reactivos (en su sitio, la alarma) (con la puerta abajo, hasta la puerta a producción; con la puerta arriba, la pared entera);
 	# abajo, en fila contra el tabique, tres palés con cajas desde la esquina de la izquierda y los dos contenedores de cápsulas
 	"camara_fria-laboratorio": {"colocados": {
-		"abajo": [["labfnevera", 1.49], ["labfcongelador", 3.792], ["labestanteria", 6.406], ["labestanteria", 9.677], ["labfcajas", 12.573],
+		"abajo": [["labfnevera", 1.49], ["labfcongelador", 3.792], ["labestanteria", 9.677], ["labfcajas", 12.573],
 			["labfpale", 1.25, "libre", 9.31], ["labfpale", 3.8, "libre", 9.31], ["labfpale", 6.35, "libre", 9.31], ["labcapsulas", 9.0, "libre", 9.44], ["labcapsulas", 11.2, "libre", 9.44]],
-		"arriba": [["labfnevera", 1.99], ["labfcongelador", 4.792], ["labestanteria", 7.906], ["labestanteria", 11.677], ["labfcajas", 15.073],
+		"arriba": [["labfnevera", 1.99], ["labfcongelador", 4.792], ["labestanteria", 11.677], ["labfcajas", 15.073],
 			["labfpale", 1.25, "libre", 6.36], ["labfpale", 3.8, "libre", 6.36], ["labfpale", 6.35, "libre", 6.36], ["labcapsulas", 9.0, "libre", 6.48], ["labcapsulas", 11.2, "libre", 6.48]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los

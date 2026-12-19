@@ -38,11 +38,14 @@ const SITIOS := {
 		"lavado": [[4.4, 3.8], [7.2, 6.4]],
 		"residuos": [[4.2, 4.0]],
 	}}
-# Las luces de alarma de la pared de arriba de cada estancia, donde no las tapa ningún mueble (mapa.gd, alarmas_laboratorio): a cuántas
-# casillas de su borde. El laboratorio de I+D tiene la pared llena: sin alarma
+# Las luces de alarma de la pared de arriba de cada estancia (mapa.gd, alarmas_laboratorio): a cuántas casillas de su borde. Donde las
+# puso el dueño (19 dic): centradas en su hueco de pared, encima del autoclave (lavado) o en el sitio de la estantería que se quitó
+# (I+D y cámara fría)
 const ALARMAS := {
-	"abajo": {"tienda": [1.2, 10.0, 18.8], "calidad": [6.0], "camara_fria": [16.4], "esclusa": [7.0], "lavado": [6.0], "residuos": [5.7]},
-	"arriba": {"tienda": [0.55, 17.6], "calidad": [6.0], "camara_fria": [16.4], "esclusa": [7.0], "lavado": [6.0], "residuos": [5.7]}}
+	"abajo": {"tienda": [1.2, 10.0, 18.8], "calidad": [6.0], "investigacion": [4.5], "camara_fria": [6.406, 16.5], "esclusa": [7.0],
+		"lavado": [7.625], "residuos": [5.7]},
+	"arriba": {"tienda": [0.55, 18.34], "calidad": [6.0], "investigacion": [4.5], "camara_fria": [7.906], "esclusa": [7.0],
+		"lavado": [7.625], "residuos": [5.7]}}
 const CASILLA := 32.0
 const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle hablar al otro (segundos: de, a)
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
