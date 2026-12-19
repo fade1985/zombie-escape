@@ -30,7 +30,7 @@ CAER (modo barato): burning mutated worker facing the viewer loses his strength,
 LAS DEMÁS VISTAS: los mismos textos, diciendo cómo se le ve y hacia dónde va («seen in side view, facing right», «seen in three-quarter front
 view, facing the lower right», «seen from behind, facing away from the viewer, with the round moon logo visible on his back»...).
 
-LA LLAMARADA (llamarada/; 11 generaciones con las pruebas que no valieron):
+LA LLAMARADA (llamarada/; 12 generaciones con las pruebas que no valieron):
 Dibujo (create_image_pro_flash, 128 × 64, con muestra.png de estilo; A.png): a long jet of fire blown horizontally from left to right like a flamethrower, seen from the side: at the left edge, in the middle of the height, it starts as a narrow white-hot tip, and it opens into a wide rolling cone of bright yellow and orange flames that fills the right half, ending in ragged curling flame tongues with dark red edges; dense and continuous, pointing exactly to the right; only the fire, no character, no mask, no weapon, no smoke
 Nacer (animate_image, 4, de chispa.png a llama.png): a small flame at the left bursts to the right and grows quickly into a long cone-shaped flamethrower jet with ragged flame tongues at its moving front; the white tip on the left stays in place
 Arder (animate_image_pixminimax, 8, de llama.png a llama.png; arder-2, la buena): the fire burns steadily and flickers: the orange and yellow flames flow from left to right, the small flame tongues along the edges and at the right end wave and curl; same colours, same brightness, same size and same place
