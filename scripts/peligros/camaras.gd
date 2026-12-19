@@ -22,7 +22,6 @@ var cuerpos: Array = []      # el dibujo de cada cámara en la pared (Node2D, en
 var sospecha: Array = []     # lo llena que está la barrita de cada una (0 a 1)
 var alarma := 0.0            # lo que le queda sonando a la alarma
 var descanso := 0.0          # lo que les queda descansando después
-var sirena := 0.0
 var luz_alarma: Array = []   # las luces rojas de cada cámara (solo con la alarma)
 var t := 0.0
 
@@ -113,10 +112,7 @@ func _physics_process(delta: float) -> void:
 			sospecha[i] = maxf(sospecha[i] - delta * 0.5, 0.0)
 	if alarma > 0.0:
 		alarma -= delta
-		sirena -= delta
-		if sirena <= 0.0:
-			sirena = 1.6
-			Sonido.tocar("alarma")
+		Sonido.alarma_torre(Sonido.ALARMA_FUERTE)
 		if alarma <= 0.0:
 			descanso = Peligros.CAMARAS.descanso
 	for i in luz_alarma.size():
@@ -131,7 +127,6 @@ func _physics_process(delta: float) -> void:
 # había llamado aún, llegan refuerzos por la puerta del departamento
 func saltar(i: int) -> void:
 	alarma = Peligros.CAMARAS.alarma
-	sirena = 0.0
 	for k in sospecha.size():
 		sospecha[k] = 0.0
 	Zombi.texto_flotante(get_parent(), ojo(i) + Vector2(-60, 20), Idioma.t("¡ALARMA!"), PILOTO, 22)

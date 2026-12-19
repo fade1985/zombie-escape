@@ -1075,7 +1075,7 @@ en una línea.
   en casillas de su estancia, con la puerta abajo y arriba): 16, quietos y de frente, y dos en producción que se miran y hablan por turnos.
   Va como un peligro más (`"personal"`, `peligros.gd`) y ahí está **la cinemática de la fuga** (~18 s, la primera vez que Johnny pisa
   producción): el laboratorio, con la luz baja de toda la torre, se queda a oscuras (`neon_torre.corte`), solo con las alarmas de la pared, que
-  parpadean desde que se entra y no paran nunca, como las del pasillo (`alarmas_laboratorio`, en `mapa.gd`); la sirena, hasta la pelea (la del pasillo no para, más floja: `neon_torre.suena`);
+  parpadean desde que se entra y no paran nunca, como las del pasillo (`alarmas_laboratorio`, en `mapa.gd`); la sirena, hasta la pelea (la del pasillo no para, más floja: `neon_torre.suena`; las dos, `Sonido.alarma_torre`: una bocina en bucle que suena mientras se pida);
   (tantas luces no caben en un solo suelo, 16 por dibujo: en el laboratorio va en un trozo por estancia, `mapa.partir`); los dos dicen las `FRASES`, revientan seis máquinas, el humo lo llena todo
   (`peligros/fuga_mutageno.gd`, no hace daño) y los 16 mutan en durmientes de fuego: los 4 de producción van a por Johnny y los demás
   esperan dormidos. `sitio.fuga` (`planta.gd`): hasta que pasa, la sala ni se cierra ni cuenta como limpia (`partida.gd`); luego, como
@@ -1175,7 +1175,7 @@ en una línea.
   que suenan a la vez (`CANCIONES`, `MOMENTOS` y `EXPLORAR` de `sonido.gd`). En el ordenador cada canción empieza en un compás al azar; en la web, siempre al principio
   (ver `docs/WEB.md`).
 - `sonidos/`: el gruñido de zombi del botón JUGAR (`grunido.ogg`, de PixelLab, ver
-  `pixellab.json` «grunidos-botones»; los demás efectos se sintetizan en `sonido.gd`).
+  `pixellab.json` «grunidos-botones») y la bocina de la alarma de Torre Velaria (`alarma-torre.ogg`, de `tools/alarma_torre.py`; los demás efectos se sintetizan en `sonido.gd`).
 - `ui/` (HUD, menús e iconos; `ui/tutorial/`, las fotos de las fichas de los tutoriales), `fuentes/` (la de siempre, nítida a 16 y 32, y `jersey-25.ttf` de los jefes, nítida a
   25 y 50, que va siempre con su licencia `jersey-25-OFL.txt`; y `rubik.ttf`, la letra lisa que eligió el dueño el 11 nov 2026,
   la de los tutoriales y el aviso de fotosensibilidad, con su chino `noto-sans-sc-recortada.woff2` (`tools/recortar_noto_sc.py`); ver

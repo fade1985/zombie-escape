@@ -180,9 +180,7 @@ const EFECTOS := {
 	"carrito": {"hueco": 300, "notas": [[90, 0.5, "cuadrada", 0.03, 30, 0.0], [600, 0.45, "ruido", 0.012, -200, 0.0]]},
 	"confeti": {"hueco": 120, "notas": [[260, 0.08, "cuadrada", 0.06, -180], [3000, 0.25, "ruido", 0.02, -1500, 0.02]]},
 	# los eventos sorpresa (eventos.gd): la sirena de la alarma de incendios
-	# (la misma, más floja: la sirena que no para en el pasillo de la torre, neon_torre.gd)
-	"alarma_lejos": {"fijo": true, "hueco": 400, "notas": [[720, 0.4, "triangulo", 0.012, 380, 0.0], [1100, 0.4, "triangulo", 0.012, -380, 0.4],
-		[720, 0.4, "triangulo", 0.012, 380, 0.8], [1100, 0.4, "triangulo", 0.012, -380, 1.2]]},
+	# (la de Torre Velaria es otra: alarma_torre, más abajo)
 	"alarma": {"fijo": true, "hueco": 400, "notas": [[720, 0.4, "triangulo", 0.03, 380, 0.0], [1100, 0.4, "triangulo", 0.03, -380, 0.4],
 		[720, 0.4, "triangulo", 0.03, 380, 0.8], [1100, 0.4, "triangulo", 0.03, -380, 1.2]]},
 }
@@ -327,6 +325,39 @@ func grunir() -> void:
 	voz_grunido.play()
 
 
+# La sirena de la alarma de Torre Velaria (19 dic, el dueño): una bocina con eco (tools/alarma_torre.py), en bucle y al compás de la
+# luz roja de las paredes (neon_torre.gd). No se enciende y se apaga: mientras alguien la pida en cada fotograma, suena; si nadie la
+# pide (se sale de allí, la pausa...), se va en un momento. "volumen", en decibelios; "compas", por dónde va el ciclo de la luz
+const ALARMA_TORRE: AudioStream = preload("res://assets/sonidos/alarma-torre.ogg")   # (el bucle, en su .import)
+const ALARMA_FUERTE := -17.0   # en la llegada, en el laboratorio y con las cámaras
+const ALARMA_FLOJA := -24.0    # la del pasillo, que no para nunca
+const ALARMA_OLVIDA := 250     # ms sin pedirla para que se vaya
+const ALARMA_CAMBIA := 0.3     # lo que tarda en irse
+var voz_alarma: AudioStreamPlayer
+var alarma_quiere := 0.0       # lo fuerte que se ha pedido (de 0 a 1)
+
+func alarma_torre(volumen: float, compas := 0.0) -> void:
+	ultimo["alarma_torre"] = Time.get_ticks_msec()
+	alarma_quiere = db_to_linear(volumen)
+	if voz_alarma == null:
+		voz_alarma = AudioStreamPlayer.new()
+		voz_alarma.bus = &"Efectos"
+		voz_alarma.stream = ALARMA_TORRE
+		add_child(voz_alarma)
+	if not voz_alarma.playing:
+		voz_alarma.volume_linear = alarma_quiere
+		voz_alarma.play(fposmod(compas, ALARMA_TORRE.get_length()))
+
+
+func seguir_alarma(delta: float) -> void:
+	if voz_alarma == null or not voz_alarma.playing:
+		return
+	var hasta := alarma_quiere if Time.get_ticks_msec() - int(ultimo["alarma_torre"]) < ALARMA_OLVIDA else 0.0
+	voz_alarma.volume_linear = move_toward(voz_alarma.volume_linear, hasta, delta / ALARMA_CAMBIA * db_to_linear(ALARMA_FUERTE))
+	if voz_alarma.volume_linear <= 0.0001:
+		voz_alarma.stop()
+
+
 func con_ruido(notas: Array) -> bool:
 	return notas.any(func(n: Array): return n[2] == "ruido")
 
@@ -389,6 +420,7 @@ func poner_cancion() -> void:
 # Cada medio segundo cuenta los zombis despiertos y sube o baja las capas: suben en cuanto hacen falta y bajan cuando
 # llevan ESPERA segundos sin hacer falta
 func _process(delta: float) -> void:
+	seguir_alarma(delta)
 	if cancion == "":
 		return
 	mirar -= delta

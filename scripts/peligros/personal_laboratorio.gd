@@ -63,7 +63,6 @@ const ENTRE := 0.42          # entre una explosión y la siguiente
 const HUMEA := 1.6           # lo que se ve el humo llenarlo todo antes de que les queme
 const MUTA := 0.28           # entre uno que muta y el siguiente
 const GRACIA := 0.9          # lo que tardan en echar a andar cuando Johnny ya se puede mover
-const SIRENA := 1.7          # cada cuánto vuelve a sonar la sirena (dura 1,6: no para)
 const CALLA := 4.0           # lo que sigue sonando después de mutar
 
 var datos: Dictionary
@@ -75,8 +74,7 @@ var falta := 1.0                     # lo que queda para cambiar de turno
 var sala := -1                       # producción
 var empezada := false
 var apagado := false                 # si ya se ha ido la luz
-var sirena := 0.0                    # lo que falta para que vuelva a sonar
-var callada := 0.0                   # y lo que falta para que se calle
+var callada := 0.0                   # lo que falta para que se calle la sirena
 var humo: Node2D
 
 
@@ -256,10 +254,9 @@ func apagar() -> void:
 
 func sonar(delta: float) -> void:
 	callada -= delta
-	sirena -= delta
-	if callada > 0.0 and sirena <= 0.0:
-		sirena = SIRENA
-		Sonido.tocar("alarma")
+	if callada > 0.0:
+		var neon := get_tree().get_first_node_in_group("neon_torre")
+		Sonido.alarma_torre(Sonido.ALARMA_FUERTE, neon.tiempo if neon else 0.0)
 
 
 func reventar_maquinas() -> void:

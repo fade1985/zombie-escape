@@ -33,6 +33,7 @@ ya no usa nadie están en `tools/viejos/`.
   Las pantallas, pilotos y botones encendidos de sus aparatos (`mueble-lab*-luz.png`, que `luz_mueble.gd` pinta sin oscuridad) los saca
   `luces_laboratorio.py` del propio dibujo de cada mueble: si se cambia uno, revisar ahí dónde están sus luces y volver a pasarla.
   El líquido que GPT dibuja azul en esos muebles se pasa antes al morado del mutágeno con `liquido_laboratorio.py` (saca los `-morado.png`).
+- **La alarma de Torre Velaria** (19 dic): `alarma_torre.py` hace la bocina (`assets/sonidos/alarma-torre.ogg`, en bucle y al compás de la luz roja) y otras dos para elegir (`ELEGIDA`).
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con

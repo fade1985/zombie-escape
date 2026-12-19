@@ -6265,7 +6265,7 @@ func probar_llegada_torre() -> void:
 	# (19 dic, el dueño) la alarma ya no se apaga: ni al acabar ni al entrar en una sala y volver al pasillo
 	var sigue := func():
 		return get_tree().get_nodes_in_group("neon_torre").all(func(n): return n.alarma and n.suena) \
-			and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_lejos", -9999)) < 2500
+			and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_torre", -9999)) < 2500
 	var al_acabar: bool = sigue.call()
 	await montar(1, 0, false)
 	await get_tree().create_timer(0.5, true).timeout

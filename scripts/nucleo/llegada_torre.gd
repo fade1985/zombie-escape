@@ -223,6 +223,8 @@ func alarma(si: bool) -> void:
 	for n in partida.mapa.cosas.get_children():
 		if "alarmas" in n:
 			n.alarma = si
+			n.tiempo = 0.0                       # (la luz y la bocina empiezan a la vez)
+			n.fuerte = 5.0 if si else 0.0        # (al saltar suena fuerte, y después, más floja)
 
 
 func evento() -> void:
@@ -233,7 +235,6 @@ func evento() -> void:
 	await esperar(2.4)
 	# ¡la alarma! Las élites se ponen en dos filas por delante de Johnny, mirando a la izquierda
 	alarma(true)
-	Sonido.tocar("alarma")
 	var j: Vector2 = johnny.position
 	# (bien adelantadas, a por la horda: 6 dic, el dueño)
 	var puestos := [Vector2(-330, -78), Vector2(-330, -26), Vector2(-330, 26), Vector2(-330, 78), Vector2(-270, -52),

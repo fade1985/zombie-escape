@@ -5201,6 +5201,33 @@
   "cost": "36 generaciones el cuchillo (6 intentos de 5 y la foto, 6): lo bueno, a la segunda. Con dos intentos de cada dibujo, unas 20 por arma",
   "updated": "2026-11-06"
  },
+  "alarma-torre": {
+    "tool": "create_sound_effect",
+    "seconds": 6,
+    "what": "La alarma de Torre Velaria: 4 tomas (19 dic), sin usar: backblaze.pixellab.ai no respondía y no se pudieron bajar ni oír. Suena la hecha con tools/alarma_torre.py (assets/sonidos/alarma-torre.ogg)",
+    "sonidos": [
+      {
+        "toma": 1,
+        "sound_effect_id": "d8fccd55-b21e-42f8-8bc5-b48cf45794cf",
+        "prompt": "modern high-tech corporate skyscraper security alarm, two-tone electronic siren alternating steadily between a low and a high tone, clean, cold, futuristic, constant rhythm, continuous loop, slight indoor hallway reverb, no voices, no music"
+      },
+      {
+        "toma": 2,
+        "sound_effect_id": "1cb0faef-80fd-480f-98a9-85d185e3c03e",
+        "prompt": "secret laboratory containment breach alarm, deep heavy klaxon horn blaring in slow regular pulses, ominous sci-fi facility red alert, steady rhythm, continuous loop, indoor metallic reverb, no voices, no music"
+      },
+      {
+        "toma": 3,
+        "sound_effect_id": "2d652be0-1564-4c9b-875a-b91b5b312562",
+        "prompt": "emergency evacuation siren inside a building, electronic whoop sweeping upward again and again from low to high pitch, each sweep about one second, tense horror movie lockdown alarm, steady rhythm, continuous loop, no voices, no music"
+      },
+      {
+        "toma": 4,
+        "sound_effect_id": "9ce37dad-f804-4a89-a93d-a9d6f5514bbc",
+        "prompt": "distant security lockdown alarm echoing through empty office corridors, short harsh electronic buzzer repeating at a steady regular beat, muffled and eerie, sci-fi corporate facility, continuous loop, no voices, no music"
+      }
+    ]
+  },
   "grunidos-botones": {
     "tool": "create_sound_effect",
     "seconds": 1.5,

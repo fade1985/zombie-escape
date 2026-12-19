@@ -3501,11 +3501,11 @@ func probar_torre() -> void:
 		Planta.semilla = 4100 + num
 		nueva_planta(num)
 		Planta.semilla = 0
-		Sonido.ultimo.erase("alarma_lejos")
+		Sonido.ultimo.erase("alarma_torre")
 		await montar(0, 0, false)
 		await get_tree().create_timer(0.4).timeout
 		var neon: Node = get_tree().get_first_node_in_group("neon_torre")
-		var bien: bool = neon != null and neon.alarma and not neon.alarmas.is_empty() and Sonido.ultimo.has("alarma_lejos")
+		var bien: bool = neon != null and neon.alarma and not neon.alarmas.is_empty() and Sonido.ultimo.has("alarma_torre")
 		print("Torre, %s: alarma en marcha %s, luces rojas %d, oscuridad %.2f (esperado: true, alguna y 0.80)" % [Planta.nombre_de(planta), bien,
 			neon.alarmas.size() if neon else 0, luz.nivel])
 		if not bien:
@@ -3563,7 +3563,7 @@ func probar_departamentos() -> void:
 			if num == 2:   # (y las alarmas del ascensor y de los lectores, encendidas: captura-torre-pasillo-alarma.png)
 				var neon: Node = get_tree().get_first_node_in_group("neon_torre")
 				print("Pasillo de la torre: alarmas %d (esperado: 4) · sirena %s (esperado: true)" % [neon.alarmas.size(),
-					neon.suena and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_lejos", -9999)) < 4000])
+					neon.suena and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_torre", -9999)) < 4000])
 				johnny.position = Vector2(planta.sitios[0].ancho * 0.5, planta.sitios[0].alto / 2.0)
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.3).timeout
