@@ -1,16 +1,17 @@
 # El personal del laboratorio de Torre Velaria y la cinemática de la fuga del mutágeno (19 dic, el dueño; su idea entera, en
 # assets/sources/personal-laboratorio-gpt/idea-del-dueno.txt). Al entrar, el laboratorio está bien iluminado y son personas normales
 # trabajando, con su mono blanco, en todas las estancias: casi todos quietos y de frente; en producción, dos que se miran y hablan
-# por turnos. La primera vez que Johnny pisa producción (por la ducha de aire):
+# por turnos. Las alarmas rojas de las paredes ya parpadean, como las del pasillo, y no paran nunca (mapa.gd). La primera vez que Johnny pisa producción (por la ducha de aire):
 #   1. Johnny se queda quieto (johnny.escena) y la cámara va hacia los dos que hablan;
-#   2. salta la alarma: se van los neones y parpadean las alarmas rojas de las paredes, como las del pasillo;
+#   2. falla el sistema: se va la luz y solo quedan las alarmas, que ya estaban en marcha;
 #   3. los dos dicen lo que pasa (FRASES);
 #   4. explotan varias máquinas y el humo morado va llenando la sala y las demás (fuga_mutageno.gd);
 #   5. el traje les quema: todos se retuercen (Trabajador, "quemarse");
 #   6. mutan en durmientes de fuego (zombi_fuego.gd), los de todas las estancias. Los de producción van ya a por Johnny; los demás
 #      esperan dormidos en la suya, como cualquier zombi. La cámara vuelve a Johnny y se le suelta.
-# Hasta entonces la sala no cuenta como limpia ni se cierra ("fuga" en sus datos: planta.gd, partida.gd). Con todos muertos, la alarma se
-# calla y vuelve la luz de los neones. Ya hecho ("hecho"), no se repite: al volver no queda nadie.
+# Hasta entonces la sala no cuenta como limpia ni se cierra ("fuga" en sus datos: planta.gd, partida.gd). Con todos muertos vuelve la
+# luz de los neones; las alarmas siguen. La sirena suena desde que se entra hasta que empieza la pelea. Ya hecho ("hecho"), no se
+# repite: al volver no queda nadie.
 # "parada" en sus datos: con el personal, pero sin la escena (pruebas).
 # Pruebas: --captura --edificio torre --fuga (la escena) y --departamentos --tipo laboratorio (dónde está cada uno)
 extends Node2D
@@ -47,16 +48,16 @@ const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle habla
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
 const FRASES := [[0, "¡¡¡HA FALLADO EL SISTEMA!!!", 2.3], [1, "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!", 2.7]]   # [traducir]
 const QUEJAS := [[1, "¡¡¡EL TRAJE ME QUEMA!!!", 2.0], [0, "¡¡¡ME QUEMA POR DENTRO!!!", 2.2]]   # [traducir]
-const CLARO := -0.62         # lo que se aclara el laboratorio antes de la alarma (Luz.extra)
+const CLARO := -0.62         # lo que se aclara el laboratorio antes del apagón (Luz.extra)
 const CAMARA := 0.9          # lo que tarda la cámara en ir y en volver
-const ANTES := 2.0           # lo que se les ve hablar antes de la alarma
-const SUSTO := 1.4           # de la alarma a la primera frase
+const ANTES := 2.0           # lo que se les ve hablar antes del apagón
+const SUSTO := 1.4           # del apagón a la primera frase
 const REVIENTAN := ["lablinea", "labguantes", "labcabina", "lablinea", "labbrazo", "labguantes"]   # las máquinas, en este orden: a un lado y al otro
 const ENTRE := 0.42          # entre una explosión y la siguiente
 const HUMEA := 1.6           # lo que se ve el humo llenarlo todo antes de que les queme
 const MUTA := 0.28           # entre uno que muta y el siguiente
 const GRACIA := 0.9          # lo que tardan en echar a andar cuando Johnny ya se puede mover
-const SIRENA := 1.7          # cada cuánto suena la alarma
+const SIRENA := 1.7          # cada cuánto vuelve a sonar la sirena (dura 1,6: no para)
 const CALLA := 4.0           # lo que sigue sonando después de mutar
 
 var datos: Dictionary
@@ -67,9 +68,9 @@ var turno := 0
 var falta := 1.0                     # lo que queda para cambiar de turno
 var sala := -1                       # producción
 var empezada := false
-var alarma := false
+var apagado := false                 # si ya se ha ido la luz
 var sirena := 0.0                    # lo que falta para que vuelva a sonar
-var callada := INF                   # y lo que falta para que se calle
+var callada := 0.0                   # y lo que falta para que se calle
 var humo: Node2D
 
 
@@ -80,6 +81,7 @@ func montar(d: Dictionary, m: Node) -> void:
 	if d.hecho:
 		return
 	Luz.extra = CLARO
+	callada = 0.0 if d.get("parada", false) else INF
 	var apt: Dictionary = m.sitio.apt
 	var sitios: Dictionary = SITIOS[apt.entrada.lado]
 	for s in apt.salas:
@@ -97,16 +99,15 @@ func montar(d: Dictionary, m: Node) -> void:
 
 
 func _exit_tree() -> void:
-	if not datos.hecho or alarma:
+	if not datos.hecho or apagado:
 		Luz.extra = 0.0
 	if empezada:
 		Temblor.desplazamiento = Vector2.ZERO
 
 
 func _process(delta: float) -> void:
-	if alarma:
-		sonar(delta)
-	elif not empezada and not datos.hecho:
+	sonar(delta)
+	if not empezada and not datos.hecho:
 		charlar(delta)
 
 
@@ -124,7 +125,7 @@ func charlar(delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if alarma and datos.hecho and mapa.sitio.limpio:
+	if apagado and datos.hecho and mapa.sitio.limpio:
 		acabar()
 	if empezada or datos.hecho or datos.get("parada", false) or hablan.size() < 2:
 		return
@@ -146,7 +147,7 @@ func escena(johnny: Node2D) -> void:
 	create_tween().tween_property(Temblor, "desplazamiento", hasta, CAMARA).set_trans(Tween.TRANS_SINE)
 	charlar_ya()
 	await esperar(ANTES)
-	dar_la_alarma()
+	apagar()
 	for quien in hablan:
 		quien.poner_modo("quieto")
 	await esperar(SUSTO)
@@ -198,21 +199,20 @@ func decir(frase: Array) -> void:
 		quien.poner_modo("quieto")
 
 
-# Se van los neones y la claridad, y se encienden las luces rojas
-func dar_la_alarma() -> void:
-	alarma = true
+# Se van los neones y la claridad: solo quedan las alarmas, que siguen a su ritmo
+func apagar() -> void:
+	apagado = true
 	create_tween().tween_method(func(v: float): Luz.extra = v, Luz.extra, 0.0, 0.25)
 	Sonido.tocar("chispa")
+	Sonido.tocar("apagon")
 	for n in get_tree().get_nodes_in_group("neon_torre"):
 		n.corte = true
-		n.alarma = true
-		n.tiempo = 0.0
 
 
 func sonar(delta: float) -> void:
 	callada -= delta
 	sirena -= delta
-	if sirena <= 0.0 and callada > 0.0:
+	if callada > 0.0 and sirena <= 0.0:
 		sirena = SIRENA
 		Sonido.tocar("alarma")
 
@@ -255,12 +255,11 @@ func mutar(quien: Trabajador, dormido: bool) -> Node2D:
 	return z
 
 
-# Con todos muertos: se calla, se apagan las luces rojas, vuelven los neones y el humo se va
+# Con todos muertos: vuelven los neones y el humo se va (las alarmas, como las del pasillo, no paran)
 func acabar() -> void:
-	alarma = false
+	apagado = false
 	for n in get_tree().get_nodes_in_group("neon_torre"):
 		n.corte = false
-		n.alarma = false
 	if is_instance_valid(humo):
 		humo.irse()
 

@@ -437,6 +437,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	fondo.z_index = -10   # por debajo de todo: los charcos, las manchas y los cuerpos (z -1 y -2) quedan encima
 	fondo.draw.connect(dibujar_fondo.bind(fondo))
 	add_child(fondo)
+	partir(fondo, dibujar_fondo)
 	var tapas := Node2D.new()
 	tapas.name = "Tapas"
 	tapas.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
@@ -444,6 +445,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	tapas.z_index = -10
 	tapas.draw.connect(dibujar_tapas.bind(tapas))
 	add_child(tapas)
+	partir(tapas, dibujar_tapas)
 	var navegacion := NavigationRegion2D.new()
 	navegacion.name = "Navegacion"
 	add_child(navegacion)
@@ -674,6 +676,40 @@ func dibujar_tapas(lienzo: Node2D) -> void:
 			if not es_muro(c + 1, f):   # suelo a la derecha
 				lienzo.draw_rect(Rect2(x + 14, y, 1, 16), FILO)
 				lienzo.draw_rect(Rect2(x + 15, y, 2, 16), CONTORNO)
+
+
+# Godot alumbra cada dibujo con 16 luces como mucho, y el suelo entero es uno solo. En el laboratorio de la torre no caben los neones de las
+# siete estancias y sus alarmas (19 dic: unas salas se quedaban sin su luz), así que el suelo y los muros van en un trozo por estancia, cada
+# uno con las suyas: todos pintan lo mismo, pero recortado a su estancia y sus muros (los cortes, pegados a un muro para que no se noten)
+func partir(nodo: Node2D, dibujar: Callable) -> void:
+	if sitio.get("tienda", "") != "laboratorio":
+		return
+	var trozo := nodo
+	for s in sitio.apt.salas:
+		if trozo == null:
+			trozo = Node2D.new()
+			trozo.name = "%s%d" % [nodo.name, s.id]   # no-tr (nombre de nodo)
+			trozo.texture_repeat = nodo.texture_repeat
+			trozo.light_mask = nodo.light_mask
+			trozo.z_index = nodo.z_index
+			trozo.draw.connect(dibujar.bind(trozo))
+			add_child(trozo)
+		# de donde acaba la estancia de su izquierda (o la de arriba) a donde acaba ella; las de los bordes, hasta el borde
+		var desde := Vector2.ZERO
+		var hasta := Vector2(cols, filas)
+		for otra in sitio.apt.salas:
+			if otra.f0 == s.f0:
+				if otra.c0 < s.c0:
+					desde.x = maxf(desde.x, otra.c0 + otra.ancho)
+				elif otra.c0 > s.c0:
+					hasta.x = s.c0 + s.ancho
+			elif otra.f0 < s.f0:
+				desde.y = otra.f0 + otra.fondo
+			else:
+				hasta.y = s.f0 + s.fondo
+		RenderingServer.canvas_item_set_custom_rect(trozo.get_canvas_item(), true, Rect2(desde * CASILLA, (hasta - desde) * CASILLA))
+		RenderingServer.canvas_item_set_clip(trozo.get_canvas_item(), true)
+		trozo = null
 
 
 # La habitación de una casilla (-1 si es muro o está fuera del mapa, -2 si es un hueco de puerta)
@@ -1499,8 +1535,7 @@ func poner_neon_torre() -> void:
 						if p.indice == sitio.salidas.find(s):
 							p.cartel_centro = roundf((desde + s.en - 30.0) / 4.0) * 2.0 - s.en
 							p.queue_redraw()
-	if sitio.get("tienda", "") == "laboratorio":   # (las del laboratorio, apagadas hasta la fuga)
-		neon.alarma = false
+	if sitio.get("tienda", "") == "laboratorio":   # (las del laboratorio, en marcha siempre, como las del pasillo)
 		for s in sitio.apt.salas:
 			if s.f0 <= Tienda.BORDE:
 				neon.alarmas.append_array(alarmas_laboratorio(s))
@@ -1521,7 +1556,6 @@ func poner_neon_tabiques() -> void:
 		if s.f0 <= Tienda.BORDE:
 			continue
 		var neon := NEON_TORRE.new()
-		neon.alarma = false
 		if sitio.get("tienda", "") == "laboratorio":
 			neon.alarmas = alarmas_laboratorio(s)
 		neon.position = Vector2(0, s.f0 * CASILLA + 1)

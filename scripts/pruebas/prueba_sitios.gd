@@ -3875,9 +3875,12 @@ func probar_fuga() -> void:
 			z.recibir_golpe(9999, Vector2(10, 0))
 		await get_tree().create_timer(4.0).timeout
 		await RenderingServer.frame_post_draw
+		get_tree().get_nodes_in_group("neon_torre").map(func(nn): nn.tiempo = 0.0)
+		await get_tree().create_timer(0.2).timeout
 		Captura.foto("captura-fuga-%s-despues.png" % lado)
-		print("Fuga (%s) · muertos todos: limpio %s, alarma %s (esperado: true, false)" % [lado, sitio.limpio, p.alarma])
-		if not sitio.limpio or p.alarma:
+		var siguen: bool = get_tree().get_nodes_in_group("neon_torre").all(func(n): return n.alarma or n.alarmas.is_empty())
+		print("Fuga (%s) · muertos todos: limpio %s, a oscuras %s, alarmas en marcha %s (esperado: true, false, true)" % [lado, sitio.limpio, p.apagado, siguen])
+		if not sitio.limpio or p.apagado or not siguen:
 			fallos.append("después " + lado)
 	if not fallos.is_empty():
 		Captura.fallar("la fuga del laboratorio: %s" % [fallos])
