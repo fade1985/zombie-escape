@@ -352,7 +352,7 @@ func alarma_torre(volumen: float, compas := 0.0) -> void:
 func seguir_alarma(delta: float) -> void:
 	if voz_alarma == null or not voz_alarma.playing:
 		return
-	var hasta := alarma_quiere if Time.get_ticks_msec() - int(ultimo["alarma_torre"]) < ALARMA_OLVIDA else 0.0
+	var hasta := alarma_quiere if Time.get_ticks_msec() - int(ultimo.get("alarma_torre", -ALARMA_OLVIDA)) < ALARMA_OLVIDA else 0.0
 	voz_alarma.volume_linear = move_toward(voz_alarma.volume_linear, hasta, delta / ALARMA_CAMBIA * db_to_linear(ALARMA_FUERTE))
 	if voz_alarma.volume_linear <= 0.0001:
 		voz_alarma.stop()
