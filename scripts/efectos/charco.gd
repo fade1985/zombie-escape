@@ -51,6 +51,9 @@ const TIPOS := {
 	# el mutágeno que rodea los tanques de la Sala de especímenes (6 dic, el dueño: como el ácido, pero morado y sin hacer daño;
 	# peligros/especimenes.gd): no pone ningún estado y no se seca
 	"mutageno": {"burbujas": "mutageno", "radio": 104.0, "vida": 99999.0, "estados": {}},
+	# el líquido azul de las probetas y los viales de las máquinas del laboratorio que revientan (19 dic, el dueño: como el de los
+	# tanques; peligros/fuga_mutageno.gd): tampoco hace daño ni se seca
+	"probetas": {"burbujas": "probetas", "radio": 80.0, "vida": 99999.0, "estados": {}},
 }
 # Los colores de los charcos que burbujean: del borde al centro, los brillos, la burbuja (y su brillo), el vapor y
 # la mancha que dejan al secarse
@@ -71,6 +74,9 @@ const BURBUJEO := {
 	# el mutágeno (el de los tanques): el morado de la barra de Johnny, con brillos claros, burbujas y sin vapor; no se seca
 	"mutageno": {"borde": Color("#2a1050"), "oscuro": Color("#52267a"), "medio": Color("#7a3dc8"), "centro": Color("#a35cff"),
 		"brillo": Color("#e2c4ff"), "burbuja": Color("#b57cff"), "luz": Color("#f3e6ff"), "no_seca": true},
+	# el de las probetas del laboratorio: el azul vivo de sus dibujos, con burbujas
+	"probetas": {"borde": Color("#0b2a52"), "oscuro": Color("#12558f"), "medio": Color("#1a86cf"), "centro": Color("#35b4f2"),
+		"brillo": Color("#c4f0ff"), "burbuja": Color("#5cc8fa"), "luz": Color("#eafaff"), "no_seca": true},
 	# el agua (los aspersores y los cubos; también el charco con corriente de Electrónica, agua.gd): azul, con brillos
 	# pero sin burbujas ni vapor, y al secarse no deja mancha
 	"agua": {"borde": Color("#1d3f6a"), "oscuro": Color("#2e609d"), "medio": Color("#4f8fd0"), "centro": Color("#7dbbf3"),
