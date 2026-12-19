@@ -1225,7 +1225,7 @@ const SALAS := {
 		"abajo": [["labcabina", 4.75], ["labcabina", 15.25],
 			["labpanel", 0.75, "libre", 4.5], ["lablinea", 5.2, "libre", 4.5], ["lablinea", 14.8, "libre", 4.5], ["labpanel", 19.25, "libre", 4.5],
 			["labbrazo", 2.6, "libre", 10.2], ["labguantes", 6.6, "libre", 10.2], ["labguantes", 13.4, "libre", 10.2, "espejo"], ["labbrazo", 17.4, "libre", 10.2]],
-		"arriba": [["labcabina", 6.1], ["labcabina", 13.9],
+		"arriba": [["labcabina", 5.85], ["labcabina", 14.15],   # (19 dic: algo apartadas, para la ducha de aire)
 			["labpanel", 0.75, "libre", 5.0], ["lablinea", 5.2, "libre", 5.0], ["lablinea", 14.8, "libre", 5.0], ["labpanel", 19.25, "libre", 5.0],
 			["labbrazo", 2.6, "libre", 11.5], ["labguantes", 6.6, "libre", 11.5], ["labguantes", 13.4, "libre", 11.5, "espejo"], ["labbrazo", 17.4, "libre", 11.5]]}},
 	# el laboratorio de control de calidad (12 × 15), junto a producción: dos filas, cada una con la mesa del microscopio (con su

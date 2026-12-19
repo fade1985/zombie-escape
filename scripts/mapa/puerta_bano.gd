@@ -116,6 +116,7 @@ var cortina := false        # la de un probador de la tienda de ropa: una cortin
 var cortina_n := 0          # y cuál de las tres (CORTINAS)
 var metalizada := false     # de las metálicas (METAL_ROPA o TRASTERO_METALIZADA: mapa.gd lo pone; el diccionario se copia al alargarse, así que no se compara)
 
+var sonido := "crujido"      # lo que suena al abrirse y al cerrarse (la ducha de aire, ducha_aire.gd: "corredera")
 var trastero := false       # la de un trastero de las viviendas (mapa.gd): azul lisa (ver arriba)
 var madera: Dictionary = MADERA_SUCIA
 var libre := false         # se abre empujando (ver arriba)
@@ -229,7 +230,7 @@ func cerrar() -> void:
 	position.y = caja.end.y + 1   # (la de lado se ordena otra vez por el pie del hueco: ver arriba_de_lado)
 	quitar_uso()
 	poner_choque.call_deferred()   # (desde la física no se pueden poner formas que chocan)
-	Sonido.tocar("crujido")
+	Sonido.tocar(sonido)
 
 
 # Si hay alguien (Johnny, uno de los suyos o un zombi) en el hueco, o casi
@@ -376,7 +377,7 @@ func lado_de(punto: Vector2) -> float:
 
 func abrir_empujando() -> void:
 	abrir()
-	Sonido.tocar("crujido")
+	Sonido.tocar(sonido)
 
 
 func _process(delta: float) -> void:

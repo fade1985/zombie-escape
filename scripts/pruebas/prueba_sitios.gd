@@ -3702,6 +3702,52 @@ func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false) -> D
 	return {}
 
 
+# (19 dic, el dueño) la ducha de aire del laboratorio (ducha_aire.gd), con la puerta abajo y arriba: cerrada; Johnny la cruza del
+# vestuario a producción a su paso (se abre, limpia con la luz en rojo y no le frena); al irse, acaba en verde y se cierra sola; y un
+# zombi despierto la abre empujando. Fotos: captura-ducha-<lado>-cerrada.png, -cruzando-1..4.png y -despues.png
+func probar_ducha() -> void:
+	for lado in ["abajo", "arriba"]:
+		var sitio := await ir_a_departamento("laboratorio", lado)
+		johnny.invencible = true
+		var duchas: Array = mapa.hojas.filter(func(h): return h.get("ciclo") != null)
+		print("Ducha (puerta %s): %d (esperado: 1) de %d puertas" % [lado, duchas.size(), mapa.hojas.size()])
+		if sitio.is_empty() or duchas.is_empty():
+			get_tree().quit(1)
+			return
+		var d: Node2D = duchas[0]
+		var medio: Vector2 = d.caja.get_center()
+		var hacia := -1.0 if lado == "abajo" else 1.0   # (del vestuario a producción: hacia arriba o hacia abajo)
+		johnny.position = medio - Vector2(0, hacia * 95.0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		print("Ducha (puerta %s): cerrada %s, sin nada a mano %s (esperado: true las dos)" % [lado, d.abierta == 0.0, d.uso == null])
+		Captura.foto("captura-ducha-%s-cerrada.png" % lado)
+		var fotos := 0
+		var limpio := false
+		var antes: float = johnny.position.y
+		var recorre := 0.0
+		for i in 70:   # (200 unidades a 170 por segundo, chocando con lo que haya)
+			johnny.move_and_collide(Vector2(0, hacia * 170.0 / 60.0))
+			await get_tree().physics_frame
+			limpio = limpio or d.ciclo > 0.0
+			if i in [26, 31, 36, 44]:
+				fotos += 1
+				Captura.foto("captura-ducha-%s-cruzando-%d.png" % [lado, fotos])
+		recorre = absf(johnny.position.y - antes)
+		print("Ducha (puerta %s): cruza %.0f (esperado: más de 150), se abre %s, limpia %s (esperado: true las dos)" % [lado, recorre, d.abierta == 1.0, limpio])
+		johnny.position = medio + Vector2(0, hacia * 150.0)
+		await get_tree().create_timer(3.2).timeout
+		print("Ducha (puerta %s): al irse, se cierra sola %s, sin limpiar %s y vuelve a chocar %s (esperado: true las tres)" % [lado, d.abierta == 0.0,
+			d.ciclo == 0.0 and not d.foco.enabled, d.get_children().any(func(h): return h is CollisionShape2D and not h.disabled)])
+		Captura.foto("captura-ducha-%s-despues.png" % lado)
+		var z: Node2D = meter_zombi("lento", medio - Vector2(0, hacia * 24.0))
+		z.dormido = false
+		await get_tree().create_timer(1.6).timeout
+		print("Ducha (puerta %s): un zombi la abre %s (esperado: true)" % [lado, d.abriendo])
+		z.queue_free()
+	get_tree().quit()
+
+
 # (6 dic, el dueño) la Sala de especímenes: la escena del científico de Velaria y los tanques de mutágeno (especimenes.gd),
 # jugada entera con Johnny quieto (y sin que le hagan daño), con la puerta abajo (con --arriba, arriba). Fotos de cada momento
 func probar_especimenes() -> void:

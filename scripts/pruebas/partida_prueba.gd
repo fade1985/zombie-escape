@@ -379,6 +379,8 @@
 #                       cartel, el del HUD y empujar una), y sus salas, con la puerta abajo y arriba, sin zombis: sus
 #                       muebles y una foto de cada (y del laboratorio, de cada estancia; con --abiertas,
 #                       con todas sus puertas de dentro abiertas)                          [prueba_sitios.gd]
+#   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
+#                       limpia, se cierra sola y un zombi la abre, con fotos                 [prueba_sitios.gd]
 #   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada sala,
 #                       si tira tazas y grapadoras y si se aparta de Johnny, con fotos      [prueba_sitios.gd]
 #   --escolta           (con --edificio torre) el escolta de Velaria: cuántos salen, el chaleco (media bala de frente)
@@ -1385,6 +1387,9 @@ func empezar_prueba() -> void:
 	elif "--tiendas-fijas" in args:
 		set_process(false)   # sin la prueba larga
 		probar_tiendas_fijas()
+	elif "--ducha" in args:
+		set_process(false)   # sin la prueba larga
+		probar_ducha()
 	elif "--departamentos" in args:
 		set_process(false)   # sin la prueba larga
 		probar_departamentos()

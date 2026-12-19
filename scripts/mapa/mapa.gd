@@ -46,6 +46,7 @@ const TAQUILLA_X := 260.0
 # es el sitio seguro del juego. [suelo, pared, techo]: sprites suelo-<x>, pared-<x> y techo-<x>
 const ESTILO_MANTENIMIENTO := {"taller": ["taller", "taller", "mantenimiento"],
 	"vestuario": ["vestuario", "vestuario", "bano-b"], "despacho": ["despacho", "despacho", "salon-c"]}
+const DUCHA_AIRE := preload("res://scripts/mapa/ducha_aire.gd")   # la del vestuario a producción, en el laboratorio de la torre
 const PUERTA_BANO := preload("res://scripts/mapa/puerta_bano.gd")   # las puertas de dentro de las casas (y las cerradas de las viviendas)
 const ATASCO := preload("res://scripts/peligros/atasco.gd")   # la del almacén de la electrónica, atascada por el cortocircuito
 const ZONAS_SEGURAS := ["mantenimiento", "viviendas", "armas", "expo"]   # donde las puertas de madera no llevan sangre ni arañazos
@@ -1301,7 +1302,10 @@ func poner_hojas() -> void:
 	for d in sitio.apt.puertas:
 		if d.get("cerrada", false):
 			continue
-		var hoja := PUERTA_BANO.new()
+		# (19 dic, el dueño) la del vestuario del laboratorio de la torre a la sala de producción, la ducha de aire
+		var ducha: bool = sitio.get("tienda", "") == "laboratorio" and [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso].has("esclusa") \
+			and [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso].has("tienda")
+		var hoja: PUERTA_BANO = DUCHA_AIRE.new() if ducha else PUERTA_BANO.new()
 		hoja.libre = true
 		if sitio.tipo in ZONAS_SEGURAS:
 			hoja.madera = PUERTA_BANO.MADERA_LIMPIA
