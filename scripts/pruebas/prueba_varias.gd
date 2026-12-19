@@ -6262,6 +6262,20 @@ func probar_llegada_torre() -> void:
 	Captura.foto("captura-llegada-10-tarjeta.png")
 	print("Llegada: acabada %s, guardado llegada_torre %s (esperado: true), tarjeta en el suelo %s, Johnny vivo %s" % [
 		llegada.acabado, Guardado.cargar().llegada_torre, planta.llave.get("sitio", -1) == aqui, johnny.vivo])
+	# (19 dic, el dueño) la alarma ya no se apaga: ni al acabar ni al entrar en una sala y volver al pasillo
+	var sigue := func():
+		return get_tree().get_nodes_in_group("neon_torre").all(func(n): return n.alarma and n.suena) \
+			and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_lejos", -9999)) < 2500
+	var al_acabar: bool = sigue.call()
+	await montar(1, 0, false)
+	await get_tree().create_timer(0.5, true).timeout
+	await montar(0, 0, false)
+	await get_tree().create_timer(2.0, true).timeout
+	print("Llegada: la alarma sigue al acabar %s y al volver al pasillo %s, oscuridad %.2f (esperado: true, true y 0.80)" % [al_acabar,
+		sigue.call(), luz.nivel])
+	get_tree().get_first_node_in_group("neon_torre").tiempo = 0.0
+	await get_tree().create_timer(0.2, true).timeout
+	Captura.foto("captura-llegada-11-alarma-sigue.png")
 	get_tree().quit()
 
 

@@ -10,7 +10,8 @@
 #      la primera élite, salen despedidas a los pies de Johnny la llave de las esposas, la MP5 y el bate; al coger la
 #      llave se suelta («¡¡¡POR FIN PUEDO MOVERME!!!») y ya lo maneja el jugador. Las élites solo disparan a los zombis
 #      (elite.gd), pero Johnny puede matarlas; no dan nada (los vecinos, lo de siempre). Cuando no queda nadie, aparece
-#      la tarjeta de nivel 1 (la llave de la planta: partida._al_coger_llave) y se apunta en el guardado.
+#      la tarjeta de nivel 1 (la llave de la planta: partida._al_coger_llave) y se apunta en el guardado. La alarma no
+#      se apaga ya nunca (19 dic, el dueño).
 # Johnny, mientras tanto, va solo ("escena" y "esposado" en johnny.gd). Lo monta partida.gd (llegada_torre).
 extends Node
 
@@ -342,7 +343,7 @@ func acabar() -> void:
 	acabado = true
 	var johnny: Node2D = partida.johnny
 	await get_tree().create_timer(0.8, false).timeout
-	alarma(false)
+	# (19 dic, el dueño: la alarma ya no se apaga: sigue, con su luz roja y su sirena, en toda la Planta 40)
 	var donde: Vector2 = partida.mapa.suelo_cerca(johnny.position + Vector2(60, 0))
 	if donde == Vector2.INF:
 		donde = johnny.position

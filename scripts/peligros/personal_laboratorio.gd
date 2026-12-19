@@ -1,5 +1,5 @@
 # El personal del laboratorio de Torre Velaria y la cinemática de la fuga del mutágeno (19 dic, el dueño; su idea entera, en
-# assets/sources/personal-laboratorio-gpt/idea-del-dueno.txt). Al entrar, el laboratorio está bien iluminado y son personas normales
+# assets/sources/personal-laboratorio-gpt/idea-del-dueno.txt). Al entrar, con la luz baja de toda la torre, son personas normales
 # trabajando, con su mono blanco, en todas las estancias: casi todos quietos y de frente; en producción, dos que se miran y hablan
 # por turnos. Las alarmas rojas de las paredes ya parpadean, como las del pasillo, y no paran nunca (mapa.gd). La primera vez que Johnny pisa producción (por la ducha de aire):
 #   1. Johnny se queda quieto (johnny.escena) y la cámara va hacia los dos que hablan;
@@ -48,7 +48,6 @@ const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle habla
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
 const FRASES := [[0, "¡¡¡HA FALLADO EL SISTEMA!!!", 2.3], [1, "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!", 2.7]]   # [traducir]
 const QUEJAS := [[1, "¡¡¡EL TRAJE ME QUEMA!!!", 2.0], [0, "¡¡¡ME QUEMA POR DENTRO!!!", 2.2]]   # [traducir]
-const CLARO := -0.62         # lo que se aclara el laboratorio antes del apagón (Luz.extra)
 const CAMARA := 0.9          # lo que tarda la cámara en ir y en volver
 const ANTES := 2.0           # lo que se les ve hablar antes del apagón
 const SUSTO := 1.4           # del apagón a la primera frase
@@ -80,7 +79,6 @@ func montar(d: Dictionary, m: Node) -> void:
 	name = "PersonalLaboratorio"   # no-tr (nombre de nodo)
 	if d.hecho:
 		return
-	Luz.extra = CLARO
 	callada = 0.0 if d.get("parada", false) else INF
 	var apt: Dictionary = m.sitio.apt
 	var sitios: Dictionary = SITIOS[apt.entrada.lado]
@@ -99,8 +97,6 @@ func montar(d: Dictionary, m: Node) -> void:
 
 
 func _exit_tree() -> void:
-	if not datos.hecho or apagado:
-		Luz.extra = 0.0
 	if empezada:
 		Temblor.desplazamiento = Vector2.ZERO
 
@@ -199,10 +195,9 @@ func decir(frase: Array) -> void:
 		quien.poner_modo("quieto")
 
 
-# Se van los neones y la claridad: solo quedan las alarmas, que siguen a su ritmo
+# Se van los neones: solo quedan las alarmas, que siguen a su ritmo
 func apagar() -> void:
 	apagado = true
-	create_tween().tween_method(func(v: float): Luz.extra = v, Luz.extra, 0.0, 0.25)
 	Sonido.tocar("chispa")
 	Sonido.tocar("apagon")
 	for n in get_tree().get_nodes_in_group("neon_torre"):

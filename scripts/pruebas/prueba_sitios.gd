@@ -3830,17 +3830,16 @@ func probar_fuga() -> void:
 	for lado in ["abajo", "arriba"]:
 		var sitio := await ir_a_departamento("laboratorio", lado)
 		sitio.limpio = false
-		# irse sin haber pisado producción: fuera no queda la claridad, y al volver siguen todos trabajando y sin escena
+		# irse sin haber pisado producción: al volver siguen todos trabajando y sin escena
 		var cual: int = aqui
 		await montar(0, 0, false)
 		await get_tree().create_timer(0.3).timeout
-		var fuera := Luz.extra
 		await montar(cual, 0, false)
 		await get_tree().create_timer(0.5).timeout
 		var p: Node = peligro_de("personal")
-		print("Fuga (%s) · irse y volver: claridad de fuera %.2f, personal %d, limpio %s (esperado: 0, 16 y false)" % [lado, fuera,
+		print("Fuga (%s) · irse y volver: personal %d, limpio %s (esperado: 16 y false)" % [lado,
 			p.todos.size(), sitio.limpio])
-		if fuera != 0.0 or p.todos.size() != 16 or sitio.limpio:
+		if p.todos.size() != 16 or sitio.limpio:
 			fallos.append("volver " + lado)
 		var gente: int = p.todos.size()
 		johnny.invencible = true
@@ -3849,7 +3848,7 @@ func probar_fuga() -> void:
 		johnny.position = ducha.position + Vector2(0, -dentro * 70.0)
 		johnny.get_node("Camara").reset_smoothing()
 		await get_tree().create_timer(1.0).timeout
-		print("Fuga (%s) · antes: limpio %s, cerrada %s, zombis %d, oscuridad %.2f (esperado: false, false, 0, 0.22)" % [lado,
+		print("Fuga (%s) · antes: limpio %s, cerrada %s, zombis %d, oscuridad %.2f (esperado: false, false, 0, 0.84: la de siempre)" % [lado,
 			sitio.limpio, cerrada, get_tree().get_nodes_in_group("zombis").size(), luz.nivel])
 		if sitio.limpio or cerrada:
 			fallos.append("antes " + lado)
