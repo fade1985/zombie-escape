@@ -1003,6 +1003,23 @@ func paneles_de_pared(cara: Node2D, sala: int) -> Array:
 	return lista
 
 
+# (19 dic, el dueño) Las dos rejillas de ventilación de la pared de control de calidad del laboratorio de la torre: una a cada lado
+# de su alarma, centrada entre ella y la pared de su lado, con su sombra suave
+func rejillas_laboratorio(cara: Node2D, sala: int) -> Array:
+	var lista := []
+	if tienda_de_sala(sala) != "calidad-laboratorio":
+		return lista
+	var s: Dictionary = sitio.apt.salas[sala]
+	var t: Texture2D = preload("res://assets/sprites/rejilla-laboratorio.png")
+	for alarma in alarmas_laboratorio(s):
+		for pared in [s.c0 * CASILLA, (s.c0 + s.ancho) * CASILLA]:
+			# en píxeles del dibujo, desde el borde izquierdo y el pie de la cara: lo alto de la rejilla, separado del tubo de neón de arriba
+			var en := Vector2(roundf(((alarma + pared) / 2.0 - cara.position.x) / 2.0 - t.get_width() / 2.0), -42.0)
+			lista.append({"dibujo": t, "x": en.x + 1, "y": en.y + 1, "color": Color(0, 0, 0, 0.3)})
+			lista.append({"dibujo": t, "x": en.x, "y": en.y})
+	return lista
+
+
 # "<uso>-<tienda>" de una sala de la tienda (o "" fuera de las tiendas)
 func tienda_de_sala(sala: int) -> String:
 	if not sitio.has("tienda") or not sitio.has("apt") or sala < 0 or sala >= sitio.apt.salas.size():
@@ -1044,6 +1061,7 @@ func poner_caras() -> void:
 					cara.adornos = restos_de_pared(cara.ancho)
 			if sitio.has("tienda") and sitio.has("apt"):
 				cara.adornos += paneles_de_pared(cara, sala)
+				cara.adornos += rejillas_laboratorio(cara, sala)
 			# (y en el cuarto de la limpieza de Recursos Humanos, donde se encierra la limpiadora de noche: planta.gd)
 			if sitio.get("apt", {}).get("tipo", "") == "portera" or sala == sitio.get("cuarto_limpieza", -1):
 				cara.adornos += colgados(cara)

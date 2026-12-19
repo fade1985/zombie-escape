@@ -495,6 +495,9 @@ MUEBLES = {
     "labrmesa": ("assets/sources/laboratorio-gpt/mesa-cortantes-gpt.webp", "assets/sprites/mueble-labrmesa.png", 35, 34, True, (), "negro"),
     "labrcortantes": ("assets/sources/laboratorio-gpt/cortantes-gpt.webp", "assets/sprites/mueble-labrcortantes.png", 10, 15, True),
     "labrcubo": ("assets/sources/laboratorio-gpt/cubo-rojo-gpt.webp", "assets/sprites/mueble-labrcubo.png", 15, 26, True),
+    # (19 dic, el dueño) la rejilla de ventilación de la pared de control de calidad (mapa.gd, rejillas_laboratorio);
+    # a este tamaño, una lama cada 4 píxeles justos
+    "rejilla_lab": ("assets/sources/laboratorio-gpt/rejilla-ventilacion-gpt.webp", "assets/sprites/rejilla-laboratorio.png", 56, 18, False),
     "labrbidon": ("assets/sources/laboratorio-gpt/bidon-gpt.webp", "assets/sprites/mueble-labrbidon.png", 17, 24, True),
     "labrcarro": ("assets/sources/laboratorio-gpt/carro-jaula-gpt.webp", "assets/sprites/mueble-labrcarro.png", 36, 40, True, (), "negro"),
     # y los de la cámara fría y almacén (19 dic, el dueño): la nevera doble de cristal, el congelador, la estantería de cajas
