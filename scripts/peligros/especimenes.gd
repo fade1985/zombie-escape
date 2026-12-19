@@ -2,12 +2,15 @@
 # La primera vez que entra Johnny:
 #   1. el científico ya está de espaldas, tecleando en el panel de mandos (cientifico_vivo.gd; no anda nunca), y Johnny
 #      se queda quieto (johnny.escena, como en la llegada a la torre);
-#   2. se gira hacia él y grita «¡¡¡NUNCA NOS DETENDRÉIS!!!» (en rojo, encima);
-#   3. vuelve a teclear y los tanques revientan uno detrás de otro (su dibujo pasa a tanque_roto); de cada uno sale un
-#      durmiente de la torre, aturdido (espabilando) hasta que han salido todos;
-#   4. entonces el científico se encoge temblando, Johnny ya se puede mover y los durmientes van primero a por el
-#      científico (grupo "primero", zombi.gd) y, cuando cae, a por Johnny.
+#   2. se gira hacia él y le pregunta quién es; vuelve a teclear: no sabe qué está pasando y no puede contenerlos (19 dic, el
+#      dueño, en vez de «¡¡¡NUNCA NOS DETENDRÉIS!!!»; FRASES, en rojo, encima);
+#   3. los tanques revientan todos a la vez (su dibujo pasa a tanque_roto); de cada uno sale un engendro, aturdido
+#      (espabilando) un momento;
+#   4. entonces el científico se encoge temblando y pide ayuda, Johnny ya se puede mover y los durmientes van primero a por
+#      el científico (grupo "primero", zombi.gd) y, cuando cae, a por Johnny.
 # Ya hecho ("hecho" en sus datos, que se quedan en la planta), no se repite: los tanques siguen rotos.
+# Las luces de alarma de la pared (19 dic, el dueño; neon_torre.gd) parpadean siempre; su sirena, fuerte hasta que empieza la pelea y
+# después, floja, como la del pasillo.
 # Los tanques y el panel son muebles de la sala (Catalogo.SALAS "tienda-especimenes"); de cada tanque pequeño sale un
 # engendro (zombi_engendro.tscn; 7 dic, lo pidió el dueño: solo engendros, la horda de la sala no se usa). Lo monta mapa.gd
 # (PELIGROS).
@@ -22,8 +25,15 @@ const PANEL_DETRAS := "panelmandos_detras"   # el mismo panel visto por detrás:
 const PANEL := "panelmandos"   # el mueble del panel de mandos, en medio de la sala (el de GPT)
 const PRIMERO := 1.0           # lo que pasa desde que entra Johnny hasta que el científico se gira
 const CAMARA := 0.8            # lo que tarda la cámara en ir hasta el científico y en volver
-const GRITO := 2.4             # lo que dura el grito
-const TECLEA := 1.2            # lo que teclea antes de que revienten los tanques
+const FRASES := ["¿¿¿TÚ QUIÉN ERES???", "¡¡¡NO SÉ QUÉ ESTÁ PASANDO!!!", "¡¡¡NO PUEDO CONTENERLOS!!!"]   # [traducir]
+const DURA := [2.2, 2.6, 2.0]  # lo que dura cada una...
+const PAUSA := [0.1, 1.0, 0.0] # ...y lo que pasa hasta la siguiente (o hasta que revientan los tanques)
+const TECLEA := 0.6            # lo que teclea, ya de vuelta en el panel, antes de la segunda
+const AYUDA := "¡¡¡AYÚDAME, POR FAVOR!!!"   # [traducir]
+const AYUDA_DURA := 2.8
+const AYUDA_SE_VE := 1.3       # lo que se queda la cámara con él mientras la pide
+# Las luces de alarma de la pared de arriba: a cuántas casillas del muro de la izquierda (donde había un armario de datos)
+const ALARMAS := {"abajo": [10.0, 19.5, 26.5, 36.0], "arriba": [11.219, 19.781, 26.219, 34.781]}
 const CADA := 0.0              # entre tanque y tanque (6 dic, el dueño: todos a la vez)
 const TUBO := preload("res://assets/sprites/tubo-especimenes.png")   # (un tramo de manguera, 9 px de ancho: se repite)
 const CRISTALES := preload("res://assets/sprites/cachos-cristal.png")   # (los cristales que saltan al reventar un tanque, 16 px cada uno)
@@ -273,6 +283,9 @@ func orden(t: Node2D) -> float:
 
 func _process(delta: float) -> void:
 	reloj += delta
+	if not datos.hecho:
+		for n in get_tree().get_nodes_in_group("neon_torre"):
+			n.fuerte = 1.5   # (la sirena, fuerte: se va a floja un momento después de que empiece la pelea)
 	if not cables.is_empty():
 		queue_redraw()
 
@@ -306,13 +319,16 @@ func escena(johnny: Node2D) -> void:
 		soltar(johnny)
 		return
 	cientifico.poner_modo("hablar")
-	cientifico.decir(Idioma.t("¡¡¡NUNCA NOS DETENDRÉIS!!!"), GRITO + 0.4)
-	await esperar(GRITO)
-	if not vivo():
-		soltar(johnny)
-		return
-	cientifico.poner_modo("teclear")
-	await esperar(TECLEA)
+	for i in FRASES.size():
+		if i == 1:
+			cientifico.poner_modo("teclear")
+			await esperar(TECLEA)
+		if vivo():
+			cientifico.decir(Idioma.t(FRASES[i]), DURA[i])
+		await esperar(DURA[i] + PAUSA[i])
+		if not vivo():
+			soltar(johnny)
+			return
 	for i in tanques.size():
 		var t: Node2D = tanques[i]
 		romper(t)
@@ -329,6 +345,8 @@ func escena(johnny: Node2D) -> void:
 	datos.hecho = true
 	if vivo():
 		cientifico.poner_modo("encogido")
+		cientifico.decir(Idioma.t(AYUDA), AYUDA_DURA)
+		await esperar(AYUDA_SE_VE)
 	soltar(johnny)
 
 

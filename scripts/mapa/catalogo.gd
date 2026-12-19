@@ -1199,16 +1199,17 @@ const SALAS := {
 	# uno, una columna de tres (con él) hacia abajo, alineados; el tanque ancho detrás del panel; dos columnas a cada lado del panel de mandos, que va en medio de la sala
 	# (peligros/especimenes.gd), y el panel de mandos del científico en medio de la sala (de frente, el
 	# científico delante, de espaldas)
+	# (19 dic, el dueño: cuatro armarios de datos menos en cada versión; en su sitio, las luces de alarma: peligros/especimenes.gd, ALARMAS)
 	"tienda-especimenes": {"colocados": {
 		"abajo": [["tubosala", -1.0, "izquierda"], ["tubosala", -1.0, "derecha"], ["tubosala", 5.0, "izquierda"], ["tubosala", 5.0, "derecha"], ["tubosala", 11.0, "izquierda"], ["tubosala", 11.0, "derecha"], ["tubosala", 17.0, "izquierda"], ["tubosala", 17.0, "derecha"], ["tubosala", 23.0, "izquierda"], ["tubosala", 23.0, "derecha"],
-			["armariodatos", 2.3], ["armariodatos", 10.0], ["armariodatos", 18.2], ["armariodatos", 19.5], ["armariodatos", 20.8], ["armariodatos", 25.2],
-			["armariodatos", 26.5], ["armariodatos", 27.8], ["armariodatos", 36.0], ["armariodatos", 43.7], ["tanque", 6.0, "libre", 5.5], ["tanque", 14.0, "libre", 5.5],
+			["armariodatos", 2.3], ["armariodatos", 18.2], ["armariodatos", 20.8], ["armariodatos", 25.2],
+			["armariodatos", 27.8], ["armariodatos", 43.7], ["tanque", 6.0, "libre", 5.5], ["tanque", 14.0, "libre", 5.5],
 			["tanque", 32.0, "libre", 5.5], ["tanque", 40.0, "libre", 5.5], ["panelmandos", 23.0, "libre", 14.5], ["tanque_ancho", 23.0, "libre", 8.0], ["tanque", 6.0, "libre", 12.0],
 			["tanque", 6.0, "libre", 18.5], ["tanque", 14.0, "libre", 12.0], ["tanque", 14.0, "libre", 18.5], ["tanque", 32.0, "libre", 12.0], ["tanque", 32.0, "libre", 18.5],
 			["tanque", 40.0, "libre", 12.0], ["tanque", 40.0, "libre", 18.5], ["anclaje", 4.0], ["anclaje", 6.0], ["anclaje", 8.0],
 			["anclaje", 12.0], ["anclaje", 14.0], ["anclaje", 16.0], ["anclaje", 30.0], ["anclaje", 32.0],
 			["anclaje", 34.0], ["anclaje", 38.0], ["anclaje", 40.0], ["anclaje", 42.0], ["anclaje", 23.0]],
-		"arriba": [["tubosala", -1.0, "izquierda"], ["tubosala", -1.0, "derecha"], ["tubosala", 5.0, "izquierda"], ["tubosala", 5.0, "derecha"], ["tubosala", 11.0, "izquierda"], ["tubosala", 11.0, "derecha"], ["tubosala", 17.0, "izquierda"], ["tubosala", 17.0, "derecha"], ["tubosala", 23.0, "izquierda"], ["tubosala", 23.0, "derecha"], ["armariodatos", 2.344], ["armariodatos", 3.719], ["armariodatos", 9.844], ["armariodatos", 11.219], ["armariodatos", 12.594], ["armariodatos", 18.406], ["armariodatos", 19.781], ["armariodatos", 21.156], ["armariodatos", 24.844], ["armariodatos", 26.219], ["armariodatos", 27.594], ["armariodatos", 33.406], ["armariodatos", 34.781], ["armariodatos", 36.156], ["armariodatos", 42.281], ["armariodatos", 43.656],
+		"arriba": [["tubosala", -1.0, "izquierda"], ["tubosala", -1.0, "derecha"], ["tubosala", 5.0, "izquierda"], ["tubosala", 5.0, "derecha"], ["tubosala", 11.0, "izquierda"], ["tubosala", 11.0, "derecha"], ["tubosala", 17.0, "izquierda"], ["tubosala", 17.0, "derecha"], ["tubosala", 23.0, "izquierda"], ["tubosala", 23.0, "derecha"], ["armariodatos", 2.344], ["armariodatos", 3.719], ["armariodatos", 9.844], ["armariodatos", 12.594], ["armariodatos", 18.406], ["armariodatos", 21.156], ["armariodatos", 24.844], ["armariodatos", 27.594], ["armariodatos", 33.406], ["armariodatos", 36.156], ["armariodatos", 42.281], ["armariodatos", 43.656],
 			
 			["tanque", 6.0, "libre", 9.5], ["tanque", 14.0, "libre", 9.5], ["tanque", 32.0, "libre", 9.5], ["tanque", 40.0, "libre", 9.5],
 			["panelmandos_detras", 23.0, "libre", 12.5], ["tanque_ancho", 23.0, "libre", 19.5], ["tanque", 6.0, "libre", 16.0], ["tanque", 6.0, "libre", 22.5], ["tanque", 14.0, "libre", 16.0],

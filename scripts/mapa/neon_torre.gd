@@ -30,6 +30,7 @@ var huecos_arriba: Array = []   # y donde no va el de arriba (la ducha de aire d
 var luces: Array = []   # [{x0, x1, luz}]
 var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los lados del ascensor y encima de los lectores)
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
+var capas_alarma := {}   # en una sala, la capa de luz de su pared y sus cosas (Luz.capa_sala; lo pone mapa.gd): {x de la alarma: capa}
 var tiempo := 0.0
 var corte := false       # sin luz: los tubos, apagados (la fuga del laboratorio, personal_laboratorio.gd)
 var suena := false      # si además suena la sirena, floja (en el pasillo; la del laboratorio, personal_laboratorio.gd)
@@ -66,7 +67,7 @@ func _ready() -> void:
 		luces.append({"x0": x0, "x1": x0 + largo, "luz": luz})
 	# la luz roja de cada alarma: una para el suelo (capa 2) y otra para la pared y lo que haya delante (capa 1), sin sombras
 	for x in alarmas:
-		for capa in [[2, Vector2(x, 36)], [1, Vector2(x, ALARMA_Y + 20)]]:
+		for capa in [[2, Vector2(x, 36)], [1 | int(capas_alarma.get(x, 0)), Vector2(x, ALARMA_Y + 20)]]:
 			var roja := PointLight2D.new()
 			roja.texture = LUZ_SUAVE
 			roja.texture_scale = 130.0 / 128.0

@@ -219,6 +219,7 @@ const MEZCLA_TIENDA := {
 	# y su cocina (el aceite y la quemadura del suelo, y los azulejos caídos y el hollín de la pared, los que menos)
 	"cocina-restaurante": {"suelos": [["cocina-restaurante-d1", 4], ["cocina-restaurante-d2", 1], ["cocina-restaurante-d3", 1]],
 		"paredes": [["cocina-restaurante-d1", 3], ["cocina-restaurante-d2", 1], ["cocina-restaurante-d3", 1]]}}
+const TROZO_LUZ := 12      # el lado de los trozos en que se parte el suelo de la Sala de especímenes, en casillas (partir)
 const TROZO_SUELO := 128   # el lado de los trozos de suelo mezclados (el de sus dibujos), en píxeles
 # El pasillo de cada edificio (planta.gd lo apunta en "estilo"): su suelo y pared, su tapa y si lleva alfombra (el de
 # los Apartamentos ya no: desde el 8 nov es un portal de baldosa, tools/portal_gpt.py)
@@ -682,34 +683,41 @@ func dibujar_tapas(lienzo: Node2D) -> void:
 # siete estancias y sus alarmas (19 dic: unas salas se quedaban sin su luz), así que el suelo y los muros van en un trozo por estancia, cada
 # uno con las suyas: todos pintan lo mismo, pero recortado a su estancia y sus muros (los cortes, pegados a un muro para que no se noten)
 func partir(nodo: Node2D, dibujar: Callable) -> void:
-	if sitio.get("tienda", "") != "laboratorio":
-		return
-	var trozo := nodo
-	for s in sitio.apt.salas:
-		if trozo == null:
+	var trozos: Array[Rect2] = []   # (en casillas)
+	match sitio.get("tienda", ""):
+		"laboratorio":
+			for s in sitio.apt.salas:
+				# de donde acaba la estancia de su izquierda (o la de arriba) a donde acaba ella; las de los bordes, hasta el borde
+				var desde := Vector2.ZERO
+				var hasta := Vector2(cols, filas)
+				for otra in sitio.apt.salas:
+					if otra.f0 == s.f0:
+						if otra.c0 < s.c0:
+							desde.x = maxf(desde.x, otra.c0 + otra.ancho)
+						elif otra.c0 > s.c0:
+							hasta.x = s.c0 + s.ancho
+					elif otra.f0 < s.f0:
+						desde.y = otra.f0 + otra.fondo
+					else:
+						hasta.y = s.f0 + s.fondo
+				trozos.append(Rect2(desde, hasta - desde))
+		"especimenes":
+			# (19 dic: con las luces de alarma, los neones y los doce tanques, tampoco cabían) una sola sala: en cuadros de TROZO_LUZ casillas
+			for f in range(0, filas, TROZO_LUZ):
+				for c in range(0, cols, TROZO_LUZ):
+					trozos.append(Rect2(c, f, mini(TROZO_LUZ, cols - c), mini(TROZO_LUZ, filas - f)))
+	for i in trozos.size():
+		var trozo := nodo
+		if i > 0:
 			trozo = Node2D.new()
-			trozo.name = "%s%d" % [nodo.name, s.id]   # no-tr (nombre de nodo)
+			trozo.name = "%s%d" % [nodo.name, i]   # no-tr (nombre de nodo)
 			trozo.texture_repeat = nodo.texture_repeat
 			trozo.light_mask = nodo.light_mask
 			trozo.z_index = nodo.z_index
 			trozo.draw.connect(dibujar.bind(trozo))
 			add_child(trozo)
-		# de donde acaba la estancia de su izquierda (o la de arriba) a donde acaba ella; las de los bordes, hasta el borde
-		var desde := Vector2.ZERO
-		var hasta := Vector2(cols, filas)
-		for otra in sitio.apt.salas:
-			if otra.f0 == s.f0:
-				if otra.c0 < s.c0:
-					desde.x = maxf(desde.x, otra.c0 + otra.ancho)
-				elif otra.c0 > s.c0:
-					hasta.x = s.c0 + s.ancho
-			elif otra.f0 < s.f0:
-				desde.y = otra.f0 + otra.fondo
-			else:
-				hasta.y = s.f0 + s.fondo
-		RenderingServer.canvas_item_set_custom_rect(trozo.get_canvas_item(), true, Rect2(desde * CASILLA, (hasta - desde) * CASILLA))
+		RenderingServer.canvas_item_set_custom_rect(trozo.get_canvas_item(), true, Rect2(trozos[i].position * CASILLA, trozos[i].size * CASILLA))
 		RenderingServer.canvas_item_set_clip(trozo.get_canvas_item(), true)
-		trozo = null
 
 
 # La habitación de una casilla (-1 si es muro o está fuera del mapa, -2 si es un hueco de puerta)
@@ -1041,6 +1049,8 @@ func poner_caras() -> void:
 			var fin := c + 1
 			while fin < cols and es_muro(fin, f) and not es_muro(fin, f + 1) and sala_de(fin, f + 1) == sala 					and (not cajas or cara_de_caja(fin, f)):
 				fin += 1
+			if sitio.get("tienda", "") == "especimenes":   # (a trozos, como su suelo, para que le quepan todas las luces: partir)
+				fin = mini(fin, c + TROZO_LUZ)
 			var cara := CARA.new()
 			cara.position = Vector2(c * CASILLA, (f + 1) * CASILLA)
 			cara.ancho = (fin - c) * CASILLA
@@ -1519,7 +1529,8 @@ func poner_apliques() -> void:
 const NEON_TORRE := preload("res://scripts/mapa/neon_torre.gd")
 func poner_neon_torre() -> void:
 	var neon := NEON_TORRE.new()
-	neon.suena = sitio.tipo == "pasillo"   # (19 dic, el dueño: la alarma del pasillo, también con su sirena)
+	# (19 dic, el dueño: la alarma del pasillo, también con su sirena; y la de la Sala de especímenes)
+	neon.suena = sitio.tipo == "pasillo" or sitio.get("tienda", "") == "especimenes"
 	neon.position = Vector2(0, MURO + 1)
 	neon.desde = MURO
 	neon.hasta = sitio.ancho - MURO
@@ -1554,11 +1565,24 @@ func poner_neon_torre() -> void:
 						if p.indice == sitio.salidas.find(s):
 							p.cartel_centro = roundf((desde + s.en - 30.0) / 4.0) * 2.0 - s.en
 							p.queue_redraw()
+	if sitio.get("tienda", "") == "especimenes":
+		for x in PELIGROS.especimenes.ALARMAS[sitio.apt.entrada.lado]:
+			neon.alarmas.append(roundf((MURO + x * CASILLA) / 2.0) * 2.0)
 	if sitio.get("tienda", "") == "laboratorio":   # (las del laboratorio, en marcha siempre, como las del pasillo)
 		for s in sitio.apt.salas:
 			if s.f0 <= Tienda.BORDE:
 				neon.alarmas.append_array(alarmas_laboratorio(s))
+	capas_de_alarmas(neon)
 	cosas.add_child(neon)
+
+
+# La pared de una sala va en la capa de luz de esa sala (separar_salas): para que la luz roja de sus alarmas la tiña, como la del
+# pasillo, tiene que alumbrar esa capa
+func capas_de_alarmas(neon: Node2D) -> void:
+	for x in neon.alarmas:
+		var sala := zona_en(to_global(neon.position + Vector2(x, 20)))
+		if sala >= 0:
+			neon.capas_alarma[x] = Luz.capa_sala(sala)
 
 
 # Dónde van las luces de alarma de una estancia del laboratorio (personal_laboratorio.gd, ALARMAS), en unidades
@@ -1589,6 +1613,7 @@ func poner_neon_tabiques() -> void:
 					neon.huecos_arriba.append([en - medio, en + medio])
 				else:
 					neon.huecos.append([en - 38.0, en + 38.0])
+		capas_de_alarmas(neon)
 		cosas.add_child(neon)
 
 

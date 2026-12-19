@@ -3802,6 +3802,7 @@ func probar_ducha() -> void:
 func probar_especimenes() -> void:
 	var args := OS.get_cmdline_user_args()
 	var sitio := await ir_a_departamento("especimenes", "arriba" if "--arriba" in args else "abajo")
+	sitio.limpio = false   # (ir_a_departamento la deja limpia y con la puerta abierta: en el juego se cierra al entrar)
 	var e: Node = peligro_de("especimenes")
 	if sitio.is_empty() or e == null or e.cientifico == null:
 		print("Especímenes: no se ha montado (sitio %s, escena %s)" % [not sitio.is_empty(), e != null])
@@ -3812,16 +3813,26 @@ func probar_especimenes() -> void:
 	print("Especímenes: %d tanques, durmientes %s, científico %s (esperado: 12, tipos de la torre, teclear)" % [e.tanques.size(),
 		e.datos.tipos, c.modo])
 	Captura.foto("captura-especimenes-1-teclea.png")
-	await get_tree().create_timer(e.PRIMERO + e.GRITO * 0.4 - 0.3).timeout
-	print("Especímenes: Johnny quieto %s, el científico %s (esperado: true y hablar)" % [johnny.escena, c.modo])
-	Captura.foto("captura-especimenes-2-grito.png")
-	await get_tree().create_timer(e.GRITO * 0.6 + e.TECLEA + 0.3).timeout
-	print("Especímenes: rotos %d, durmientes fuera %d, Johnny quieto %s (esperado: 12, 12 y false: todos a la vez)" % [
+	var neon: Node = get_tree().get_first_node_in_group("neon_torre")
+	print("Especímenes: alarmas %d, en marcha %s, con sirena %s y fuerte %s (esperado: 4 y todo true)" % [neon.alarmas.size(), neon.alarma,
+		neon.suena, neon.fuerte > 0.0])
+	# cada frase, con su foto: se espera a que la diga
+	for i in e.FRASES.size():
+		var frase: String = Idioma.t(e.FRASES[i]).to_upper()
+		await call("hasta_que", func(): return is_instance_valid(c.dicho) and c.dicho.text == frase, 8.0)
+		await get_tree().create_timer(0.7).timeout
+		print("Especímenes: dice %s, %s, Johnny quieto %s (esperado: %s, %s y true)" % [c.dicho.text if is_instance_valid(c.dicho) else "nada", c.modo,
+			johnny.escena, frase, "hablar" if i == 0 else "teclear"])
+		Captura.foto("captura-especimenes-2-frase-%d.png" % (i + 1))
+	await call("hasta_que", func(): return e.datos.hecho, 8.0)
+	await get_tree().create_timer(0.1).timeout
+	print("Especímenes: rotos %d, durmientes fuera %d, Johnny quieto %s (esperado: 12, 13 y true: todos a la vez)" % [
 		e.tanques.filter(func(t): return t.datos.tipo == "tanque_roto").size(),
 		get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size(), johnny.escena])
 	Captura.foto("captura-especimenes-3-tanques.png")
-	await get_tree().create_timer(0.8).timeout
-	print("Especímenes: rotos %d, durmientes %d, Johnny quieto %s, el científico %s (esperado: 12, 12, false y encogido)" % [
+	await get_tree().create_timer(0.6).timeout
+	print("Especímenes: pide ayuda: %s" % (c.dicho.text if is_instance_valid(c.dicho) else "nada"))
+	print("Especímenes: rotos %d, durmientes %d, Johnny quieto %s, el científico %s (esperado: 12, 13, true y encogido)" % [
 		e.tanques.filter(func(t): return t.datos.tipo == "tanque_roto").size(),
 		get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size(), johnny.escena, c.modo])
 	Captura.foto("captura-especimenes-4-encogido.png")
@@ -3837,6 +3848,8 @@ func probar_especimenes() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var a_por: Array = get_tree().get_nodes_in_group("zombis").map(func(z): return z.objetivo() == johnny)
 	print("Especímenes: después, a por Johnny %d de %d (esperado: todos)" % [a_por.count(true), a_por.size()])
+	print("Especímenes: la puerta cerrada %s; la alarma sigue %s, ya floja %s (esperado: todo true)" % [cerrada, neon.alarma and neon.suena,
+		neon.fuerte <= 0.0])
 	Captura.foto("captura-especimenes-6-a-por-johnny.png")
 	get_tree().quit()
 

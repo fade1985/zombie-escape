@@ -4934,8 +4934,20 @@ msgid "Usar"
 msgstr "Usar"
 
 #: scripts/peligros/especimenes.gd
-msgid "¡¡¡NUNCA NOS DETENDRÉIS!!!"
-msgstr "VOCÊS NUNCA VÃO NOS DETER!!!"
+msgid "¿¿¿TÚ QUIÉN ERES???"
+msgstr "QUEM É VOCÊ???"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡NO SÉ QUÉ ESTÁ PASANDO!!!"
+msgstr "NÃO SEI O QUE ESTÁ ACONTECENDO!!!"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡NO PUEDO CONTENERLOS!!!"
+msgstr "NÃO CONSIGO CONTÊ-LOS!!!"
+
+#: scripts/peligros/especimenes.gd
+msgid "¡¡¡AYÚDAME, POR FAVOR!!!"
+msgstr "ME AJUDE, POR FAVOR!!!"
 
 #: scripts/peligros/frio.gd
 msgid "¡Brrr! Qué frío hace en la cámara"
