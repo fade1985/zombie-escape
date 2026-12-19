@@ -474,7 +474,7 @@ MUEBLES = {
     # sus dos dispensadores de jabón, el armario de ropa limpia con los monos colgados y el banco de cambio con barandilla (con
     # "negro": los huecos de entre la barandilla y el asiento, que el fondo no alcanza desde el borde)
     "labvlavamanos": ("assets/sources/laboratorio-gpt/lavamanos-gpt.webp", "assets/sprites/mueble-labvlavamanos.png", 40, 60, True),
-    "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 37, 60, True),
+    "labvarmario": ("assets/sources/laboratorio-gpt/armario-batas-blancas-gpt.webp", "assets/sprites/mueble-labvarmario.png", 37, 60, True),
     "labvbanco": ("assets/sources/laboratorio-gpt/banco-cambio-gpt.webp", "assets/sprites/mueble-labvbanco.png", 64, 30, True, (), "negro"),
     # (16 dic, el dueño) los del lavado y esterilización, de sus fotos (referencias/lavado-*): en la pared de arriba, el autoclave, la
     # lavadora de material y el fregadero doble; sueltos, el carro (con "negro": los huecos de entre las baldas) y la estantería de
