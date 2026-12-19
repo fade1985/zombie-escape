@@ -3495,6 +3495,22 @@ func probar_torre() -> void:
 			p.sitios[0].salidas.filter(func(s): return s.get("cerrada_sala", false)).size()])
 		nombres.append(Planta.nombre_de(p))
 	print("Torre: plantas %s (esperado: Planta 40, Planta 30, Planta 20, Planta 10 y Sótano)" % ", ".join(nombres))
+	# (19 dic, el dueño) la alarma, con su luz roja y su sirena, en los pasillos de todas las plantas (el sótano no tiene
+	# pasillo: es la sala del jefe final)
+	for num in range(1, Planta.PLANTAS):
+		Planta.semilla = 4100 + num
+		nueva_planta(num)
+		Planta.semilla = 0
+		Sonido.ultimo.erase("alarma_lejos")
+		await montar(0, 0, false)
+		await get_tree().create_timer(0.4).timeout
+		var neon: Node = get_tree().get_first_node_in_group("neon_torre")
+		var bien: bool = neon != null and neon.alarma and not neon.alarmas.is_empty() and Sonido.ultimo.has("alarma_lejos")
+		print("Torre, %s: alarma en marcha %s, luces rojas %d, oscuridad %.2f (esperado: true, alguna y 0.80)" % [Planta.nombre_de(planta), bien,
+			neon.alarmas.size() if neon else 0, luz.nivel])
+		if not bien:
+			Captura.fallar("sin alarma en el pasillo de %s" % Planta.nombre_de(planta))
+			return
 	Planta.semilla = 4101
 	nueva_planta(1)
 	Planta.semilla = 0
