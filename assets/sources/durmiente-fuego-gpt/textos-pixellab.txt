@@ -1,5 +1,9 @@
 TEXTOS PARA PIXELLAB: EL DURMIENTE DE FUEGO DE TORRE VELARIA (160 px, 19 dic)
-PREPARADOS, AÚN SIN LANZAR (falta el visto bueno del dueño).
+LANZADO (19 dic): el personaje y las cuatro animaciones de frente, 20 generaciones. Faltan las otras cuatro direcciones.
+Personaje: «Durmiente de fuego Velaria 160», id 6554fb32-b451-4f7b-a222-7c4ce8c9e105.
+Grupos: quieto b2cb029f-1bbc-444f-9a17-f340bf831ebd · andar e883c9ea-c481-4f16-b32a-5eb0cdf0547e (stride 1,15, arm_swing 0,6) ·
+lanzar fuego a1c0610a-dd64-408e-8dec-99551dfd409f (en los dos últimos, el filtro de la máscara se enciende: ahí sale la llamarada) ·
+caer d2b01b6d-756b-4bd8-94a8-562fb7b1e7fe (12 fotogramas). Bajadas tal cual en pixellab/ y limpias en animaciones/.
 Es el personal del laboratorio ya mutado. Referencias: referencia-160-<vista>.png (cómo salen, en tools/durmiente_fuego.py).
 Tamaño en el juego (lo eligió el dueño): el del trabajador, 46 de cuerpo y 55 con las llamas (tamano.json).
 La llamarada no va en el dibujo: la pinta el juego, y sale de la máscara de gas. Las del oeste, en espejo.

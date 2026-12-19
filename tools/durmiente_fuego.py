@@ -7,7 +7,10 @@ ancha (GPT lo dio más estrecho), para que al mutar el cuerpo siga siendo el mis
 Uso: py tools/durmiente_fuego.py
      py tools/superviviente_referencia.py assets/sources/durmiente-fuego-gpt/ 160
      py tools/durmiente_fuego.py borde   (a las referencias de 160: el contorno de 1 píxel, sin las chispas sueltas)
+     py tools/durmiente_fuego.py animaciones   (lo bajado de PixelLab, pixellab/, limpio en animaciones/)
 """
+import os
+import shutil
 import sys
 from collections import deque
 from PIL import Image, ImageDraw
@@ -85,5 +88,64 @@ def borde():
         print(vista, lienzo.getbbox())
 
 
+def limpio(im):
+    """Un fotograma de PixelLab: fuera lo suelto (chispas que, reducidas, son motas negras) y las puntas grises de las llamas"""
+    im = im.convert("RGBA")
+    W, H = im.size
+    px = im.load()
+
+    def hay(x, y):
+        return 0 <= x < W and 0 <= y < H and px[x, y][3] > 0
+
+    # lo gris u oscuro que queda al aire por encima de los hombros (el traje y la máscara no: les rodea el fuego)
+    caja = im.getbbox()
+    if caja[3] - caja[1] > caja[2] - caja[0]:   # (tumbado, no)
+        for _ in range(8):
+            fuera = [(x, y) for y in range(caja[1], caja[1] + 62) for x in range(caja[0], caja[2]) if hay(x, y)
+                     and max(px[x, y][:3]) < 150 and max(px[x, y][:3]) - min(px[x, y][:3]) < 48
+                     and (y < caja[1] + 26 or not W // 2 - 20 < x < W // 2 + 20)
+                     and sum(hay(x + i, y + j) for i, j in VECINOS) < 4]
+            for q in fuera:
+                px[q] = (0, 0, 0, 0)
+    # solo el trozo más grande
+    visto, mayor = set(), []
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in visto or not hay(x, y):
+                continue
+            trozo, cola = [], deque([(x, y)])
+            visto.add((x, y))
+            while cola:
+                a, b = cola.popleft()
+                trozo.append((a, b))
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        q = (a + i, b + j)
+                        if q not in visto and hay(*q):
+                            visto.add(q)
+                            cola.append(q)
+            mayor = max(mayor, trozo, key=len)
+    queda = set(mayor)
+    for y in range(H):
+        for x in range(W):
+            if (x, y) not in queda:
+                px[x, y] = (0, 0, 0, 0)
+    return im
+
+
+def animaciones():
+    de, a = CARPETA + "pixellab", CARPETA + "animaciones"
+    shutil.rmtree(a, ignore_errors=True)
+    os.makedirs(a + "/rotaciones")
+    for vista in ("south", "south-east", "east", "north-east", "north"):
+        shutil.copy(CARPETA + f"referencia-160-{vista}.png", f"{a}/rotaciones/{vista}.png")
+    for anim in sorted(os.listdir(de)):
+        for d in sorted(os.listdir(f"{de}/{anim}")):
+            os.makedirs(f"{a}/{anim}/{d}")
+            for n in sorted(os.listdir(f"{de}/{anim}/{d}")):
+                limpio(Image.open(f"{de}/{anim}/{d}/{n}")).save(f"{a}/{anim}/{d}/{n}")
+            print(anim, d)
+
+
 if __name__ == "__main__":
-    borde() if "borde" in sys.argv[1:] else main()
+    {"borde": borde, "animaciones": animaciones}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
