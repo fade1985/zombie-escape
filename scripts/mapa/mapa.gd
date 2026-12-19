@@ -1297,15 +1297,20 @@ func marca_encima(mueble: Node2D, dibujo: String, condicion: Callable) -> Node2D
 	return marca
 
 
+# (19 dic, el dueño) si esa puerta de dentro es la ducha de aire: la del vestuario del laboratorio de la torre a la sala de producción
+func es_ducha(d: Dictionary) -> bool:
+	if sitio.get("tienda", "") != "laboratorio":
+		return false
+	var usos: Array = [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso]
+	return "esclusa" in usos and "tienda" in usos
+
+
 func poner_hojas() -> void:
 	var probadores := 0   # (cada probador, una de las tres cortinas, por orden: siempre la misma en el mismo sitio)
 	for d in sitio.apt.puertas:
 		if d.get("cerrada", false):
 			continue
-		# (19 dic, el dueño) la del vestuario del laboratorio de la torre a la sala de producción, la ducha de aire
-		var ducha: bool = sitio.get("tienda", "") == "laboratorio" and [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso].has("esclusa") \
-			and [sitio.apt.salas[d.a].uso, sitio.apt.salas[d.b].uso].has("tienda")
-		var hoja: PUERTA_BANO = DUCHA_AIRE.new() if ducha else PUERTA_BANO.new()
+		var hoja: PUERTA_BANO = DUCHA_AIRE.new() if es_ducha(d) else PUERTA_BANO.new()
 		hoja.libre = true
 		if sitio.tipo in ZONAS_SEGURAS:
 			hoja.madera = PUERTA_BANO.MADERA_LIMPIA
@@ -1512,7 +1517,12 @@ func poner_neon_tabiques() -> void:
 		for p in s.puertas:
 			if p.ancho > 1 and p.f == s.f0 - 1:   # (las puertas de ese tabique)
 				var en: float = (p.c + p.ancho / 2.0) * CASILLA
-				neon.huecos.append([en - 38.0, en + 38.0])
+				if es_ducha(p):   # (la ducha de aire: su marco llega hasta arriba, así que tampoco pasa por delante el tubo de arriba)
+					var medio: float = DUCHA_AIRE.MEDIO_MARCO + 2.0
+					neon.huecos.append([en - medio, en + medio])
+					neon.huecos_arriba.append([en - medio, en + medio])
+				else:
+					neon.huecos.append([en - 38.0, en + 38.0])
 		cosas.add_child(neon)
 
 

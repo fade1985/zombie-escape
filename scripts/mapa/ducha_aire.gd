@@ -15,6 +15,7 @@ const HOJA_B := preload("res://assets/sprites/ducha-aire-hoja-b.png")
 const CHORROS := preload("res://assets/sprites/ducha-aire-chorros.png")   # 8 cuadros, uno al lado del otro
 const CUADROS := 8
 const PASO_CUADRO := 0.05    # lo que dura cada cuadro de los chorros
+const MEDIO_MARCO := 44.0    # la mitad de lo que mide el marco de ancho, en unidades (los neones de la pared se cortan ahí: mapa.gd)
 const PIE := 8.0             # lo que sale del pie de la pared hacia la sala de abajo (así no pasa por encima del tabique)
 const HUECO_HOJAS := Vector2(14, 14)   # dónde empiezan las hojas en el dibujo, en unidades
 const LAMPARA := Vector2(44, 7)        # el centro de la luz del dintel, en unidades

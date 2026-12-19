@@ -26,6 +26,7 @@ const ALARMA_COLOR := Color(1.0, 0.12, 0.08)  # la luz roja que echa
 var desde := 64.0       # de dónde a dónde va (lo pone mapa.gd), en unidades desde el pie del muro
 var hasta := 1728.0
 var huecos: Array = []  # [[x0, x1]] donde no va el tubo de abajo (las puertas y el ascensor)
+var huecos_arriba: Array = []   # y donde no va el de arriba (la ducha de aire del laboratorio, cuyo marco llega hasta él)
 var luces: Array = []   # [{x0, x1, luz}]
 var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los lados del ascensor y encima de los lectores)
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
@@ -88,24 +89,30 @@ func alarma_encendida() -> bool:
 func _draw() -> void:
 	for t in luces:
 		var b: float = clampf(t.luz.brillo(tiempo), 0.0, 1.0)
-		tubo(t.x0, t.x1, ARRIBA, b)
+		for r in sin_huecos(t.x0, t.x1, huecos_arriba):
+			tubo(r[0], r[1], ARRIBA, b)
 		# el de abajo, sin pasar por delante de las puertas ni del ascensor
-		var tramos: Array = [[t.x0, t.x1]]
-		for h in huecos:
-			var quedan: Array = []
-			for r in tramos:
-				if h[1] <= r[0] or h[0] >= r[1]:
-					quedan.append(r)
-					continue
-				if h[0] > r[0]:
-					quedan.append([r[0], h[0]])
-				if h[1] < r[1]:
-					quedan.append([h[1], r[1]])
-			tramos = quedan
-		for r in tramos:
+		for r in sin_huecos(t.x0, t.x1, huecos):
 			tubo(r[0], r[1], ABAJO, b)
 	for x in alarmas:
 		draw_texture_rect(ALARMA_ON if alarma_encendida() else ALARMA_OFF, Rect2(x - 12.0, ALARMA_Y - 12.0, 24, 24), false)
+
+
+# Lo que queda de x0 a x1 al quitarle esos huecos: los trozos [[x0, x1]]
+func sin_huecos(x0: float, x1: float, quitar: Array) -> Array:
+	var tramos: Array = [[x0, x1]]
+	for h in quitar:
+		var quedan: Array = []
+		for r in tramos:
+			if h[1] <= r[0] or h[0] >= r[1]:
+				quedan.append(r)
+				continue
+			if h[0] > r[0]:
+				quedan.append([r[0], h[0]])
+			if h[1] < r[1]:
+				quedan.append([h[1], r[1]])
+		tramos = quedan
+	return tramos
 
 
 # Un trozo de tubo de x0 a x1 (redondeado a píxeles del dibujo, 2 unidades), a la altura y: el tubo de un píxel y su resplandor
