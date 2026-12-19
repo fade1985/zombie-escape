@@ -1,4 +1,4 @@
-"""La hoja de la presidenta de Velaria (el laboratorio de la planta 40 de la torre, laboratorio.gd): dos filas de 9
+"""La hoja de la presidenta de Velaria (el laboratorio de la planta 10 de la torre, laboratorio.gd): dos filas de 9
 fotogramas, cada uno en su celda, todas del mismo tamaño y con los pies alineados abajo y en medio.
   fila 0: tableta (de frente; el 0 es la vista quieta)
   fila 1: huir (corriendo hacia la derecha; el juego la voltea para que corra hacia la izquierda)

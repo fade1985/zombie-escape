@@ -667,7 +667,11 @@ func textos_tarjeta(id: String, s: Dictionary) -> Array:
 			var t: float = p.mejor_tiempo
 			progreso = Idioma.t("Récord: %d:%02d") % [int(t) / 60, int(t) % 60] if t > 0.0 else Idioma.t("Completado ×%d") % p.victorias
 		elif veces > 0 or por_ciento > 0:
-			progreso = Idioma.t("Has llegado a la planta %d de %d") % [p.mejor_planta, Planta.PLANTAS] + con_por_ciento
+			# (la torre se baja, del piso 14 al 10: ahí se dice el número de su planta, no cuántas de las cinco)
+			if id == "torre":
+				progreso = Idioma.t("Has bajado hasta la planta %d") % Planta.numero_torre(maxi(p.mejor_planta, 1)) + con_por_ciento
+			else:
+				progreso = Idioma.t("Has llegado a la planta %d de %d") % [p.mejor_planta, Planta.PLANTAS] + con_por_ciento
 		textos.append([progreso, "", false, p.completado])
 	else:
 		# cerrado: lo que pide para abrirse (Edificios.requisitos), un renglón cada uno; los cumplidos, en verde

@@ -152,7 +152,7 @@ const LISTA := {
 		"frase": "Lo que queda del doctor con su propia dosis: la boca del Glotón, los brazos del Gymbro y el fuego del bombero. Sal de sus franjas y de su onda.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/jefe-criatura.tres",
 		"recorte": Rect2i(22, 47, 116, 115), "retrato": "quieto_s", "escala": 2, "jefe": true},
-	# el jefe final de Torre Velaria (el laboratorio de la planta 40)
+	# el jefe final de Torre Velaria (el laboratorio de la planta 10)
 	"sujeto_1": {"nombre": "El Sujeto 1",
 		"frase": "Una copia de Johnny hecha con su sangre: rueda para librarse de las balas, barre con la fregona y tira cubos de agua. A media vida se parte en dos.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/jefe-sujeto-1.tres",

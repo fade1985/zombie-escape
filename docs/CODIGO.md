@@ -162,7 +162,7 @@ en una línea.
   Los de Torre Velaria: `zombi_oficinista.gd` (guarda las distancias y tira tazas y grapadoras, `bala_zombi.gd`) y
   `zombi_escolta.gd` (el chaleco para media bala de frente, con `Zombi.de_bala`, que pone `bala.gd`; el táser deja a Johnny
   tieso con el `"calambre"` de `estados.gd`, desde `dar_zarpazo`, que cualquier tipo puede cambiar). Salen en los
-  salas de la torre (`planta.gd`, `horda`: `OFICINISTAS`; los escoltas, desde la planta 30; los `ESCOLTAS_SEGURIDAD` fijos de
+  salas de la torre (`planta.gd`, `horda`: `OFICINISTAS`; los escoltas, desde la planta 12 hacia abajo; los `ESCOLTAS_SEGURIDAD` fijos de
   una sala `"seguridad"`, dormidos desde el 9 dic hasta que se rehaga Seguridad corporativa). Pruebas: `--captura --edificio
   torre --oficinista` y `--escolta` (en la Sala de especímenes ya hecha, `ir_a_peleas`).
   `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; de momento, solo en F9): a tiro, coge aire
@@ -258,7 +258,7 @@ en una línea.
 - **La llegada a Torre Velaria** (6 dic): `llegada_torre.gd` (la monta `partida.llegada_torre` la primera vez, mientras
   `llegada_pendiente()`: hasta superarla, "llegada_torre" en el guardado; la cinemática en la azotea, solo una vez,
   "llegada_azotea"). La cinemática en la azotea del centro (el helicóptero se posa, la escolta, la media luna; Esc la
-  salta) y el evento del pasillo de la Planta 40 (alarma, `neon_torre.alarma`; tres tandas de vecinos por la izquierda; al
+  salta) y el evento del pasillo de la Planta 14 (alarma, `neon_torre.alarma`; tres tandas de vecinos por la izquierda; al
   caer la primera élite, la llave de las esposas, la MP5, solo con su cargador, y el bate; los vecinos de la horda no sueltan
   munición, meta "sin_municion"; al acabar, la tarjeta de nivel 1 como la llave de la
   planta, y `tiene_tarjeta()` ya es cierto, y la alarma sigue para siempre (19 dic); su dibujo, `assets/ui/iconos/tarjeta.png`, de GPT con `tools/muebles_gpt.py`,
@@ -420,7 +420,7 @@ en una línea.
   `romper_en`), `gas.gd` y `valvula.gd` (duerme a los zombis y los despierta frenéticos, `zombi.gd` `gasear`; a Johnny no le
   hace nada). Están a la espera de las salas nuevas: para volver a usarlos, `Peligros.de_tienda` con el tipo de la sala nueva.
   **Sala de especímenes** (6 dic, `peligros/especimenes.gd`; tipo `especimenes` de `Tienda.TIPOS`, sala diáfana de 50×30 con suelo/pared/techo de GPT, `tools/especimenes_gpt.py`): 8 tanques de mutágeno (muebles `tanque`/`tanque_roto`, `tools/tanques_especimenes.py`; los cristales que saltan al reventar, `assets/sprites/cachos-cristal.png`, los recorta `py -I tools/cristales_especimenes.py` de la hoja de GPT) con un engendro cada uno (`zombi_engendro.tscn`; 7 dic, el dueño: solo engendros) y el panel de mandos; el científico vivo (`cientifico_vivo.gd`, un Zombi por dentro como las élites, grupo "primero") grita «¡¡¡NUNCA NOS DETENDRÉIS!!!», revienta los tanques y se encoge; si le matan, cae con la animación `morir`. Detrás del panel, el tanque ancho (`tanque_ancho`) revienta a la vez y suelta al durmiente grande (`zombi_gigante.gd`). En la pared lucen, sin oscuridad (capas `-luz`, `tools/luces_especimenes.py`), las lucecitas verdes y rojas de los armarios de bases de datos (`armariodatos`) y las mirillas de mutágeno de las tuberías de los lados (`tubosala`) y la rayita morada de los conectores de las mangueras (`anclaje`); el panel de mandos (de frente y por detrás) tiene lucecitas que parpadean y una pantalla con una gráfica: su capa `-luz` trae 8 cuadros uno al lado del otro y `luz_mueble.gd` los turna (vale para cualquier mueble: si la capa mide varias veces el ancho del dibujo, `mueble.gd` le pone esos cuadros). Prueba: `--captura --edificio torre --especimenes` (y `--arriba`), y la sala vacía con `--departamentos --tipo especimenes`.
-  **Laboratorio** (9 dic, tipo `laboratorio` de `Tienda.TIPOS`; no confundir con el de la planta 40, `laboratorio.gd`): del
+  **Laboratorio** (9 dic, tipo `laboratorio` de `Tienda.TIPOS`; no confundir con el de la planta 10, `laboratorio.gd`): del
   tamaño de la Sala de especímenes (50×30) y con su mismo suelo y pared en todo él (`Mapa.ESTILO_TIENDA` `<estancia>-laboratorio`).
   Desde el 9 dic, en **siete estancias** como un laboratorio farmacéutico de verdad (su plano, `Tienda.PLANOS` `laboratorio`, letras
   `G C D F H U` de `Tienda.LETRAS`; nombres en `Tienda.NOMBRES`): arriba, el **Laboratorio de I+D** (`investigacion`), la **Sala limpia
@@ -437,13 +437,13 @@ en una línea.
   segunda puerta normal (`Planta.generar`); en su puerta (si es de las de arriba), el cartel del matraz. Prueba: `--captura
   --edificio torre --departamentos` (`--tipo laboratorio`, solo el laboratorio: dice si el plano está bien, los muebles de cada
   estancia y saca `captura-torre-laboratorio-<lado>-<estancia>.png`, Johnny en cada una; `captura-torre-pasillo-laboratorio.png`, su puerta).
-  Y `laboratorio.gd`, la planta 40 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
+  Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas
   (a los zombis los pone frenéticos al momento) y la puerta del helipuerto, que se abre al caer el jefe (`partida.gd`,
   `fin_del_edificio`: no baja el helicóptero). La partida le pasa el jefe (`mapa.laboratorio.jefe`); a media vida, o con
   `romper_cabina()`, la cabina se rompe y queda en automático. Prueba: `--captura --edificio torre --laboratorio`.
-  El jefe de la planta 40 es `sujeto_1.gd` (el Sujeto 1, extends `Minijefe`; números en sus `const`): anda hacia Johnny,
+  El jefe de la planta 10 es `sujeto_1.gd` (el Sujeto 1, extends `Minijefe`; números en sus `const`): anda hacia Johnny,
   rueda de lado cuando le van a dar (la bala le pregunta, `esquivar_bala()` en `bala.gd`: 1 de cada 3, como mucho cada 2,5 s),
   fregonazo en abanico (`Aviso.golpe`) y cubos de agua en curva (`proyectil.gd` "cubo", con su anillo; dejan el charco
   "agua_cubo" de `charco.gd`, que resbala 6 s). A media vida se parte (`partir()`): llama a `romper_cabina()`, saca dos mitades
@@ -646,7 +646,7 @@ en una línea.
   aparte, en `muertos_con_ayudas`, y no suman para Exterminador),
   `historia.gd` (dosier, noticias y relatos, con la historia resumida arriba; se edita sin tocar los `id` y todos los
   textos se ven con `--historia`, y los relatos con `--relato`; los de Torre Velaria, solos, con `--historia-torre`. En la
-  torre las páginas dicen su planta como «vestíbulo» o «planta 10» (`donde(p, edificio)`) y la última la suelta el Sujeto 1
+  torre las páginas dicen su planta como «planta 14» o «planta 13» (`donde(p, edificio)`) y la última la suelta el Sujeto 1
   en el «laboratorio») y `bestiario.gd` (sus fichas;
   `recorte` lo calcula `tools/recortes_bestiario.py`). Un enemigo visto por primera vez va a `sujetos_nuevos` del
   guardado: su casilla, su pestaña y el icono de Sujetos llevan el «!» hasta que se hace clic en él (`es_nuevo`,

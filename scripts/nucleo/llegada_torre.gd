@@ -1,11 +1,11 @@
 # La primera llegada a Torre Velaria (6 dic, el dueño). Solo la primera vez (hasta superarla: "llegada_torre" en el
-# guardado); después la torre empieza como los demás edificios, en la sala de mantenimiento de la Planta 40 y con la
+# guardado); después la torre empieza como los demás edificios, en la sala de mantenimiento de la Planta 14 y con la
 # tarjeta de nivel 1 (partida.tiene_tarjeta). Dos partes:
 #   1. La cinemática en la azotea (solo una vez: "llegada_azotea"; si Johnny muere en el evento, la siguiente vez se
-#      empieza ya en la Planta 40). Es la azotea del centro comercial (Planta.azotea): el helicóptero de Velaria
+#      empieza ya en la Planta 14). Es la azotea del centro comercial (Planta.azotea): el helicóptero de Velaria
 #      (helicoptero.gd) se posa en el helipuerto, Johnny baja escoltado por dos élites y otras cuatro le esperan en media
 #      luna («¡¡¡NO TE MUEVAS!!!»); todos van hacia la escalera de incendios y se funde a negro. Esc la salta.
-#   2. El evento en el pasillo de la Planta 40: llegan por la escalera rodeándole («¡¡¡NI UNA TONTERÍA!!!»), suena la
+#   2. El evento en el pasillo de la Planta 14: llegan por la escalera rodeándole («¡¡¡NI UNA TONTERÍA!!!»), suena la
 #      alarma, las élites se ponen en posición y por la izquierda llega la horda de vecinos («¡¡¡DISPARAD!!!»). Al caer
 #      la primera élite, salen despedidas a los pies de Johnny la llave de las esposas, la MP5 y el bate; al coger la
 #      llave se suelta («¡¡¡POR FIN PUEDO MOVERME!!!») y ya lo maneja el jugador. Las élites solo disparan a los zombis
@@ -36,7 +36,7 @@ var tandas_hechas := 0
 var acabado := false
 
 
-# Lo primero, aún en negro: la azotea si la cinemática no se ha visto; si no, ya el pasillo de la Planta 40
+# Lo primero, aún en negro: la azotea si la cinemática no se ha visto; si no, ya el pasillo de la Planta 14
 func montar_inicio() -> void:
 	partida.negro.modulate.a = 1.0
 	ver_hud(false)
@@ -182,9 +182,9 @@ func recorrer(quien: Node2D, puntos: Array, retraso: float) -> void:
 			await get_tree().process_frame
 
 
-# ── 2. La Planta 40 ──
+# ── 2. La Planta 14 ──
 
-# El pasillo de la Planta 40, en negro: sin los durmientes del pasillo, con las alarmas apagadas, y Johnny rodeado de
+# El pasillo de la Planta 14, en negro: sin los durmientes del pasillo, con las alarmas apagadas, y Johnny rodeado de
 # las seis élites delante de la escalera de incendios (la de la derecha)
 func montar_pasillo() -> void:
 	for e in elites:
@@ -343,7 +343,7 @@ func acabar() -> void:
 	acabado = true
 	var johnny: Node2D = partida.johnny
 	await get_tree().create_timer(0.8, false).timeout
-	# (19 dic, el dueño: la alarma ya no se apaga: sigue, con su luz roja y su sirena, en toda la Planta 40)
+	# (19 dic, el dueño: la alarma ya no se apaga: sigue, con su luz roja y su sirena, en toda la Planta 14)
 	var donde: Vector2 = partida.mapa.suelo_cerca(johnny.position + Vector2(60, 0))
 	if donde == Vector2.INF:
 		donde = johnny.position

@@ -630,16 +630,16 @@ msgid "Torre Velaria"
 msgstr "Velaria Tower"
 
 #: scripts/datos/edificios.gd
-msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en el sótano"
-msgstr "Carpeted offices, staff who never sleep and a lab in the basement"
+msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en la planta 10"
+msgstr "Carpeted offices, staff who never sleep and a lab on floor 10"
 
 #: scripts/datos/edificios.gd
 msgid "el Sujeto 1"
 msgstr "Subject 1"
 
 #: scripts/datos/edificios.gd
-msgid "limpia los departamentos y baja planta a planta hasta el laboratorio del sótano"
-msgstr "clear the departments and go down floor by floor to the basement lab"
+msgid "limpia los departamentos y baja planta a planta hasta el laboratorio de la planta 10"
+msgstr "clear the departments and go down floor by floor to the lab on floor 10"
 
 #: scripts/datos/edificios.gd
 msgid "el Glotón"
@@ -2359,10 +2359,6 @@ msgstr "1st floor"
 msgid "%dª planta"
 msgstr "Floor %d"
 
-#: scripts/mapa/planta.gd
-msgid "Sótano"
-msgstr "Basement"
-
 #: scripts/mapa/planta.gd scripts/mapa/puerta.gd scripts/nucleo/partida.gd
 msgid "Planta %d"
 msgstr "Floor %d"
@@ -3059,7 +3055,7 @@ msgid ""
 "\n"
 "Carga: el Sujeto 0, el conserje del 14. Vivo. No gastéis VD-7 con él: no le hace nada.\n"
 "\n"
-"Destino: Torre Velaria, nuestra sede. Directo al laboratorio del sótano. Él ya lo conoce, aunque no se acuerde.\n"
+"Destino: Torre Velaria, nuestra sede. Directo al laboratorio de la planta 10. Él ya lo conoce, aunque no se acuerde.\n"
 "\n"
 "El gerente no viaja. Lo que pidió no se le entrega. Mandadle una jeringa para que aguante hasta que lleguemos."
 msgstr ""
@@ -3067,7 +3063,7 @@ msgstr ""
 "\n"
 "Cargo: Subject 0, the janitor from No. 14. Alive. Don't waste VD-7 on him: it does nothing to him.\n"
 "\n"
-"Destination: Velaria Tower, our headquarters. Straight to the basement lab. He's been there before, even if he doesn't remember.\n"
+"Destination: Velaria Tower, our headquarters. Straight to the lab on floor 10. He's been there before, even if he doesn't remember.\n"
 "\n"
 "The manager does not fly. What he asked for will not be delivered. Send him a syringe to keep him going until we arrive."
 
@@ -3093,9 +3089,9 @@ msgstr "Night shift visitors"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"14 de marzo. 23:40. Dr. H. Salas. Sótano.\n"
+"14 de marzo. 23:40. Dr. H. Salas. Planta 10.\n"
 "\n"
-"14 de marzo. 23:52. J. Rush, voluntario. Sótano. Le acompaña seguridad. Firma con buena letra.\n"
+"14 de marzo. 23:52. J. Rush, voluntario. Planta 10. Le acompaña seguridad. Firma con buena letra.\n"
 "\n"
 "15 de marzo. J. Rush no firma la salida.\n"
 "\n"
@@ -3103,9 +3099,9 @@ msgid ""
 "\n"
 "4 de abril. 06:10. J. Rush sale. Firma con una X. Le acompaña seguridad. Destino: «número 14, conserje»."
 msgstr ""
-"March 14. 11:40 PM. Dr. H. Salas. Basement.\n"
+"March 14. 11:40 PM. Dr. H. Salas. Floor 10.\n"
 "\n"
-"March 14. 11:52 PM. J. Rush, volunteer. Basement. Escorted by security. Signs in neat handwriting.\n"
+"March 14. 11:52 PM. J. Rush, volunteer. Floor 10. Escorted by security. Signs in neat handwriting.\n"
 "\n"
 "March 15. J. Rush does not sign out.\n"
 "\n"
@@ -3133,15 +3129,15 @@ msgstr "Wellness Program"
 msgid ""
 "Para toda la plantilla de Torre Velaria: desde el lunes, la torre estrena aire acondicionado. Más fresco, más descanso, mejor ambiente. Gracias por vuestro esfuerzo.\n"
 "\n"
-"ANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las cuarenta plantas. Empleados más tranquilos, más horas, ninguna queja.\n"
+"ANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las quince plantas. Empleados más tranquilos, más horas, ninguna queja.\n"
 "\n"
-"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo baja al sótano."
+"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo lleva a la planta 10."
 msgstr ""
 "To all Velaria Tower staff: starting Monday, the tower gets new air conditioning. Cooler, more rest, better atmosphere. Thank you for your hard work.\n"
 "\n"
-"ANNEX, DIRECTOR ONLY: the air carries VD-7 in a very low dose, on all forty floors. Calmer employees, more hours, no complaints.\n"
+"ANNEX, DIRECTOR ONLY: the air carries VD-7 in a very low dose, on all fifteen floors. Calmer employees, more hours, no complaints.\n"
 "\n"
-"If someone falls asleep at their desk, do not wake them. Human Resources collects them at night and takes them down to the basement."
+"If someone falls asleep at their desk, do not wake them. Human Resources collects them at night and takes them to floor 10."
 
 #: scripts/nucleo/historia.gd
 msgid "40 bajas «por cansancio». Me pongo mascarilla."
@@ -3194,8 +3190,8 @@ msgid "Dr. Andrés Lin, investigador del laboratorio"
 msgstr "Dr. Andrés Lin, lab researcher"
 
 #: scripts/nucleo/historia.gd
-msgid "INFORME · SÓTANO"
-msgstr "REPORT · BASEMENT"
+msgid "INFORME · PLANTA 10"
+msgstr "REPORT · FLOOR 10"
 
 #: scripts/nucleo/historia.gd
 msgid "Sujeto 1"
@@ -3354,8 +3350,8 @@ msgid "La torre cierra «por un simulacro»"
 msgstr "The tower closes \"for a drill\""
 
 #: scripts/nucleo/historia.gd
-msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Sótano»."
-msgstr "The presentation has been canceled at the last minute. Velaria Tower has closed its doors \"for a fire drill,\" and no one has come out since. Our source sends us a photo of a visitor log from eleven years ago. There's a name: \"J. Rush, volunteer. Basement.\""
+msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Planta 10»."
+msgstr "The presentation has been canceled at the last minute. Velaria Tower has closed its doors \"for a fire drill,\" and no one has come out since. Our source sends us a photo of a visitor log from eleven years ago. There's a name: \"J. Rush, volunteer. Floor 10.\""
 
 #: scripts/nucleo/historia.gd
 msgid "Dormidos en la puerta giratoria"
@@ -3454,16 +3450,16 @@ msgid "Abajo, los cajeros siguen cobrando a nadie."
 msgstr "Below, the cashiers are still ringing up nobody."
 
 #: scripts/nucleo/historia.gd
-msgid "Delante se acerca Torre Velaria. «Al sótano», dice la radio. «Ya conoce el camino.»"
-msgstr "Ahead, Velaria Tower is getting closer. \"To the basement,\" says the radio. \"You know the way.\""
+msgid "Delante se acerca Torre Velaria. «A la planta 10», dice la radio. «Ya conoce el camino.»"
+msgstr "Ahead, Velaria Tower is getting closer. \"To floor 10,\" says the radio. \"You know the way.\""
 
 #: scripts/nucleo/historia.gd
 msgid "Johnny no recuerda haber estado allí."
 msgstr "Johnny doesn't remember ever being there."
 
 #: scripts/nucleo/historia.gd
-msgid "Cuarenta plantas de moqueta. Alguien tendrá que limpiarlas."
-msgstr "Forty floors of carpet. Someone will have to clean them up."
+msgid "Quince plantas de moqueta. Alguien tendrá que limpiarlas."
+msgstr "Fifteen floors of carpet. Someone will have to clean them up."
 
 #: scripts/nucleo/historia.gd
 msgid "El helipuerto está vacío. El helicóptero de Velaria ya es una luz pequeña, rumbo al norte."
@@ -4770,12 +4766,12 @@ msgid "Al llegar a Torre Velaria"
 msgstr "On reaching Velaria Tower"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 40; desde entonces la llevas siempre."
-msgstr "The hallway doors on every floor open with Velaria's level 1 keycard. You earn it the first time on Floor 40; from then on you always carry it."
+msgid "Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 14; desde entonces la llevas siempre."
+msgstr "The hallway doors on every floor open with Velaria's level 1 keycard. You earn it the first time on Floor 14; from then on you always carry it."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La torre se baja de arriba abajo: de la Planta 40 hasta el sótano, el laboratorio del Sujeto 1."
-msgstr "You go down the tower from top to bottom: from Floor 40 to the basement, Subject 1's lab."
+msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el laboratorio del Sujeto 1."
+msgstr "You go down the tower from top to bottom: from Floor 14 to Floor 10, Subject 1's lab."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Peligros de la torre"
@@ -4802,8 +4798,8 @@ msgid "La llegada a la torre"
 msgstr "Arriving at the tower"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al quitarte las esposas en la Planta 40"
-msgstr "When you get the handcuffs off on Floor 40"
+msgid "Al quitarte las esposas en la Planta 14"
+msgstr "When you get the handcuffs off on Floor 14"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
@@ -5752,8 +5748,8 @@ msgid "¡Toma, esto estaba en objetos perdidos!"
 msgstr "Here, this was in lost and found!"
 
 #: scripts/supervivientes/tornos.gd
-msgid "«Acceso restringido: sótano»… ¿qué hay ahí abajo?"
-msgstr "\"Restricted access: basement\"… what's down there?"
+msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
+msgstr "\"Restricted access: floor 10\"… what's there?"
 
 #: scripts/supervivientes/valvulas.gd
 msgid "Válvula cerrada: %d de %d"
@@ -6721,6 +6717,10 @@ msgstr "Record: %d:%02d"
 #: scripts/ui/menu_principal.gd
 msgid "Completado ×%d"
 msgstr "Completed ×%d"
+
+#: scripts/ui/menu_principal.gd
+msgid "Has bajado hasta la planta %d"
+msgstr "You made it down to floor %d"
 
 #: scripts/ui/menu_principal.gd
 msgid "Has llegado a la planta %d de %d"

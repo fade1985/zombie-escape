@@ -232,7 +232,7 @@ const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # l
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const FELPUDO_CENTRO := preload("res://assets/sprites/felpudo-centro.png")   # el de la entrada del centro comercial (galería)
-const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 40 de la torre (el Sujeto 1)
+const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 10 de la torre (el Sujeto 1)
 # Los peligros de las tiendas del centro comercial, y la porquería del Glotón (peligros.gd): cada uno con su nodo
 const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": preload("res://scripts/peligros/fuego.gd"),
 	"agua": preload("res://scripts/peligros/agua.gd"),
@@ -315,7 +315,7 @@ var restos: Array = []            # los del suelo: {dibujo (textura), pos, giro,
 var salpicones: Array = []        # L36: las gotas de alrededor de las manchas del pasillo de los pisos: [Rect2, Color], en unidades
 var dado_restos := RandomNumberGenerator.new()   # con la semilla del sitio: al volver, todo sigue en su sitio
 var peligros: Array = []          # los nodos de los peligros del sitio (frío, fuego, agua con corriente)
-var laboratorio: Node2D = null   # el de la planta 40 de la torre (laboratorio.gd)
+var laboratorio: Node2D = null   # el de la planta 10 de la torre (laboratorio.gd)
 # Lo que la partida apunta al salir de un mapa guardado (partida.gd, dejar_mapa)
 var quedan := 0                   # los zombis vivos que se quedan dentro (para el minimapa)
 var jefe: Node2D = null           # el jefe, si se ha salido con él dentro
@@ -345,7 +345,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 		elif al_aire:
 			pass   # la azotea: su suelo, sus muros y su barandilla son la imagen de GPT (dibujar_fondo)
 		elif sitio.get("estilo", "") == "laboratorio":
-			# el laboratorio de la planta 40 de Torre Velaria: baldosas blancas y paneles de laboratorio
+			# el laboratorio de la planta 10 de Torre Velaria: baldosas blancas y paneles de laboratorio
 			estilos[0] = {"suelo": load("res://assets/sprites/suelo-laboratorio.png"),
 				"pared": load("res://assets/sprites/pared-laboratorio.png"), "techo": load("res://assets/sprites/techo-laboratorio.png")}
 			tapa = load("res://assets/sprites/tapa-torre.png")
@@ -468,7 +468,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_colgados()
 	poner_peligros()
 	if sitio.has("laboratorio"):
-		# el laboratorio de la planta 40 (la cabina de la presidenta, las cápsulas, los láseres y el gas)
+		# el laboratorio de la planta 10 (la cabina de la presidenta, las cápsulas, los láseres y el gas)
 		laboratorio = LABORATORIO.new()
 		laboratorio.montar(sitio.laboratorio, self)
 		add_child(laboratorio)

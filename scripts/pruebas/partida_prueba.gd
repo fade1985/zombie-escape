@@ -348,7 +348,7 @@
 #   --llegada           por dónde se llega a cada planta: el portal a la izquierda, las demás (y la azotea) por la derecha [prueba_sitios.gd]
 #   --llegada           (con --edificio torre) la primera llegada a Torre Velaria (llegada_torre.gd): la cinemática en la
 #                       azotea (el helicóptero se posa, la escolta, la media luna, hacia la escalera) y el evento de la
-#                       Planta 40 (alarma, horda, las élites disparando, la llave y las armas, Johnny suelto y la tarjeta al
+#                       Planta 14 (alarma, horda, las élites disparando, la llave y las armas, Johnny suelto y la tarjeta al
 #                       final), con fotos captura-llegada-*.png                               [prueba_varias.gd]
 #   --llegada --abandonar  (con --edificio torre) abandonar la partida en plena cinemática de la llegada a la torre: sin
 #                       errores (antes se paraba en negro: partida.gd, ir_al_menu)            [prueba_varias.gd]
@@ -369,8 +369,8 @@
 #   --dependientas      (con --edificio centro) en 200 plantas, que cada tienda de ropa tiene justo una dependienta [prueba_sitios.gd]
 #   --puerta-dependienta (con --edificio centro; --tipo X, otra tienda: ropa si no) la dependienta (112 px) delante de
 #                       cada puerta de frente de la tienda y dentro del hueco, con Johnny al lado: si cabe [prueba_sitios.gd]
-#   --torre             (con --edificio torre) Torre Velaria, de arriba abajo: sus plantas (40, 30, 20, 10 y el
-#                       sótano), sus salas (el jefe, una Sala de especímenes y las demás puertas cerradas) y las puertas
+#   --torre             (con --edificio torre) Torre Velaria, de arriba abajo: sus plantas (14, 13, 12, 11 y
+#                       10), sus salas (el jefe, una Sala de especímenes y las demás puertas cerradas) y las puertas
 #                       con la tarjeta de nivel 1 y sin ella, con fotos (captura-torre-pasillo.png y
 #                       captura-torre-sin-tarjeta.png)                                       [prueba_sitios.gd]
 #   --especimenes       (con --edificio torre; --arriba, con la puerta arriba) la Sala de especímenes: la escena del científico de
@@ -397,7 +397,7 @@
 #   --fotocopias        (con --edificio torre --jefe becario) el becario en su Sala de fotocopias: las copias (sin
 #                       sombra; el de verdad se refleja en la máquina), el carrito del correo, el café que resbala,
 #                       enfadado (más copias, que pegan) y su muerte (las copias se deshacen), con fotos [prueba_jefes.gd]
-#   --laboratorio       (con --edificio torre) la planta 40, el laboratorio (parte 6): la cabina de la presidenta, un
+#   --laboratorio       (con --edificio torre) la planta 10, el laboratorio (parte 6): la cabina de la presidenta, un
 #                       láser, las cápsulas, el gas, la cabina rota y la puerta del helipuerto, con fotos [prueba_jefes.gd]
 #   --sujeto            (con --edificio torre --jefe sujeto_1) el Sujeto 1, el jefe final de la torre (parte 6): el
 #                       fregonazo, los cubos de agua, rodar, partirse en dos, una mitad enfadada y la puerta del

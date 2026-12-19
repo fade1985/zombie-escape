@@ -630,16 +630,16 @@ msgid "Torre Velaria"
 msgstr "Tour Velaria"
 
 #: scripts/datos/edificios.gd
-msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en el sótano"
-msgstr "Bureaux en moquette, employés qui ne dorment jamais et un labo au sous-sol"
+msgid "Oficinas de moqueta, empleados que no duermen y un laboratorio en la planta 10"
+msgstr "Bureaux en moquette, employés qui ne dorment jamais et un labo au 10e étage"
 
 #: scripts/datos/edificios.gd
 msgid "el Sujeto 1"
 msgstr "le Sujet 1"
 
 #: scripts/datos/edificios.gd
-msgid "limpia los departamentos y baja planta a planta hasta el laboratorio del sótano"
-msgstr "nettoie les services et descends étage par étage jusqu'au labo du sous-sol"
+msgid "limpia los departamentos y baja planta a planta hasta el laboratorio de la planta 10"
+msgstr "nettoie les services et descends étage par étage jusqu'au labo du 10e étage"
 
 #: scripts/datos/edificios.gd
 msgid "el Glotón"
@@ -2359,10 +2359,6 @@ msgstr "Rez-de-chaussée"
 msgid "%dª planta"
 msgstr "Étage %d"
 
-#: scripts/mapa/planta.gd
-msgid "Sótano"
-msgstr "Sous-sol"
-
 #: scripts/mapa/planta.gd scripts/mapa/puerta.gd scripts/nucleo/partida.gd
 msgid "Planta %d"
 msgstr "Étage %d"
@@ -3059,7 +3055,7 @@ msgid ""
 "\n"
 "Carga: el Sujeto 0, el conserje del 14. Vivo. No gastéis VD-7 con él: no le hace nada.\n"
 "\n"
-"Destino: Torre Velaria, nuestra sede. Directo al laboratorio del sótano. Él ya lo conoce, aunque no se acuerde.\n"
+"Destino: Torre Velaria, nuestra sede. Directo al laboratorio de la planta 10. Él ya lo conoce, aunque no se acuerde.\n"
 "\n"
 "El gerente no viaja. Lo que pidió no se le entrega. Mandadle una jeringa para que aguante hasta que lleguemos."
 msgstr ""
@@ -3067,7 +3063,7 @@ msgstr ""
 "\n"
 "Chargement : le Sujet 0, le concierge du 14. Vivant. Ne gaspillez pas de VD-7 sur lui : ça ne lui fait rien.\n"
 "\n"
-"Destination : Tour Velaria, notre siège. Direct au laboratoire du sous-sol. Il le connaît déjà, même s'il ne s'en souvient pas.\n"
+"Destination : Tour Velaria, notre siège. Direct au laboratoire du 10e étage. Il le connaît déjà, même s'il ne s'en souvient pas.\n"
 "\n"
 "Le gérant ne voyage pas. Ce qu'il a demandé ne lui sera pas livré. Envoyez-lui une seringue pour qu'il tienne jusqu'à notre arrivée."
 
@@ -3093,9 +3089,9 @@ msgstr "Visites de l'équipe de nuit"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"14 de marzo. 23:40. Dr. H. Salas. Sótano.\n"
+"14 de marzo. 23:40. Dr. H. Salas. Planta 10.\n"
 "\n"
-"14 de marzo. 23:52. J. Rush, voluntario. Sótano. Le acompaña seguridad. Firma con buena letra.\n"
+"14 de marzo. 23:52. J. Rush, voluntario. Planta 10. Le acompaña seguridad. Firma con buena letra.\n"
 "\n"
 "15 de marzo. J. Rush no firma la salida.\n"
 "\n"
@@ -3103,9 +3099,9 @@ msgid ""
 "\n"
 "4 de abril. 06:10. J. Rush sale. Firma con una X. Le acompaña seguridad. Destino: «número 14, conserje»."
 msgstr ""
-"14 mars. 23:40. Dr H. Salas. Sous-sol.\n"
+"14 mars. 23:40. Dr H. Salas. Étage 10.\n"
 "\n"
-"14 mars. 23:52. J. Rush, volontaire. Sous-sol. Accompagné par la sécurité. Signe d'une belle écriture.\n"
+"14 mars. 23:52. J. Rush, volontaire. Étage 10. Accompagné par la sécurité. Signe d'une belle écriture.\n"
 "\n"
 "15 mars. J. Rush ne signe pas la sortie.\n"
 "\n"
@@ -3133,15 +3129,15 @@ msgstr "Programme Bien-être"
 msgid ""
 "Para toda la plantilla de Torre Velaria: desde el lunes, la torre estrena aire acondicionado. Más fresco, más descanso, mejor ambiente. Gracias por vuestro esfuerzo.\n"
 "\n"
-"ANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las cuarenta plantas. Empleados más tranquilos, más horas, ninguna queja.\n"
+"ANEXO, SOLO PARA DIRECCIÓN: el aire lleva VD-7 en dosis muy baja, en las quince plantas. Empleados más tranquilos, más horas, ninguna queja.\n"
 "\n"
-"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo baja al sótano."
+"Si alguien se duerme en su mesa, no se le despierta. Recursos Humanos lo recoge por la noche y lo lleva a la planta 10."
 msgstr ""
 "À tout le personnel de la Tour Velaria : dès lundi, la tour est équipée de la climatisation. Plus de fraîcheur, plus de repos, une meilleure ambiance. Merci pour vos efforts.\n"
 "\n"
-"ANNEXE, RÉSERVÉ À LA DIRECTION : l'air contient du VD-7 à très faible dose, aux quarante étages. Employés plus calmes, plus d'heures, aucune plainte.\n"
+"ANNEXE, RÉSERVÉ À LA DIRECTION : l'air contient du VD-7 à très faible dose, aux quinze étages. Employés plus calmes, plus d'heures, aucune plainte.\n"
 "\n"
-"Si quelqu'un s'endort à son bureau, on ne le réveille pas. Les Ressources humaines le ramassent la nuit et le descendent au sous-sol."
+"Si quelqu'un s'endort à son bureau, on ne le réveille pas. Les Ressources humaines le ramassent la nuit et l'emmènent au 10e étage."
 
 #: scripts/nucleo/historia.gd
 msgid "40 bajas «por cansancio». Me pongo mascarilla."
@@ -3194,8 +3190,8 @@ msgid "Dr. Andrés Lin, investigador del laboratorio"
 msgstr "Dr Andrés Lin, chercheur du laboratoire"
 
 #: scripts/nucleo/historia.gd
-msgid "INFORME · SÓTANO"
-msgstr "RAPPORT · SOUS-SOL"
+msgid "INFORME · PLANTA 10"
+msgstr "RAPPORT · ÉTAGE 10"
 
 #: scripts/nucleo/historia.gd
 msgid "Sujeto 1"
@@ -3354,8 +3350,8 @@ msgid "La torre cierra «por un simulacro»"
 msgstr "La tour ferme « pour un exercice »"
 
 #: scripts/nucleo/historia.gd
-msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Sótano»."
-msgstr "La présentation a été annulée à la dernière minute. La Tour Velaria a fermé ses portes « pour un exercice incendie », et personne n'est sorti depuis. Notre source nous envoie la photo d'un registre des visites d'il y a onze ans. Il y a un nom : « J. Rush, volontaire. Sous-sol »."
+msgid "La presentación se ha cancelado a última hora. Torre Velaria ha cerrado sus puertas «por un simulacro de incendio», y desde entonces no ha salido nadie. Nuestra fuente nos manda la foto de un libro de visitas de hace once años. Hay un nombre: «J. Rush, voluntario. Planta 10»."
+msgstr "La présentation a été annulée à la dernière minute. La Tour Velaria a fermé ses portes « pour un exercice incendie », et personne n'est sorti depuis. Notre source nous envoie la photo d'un registre des visites d'il y a onze ans. Il y a un nom : « J. Rush, volontaire. Étage 10 »."
 
 #: scripts/nucleo/historia.gd
 msgid "Dormidos en la puerta giratoria"
@@ -3454,16 +3450,16 @@ msgid "Abajo, los cajeros siguen cobrando a nadie."
 msgstr "En bas, les caissiers continuent d'encaisser dans le vide."
 
 #: scripts/nucleo/historia.gd
-msgid "Delante se acerca Torre Velaria. «Al sótano», dice la radio. «Ya conoce el camino.»"
-msgstr "Devant, la Tour Velaria se rapproche. « Au sous-sol », dit la radio. « Vous connaissez le chemin. »"
+msgid "Delante se acerca Torre Velaria. «A la planta 10», dice la radio. «Ya conoce el camino.»"
+msgstr "Devant, la Tour Velaria se rapproche. « Au 10e étage », dit la radio. « Vous connaissez le chemin. »"
 
 #: scripts/nucleo/historia.gd
 msgid "Johnny no recuerda haber estado allí."
 msgstr "Johnny ne se souvient pas d'y être déjà allé."
 
 #: scripts/nucleo/historia.gd
-msgid "Cuarenta plantas de moqueta. Alguien tendrá que limpiarlas."
-msgstr "Quarante étages de moquette. Il faudra bien que quelqu'un les nettoie."
+msgid "Quince plantas de moqueta. Alguien tendrá que limpiarlas."
+msgstr "Quinze étages de moquette. Il faudra bien que quelqu'un les nettoie."
 
 #: scripts/nucleo/historia.gd
 msgid "El helipuerto está vacío. El helicóptero de Velaria ya es una luz pequeña, rumbo al norte."
@@ -4770,12 +4766,12 @@ msgid "Al llegar a Torre Velaria"
 msgstr "En arrivant à la Tour Velaria"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 40; desde entonces la llevas siempre."
-msgstr "Les portes du couloir de chaque étage s'ouvrent avec le badge de niveau 1 de Velaria. La première fois, tu le gagnes à l'Étage 40 ; ensuite, tu l'as toujours sur toi."
+msgid "Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 14; desde entonces la llevas siempre."
+msgstr "Les portes du couloir de chaque étage s'ouvrent avec le badge de niveau 1 de Velaria. La première fois, tu le gagnes à l'Étage 14 ; ensuite, tu l'as toujours sur toi."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La torre se baja de arriba abajo: de la Planta 40 hasta el sótano, el laboratorio del Sujeto 1."
-msgstr "La tour se descend de haut en bas : de l'Étage 40 jusqu'au sous-sol, le laboratoire du Sujet 1."
+msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el laboratorio del Sujeto 1."
+msgstr "La tour se descend de haut en bas : de l'Étage 14 à l'Étage 10, le laboratoire du Sujet 1."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Peligros de la torre"
@@ -4802,8 +4798,8 @@ msgid "La llegada a la torre"
 msgstr "L'arrivée à la tour"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al quitarte las esposas en la Planta 40"
-msgstr "En retirant les menottes à l'étage 40"
+msgid "Al quitarte las esposas en la Planta 14"
+msgstr "En retirant les menottes à l'étage 14"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
@@ -5752,8 +5748,8 @@ msgid "¡Toma, esto estaba en objetos perdidos!"
 msgstr "Tiens, c'était aux objets trouvés !"
 
 #: scripts/supervivientes/tornos.gd
-msgid "«Acceso restringido: sótano»… ¿qué hay ahí abajo?"
-msgstr "« Accès restreint : sous-sol »… qu'est-ce qu'il y a là-dessous ?"
+msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
+msgstr "« Accès restreint : étage 10 »… qu'est-ce qu'il y a là-bas ?"
 
 #: scripts/supervivientes/valvulas.gd
 msgid "Válvula cerrada: %d de %d"
@@ -6721,6 +6717,10 @@ msgstr "Record : %d:%02d"
 #: scripts/ui/menu_principal.gd
 msgid "Completado ×%d"
 msgstr "Terminé ×%d"
+
+#: scripts/ui/menu_principal.gd
+msgid "Has bajado hasta la planta %d"
+msgstr "Tu es descendu jusqu'à l'étage %d"
 
 #: scripts/ui/menu_principal.gd
 msgid "Has llegado a la planta %d de %d"

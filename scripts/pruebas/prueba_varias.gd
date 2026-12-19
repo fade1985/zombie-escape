@@ -6222,7 +6222,7 @@ func probar_llegada_torre() -> void:
 	await get_tree().create_timer(5.5).timeout
 	Captura.foto("captura-llegada-4-escalera.png")
 	await hasta_que(func(): return not mapa.sitio.get("azotea", false), 20.0)
-	print("Llegada: ya en %s (esperado: Planta 40), élites %d (esperado: 6), azotea vista %s (esperado: true)" % [
+	print("Llegada: ya en %s (esperado: Planta 14), élites %d (esperado: 6), azotea vista %s (esperado: true)" % [
 		Planta.nombre_de(planta), llegada.elites.size(), Guardado.cargar().llegada_azotea])
 	await get_tree().create_timer(2.0).timeout
 	Captura.foto("captura-llegada-5-ni-una-tonteria.png")

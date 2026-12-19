@@ -1611,13 +1611,13 @@ func probar_dosier_plantas() -> void:
 
 # Con "--captura --historia-torre": la historia de Torre Velaria (parte 8 del plan). Las cinco hojas del dosier
 # (captura-torre-hoja-N.png); el Dosier del ordenador con la 1 y la 4 encontradas y las demás arrancadas, que dicen
-# dónde buscarlas (vestíbulo, planta 10...; captura-torre-dosier-*.png); cada noticia de la torre en la tele, delante de
+# dónde buscarlas (planta 14, planta 13...; captura-torre-dosier-*.png); cada noticia de la torre en la tele, delante de
 # la torre, trozo a trozo (captura-torre-tele-<id>-N.png), y si caben en ruso y chino; y el relato del final, línea a
 # línea (captura-torre-relato.png). El guardado de prueba vuelve a quedar como estaba
 func probar_historia_torre() -> void:
 	var antes := Guardado.cargar().duplicate(true)
 	var paginas: Array = Historia.dosier("torre").paginas
-	# en cada planta de la torre con página (vestíbulo y plantas 10 a 30), el sitio del muerto que la lleva (de momento NINGUNO: ni
+	# en cada planta de la torre con página (de la 14 a la 11), el sitio del muerto que la lleva (de momento NINGUNO: ni
 	# en especímenes ni, desde el 19 dic, en el laboratorio; planta.gd)
 	for num in range(1, 5):
 		var c: Dictionary = Planta.generar(num, "torre").get("cientifico", {})

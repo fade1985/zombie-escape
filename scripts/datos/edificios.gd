@@ -65,21 +65,21 @@ const LISTA := {
 		"pasillo": "galeria",
 	},
 	# El tercer edificio (docs/historial/PLAN_TERCER_EDIFICIO.md): la sede de Velaria, de oficinas. Parte 1, el esqueleto: sus
-	# departamentos y el código; el pasillo, de momento, la galería del centro, y la planta 40, de momento, la azotea
+	# departamentos y el código; el pasillo, de momento, la galería del centro, y la planta 10, de momento, la azotea
 	"torre": {
 		"nombre": "Torre Velaria",
 		"el_nombre": "Torre Velaria",
-		"desc": "Oficinas de moqueta, empleados que no duermen y un laboratorio en el sótano",
+		"desc": "Oficinas de moqueta, empleados que no duermen y un laboratorio en la planta 10",
 		"generador": "departamento",
 		"sitios": "departamentos",
 		"cerrojo": "tarjeta",       # (6 dic, el dueño: fuera el código de tres cifras «de momento»)
-		"jefe": "portera",          # donde le toque a un minijefe sin hacer (y en la planta 40, mientras no esté el Sujeto 1)
+		"jefe": "portera",          # donde le toque a un minijefe sin hacer (y en la planta 10, mientras no esté el Sujeto 1)
 		"el_jefe": "la portera",
 		"minijefes": ["directora", "informatico", "presentador", "becario"],
 		"azotea": true,
 		"final": "sujeto_1",
 		"el_final": "el Sujeto 1",
-		"objetivo": "limpia los departamentos y baja planta a planta hasta el laboratorio del sótano",
+		"objetivo": "limpia los departamentos y baja planta a planta hasta el laboratorio de la planta 10",
 		"abre": "centro",
 		"pasillo": "torre",
 	},

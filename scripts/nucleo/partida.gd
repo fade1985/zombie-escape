@@ -68,7 +68,7 @@ const ZOMBIS := {
 	"informatico": preload("res://escenas/personajes/informatico.tscn"),
 	"presentador": preload("res://escenas/personajes/presentador.tscn"),
 	"becario": preload("res://escenas/personajes/becario.tscn"),
-	"sujeto_1": preload("res://escenas/personajes/sujeto_1.tscn"),   # el jefe final de Torre Velaria (el laboratorio de la planta 40)
+	"sujeto_1": preload("res://escenas/personajes/sujeto_1.tscn"),   # el jefe final de Torre Velaria (el laboratorio de la planta 10)
 }
 # Los jefes de planta: barra de vida grande, un 35 % más duros en cada planta (JEFE_POR_PLANTA) y, al caer, billetes,
 # munición, objetos y la mutación (el jefe final de un edificio, el gerente, sin lo de la planta ni la mutación: final_de())
@@ -147,7 +147,7 @@ const FRASES_DESPERTAR := [   # lo que dice al levantarse (una al azar), encima 
 const ARRIBA_EXTRA := 44   # lo que la cámara deja ver por encima del mapa (la cara del muro de arriba y su moldura)
 
 var planta: Dictionary
-var planta_real := {}       # la llegada a la torre (llegada_torre.gd): la Planta 40 mientras se ve la azotea de la cinemática
+var planta_real := {}       # la llegada a la torre (llegada_torre.gd): la Planta 14 mientras se ve la azotea de la cinemática
 var llegada: Node = null    # la llegada a la torre, mientras dura (llegada_torre.gd)
 var aqui := 0              # el sitio de la planta en el que está Johnny
 var mapa: Node2D
@@ -551,7 +551,7 @@ func llegada_pendiente() -> bool:
 
 
 # La llegada a la torre (llegada_torre.gd): en vez de empezar en la sala de mantenimiento, la cinemática en la azotea (si
-# no se ha visto) y el evento de la Planta 40. El final del centro comercial sale antes, sobre el negro
+# no se ha visto) y el evento de la Planta 14. El final del centro comercial sale antes, sobre el negro
 const LLEGADA := preload("res://scripts/nucleo/llegada_torre.gd")
 func llegada_torre() -> void:
 	llegada = LLEGADA.new()
@@ -915,7 +915,7 @@ func poner_lugar() -> void:
 
 
 # El cartel de arriba, solo con dónde estás (L41, 16 nov): «Sala de mantenimiento», «Trasteros» (las viviendas de los
-# rescatados), «Azotea» y, en el pasillo, la planta: «Planta 2» («Planta baja» en la de la calle; en la torre, «Vestíbulo» y
+# rescatados), «Azotea» y, en el pasillo, la planta: «Planta 2» («Planta baja» en la de la calle; en la torre, «Planta 14» y
 # «Planta 10»). Dentro, sin la habitación: en los Apartamentos, «Apartamento 3ºB» (también en el del jefe); en el centro
 # comercial, el nombre de la tienda («Ferretería», «Tienda de ropa», también la del minijefe); y en la torre, «Oficina 2»
 # (numero_oficina). Ya traducido. "" si es de los que van como antes (el garaje, la exposición, la sala de pruebas)
@@ -1153,7 +1153,7 @@ func subir() -> void:
 	nueva_planta(planta.num + 1)
 	await montar(0, puerta_de_llegada())
 	var texto: String = Planta.nombre_de(planta)
-	if planta.get("azotea", false):   # (en la torre, la planta 40, el laboratorio)
+	if planta.get("azotea", false):   # (en la torre, la planta 10, el laboratorio)
 		texto = Idioma.t("%s · ¡El último combate del edificio!") % Planta.nombre_de(planta) if planta.edificio == "torre" 			else Idioma.t("Azotea · ¡El último combate del edificio!")
 	decir(texto if premio == "" else "%s · %s" % [texto, premio], 2.5 if premio == "" else 3.5)
 	supervivientes.avisar_pista(3.0 if premio == "" else 4.0)   # (la recepcionista rescatada: dónde está la llave o el código)

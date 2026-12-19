@@ -26,6 +26,7 @@ const PUERTA_AUTOMATICA := ["supermercado", "farmacia"]
 static func escaparate_a(tipo_tienda: String) -> float:
 	return 124.0 if tipo_tienda in PUERTA_AUTOMATICA else float(ESCAPARATE_A)
 const PLANTAS := 5                # planta baja y cuatro más (en el centro comercial, la última es la azotea)
+const AZOTEA_TORRE := 15          # Torre Velaria tiene 15 pisos y la azotea es el último (numero_torre)
 # La sala de mantenimiento: tres estancias de 10 × 10 casillas, una al lado de otra (el vestuario, el despacho y el
 # taller), con un tabique de una casilla entre ellas y el muro de fuera alrededor (1152 × 448, algo más ancha que la
 # pantalla: la cámara se mueve un poco al andar)
@@ -162,22 +163,22 @@ static func nombre_planta_es(num: int) -> String:
 	return "Planta baja" if num == 1 else "%dª planta" % (num - 1)   # no-tr (el dato: se traduce al enseñarlo)
 
 
-# Torre Velaria (el tercer edificio) cuenta sus plantas de otra manera: se recorre de ARRIBA ABAJO (6 dic, el dueño) y
-# el ascensor solo para cada diez, así que son las plantas 40, 30, 20 y 10 y, abajo del todo, el sótano con el
-# laboratorio del Sujeto 1. Por dentro cuentan como las de los otros edificios ("num" 1 = la primera que se juega, con
-# la sala de mantenimiento; PLANTAS = la del jefe final): solo cambia cómo se llaman. Ya traducido
+# Torre Velaria (el tercer edificio) cuenta sus plantas de otra manera: tiene 15 pisos (19 dic, el dueño), la azotea es el
+# 15 (AZOTEA_TORRE) y se recorre de ARRIBA ABAJO, de uno en uno: 14, 13, 12, 11 y el 10, el del laboratorio del Sujeto 1.
+# Por dentro cuentan como las de los otros edificios ("num" 1 = la primera que se juega, con la sala de mantenimiento;
+# PLANTAS = la del jefe final): solo cambia cómo se llaman. Ya traducido
 static func nombre_torre(num: int) -> String:
-	return Idioma.t("Sótano") if num >= PLANTAS else Idioma.t("Planta %d") % numero_torre(num)
+	return Idioma.t("Planta %d") % numero_torre(num)
 
 
-# Lo mismo en español, tal como se guarda ("Planta 40", "Sótano"...; nombre_de_sitio lo traduce)
+# Lo mismo en español, tal como se guarda («Planta 14»; nombre_de_sitio lo traduce)
 static func nombre_torre_es(num: int) -> String:
-	return "Sótano" if num >= PLANTAS else "Planta %d" % numero_torre(num)   # no-tr (el dato: se traduce al enseñarlo)
+	return "Planta %d" % numero_torre(num)   # no-tr (el dato: se traduce al enseñarlo)
 
 
-# El número de la planta "num" de la torre: 40 la primera (justo debajo de la azotea), luego 30, 20 y 10
+# El número de la planta "num" de la torre: 14 la primera (justo debajo de la azotea), luego 13, 12, 11 y 10
 static func numero_torre(num: int) -> int:
-	return (PLANTAS - num) * 10
+	return AZOTEA_TORRE - num
 
 
 # El nombre de la planta de la partida (la que devuelve generar o azotea), ya traducido: la azotea o su número (en la
@@ -841,7 +842,7 @@ static func garaje(edificio: String) -> Dictionary:
 	return planta
 
 
-# El laboratorio de la planta 40 de Torre Velaria (parte 6 del plan: el Sujeto 1), en lugar de la azotea. Como ella, un
+# El laboratorio de la planta 10 de Torre Velaria (parte 6 del plan: el Sujeto 1), en lugar de la azotea. Como ella, un
 # solo sitio grande, con el jefe final, al que se llega por la derecha por la escalera, que se cierra detrás; pero
 # cerrado, con sus paredes blancas (mapa.gd, "laboratorio"), y sin helipuerto: el helipuerto está arriba y se sube por
 # la puerta de la pared de arriba, que se abre al caer el jefe (laboratorio.gd). En la pared de arriba, en medio, la
@@ -1005,7 +1006,7 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 		if sitio.tienda == "joyeria":   # la joyería tiene más seguridad: más vigilantes
 			tipos += ["vigilante", "vigilante"]
 	# en las salas de Torre Velaria (parte 4 del plan), los suyos: el oficinista en todas (como mucho OFICINISTAS por sala) y,
-	# de la planta 20 arriba, algún escolta de Velaria suelto (como mucho uno). En Seguridad corporativa, ESCOLTAS_SEGURIDAD
+	# de la planta 12 abajo, algún escolta de Velaria suelto (como mucho uno). En Seguridad corporativa, ESCOLTAS_SEGURIDAD
 	# seguros (dormido desde el 9 dic: se quitó con los demás departamentos y aún no hay sala "seguridad")
 	var cupo := {}   # cuántos quedan por salir de cada tipo con tope
 	if sitio.get("tienda", "") != "" and Tienda.TIPOS[sitio.tienda].get("edificio", "") == "torre":

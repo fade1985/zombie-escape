@@ -1704,7 +1704,7 @@ func probar_mutado(camara: Camera2D) -> void:
 	await probar_esquinas("captura-mutado-esquina.png")
 
 
-# --laboratorio (con --edificio torre): la planta 40 de Torre Velaria, el laboratorio (parte 6), con el jefe que haya (el
+# --laboratorio (con --edificio torre): la planta 10 de Torre Velaria, el laboratorio (parte 6), con el jefe que haya (el
 # Sujeto 1 cuando esté; si no, el de relleno). La sala entera con la cabina de la presidenta (captura-lab.png), un láser
 # con su aviso y su rayo (captura-lab-laser-aviso.png y captura-lab-laser.png: quema a Johnny una vez), dos cápsulas
 # abiertas con sus sujetos (captura-lab-capsulas.png), el gas (captura-lab-gas.png: a Johnny nada, al sujeto lo pone
@@ -1820,7 +1820,7 @@ func probar_laboratorio() -> void:
 
 
 # --sujeto (con --edificio torre --jefe sujeto_1): el Sujeto 1, el jefe final de Torre Velaria, en el laboratorio de la
-# planta 40 (parte 6). Quieto (captura-sujeto.png), el aviso del fregonazo y el golpe (captura-sujeto-fregonazo-aviso.png y
+# planta 10 (parte 6). Quieto (captura-sujeto.png), el aviso del fregonazo y el golpe (captura-sujeto-fregonazo-aviso.png y
 # captura-sujeto-fregonazo.png: 22 y un empujón), el cubo levantado, los cubos volando con sus anillos y los charcos de
 # agua (captura-sujeto-cubo-aviso.png, captura-sujeto-cubos.png y captura-sujeto-charcos.png), rodando para librarse de
 # una bala (captura-sujeto-rodar.png), partiéndose (captura-sujeto-partirse.png), las dos mitades

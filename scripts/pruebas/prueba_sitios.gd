@@ -3477,8 +3477,8 @@ func probar_maestra() -> void:
 
 
 # Con "--captura --edificio torre --torre" (tercer edificio): de cada planta de Torre Velaria, de arriba abajo (6 dic, el
-# dueño), su nombre (esperado: Planta 40, 30, 20, 10 y Sótano) y sus salas (9 dic: la del jefe, una Sala de especímenes y las
-# demás puertas cerradas); luego, en la primera (la 40, con la sala de mantenimiento), las puertas del pasillo con la tarjeta
+# dueño), su nombre (esperado: Planta 14, 13, 12, 11 y 10) y sus salas (9 dic: la del jefe, una Sala de especímenes y las
+# demás puertas cerradas); luego, en la primera (la 14, con la sala de mantenimiento), las puertas del pasillo con la tarjeta
 # de nivel 1 (abiertas, menos las cerradas: captura-torre-pasillo.png) y sin ella (todas cerradas: captura-torre-sin-tarjeta.png,
 # y lo que grita Johnny al empujar una). Luego se cierra
 func probar_torre() -> void:
@@ -3494,8 +3494,8 @@ func probar_torre() -> void:
 			Planta.nombre_de(p), p.nombre, p.mantenimiento >= 0, " · ".join(lista) if not lista.is_empty() else "sin salas",
 			p.sitios[0].salidas.filter(func(s): return s.get("cerrada_sala", false)).size()])
 		nombres.append(Planta.nombre_de(p))
-	print("Torre: plantas %s (esperado: Planta 40, Planta 30, Planta 20, Planta 10 y Sótano)" % ", ".join(nombres))
-	# (19 dic, el dueño) la alarma, con su luz roja y su sirena, en los pasillos de todas las plantas (el sótano no tiene
+	print("Torre: plantas %s (esperado: Planta 14, Planta 13, Planta 12, Planta 11, Planta 10)" % ", ".join(nombres))
+	# (19 dic, el dueño) la alarma, con su luz roja y su sirena, en los pasillos de todas las plantas (la 10 no tiene
 	# pasillo: es la sala del jefe final)
 	for num in range(1, Planta.PLANTAS):
 		Planta.semilla = 4100 + num
@@ -3517,7 +3517,7 @@ func probar_torre() -> void:
 	await montar(0, 0, false)
 	await get_tree().create_timer(0.6).timeout
 	var puertas: Array = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].tipo == "puerta")
-	print("Torre: lugar «%s» (esperado: Planta 40), tiene_llave %s (esperado: true), código %s (esperado: false)" % [lugar.text,
+	print("Torre: lugar «%s» (esperado: Planta 14), tiene_llave %s (esperado: true), código %s (esperado: false)" % [lugar.text,
 		planta.tiene_llave, planta.has("codigo")])
 	print("Torre: con la tarjeta, puertas %s · abiertas %s (esperado: «maestra»/«llave» abiertas y «nunca», las cerradas, no)" % [
 		puertas.map(func(p): return planta.sitios[0].salidas[p.indice].cerrojo), puertas.map(func(p): return p.abierta)])
@@ -3536,10 +3536,10 @@ func probar_torre() -> void:
 
 
 # Con "--captura --edificio torre --departamentos" (tercer edificio, parte 2: cómo se ve; --tipo X, solo ese): el pasillo de
-# la planta 40 y el de la 30 (desde el 6 dic se baja), enteros y sin penumbra, con sus puertas (la del jefe, la de la Sala de
+# la planta 14 y el de la 13 (desde el 6 dic se baja), enteros y sin penumbra, con sus puertas (la del jefe, la de la Sala de
 # especímenes y las demás cerradas con su cartel: 9 dic), y cada sala de la torre, con la puerta abajo y arriba, sin zombis: cuántos
 # muebles lleva (esperado: los puestos a mano en Catalogo.SALAS "<sala>-<tipo>"; los "libre" cuentan igual) y su foto
-# (captura-torre-<tipo>-<lado>.png); en la planta 30, también las alarmas del ascensor encendidas (captura-torre-pasillo-alarma.png),
+# (captura-torre-<tipo>-<lado>.png); en la planta 13, también las alarmas del ascensor encendidas (captura-torre-pasillo-alarma.png),
 # el cartel del HUD delante de cada puerta de arriba (captura-torre-pasillo-cartel.png, delante de una cerrada) y lo que pasa al
 # empujar una cerrada (captura-torre-pasillo-cerrada.png). Luego se cierra
 func probar_departamentos() -> void:
@@ -3570,7 +3570,7 @@ func probar_departamentos() -> void:
 				neon.tiempo = 0.0
 				await get_tree().create_timer(0.15).timeout   # (encendida hasta los 0,6 s)
 				Captura.foto("captura-torre-pasillo-alarma.png")
-				# (una planta 30 con alguna puerta cerrada en la pared de arriba, la de cristal con su cartel)
+				# (una planta 13 con alguna puerta cerrada en la pared de arriba, la de cristal con su cartel)
 				for i in 60:
 					Planta.semilla = 3400 + i
 					var con_cerrada: Dictionary = Planta.generar(2, edificio, jefe_de(2))
@@ -3589,8 +3589,8 @@ func probar_departamentos() -> void:
 						continue
 					var cerrada_sala: bool = salida.get("cerrada_sala", false)
 					var dentro: Dictionary = {} if cerrada_sala else planta.sitios[salida.a]
-					var esperado: String = "PLANTA 30 · CERRADO" if cerrada_sala else "PLANTA 30" if dentro.tipo == "jefe" \
-						else "PLANTA 30 · " + Tienda.nombre(dentro.tienda).to_upper()
+					var esperado: String = "PLANTA 13 · CERRADO" if cerrada_sala else "PLANTA 13" if dentro.tipo == "jefe" \
+						else "PLANTA 13 · " + Tienda.nombre(dentro.tienda).to_upper()
 					johnny.position = puerta.position + Vector2(0, 60)
 					johnny.get_node("Camara").reset_smoothing()
 					await get_tree().create_timer(0.3).timeout
@@ -3626,7 +3626,7 @@ func probar_departamentos() -> void:
 						Captura.foto("captura-torre-pasillo-laboratorio.png")
 				johnny.position.x += 200
 				await get_tree().create_timer(0.2).timeout
-				print("Pasillo de la torre: lejos de las puertas, «%s» (esperado: PLANTA 30)" % lugar.text)
+				print("Pasillo de la torre: lejos de las puertas, «%s» (esperado: PLANTA 13)" % lugar.text)
 	for tipo in Tienda.de_edificio("torre"):
 		if solo != "" and tipo != solo:
 			continue

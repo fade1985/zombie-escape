@@ -273,8 +273,8 @@ const LISTA := {
 			"El juego no se para: muévete arriba o abajo para dejar la rueda. Lo que hayas acertado se guarda."]},
 	"torre": {"grupo": "Más edificios", "titulo": "Torre Velaria", "icono": "torre",
 		"cuando": "Al llegar a Torre Velaria",
-		"lineas": ["Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 40; desde entonces la llevas siempre.",
-			"La torre se baja de arriba abajo: de la Planta 40 hasta el sótano, el laboratorio del Sujeto 1."]},
+		"lineas": ["Las puertas del pasillo de cada planta se abren con la tarjeta de nivel 1 de Velaria. La primera vez la ganas en la Planta 14; desde entonces la llevas siempre.",
+			"La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el laboratorio del Sujeto 1."]},
 	"peligros_torre": {"grupo": "Más edificios", "titulo": "Peligros de la torre", "icono": "alerta",
 		"cuando": "En el primer departamento con peligro",
 		"lineas": ["Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando.",
@@ -282,7 +282,7 @@ const LISTA := {
 			"El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."]},
 	# (6 dic: la llegada a la torre, llegada_torre.gd, al quitarse Johnny las esposas)
 	"llegada": {"grupo": "Más edificios", "titulo": "La llegada a la torre", "icono": "torre",
-		"cuando": "Al quitarte las esposas en la Planta 40",
+		"cuando": "Al quitarte las esposas en la Planta 14",
 		"lineas": ["Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes.",
 			"Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."]},
 	# (16 nov, M121: la alerta pasa a ser la mejora del compuesto VD-7, sin premios)

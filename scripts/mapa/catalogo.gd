@@ -590,7 +590,7 @@ const MUEBLES := {
 	"lectern":         {"len": 40,  "dep": 28, "paredes": "",      "archivo": "torre/atril"},
 	"spotlight":       {"len": 40,  "dep": 36, "paredes": "",      "archivo": "torre/foco"},
 	"stagescreen":     {"len": 160, "dep": 24, "paredes": "",      "archivo": "torre/pantalla-plato"},
-	# el laboratorio de la planta 40 (el Sujeto 1, parte 6): las cápsulas de cristal con un sujeto dentro (la presidenta
+	# el laboratorio de la planta 10 (el Sujeto 1, parte 6): las cápsulas de cristal con un sujeto dentro (la presidenta
 	# las abre: laboratorio.gd cambia el dibujo por el de la abierta) y las mesas de laboratorio sueltas
 	"capsule":         {"len": 48,  "dep": 40, "paredes": "",      "archivo": "torre/capsula"},
 	"capsuleopen":     {"len": 48,  "dep": 40, "paredes": "",      "archivo": "torre/capsula-abierta"},
@@ -1401,7 +1401,7 @@ const SALAS := {
 	},
 	# Los pasillos de Torre Velaria (tercer edificio), puestos a mano como la galería (mismas casillas: las puertas de los
 	# departamentos, en la 12 y la 40; el ascensor, en la 26, con su cartel a la izquierda, en la 22-24): el pasillo de
-	# laboratorio de las plantas 10 a 40, casi vacío (6 dic, el dueño: que se vean las cristaleras de arriba abajo, planta.gd
+	# laboratorio de las plantas 14 a 11, casi vacío (6 dic, el dueño: que se vean las cristaleras de arriba abajo, planta.gd
 	# cristaleras_torre): solo cuatro kentias, delante del trozo de pared blanca que hay entre cada par de cristaleras (en x
 	# 236, 677, 1125 y 1566) (las fuentes de agua de la izquierda de cada puerta, quitadas el 9 dic, el dueño: ahí va el cartel
 	# con el símbolo de la sala, puerta.gd); y el vestíbulo de la planta baja (que no tiene la puerta de la 12), con la recepción, la maqueta de la torre y los

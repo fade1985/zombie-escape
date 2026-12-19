@@ -2,7 +2,7 @@
 # (llegada_torre.gd). Por dentro es un zombi más (está en el grupo "zombis"), así las armas de Johnny le hacen daño y cae
 # como los demás, pero no persigue a nadie ni da zarpazos:
 #   - "escena": anda hasta "meta" (si la tiene) y, quieto, mira hacia "mira". En la cinemática de la azotea y al llegar
-#     a la Planta 40.
+#     a la Planta 14.
 #   - "combate": se queda en su puesto y dispara ráfagas al zombi despierto más cercano que vea. Nunca dispara a Johnny,
 #     ni sus balas dan a las otras élites (bala.gd). Los zombis van a por la élite más cercana (zombi.gd, objetivo).
 # Su dibujo es el de PixelLab («Tropa élite Velaria 160», reducido: assets/sources/tropa-elite-48), montado como el de un

@@ -31,7 +31,7 @@ T = {
     'atril':           (40,  28, 40, 0,  (60, 45, 35),    'liso',     False),
     'foco':            (40,  36, 56, 0,  (45, 45, 50),    'foco',     False),
     'pantalla-plato':  (160, 24, 64, 0,  (35, 38, 45),    'pantalla', False),
-    # el laboratorio de la planta 40 (parte 6, el Sujeto 1): la cápsula de cristal con un sujeto dentro, la misma
+    # el laboratorio de la planta 10 (parte 6, el Sujeto 1): la cápsula de cristal con un sujeto dentro, la misma
     # abierta y vacía (cuando la presidenta la abre) y la mesa de laboratorio
     'capsula':         (48,  40, 72, 0,  (185, 195, 200), 'capsula',  False),
     'capsula-abierta': (48,  40, 72, 0,  (185, 195, 200), 'capsula-abierta', False),

@@ -1,4 +1,4 @@
-# El laboratorio de la planta 40 de Torre Velaria (parte 6 del plan: el Sujeto 1). Lo pone mapa.gd cuando el sitio
+# El laboratorio de la planta 10 de Torre Velaria (parte 6 del plan: el Sujeto 1). Lo pone mapa.gd cuando el sitio
 # lleva "laboratorio" (planta.gd, laboratorio). Hace cuatro cosas:
 #   - La CABINA blindada de la presidenta de Velaria, en medio de la pared de arriba: un ventanal con su marco, las
 #     pantallas de dentro, la presidenta (presidenta.png, de PixelLab) y la consola delante. No se le puede pegar: el
