@@ -8,6 +8,7 @@ Uso: py tools/durmiente_fuego.py
      py tools/superviviente_referencia.py assets/sources/durmiente-fuego-gpt/ 160
      py tools/durmiente_fuego.py borde   (a las referencias de 160: el contorno de 1 píxel, sin las chispas sueltas)
      py tools/durmiente_fuego.py animaciones   (lo bajado de PixelLab, pixellab/, limpio en animaciones/)
+     py tools/hoja_112.py durmiente-fuego-gpt      (la hoja del juego, assets/sprites/zombi-fuego; su ficha, hoja.json)
 """
 import os
 import shutil
@@ -56,6 +57,9 @@ def main():
 
 
 
+VISTAS = ("south", "south-east", "east", "north-east", "north")
+PELAR = 2      # las vueltas de contorno negro que se quitan (como superviviente_160_montar.py)
+OSCURO = 60    # lo que se toma por contorno
 VECINOS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
@@ -79,7 +83,7 @@ def contorno(im):
 
 
 def borde():
-    for vista in ("south", "south-east", "east", "north-east", "north"):
+    for vista in VISTAS:
         ruta = CARPETA + f"referencia-160-{vista}.png"
         im = contorno(Image.open(ruta).convert("RGBA"))
         lienzo = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -88,8 +92,10 @@ def borde():
         print(vista, lienzo.getbbox())
 
 
-def limpio(im):
-    """Un fotograma de PixelLab: fuera lo suelto (chispas que, reducidas, son motas negras) y las puntas grises de las llamas"""
+def limpio(im, grises=None):
+    """Un fotograma de PixelLab: fuera lo suelto (chispas que, reducidas, son motas negras), el contorno negro que pinta
+    (reducir.py pone el suyo: los dos juntos salían muy gruesos) y, al andar, las puntas grises de las llamas ("grises": de
+    qué lado de la cabeza las busca; la máscara y su filtro también son grises y no se tocan)"""
     im = im.convert("RGBA")
     W, H = im.size
     px = im.load()
@@ -97,16 +103,19 @@ def limpio(im):
     def hay(x, y):
         return 0 <= x < W and 0 <= y < H and px[x, y][3] > 0
 
-    # lo gris u oscuro que queda al aire por encima de los hombros (el traje y la máscara no: les rodea el fuego)
     caja = im.getbbox()
-    if caja[3] - caja[1] > caja[2] - caja[0]:   # (tumbado, no)
-        for _ in range(8):
-            fuera = [(x, y) for y in range(caja[1], caja[1] + 62) for x in range(caja[0], caja[2]) if hay(x, y)
-                     and max(px[x, y][:3]) < 150 and max(px[x, y][:3]) - min(px[x, y][:3]) < 48
-                     and (y < caja[1] + 26 or not W // 2 - 20 < x < W // 2 + 20)
-                     and sum(hay(x + i, y + j) for i, j in VECINOS) < 4]
-            for q in fuera:
-                px[q] = (0, 0, 0, 0)
+    for _ in range(8 if grises else 0):
+        fuera = [(x, y) for y in range(caja[1], caja[1] + 62) for x in range(caja[0], caja[2]) if hay(x, y)
+                 and max(px[x, y][:3]) < 150 and max(px[x, y][:3]) - min(px[x, y][:3]) < 48
+                 and (y < caja[1] + 22 or x < W // 2 - 20 or grises == "los dos" and x > W // 2 + 20)
+                 and sum(hay(x + i, y + j) for i, j in VECINOS) < 4]
+        for q in fuera:
+            px[q] = (0, 0, 0, 0)
+    for _ in range(PELAR):
+        fuera = [(x, y) for y in range(H) for x in range(W) if hay(x, y) and max(px[x, y][:3]) < OSCURO
+                 and sum(hay(x + i, y + j) for i, j in VECINOS) < 4]
+        for q in fuera:
+            px[q] = (0, 0, 0, 0)
     # solo el trozo más grande
     visto, mayor = set(), []
     for y in range(H):
@@ -130,21 +139,74 @@ def limpio(im):
         for x in range(W):
             if (x, y) not in queda:
                 px[x, y] = (0, 0, 0, 0)
+    # (sin el contorno, los pies quedaban PELAR píxeles más arriba)
+    baja = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    baja.paste(im, (0, PELAR))
+    return baja
+
+
+def sin_inventos(im, anim, d, n):
+    """Lo que PixelLab pintó de más: el aro blanco de aire y el cinturón negro al soplar de lado, y la sangre al caer en diagonal"""
+    im = im.convert("RGBA")
+    W, H = im.size
+    px = im.load()
+    if anim == "lanzar" and d == "east" and n >= 1:
+        for y in range(70, 115):
+            for x in range(157, W):
+                if px[x, y][3] and min(px[x, y][:3]) > 170:
+                    px[x, y] = (0, 0, 0, 0)
+
+        def claro(x, y):
+            return px[x, y][3] and min(px[x, y][:3]) > 120
+        # el cinturón: rayas oscuras de 1 a 4 de alto con traje blanco por encima y por debajo
+        for x in range(W):
+            y = 104
+            while y < 140:
+                if px[x, y][3] and not claro(x, y) and claro(x, y - 1):
+                    for largo in range(1, 6):
+                        if claro(x, y + largo):
+                            for q in range(y, y + largo):
+                                px[x, q] = px[x, y - 1]
+                            break
+                y += 1
+    if anim == "caer" and d == "south-east" and n >= 9:
+        for y in range(H // 2, H):
+            for x in range(W):
+                r, g, b, a = px[x, y]
+                if a and r > 110 and g < 62 and b < 50 and y > im.getbbox()[3] - 14:
+                    px[x, y] = (0, 0, 0, 0)
     return im
+
+
+# Los fotogramas que se usan de los de PixelLab, en orden (el 0, siempre el de pie). Al lanzar fuego, los dos últimos son los que
+# se repiten mientras sopla (zombi_fuego.gd). De espaldas abría los brazos en cruz de golpe: se queda en los de antes
+ORDEN = {("lanzar", "north-east"): (0, 1, 2, 3, 4, 4, 5, 5, 4), ("lanzar", "north"): (0, 2, 2, 3, 4, 5, 5, 8, 5)}
+# Quieto solo se hizo de frente: en las demás, los primeros de coger aire, ida y vuelta (respira y arde). En el 1 de espaldas las
+# llamas parecían unos cuernos
+# (y de espaldas solo dos: con el tercero movía los pies)
+QUIETO = {"south-east": (0, 0, 1, 2, 1, 0, 1, 2, 1), "east": (0, 0, 1, 2, 1, 0, 1, 2, 1),
+          "north-east": (0, 0, 0, 1, 1, 0, 0, 1, 1), "north": (0, 0, 0, 2, 2, 0, 0, 2, 2)}
 
 
 def animaciones():
     de, a = CARPETA + "pixellab", CARPETA + "animaciones"
     shutil.rmtree(a, ignore_errors=True)
     os.makedirs(a + "/rotaciones")
-    for vista in ("south", "south-east", "east", "north-east", "north"):
-        shutil.copy(CARPETA + f"referencia-160-{vista}.png", f"{a}/rotaciones/{vista}.png")
-    for anim in sorted(os.listdir(de)):
-        for d in sorted(os.listdir(f"{de}/{anim}")):
+    for vista in VISTAS:
+        limpio(Image.open(CARPETA + f"referencia-160-{vista}.png")).save(f"{a}/rotaciones/{vista}.png")
+    for anim in ("quieto", "andar", "lanzar", "caer"):
+        for d in VISTAS:
+            origen = anim if os.path.isdir(f"{de}/{anim}/{d}") else "lanzar"
+            n = len(os.listdir(f"{de}/{origen}/{d}"))
+            orden = ORDEN.get((anim, d), range(n)) if origen == anim else QUIETO[d]
             os.makedirs(f"{a}/{anim}/{d}")
-            for n in sorted(os.listdir(f"{de}/{anim}/{d}")):
-                limpio(Image.open(f"{de}/{anim}/{d}/{n}")).save(f"{a}/{anim}/{d}/{n}")
-            print(anim, d)
+            hechos = {}
+            for i, k in enumerate(orden):
+                if k not in hechos:
+                    f = sin_inventos(Image.open(f"{de}/{origen}/{d}/frame_{k:03d}.png"), origen, d, k)
+                    hechos[k] = limpio(f, None if anim != "andar" else "los dos" if d in ("south", "north") else "atrás")
+                hechos[k].save(f"{a}/{anim}/{d}/frame_{i:03d}.png")
+            print(anim, d, len(orden))
 
 
 if __name__ == "__main__":

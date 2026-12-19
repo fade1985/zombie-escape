@@ -11,6 +11,7 @@ LA CINEMÁTICA DE LA FUGA DEL LABORATORIO (Torre Velaria) · la idea del dueño,
 Hecho: el dibujo de GPT, el tamaño (el A: 47 de alto y un 15 % más ancho) y la hoja del juego, assets/sprites/personal-laboratorio
 (quieto, respirar, hablar de lado y quemarse de frente y de lado).
 Y colocados en el laboratorio (scripts/peligros/personal_laboratorio.gd y scripts/mapa/trabajador.gd), sin horda mientras tanto.
-El durmiente de fuego: su dibujo de GPT y sus referencias de 160, en assets/sources/durmiente-fuego-gpt/ (con los textos para
-PixelLab, sin lanzar). La llamarada le sale de la máscara de gas (el dueño).
-Falta: sus animaciones, su llamarada en el juego y la cinemática.
+El durmiente de fuego: su dibujo de GPT y sus referencias de 160, en assets/sources/durmiente-fuego-gpt/ (con los textos de
+PixelLab). La llamarada le sale de la máscara de gas (el dueño).
+Su hoja del juego, con todas sus animaciones: assets/sprites/zombi-fuego.
+Falta: ponerlo en el juego con su llamarada y la cinemática.

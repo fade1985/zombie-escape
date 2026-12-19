@@ -481,6 +481,8 @@ for d in DIRS:
 # ═════════════ Las animaciones de la ficha ═════════════
 SANGRE = FICHA.get('sangre', {})
 bloques = [('still', quieto, {'fps': 1, 'loop': True}), ('idle', reposo, {'fps': REPOSO.get('fps', 1.5), 'loop': True})]
+if 'idle' in FICHA['animaciones']:   # (con su propio reposo dibujado, no hace falta el de bajar la cintura: el de fuego, 19 dic)
+    bloques.pop()
 for nombre, a in FICHA['animaciones'].items():
     por_dir = {}
     for d in (['south'] if a.get('solo_de_cara') else PROPIAS):

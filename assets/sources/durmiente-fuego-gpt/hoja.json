@@ -1,0 +1,11 @@
+{
+  "sprite": "zombi-fuego",
+  "lienzo": {"casilla": 220, "pose": 160},
+  "reducir": {"casilla": 96, "pies": [48, 84], "borde": "#050202", "k": 0.3533},
+  "animaciones": {
+    "idle": {"de": "quieto", "desde": 1, "fps": 8, "bucle": true, "alinear": true},
+    "walk": {"de": "andar", "fps": 10},
+    "attack": {"de": "lanzar", "desde": 1, "duracion": 0.8, "impacto": 6, "alinear": true},
+    "death": {"de": "caer", "desde": 1, "duracion": 1.1, "alinear": true}
+  }
+}

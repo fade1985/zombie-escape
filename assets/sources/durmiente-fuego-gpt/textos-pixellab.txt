@@ -1,16 +1,21 @@
 TEXTOS PARA PIXELLAB: EL DURMIENTE DE FUEGO DE TORRE VELARIA (160 px, 19 dic)
-LANZADO (19 dic): el personaje y las cuatro animaciones de frente, 20 generaciones. Faltan las otras cuatro direcciones.
-Personaje: «Durmiente de fuego Velaria 160», id 6554fb32-b451-4f7b-a222-7c4ce8c9e105.
-Grupos: quieto b2cb029f-1bbc-444f-9a17-f340bf831ebd · andar e883c9ea-c481-4f16-b32a-5eb0cdf0547e (stride 1,15, arm_swing 0,6) ·
-lanzar fuego a1c0610a-dd64-408e-8dec-99551dfd409f (en los dos últimos, el filtro de la máscara se enciende: ahí sale la llamarada) ·
-caer d2b01b6d-756b-4bd8-94a8-562fb7b1e7fe (12 fotogramas). Bajadas tal cual en pixellab/ y limpias en animaciones/.
+LANZADO (19 dic): el personaje y sus animaciones en las cinco direcciones, 60 generaciones.
+Personaje: «Durmiente de fuego Velaria 160», id 6554fb32-b451-4f7b-a222-7c4ce8c9e105. Grupos:
+  quieto        sur b2cb029f-1bbc-444f-9a17-f340bf831ebd (en las demás, los primeros de lanzar; durmiente_fuego.py)
+  andar         las cinco, e883c9ea-c481-4f16-b32a-5eb0cdf0547e (stride 1,15, arm_swing 0,6)
+  lanzar fuego  sur a1c0610a-dd64-408e-8dec-99551dfd409f · sureste 82faa12c-d042-45b1-a82b-6947ac8ff446 (al soplar se le encienden los
+                ojos) · este 2b7aab4d-7ffb-4eb4-b4bb-0c59b4093027 (un aro blanco y un cinturón inventados, quitados) · noreste
+                234005f7-7174-48bf-bc47-ae35bc7eccc7 y norte 79d52c06-a278-4fe0-a888-6444893b8ff5 (acababan con los brazos en cruz)
+  caer          sur d2b01b6d-756b-4bd8-94a8-562fb7b1e7fe · sureste 673871ed-5e0f-4b9b-8e60-3adf7e5c2df5 (algo de sangre, quitada) ·
+                este b4a07010-ceb0-4397-8bf3-72b85149434b · noreste 6052eb02-5a74-488e-9df4-738575283fe4 · norte
+                642dc717-b3b0-4899-beb7-145df834d039
+Bajadas tal cual en pixellab/, limpias en animaciones/ y montadas con hoja_112.py (hoja.json) en assets/sprites/zombi-fuego.
 Es el personal del laboratorio ya mutado. Referencias: referencia-160-<vista>.png (cómo salen, en tools/durmiente_fuego.py).
 Tamaño en el juego (lo eligió el dueño): el del trabajador, 46 de cuerpo y 55 con las llamas (tamano.json).
 La llamarada no va en el dibujo: la pinta el juego, y sale de la máscara de gas. Las del oeste, en espejo.
 
 COSTE: personaje 4 · quieto, de frente, 6 · andar (esqueleto, 3 por dirección) 15 · lanzar fuego (v3, 6 por dirección) 30 ·
-caer (modo barato, 1 por dirección) 5. Todo, 60 generaciones. Primero, solo de frente (4 + 6 + 3 + 6 + 1 = 20) y un GIF; si
-gusta, las otras cuatro direcciones (40).
+caer (modo barato, 1 por dirección) 5.
 
 PERSONAJE: mutated laboratory worker in a white hooded hazmat suit that is burning from the inside, black full-face gas mask with one round filter, blue gloves, black boots, orange and yellow flames coming out of the torn holes of the suit, the shoulders and the top of the hood, purple crescent moon logo inside a circle on the back
 
@@ -21,3 +26,6 @@ ANDAR (skeleton-v3, walking-8-frames): burning mutated worker walks forward with
 LANZAR FUEGO (v3, 8 fotogramas; en cada vista cambia «facing the viewer» por la suya): burning mutated worker facing the viewer leans back and swells his chest while taking a deep breath through the gas mask, then thrusts his head and chest forward and holds that pose with his arms spread back, blowing hard through the round filter of the mask; the flames on his head flare up bigger; both feet stay planted in place without stepping, he does not turn and he keeps facing the viewer the whole time; no fire stream, no fireball and no smoke are drawn coming out of the mask
 
 CAER (modo barato): burning mutated worker facing the viewer loses his strength, drops to his knees and falls to the ground, where he stays lying still while the flames on his suit become smaller; no blood
+
+LAS DEMÁS VISTAS: los mismos textos, diciendo cómo se le ve y hacia dónde va («seen in side view, facing right», «seen in three-quarter front
+view, facing the lower right», «seen from behind, facing away from the viewer, with the round moon logo visible on his back»...).
