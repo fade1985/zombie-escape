@@ -77,6 +77,7 @@ func irse() -> void:
 # Una máquina revienta: la explosión, justo delante de ella, los cristales que saltan y el destello
 func reventar(mueble: Node2D) -> void:
 	rotas.append(mueble)
+	apagar_pantallas(mueble)
 	var s := Sprite2D.new()
 	s.texture = ESTALLIDO
 	s.hframes = 5
@@ -97,6 +98,13 @@ func reventar(mueble: Node2D) -> void:
 	Luz.destello(self, mueble.position + Vector2(0, -30), 260.0, 0.7, 1.3, Color("#b070ff"))
 	Cachos.lanzar(mapa.cosas, mueble.position + Vector2(0, 6), 8, {"hoja": preload("res://assets/sprites/cachos-cristal.png"), "color": MORADO,
 		"efecto": "", "salpicones": 12, "mancha": 0.0})
+
+
+# Sus pantallas y botones encendidos (luz_mueble.gd) se apagan para siempre
+static func apagar_pantallas(mueble: Node2D) -> void:
+	var luz := mueble.get_node_or_null("Luz")
+	if luz:
+		luz.visible = false
 
 
 func _process(delta: float) -> void:

@@ -45,6 +45,7 @@ const ALARMAS := {
 	"arriba": {"tienda": [0.55, 18.34], "calidad": [6.0], "investigacion": [4.5], "camara_fria": [7.906], "esclusa": [7.0],
 		"lavado": [7.625], "residuos": [5.7]}}
 const CASILLA := 32.0
+const FUGA := preload("res://scripts/peligros/fuga_mutageno.gd")
 const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle hablar al otro (segundos: de, a)
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
 const FRASES := [[0, "¡¡¡HA FALLADO EL SISTEMA!!!", 2.3], [1, "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!", 2.7]]   # [traducir]
@@ -78,14 +79,17 @@ func montar(d: Dictionary, m: Node) -> void:
 	datos = d
 	mapa = m
 	name = "PersonalLaboratorio"   # no-tr (nombre de nodo)
+	for s in m.sitio.apt.salas:
+		if s.uso == "tienda":
+			sala = s.id
 	if d.hecho:
+		for mueble in las_que_revientan():   # (siguen rotas al volver)
+			FUGA.apagar_pantallas(mueble)
 		return
 	callada = 0.0 if d.get("parada", false) else INF
 	var apt: Dictionary = m.sitio.apt
 	var sitios: Dictionary = SITIOS[apt.entrada.lado]
 	for s in apt.salas:
-		if s.uso == "tienda":
-			sala = s.id
 		for lugar in sitios.get(s.uso, []):
 			var pies := Vector2(s.c0 + lugar[0], s.f0 + lugar[1]) * CASILLA
 			var quien := Trabajador.new()
@@ -150,7 +154,7 @@ func escena(johnny: Node2D) -> void:
 	await esperar(SUSTO)
 	for f in FRASES:
 		await decir(f)
-	await reventar_maquinas(medio)
+	await reventar_maquinas()
 	for quien in todos:
 		quien.poner_modo("quemarse")
 	for q in QUEJAS:
@@ -203,6 +207,11 @@ func apagar() -> void:
 	Sonido.tocar("apagon")
 	for n in get_tree().get_nodes_in_group("neon_torre"):
 		n.corte = true
+	# las pantallas y los botones de los aparatos se van un momento y vuelven, cada uno a su tiempo (luz_mueble.gd)
+	for m in mapa.muebles:
+		var luz: Node = m.get_node_or_null("Luz")
+		if luz:
+			luz.fallo = randf_range(0.7, 1.8)
 
 
 func sonar(delta: float) -> void:
@@ -213,24 +222,33 @@ func sonar(delta: float) -> void:
 		Sonido.tocar("alarma")
 
 
-func reventar_maquinas(medio: Vector2) -> void:
-	humo = preload("res://scripts/peligros/fuga_mutageno.gd").new()
+func reventar_maquinas() -> void:
+	humo = FUGA.new()
 	humo.montar(mapa)
 	mapa.add_child(humo)
-	var maquinas: Array = mapa.muebles.filter(func(m): return m.zona == sala)
-	var lado := 1.0
-	for tipo in REVIENTAN:
-		# una a la izquierda de los dos y la siguiente a la derecha
-		lado = -lado
-		for m in maquinas:
-			if m.datos.tipo == tipo and signf(m.position.x - medio.x) == lado:
-				maquinas.erase(m)
-				humo.reventar(m)
-				if humo.t < 0.0:
-					humo.soltar(m.position, hablan.map(func(q): return q.position), sala)
-				break
+	for m in las_que_revientan():
+		humo.reventar(m)
+		if humo.t < 0.0:
+			humo.soltar(m.position, hablan.map(func(q): return q.position), sala)
 		await esperar(ENTRE)
 	await esperar(HUMEA)
+
+
+# Las máquinas de producción que explotan (REVIENTAN), en orden: una a la izquierda de la sala y la siguiente a la derecha
+func las_que_revientan() -> Array:
+	var s: Dictionary = mapa.sitio.apt.salas[sala]
+	var medio: float = (s.c0 + s.ancho / 2.0) * CASILLA
+	var maquinas: Array = mapa.muebles.filter(func(m): return m.zona == sala)
+	var lista := []
+	var lado := 1.0
+	for tipo in REVIENTAN:
+		lado = -lado
+		for m in maquinas:
+			if m.datos.tipo == tipo and signf(m.position.x - medio) == lado:
+				maquinas.erase(m)
+				lista.append(m)
+				break
+	return lista
 
 
 # Se prende del todo y, en su sitio, queda el durmiente de fuego

@@ -1,0 +1,73 @@
+# Lo que luce de los aparatos del laboratorio de la torre (19 dic, el dueño): sus pantallas, pilotos y botones, en una capa aparte
+# (mueble-<tipo>-luz.png) que el juego pinta encima del mueble sin que le afecte la oscuridad (mueble.gd, luz_mueble.gd). Sale del propio
+# dibujo del mueble: los píxeles de cada pantalla o botón, avivados, con un resplandor alrededor. Son 8 cuadros, uno al lado del
+# otro, que se turnan: los pilotos que parpadean se apagan en algunos.
+#   py tools/luces_laboratorio.py          (después, importar: --headless --path . --import)
+# Si se cambia el dibujo de uno de estos muebles, hay que mirar otra vez dónde están sus luces.
+from PIL import Image, ImageFilter
+
+CUADROS = 8
+FIJA = "11111111"
+LENTO = "11110000"
+A_RATOS = "11111011"
+DOBLE = "10100000"
+# mueble: [(x0, y0, x1, y1, cuándo luce, color)], en píxeles del dibujo, sin contar x1 ni y1. Sin color, el del dibujo, avivado
+LUCES = {
+    "labbrazo": [(7, 22, 14, 26, FIJA), (7, 27, 9, 29, FIJA), (10, 27, 11, 29, LENTO), (12, 27, 14, 29, A_RATOS)],
+    "labcabina": [(73, 27, 79, 33, FIJA), (75, 0, 79, 3, DOBLE), (75, 3, 79, 6, LENTO), (75, 6, 79, 10, FIJA)],
+    "labcampana": [(35, 14, 37, 16, FIJA, "#3df05a")],
+    "labpanel": [(3, 3, 12, 10, FIJA), (3, 12, 5, 14, LENTO, "#2ef05a"), (6, 15, 9, 18, FIJA)],
+    "lablinea": [(108, 11, 117, 16, FIJA), (108, 19, 110, 21, FIJA, "#2ef07a"), (112, 19, 113, 21, LENTO, "#ffb030"), (115, 19, 117, 21, A_RATOS),
+                 (112, 23, 115, 26, FIJA), (113, 0, 115, 3, DOBLE), (113, 3, 115, 5, LENTO), (113, 5, 115, 8, FIJA)],
+    "labguantes": [(39, 5, 44, 8, FIJA)],
+    "labreactor": [(8, 42, 18, 46, FIJA), (14, 48, 16, 50, LENTO, "#3df06a"), (17, 48, 18, 50, A_RATOS, "#ff4040")],
+    "lablautoclave": [(35, 10, 41, 14, FIJA), (33, 18, 35, 20, LENTO, "#ff5040"), (36, 18, 39, 20, FIJA, "#3a8cff"), (40, 18, 42, 20, A_RATOS, "#ff5040")],
+    "labllavadora": [(9, 6, 13, 9, FIJA)],
+    "labrcompactadora": [(2, 18, 4, 20, FIJA, "#58f060"), (2, 20, 4, 22, LENTO, "#ff4030")],
+    "labfcongelador": [(5, 17, 9, 19, FIJA)],
+    "labfnevera": [(4, 4, 7, 6, FIJA, "#58e0e8"), (11, 4, 12, 6, FIJA, "#ff4848"), (15, 4, 16, 6, LENTO, "#ff4848"),
+                   (21, 4, 22, 6, FIJA, "#4a90ff"), (24, 4, 25, 6, A_RATOS, "#4a90ff")],
+}
+# las dos pantallas de la mesa del microscopio se buscan por su color (no son un rectángulo justo): todo lo azul vivo de esta zona
+PANTALLAS_AZULES = {"labmicroscopio": (18, 0, 62, 16)}
+
+
+def avivar(c, k=1.18):
+    m = max(c[:3]) or 1
+    k = min(k, 255 / m)
+    return tuple(int(v * k) for v in c[:3]) + (255,)
+
+
+def rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+
+
+for tipo in sorted(set(LUCES) | set(PANTALLAS_AZULES)):
+    ruta = f"assets/sprites/mueble-{tipo}.png"
+    im = Image.open(ruta).convert("RGBA")
+    w, h = im.size
+    tira = Image.new("RGBA", (w * CUADROS, h), (0, 0, 0, 0))
+    for n in range(CUADROS):
+        nucleo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        for luz in LUCES.get(tipo, []):
+            x0, y0, x1, y1, cuando = luz[:5]
+            if cuando[n] != "1":
+                continue
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    c = im.getpixel((x, y))
+                    if c[3]:
+                        nucleo.putpixel((x, y), rgb(luz[5]) if len(luz) > 5 else avivar(c))
+        if tipo in PANTALLAS_AZULES:
+            x0, y0, x1, y1 = PANTALLAS_AZULES[tipo]
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    c = im.getpixel((x, y))
+                    if c[3] and c[2] >= 170 and c[2] > c[0] * 1.5:
+                        nucleo.putpixel((x, y), avivar(c))
+        # el resplandor: premultiplicado, para que no se oscurezca al difuminar
+        halo = nucleo.convert("RGBa").filter(ImageFilter.GaussianBlur(1.8)).convert("RGBA")
+        halo.putalpha(halo.split()[3].point(lambda v: min(140, int(v * 1.1))))
+        tira.paste(Image.alpha_composite(halo, nucleo), (w * n, 0))
+    tira.save(ruta.replace(".png", "-luz.png"))
+    print(f"{tipo}: {w}x{h}, {CUADROS} cuadros")

@@ -3901,6 +3901,17 @@ func probar_fuga() -> void:
 		print("Fuga (%s) · muertos todos: limpio %s, a oscuras %s, alarmas en marcha %s (esperado: true, false, true)" % [lado, sitio.limpio, p.apagado, siguen])
 		if not sitio.limpio or p.apagado or not siguen:
 			fallos.append("después " + lado)
+		# al volver, las máquinas que reventaron siguen con sus pantallas apagadas y las demás, encendidas (luz_mueble.gd)
+		await montar(0, 0, false)
+		await get_tree().create_timer(0.3).timeout
+		await montar(cual, 0, false)
+		await get_tree().create_timer(0.5).timeout
+		var luces: Array = mapa.muebles.map(func(m): return m.get_node_or_null("Luz")).filter(func(l): return l != null)
+		var apagadas: int = luces.filter(func(l): return not l.visible).size()
+		var rotas: int = peligro_de("personal").las_que_revientan().size()
+		print("Fuga (%s) · al volver: aparatos con luces %d, apagados %d (esperado: %d)" % [lado, luces.size(), apagadas, rotas])
+		if apagadas != rotas or rotas == 0 or luces.size() <= rotas:
+			fallos.append("pantallas " + lado)
 	if not fallos.is_empty():
 		Captura.fallar("la fuga del laboratorio: %s" % [fallos])
 		return

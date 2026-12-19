@@ -30,6 +30,8 @@ ya no usa nadie están en `tools/viejos/`.
   herramienta; los textos de PixelLab, en `textos-pixellab.txt`). 47 de alto, por su `tamano.json`, que lee
   `superviviente_160_montar.py`. La idea de la cinemática de la fuga, en `idea-del-dueno.txt`.
   La explosión y el humo de esa fuga, de PixelLab (`assets/sources/fuga-laboratorio/`, con sus textos), los monta `fuga_laboratorio.py`.
+  Las pantallas, pilotos y botones encendidos de sus aparatos (`mueble-lab*-luz.png`, que `luz_mueble.gd` pinta sin oscuridad) los saca
+  `luces_laboratorio.py` del propio dibujo de cada mueble: si se cambia uno, revisar ahí dónde están sus luces y volver a pasarla.
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con
