@@ -449,7 +449,7 @@ func _draw() -> void:
 		# en un tabique de lado: el umbral, el suelo del hueco, que lo llena de lado a lado del grueso del muro (al
 		# abrirse se va: abierta, la puerta se ordena por arriba y les taparía los pies a los que pasan)
 		if abierta < 1.0:
-			var umbral := Color("#2b3036") if acero else Color("#4b505c") if trastero or madera == METAL else Color("#4a3428")
+			var umbral := Color("#2b3036") if acero else Color("#4b505c") if trastero or madera == METAL or madera == METAL_LAB else Color("#4a3428")
 			var borde := LINEA
 			umbral.a = 1.0 - abierta
 			borde.a = 1.0 - abierta
