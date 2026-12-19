@@ -178,6 +178,9 @@ const EFECTOS := {
 	"carrito": {"hueco": 300, "notas": [[90, 0.5, "cuadrada", 0.03, 30, 0.0], [600, 0.45, "ruido", 0.012, -200, 0.0]]},
 	"confeti": {"hueco": 120, "notas": [[260, 0.08, "cuadrada", 0.06, -180], [3000, 0.25, "ruido", 0.02, -1500, 0.02]]},
 	# los eventos sorpresa (eventos.gd): la sirena de la alarma de incendios
+	# (la misma, más floja: la sirena que no para en el pasillo de la torre, neon_torre.gd)
+	"alarma_lejos": {"fijo": true, "hueco": 400, "notas": [[720, 0.4, "triangulo", 0.012, 380, 0.0], [1100, 0.4, "triangulo", 0.012, -380, 0.4],
+		[720, 0.4, "triangulo", 0.012, 380, 0.8], [1100, 0.4, "triangulo", 0.012, -380, 1.2]]},
 	"alarma": {"fijo": true, "hueco": 400, "notas": [[720, 0.4, "triangulo", 0.03, 380, 0.0], [1100, 0.4, "triangulo", 0.03, -380, 0.4],
 		[720, 0.4, "triangulo", 0.03, 380, 0.8], [1100, 0.4, "triangulo", 0.03, -380, 1.2]]},
 }

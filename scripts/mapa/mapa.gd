@@ -1501,6 +1501,7 @@ func poner_apliques() -> void:
 const NEON_TORRE := preload("res://scripts/mapa/neon_torre.gd")
 func poner_neon_torre() -> void:
 	var neon := NEON_TORRE.new()
+	neon.suena = sitio.tipo == "pasillo"   # (19 dic, el dueño: la alarma del pasillo, también con su sirena)
 	neon.position = Vector2(0, MURO + 1)
 	neon.desde = MURO
 	neon.hasta = sitio.ancho - MURO

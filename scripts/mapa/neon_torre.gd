@@ -21,6 +21,7 @@ const ALARMA_OFF := preload("res://assets/sprites/alarma-torre-apagada.png")
 const LUZ_SUAVE := preload("res://escenas/luces/luz_suave.tres")
 const ALARMA_Y := -76.0                       # el centro de cada alarma, por encima del pie del muro (entre el tubo de arriba y el lector)
 const ALARMA_CICLO := 1.2                     # cada cuánto se enciende, en segundos (la mitad del tiempo, encendida)
+const SIRENA := 1.7                           # cada cuánto vuelve a sonar la sirena (dura 1,6: no para)
 const ALARMA_COLOR := Color(1.0, 0.12, 0.08)  # la luz roja que echa
 
 var desde := 64.0       # de dónde a dónde va (lo pone mapa.gd), en unidades desde el pie del muro
@@ -32,6 +33,8 @@ var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los 
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
 var tiempo := 0.0
 var corte := false       # sin luz: los tubos, apagados (la fuga del laboratorio, personal_laboratorio.gd)
+var suena := false      # si además suena la sirena, floja (en el pasillo; la del laboratorio, personal_laboratorio.gd)
+var sirena := 0.0       # lo que falta para que vuelva a sonar
 var alarma := true      # si las alarmas parpadean (en la llegada a la torre, apagadas hasta que suena la alarma: llegada_torre.gd)
 
 
@@ -78,6 +81,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	tiempo += delta
+	if suena:
+		sirena = sirena - delta if alarma else SIRENA   # (en la llegada, la primera vez suena fuerte: llegada_torre.gd)
+		if sirena <= 0.0:
+			sirena = SIRENA
+			Sonido.tocar("alarma_lejos")
 	for roja in luces_alarma:
 		roja.visible = alarma_encendida()
 	for t in luces:

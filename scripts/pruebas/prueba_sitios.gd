@@ -3546,7 +3546,8 @@ func probar_departamentos() -> void:
 				Captura.foto("captura-torre-pasillo-%d-%s.png" % [num, lado])
 			if num == 2:   # (y las alarmas del ascensor y de los lectores, encendidas: captura-torre-pasillo-alarma.png)
 				var neon: Node = get_tree().get_first_node_in_group("neon_torre")
-				print("Pasillo de la torre: alarmas %d (esperado: 4)" % neon.alarmas.size())
+				print("Pasillo de la torre: alarmas %d (esperado: 4) · sirena %s (esperado: true)" % [neon.alarmas.size(),
+					neon.suena and Time.get_ticks_msec() - int(Sonido.ultimo.get("alarma_lejos", -9999)) < 4000])
 				johnny.position = Vector2(planta.sitios[0].ancho * 0.5, planta.sitios[0].alto / 2.0)
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.3).timeout
