@@ -497,6 +497,12 @@ MUEBLES = {
     "labrcubo": ("assets/sources/laboratorio-gpt/cubo-rojo-gpt.webp", "assets/sprites/mueble-labrcubo.png", 15, 26, True),
     "labrbidon": ("assets/sources/laboratorio-gpt/bidon-gpt.webp", "assets/sprites/mueble-labrbidon.png", 17, 24, True),
     "labrcarro": ("assets/sources/laboratorio-gpt/carro-jaula-gpt.webp", "assets/sprites/mueble-labrcarro.png", 36, 40, True, (), "negro"),
+    # y los de la cámara fría y almacén (19 dic, el dueño): la nevera doble de cristal, el congelador, la estantería de cajas
+    # y el palé con cajas
+    "labfnevera": ("assets/sources/laboratorio-gpt/nevera-gpt.webp", "assets/sprites/mueble-labfnevera.png", 37, 60, True),
+    "labfcongelador": ("assets/sources/laboratorio-gpt/congelador-gpt.webp", "assets/sprites/mueble-labfcongelador.png", 26, 60, True),
+    "labfcajas": ("assets/sources/laboratorio-gpt/estanteria-cajas-gpt.webp", "assets/sprites/mueble-labfcajas.png", 35, 60, True),
+    "labfpale": ("assets/sources/laboratorio-gpt/pale-cajas-gpt.webp", "assets/sprites/mueble-labfpale.png", 37, 40, True),
     "lablcarro": ("assets/sources/laboratorio-gpt/carro-gpt.webp", "assets/sprites/mueble-lablcarro.png", 24, 29, True, (), "negro"),
     "lablestanteria": ("assets/sources/laboratorio-gpt/estanteria-vidrio-gpt.webp", "assets/sprites/mueble-lablestanteria.png", 48, 57, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)

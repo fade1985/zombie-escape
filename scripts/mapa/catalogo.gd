@@ -149,6 +149,11 @@ const MUEBLES := {
 	"labrbidon": {"len": 34, "dep": 30, "paredes": "todas", "archivo": "bidon-gpt"},
 	"labrbidones": {"len": 98, "dep": 54, "paredes": "", "archivo": "bidon-gpt"},   # (16 dic, el dueño: ocho amontonados en filas; tools/bidones_amontonados.py)
 	"labrcarro": {"len": 72, "dep": 32, "paredes": "", "archivo": "carro-jaula-gpt"},
+	# y los de la cámara fría y almacén (19 dic, el dueño)
+	"labfnevera": {"len": 74, "dep": 24, "paredes": "", "archivo": "nevera-gpt"},
+	"labfcongelador": {"len": 52, "dep": 24, "paredes": "", "archivo": "congelador-gpt"},
+	"labfcajas": {"len": 70, "dep": 24, "paredes": "", "archivo": "estanteria-cajas-gpt"},
+	"labfpale": {"len": 74, "dep": 40, "paredes": "", "archivo": "pale-cajas-gpt"},
 	# y su banco, de GPT (tools/muebles_gpt.py): de acero inoxidable con listones de madera, en medio del pasillo (17 nov)
 	"bancogaleria": {"len": 96, "dep": 36,  "paredes": "",      "archivo": "banco-galeria-gpt"},
 	# el espejo de arco de los probadores de la tienda de ropa, de GPT (tools/muebles_gpt.py; 18 nov, el dueño): en la pared de arriba
@@ -1267,9 +1272,14 @@ const SALAS := {
 	"residuos-laboratorio": {"colocados": {
 		"abajo": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 9.45], ["labrbidones", 5.44, "libre", 9.1]],
 		"arriba": [["labrcompactadora", 1.53125], ["labrestanteria", 3.375], ["labrmesa", 5.6875], ["labrcubo", 2.4, "derecha"], ["labrcarro", 1.15, "libre", 6.48], ["labrbidones", 5.44, "libre", 6.15]]}},
+	# la cámara fría y almacén (19 dic, el dueño): en la pared de arriba, la nevera doble, el congelador, las dos estanterías de reactivos y la
+	# de cajas, con el mismo hueco entre ellas (con la puerta abajo, hasta la puerta a producción; con la puerta arriba, la pared entera);
+	# abajo, en fila contra el tabique, tres palés con cajas desde la esquina de la izquierda y los dos contenedores de cápsulas
 	"camara_fria-laboratorio": {"colocados": {
-		"abajo": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 6.0], ["labcapsulas", 11.8, "libre", 6.0]],
-		"arriba": [["labestanteria", 2.5], ["labestanteria", 5.75], ["labcapsulas", 9.5, "libre", 4.5], ["labcapsulas", 11.8, "libre", 4.5]]}},
+		"abajo": [["labfnevera", 1.49], ["labfcongelador", 3.792], ["labestanteria", 6.406], ["labestanteria", 9.677], ["labfcajas", 12.573],
+			["labfpale", 1.25, "libre", 9.31], ["labfpale", 3.8, "libre", 9.31], ["labfpale", 6.35, "libre", 9.31], ["labcapsulas", 9.0, "libre", 9.44], ["labcapsulas", 11.2, "libre", 9.44]],
+		"arriba": [["labfnevera", 1.99], ["labfcongelador", 4.792], ["labestanteria", 7.906], ["labestanteria", 11.677], ["labfcajas", 15.073],
+			["labfpale", 1.25, "libre", 6.36], ["labfpale", 3.8, "libre", 6.36], ["labfpale", 6.35, "libre", 6.36], ["labcapsulas", 9.0, "libre", 6.48], ["labcapsulas", 11.2, "libre", 6.48]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
