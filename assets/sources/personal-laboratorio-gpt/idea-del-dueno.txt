@@ -1,0 +1,13 @@
+LA CINEMÁTICA DE LA FUGA DEL LABORATORIO (Torre Velaria) · la idea del dueño, 19 dic. Se va haciendo poco a poco.
+
+1. El personal del laboratorio son personas normales, con el mono blanco. Hay varios en todas las estancias, quietos y
+   mirando hacia delante (de frente).
+2. Dos están en la sala del medio (producción), mirándose el uno al otro. Suena la alarma y dicen que ha habido un fallo en el
+   sistema y que podría haber una fuga del mutágeno.
+3. En ese momento explotan varias máquinas, que sueltan un humo del color del mutágeno. El humo cubre todas las estancias.
+4. El humo los hace mutar: empiezan a decir que el traje les quema; el traje se quema desde dentro y les sale fuego.
+5. Se convierten en durmientes de fuego: en cuanto ven a Johnny y lo tienen a tiro, lanzan una llamarada hacia delante.
+
+Hecho: el dibujo de GPT (personaje-original.webp), limpio y con el morado avivado (tools/personal_laboratorio.py), y sus
+referencias de 160 para PixelLab.
+Falta: el personaje y sus animaciones en PixelLab, el durmiente de fuego (su propio dibujo) y la cinemática.
