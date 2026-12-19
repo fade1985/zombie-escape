@@ -4962,8 +4962,8 @@ msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en auto
 msgstr "The president is fleeing to the helipad! The lab is on autopilot now"
 
 #: scripts/peligros/personal_laboratorio.gd
-msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
-msgstr "THE SYSTEM HAS FAILED!!!"
+msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"
+msgstr "THE SECURITY SYSTEMS HAVE BEEN TAMPERED WITH!!!"
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
@@ -4976,6 +4976,14 @@ msgstr "MY SUIT IS BURNING ME!!!"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME QUEMA POR DENTRO!!!"
 msgstr "IT'S BURNING ME FROM THE INSIDE!!!"
+
+#: scripts/peligros/personal_laboratorio.gd scripts/zombis/zombi_dependienta.gd
+msgid "¡¡¡AAAHHH!!!"
+msgstr "AAAHHH!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME DUELE!!!"
+msgstr "IT HURTS!!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
@@ -7893,10 +7901,6 @@ msgstr "Show them all again"
 #: scripts/ui/tutorial.gd
 msgid "Volverán a salir desde el principio"
 msgstr "They will show again from the start"
-
-#: scripts/zombis/zombi_dependienta.gd
-msgid "¡¡¡AAAHHH!!!"
-msgstr "AAAHHH!!!"
 
 #: scripts/zombis/zombi_escolta.gd
 msgid "¡TOC!"

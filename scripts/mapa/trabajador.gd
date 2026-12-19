@@ -52,8 +52,8 @@ func poner_modo(nuevo: String) -> void:
 
 
 # Lo que dice, encima de la cabeza y en rojo, como los enemigos (19 dic, el dueño: van a mutar), "dura" segundos. Como el del científico
-# de la Sala de especímenes (cientifico_vivo.gd)
-func decir(texto: String, dura: float) -> void:
+# de la Sala de especímenes (cientifico_vivo.gd). "sube": cuánto más arriba de lo normal
+func decir(texto: String, dura: float, sube := 0.0) -> void:
 	var frase := Label.new()
 	frase.text = texto.to_upper()
 	frase.theme = Tema.crear()
@@ -63,7 +63,7 @@ func decir(texto: String, dura: float) -> void:
 	frase.add_theme_color_override("font_outline_color", Color(0.11, 0.1, 0.17))
 	frase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	frase.size = Vector2(1200, 40)
-	frase.position = Vector2(-600, -132)
+	frase.position = Vector2(-600, -132 - sube)
 	frase.z_index = 50
 	frase.z_as_relative = false
 	var sin_luz := CanvasItemMaterial.new()   # (que no lo apague la penumbra)

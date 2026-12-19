@@ -6,7 +6,8 @@
 #   2. falla el sistema: se va la luz y solo quedan las alarmas, que ya estaban en marcha;
 #   3. los dos dicen lo que pasa (FRASES);
 #   4. explotan varias máquinas y el humo morado va llenando la sala y las demás (fuga_mutageno.gd);
-#   5. el traje les quema: todos se retuercen (Trabajador, "quemarse");
+#   5. el traje les quema: todos se retuercen (Trabajador, "quemarse"), los dos se quejan y los demás gritan (GRITOS), en todas las
+#      estancias; y justo antes de mutar, todos a la vez;
 #   6. mutan en durmientes de fuego (zombi_fuego.gd), los de todas las estancias. Los de producción van ya a por Johnny; los demás
 #      esperan dormidos en la suya, como cualquier zombi. La cámara vuelve a Johnny y se le suelta.
 # Hasta entonces la sala no cuenta como limpia ni se cierra ("fuga" en sus datos: planta.gd, partida.gd). Con todos muertos vuelve la
@@ -48,8 +49,12 @@ const CASILLA := 32.0
 const FUGA := preload("res://scripts/peligros/fuga_mutageno.gd")
 const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle hablar al otro (segundos: de, a)
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
-const FRASES := [[0, "¡¡¡HA FALLADO EL SISTEMA!!!", 2.3], [1, "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!", 2.7]]   # [traducir]
+const FRASES := [[0, "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!", 3.0], [1, "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!", 2.7]]   # [traducir]
 const QUEJAS := [[1, "¡¡¡EL TRAJE ME QUEMA!!!", 2.0], [0, "¡¡¡ME QUEMA POR DENTRO!!!", 2.2]]   # [traducir]
+# Los gritos de los demás mientras les quema (19 dic, el dueño: para sentirlos más vivos)
+const GRITOS := ["¡¡¡AAAHHH!!!", "¡¡¡ME DUELE!!!"]   # [traducir]
+const GRITO := 1.6           # lo que dura cada uno
+const ULTIMO := 0.9          # del último grito, todos a la vez, a que empiecen a mutar
 const CAMARA := 0.9          # lo que tarda la cámara en ir y en volver
 const ANTES := 2.0           # lo que se les ve hablar antes del apagón
 const SUSTO := 1.4           # del apagón a la primera frase
@@ -157,8 +162,11 @@ func escena(johnny: Node2D) -> void:
 	await reventar_maquinas()
 	for quien in todos:
 		quien.poner_modo("quemarse")
+	gritos()
 	for q in QUEJAS:
 		await decir(q)
+	ultimo_grito()
+	await esperar(ULTIMO)
 	# los de producción, uno detrás de otro, a la vista; los demás, en el acto
 	var aqui := todos.filter(func(q): return q.zona == sala)
 	var durmientes: Array = []
@@ -198,6 +206,38 @@ func decir(frase: Array) -> void:
 	await esperar(frase[2])
 	if quien.modo == "hablar":
 		quien.poner_modo("quieto")
+
+
+# Los que no hablan gritan por turnos. En producción, cada uno cuando se queja el del otro lado, que no se pisen las letras; en las
+# demás estancias, cada uno a su aire
+func gritos() -> void:
+	var otros := todos.filter(func(q): return not q in hablan)
+	for i in otros.size():
+		var quien: Trabajador = otros[i]
+		if quien.zona == sala:
+			var derecha: bool = quien.position.x > hablan[0].position.x
+			gritar(quien, 2.5 if derecha else 0.4, 1 if derecha else 0)
+		else:
+			gritar(quien, randf_range(0.1, 1.4), i % 2)
+			gritar(quien, randf_range(3.2, 4.2), (i + 1) % 2)
+
+
+# El último, en producción: los de los lados y uno de los dos del medio
+func ultimo_grito() -> void:
+	gritar(hablan[0], 0.0, 0)
+	for quien in todos:
+		if quien.zona == sala and not quien in hablan:
+			gritar(quien, randf_range(0.1, 0.35), 0 if quien.position.x > hablan[0].position.x else 1)
+
+
+func gritar(quien: Trabajador, cuando: float, cual: int) -> void:
+	if cuando > 0.0:
+		await esperar(cuando)
+	if not is_instance_valid(quien) or quien.is_queued_for_deletion():
+		return
+	quien.decir(Idioma.t(GRITOS[cual]), GRITO, 0.0 if quien in hablan else 20.0)
+	if quien.zona == sala:
+		Sonido.tocar("alarido")
 
 
 # Se van los neones: solo quedan las alarmas, que siguen a su ritmo
@@ -265,6 +305,9 @@ func mutar(quien: Trabajador, dormido: bool) -> Node2D:
 		for i in 26:
 			Particulas.soltar(self, quien.position + Vector2(randf_range(-16, 16), randf_range(-50, 24)),
 				Vector2(randf_range(-60, 60), randf_range(-150, -40)), Llamas.FUEGO[i % 5], 2.0 * randi_range(1, 2), randf_range(0.35, 0.7))
+	for letrero in quien.get_children():   # (lo que estaba gritando se queda encima del durmiente hasta apagarse)
+		if letrero is Label:
+			letrero.reparent(z)
 	quien.queue_free()
 	return z
 

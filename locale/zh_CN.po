@@ -4954,8 +4954,8 @@ msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en auto
 msgstr "总裁逃向停机坪了！实验室进入自动模式"
 
 #: scripts/peligros/personal_laboratorio.gd
-msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
-msgstr "系统故障了！！！"
+msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"
+msgstr "安全系统被人动了手脚！！！"
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
@@ -4968,6 +4968,14 @@ msgstr "防护服在烧我！！！"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME QUEMA POR DENTRO!!!"
 msgstr "我体内像火烧一样！！！"
+
+#: scripts/peligros/personal_laboratorio.gd scripts/zombis/zombi_dependienta.gd
+msgid "¡¡¡AAAHHH!!!"
+msgstr "啊啊啊！！！"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME DUELE!!!"
+msgstr "好痛啊！！！"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
@@ -7872,10 +7880,6 @@ msgstr "重新显示全部"
 #: scripts/ui/tutorial.gd
 msgid "Volverán a salir desde el principio"
 msgstr "会从头重新显示"
-
-#: scripts/zombis/zombi_dependienta.gd
-msgid "¡¡¡AAAHHH!!!"
-msgstr "啊啊啊！！！"
 
 #: scripts/zombis/zombi_escolta.gd
 msgid "¡TOC!"

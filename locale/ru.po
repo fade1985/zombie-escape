@@ -4970,8 +4970,8 @@ msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en auto
 msgstr "Президент бежит к вертолётной площадке! Лаборатория работает сама"
 
 #: scripts/peligros/personal_laboratorio.gd
-msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
-msgstr "СИСТЕМА ОТКАЗАЛА!!!"
+msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"
+msgstr "СИСТЕМЫ БЕЗОПАСНОСТИ ВЗЛОМАНЫ!!!"
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
@@ -4984,6 +4984,14 @@ msgstr "КОСТЮМ ЖЖЕТ МЕНЯ!!!"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME QUEMA POR DENTRO!!!"
 msgstr "ЖЖЕТ ИЗНУТРИ!!!"
+
+#: scripts/peligros/personal_laboratorio.gd scripts/zombis/zombi_dependienta.gd
+msgid "¡¡¡AAAHHH!!!"
+msgstr "АААААА!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME DUELE!!!"
+msgstr "МНЕ БОЛЬНО!!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
@@ -7914,10 +7922,6 @@ msgstr "Показать все снова"
 #: scripts/ui/tutorial.gd
 msgid "Volverán a salir desde el principio"
 msgstr "Снова будут появляться с самого начала"
-
-#: scripts/zombis/zombi_dependienta.gd
-msgid "¡¡¡AAAHHH!!!"
-msgstr "АААААА!!!"
 
 #: scripts/zombis/zombi_escolta.gd
 msgid "¡TOC!"
