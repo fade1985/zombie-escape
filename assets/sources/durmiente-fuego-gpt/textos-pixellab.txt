@@ -1,6 +1,7 @@
 TEXTOS PARA PIXELLAB: EL DURMIENTE DE FUEGO DE TORRE VELARIA (160 px, 19 dic)
 PREPARADOS, AÚN SIN LANZAR (falta el visto bueno del dueño).
 Es el personal del laboratorio ya mutado. Referencias: referencia-160-<vista>.png (cómo salen, en tools/durmiente_fuego.py).
+Tamaño en el juego (lo eligió el dueño): el del trabajador, 46 de cuerpo y 55 con las llamas (tamano.json).
 La llamarada no va en el dibujo: la pinta el juego, y sale de la máscara de gas. Las del oeste, en espejo.
 
 COSTE: personaje 4 · quieto, de frente, 6 · andar (esqueleto, 3 por dirección) 15 · lanzar fuego (v3, 6 por dirección) 30 ·
