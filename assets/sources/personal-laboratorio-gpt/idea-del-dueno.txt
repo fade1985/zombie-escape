@@ -8,6 +8,6 @@ LA CINEMÁTICA DE LA FUGA DEL LABORATORIO (Torre Velaria) · la idea del dueño,
 4. El humo los hace mutar: empiezan a decir que el traje les quema; el traje se quema desde dentro y les sale fuego.
 5. Se convierten en durmientes de fuego: en cuanto ven a Johnny y lo tienen a tiro, lanzan una llamarada hacia delante.
 
-Hecho: el dibujo de GPT (personaje-original.webp), limpio y con el morado avivado (tools/personal_laboratorio.py), y sus
-referencias de 160 para PixelLab.
-Falta: el personaje y sus animaciones en PixelLab, el durmiente de fuego (su propio dibujo) y la cinemática.
+Hecho: el dibujo de GPT, el tamaño (el A: 47 de alto y un 15 % más ancho) y la hoja del juego, assets/sprites/personal-laboratorio
+(quieto, respirar, hablar de lado y quemarse de frente y de lado).
+Falta: colocarlos en el laboratorio, el durmiente de fuego (su propio dibujo y su llamarada) y la cinemática.

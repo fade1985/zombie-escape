@@ -26,7 +26,9 @@ ya no usa nadie están en `tools/viejos/`.
   dibujo de GPT (`armario-batas-gpt.webp` → `armario-batas-blancas-gpt.webp`); luego `muebles_gpt.py labvarmario`.
 - **El personal del laboratorio** (19 dic, el dueño): `personal_laboratorio.py` limpia el dibujo de GPT
   (`assets/sources/personal-laboratorio-gpt/`) y le aviva el morado del logo y de la pegatina; luego `superviviente_referencia.py`
-  con su carpeta y 160. La idea de la cinemática de la fuga, en `idea-del-dueno.txt`.
+  con su carpeta y 160, y así hasta la hoja del juego, `assets/sprites/personal-laboratorio` (los pasos, al principio de la
+  herramienta; los textos de PixelLab, en `textos-pixellab.txt`). 47 de alto, por su `tamano.json`, que lee
+  `superviviente_160_montar.py`. La idea de la cinemática de la fuga, en `idea-del-dueno.txt`.
 - **Los bidones amontonados del laboratorio** (16 dic, el dueño): `bidones_amontonados.py` hace `mueble-labrbidones.png` (la sala de
   residuos del laboratorio de la torre) con el bidón azul de GPT ya reducido (`muebles_gpt.py labrbidon`): ocho, en tres filas al
   tresbolillo como en la foto del dueño (`referencias/residuos-bidones.jpg`), las de atrás más oscuras. Si se rehace el bidón, se vuelve a pasar.

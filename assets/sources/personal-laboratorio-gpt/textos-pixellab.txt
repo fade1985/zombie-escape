@@ -1,0 +1,16 @@
+TEXTOS PARA PIXELLAB: EL PERSONAL DEL LABORATORIO DE TORRE VELARIA (160 px, 19 dic)
+Como el científico (assets/sources/cientifico-gpt/textos-pixellab.txt). Referencias: referencia-160-<vista>.png; cómo salen y
+todos los pasos hasta la hoja del juego, en tools/personal_laboratorio.py. Es un 15 % más ancho que el de GPT y mide 47 en el
+juego (tamano.json): el tamaño A, que eligió el dueño al verlo junto a Johnny.
+Personaje: «Personal laboratorio Velaria 160», id ecb78be0-7376-4eaa-8607-e9daff4c226a (create_character v3 con la referencia y
+las otras cuatro vistas, 4 generaciones). Todo junto, 22 generaciones.
+
+ANIMACIONES (modo v3, 8 fotogramas, 6 generaciones cada una). Bajadas tal cual en pixellab/ y arregladas en animaciones/:
+  hablar, de lado     grupo 0b3ddd32-a50f-47f9-9a35-d982289aff64  (en los tres últimos se volvía hacia nosotros: no se usan)
+  quemarse, de frente grupo b3e24c6f-13b8-4f68-8cb3-233f2c07c80e  (la pegatina salía amarilla: se repinta morada)
+  quemarse, de lado   grupo 566c4073-b94c-4a2b-8181-2943b8d82b57
+El oeste, en espejo. No tienen andar: están quietos hasta que mutan (la idea, en idea-del-dueno.txt).
+
+HABLAR: laboratory worker seen in side view, facing right, talks nervously to a colleague standing in front of him: he raises one gloved hand to chest height with the open palm, moves it with short explaining gestures and nods his head, then lowers the hand back to his side; both feet stay planted in place without stepping, he does not turn and he keeps facing right the whole time
+
+QUEMARSE (de lado, «seen in side view, facing right, ... keeps facing right»): laboratory worker facing the viewer suddenly feels his protective suit burning him from the inside: he looks down at himself, grabs the chest of the suit with both gloved hands, pulls at it desperately and hunches forward in pain with bent knees, shaking; both feet stay planted in place without stepping, he does not fall, he does not turn and he keeps facing the viewer the whole time; no flames and no smoke are drawn, the suit stays white and in one piece

@@ -10,6 +10,7 @@ assets/sources/superviviente-<id>160-48/:
   caido/       la caída (solo south), igual
   forzar/      arreglar el cable (south y north), igual: el 0, el quieto; el 1, agacharse; del 2 al 8, el bucle
   cojear/      (la farmacéutica herida, modo esqueleto como el andar) arrastrando la pierna, 8 fotogramas de 48 × 48
+  quemarse/    (el personal del laboratorio, south y east; y hablar, east) como forzar
   teclear/, hablar/, encogido/  (el científico de Velaria, south y north) como forzar: el 0, el quieto, y 8 más
 Todo se reduce con la MISMA escala y con la rejilla puesta en el mismo sitio respecto al cuerpo que el dibujo quieto
 (cada animación se coloca a 160 midiendo dónde quedó su fotograma 0, que es el quieto), para que no cambie de tamaño
@@ -41,6 +42,8 @@ PELAR = 2
 OSCURO = 60   # (lo que se toma por contorno: el canal más claro, por debajo de esto)
 PIES160 = (80, 158 - PELAR)   # los pies en las rotaciones de 160 ya peladas (la fila de debajo de las botas, en medio)
 ALTO = 46             # lo que mide en el juego, con su borde: lo de Johnny y el militar
+if os.path.exists(f"{DE}/../tamano.json"):   # (o lo que diga su tamano.json: el personal del laboratorio, 47)
+    ALTO = json.load(open(f"{DE}/../tamano.json"))["alto"]
 BORDE = "#050202"   # el del contorno de Johnny
 
 
@@ -78,7 +81,7 @@ def donde_quieto(f0, rot):
 
 
 shutil.rmtree(A, ignore_errors=True)
-for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir"):
+for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir", "quemarse"):
     os.makedirs(f"{A}/{c}")
 
 rot160, rot48 = {}, {}
@@ -121,8 +124,8 @@ for anim, carpeta in (("andar", "walk"), ("cojear", "cojear")):
 # las de 9 fotogramas (el 0, el quieto): en un lienzo de 96 con el quieto en (24, 32), como las de superviviente.py
 # (y las del científico de Velaria, 6 dic: teclear en el panel, gritar y encogerse de miedo, de frente y de espaldas)
 for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido", ["south"]), ("cable", "forzar", ["south", "north"]),
-                              ("teclear", "teclear", ["south", "north"]), ("hablar", "hablar", ["south", "north"]),
-                              ("encogido", "encogido", ["south", "north"])):
+                              ("teclear", "teclear", ["south", "north"]), ("hablar", "hablar", ["south", "north", "east"]),
+                              ("encogido", "encogido", ["south", "north"]), ("quemarse", "quemarse", ["south", "east"])):
     for d in vistas:
         if not os.path.isdir(f"{DE}/{anim}/{d}"):
             print(f"(falta {anim}/{d})")
@@ -155,7 +158,7 @@ if os.path.isdir(f"{DE}/morir/south"):
 
 # lo que no tiene (la farmacéutica no tiene acción; el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
 # monta todo lo que encuentra
-for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir"):
+for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir", "quemarse"):
     if not os.listdir(f"{A}/{c}"):
         os.rmdir(f"{A}/{c}")
 
