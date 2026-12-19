@@ -29,7 +29,6 @@ const SITIOS := {
 		"residuos": [[4.2, 4.0]],
 	}}
 const CASILLA := 32.0
-const CUERPO := 56.0              # a menos de esto del científico muerto con su página no se pone a nadie
 const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle hablar al otro (segundos: de, a)
 
 var datos: Dictionary
@@ -49,8 +48,6 @@ func montar(d: Dictionary, m: Node) -> void:
 	for s in apt.salas:
 		for lugar in sitios.get(s.uso, []):
 			var pies := Vector2(s.c0 + lugar[0], s.f0 + lugar[1]) * CASILLA
-			if d.get("cuerpo", Vector2.INF).distance_to(pies) < CUERPO:
-				continue
 			var quien := Trabajador.new()
 			quien.montar(pies.round(), lugar[2] if lugar.size() > 2 else "s")
 			quien.zona = s.id

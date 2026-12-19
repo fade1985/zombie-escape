@@ -1,0 +1,18 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE DE FUEGO DE TORRE VELARIA (160 px, 19 dic)
+PREPARADOS, AÚN SIN LANZAR (falta el visto bueno del dueño).
+Es el personal del laboratorio ya mutado. Referencias: referencia-160-<vista>.png (cómo salen, en tools/durmiente_fuego.py).
+La llamarada no va en el dibujo: la pinta el juego, y sale de la máscara de gas. Las del oeste, en espejo.
+
+COSTE: personaje 4 · quieto, de frente, 6 · andar (esqueleto, 3 por dirección) 15 · lanzar fuego (v3, 6 por dirección) 30 ·
+caer (modo barato, 1 por dirección) 5. Todo, 60 generaciones. Primero, solo de frente (4 + 6 + 3 + 6 + 1 = 20) y un GIF; si
+gusta, las otras cuatro direcciones (40).
+
+PERSONAJE: mutated laboratory worker in a white hooded hazmat suit that is burning from the inside, black full-face gas mask with one round filter, blue gloves, black boots, orange and yellow flames coming out of the torn holes of the suit, the shoulders and the top of the hood, purple crescent moon logo inside a circle on the back
+
+QUIETO (de frente, v3, 8 fotogramas): burning mutated worker facing the viewer stands still breathing heavily, his shoulders slowly rise and fall, the flames on his head, shoulders and suit flicker and lick upwards all the time; both feet stay planted in place without stepping, he does not turn and he keeps facing the viewer the whole time
+
+ANDAR (skeleton-v3, walking-8-frames): burning mutated worker walks forward with a heavy steady step, the flames on his head, shoulders and suit flicker and trail behind him
+
+LANZAR FUEGO (v3, 8 fotogramas; en cada vista cambia «facing the viewer» por la suya): burning mutated worker facing the viewer leans back and swells his chest while taking a deep breath through the gas mask, then thrusts his head and chest forward and holds that pose with his arms spread back, blowing hard through the round filter of the mask; the flames on his head flare up bigger; both feet stay planted in place without stepping, he does not turn and he keeps facing the viewer the whole time; no fire stream, no fireball and no smoke are drawn coming out of the mask
+
+CAER (modo barato): burning mutated worker facing the viewer loses his strength, drops to his knees and falls to the ground, where he stays lying still while the flames on his suit become smaller; no blood

@@ -1071,7 +1071,9 @@ en una línea.
   lado o quemándose (`poner_modo`). No es un enemigo ni choca. Los pone `peligros/personal_laboratorio.gd` (`SITIOS`: dónde pisa cada uno,
   en casillas de su estancia, con la puerta abajo y arriba): 16, quietos y de frente, y dos en producción que se miran y hablan por turnos.
   Va como un peligro más (`"personal"`, `peligros.gd`) para que ahí se haga la cinemática de la fuga (`idea-del-dueno.txt`, en
-  `assets/sources/personal-laboratorio-gpt/`). Mientras, el laboratorio no lleva horda (`planta.gd`). Prueba: la del laboratorio, que dice si
+  `assets/sources/personal-laboratorio-gpt/`). Mientras, el laboratorio no lleva horda (`planta.gd`). Tampoco
+  sale allí el muerto con la página del dosier (el dueño): como la torre solo tiene de momento esa sala y la de especímenes, que tampoco lo
+  lleva, sus páginas no salen hasta que haya otro departamento. Prueba: la del laboratorio, que dice si
   alguno pisa un mueble, una pared o una puerta.
 - `ducha_aire.gd`: la ducha de aire del laboratorio de la torre (19 dic, el dueño), la descontaminación en la puerta del vestuario a
   producción. Extiende `puerta_bano.gd`: marco de acero y dos hojas de cristal que se deslizan, automática (se cierra sola al irse todos; sin

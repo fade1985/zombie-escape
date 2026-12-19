@@ -649,23 +649,19 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	var otros: Array = sin_evento.filter(func(i): return i != donde)
 	if otros.is_empty():
 		otros = sin_evento
-	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd)
-	otros = otros.filter(func(i): return planta.sitios[i].get("tienda", "") != "especimenes")
+	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd; ni en el
+	# laboratorio, con su personal: 19 dic, el dueño. Mientras la torre solo tenga esas dos salas, sus páginas no salen)
+	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
 		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
 			# (ni en la cámara acorazada de la joyería, que está cerrada)
 			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
-				or s.id != planta.superviviente.sala) and s.uso != "acorazada"
-				# (ni en producción del laboratorio de la torre: en medio están los dos que hablan)
-				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") == "laboratorio")))
+				or s.id != planta.superviviente.sala) and s.uso != "acorazada"))
 		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
 		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
 		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)
 		planta.cientifico = {"sitio": de_cientifico, "pos": cuarto.centro if en == Vector2.INF else en, "cogida": false}
-		for p in planta.sitios[de_cientifico].get("peligros", []):
-			if p.tipo == "personal":
-				p.cuerpo = planta.cientifico.pos   # (para no poner a nadie de pie encima)
 	# Con el código (la torre), sus tres cifras en tres ordenadores encendidos de los departamentos normales
 	if ed.cerrojo == "codigo":
 		planta.llave = {"sitio": -1, "pos": Vector2.ZERO}   # (no hay llave en el suelo)

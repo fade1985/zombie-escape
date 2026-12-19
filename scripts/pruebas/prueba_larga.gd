@@ -1617,9 +1617,10 @@ func probar_dosier_plantas() -> void:
 func probar_historia_torre() -> void:
 	var antes := Guardado.cargar().duplicate(true)
 	var paginas: Array = Historia.dosier("torre").paginas
-	# en cada planta de la torre con página (vestíbulo y plantas 10 a 30) hay un sitio para el muerto que la lleva
+	# en cada planta de la torre con página (vestíbulo y plantas 10 a 30), el sitio del muerto que la lleva (de momento NINGUNO: ni
+	# en especímenes ni, desde el 19 dic, en el laboratorio; planta.gd)
 	for num in range(1, 5):
-		var c: Dictionary = Planta.generar(num, "torre").cientifico
+		var c: Dictionary = Planta.generar(num, "torre").get("cientifico", {})
 		print("Historia torre · el muerto de %s: %s" % [Planta.nombre_torre(num), "sitio %d" % c.sitio if not c.is_empty() else "NINGUNO"])
 	for i in paginas.size():
 		menus.pagina(paginas[i], i + 1, paginas.size(), func(): pass)

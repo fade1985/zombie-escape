@@ -3690,7 +3690,7 @@ func mirar_personal(sitio: Dictionary, lado: String) -> void:
 		for h in mapa.hojas:
 			if h.position.distance_to(pies) < 70.0:
 				mal.append("puerta: " + en)
-	print("Departamento laboratorio (puerta %s): personal %d (esperado: %d, o uno menos si hay un científico muerto) · mal puestos %s (esperado: []) · hablan %d (esperado: 2) · horda %d y zombis %d (esperado: 0 y 0)" % [
+	print("Departamento laboratorio (puerta %s): personal %d (esperado: %d) · mal puestos %s (esperado: []) · hablan %d (esperado: 2) · horda %d y zombis %d (esperado: 0 y 0)" % [
 		lado, personal.todos.size(), esperados, mal, personal.hablan.size(), sitio.zombis.size(), get_tree().get_nodes_in_group("zombis").size()])
 
 
