@@ -29,6 +29,7 @@ ya no usa nadie están en `tools/viejos/`.
   con su carpeta y 160, y así hasta la hoja del juego, `assets/sprites/personal-laboratorio` (los pasos, al principio de la
   herramienta; los textos de PixelLab, en `textos-pixellab.txt`). 47 de alto, por su `tamano.json`, que lee
   `superviviente_160_montar.py`. La idea de la cinemática de la fuga, en `idea-del-dueno.txt`.
+  La explosión y el humo de esa fuga, de PixelLab (`assets/sources/fuga-laboratorio/`, con sus textos), los monta `fuga_laboratorio.py`.
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con

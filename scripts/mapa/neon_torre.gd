@@ -31,6 +31,7 @@ var luces: Array = []   # [{x0, x1, luz}]
 var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los lados del ascensor y encima de los lectores)
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
 var tiempo := 0.0
+var corte := false       # sin luz: los tubos, apagados (la fuga del laboratorio, personal_laboratorio.gd)
 var alarma := true      # si las alarmas parpadean (en la llegada a la torre, apagadas hasta que suena la alarma: llegada_torre.gd)
 
 
@@ -79,6 +80,8 @@ func _process(delta: float) -> void:
 	tiempo += delta
 	for roja in luces_alarma:
 		roja.visible = alarma_encendida()
+	for t in luces:
+		t.luz.fuerza = 0.0 if corte else 0.85
 	queue_redraw()
 
 
@@ -88,7 +91,7 @@ func alarma_encendida() -> bool:
 
 func _draw() -> void:
 	for t in luces:
-		var b: float = clampf(t.luz.brillo(tiempo), 0.0, 1.0)
+		var b: float = 0.0 if corte else clampf(t.luz.brillo(tiempo), 0.0, 1.0)
 		for r in sin_huecos(t.x0, t.x1, huecos_arriba):
 			tubo(r[0], r[1], ARRIBA, b)
 		# el de abajo, sin pasar por delante de las puertas ni del ascensor

@@ -1866,12 +1866,12 @@ msgid "Ese escudo lo aguanta todo... A ver si consigo que se lo estampe contra l
 msgstr "那面盾牌什么都挡得住……看看能不能让他把盾撞到储物柜上"
 
 #: scripts/jefes/antidisturbios.gd
-msgid "¡PRIIIII!"
-msgstr "嘘——！"
-
-#: scripts/jefes/antidisturbios.gd
 msgid "¡ATRÁS!"
 msgstr "退后！"
+
+#: scripts/jefes/antidisturbios.gd
+msgid "¡PRIIIII!"
+msgstr "嘘——！"
 
 #: scripts/jefes/antidisturbios.gd
 msgid "¡CRAC!"
@@ -4956,6 +4956,22 @@ msgstr "味道怪怪的……不过对我没用"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "总裁逃向停机坪了！实验室进入自动模式"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
+msgstr "系统故障了！！！"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
+msgstr "诱变剂可能泄漏了！！！"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡EL TRAJE ME QUEMA!!!"
+msgstr "防护服在烧我！！！"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME QUEMA POR DENTRO!!!"
+msgstr "我体内像火烧一样！！！"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"

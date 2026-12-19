@@ -596,6 +596,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			# (19 dic, el dueño) ni en el laboratorio: está su personal, personas normales, hasta que muten con la fuga
 			elif p.tipo == "personal":
 				sitio.zombis = []
+				sitio.fuga = true   # (la cinemática está por hacer: hasta entonces, ni limpio ni cerrado; partida.gd)
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En

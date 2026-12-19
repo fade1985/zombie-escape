@@ -1499,7 +1499,17 @@ func poner_neon_torre() -> void:
 						if p.indice == sitio.salidas.find(s):
 							p.cartel_centro = roundf((desde + s.en - 30.0) / 4.0) * 2.0 - s.en
 							p.queue_redraw()
+	if sitio.get("tienda", "") == "laboratorio":   # (las del laboratorio, apagadas hasta la fuga)
+		neon.alarma = false
+		for s in sitio.apt.salas:
+			if s.f0 <= Tienda.BORDE:
+				neon.alarmas.append_array(alarmas_laboratorio(s))
 	cosas.add_child(neon)
+
+
+# Dónde van las luces de alarma de una estancia del laboratorio (personal_laboratorio.gd, ALARMAS), en unidades
+func alarmas_laboratorio(s: Dictionary) -> Array:
+	return PELIGROS.personal.ALARMAS[sitio.apt.entrada.lado].get(s.uso, []).map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
 
 
 # (9 dic, el dueño) los mismos tubos en la pared de arriba de las estancias del laboratorio de la torre que no dan al muro de fuera
@@ -1512,6 +1522,8 @@ func poner_neon_tabiques() -> void:
 			continue
 		var neon := NEON_TORRE.new()
 		neon.alarma = false
+		if sitio.get("tienda", "") == "laboratorio":
+			neon.alarmas = alarmas_laboratorio(s)
 		neon.position = Vector2(0, s.f0 * CASILLA + 1)
 		neon.desde = s.c0 * CASILLA
 		neon.hasta = (s.c0 + s.ancho) * CASILLA

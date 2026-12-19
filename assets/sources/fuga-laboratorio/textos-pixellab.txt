@@ -1,0 +1,14 @@
+TEXTOS PARA PIXELLAB: LA FUGA DE MUTÁGENO DEL LABORATORIO (19 dic). 13 generaciones en total.
+
+1. ESTALLIDO (create_image_pro_flash, 96 × 96, 5 generaciones) -> estallido.png
+   one big explosion of glowing purple chemical gas bursting upwards from a small point at the bottom centre, seen from a high top-down game camera: bright white and pale lilac hot core low in the middle, thick rolling violet smoke billows around it, darker purple edges, a few small purple droplets flying out; compact round mushroom shape, only the explosion, no machine, no character, no ground
+   Colores: #1d0b33 #351560 #4f2290 #6a2fb8 #8a3fe0 #a866f0 #c898fa #e6cdff #ffffff
+   crece/ (animate_image, de chispa.png a estallido.png, 4 fotogramas, 1 generación): a small white flash at the bottom bursts upwards and swells fast into a big round purple gas explosion
+   deshace/ (animate_image_pixminimax, 12 fotogramas, 1 generación): the explosion cools down and vanishes: the white core goes out first, the purple smoke billows swell a little, rise slowly, turn darker, break into separate small puffs and wisps that shrink and disappear completely until nothing is left
+
+2. HUMO (create_image_pro_flash, 96 × 96, 5 generaciones) -> humo.png
+   one single soft round cloud of thick purple smoke, rolling puffy billows, seen slightly from above, lighter lilac on the upper puffs and darker violet at the bottom, ragged wispy edges; no white core, no fire, no sparks, only the smoke cloud filling most of the canvas, no ground, no shadow
+   Colores: #2b1150 #41207a #57309c #6d42b8 #8658cf #a077e0 #b998ec
+   humo/ (animate_image_pixminimax, el mismo dibujo al principio y al final para que haga bucle, 8 fotogramas, 1 generación): the smoke cloud churns slowly in place: the puffs roll and swell gently one after another and the wisps on the edges curl; same colours, same size and same place
+
+Las hojas del juego las monta: py tools/fuga_laboratorio.py

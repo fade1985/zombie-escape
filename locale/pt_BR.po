@@ -1868,12 +1868,12 @@ msgid "Ese escudo lo aguanta todo... A ver si consigo que se lo estampe contra l
 msgstr "Esse escudo aguenta tudo... Vamos ver se consigo fazer ele bater com ele nos armários"
 
 #: scripts/jefes/antidisturbios.gd
-msgid "¡PRIIIII!"
-msgstr "PRIIIII!"
-
-#: scripts/jefes/antidisturbios.gd
 msgid "¡ATRÁS!"
 msgstr "PRA TRÁS!"
+
+#: scripts/jefes/antidisturbios.gd
+msgid "¡PRIIIII!"
+msgstr "PRIIIII!"
 
 #: scripts/jefes/antidisturbios.gd
 msgid "¡CRAC!"
@@ -4964,6 +4964,22 @@ msgstr "Cheiro estranho... mas em mim não faz nada"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "A presidente está fugindo para o heliponto! O laboratório fica no automático"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
+msgstr "O SISTEMA FALHOU!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
+msgstr "PODE HAVER UM VAZAMENTO DE MUTÁGENO!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡EL TRAJE ME QUEMA!!!"
+msgstr "O TRAJE ESTÁ ME QUEIMANDO!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME QUEMA POR DENTRO!!!"
+msgstr "ESTÁ ME QUEIMANDO POR DENTRO!!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"

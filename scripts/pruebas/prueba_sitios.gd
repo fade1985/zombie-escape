@@ -3715,6 +3715,10 @@ func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false) -> D
 					for pe in sitio.get("peligros", []):
 						if pe.tipo == "especimenes":
 							pe.hecho = true
+				if not "--fuga" in OS.get_cmdline_user_args():   # (en el laboratorio, la cinemática de la fuga, solo en su prueba)
+					for pe in sitio.get("peligros", []):
+						if pe.tipo == "personal":
+							pe.parada = true
 				await montar(idx, 0, false)
 				for sala in sitio.apt.salas:
 					mapa.vistas[sala.id] = true
@@ -3814,6 +3818,71 @@ func probar_especimenes() -> void:
 	var a_por: Array = get_tree().get_nodes_in_group("zombis").map(func(z): return z.objetivo() == johnny)
 	print("Especímenes: después, a por Johnny %d de %d (esperado: todos)" % [a_por.count(true), a_por.size()])
 	Captura.foto("captura-especimenes-6-a-por-johnny.png")
+	get_tree().quit()
+
+
+# (19 dic, el dueño) la cinemática de la fuga del laboratorio (personal_laboratorio.gd), con la puerta abajo y arriba: Johnny entra
+# en producción y se mira cada momento, que mutan todos, que la sala no cuenta como limpia hasta matarlos y que luego vuelve la
+# luz. Fotos a 10 por segundo: captura-fuga-<lado>-NNN.png (para un GIF, con --fixed-fps 60 delante del --)
+func probar_fuga() -> void:
+	var fallos: Array = []
+	for lado in ["abajo", "arriba"]:
+		var sitio := await ir_a_departamento("laboratorio", lado)
+		sitio.limpio = false
+		# irse sin haber pisado producción: fuera no queda la claridad, y al volver siguen todos trabajando y sin escena
+		var cual: int = aqui
+		await montar(0, 0, false)
+		await get_tree().create_timer(0.3).timeout
+		var fuera := Luz.extra
+		await montar(cual, 0, false)
+		await get_tree().create_timer(0.5).timeout
+		var p: Node = peligro_de("personal")
+		print("Fuga (%s) · irse y volver: claridad de fuera %.2f, personal %d, limpio %s (esperado: 0, 16 y false)" % [lado, fuera,
+			p.todos.size(), sitio.limpio])
+		if fuera != 0.0 or p.todos.size() != 16 or sitio.limpio:
+			fallos.append("volver " + lado)
+		var gente: int = p.todos.size()
+		johnny.invencible = true
+		var ducha: Node2D = mapa.hojas.filter(func(h): return h.get_script() == mapa.DUCHA_AIRE)[0]
+		var dentro := -1.0 if lado == "abajo" else 1.0
+		johnny.position = ducha.position + Vector2(0, -dentro * 70.0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(1.0).timeout
+		print("Fuga (%s) · antes: limpio %s, cerrada %s, zombis %d, oscuridad %.2f (esperado: false, false, 0, 0.22)" % [lado,
+			sitio.limpio, cerrada, get_tree().get_nodes_in_group("zombis").size(), luz.nivel])
+		if sitio.limpio or cerrada:
+			fallos.append("antes " + lado)
+		Captura.foto("captura-fuga-%s-antes.png" % lado)
+		johnny.position = ducha.position + Vector2(0, dentro * 44.0)
+		var pasos := 0
+		var suelta := -1
+		while pasos < 260:
+			for paso in 6:
+				await get_tree().physics_frame
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-fuga-%s-%03d.png" % [lado, pasos])
+			pasos += 1
+			if p.empezada and not johnny.escena and suelta < 0:
+				suelta = pasos
+			if suelta > 0 and pasos > suelta + 35:
+				break
+		var durmientes := get_tree().get_nodes_in_group("zombis")
+		print("Fuga (%s) · la escena dura %.1f s · durmientes %d (esperado: %d) · despiertos %d · cerrada %s · limpio %s" % [lado, suelta / 10.0,
+			durmientes.size(), gente, durmientes.filter(func(z): return not z.dormido).size(), cerrada, sitio.limpio])
+		if suelta < 0 or durmientes.size() != gente or not cerrada or sitio.limpio:
+			fallos.append("fuga " + lado)
+		for z in durmientes:
+			z.recibir_golpe(9999, Vector2(10, 0))
+		await get_tree().create_timer(4.0).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-fuga-%s-despues.png" % lado)
+		print("Fuga (%s) · muertos todos: limpio %s, alarma %s (esperado: true, false)" % [lado, sitio.limpio, p.alarma])
+		if not sitio.limpio or p.alarma:
+			fallos.append("después " + lado)
+	if not fallos.is_empty():
+		Captura.fallar("la fuga del laboratorio: %s" % [fallos])
+		return
+	print("Fuga: TODO BIEN")
 	get_tree().quit()
 
 

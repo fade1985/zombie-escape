@@ -1177,7 +1177,7 @@ func _physics_process(delta: float) -> void:
 	mirar_tutoriales()
 	var sitio: Dictionary = planta.sitios[aqui]
 	poner_lugar()
-	if sitio.tipo == "pasillo" or sitio.limpio:
+	if sitio.tipo == "pasillo" or sitio.limpio or sitio.get("fuga", false):   # (el laboratorio, hasta la fuga del mutágeno)
 		return
 	rescatar_atascados(delta)
 	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio)

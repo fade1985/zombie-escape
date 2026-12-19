@@ -1868,12 +1868,12 @@ msgid "Ese escudo lo aguanta todo... A ver si consigo que se lo estampe contra l
 msgstr "Dieser Schild hält alles aus... Mal sehen, ob ich ihn dazu bringe, ihn gegen die Spinde zu rammen"
 
 #: scripts/jefes/antidisturbios.gd
-msgid "¡PRIIIII!"
-msgstr "PFIIIII!"
-
-#: scripts/jefes/antidisturbios.gd
 msgid "¡ATRÁS!"
 msgstr "ZURÜCK!"
+
+#: scripts/jefes/antidisturbios.gd
+msgid "¡PRIIIII!"
+msgstr "PFIIIII!"
 
 #: scripts/jefes/antidisturbios.gd
 msgid "¡CRAC!"
@@ -4964,6 +4964,22 @@ msgstr "Riecht komisch... aber mir macht das nichts"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "Die Präsidentin flieht zum Landeplatz! Das Labor läuft jetzt automatisch"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡HA FALLADO EL SISTEMA!!!"
+msgstr "DAS SYSTEM IST AUSGEFALLEN!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡PUEDE HABER UNA FUGA DE MUTÁGENO!!!"
+msgstr "VIELLEICHT TRITT MUTAGEN AUS!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡EL TRAJE ME QUEMA!!!"
+msgstr "DER ANZUG VERBRENNT MICH!!!"
+
+#: scripts/peligros/personal_laboratorio.gd
+msgid "¡¡¡ME QUEMA POR DENTRO!!!"
+msgstr "ES VERBRENNT MICH VON INNEN!!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"

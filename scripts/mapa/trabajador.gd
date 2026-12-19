@@ -51,6 +51,31 @@ func poner_modo(nuevo: String) -> void:
 			sprite.play(modo + "_" + direccion)
 
 
+# Lo que dice, encima de la cabeza y en blanco (como todos los que no son enemigos), "dura" segundos. Como el del científico de la
+# Sala de especímenes (cientifico_vivo.gd)
+func decir(texto: String, dura: float) -> void:
+	var frase := Label.new()
+	frase.text = texto.to_upper()
+	frase.theme = Tema.crear()
+	frase.add_theme_font_size_override("font_size", 32)
+	frase.add_theme_color_override("font_color", Color.WHITE)
+	frase.add_theme_constant_override("outline_size", 8)
+	frase.add_theme_color_override("font_outline_color", Color(0.11, 0.1, 0.17))
+	frase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	frase.size = Vector2(1200, 40)
+	frase.position = Vector2(-600, -132)
+	frase.z_index = 50
+	frase.z_as_relative = false
+	var sin_luz := CanvasItemMaterial.new()   # (que no lo apague la penumbra)
+	sin_luz.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	frase.material = sin_luz
+	add_child(frase)
+	var tween := frase.create_tween().set_parallel()
+	tween.tween_property(frase, "position:y", frase.position.y - 14.0, dura).set_ease(Tween.EASE_OUT)
+	tween.tween_property(frase, "modulate:a", 0.0, 0.4).set_delay(dura - 0.4)
+	tween.chain().tween_callback(frase.queue_free)
+
+
 # Hablar se repite; quemarse se queda temblando en los últimos fotogramas
 func al_acabar() -> void:
 	if modo == "hablar":

@@ -1073,8 +1073,12 @@ en una línea.
 - `trabajador.gd`: un trabajador del laboratorio de la torre (19 dic, el dueño), una persona normal con su mono blanco: quieto, hablando de
   lado o quemándose (`poner_modo`). No es un enemigo ni choca. Los pone `peligros/personal_laboratorio.gd` (`SITIOS`: dónde pisa cada uno,
   en casillas de su estancia, con la puerta abajo y arriba): 16, quietos y de frente, y dos en producción que se miran y hablan por turnos.
-  Va como un peligro más (`"personal"`, `peligros.gd`) para que ahí se haga la cinemática de la fuga (`idea-del-dueno.txt`, en
-  `assets/sources/personal-laboratorio-gpt/`). Mientras, el laboratorio no lleva horda (`planta.gd`). Tampoco
+  Va como un peligro más (`"personal"`, `peligros.gd`) y ahí está **la cinemática de la fuga** (~18 s, la primera vez que Johnny pisa
+  producción): el laboratorio, hasta entonces claro (`Luz.extra`), se queda a oscuras con la alarma (`neon_torre.corte`, `alarmas_laboratorio`
+  en `mapa.gd` y una luz roja que gira por estancia); los dos dicen las `FRASES`, revientan seis máquinas, el humo lo llena todo
+  (`peligros/fuga_mutageno.gd`, no hace daño) y los 16 mutan en durmientes de fuego: los 4 de producción van a por Johnny y los demás
+  esperan dormidos. `sitio.fuga` (`planta.gd`): hasta que pasa, la sala ni se cierra ni cuenta como limpia (`partida.gd`); luego, como
+  cualquiera, y con todos muertos vuelven los neones. En las pruebas no salta (`parada`) salvo en `--fuga`. El laboratorio no lleva más horda. Tampoco
   sale allí el muerto con la página del dosier (el dueño): como la torre solo tiene de momento esa sala y la de especímenes, que tampoco lo
   lleva, sus páginas no salen hasta que haya otro departamento. Prueba: la del laboratorio, que dice si
   alguno pisa un mueble, una pared o una puerta.
