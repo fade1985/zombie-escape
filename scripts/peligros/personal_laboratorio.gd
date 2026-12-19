@@ -10,9 +10,12 @@
 #      estancias; y justo antes de mutar, todos a la vez;
 #   6. mutan en durmientes de fuego (zombi_fuego.gd), los de todas las estancias. Los de producción van ya a por Johnny; los demás
 #      esperan dormidos en la suya, como cualquier zombi. La cámara vuelve a Johnny y se le suelta.
-# Hasta entonces la sala no cuenta como limpia ni se cierra ("fuga" en sus datos: planta.gd, partida.gd). Con todos muertos vuelve la
-# luz de los neones; las alarmas siguen. La sirena suena desde que se entra hasta que empieza la pelea. Ya hecho ("hecho"), no se
+# Hasta entonces la sala no cuenta como limpia ("fuga" en sus datos: planta.gd, partida.gd), la salida ya está cerrada y las puertas de
+# dentro también, menos la ducha de aire (cerrar_puertas); al acabar se abren todas menos la salida, que espera a que mueran todos
+# (20 dic, el dueño). Con todos muertos vuelve la luz de los neones; las alarmas siguen. La sirena suena desde que se entra hasta que empieza la pelea. Ya hecho ("hecho"), no se
 # repite: al volver no queda nadie.
+# La cinemática sale una sola vez (Guardado, "cinematicas"): en los demás laboratorios se empieza como queda al acabar (ya_mutados),
+# sin luz, con las máquinas rotas y un durmiente dormido en el sitio de cada trabajador.
 # "parada" en sus datos: con el personal, pero sin la escena (pruebas).
 # Pruebas: --captura --edificio torre --fuga (la escena) y --departamentos --tipo laboratorio (dónde está cada uno)
 extends Node2D
@@ -89,7 +92,12 @@ func montar(d: Dictionary, m: Node) -> void:
 		for mueble in las_que_revientan():   # (siguen rotas al volver)
 			FUGA.romper(mueble, m.cosas)
 		return
-	callada = 0.0 if d.get("parada", false) else INF
+	if not d.get("parada", false):
+		if Guardado.cinematica_vista("fuga"):
+			ya_mutados()
+			return
+		callada = INF
+		cerrar_puertas(true)
 	var apt: Dictionary = m.sitio.apt
 	var sitios: Dictionary = SITIOS[apt.entrada.lado]
 	for s in apt.salas:
@@ -102,6 +110,39 @@ func montar(d: Dictionary, m: Node) -> void:
 			todos.append(quien)
 			if lugar.size() > 2:
 				hablan.append(quien)
+
+
+# Las puertas de dentro, menos la ducha de aire (la del vestuario a producción): cerradas hasta que acaba la cinemática
+func cerrar_puertas(si: bool) -> void:
+	for hoja in mapa.hojas:
+		if not mapa.es_ducha(hoja.hueco):
+			hoja.bloqueada = si
+
+
+# Ya vista en otro laboratorio: todo como queda al acabar. Los durmientes los saca partida.gd (montar) con los de "zombis", dormidos
+func ya_mutados() -> void:
+	var apt: Dictionary = mapa.sitio.apt
+	var sitios: Dictionary = SITIOS[apt.entrada.lado]
+	var durmientes: Array = []
+	for s in apt.salas:
+		for lugar in sitios.get(s.uso, []):
+			var pies := Vector2(s.c0 + lugar[0], s.f0 + lugar[1]) * CASILLA
+			durmientes.append({"tipo": "fuego", "pos": pies.round() - Vector2(0, Trabajador.PIES)})
+	mapa.sitio.zombis = durmientes
+	mapa.sitio.fuga = false
+	mapa.sitio.limpio = false
+	datos.hecho = true
+	apagado = true
+	callada = CALLA
+	for n in mapa.get_tree().get_nodes_in_group("neon_torre"):
+		n.corte = true
+	var maquinas := las_que_revientan()
+	for mueble in maquinas:
+		FUGA.romper(mueble, mapa.cosas)
+	humo = FUGA.new()
+	humo.montar(mapa)
+	mapa.add_child(humo)
+	humo.ya_aclarado(maquinas, sala)
 
 
 func _exit_tree() -> void:
@@ -181,6 +222,8 @@ func escena(johnny: Node2D) -> void:
 	datos.hecho = true
 	mapa.sitio.fuga = false
 	mapa.sitio.limpio = false
+	cerrar_puertas(false)
+	Guardado.apuntar_cinematica("fuga")
 	create_tween().tween_property(Temblor, "desplazamiento", Vector2.ZERO, CAMARA).set_trans(Tween.TRANS_SINE)
 	await esperar(CAMARA)
 	for z in durmientes:

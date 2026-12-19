@@ -71,6 +71,8 @@ const NUEVO := {
 	"llegada_torre": false,   # ya se ha superado el evento de la llegada a Torre Velaria (llegada_torre.gd): desde
 	                          # entonces la torre empieza en la sala de mantenimiento, con la tarjeta de nivel 1
 	"llegada_azotea": false,  # ya se ha visto su cinemática en la azotea: si Johnny muere en el evento, se repite desde la Planta 14
+	"cinematicas": [],    # las de una estancia ya vistas enteras ("fuga", el laboratorio de la torre; "especimenes"): cada una sale una
+	                      # sola vez; después, la estancia empieza como queda al acabar la suya (20 dic, el dueño)
 	"pesadilla": false,   # la última partida acabó en derrota: la siguiente empieza con Johnny despertándose (partida.despertar)
 	"relatos": [],        # los textos de la historia ya salidos (claves de Historia.RELATOS): cada uno sale una sola vez
 	"encontrados": [],    # objetos cogidos alguna vez (ids de Objetos.NOMBRES): Colecciones del ordenador
@@ -333,6 +335,16 @@ static func cambiar(cambio: Callable) -> Dictionary:
 	cambio.call(s)
 	escribir(s)
 	return s
+
+
+# La cinemática de una estancia ("cinematicas"): si ya se ha visto, y apuntarla al acabar
+static func cinematica_vista(cual: String) -> bool:
+	return cual in cargar().cinematicas
+
+
+static func apuntar_cinematica(cual: String) -> void:
+	if not cinematica_vista(cual):
+		cambiar(func(s): s.cinematicas.append(cual))
 
 
 # Como cambiar, pero en el baúl de verdad aunque esté puesto el de pruebas (el botón de las piezas del panel)

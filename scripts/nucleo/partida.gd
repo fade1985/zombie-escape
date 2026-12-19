@@ -1177,7 +1177,12 @@ func _physics_process(delta: float) -> void:
 	mirar_tutoriales()
 	var sitio: Dictionary = planta.sitios[aqui]
 	poner_lugar()
-	if sitio.tipo == "pasillo" or sitio.limpio or sitio.get("fuga", false):   # (el laboratorio, hasta la fuga del mutágeno)
+	if sitio.tipo == "pasillo" or sitio.limpio:
+		return
+	if sitio.get("fuga", false):
+		# (el laboratorio de la torre, hasta su cinemática: aún no hay zombis, pero ya no se sale; 20 dic, el dueño)
+		if not cerrada:
+			cerrar_salida()
 		return
 	rescatar_atascados(delta)
 	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio)
@@ -1185,10 +1190,7 @@ func _physics_process(delta: float) -> void:
 	# Nada más entrar, la puerta se cierra detrás de Johnny: ya no se vuelve al pasillo hasta matarlos a todos (9 nov;
 	# antes se cerraba al alejarse 110 de ella y daba tiempo a darse la vuelta y salir)
 	if not cerrada and quedan:
-		cerrada = true
-		actualizar_puertas()
-		decir(Idioma.t("¡La puerta se ha cerrado detrás de ti!"))
-		Sonido.tocar("portazo")
+		cerrar_salida()
 		guia.mostrar("atacar")   # (la primera pelea, en la primera partida; guia.gd)
 	elif not quedan:
 		sitio.limpio = true
@@ -1213,6 +1215,14 @@ func _physics_process(delta: float) -> void:
 		Sonido.tocar("limpio")
 		get_tree().create_timer(0.25).timeout.connect(Sonido.tocar.bind("puerta"))
 		supervivientes.piso_limpio(aqui)
+
+
+# La puerta por la que ha entrado Johnny se cierra detrás de él: no se sale hasta que no quede ningún zombi
+func cerrar_salida() -> void:
+	cerrada = true
+	actualizar_puertas()
+	decir(Idioma.t("¡La puerta se ha cerrado detrás de ti!"))
+	Sonido.tocar("portazo")
 
 
 # El helipuerto (la azotea): el jefe espera en el aro amarillo (minijefe.gd, esperando) y, en cuanto Johnny entra en

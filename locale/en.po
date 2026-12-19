@@ -2467,6 +2467,10 @@ msgstr "Maintenance"
 msgid "CERRADO"
 msgstr "CLOSED"
 
+#: scripts/mapa/puerta_bano.gd
+msgid "¡¡¡ESTÁ CERRADA!!!"
+msgstr "IT'S LOCKED!!!"
+
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
 msgstr "A supermarket"
@@ -3598,10 +3602,6 @@ msgid "Azotea · ¡El último combate del edificio!"
 msgstr "Rooftop · The building's final fight!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡La puerta se ha cerrado detrás de ti!"
-msgstr "The door slammed shut behind you!"
-
-#: scripts/nucleo/partida.gd
 msgid "¡%s ha caído!"
 msgstr "%s is down!"
 
@@ -3612,6 +3612,10 @@ msgstr "%s is down! The stairs are open"
 #: scripts/nucleo/partida.gd
 msgid "¡Piso limpio! La puerta se ha abierto"
 msgstr "All clear! The door is open"
+
+#: scripts/nucleo/partida.gd
+msgid "¡La puerta se ha cerrado detrás de ti!"
+msgstr "The door slammed shut behind you!"
 
 #: scripts/nucleo/partida.gd
 msgid "Cifra %d de %d. ¡Control de productividad: despiertan todos!"

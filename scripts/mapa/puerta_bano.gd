@@ -97,6 +97,8 @@ const CAMARA_JOYERIA_CANTO := preload("res://assets/sprites/puerta-camara-joyeri
 const GRUESO_ACERO := 16.0  # lo gruesa que es la blindada (un poco más de la cuarta parte de lo ancha)
 const CIERRES := [0.16, 0.32, 0.49, 0.66, 0.82]   # a qué altura de su canto van los cierres (como en el dibujo de GPT)
 
+const AVISO := 2.5          # cada cuánto dice Johnny que una bloqueada está cerrada
+
 var hueco: Dictionary
 var alto := ALTO            # lo alto de esta hoja, de frente (alargar)
 var dintel := DINTEL        # y de su marco
@@ -120,6 +122,9 @@ var sonido := "crujido"      # lo que suena al abrirse y al cerrarse (la ducha d
 var trastero := false       # la de un trastero de las viviendas (mapa.gd): azul lisa (ver arriba)
 var madera: Dictionary = MADERA_SUCIA
 var libre := false         # se abre empujando (ver arriba)
+var bloqueada := false     # una libre que de momento no abre nadie: tiembla y Johnny lo dice (las del laboratorio de la torre hasta
+                            # que acaba su cinemática: personal_laboratorio.gd)
+var aviso_t := 0.0          # lo que falta para que lo vuelva a decir
 var empuje := 0.0           # lo que lleva un zombi empujándola
 var mirar_t := 0.0
 var tiempo := 0.0
@@ -246,7 +251,7 @@ func hueco_ocupado() -> bool:
 # Si se puede usar a mano ahora (zona_usar.gd): abierta del todo o cerrada del todo, y Johnny fuera del hueco (si
 # está dentro, J ataca)
 func se_puede_usar() -> bool:
-	if cerrando or (abriendo and abierta < 1.0):
+	if bloqueada or cerrando or (abriendo and abierta < 1.0):
 		return false
 	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
 	return johnny == null or not caja.grow(HOLGURA).has_point(johnny.global_position)
@@ -341,12 +346,17 @@ func arriba_de_lado() -> void:
 func _physics_process(delta: float) -> void:
 	if not libre or abriendo or cerrando:
 		return
+	aviso_t -= delta
 	mirar_t -= delta
 	if mirar_t > 0.0:
 		return
 	mirar_t = MIRAR
 	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
 	var amigo := johnny != null and arrimo.has_point(johnny.global_position)
+	if bloqueada:
+		if amigo:
+			no_se_abre()
+		return
 	var atrancado := false   # uno de los suyos, pegado a la puerta por el lado contrario al de Johnny: no puede llegar a él
 	for a in get_tree().get_nodes_in_group("aliados"):
 		if a.modo == "equipo" and arrimo.has_point(a.global_position):
@@ -368,6 +378,18 @@ func _physics_process(delta: float) -> void:
 				abrir_empujando()
 			return
 	empuje = 0.0
+
+
+# Johnny arrimado a una bloqueada: tiembla y, de vez en cuando, lo dice
+func no_se_abre() -> void:
+	golpes = MIRAR + 0.05
+	if aviso_t > 0.0:
+		return
+	aviso_t = AVISO
+	Sonido.tocar("no")
+	var partida := get_tree().current_scene
+	if partida and partida.has_method("gran_aviso"):
+		partida.gran_aviso(Idioma.t("¡¡¡ESTÁ CERRADA!!!"))
 
 
 # De qué lado del hueco cae un punto: negativo a un lado, positivo al otro (arriba/abajo en las de frente, izquierda/derecha en las de lado)

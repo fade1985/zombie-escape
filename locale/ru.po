@@ -2471,6 +2471,10 @@ msgstr "Дворницкая"
 msgid "CERRADO"
 msgstr "ЗАКРЫТО"
 
+#: scripts/mapa/puerta_bano.gd
+msgid "¡¡¡ESTÁ CERRADA!!!"
+msgstr "ЗАПЕРТО!!!"
+
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
 msgstr "Супермаркет"
@@ -3602,10 +3606,6 @@ msgid "Azotea · ¡El último combate del edificio!"
 msgstr "Крыша · Последний бой в этом здании!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡La puerta se ha cerrado detrás de ti!"
-msgstr "Дверь за тобой захлопнулась!"
-
-#: scripts/nucleo/partida.gd
 msgid "¡%s ha caído!"
 msgstr "Босс повержен: %s!"
 
@@ -3616,6 +3616,10 @@ msgstr "Босс повержен: %s! Лестница открыта"
 #: scripts/nucleo/partida.gd
 msgid "¡Piso limpio! La puerta se ha abierto"
 msgstr "Чисто! Дверь открылась"
+
+#: scripts/nucleo/partida.gd
+msgid "¡La puerta se ha cerrado detrás de ti!"
+msgstr "Дверь за тобой захлопнулась!"
 
 #: scripts/nucleo/partida.gd
 msgid "Cifra %d de %d. ¡Control de productividad: despiertan todos!"

@@ -9,6 +9,8 @@
 #   4. entonces el científico se encoge temblando y pide ayuda, Johnny ya se puede mover y los durmientes van primero a por
 #      el científico (grupo "primero", zombi.gd) y, cuando cae, a por Johnny.
 # Ya hecho ("hecho" en sus datos, que se quedan en la planta), no se repite: los tanques siguen rotos.
+# Y la cinemática sale una sola vez (Guardado, "cinematicas"; 20 dic, el dueño): en las demás Salas de especímenes se empieza justo
+# después (ya_reventados), con los tanques rotos, los durmientes fuera y el científico pidiendo ayuda.
 # Las luces de alarma de la pared (19 dic, el dueño; neon_torre.gd) parpadean siempre; su sirena, fuerte hasta que empieza la pelea y
 # después, floja, como la del pasillo.
 # Los tanques y el panel son muebles de la sala (Catalogo.SALAS "tienda-especimenes"); de cada tanque pequeño sale un
@@ -31,6 +33,7 @@ const PAUSA := [0.1, 1.0, 0.0] # ...y lo que pasa hasta la siguiente (o hasta qu
 const TECLEA := 0.6            # lo que teclea, ya de vuelta en el panel, antes de la segunda
 const AYUDA := "¡¡¡AYÚDAME, POR FAVOR!!!"   # [traducir]
 const AYUDA_DURA := 2.8
+const RESPIRO := 0.9           # sin cinemática, lo que tardan los durmientes en echar a andar desde que entra Johnny
 const AYUDA_SE_VE := 1.3       # lo que se queda la cámara con él mientras la pide
 # Las luces de alarma de la pared de arriba: a cuántas casillas del muro de la izquierda (donde había un armario de datos)
 const ALARMAS := {"abajo": [10.0, 19.5, 26.5, 36.0], "arriba": [11.219, 19.781, 26.219, 34.781]}
@@ -303,11 +306,24 @@ func _physics_process(delta: float) -> void:
 	var johnny := get_tree().get_first_node_in_group("jugador")
 	if johnny and johnny.get_parent() == mapa.cosas:
 		empezado = true
-		escena(johnny)
+		if Guardado.cinematica_vista("especimenes"):
+			ya_reventados()
+		else:
+			escena(johnny)
+
+
+# Ya vista en otra sala: todo como queda al acabar la cinemática, sin parar a Johnny ni mover la cámara
+func ya_reventados() -> void:
+	for t in tanques:
+		romper(t, false)
+		sacar_engendro(t, RESPIRO)
+	soltar_gigante(false, RESPIRO)
+	datos.hecho = true
+	cientifico.poner_modo("encogido")
+	cientifico.decir(Idioma.t(AYUDA), AYUDA_DURA)
 
 
 func escena(johnny: Node2D) -> void:
-	var partida := get_tree().current_scene
 	johnny.escena = true
 	johnny.escena_meta = Vector2.INF
 	# la cámara se va hasta el científico (al entrar por abajo quedaría fuera de la pantalla), como en la presentación de los
@@ -332,14 +348,7 @@ func escena(johnny: Node2D) -> void:
 	for i in tanques.size():
 		var t: Node2D = tanques[i]
 		romper(t)
-		if partida and partida.has_method("meter_zombi"):
-			var centro: Vector2 = mapa.sitio.ancho / 2.0 * Vector2.RIGHT + mapa.sitio.alto / 2.0 * Vector2.DOWN
-			var donde: Vector2 = t.position + (centro - t.position).normalized() * SALE
-			var z: Node2D = partida.meter_zombi("engendro", donde)   # (7 dic, el dueño: de los tanques pequeños, solo engendros)
-			z.zona = mapa.zona_en(z.position)
-			z.dormido = false
-			z.espabilando = (tanques.size() - i) * CADA + 0.4   # (aturdidos hasta que han salido todos)
-			z.mirar_hacia(centro - t.position)
+		sacar_engendro(t, (tanques.size() - i) * CADA + 0.4)   # (aturdidos hasta que han salido todos)
 		await esperar(CADA)
 	soltar_gigante()
 	datos.hecho = true
@@ -350,9 +359,24 @@ func escena(johnny: Node2D) -> void:
 	soltar(johnny)
 
 
+# De un tanque pequeño sale su engendro (7 dic, el dueño: de los pequeños, solo engendros), aturdido "aturdido" segundos
+func sacar_engendro(t: Node2D, aturdido: float) -> void:
+	var partida := get_tree().current_scene
+	if partida == null or not partida.has_method("meter_zombi"):
+		return
+	var centro: Vector2 = mapa.sitio.ancho / 2.0 * Vector2.RIGHT + mapa.sitio.alto / 2.0 * Vector2.DOWN
+	var donde: Vector2 = t.position + (centro - t.position).normalized() * SALE
+	var z: Node2D = partida.meter_zombi("engendro", donde)
+	z.zona = mapa.zona_en(z.position)
+	z.dormido = false
+	z.espabilando = aturdido
+	z.mirar_hacia(centro - t.position)
+
+
 # El tanque ancho de detrás del panel también revienta, a la vez, y de él sale el durmiente grande (no es de la horda
 # normal: es un zombi suelto de zombi_gigante.gd). Sale aturdido un momento, como los demás
-func soltar_gigante() -> void:
+# ("estalla": con su ruido y sus cristales)
+func soltar_gigante(estalla := true, aturdido := 0.8) -> void:
 	var t := tanque_ancho
 	if t == null or not is_instance_valid(t) or t.datos.tipo != "tanque_ancho":
 		return
@@ -363,21 +387,23 @@ func soltar_gigante() -> void:
 	t.get_node("Sprite").texture = ANCHO_ROTO
 	if t.has_node("Luz"):
 		t.get_node("Luz").texture = ANCHO_ROTO_LUZ
-	Sonido.tocar("cristal")
 	poner_charco(t)
-	Cachos.lanzar(mapa.cosas, t.position + Vector2(0, -16), 14, {"hoja": CRISTALES, "color": MORADO, "efecto": "sangre-morada",
-		"salpicones": 50, "mancha": 1.0})
+	if estalla:
+		Sonido.tocar("cristal")
+		Cachos.lanzar(mapa.cosas, t.position + Vector2(0, -16), 14, {"hoja": CRISTALES, "color": MORADO, "efecto": "sangre-morada",
+			"salpicones": 50, "mancha": 1.0})
 	var centro: Vector2 = mapa.sitio.ancho / 2.0 * Vector2.RIGHT + mapa.sitio.alto / 2.0 * Vector2.DOWN
 	var donde: Vector2 = t.position + (centro - t.position).normalized() * SALE
 	var z: Node2D = partida.meter_zombi("gigante", donde)
 	z.zona = mapa.zona_en(z.position)
 	z.dormido = false
-	z.espabilando = 0.8
+	z.espabilando = aturdido
 	z.mirar_hacia(centro - t.position)
 
 
 func soltar(johnny: Node2D) -> void:
 	datos.hecho = true
+	Guardado.apuntar_cinematica("especimenes")
 	create_tween().tween_property(Temblor, "desplazamiento", Vector2.ZERO, CAMARA).set_trans(Tween.TRANS_SINE)
 	if is_instance_valid(johnny):
 		johnny.escena = false
@@ -387,14 +413,16 @@ func vivo() -> bool:
 	return is_instance_valid(cientifico) and cientifico.estado != "muerto"
 
 
-# Revienta el cristal: su dibujo pasa a roto (también en sus datos, para cuando se vuelva a la sala)
-func romper(t: Node2D) -> void:
+# Revienta el cristal: su dibujo pasa a roto (también en sus datos, para cuando se vuelva a la sala). "estalla": con su ruido y sus cristales
+func romper(t: Node2D, estalla := true) -> void:
 	t.datos.tipo = "tanque_roto"
 	t.get_node("Sprite").texture = TANQUE_ROTO
 	if t.has_node("Luz"):
 		t.get_node("Luz").texture = TANQUE_ROTO_LUZ
-	Sonido.tocar("cristal")
 	poner_charco(t)
+	if not estalla:
+		return
+	Sonido.tocar("cristal")
 	# los cristales y los salpicones de mutágeno, hacia todos los lados desde el tanque (como los cachos del explosivo, sin su explosión)
 	Cachos.lanzar(mapa.cosas, t.position + Vector2(0, -16), 9, {"hoja": CRISTALES, "color": MORADO, "efecto": "sangre-morada",
 		"salpicones": 34, "mancha": 1.0})

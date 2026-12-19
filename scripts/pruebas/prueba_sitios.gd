@@ -3719,7 +3719,9 @@ func mirar_personal(sitio: Dictionary, lado: String) -> void:
 # Monta una sala de la torre de ese tipo, con la puerta "lado" y sin zombis (busca una planta en la que salga). Devuelve el sitio
 # (vacío si no sale en ninguna) y deja todas sus salas vistas
 # (con "sin_escena", la de la Sala de especímenes, ya hecha: sin el científico ni los durmientes de los tanques)
-func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false) -> Dictionary:
+# (la cinemática de la sala sale siempre, aunque ya la haya visto otra prueba; con "vista", como si ya se hubiera visto)
+func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false, vista := false) -> Dictionary:
+	Guardado.cambiar(func(g): g.cinematicas = ["fuga", "especimenes"] if vista else [])
 	for i in 300:
 		Planta.semilla = 3500 + i
 		var num := 1 + i % 4
@@ -3730,7 +3732,7 @@ func ir_a_departamento(tipo: String, lado := "arriba", sin_escena := false) -> D
 				nueva_planta(num)
 				Planta.semilla = 0
 				var sitio: Dictionary = planta.sitios[idx]
-				sitio.limpio = true
+				sitio.limpio = not vista   # (ya vista, hay enemigos desde el principio: la puerta, cerrada, como en el juego)
 				if sin_escena:
 					for pe in sitio.get("peligros", []):
 						if pe.tipo == "especimenes":
@@ -3851,6 +3853,31 @@ func probar_especimenes() -> void:
 	print("Especímenes: la puerta cerrada %s; la alarma sigue %s, ya floja %s (esperado: todo true)" % [cerrada, neon.alarma and neon.suena,
 		neon.fuerte <= 0.0])
 	Captura.foto("captura-especimenes-6-a-por-johnny.png")
+	# (20 dic) en otra sala, ya vista: sin escena, los tanques rotos, los durmientes fuera y el científico pidiendo ayuda
+	var apuntada := Guardado.cinematica_vista("especimenes")
+	# (los durmientes le han empujado contra la puerta y aquí no hay fundido: sin apartarle antes, la de la sala nueva aún le vería encima)
+	johnny.set_physics_process(false)
+	johnny.position = centro_sala_grande(sitio)
+	for i in 3:
+		await get_tree().physics_frame
+	johnny.set_physics_process(true)
+	sitio = await ir_a_departamento("especimenes", "arriba" if "--arriba" in args else "abajo", false, true)
+	sitio.limpio = false
+	await get_tree().create_timer(0.3).timeout
+	e = peligro_de("especimenes")
+	c = e.cientifico
+	var fuera: int = get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size()
+	var rotos: int = e.tanques.filter(func(q): return q.datos.tipo == "tanque_roto").size()
+	Captura.foto("captura-especimenes-7-ya-vista.png")
+	johnny.position = c.position + Vector2(0, 150)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	Captura.foto("captura-especimenes-8-ya-vista-cerca.png")
+	print("Especímenes, ya vista: apuntada %s, rotos %d, durmientes %d, Johnny quieto %s, el científico %s, cerrada %s (esperado: true, 12, 13, false, encogido y true)" % [
+		apuntada, rotos, fuera, johnny.escena, c.modo, cerrada])
+	if not apuntada or rotos != 12 or fuera != 13 or johnny.escena or not cerrada:
+		Captura.fallar("la Sala de especímenes ya vista")
+		return
 	get_tree().quit()
 
 
@@ -3880,11 +3907,24 @@ func probar_fuga() -> void:
 		johnny.position = ducha.position + Vector2(0, -dentro * 70.0)
 		johnny.get_node("Camara").reset_smoothing()
 		await get_tree().create_timer(1.0).timeout
-		print("Fuga (%s) · antes: limpio %s, cerrada %s, zombis %d, oscuridad %.2f (esperado: false, false, 0, 0.84: la de siempre)" % [lado,
+		print("Fuga (%s) · antes: limpio %s, cerrada %s, zombis %d, oscuridad %.2f (esperado: false, true, 0, 0.84: la de siempre)" % [lado,
 			sitio.limpio, cerrada, get_tree().get_nodes_in_group("zombis").size(), luz.nivel])
-		if sitio.limpio or cerrada:
+		if sitio.limpio or not cerrada or mapa.puertas.any(func(s): return s.abierta):
 			fallos.append("antes " + lado)
 		Captura.foto("captura-fuga-%s-antes.png" % lado)
+		# (20 dic) las puertas de dentro, cerradas hasta que acabe la cinemática, menos la ducha de aire: la del lavado no se abre al arrimarse
+		var otras: Array = mapa.hojas.filter(func(h): return h != ducha)
+		var lavado: Node2D = otras.filter(func(h): return "esclusa" in [sitio.apt.salas[h.hueco.a].uso, sitio.apt.salas[h.hueco.b].uso])[0]
+		var sitio_de_antes: Vector2 = johnny.position
+		johnny.position = lavado.caja.get_center() - Vector2(34, 0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.6).timeout
+		Captura.foto("captura-fuga-%s-puerta-cerrada.png" % lado)
+		print("Fuga (%s) · puertas de dentro cerradas: %d de %d, la del lavado se abre %s, la ducha cerrada %s (esperado: todas, false y false)" % [lado,
+			otras.filter(func(h): return h.bloqueada).size(), otras.size(), lavado.abriendo, ducha.bloqueada])
+		if not lavado.arrimo.has_point(johnny.global_position) or lavado.abriendo or ducha.bloqueada or not otras.all(func(h): return h.bloqueada):
+			fallos.append("puertas antes " + lado)
+		johnny.position = sitio_de_antes
 		johnny.position = ducha.position + Vector2(0, dentro * 44.0)
 		var pasos := 0
 		var suelta := -1
@@ -3903,6 +3943,12 @@ func probar_fuga() -> void:
 			durmientes.size(), gente, durmientes.filter(func(z): return not z.dormido).size(), cerrada, sitio.limpio])
 		if suelta < 0 or durmientes.size() != gente or not cerrada or sitio.limpio:
 			fallos.append("fuga " + lado)
+		johnny.position = lavado.caja.get_center() - Vector2(34, 0)
+		await get_tree().create_timer(0.6).timeout
+		print("Fuga (%s) · después de la escena: la del lavado se abre %s, bloqueadas %d, la salida abierta %s (esperado: true, 0 y false)" % [lado,
+			lavado.abriendo, otras.filter(func(h): return h.bloqueada).size(), mapa.puertas.any(func(s): return s.abierta)])
+		if not lavado.abriendo or otras.any(func(h): return h.bloqueada) or mapa.puertas.any(func(s): return s.abierta):
+			fallos.append("puertas después " + lado)
 		for z in durmientes:
 			z.recibir_golpe(9999, Vector2(10, 0))
 		await get_tree().create_timer(4.0).timeout
@@ -3925,6 +3971,35 @@ func probar_fuga() -> void:
 		print("Fuga (%s) · al volver: aparatos con luces %d, apagados %d (esperado: %d)" % [lado, luces.size(), apagadas, rotas])
 		if apagadas != rotas or rotas == 0 or luces.size() <= rotas:
 			fallos.append("pantallas " + lado)
+		# (20 dic) en otro laboratorio, ya vista: sin escena, a oscuras y con los durmientes dormidos en su sitio
+		var apuntada := Guardado.cinematica_vista("fuga")
+		sitio = await ir_a_departamento("laboratorio", lado, false, true)
+		await get_tree().create_timer(1.0).timeout
+		p = peligro_de("personal")
+		durmientes = get_tree().get_nodes_in_group("zombis")
+		Captura.foto("captura-fuga-%s-ya-vista-1.png" % lado)
+		print("Fuga (%s) · ya vista: apuntada %s, personal %d, durmientes %d, dormidos %d, cerrada %s, limpio %s, a oscuras %s, bloqueadas %d (esperado: true, 0, %d, %d, true, false, true y 0)" % [
+			lado, apuntada, p.todos.size(), durmientes.size(), durmientes.filter(func(z): return z.dormido).size(), cerrada, sitio.limpio, p.apagado,
+			mapa.hojas.filter(func(h): return h.bloqueada).size(), gente, gente])
+		if not apuntada or not p.todos.is_empty() or durmientes.size() != gente or not durmientes.all(func(z): return z.dormido) or not cerrada \
+				or sitio.limpio or not p.apagado or mapa.hojas.any(func(h): return h.bloqueada):
+			fallos.append("ya vista " + lado)
+		ducha = mapa.hojas.filter(func(h): return h.get_script() == mapa.DUCHA_AIRE)[0]
+		johnny.position = ducha.position + Vector2(0, dentro * 60.0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.8).timeout
+		Captura.foto("captura-fuga-%s-ya-vista-2.png" % lado)
+		print("Fuga (%s) · ya vista, en producción: escena %s, despiertos %d (esperado: false y alguno)" % [lado, johnny.escena,
+			durmientes.filter(func(z): return is_instance_valid(z) and not z.dormido).size()])
+		if johnny.escena or not durmientes.any(func(z): return is_instance_valid(z) and not z.dormido):
+			fallos.append("ya vista, producción " + lado)
+		for z in durmientes:
+			if is_instance_valid(z):
+				z.recibir_golpe(9999, Vector2(10, 0))
+		await get_tree().create_timer(4.0).timeout
+		print("Fuga (%s) · ya vista, muertos todos: limpio %s, cerrada %s, a oscuras %s (esperado: true, false y false)" % [lado, sitio.limpio, cerrada, p.apagado])
+		if not sitio.limpio or cerrada or p.apagado:
+			fallos.append("ya vista, después " + lado)
 	if not fallos.is_empty():
 		Captura.fallar("la fuga del laboratorio: %s" % [fallos])
 		return

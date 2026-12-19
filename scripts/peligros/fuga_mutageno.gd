@@ -73,6 +73,15 @@ func aclarar() -> void:
 	tw.tween_property(self, "fuerza_arriba", 0.0, 2.5)
 
 
+# Sin cinemática (ya vista): el humo, como queda al aclararse, con las máquinas ya rotas soltando chispas
+func ya_aclarado(maquinas: Array, sala: int) -> void:
+	rotas = maquinas
+	soltar(maquinas[0].position if not maquinas.is_empty() else Vector2.ZERO, [], sala)
+	t = 60.0   # (ya ha llegado a todas partes)
+	fuerza_abajo = QUEDA
+	fuerza_arriba = 0.0
+
+
 func irse() -> void:
 	create_tween().tween_property(self, "fuerza_abajo", 0.0, 3.0)
 	rotas.clear()

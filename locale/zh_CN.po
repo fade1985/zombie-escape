@@ -2463,6 +2463,10 @@ msgstr "维修间"
 msgid "CERRADO"
 msgstr "关闭"
 
+#: scripts/mapa/puerta_bano.gd
+msgid "¡¡¡ESTÁ CERRADA!!!"
+msgstr "锁住了！！！"
+
 #: scripts/mapa/tienda.gd
 msgid "Un supermercado"
 msgstr "一家超市"
@@ -3594,10 +3598,6 @@ msgid "Azotea · ¡El último combate del edificio!"
 msgstr "天台 · 这栋楼的最终决战！"
 
 #: scripts/nucleo/partida.gd
-msgid "¡La puerta se ha cerrado detrás de ti!"
-msgstr "门在你身后关上了！"
-
-#: scripts/nucleo/partida.gd
 msgid "¡%s ha caído!"
 msgstr "%s倒下了！"
 
@@ -3608,6 +3608,10 @@ msgstr "%s倒下了！楼梯已经打开"
 #: scripts/nucleo/partida.gd
 msgid "¡Piso limpio! La puerta se ha abierto"
 msgstr "清理完毕！门打开了"
+
+#: scripts/nucleo/partida.gd
+msgid "¡La puerta se ha cerrado detrás de ti!"
+msgstr "门在你身后关上了！"
 
 #: scripts/nucleo/partida.gd
 msgid "Cifra %d de %d. ¡Control de productividad: despiertan todos!"
