@@ -3652,6 +3652,8 @@ func probar_departamentos() -> void:
 				print("Departamento %s (puerta %s): fallos %s (esperado: []) · %s" % [tipo, lado, Apartamento.fallos(Tienda.generar(0, tipo)),
 					" · ".join(sitio.apt.salas.map(func(s): return "%s %d×%d, %d muebles" % [s.nombre, s.ancho, s.fondo,
 						get_tree().get_nodes_in_group("muebles").filter(func(m): return m.zona == s.id).size()]))])
+				if tipo == "laboratorio":
+					mirar_personal(sitio, lado)
 				# (16 dic, el dueño: con "--abiertas", todas las puertas de dentro abiertas, para ver que no chocan con los muebles:
 				# las fotos de cada estancia, captura-torre-<tipo>-<lado>-<estancia>-abiertas.png)
 				var abiertas := "--abiertas" in OS.get_cmdline_user_args()
@@ -3667,6 +3669,29 @@ func probar_departamentos() -> void:
 					await get_tree().create_timer(0.4).timeout
 					Captura.foto("captura-torre-%s-%s-%s%s.png" % [tipo, lado, s.uso, "-abiertas" if abiertas else ""])
 	get_tree().quit()
+
+
+# El personal del laboratorio (19 dic, personal_laboratorio.gd): cuántos hay en cada estancia, si alguno pisa un mueble, una pared o
+# el paso de una puerta, y que no cuentan como zombis ni hay horda
+func mirar_personal(sitio: Dictionary, lado: String) -> void:
+	var personal: Node2D = mapa.peligros.filter(func(p): return p.datos.tipo == "personal")[0]
+	var esperados := 0
+	for lugares in personal.SITIOS[lado].values():
+		esperados += lugares.size()
+	var mal := []
+	for t in personal.todos:
+		var pies: Vector2 = t.position + Vector2(0, 12)   # (su círculo, como el de los zombis: algo por encima de los pies)
+		var sala: Dictionary = sitio.apt.salas.filter(func(s): return s.id == t.zona)[0]
+		var en := "%s %s" % [sala.uso, ((pies / 32.0) - Vector2(sala.c0, sala.f0)).snapped(Vector2(0.1, 0.1))]
+		if not Planta.despejado(sitio.apt, pies, 14.0, t.zona):
+			mal.append("pared: " + en)
+		if not Planta.lejos_de_muebles(sitio, pies, 10.0):
+			mal.append("mueble: " + en)
+		for h in mapa.hojas:
+			if h.position.distance_to(pies) < 70.0:
+				mal.append("puerta: " + en)
+	print("Departamento laboratorio (puerta %s): personal %d (esperado: %d, o uno menos si hay un científico muerto) · mal puestos %s (esperado: []) · hablan %d (esperado: 2) · horda %d y zombis %d (esperado: 0 y 0)" % [
+		lado, personal.todos.size(), esperados, mal, personal.hablan.size(), sitio.zombis.size(), get_tree().get_nodes_in_group("zombis").size()])
 
 
 # ── Los peligros de Torre Velaria (parte 3) ──

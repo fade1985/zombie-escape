@@ -10,4 +10,5 @@ LA CINEMÁTICA DE LA FUGA DEL LABORATORIO (Torre Velaria) · la idea del dueño,
 
 Hecho: el dibujo de GPT, el tamaño (el A: 47 de alto y un 15 % más ancho) y la hoja del juego, assets/sprites/personal-laboratorio
 (quieto, respirar, hablar de lado y quemarse de frente y de lado).
-Falta: colocarlos en el laboratorio, el durmiente de fuego (su propio dibujo y su llamarada) y la cinemática.
+Y colocados en el laboratorio (scripts/peligros/personal_laboratorio.gd y scripts/mapa/trabajador.gd), sin horda mientras tanto.
+Falta: el durmiente de fuego (su propio dibujo y su llamarada) y la cinemática.

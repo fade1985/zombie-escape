@@ -245,7 +245,8 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	# desde que se quitaron los departamentos que los tenían, Peligros.de_tienda)
 	"viento": preload("res://scripts/peligros/viento.gd"), "camaras": preload("res://scripts/peligros/camaras.gd"),
 	"gas": preload("res://scripts/peligros/gas.gd"),
-	"especimenes": preload("res://scripts/peligros/especimenes.gd")}   # (la escena del científico y los tanques de mutágeno)
+	"especimenes": preload("res://scripts/peligros/especimenes.gd"),   # (la escena del científico y los tanques de mutágeno)
+	"personal": preload("res://scripts/peligros/personal_laboratorio.gd")}   # (los trabajadores del laboratorio de la torre)
 # Lo que cuelga de la pared de arriba del cuarto de la limpieza de la portera (tools/guias_limpieza.py): fregonas
 # (las que más) y cubos, uno detrás de otro con este hueco entre ellos (en píxeles del dibujo, [mínimo, máximo])
 const COLGADOS := [preload("res://assets/sprites/colgado-fregona.png"), preload("res://assets/sprites/colgado-fregona.png"),

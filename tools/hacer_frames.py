@@ -17,7 +17,7 @@ ESTADOS = {"walk": "andar", "idle": "reposo", "attack": "ataque", "hurt": "golpe
            "still": "quieto", "throw": "lanzar", "roar": "grito",   # estos tres, de la portera
            # y los del científico de Velaria (6 dic; solo al sur y al norte, morir solo al sur): teclear en el panel de mandos,
            # gritar señalando, encogerse de miedo y, encogido, morir (tools/superviviente.py)
-           "teclear": "teclear", "hablar": "hablar", "encogido": "encogido", "morir": "morir",
+           "teclear": "teclear", "hablar": "hablar", "encogido": "encogido", "morir": "morir", "quemarse": "quemarse",
            "salto": "salto"}   # y el salto del durmiente grande de la Sala de especímenes (tools/hoja_112.py)
 # Direcciones: sur, sureste, este, noreste, norte, noroeste, oeste, suroeste
 DIRS = {"south": "s", "south-east": "se", "east": "e", "north-east": "ne",
