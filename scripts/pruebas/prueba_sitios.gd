@@ -3655,6 +3655,9 @@ func probar_departamentos() -> void:
 			Planta.semilla = 0
 			var sitio: Dictionary = planta.sitios[hallada.idx]
 			sitio.limpio = true
+			for pe in sitio.get("peligros", []):   # (sin la cinemática de la fuga, que se llevaría la cámara y la luz: esa, en --fuga)
+				if pe.tipo == "personal":
+					pe.parada = true
 			await montar(hallada.idx, 0, false)
 			await get_tree().create_timer(0.4).timeout
 			print("Departamento %s (puerta %s): muebles %d (esperado: %d)" % [tipo, lado, get_tree().get_nodes_in_group("muebles").size(), esperado])
