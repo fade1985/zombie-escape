@@ -5204,7 +5204,7 @@
   "alarma-torre": {
     "tool": "create_sound_effect",
     "seconds": 6,
-    "what": "La alarma de Torre Velaria: 4 tomas (19 dic), sin usar: backblaze.pixellab.ai no respondía y no se pudieron bajar ni oír. Suena la hecha con tools/alarma_torre.py (assets/sonidos/alarma-torre.ogg)",
+    "what": "La alarma de Torre Velaria: 4 tomas (19 dic); el dueño eligió la 4, que tools/alarma_torre.py ajusta a un toque por segundo, en bucle, en assets/sonidos/alarma-torre.ogg. Los .wav originales, en tools/efectos/pixellab/alarma-torre-N.wav (fuera de git)",
     "sonidos": [
       {
         "toma": 1,

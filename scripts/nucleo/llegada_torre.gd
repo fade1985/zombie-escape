@@ -223,7 +223,7 @@ func alarma(si: bool) -> void:
 	for n in partida.mapa.cosas.get_children():
 		if "alarmas" in n:
 			n.alarma = si
-			n.tiempo = 0.0                       # (la luz y la bocina empiezan a la vez)
+			n.tiempo = 0.0                       # (la luz y la sirena empiezan a la vez)
 			n.fuerte = 5.0 if si else 0.0        # (al saltar suena fuerte, y después, más floja)
 
 

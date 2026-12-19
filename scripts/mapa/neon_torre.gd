@@ -20,7 +20,7 @@ const ALARMA_ON := preload("res://assets/sprites/alarma-torre-encendida.png")
 const ALARMA_OFF := preload("res://assets/sprites/alarma-torre-apagada.png")
 const LUZ_SUAVE := preload("res://escenas/luces/luz_suave.tres")
 const ALARMA_Y := -76.0                       # el centro de cada alarma, por encima del pie del muro (entre el tubo de arriba y el lector)
-const ALARMA_CICLO := 1.2                     # cada cuánto se enciende, en segundos (la mitad del tiempo, encendida)
+const ALARMA_CICLO := 1.0                     # cada cuánto se enciende, en segundos (la mitad del tiempo, encendida): como los toques de su sirena
 const ALARMA_COLOR := Color(1.0, 0.12, 0.08)  # la luz roja que echa
 
 var desde := 64.0       # de dónde a dónde va (lo pone mapa.gd), en unidades desde el pie del muro

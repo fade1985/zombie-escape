@@ -325,7 +325,7 @@ func grunir() -> void:
 	voz_grunido.play()
 
 
-# La sirena de la alarma de Torre Velaria (19 dic, el dueño): una bocina con eco (tools/alarma_torre.py), en bucle y al compás de la
+# La sirena de la alarma de Torre Velaria (19 dic, el dueño): un zumbador con eco de PixelLab (tools/alarma_torre.py), en bucle y al compás de la
 # luz roja de las paredes (neon_torre.gd). No se enciende y se apaga: mientras alguien la pida en cada fotograma, suena; si nadie la
 # pide (se sale de allí, la pausa...), se va en un momento. "volumen", en decibelios; "compas", por dónde va el ciclo de la luz
 const ALARMA_TORRE: AudioStream = preload("res://assets/sonidos/alarma-torre.ogg")   # (el bucle, en su .import)
