@@ -89,8 +89,7 @@ func montar(d: Dictionary, m: Node) -> void:
 			sala = s.id
 	if d.hecho:
 		for mueble in las_que_revientan():   # (siguen rotas al volver)
-			FUGA.apagar_pantallas(mueble)
-			FUGA.derramar(mueble, m.cosas)
+			FUGA.romper(mueble, m.cosas)
 		return
 	callada = 0.0 if d.get("parada", false) else INF
 	var apt: Dictionary = m.sitio.apt

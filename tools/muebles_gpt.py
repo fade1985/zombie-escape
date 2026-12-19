@@ -451,13 +451,13 @@ MUEBLES = {
     "cartel_matraz": ("assets/sources/carteles-simbolo-gpt/matraz-gpt.webp", "assets/sprites/cartel-matraz.png", 18, 18, False),
     # los muebles del laboratorio de Torre Velaria (9 dic, el dueño, de sus fotos: assets/sources/laboratorio-gpt, con los textos de
     # GPT): limpios y funcionando, sin destrozar (la mutación aún no ha soltado durmientes); catalogo.gd "lab*", Catalogo.SALAS "tienda-laboratorio"
-    "labcabina": ("assets/sources/laboratorio-gpt/cabina-robot-gpt.webp", "assets/sprites/mueble-labcabina.png", 82, 72, True),
-    "lablinea": ("assets/sources/laboratorio-gpt/linea-envasado-gpt.webp", "assets/sprites/mueble-lablinea.png", 120, 45, True),
-    "labbrazo": ("assets/sources/laboratorio-gpt/mesa-brazo-gpt.webp", "assets/sprites/mueble-labbrazo.png", 56, 58, True),
+    "labcabina": ("assets/sources/laboratorio-gpt/cabina-robot-morado.png", "assets/sprites/mueble-labcabina.png", 82, 72, True),
+    "lablinea": ("assets/sources/laboratorio-gpt/linea-envasado-morado.png", "assets/sprites/mueble-lablinea.png", 120, 45, True),
+    "labbrazo": ("assets/sources/laboratorio-gpt/mesa-brazo-morado.png", "assets/sprites/mueble-labbrazo.png", 56, 58, True),
     "labreactor": ("assets/sources/laboratorio-gpt/reactor-gpt.webp", "assets/sprites/mueble-labreactor.png", 48, 82, True),
     "labestanteria": ("assets/sources/laboratorio-gpt/estanteria-reactivos-gpt.webp", "assets/sprites/mueble-labestanteria.png", 47, 60, True),
-    "labmicroscopio": ("assets/sources/laboratorio-gpt/mesa-microscopio-gpt.webp", "assets/sprites/mueble-labmicroscopio.png", 72, 47, True),
-    "labtubos": ("assets/sources/laboratorio-gpt/mesa-tubos-gpt.webp", "assets/sprites/mueble-labtubos.png", 48, 33, True),
+    "labmicroscopio": ("assets/sources/laboratorio-gpt/mesa-microscopio-morado.png", "assets/sprites/mueble-labmicroscopio.png", 72, 47, True),
+    "labtubos": ("assets/sources/laboratorio-gpt/mesa-tubos-morado.png", "assets/sprites/mueble-labtubos.png", 48, 33, True),
     "labcapsulas": ("assets/sources/laboratorio-gpt/contenedor-capsulas-gpt.webp", "assets/sprites/mueble-labcapsulas.png", 30, 34, True),
     "labpanel": ("assets/sources/laboratorio-gpt/panel-pie-gpt.webp", "assets/sprites/mueble-labpanel.png", 14, 46, True),
     # y la silla de laboratorio (9 dic, el dueño, de sus fotos, con lo azul en negro): de frente, de lado (mirando a la izquierda;
@@ -466,8 +466,13 @@ MUEBLES = {
     "labsilla_lado": ("assets/sources/laboratorio-gpt/silla-lado-gpt.webp", "assets/sprites/mueble-labsilla_lado.png", 14, 28, True),
     "labsilla_detras": ("assets/sources/laboratorio-gpt/silla-detras-gpt.webp", "assets/sprites/mueble-labsilla_detras.png", 14, 28, True),
     # y la cabina de guantes (9 dic, el dueño, de su foto): el negro de entre las patas, encerrado por los travesaños, también se vacía
-    "labguantes": ("assets/sources/laboratorio-gpt/cabina-guantes-gpt.webp", "assets/sprites/mueble-labguantes.png", 56, 65, True, (), "negro"),
-    "labcampana": ("assets/sources/laboratorio-gpt/campana-gpt.webp", "assets/sprites/mueble-labcampana.png", 41, 64, True),
+    "labguantes": ("assets/sources/laboratorio-gpt/cabina-guantes-morado.png", "assets/sprites/mueble-labguantes.png", 56, 65, True, (), "negro"),
+    # rotas, para cuando revientan en la fuga (19 dic; peligros/fuga_mutageno.gd). El líquido, en morado (tools/liquido_laboratorio.py)
+    "labcabina_rota": ("assets/sources/laboratorio-gpt/cabina-robot-rota-morado.png", "assets/sprites/mueble-labcabina-rota.png", 82, 72, True),
+    "lablinea_rota": ("assets/sources/laboratorio-gpt/linea-envasado-rota-morado.png", "assets/sprites/mueble-lablinea-rota.png", 120, 45, True),
+    "labbrazo_rota": ("assets/sources/laboratorio-gpt/mesa-brazo-rota-morado.png", "assets/sprites/mueble-labbrazo-rota.png", 56, 52, True, (), "negro"),
+    "labguantes_rota": ("assets/sources/laboratorio-gpt/cabina-guantes-rota-morado.png", "assets/sprites/mueble-labguantes-rota.png", 56, 65, True, (), "negro"),
+    "labcampana": ("assets/sources/laboratorio-gpt/campana-morado.png", "assets/sprites/mueble-labcampana.png", 41, 64, True),
     # (9 dic, el dueño) los de la pared de arriba, no más altos que su pared: el dibujo (al doble) menos lo que ocupa en el suelo, 96
     # como mucho (el tabique; más, y se sale por encima de él, por la tapa, hasta la sala de detrás)
     # (9 dic, el dueño) los del vestuario y esclusa del laboratorio, de su foto (referencias/vestuario.webp): el lavamanos de acero con

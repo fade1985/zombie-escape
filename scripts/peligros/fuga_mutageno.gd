@@ -1,6 +1,6 @@
 # El humo de la fuga de mutágeno del laboratorio (19 dic, el dueño) y las máquinas que revientan. Lo maneja la cinemática
 # (personal_laboratorio.gd):
-#   - reventar(mueble): su explosión morada; la máquina se queda soltando humo y chispas.
+#   - reventar(mueble): su explosión morada; la máquina se queda rota (romper), rodeada de su mutágeno y soltando humo y chispas.
 #   - el humo sale de las máquinas reventadas y va llenando la sala y después las demás: bocanadas repartidas por el suelo de cada
 #     estancia, que aparecen según les llega. Unas van por debajo de los personajes y otras, más flojas, por encima.
 #   - aclarar(): se queda en un poco de humo por el suelo, para que se vea bien la pelea; irse(): se va del todo.
@@ -11,9 +11,8 @@ const ESTALLIDO := preload("res://assets/sprites/estallido-mutageno.png")
 const HUMO := preload("res://assets/sprites/humo-mutageno.png")
 const CRISTALES := preload("res://assets/sprites/cachos-cristal-chico.png")   # (más pequeños que los de los tanques de mutágeno)
 const CHARCO := preload("res://escenas/armas/charco.tscn")
-const AZUL := Color("#2aa0e8")   # el líquido de las probetas
-# El líquido que se derrama alrededor de cada máquina: [a cuánto de su centro, lo grande que es (Charco.TIPOS "probetas")]
-const CHARCOS := {"lablinea": [[-64.0, 1.0], [64.0, 1.0]], "labcabina": [[0.0, 1.3]], "labbrazo": [[0.0, 1.0]], "labguantes": [[0.0, 1.0]]}
+# El mutágeno de sus probetas que se derrama alrededor de cada máquina: [a cuánto de su centro, lo grande que es (el de un tanque, 1)]
+const CHARCOS := {"lablinea": [[-64.0, 0.77], [64.0, 0.77]], "labcabina": [[0.0, 1.0]], "labbrazo": [[0.0, 0.77]], "labguantes": [[0.0, 0.77]]}
 const LADO := 96.0
 const CADA := 82.0           # lo que separa una bocanada de la de al lado
 const CORRE := 230.0         # lo deprisa que se extiende el humo (unidades por segundo)
@@ -82,7 +81,7 @@ func irse() -> void:
 # Una máquina revienta: la explosión, justo delante de ella, los cristales que saltan y el destello
 func reventar(mueble: Node2D) -> void:
 	rotas.append(mueble)
-	apagar_pantallas(mueble)
+	romper(mueble, mapa.cosas)
 	var s := Sprite2D.new()
 	s.texture = ESTALLIDO
 	s.hframes = 5
@@ -101,28 +100,27 @@ func reventar(mueble: Node2D) -> void:
 	Sonido.tocar("cristal")
 	Temblor.temblar(13.0)
 	Luz.destello(self, mueble.position + Vector2(0, -30), 260.0, 0.7, 1.3, Color("#b070ff"))
-	derramar(mueble, mapa.cosas)
-	Cachos.lanzar(mapa.cosas, mueble.position + Vector2(0, 6), 16, {"hoja": CRISTALES, "color": AZUL, "efecto": "", "salpicones": 30,
+	Cachos.lanzar(mapa.cosas, mueble.position + Vector2(0, 6), 16, {"hoja": CRISTALES, "color": MORADO, "efecto": "sangre-morada", "salpicones": 30,
 		"mancha": 0.0})
 
 
-# El líquido de sus probetas, por el suelo a su alrededor (como el de los tanques de mutágeno: especimenes.gd, poner_charco)
-static func derramar(mueble: Node2D, cosas: Node) -> void:
+# La deja rota, también al volver al sitio: su dibujo roto (mueble-<tipo>-rota.png), las pantallas apagadas para siempre
+# (luz_mueble.gd) y el mutágeno de sus probetas por el suelo a su alrededor (como el de los tanques: especimenes.gd, poner_charco)
+static func romper(mueble: Node2D, cosas: Node) -> void:
+	var dibujo: Sprite2D = mueble.get_node("Sprite")
+	dibujo.texture = load("res://assets/sprites/mueble-%s-rota.png" % mueble.datos.tipo)
+	dibujo.offset.y = -dibujo.texture.get_height()   # (el brazo caído la deja más baja)
+	var luz := mueble.get_node_or_null("Luz")
+	if luz:
+		luz.visible = false
 	for c in CHARCOS.get(mueble.datos.tipo, []):
 		var charco: Node2D = CHARCO.instantiate()
-		charco.tipo = "probetas"
+		charco.tipo = "mutageno"
 		charco.escala = c[1]
 		charco.position = mueble.position + Vector2(c[0], -mueble.datos.h / 2.0 + 8.0)
 		cosas.add_child(charco)
 		charco.z_index = -6   # (_ready lo pone en -1: aquí, por debajo del humo y de los muebles)
 		charco.z_as_relative = false
-
-
-# Sus pantallas y botones encendidos (luz_mueble.gd) se apagan para siempre
-static func apagar_pantallas(mueble: Node2D) -> void:
-	var luz := mueble.get_node_or_null("Luz")
-	if luz:
-		luz.visible = false
 
 
 func _process(delta: float) -> void:
