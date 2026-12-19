@@ -1,6 +1,6 @@
 # El personal del laboratorio de Torre Velaria y la cinemática de la fuga del mutágeno (19 dic, el dueño; su idea entera, en
 # assets/sources/personal-laboratorio-gpt/idea-del-dueno.txt). Al entrar, con la luz baja de toda la torre, son personas normales
-# trabajando, con su mono blanco, en todas las estancias: casi todos quietos y de frente; en producción, dos que se miran y hablan
+# trabajando, con su mono blanco, en todas las estancias menos en el vestuario (que no haya nadie al entrar: el dueño): casi todos quietos y de frente; en producción, dos que se miran y hablan
 # por turnos. Las alarmas rojas de las paredes ya parpadean, como las del pasillo, y no paran nunca (mapa.gd). La primera vez que Johnny pisa producción (por la ducha de aire):
 #   1. Johnny se queda quieto (johnny.escena) y la cámara va hacia los dos que hablan;
 #   2. falla el sistema: se va la luz y solo quedan las alarmas, que ya estaban en marcha;
@@ -23,18 +23,16 @@ const SITIOS := {
 	"abajo": {
 		"tienda": [[8.9, 7.6, "e"], [11.1, 7.6, "o"], [3.4, 7.0], [16.6, 7.0]],
 		"investigacion": [[3.0, 5.2], [8.6, 5.2], [6.0, 10.6]],
-		"calidad": [[9.0, 6.7], [9.0, 11.7]],
-		"camara_fria": [[4.6, 4.6], [10.4, 5.4]],
-		"esclusa": [[2.4, 8.2], [8.2, 8.4]],
+		"calidad": [[1.2, 5.4], [9.0, 6.7], [9.0, 11.7]],
+		"camara_fria": [[4.6, 4.6], [10.4, 5.4], [14.4, 7.0]],
 		"lavado": [[4.4, 4.2], [4.2, 8.6]],
 		"residuos": [[3.6, 5.2]],
 	},
 	"arriba": {
 		"tienda": [[8.9, 8.6, "e"], [11.1, 8.6, "o"], [3.4, 7.8], [16.6, 7.8]],
 		"investigacion": [[3.0, 5.6], [8.6, 5.6], [6.0, 12.4]],
-		"calidad": [[9.0, 7.0], [9.0, 13.4]],
-		"camara_fria": [[4.6, 3.6], [10.4, 3.6]],
-		"esclusa": [[2.4, 6.3], [8.2, 6.0]],
+		"calidad": [[1.2, 5.6], [9.0, 7.0], [9.0, 13.4]],
+		"camara_fria": [[4.6, 3.6], [10.4, 3.6], [14.4, 5.0]],
 		"lavado": [[4.4, 3.8], [7.2, 6.4]],
 		"residuos": [[4.2, 4.0]],
 	}}
@@ -229,7 +227,7 @@ func reventar_maquinas(medio: Vector2) -> void:
 				maquinas.erase(m)
 				humo.reventar(m)
 				if humo.t < 0.0:
-					humo.soltar(m.position, medio)
+					humo.soltar(m.position, hablan.map(func(q): return q.position), sala)
 				break
 		await esperar(ENTRE)
 	await esperar(HUMEA)

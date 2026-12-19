@@ -18,8 +18,6 @@ const QUEDA := 0.22          # lo que queda de las de abajo al aclararse (las de
 const MORADO := Color("#8a3fe0")
 const CHISPAS := [Color("#ffffff"), Color("#e6cdff"), Color("#c898fa")]
 
-const DESPEJA := 150.0       # alrededor de los dos que hablan no hay bocanadas por encima, para que se les vea
-
 var mapa: Node
 var bocanadas: Array = []    # {pos, sala, llega, fase, espejo, encima}
 var rotas: Array = []        # las máquinas reventadas
@@ -44,8 +42,9 @@ func montar(m: Node) -> void:
 	add_child(encima)
 
 
-# Empieza a salir humo desde "foco": a cada estancia le llega según lo lejos que está
-func soltar(foco: Vector2, medio: Vector2) -> void:
+# Empieza a salir humo desde "foco": a cada estancia le llega según lo lejos que está. Y una bocanada encima de cada uno de los que
+# hablan ("tapa", en la estancia "sala"), que se les vea entre el gas como al resto
+func soltar(foco: Vector2, tapa: Array, sala: int) -> void:
 	t = 0.0
 	var dado := RandomNumberGenerator.new()
 	dado.seed = 19
@@ -58,7 +57,10 @@ func soltar(foco: Vector2, medio: Vector2) -> void:
 				var pos := zona.position + Vector2(zona.size.x * c / maxf(1.0, cols - 1), zona.size.y * f / maxf(1.0, filas - 1))
 				pos += Vector2(dado.randf_range(-20, 20), dado.randf_range(-16, 16))
 				bocanadas.append({"pos": pos, "sala": s.id, "llega": pos.distance_to(foco) / CORRE, "fase": dado.randf() * 8.0,
-					"espejo": dado.randf() < 0.5, "encima": (c + f) % 2 == 1 and pos.distance_to(medio) > DESPEJA})
+					"espejo": dado.randf() < 0.5, "encima": (c + f) % 2 == 1})
+	for pos in tapa:
+		bocanadas.append({"pos": pos + Vector2(dado.randf_range(-12, 12), 0), "sala": sala, "llega": pos.distance_to(foco) / CORRE,
+			"fase": dado.randf() * 8.0, "espejo": dado.randf() < 0.5, "encima": true})
 
 
 func aclarar() -> void:
