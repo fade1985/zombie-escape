@@ -9,6 +9,7 @@ Uso: py tools/durmiente_fuego.py
      py tools/durmiente_fuego.py borde   (a las referencias de 160: el contorno de 1 píxel, sin las chispas sueltas)
      py tools/durmiente_fuego.py animaciones   (lo bajado de PixelLab, pixellab/, limpio en animaciones/)
      py tools/hoja_112.py durmiente-fuego-gpt      (la hoja del juego, assets/sprites/zombi-fuego; su ficha, hoja.json)
+     py tools/durmiente_fuego.py llamarada     (su llamarada, también de PixelLab: assets/sprites/llamarada-mascara.png)
 """
 import os
 import shutil
@@ -209,5 +210,18 @@ def animaciones():
             print(anim, d, len(orden))
 
 
+# La llamarada de la máscara (llamarada/, PixelLab: el dibujo A y sus animaciones, bajadas tal cual): una hoja de 4 × 4 fotogramas
+# de 100 × 50, hacia la derecha y con la punta en (0, 25). Tres de nacer, ocho de arder (empalman) y cinco de apagarse. La gira y la
+# corta escenas/armas/llamarada_mascara.gdshader
+def llamarada():
+    fotos = [("nacer", i) for i in (1, 2, 3)] + [("arder-2", i) for i in range(8)] + [("apagar", i) for i in (3, 4, 5, 6, 7)]
+    hoja = Image.new("RGBA", (400, 200), (0, 0, 0, 0))
+    for k, (parte, i) in enumerate(fotos):
+        im = Image.open(f"{CARPETA}llamarada/{parte}/frame_{i:03d}.png").convert("RGBA").crop((16, 7, 116, 57))
+        im.putalpha(im.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+        hoja.paste(im, (k % 4 * 100, k // 4 * 50))
+    hoja.save("assets/sprites/llamarada-mascara.png", optimize=True)
+
+
 if __name__ == "__main__":
-    {"borde": borde, "animaciones": animaciones}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    {"borde": borde, "animaciones": animaciones, "llamarada": llamarada}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

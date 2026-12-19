@@ -5865,6 +5865,144 @@ func probar_engendro() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --durmiente-fuego": el durmiente de fuego del laboratorio (19 dic; zombi_fuego.tscn), en la sala de pruebas:
+# su tamaño (captura-fuego-tamano.png), soplando a Johnny desde los 8 lados (captura-fuego-<lado>-N.png) y lo que le quita,
+# que apartándose a tiempo no le da, que la pared corta la llama (captura-fuego-pared.png), que el fuego no le hace nada, y cayendo
+func probar_durmiente_fuego() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	var sala: SalaArmas = null
+	for n in mapa.get_children():
+		if n is SalaArmas:
+			sala = n
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):   # (que el que le acompaña no tape las fotos)
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	if not SalaArmas.escondido:   # ni el panel de daño ni las líneas
+		await pulsar_y_esperar(KEY_MINUS)
+	johnny.modo = "quieto"
+	var centro := sala.diana.global_position + Vector2(0, 230)
+	johnny.global_position = centro
+	johnny.direccion = "s"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	var fila: Array = []
+	for i in 3:
+		var z: Node2D = meter_zombi(["normal", "vecina", "fuego"][i], johnny.position + Vector2(70 + i * 75, 0))
+		z.process_mode = Node.PROCESS_MODE_DISABLED
+		fila.append(z)
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-fuego-tamano.png")
+	for z in fila:
+		z.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	var fallos: Array = []
+	# ── soplando a Johnny, quieto, desde los 8 lados ("aparta": se quita de en medio cuando el otro ya no gira) ──
+	for aparta in [false, true]:
+		for i in 8:
+			var lado := Vector2.from_angle(i * PI / 4.0)
+			johnny.global_position = centro
+			johnny.vida = 100
+			johnny.invulnerable = 0.0
+			johnny.estados.clear()
+			var z: Node2D = meter_zombi("fuego", johnny.position - lado * 130.0)
+			z.dormido = false
+			z.espera = 0.0
+			var antes: int = johnny.vida
+			var sopla := 0
+			for paso in 200:
+				await get_tree().physics_frame
+				if z.estado == "coger" and z.t_ataque > z.APUNTA and aparta:
+					johnny.global_position += lado.orthogonal() * 190.0 / 60.0   # (a paso de Johnny)
+				if z.estado == "soplar":
+					sopla += 1
+					if aparta:
+						johnny.global_position += lado.orthogonal() * 190.0 / 60.0 * (1.0 if sopla < 20 else 0.0)
+					if not aparta and sopla in [4, 40]:
+						await RenderingServer.frame_post_draw
+						Captura.foto("captura-fuego-%s-%d.png" % [z.direccion, sopla])
+				elif sopla > 0:
+					if not aparta and i == 0:
+						for k in 4:
+							await get_tree().create_timer(0.06).timeout
+							await RenderingServer.frame_post_draw
+							Captura.foto("captura-fuego-apaga-%d.png" % k)
+					break
+			print("Fuego · %s hacia %s: sopla %d pasos, quita %d · arde %s" % ["apartándose" if aparta else "quieto", z.direccion,
+				sopla, antes - johnny.vida, johnny.estados.has("fuego")])
+			if sopla == 0 or (johnny.vida < antes) == aparta:
+				fallos.append("%s %s" % [z.direccion, "aparta" if aparta else "quieto"])
+			z.queue_free()
+	# ── la pared corta la llama: pegado a la de arriba, soplando hacia ella ──
+	johnny.invencible = true
+	johnny.global_position = centro
+	var z2: Node2D = meter_zombi("fuego", centro)
+	z2.process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().physics_frame
+	var rayo := PhysicsRayQueryParameters2D.create(centro + Vector2(60, 0), centro + Vector2(2000, 0), 1)
+	var pared: Vector2 = get_world_2d().direct_space_state.intersect_ray(rayo).get("position", centro)
+	z2.global_position = pared - Vector2(90, 0)
+	z2.process_mode = Node.PROCESS_MODE_INHERIT
+	johnny.global_position = pared - Vector2(230, 0)
+	z2.dormido = false
+	z2.espera = 9.0
+	z2.direccion = "e"
+	z2.llamarada.position = Vector2(34, -39)
+	z2.llamarada.z_index = 1
+	z2.estado = "soplar"
+	z2.sprite.play("ataque_e")
+	z2.sprite.pause()
+	z2.llamarada.encender(0.0)
+	await get_tree().create_timer(0.6).timeout
+	print("Fuego · contra la pared: el corte, a %s (esperado: 28 en el medio: la pared a 90, menos los 34 que se adelanta la máscara)" % [z2.llamarada.cortes])
+	if absf(z2.llamarada.cortes[3] - 28.0) > 2.0:
+		fallos.append("pared")
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-fuego-pared.png")
+	z2.queue_free()
+	# ── el fuego no le hace nada, y cae ──
+	johnny.global_position = centro
+	var z3: Node2D = meter_zombi("fuego", centro + Vector2(110, -20))
+	z3.dormido = false
+	z3.espera = 9.0
+	z3.prender()
+	for k in 60:
+		z3.pisar({"fuego": {}})
+		await get_tree().physics_frame
+	print("Fuego · vida tras pisar fuego un segundo: %d de %d" % [z3.vida, z3.vida_max])
+	if z3.vida < z3.vida_max or z3.arder_t > 0.0:
+		fallos.append("se quema")
+	z3.recibir_golpe(999, Vector2(100, 0))
+	for k in 12:
+		await get_tree().create_timer(0.3 if k < 8 else 1.5).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-fuego-cae-%02d.png" % k)
+	# ── a oscuras, en el laboratorio de la torre (con --edificio torre) ──
+	if edificio == "torre":
+		var sitio: Dictionary = await ir_a_departamento("laboratorio")
+		var cuarto: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]   # (producción)
+		var medio := Vector2(cuarto.c0 + 10, cuarto.f0 + 11) * 32.0
+		johnny.global_position = mapa.suelo_cerca(medio)
+		johnny.get_node("Camara").reset_smoothing()
+		for v in [Vector2(150, 90), Vector2(0, -110)]:
+			var z: Node2D = meter_zombi("fuego", johnny.global_position + v)
+			z.dormido = false
+		for k in 56:   # (a 10 por segundo, para un GIF: lanzarla con --fixed-fps 60 delante del --)
+			if k == 46:
+				for z in get_tree().get_nodes_in_group("zombis"):
+					z.recibir_golpe(999, Vector2(60, 0))
+			for paso in 6:
+				await get_tree().physics_frame
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-fuego-laboratorio-%02d.png" % k)
+	if not fallos.is_empty():
+		Captura.fallar("durmiente de fuego: %s" % [fallos])
+		return
+	print("Fuego: TODO BIEN")
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --sala-entera": la Sala de especímenes entera, con la puerta abajo y con la puerta
 # arriba, antes y después de que revienten los tanques (el durmiente grande ya fuera): captura-sala-<lado>-antes.png y
 # captura-sala-<lado>-despues.png, y antes, con la penumbra del juego: captura-sala-<lado>-oscuras.png

@@ -575,6 +575,8 @@
 #                       revienten los tanques (captura-sala-<lado>-antes/despues.png; a oscuras, -oscuras.png)             [prueba_varias.gd]
 #   --engendro          el engendro de la Sala de especímenes (7 dic, de prueba): su tamaño al lado de Johnny y de los vecinos,
 #                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
+#   --durmiente-fuego   el durmiente de fuego del laboratorio (19 dic): su tamaño, soplando hacia los 8 lados, lo que quita, que
+#                       apartándose no da, que la pared lo corta, que el fuego no le quema y cómo cae [prueba_varias.gd]
 #   --boca-gatling      la gatling disparando hacia los 8 lados: el fogonazo y la bala salen por la boca del cañón [prueba_varias.gd]
 #   --gigante           el durmiente grande de la Sala de especímenes (6 dic): su tamaño al lado de otros, el puñetazo con su aviso,
 #                       el salto, y las ampollas (un tiro salpica ácido hacia Johnny y deja su charco) [prueba_varias.gd]
@@ -1565,6 +1567,9 @@ func empezar_prueba() -> void:
 	elif "--engendro" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro()
+	elif "--durmiente-fuego" in args:
+		set_process(false)   # sin la prueba larga
+		probar_durmiente_fuego()
 	elif "--boca-gatling" in args:
 		set_process(false)   # sin la prueba larga
 		probar_boca_gatling()

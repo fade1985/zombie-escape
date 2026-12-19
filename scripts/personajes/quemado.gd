@@ -117,8 +117,9 @@ static func solidos_de(dibujo: Texture2D) -> Array:
 
 
 # Las llamas de su shader, las mismas que en vida (Zombi.quemaduras), con "k" de fuerza (0 = apagadas)
+# (el durmiente de fuego ya lleva sus llamas en el dibujo, "fuego_propio": no se le pintan otras encima)
 func pintar_fuego(k: float) -> void:
-	Zombi.quemaduras(sprite, k, 0.0, t)
+	Zombi.quemaduras(sprite, 0.0 if zombi.get("fuego_propio") else k, 0.0, t)
 
 
 # Se deshace: copos de ceniza que se levantan del cuerpo

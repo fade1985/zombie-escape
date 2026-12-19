@@ -978,7 +978,7 @@ func contagiar() -> void:
 	var m := Lanzables.MOLOTOV
 	var desde := global_position + Vector2(0, -altura * 0.5)
 	for o in get_tree().get_nodes_in_group("zombis"):
-		if o == self or not o is Zombi or o.estado == "muerto" or o.arder_t > 0.0 or o.chamuscado > 0.0:
+		if o == self or not o is Zombi or o.estado == "muerto" or o.arder_t > 0.0 or o.chamuscado > 0.0 or o.get("inmune_fuego"):
 			continue
 		if global_position.distance_to(o.global_position) > radio + o.radio + m.pegado:
 			continue

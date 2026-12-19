@@ -22,7 +22,8 @@ const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "exp
 	"tentaculos": "Tentáculos", "venenoso": "Venenoso", "vigilante": "Vigilante", "dependienta": "Dependienta",
 	"oficinista": "Oficinista", "escolta": "Escolta de Velaria",
 	"vecina": "Vecina", "unas": "El de las uñas",
-	"gigante": "Durmiente grande", "engendro": "Engendro"}   # (sin atajo: de la 11 en adelante; los dos últimos, de la Sala de especímenes de Torre Velaria)
+	"gigante": "Durmiente grande", "engendro": "Engendro",   # (sin atajo: de la 11 en adelante; estos dos, de la Sala de especímenes de Torre Velaria)
+	"fuego": "Durmiente de fuego"}   # (y este, del laboratorio)
 const CUANTOS := [1, 3, 5, 10]
 # Los botones del Reto del día (pestaña «Ir a»): lo que no vale con cada condición (Garaje.CONDICIONES)
 const RETOS := {"cuerpo": "sin cuerpo a cuerpo", "distancia": "sin distancia", "especial": "sin especiales",
