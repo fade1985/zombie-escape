@@ -3,7 +3,7 @@
 # trabajando, con su mono blanco, en todas las estancias: casi todos quietos y de frente; en producción, dos que se miran y hablan
 # por turnos. La primera vez que Johnny pisa producción (por la ducha de aire):
 #   1. Johnny se queda quieto (johnny.escena) y la cámara va hacia los dos que hablan;
-#   2. salta la alarma: se van los neones y se encienden las luces rojas, también las que giran;
+#   2. salta la alarma: se van los neones y parpadean las alarmas rojas de las paredes, como las del pasillo;
 #   3. los dos dicen lo que pasa (FRASES);
 #   4. explotan varias máquinas y el humo morado va llenando la sala y las demás (fuga_mutageno.gd);
 #   5. el traje les quema: todos se retuercen (Trabajador, "quemarse");
@@ -38,10 +38,10 @@ const SITIOS := {
 		"residuos": [[4.2, 4.0]],
 	}}
 # Las luces de alarma de la pared de arriba de cada estancia, donde no las tapa ningún mueble (mapa.gd, alarmas_laboratorio): a cuántas
-# casillas de su borde. El laboratorio de I+D tiene la pared llena: solo su luz giratoria
+# casillas de su borde. El laboratorio de I+D tiene la pared llena: sin alarma
 const ALARMAS := {
 	"abajo": {"tienda": [1.2, 10.0, 18.8], "calidad": [6.0], "camara_fria": [16.4], "esclusa": [7.0], "lavado": [6.0], "residuos": [5.7]},
-	"arriba": {"tienda": [17.6], "calidad": [6.0], "camara_fria": [16.4], "esclusa": [7.0], "lavado": [6.0], "residuos": [5.7]}}
+	"arriba": {"tienda": [0.55, 17.6], "calidad": [6.0], "camara_fria": [16.4], "esclusa": [7.0], "lavado": [6.0], "residuos": [5.7]}}
 const CASILLA := 32.0
 const TURNO := [2.2, 3.6]         # lo que habla cada uno antes de dejarle hablar al otro (segundos: de, a)
 # La cinemática. Quién dice cada cosa (0 y 1, los dos que hablan) y cuánto dura
@@ -58,8 +58,6 @@ const MUTA := 0.28           # entre uno que muta y el siguiente
 const GRACIA := 0.9          # lo que tardan en echar a andar cuando Johnny ya se puede mover
 const SIRENA := 1.7          # cada cuánto suena la alarma
 const CALLA := 4.0           # lo que sigue sonando después de mutar
-const ROJO := Color(1.0, 0.1, 0.07)
-const VUELTA := 2.6          # lo que tardan en dar una vuelta las luces que giran
 
 var datos: Dictionary
 var mapa: Node
@@ -72,9 +70,7 @@ var empezada := false
 var alarma := false
 var sirena := 0.0                    # lo que falta para que vuelva a sonar
 var callada := INF                   # y lo que falta para que se calle
-var giros: Array[PointLight2D] = []  # las luces rojas que giran, una por estancia
 var humo: Node2D
-static var haz: ImageTexture         # el dibujo de su luz: dos haces, uno hacia cada lado
 
 
 func montar(d: Dictionary, m: Node) -> void:
@@ -109,7 +105,7 @@ func _exit_tree() -> void:
 
 func _process(delta: float) -> void:
 	if alarma:
-		sonar_y_girar(delta)
+		sonar(delta)
 	elif not empezada and not datos.hecho:
 		charlar(delta)
 
@@ -211,23 +207,9 @@ func dar_la_alarma() -> void:
 		n.corte = true
 		n.alarma = true
 		n.tiempo = 0.0
-	for s in mapa.sitio.apt.salas:
-		var giro := PointLight2D.new()
-		giro.texture = dibujo_haz()
-		giro.texture_scale = maxf(s.ancho, s.fondo) * CASILLA * 0.66 / 64.0
-		giro.color = ROJO
-		giro.energy = 1.5
-		giro.range_item_cull_mask = Luz.CAPA_SUELO | Luz.CAPA_COSAS | Luz.capa_sala(s.id)
-		giro.position = Vector2(s.c0 + s.ancho / 2.0, s.f0 + s.fondo / 2.0) * CASILLA
-		giro.set_meta("sala", s.id)
-		add_child(giro)
-		giros.append(giro)
 
 
-func sonar_y_girar(delta: float) -> void:
-	for g in giros:
-		g.rotation += TAU / VUELTA * delta
-		g.visible = mapa.niebla.get(g.get_meta("sala"), 0.0) < 0.5
+func sonar(delta: float) -> void:
 	callada -= delta
 	sirena -= delta
 	if sirena <= 0.0 and callada > 0.0:
@@ -276,31 +258,11 @@ func mutar(quien: Trabajador, dormido: bool) -> Node2D:
 # Con todos muertos: se calla, se apagan las luces rojas, vuelven los neones y el humo se va
 func acabar() -> void:
 	alarma = false
-	for g in giros:
-		g.queue_free()
-	giros.clear()
 	for n in get_tree().get_nodes_in_group("neon_torre"):
 		n.corte = false
 		n.alarma = false
 	if is_instance_valid(humo):
 		humo.irse()
-
-
-# El dibujo de la luz que gira: dos haces que salen del medio, uno hacia cada lado (se hace una vez)
-static func dibujo_haz() -> ImageTexture:
-	if haz:
-		return haz
-	var img := Image.create(128, 128, false, Image.FORMAT_RGBA8)
-	for y in 128:
-		for x in 128:
-			var v := Vector2(x - 63.5, y - 63.5)
-			var d := v.length() / 64.0
-			var a := absf(atan(v.y / v.x))   # (lo que se aparta del eje, a un lado o al otro)
-			var k := (1.0 - smoothstep(0.25, 0.6, a)) * clampf(1.0 - d, 0.0, 1.0)
-			k = maxf(k, 0.35 * clampf(1.0 - d * 2.2, 0.0, 1.0))
-			img.set_pixel(x, y, Color(k, k, k, 1.0))
-	haz = ImageTexture.create_from_image(img)
-	return haz
 
 
 func esperar(s: float) -> void:
