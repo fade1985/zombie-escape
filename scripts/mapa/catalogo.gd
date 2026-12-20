@@ -143,6 +143,13 @@ const MUEBLES := {
 	"animoperaciones": {"len": 144, "dep": 36, "paredes": "", "archivo": "mesa-operaciones-gpt", "luz": Color("#ffe6c0")},
 	"animbascula": {"len": 112, "dep": 32, "paredes": "", "archivo": "bascula-gpt"},
 	"animfregadero": {"len": 116, "dep": 30, "paredes": "", "archivo": "fregadero-gpt"},   # (el "lablfregadero", a tamaño de persona)
+	# Los de la nave de cultivo del invernadero de la torre (20 dic, el dueño; GPT, tools/muebles_gpt.py "inv*"): la flor del VD-7 en maceta
+	# (el modelo de la planta trampa), la mesa de cultivo con flores (dos dibujos), la de rejilla con brotes y el depósito de riego, con su bomba
+	"invmaceta": {"len": 44, "dep": 28, "paredes": "", "archivo": "planta-maceta-gpt"},
+	"invflores": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-flores-gpt"},
+	"invflores2": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-flores-2-gpt"},
+	"invbrotes": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-brotes-gpt"},
+	"invdeposito": {"len": 184, "dep": 44, "paredes": "", "archivo": "deposito-riego-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1346,6 +1353,18 @@ const SALAS := {
 			["animbascula", 1.77, "libre", 10.5], ["labmicroscopio", 12.7, "libre", 10.0]],
 		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
 			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
+	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15): a cada lado, dos
+	# columnas de dos mesas, con pasillos de dos casillas entre ellas, que llevan a sus tres puertas; en la pared de arriba, entre las
+	# puertas, los dos depósitos de riego; y el centro, libre, entre cuatro macetas: ahí irá la planta madre
+	"tienda-invernadero": {"colocados": {
+		"abajo": [["invdeposito", 14.0], ["invdeposito", 32.0], ["invmaceta", 1.2], ["invmaceta", 44.8],
+			["invflores", 5.25, "libre", 4.9], ["invflores2", 13.75, "libre", 4.9], ["invflores", 32.25, "libre", 4.9], ["invflores2", 40.75, "libre", 4.9],
+			["invbrotes", 5.25, "libre", 9.7], ["invflores", 13.75, "libre", 9.7], ["invflores2", 32.25, "libre", 9.7], ["invbrotes", 40.75, "libre", 9.7],
+			["invmaceta", 17.9, "libre", 4.9], ["invmaceta", 28.1, "libre", 4.9], ["invmaceta", 17.9, "libre", 9.7], ["invmaceta", 28.1, "libre", 9.7]],
+		"arriba": [["invdeposito", 14.0], ["invdeposito", 32.0], ["invmaceta", 1.2], ["invmaceta", 44.8],
+			["invflores", 5.25, "libre", 5.9], ["invflores2", 13.75, "libre", 5.9], ["invflores", 32.25, "libre", 5.9], ["invflores2", 40.75, "libre", 5.9],
+			["invbrotes", 5.25, "libre", 11.5], ["invflores", 13.75, "libre", 11.5], ["invflores2", 32.25, "libre", 11.5], ["invbrotes", 40.75, "libre", 11.5],
+			["invmaceta", 17.9, "libre", 5.9], ["invmaceta", 28.1, "libre", 5.9], ["invmaceta", 17.9, "libre", 11.5], ["invmaceta", 28.1, "libre", 11.5]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

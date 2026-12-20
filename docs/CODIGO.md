@@ -465,11 +465,13 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
-  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: sin muebles ni plantas, con una horda normal, y **sin
+  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: solo con los muebles de la nave, con una horda normal, y **sin
   salir en la partida**, que saca las de `Planta.SALAS_TORRE`): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
   **Vestíbulo de trasplantes** (`trasplantes`, se entra por él), la **Nave de cultivo** (la grande, uso `tienda`, de lado a lado), la
-  **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Se juega en
+  **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Los muebles de la
+  nave (`inv*`, `tools/muebles_gpt.py`; fotos, textos y originales en `assets/sources/invernadero-gpt`): dos depósitos de riego con el mutágeno en la ventanita, mesas
+  de cultivo con la flor del VD-7 (`invflores`, `invflores2`), de brotes (`invbrotes`) y macetas (`invmaceta`, el modelo de la planta trampa); el centro, libre para la planta madre. Se juega en
   F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
   `--departamentos --tipo invernadero`.
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared

@@ -4025,7 +4025,7 @@ func probar_fuga() -> void:
 
 # Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F9 («Ir a»), con la puerta abajo y
 # arriba. Cuántos enemigos hay en cada estancia; y Johnny en la nave de cultivo. Fotos: captura-invernadero-<lado>-puerta.png (recién
-# entrado) y -nave.png
+# entrado), -nave.png y -centro.png
 func probar_invernadero() -> void:
 	for lado in ["abajo", "arriba"]:
 		for intento in 60:
@@ -4051,6 +4051,11 @@ func probar_invernadero() -> void:
 		johnny.get_node("Camara").reset_smoothing()
 		await get_tree().create_timer(0.4).timeout
 		Captura.foto("captura-invernadero-%s-nave.png" % lado)
+		var nave: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+		johnny.position = Vector2(nave.c0 + nave.ancho / 2.0, nave.f0 + 7.5) * 32.0
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.4).timeout
+		Captura.foto("captura-invernadero-%s-centro.png" % lado)
 	get_tree().quit()
 
 

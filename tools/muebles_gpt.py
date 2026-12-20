@@ -538,6 +538,14 @@ MUEBLES = {
     "animbascula": ("assets/sources/animalario-gpt/bascula-gpt.webp", "assets/sprites/mueble-animbascula.png", 56, 47, True),
     # y el fregadero de la sala de necropsias, el del lavado del laboratorio a tamaño de persona (20 dic, el dueño: se veía muy pequeño)
     "animfregadero": ("assets/sources/laboratorio-gpt/fregadero-gpt.webp", "assets/sprites/mueble-animfregadero.png", 58, 40, True),
+    # Los de la nave de cultivo del invernadero de la torre (20 dic, el dueño; de sus fotos): la flor del VD-7 en maceta, la mesa de
+    # cultivo con flores (dos dibujos, para que las filas no se vean repetidas), la de rejilla con brotes y el depósito de riego con su
+    # bomba. Las semillas son los huecos cerrados que no son mueble (entre las patas y entre las tuberías)
+    "invmaceta": ("assets/sources/invernadero-gpt/planta-maceta-gpt.webp", "assets/sprites/mueble-invmaceta.png", 36, 55, True),
+    "invflores": ("assets/sources/invernadero-gpt/mesa-flores-gpt.webp", "assets/sprites/mueble-invflores.png", 104, 59, True, (), ((230, 410), (570, 410))),
+    "invflores2": ("assets/sources/invernadero-gpt/mesa-flores-2-gpt.webp", "assets/sprites/mueble-invflores2.png", 104, 56, True, (), ((230, 395), (560, 395))),
+    "invbrotes": ("assets/sources/invernadero-gpt/mesa-brotes-gpt.webp", "assets/sprites/mueble-invbrotes.png", 104, 40, True),
+    "invdeposito": ("assets/sources/invernadero-gpt/deposito-riego-gpt.webp", "assets/sprites/mueble-invdeposito.png", 92, 50, True, (), ((550, 200), (250, 130))),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }
