@@ -513,6 +513,10 @@ MUEBLES = {
     "labfpale": ("assets/sources/laboratorio-gpt/pale-cajas-gpt.webp", "assets/sprites/mueble-labfpale.png", 37, 40, True),
     "lablcarro": ("assets/sources/laboratorio-gpt/carro-gpt.webp", "assets/sprites/mueble-lablcarro.png", 24, 29, True, (), "negro"),
     "lablestanteria": ("assets/sources/laboratorio-gpt/estanteria-vidrio-gpt.webp", "assets/sprites/mueble-lablestanteria.png", 48, 57, True),
+    # Los del animalario de la torre (20 dic, el dueño; de su foto): la estantería de jaulas con ruedas, entera y reventada (sin los
+    # píxeles sueltos que quedan debajo)
+    "animjaulas": ("assets/sources/animalario-gpt/estanteria-jaulas-gpt.webp", "assets/sprites/mueble-animjaulas.png", 66, 70, True, ((47, 63), (56, 63),)),
+    "animjaulas_rota": ("assets/sources/animalario-gpt/estanteria-jaulas-rota-gpt.webp", "assets/sprites/mueble-animjaulas_rota.png", 66, 70, True, ((8, 64), (54, 64),)),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

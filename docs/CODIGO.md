@@ -437,13 +437,14 @@ en una línea.
   segunda puerta normal (`Planta.generar`); en su puerta (si es de las de arriba), el cartel del matraz. Prueba: `--captura
   --edificio torre --departamentos` (`--tipo laboratorio`, solo el laboratorio: dice si el plano está bien, los muebles de cada
   estancia y saca `captura-torre-laboratorio-<lado>-<estancia>.png`, Johnny en cada una; `captura-torre-pasillo-laboratorio.png`, su puerta).
-  **Animalario** (20 dic, tipo `animalario` de `Tienda.TIPOS`; se está haciendo: sin muebles ni enemigos y **sin salir en la
+  **Animalario** (20 dic, tipo `animalario` de `Tienda.TIPOS`; se está haciendo: sin enemigos, con muebles solo en las colonias y **sin salir en la
   partida**, que saca las de `Planta.SALAS_TORRE`): donde Velaria prueba con ratas topo desnudas. Del tamaño del laboratorio, con su
   suelo, su pared y sus puertas de acero, en **cinco estancias** (`Tienda.PLANOS` `animalario`, letras `W Y N J`): el **Vestuario**
   (`vestuario`, se entra por él), la **Sala de colonias** (la grande, uso `tienda`, en línea con la entrada), la **Sala de ensayos**
   (`ensayos`), la **Sala de necropsias** (`necropsia`) y la **Cuarentena** (`cuarentena`, la única sin otra salida); se da la vuelta
   entera del vestuario a colonias, ensayos, necropsias y vestuario. Los tubos de luz de las colonias son rojos (`Mapa.LUZ_ROJA`,
-  `neon_torre.gd` `rojo`). Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
+  `neon_torre.gd` `rojo`). Sus muebles, de GPT (`anim*`, `tools/muebles_gpt.py`, originales en `assets/sources/animalario-gpt`):
+  de momento, la estantería de jaulas entera y reventada (`animjaulas`, `animjaulas_rota`). Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

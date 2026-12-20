@@ -121,6 +121,10 @@ const MUEBLES := {
 	"labmicroscopio": {"len": 144, "dep": 44, "paredes": "", "archivo": "mesa-microscopio-gpt"},
 	"labtubos": {"len": 96, "dep": 36, "paredes": "", "archivo": "mesa-tubos-gpt"},
 	"labreactor": {"len": 96, "dep": 44, "paredes": "", "archivo": "reactor-gpt"},
+	# Los del animalario de la torre (20 dic, el dueño; GPT, tools/muebles_gpt.py "anim*"): la estantería de jaulas con ruedas, entera
+	# y reventada por las ratas
+	"animjaulas": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-gpt"},
+	"animjaulas_rota": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-rota-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1283,6 +1287,14 @@ const SALAS := {
 			["labfpale", 1.25, "libre", 9.31], ["labfpale", 3.8, "libre", 9.31], ["labfpale", 6.35, "libre", 9.31], ["labcapsulas", 9.0, "libre", 9.44], ["labcapsulas", 11.2, "libre", 9.44]],
 		"arriba": [["labfnevera", 1.99], ["labfcongelador", 4.792], ["labestanteria", 11.677], ["labfcajas", 15.073],
 			["labfpale", 1.25, "libre", 6.36], ["labfpale", 3.8, "libre", 6.36], ["labfpale", 6.35, "libre", 6.36], ["labcapsulas", 9.0, "libre", 6.48], ["labcapsulas", 11.2, "libre", 6.48]]}},
+	# (20 dic, el dueño) el animalario, en cinco estancias (Tienda.PLANOS "animalario"). La sala de colonias (30 × 15): a cada lado, dos
+	# estanterías de jaulas, una entera y otra reventada, en diagonal; libres, el centro (para el terrario de la reina) y la pared de
+	# arriba (para el muro de colonias). Las demás estancias, vacías de momento
+	"tienda-animalario": {"colocados": {
+		"abajo": [["animjaulas", 4.0, "libre", 6.0], ["animjaulas_rota", 4.0, "libre", 10.8],
+			["animjaulas_rota", 26.0, "libre", 6.0], ["animjaulas", 26.0, "libre", 10.8]],
+		"arriba": [["animjaulas", 4.0, "libre", 6.5], ["animjaulas_rota", 4.0, "libre", 12.2],
+			["animjaulas_rota", 26.0, "libre", 6.5], ["animjaulas", 26.0, "libre", 12.2]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
