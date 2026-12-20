@@ -447,7 +447,9 @@ en una línea.
   de momento, la estantería de jaulas entera y reventada (`animjaulas`, `animjaulas_rota`)
   y, en la pared de arriba, el muro de colonias, las cajas de las ratas unidas por tubos (`animcolonia`, `animcolonia_rota`);
   en el centro, el terrario con la reina dormida (`animterrario`, con su luz dentro y sus pilotos: `tools/luces_laboratorio.py`), y su
-  versión reventada y vacía (`animterrario_rota`), hecha pero sin usar todavía. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
+  versión reventada y vacía (`animterrario_rota`), hecha pero sin usar todavía;
+  y, en la pared de arriba, a la derecha, el puesto de vigilancia (`animpuesto`: la cámara de los túneles y una gráfica que corre,
+  `ONDAS` de `tools/luces_laboratorio.py`). Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

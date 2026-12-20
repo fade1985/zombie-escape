@@ -32,7 +32,12 @@ LUCES = {
     # el terrario de la reina del animalario (20 dic, el dueño): sus tres pilotos; reventado, los tres en rojo
     "animterrario": [(77, 71, 79, 74, FIJA, "#4ef03a"), (82, 71, 84, 74, LENTO, "#4ef03a"), (86, 71, 88, 74, A_RATOS, "#ff4040")],
     "animterrario_rota": [(77, 71, 80, 74, LENTO, "#ff3a30"), (82, 71, 85, 74, LENTO, "#ff3a30"), (86, 71, 89, 74, LENTO, "#ff3a30")],
+    # y su puesto de vigilancia: las dos pantallas, la barra roja, el piloto del micrófono, los tres botones y el del ordenador
+    "animpuesto": [(2, 2, 27, 17, FIJA), (30, 2, 51, 17, FIJA), (52, 3, 54, 17, FIJA), (27, 23, 29, 25, LENTO), (21, 39, 24, 42, FIJA),
+                   (27, 39, 29, 42, FIJA), (32, 39, 35, 42, A_RATOS), (19, 52, 20, 53, DOBLE)],
 }
+# la gráfica que corre hacia la izquierda: su zona, que da una vuelta entera en los ocho cuadros (sus dos puntas casan)
+ONDAS = {"animpuesto": (30, 2, 51, 17)}
 # la luna morada de la placa de Velaria, también por su color: todo lo morado vivo de esta zona
 LUNAS = {"animterrario": (55, 69, 64, 78), "animterrario_rota": (55, 69, 64, 78)}
 # lo que se ve tras un cristal con su luz dentro (el terrario entero: para que se vea a la reina a oscuras): su zona y cuánto luce (0-255)
@@ -53,11 +58,18 @@ def rgb(h):
 
 for tipo in sys.argv[1:] or sorted(set(LUCES) | set(PANTALLAS_AZULES)):
     ruta = f"assets/sprites/mueble-{tipo}.png"
-    im = Image.open(ruta).convert("RGBA")
-    w, h = im.size
+    original = Image.open(ruta).convert("RGBA")
+    w, h = original.size
     tira = Image.new("RGBA", (w * CUADROS, h), (0, 0, 0, 0))
     for n in range(CUADROS):
         nucleo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        im = original.copy()
+        if tipo in ONDAS:
+            x0, y0, x1, y1 = ONDAS[tipo]
+            corre = round((x1 - x0) * n / CUADROS)
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    im.putpixel((x, y), original.getpixel((x0 + (x - x0 + corre) % (x1 - x0), y)))
         for luz in LUCES.get(tipo, []):
             x0, y0, x1, y1, cuando = luz[:5]
             if cuando[n] != "1":
