@@ -517,6 +517,10 @@ MUEBLES = {
     # píxeles sueltos que quedan debajo)
     "animjaulas": ("assets/sources/animalario-gpt/estanteria-jaulas-gpt.webp", "assets/sprites/mueble-animjaulas.png", 66, 70, True, ((47, 63), (56, 63),)),
     "animjaulas_rota": ("assets/sources/animalario-gpt/estanteria-jaulas-rota-gpt.webp", "assets/sprites/mueble-animjaulas_rota.png", 66, 70, True, ((8, 64), (54, 64),)),
+    # y el muro de colonias (20 dic, el dueño; de su foto), las cajas de las ratas topo unidas por tubos: entero y reventado (se
+    # recortan por RECORTE, sin la raya casi negra de alrededor, que salía a trozos)
+    "animcolonia": ("assets/sources/animalario-gpt/muro-colonias-gpt.webp", "assets/sprites/mueble-animcolonia.png", 104, 70, True, ((0, 56), (0, 57), (0, 58), (0, 59), (0, 60), (0, 61),)),
+    "animcolonia_rota": ("assets/sources/animalario-gpt/muro-colonias-roto-gpt.webp", "assets/sprites/mueble-animcolonia_rota.png", 104, 70, True, ((26, 68), (27, 68), (28, 68), (28, 69),)),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }
@@ -524,7 +528,8 @@ MUEBLES = {
 
 # los que no se recortan por todo lo que no es fondo sino por una caja (en píxeles de la imagen de GPT): la alfombrilla destrozada, por
 # su contorno, sin los flecos que le salen por fuera (así mide lo mismo que la limpia y va en su sitio)
-RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42, 1572, 919)}
+RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42, 1572, 919),
+           "assets/sources/animalario-gpt/muro-colonias-gpt.webp": (18, 14, 782, 524), "assets/sources/animalario-gpt/muro-colonias-roto-gpt.webp": (17, 16, 783, 524)}
 
 
 def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):

@@ -444,7 +444,8 @@ en una línea.
   (`ensayos`), la **Sala de necropsias** (`necropsia`) y la **Cuarentena** (`cuarentena`, la única sin otra salida); se da la vuelta
   entera del vestuario a colonias, ensayos, necropsias y vestuario. Los tubos de luz de las colonias son rojos (`Mapa.LUZ_ROJA`,
   `neon_torre.gd` `rojo`). Sus muebles, de GPT (`anim*`, `tools/muebles_gpt.py`, originales en `assets/sources/animalario-gpt`):
-  de momento, la estantería de jaulas entera y reventada (`animjaulas`, `animjaulas_rota`). Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
+  de momento, la estantería de jaulas entera y reventada (`animjaulas`, `animjaulas_rota`)
+  y, en la pared de arriba, el muro de colonias, las cajas de las ratas unidas por tubos (`animcolonia`, `animcolonia_rota`). Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

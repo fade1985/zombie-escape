@@ -125,6 +125,9 @@ const MUEBLES := {
 	# y reventada por las ratas
 	"animjaulas": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-gpt"},
 	"animjaulas_rota": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-rota-gpt"},
+	# y el muro de colonias, las cajas de las ratas topo unidas por tubos, para la pared de arriba: entero y reventado
+	"animcolonia": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-gpt"},
+	"animcolonia_rota": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-roto-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1288,12 +1291,15 @@ const SALAS := {
 		"arriba": [["labfnevera", 1.99], ["labfcongelador", 4.792], ["labestanteria", 11.677], ["labfcajas", 15.073],
 			["labfpale", 1.25, "libre", 6.36], ["labfpale", 3.8, "libre", 6.36], ["labfpale", 6.35, "libre", 6.36], ["labcapsulas", 9.0, "libre", 6.48], ["labcapsulas", 11.2, "libre", 6.48]]}},
 	# (20 dic, el dueño) el animalario, en cinco estancias (Tienda.PLANOS "animalario"). La sala de colonias (30 × 15): a cada lado, dos
-	# estanterías de jaulas, una entera y otra reventada, en diagonal; libres, el centro (para el terrario de la reina) y la pared de
-	# arriba (para el muro de colonias). Las demás estancias, vacías de momento
+	# estanterías de jaulas, una entera y otra reventada, en diagonal; y en la pared de arriba, el muro de colonias, a tramos, uno
+	# reventado y otro entero: cuatro con la puerta abajo; con la puerta arriba, que está en esa pared, tres a su izquierda. Libres, el
+	# centro (para el terrario de la reina) y, con la puerta arriba, la esquina de la derecha. Las demás estancias, vacías de momento
 	"tienda-animalario": {"colocados": {
-		"abajo": [["animjaulas", 4.0, "libre", 6.0], ["animjaulas_rota", 4.0, "libre", 10.8],
+		"abajo": [["animcolonia_rota", 4.05], ["animcolonia", 11.35], ["animcolonia_rota", 18.65], ["animcolonia", 25.95],
+			["animjaulas", 4.0, "libre", 6.0], ["animjaulas_rota", 4.0, "libre", 10.8],
 			["animjaulas_rota", 26.0, "libre", 6.0], ["animjaulas", 26.0, "libre", 10.8]],
-		"arriba": [["animjaulas", 4.0, "libre", 6.5], ["animjaulas_rota", 4.0, "libre", 12.2],
+		"arriba": [["animcolonia_rota", 3.85], ["animcolonia", 10.95], ["animcolonia_rota", 18.05],
+			["animjaulas", 4.0, "libre", 6.5], ["animjaulas_rota", 4.0, "libre", 12.2],
 			["animjaulas_rota", 26.0, "libre", 6.5], ["animjaulas", 26.0, "libre", 12.2]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
