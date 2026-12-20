@@ -465,6 +465,13 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
+  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: sin muebles ni plantas, con una horda normal, y **sin
+  salir en la partida**, que saca las de `Planta.SALAS_TORRE`): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
+  las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
+  **Vestíbulo de trasplantes** (`trasplantes`, se entra por él), la **Nave de cultivo** (la grande, uso `tienda`, de lado a lado), la
+  **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Se juega en
+  F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
+  `--departamentos --tipo invernadero`.
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

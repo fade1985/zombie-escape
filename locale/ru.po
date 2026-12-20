@@ -2604,6 +2604,18 @@ msgid "Sala de colonias"
 msgstr "Зал колоний"
 
 #: scripts/mapa/tienda.gd
+msgid "Invernadero"
+msgstr "Оранжерея"
+
+#: scripts/mapa/tienda.gd
+msgid "INVERNADERO"
+msgstr "ОРАНЖЕРЕЯ"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de cultivo"
+msgstr "Зал выращивания"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2670,6 +2682,18 @@ msgstr "Секционная"
 #: scripts/mapa/tienda.gd
 msgid "Cuarentena"
 msgstr "Карантин"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestíbulo de trasplantes"
+msgstr "Пересадочная"
+
+#: scripts/mapa/tienda.gd
+msgid "Germinación"
+msgstr "Проращивание"
+
+#: scripts/mapa/tienda.gd
+msgid "Secadero y extracción"
+msgstr "Сушка и экстракция"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

@@ -195,6 +195,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | 机房 · 档案室 · 数据中心 · 复印室 · 实验室 |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | 生产洁净室 · 更衣室和缓冲间 · 质检室 · 研发实验室 · 冷库和仓库 · 清洗灭菌间 · 废物间 |
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | 动物实验室 · 群养室 · 试验室 · 解剖室 · 检疫室 |
+| Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | 温室 · 栽培大厅 · 移栽室 · 育苗室 · 干燥与提取室 |
 | Logros: Reestructuración · Horas extra | 企业重组 · 加班 |
 | Tutoriales: Peligros de la torre | 大厦里的危险 |
 | control de productividad · escolta(s) | 效率检查 · 保镖 |

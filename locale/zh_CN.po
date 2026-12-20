@@ -2596,6 +2596,18 @@ msgid "Sala de colonias"
 msgstr "群养室"
 
 #: scripts/mapa/tienda.gd
+msgid "Invernadero"
+msgstr "温室"
+
+#: scripts/mapa/tienda.gd
+msgid "INVERNADERO"
+msgstr "温室"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de cultivo"
+msgstr "栽培大厅"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2662,6 +2674,18 @@ msgstr "解剖室"
 #: scripts/mapa/tienda.gd
 msgid "Cuarentena"
 msgstr "检疫室"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestíbulo de trasplantes"
+msgstr "移栽室"
+
+#: scripts/mapa/tienda.gd
+msgid "Germinación"
+msgstr "育苗室"
+
+#: scripts/mapa/tienda.gd
+msgid "Secadero y extracción"
+msgstr "干燥与提取室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

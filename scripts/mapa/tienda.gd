@@ -97,6 +97,11 @@ const TIPOS := {
 	# (peligros/terrario_reina.gd). Sale en la partida desde el 20 dic (Planta.SALAS_TORRE)
 	"animalario": {"nombre": "Animalario", "neon": "ANIMALARIO", "salas": ["vestuario", "ensayos", "necropsia", "cuarentena"], "venta": "Sala de colonias",   # [traducir]
 		"color": Color("#ffd9d2"), "edificio": "torre", "limpia": true},
+	# (20 dic, el dueño) el invernadero, donde Velaria cultiva la flor de la que sale el VD-7: del mismo tamaño, en cuatro estancias (su
+	# plano, PLANOS "invernadero"), todas con la luz blanca de la torre; la sala grande es la nave de cultivo ("venta"). De momento sin muebles ni plantas, y sin salir en la partida
+	# (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo invernadero
+	"invernadero": {"nombre": "Invernadero", "neon": "INVERNADERO", "salas": ["trasplantes", "germinacion", "secadero"], "venta": "Nave de cultivo",   # [traducir]
+		"color": Color("#ecd2ff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -110,7 +115,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	"esclusa": "Vestuario y esclusa", "calidad": "Control de calidad", "investigacion": "Laboratorio de I+D",
 	"camara_fria": "Cámara fría y almacén", "lavado": "Lavado y esterilización", "residuos": "Sala de residuos",
 	# (20 dic, el dueño) y las del animalario
-	"vestuario": "Vestuario", "ensayos": "Sala de ensayos", "necropsia": "Sala de necropsias", "cuarentena": "Cuarentena"}
+	"vestuario": "Vestuario", "ensayos": "Sala de ensayos", "necropsia": "Sala de necropsias", "cuarentena": "Cuarentena",
+	# (20 dic, el dueño) y las del invernadero
+	"trasplantes": "Vestíbulo de trasplantes", "germinacion": "Germinación", "secadero": "Secadero y extracción"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -125,6 +132,7 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   las estancias del laboratorio de la torre (9 dic):  G  vestuario y esclusa   C  control de calidad   D  laboratorio de I+D
 #   F  cámara fría y almacén   H  lavado y esterilización   U  sala de residuos (la sala limpia de producción es la V)
 #   y las del animalario (20 dic):  W  vestuario   Y  sala de ensayos   N  sala de necropsias   J  cuarentena   (las colonias, la V)
+#   y las del invernadero (20 dic):  M  vestíbulo de trasplantes   I  germinación   S  secadero y extracción   (la nave de cultivo, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -138,7 +146,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	"G": {"uso": "esclusa"}, "C": {"uso": "calidad"}, "D": {"uso": "investigacion"}, "F": {"uso": "camara_fria"},
 	"H": {"uso": "lavado"}, "U": {"uso": "residuos"},
 	# (20 dic) y las del animalario
-	"W": {"uso": "vestuario"}, "Y": {"uso": "ensayos"}, "N": {"uso": "necropsia"}, "J": {"uso": "cuarentena"}}
+	"W": {"uso": "vestuario"}, "Y": {"uso": "ensayos"}, "N": {"uso": "necropsia"}, "J": {"uso": "cuarentena"},
+	# (20 dic) y las del invernadero
+	"M": {"uso": "trasplantes"}, "I": {"uso": "germinacion"}, "S": {"uso": "secadero"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -280,6 +290,41 @@ const PLANOS := {
 		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
 		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
 		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (20 dic, el dueño) el invernadero de la torre, 50 × 30, en cuatro estancias. Arriba, la nave de cultivo (V, 46 × 15: de lado a
+	# lado); abajo, la germinación (I, 14 × 10), el vestíbulo de trasplantes (M, 16 × 10: se entra por él, en línea con la puerta de la
+	# nave) y el secadero y extracción (S, 14 × 10). Las tres dan a la nave y entre sí: se da la vuelta entera, sin callejones
+	"invernadero": [
+		"##################################################",
+		"##################################################",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"########  ##############  ##############  ########",   # no-tr
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII MMMMMMMMMMMMMMMM SSSSSSSSSSSSSS##",   # no-tr
+		"##IIIIIIIIIIIIII MMMMMMMMMMMMMMMM SSSSSSSSSSSSSS##",   # no-tr
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
 		"########################EE########################",
 		"########################EE########################",
 	],

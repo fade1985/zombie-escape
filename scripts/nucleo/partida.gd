@@ -2744,6 +2744,11 @@ func ir_al_jefe(tipo: String) -> void:
 # El panel de pruebas (F9, «Ir a»): el animalario de la torre, con sus ratas topo y su reina, sin buscarlo por las plantas. La escena
 # del terrario sale siempre y no se apunta como vista (con "de_prueba" a false, como en la partida)
 func ir_al_animalario(de_prueba := true) -> void:
+	await ir_a_sala_de_torre("animalario", de_prueba)
+
+
+# Y a cualquier sala de Torre Velaria (Tienda.TIPOS), aunque aún no salga en la partida: el invernadero
+func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 	if en_pruebas():
 		for sala in get_tree().get_nodes_in_group("sala_pruebas"):
 			sala.quedarse_con_lo_de_aqui()
@@ -2753,11 +2758,11 @@ func ir_al_animalario(de_prueba := true) -> void:
 		ed = Edificios.datos(edificio)
 		Sonido.edificio = edificio
 		orden_jefes = ed.get("minijefes", []).duplicate()
-	Planta.departamento_forzado = "animalario"
+	Planta.departamento_forzado = tipo
 	nueva_planta(1)
 	Planta.departamento_forzado = ""
 	for i in planta.sitios.size():
-		if planta.sitios[i].get("tienda", "") == "animalario":
+		if planta.sitios[i].get("tienda", "") == tipo:
 			for p in planta.sitios[i].get("peligros", []):
 				p.prueba = de_prueba
 			await montar(i, 0)

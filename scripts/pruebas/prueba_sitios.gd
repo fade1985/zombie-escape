@@ -4023,6 +4023,37 @@ func probar_fuga() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F9 («Ir a»), con la puerta abajo y
+# arriba. Cuántos enemigos hay en cada estancia; y Johnny en la nave de cultivo. Fotos: captura-invernadero-<lado>-puerta.png (recién
+# entrado) y -nave.png
+func probar_invernadero() -> void:
+	for lado in ["abajo", "arriba"]:
+		for intento in 60:
+			Planta.semilla = 3500 + intento
+			await ir_a_sala_de_torre("invernadero")
+			if planta.sitios[aqui].get("tienda", "") == "invernadero" and planta.sitios[aqui].apt.entrada.lado == lado:
+				break
+		Planta.semilla = 0
+		var sitio: Dictionary = planta.sitios[aqui]
+		johnny.invencible = true
+		johnny.modo = "quieto"
+		await get_tree().create_timer(0.6).timeout
+		var por_sala := {}
+		for z in get_tree().get_nodes_in_group("zombis"):
+			var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
+			por_sala[uso] = por_sala.get(uso, 0) + 1
+			z.queue_free()
+		print("Invernadero (puerta %s): sitio «%s» (esperado: Invernadero), enemigos %s (esperado: ninguno en trasplantes)" % [lado, sitio.nombre, por_sala])
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.3).timeout
+		Captura.foto("captura-invernadero-%s-puerta.png" % lado)
+		johnny.position = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0].centro
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.4).timeout
+		Captura.foto("captura-invernadero-%s-nave.png" % lado)
+	get_tree().quit()
+
+
 func peligro_de(tipo: String) -> Node:
 	for p in mapa.peligros:
 		if p.datos.tipo == tipo:

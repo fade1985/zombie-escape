@@ -146,7 +146,10 @@ const ESTILO_TIENDA := {
 	# (20 dic, el dueño) y el animalario, igual, en sus cinco
 	"tienda-animalario": [["especimenes"], "especimenes"], "vestuario-animalario": [["especimenes"], "especimenes"],
 	"ensayos-animalario": [["especimenes"], "especimenes"], "necropsia-animalario": [["especimenes"], "especimenes"],
-	"cuarentena-animalario": [["especimenes"], "especimenes"]}
+	"cuarentena-animalario": [["especimenes"], "especimenes"],
+	# (20 dic, el dueño) y el invernadero, de momento, también
+	"tienda-invernadero": [["especimenes"], "especimenes"], "trasplantes-invernadero": [["especimenes"], "especimenes"],
+	"germinacion-invernadero": [["especimenes"], "especimenes"], "secadero-invernadero": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -468,7 +471,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_escaparates()
 	if galeria:
 		poner_neones_galeria()
-	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio", "animalario"]:
+	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio", "animalario", "invernadero"]:
 		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas; y del laboratorio)
 		poner_neon_tabiques()   # (y en la de las estancias del laboratorio que tienen un tabique arriba)
 	poner_colgados()
@@ -690,7 +693,7 @@ func dibujar_tapas(lienzo: Node2D) -> void:
 func partir(nodo: Node2D, dibujar: Callable) -> void:
 	var trozos: Array[Rect2] = []   # (en casillas)
 	match sitio.get("tienda", ""):
-		"laboratorio", "animalario":
+		"laboratorio", "animalario", "invernadero":
 			for s in sitio.apt.salas:
 				# de donde acaba la estancia de su izquierda (o la de arriba) a donde acaba ella; las de los bordes, hasta el borde
 				var desde := Vector2.ZERO
@@ -705,7 +708,7 @@ func partir(nodo: Node2D, dibujar: Callable) -> void:
 						desde.y = otra.f0 + otra.fondo
 					else:
 						hasta.y = s.f0 + s.fondo
-				if sitio.tienda == "animalario" and s.uso == "tienda":   # (20 dic: las colonias, con su alarma y el mutágeno del terrario, en cuadros)
+				if sitio.tienda in ["animalario", "invernadero"] and s.uso == "tienda":   # (20 dic: las colonias, con su alarma y el mutágeno del terrario, y la nave de cultivo, por lo ancha que es, en cuadros)
 					for f in range(int(desde.y), int(hasta.y), TROZO_LUZ):
 						for c in range(int(desde.x), int(hasta.x), TROZO_LUZ):
 							trozos.append(Rect2(c, f, mini(TROZO_LUZ, int(hasta.x) - c), mini(TROZO_LUZ, int(hasta.y) - f)))
@@ -1426,8 +1429,8 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		# (16 dic, el dueño) las del laboratorio de la torre, todas de acero: la metálica de la sala de mantenimiento
-		# (y las del animalario)
-		if sitio.get("tienda", "") in ["laboratorio", "animalario"]:
+		# (y las del animalario y el invernadero)
+		if sitio.get("tienda", "") in ["laboratorio", "animalario", "invernadero"]:
 			hoja.madera = PUERTA_BANO.METAL_LAB   # (con su hoja abierta de frente también de acero)
 			hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más

@@ -2600,6 +2600,18 @@ msgid "Sala de colonias"
 msgstr "Colony Room"
 
 #: scripts/mapa/tienda.gd
+msgid "Invernadero"
+msgstr "Greenhouse"
+
+#: scripts/mapa/tienda.gd
+msgid "INVERNADERO"
+msgstr "GREENHOUSE"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de cultivo"
+msgstr "Grow Hall"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2666,6 +2678,18 @@ msgstr "Necropsy Room"
 #: scripts/mapa/tienda.gd
 msgid "Cuarentena"
 msgstr "Quarantine"
+
+#: scripts/mapa/tienda.gd
+msgid "Vestíbulo de trasplantes"
+msgstr "Potting Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Germinación"
+msgstr "Germination Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Secadero y extracción"
+msgstr "Drying and Extraction Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
