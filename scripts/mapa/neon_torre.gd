@@ -13,6 +13,9 @@ const TRAMO := 224.0                      # el largo de cada tramo con su luz, e
 const COLOR_LUZ := Color(0.78, 0.9, 1.0)  # la luz que echa al pasillo
 const TUBO := Color("f4fbff")             # el tubo encendido
 const HALO := Color("8fdcff")             # su resplandor
+const COLOR_ROJO := Color(1.0, 0.36, 0.3)   # y los tres, en las estancias de luz roja (rojo: la de las colonias del animalario)
+const TUBO_ROJO := Color("ffd2c8")
+const HALO_ROJO := Color("ff4a3a")
 const APAGADO := Color("5a6670")          # el tubo cuando falla
 const ARRIBA := -92.0                     # dónde va cada tubo, por encima del pie del muro (la pared mide 96)
 const ABAJO := -6.0
@@ -32,6 +35,7 @@ var alarmas: Array = []  # dónde va cada luz de alarma (lo pone mapa.gd: a los 
 var luces_alarma: Array = []   # sus luces rojas (PointLight2D)
 var capas_alarma := {}   # en una sala, la capa de luz de su pared y sus cosas (Luz.capa_sala; lo pone mapa.gd): {x de la alarma: capa}
 var tiempo := 0.0
+var rojo := false        # si la luz es roja (lo pone mapa.gd, LUZ_ROJA)
 var corte := false       # sin luz: los tubos, apagados (la fuga del laboratorio, personal_laboratorio.gd)
 var suena := false      # si además suena la sirena, floja (en el pasillo; la del laboratorio, personal_laboratorio.gd)
 var fuerte := 0.0       # lo que le queda sonando fuerte (al saltar, en la llegada: llegada_torre.gd)
@@ -60,7 +64,7 @@ func _ready() -> void:
 		luz.get_node("Bombilla").visible = false
 		luz.get_node("Polvo").visible = false
 		for nodo in ["LuzSuelo", "LuzCosas"]:   # no-tr (nombres de nodo)
-			luz.get_node(nodo).color = COLOR_LUZ
+			luz.get_node(nodo).color = COLOR_ROJO if rojo else COLOR_LUZ
 		# (sin sombras: el tubo recorre toda la pared, y con la luz delante de los muebles pegados a ella, como las kentias, el
 		# suelo de detrás de cada uno se quedaba en un cuadrado negro)
 		luz.get_node("LuzSuelo").shadow_enabled = false
@@ -132,11 +136,12 @@ func tubo(x0: float, x1: float, y: float, b: float) -> void:
 	if x1 - x0 < 2.0:
 		return
 	var w := x1 - x0
+	var halo := HALO_ROJO if rojo else HALO
 	if b < 0.3:
 		draw_rect(Rect2(x0, y, w, 2), APAGADO)
 		return
 	for d in [[2.0, 0.42], [4.0, 0.16]]:
-		var c := Color(HALO, d[1] * b)
+		var c := Color(halo, d[1] * b)
 		draw_rect(Rect2(x0, y - d[0], w, 2), c)
 		draw_rect(Rect2(x0, y + d[0], w, 2), c)
-	draw_rect(Rect2(x0, y, w, 2), TUBO.lerp(HALO, 1.0 - b))
+	draw_rect(Rect2(x0, y, w, 2), (TUBO_ROJO if rojo else TUBO).lerp(halo, 1.0 - b))

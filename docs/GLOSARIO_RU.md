@@ -186,6 +186,7 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | ИТ-отдел · Отдел кадров · Маркетинг · Служба безопасности |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Серверная · Архив · Дата-центр · Копировальная · Лаборатория |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Чистый цех · Раздевалка и шлюз · Контроль качества · Исследовательская лаборатория · Холодильная камера и склад · Мойка и стерилизация · Комната для отходов |
+| Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Виварий · Зал колоний · Зал испытаний · Секционная · Карантин |
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |
 | control de productividad · escolta(s) | проверка продуктивности · телохранитель(и) |

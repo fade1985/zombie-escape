@@ -2375,7 +2375,7 @@ msgstr "1%s"
 msgid "%dº%s"
 msgstr "%d%s"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Vestuario"
 msgstr "更衣室"
 
@@ -2568,6 +2568,18 @@ msgid "Sala limpia de producción"
 msgstr "生产洁净室"
 
 #: scripts/mapa/tienda.gd
+msgid "Animalario"
+msgstr "动物实验室"
+
+#: scripts/mapa/tienda.gd
+msgid "ANIMALARIO"
+msgstr "动物实验室"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de colonias"
+msgstr "群养室"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2622,6 +2634,18 @@ msgstr "清洗灭菌间"
 #: scripts/mapa/tienda.gd
 msgid "Sala de residuos"
 msgstr "废物间"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de ensayos"
+msgstr "试验室"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de necropsias"
+msgstr "解剖室"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarentena"
+msgstr "检疫室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

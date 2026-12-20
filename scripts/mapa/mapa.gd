@@ -142,7 +142,11 @@ const ESTILO_TIENDA := {
 	"tienda-laboratorio": [["especimenes"], "especimenes"], "esclusa-laboratorio": [["especimenes"], "especimenes"],
 	"calidad-laboratorio": [["especimenes"], "especimenes"], "investigacion-laboratorio": [["especimenes"], "especimenes"],
 	"camara_fria-laboratorio": [["especimenes"], "especimenes"], "lavado-laboratorio": [["especimenes"], "especimenes"],
-	"residuos-laboratorio": [["especimenes"], "especimenes"]}
+	"residuos-laboratorio": [["especimenes"], "especimenes"],
+	# (20 dic, el dueño) y el animalario, igual, en sus cinco
+	"tienda-animalario": [["especimenes"], "especimenes"], "vestuario-animalario": [["especimenes"], "especimenes"],
+	"ensayos-animalario": [["especimenes"], "especimenes"], "necropsia-animalario": [["especimenes"], "especimenes"],
+	"cuarentena-animalario": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -463,7 +467,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 	poner_escaparates()
 	if galeria:
 		poner_neones_galeria()
-	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio"]:
+	if sitio.get("estilo", "") == "torre" or sitio.get("tienda", "") in ["especimenes", "laboratorio", "animalario"]:
 		poner_neon_torre()   # (y en la pared de arriba de la Sala de especímenes, 6 dic, el dueño: sin alarmas; y del laboratorio)
 		poner_neon_tabiques()   # (y en la de las estancias del laboratorio que tienen un tabique arriba)
 	poner_colgados()
@@ -685,7 +689,7 @@ func dibujar_tapas(lienzo: Node2D) -> void:
 func partir(nodo: Node2D, dibujar: Callable) -> void:
 	var trozos: Array[Rect2] = []   # (en casillas)
 	match sitio.get("tienda", ""):
-		"laboratorio":
+		"laboratorio", "animalario":
 			for s in sitio.apt.salas:
 				# de donde acaba la estancia de su izquierda (o la de arriba) a donde acaba ella; las de los bordes, hasta el borde
 				var desde := Vector2.ZERO
@@ -1416,7 +1420,8 @@ func poner_hojas() -> void:
 				hoja.madera = PUERTA_BANO.TRASTERO_METALIZADA
 				hoja.metalizada = true
 		# (16 dic, el dueño) las del laboratorio de la torre, todas de acero: la metálica de la sala de mantenimiento
-		if sitio.get("tienda", "") == "laboratorio":
+		# (y las del animalario)
+		if sitio.get("tienda", "") in ["laboratorio", "animalario"]:
 			hoja.madera = PUERTA_BANO.METAL_LAB   # (con su hoja abierta de frente también de acero)
 			hoja.metalizada = true
 		hoja.alargar((sube - TABIQUE.SUBE) * 16)   # con la pared alta, la puerta también: 16 píxeles del dibujo por casilla más
@@ -1527,7 +1532,13 @@ func poner_apliques() -> void:
 # Las dos líneas de neón de la pared de arriba del pasillo de Torre Velaria (neon_torre.gd; 6 dic, el dueño), que hacen de
 # lámparas: de punta a punta, y la de abajo sin pasar por las puertas ni el ascensor
 const NEON_TORRE := preload("res://scripts/mapa/neon_torre.gd")
+# (20 dic, el dueño) las estancias con los tubos de luz roja, por el tipo de sala: la de las colonias del animalario, como las
+# salas de verdad de las ratas topo
+const LUZ_ROJA := {"animalario": ["tienda"]}
 func poner_neon_torre() -> void:
+	if LUZ_ROJA.has(sitio.get("tienda", "")):
+		poner_neon_por_estancias()
+		return
 	var neon := NEON_TORRE.new()
 	# (19 dic, el dueño: la alarma del pasillo, también con su sirena; y la de la Sala de especímenes)
 	neon.suena = sitio.tipo == "pasillo" or sitio.get("tienda", "") == "especimenes"
@@ -1576,6 +1587,23 @@ func poner_neon_torre() -> void:
 	cosas.add_child(neon)
 
 
+# En la sala que tiene estancias con luz roja (LUZ_ROJA), los tubos de la pared de arriba no van seguidos de punta a punta: cada
+# estancia lleva los suyos, de su color
+func poner_neon_por_estancias() -> void:
+	for s in sitio.apt.salas:
+		if s.f0 > Tienda.BORDE:
+			continue   # (las de abajo: poner_neon_tabiques)
+		var neon := NEON_TORRE.new()
+		neon.rojo = s.uso in LUZ_ROJA[sitio.tienda]
+		neon.position = Vector2(0, MURO + 1)
+		neon.desde = s.c0 * CASILLA
+		neon.hasta = (s.c0 + s.ancho) * CASILLA
+		for salida in sitio.salidas:
+			if salida.dir == "arriba":
+				neon.huecos.append([salida.en - 38.0, salida.en + 38.0])
+		cosas.add_child(neon)
+
+
 # La pared de una sala va en la capa de luz de esa sala (separar_salas): para que la luz roja de sus alarmas la tiña, como la del
 # pasillo, tiene que alumbrar esa capa
 func capas_de_alarmas(neon: Node2D) -> void:
@@ -1601,6 +1629,7 @@ func poner_neon_tabiques() -> void:
 		var neon := NEON_TORRE.new()
 		if sitio.get("tienda", "") == "laboratorio":
 			neon.alarmas = alarmas_laboratorio(s)
+		neon.rojo = s.uso in LUZ_ROJA.get(sitio.tienda, [])
 		neon.position = Vector2(0, s.f0 * CASILLA + 1)
 		neon.desde = s.c0 * CASILLA
 		neon.hasta = (s.c0 + s.ancho) * CASILLA

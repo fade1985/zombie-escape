@@ -82,6 +82,8 @@ static var rescate_planta := 0
 # La joyería del centro comercial (parte 9): una por partida, en esta planta (la pone partida.gd al empezar; 0 =
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
+# Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar). El animalario (20 dic) no está: se está haciendo
+const SALAS_TORRE := ["especimenes", "laboratorio"]
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -311,7 +313,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		# "oficina": el local destrozado de Tienda.generar), una Sala de especímenes (o, en las pruebas, departamento_forzado)
 		# en la primera puerta normal, el laboratorio en la segunda (9 dic, el dueño)
 		# y las demás, cerradas con su cartel de «CERRADO» (puerta.gd)
-		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else ["especimenes", "laboratorio"]
+		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else SALAS_TORRE
 		for h in libres:
 			if h == de_jefa:
 				tipo_de[h.letra] = "oficina"

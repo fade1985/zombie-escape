@@ -3636,6 +3636,7 @@ func probar_departamentos() -> void:
 			for s in t.salas:
 				esperado += Catalogo.SALAS.get("%s-%s" % [s.uso, tipo], {}).get("colocados", {}).get(lado, []).size()
 			var hallada := {}
+			Planta.departamento_forzado = "" if tipo in Planta.SALAS_TORRE else tipo   # (las que aún no salen en la partida: el animalario)
 			for i in 300:
 				Planta.semilla = 3500 + i
 				var num := 1 + i % 4
@@ -3653,6 +3654,8 @@ func probar_departamentos() -> void:
 			Planta.semilla = hallada.semilla
 			nueva_planta(hallada.num)
 			Planta.semilla = 0
+			Planta.departamento_forzado = ""
+			planta.cientifico = {}   # (sin el muerto de la página: Johnny la cogería y su hoja taparía las fotos)
 			var sitio: Dictionary = planta.sitios[hallada.idx]
 			sitio.limpio = true
 			for pe in sitio.get("peligros", []):   # (sin la cinemática de la fuga, que se llevaría la cámara y la luz: esa, en --fuga)
@@ -3663,7 +3666,7 @@ func probar_departamentos() -> void:
 			print("Departamento %s (puerta %s): muebles %d (esperado: %d)" % [tipo, lado, get_tree().get_nodes_in_group("muebles").size(), esperado])
 			johnny.position = Vector2(sitio.ancho / 2.0, sitio.alto / 2.0)
 			await foto_entera(sitio, "captura-torre-%s-%s.png" % [tipo, lado])
-			if tipo in ["especimenes", "laboratorio"]:   # (y de cerca, junto a la pared de arriba: sus neones)
+			if tipo in ["especimenes", "laboratorio", "animalario"]:   # (y de cerca, junto a la pared de arriba: sus neones)
 				johnny.position = Vector2(sitio.ancho / 2.0 - 200.0, 64.0 + 150.0)
 				johnny.get_node("Camara").reset_smoothing()
 				await get_tree().create_timer(0.4).timeout

@@ -92,6 +92,11 @@ const TIPOS := {
 	# matraz (puerta.gd, CARTELES_SALA); se mira solo con --departamentos --tipo laboratorio
 	"laboratorio": {"nombre": "Laboratorio", "neon": "LABORATORIO", "salas": ["esclusa", "calidad", "investigacion", "camara_fria", "lavado", "residuos"], "venta": "Sala limpia de producción",   # [traducir]
 		"color": Color("#e6f7ff"), "edificio": "torre", "limpia": true},
+	# (20 dic, el dueño) el animalario, donde Velaria prueba con ratas topo desnudas: del mismo tamaño, en cinco estancias (su plano,
+	# PLANOS "animalario"); la sala grande es la de las colonias ("venta"), con luz roja (Mapa.LUZ_ROJA). De momento sin muebles ni
+	# ratas, y sin salir en la partida (Planta.SALAS_TORRE): se mira con --departamentos --tipo animalario
+	"animalario": {"nombre": "Animalario", "neon": "ANIMALARIO", "salas": ["vestuario", "ensayos", "necropsia", "cuarentena"], "venta": "Sala de colonias",   # [traducir]
+		"color": Color("#ffd9d2"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -103,7 +108,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	"trastienda": "Trastienda", "acorazada": "Cámara acorazada", "pasaje": "Pasillo",
 	# (9 dic, el dueño) las estancias del laboratorio de la torre
 	"esclusa": "Vestuario y esclusa", "calidad": "Control de calidad", "investigacion": "Laboratorio de I+D",
-	"camara_fria": "Cámara fría y almacén", "lavado": "Lavado y esterilización", "residuos": "Sala de residuos"}
+	"camara_fria": "Cámara fría y almacén", "lavado": "Lavado y esterilización", "residuos": "Sala de residuos",
+	# (20 dic, el dueño) y las del animalario
+	"vestuario": "Vestuario", "ensayos": "Sala de ensayos", "necropsia": "Sala de necropsias", "cuarentena": "Cuarentena"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -117,6 +124,7 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   L  pasaje (el pasillo de los aseos de los clientes del restaurante)
 #   las estancias del laboratorio de la torre (9 dic):  G  vestuario y esclusa   C  control de calidad   D  laboratorio de I+D
 #   F  cámara fría y almacén   H  lavado y esterilización   U  sala de residuos (la sala limpia de producción es la V)
+#   y las del animalario (20 dic):  W  vestuario   Y  sala de ensayos   N  sala de necropsias   J  cuarentena   (las colonias, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -128,7 +136,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	"L": {"uso": "pasaje"},
 	# (9 dic) las estancias del laboratorio de la torre (no se llaman como las de las tiendas: "camara" lleva el frío, Peligros.de_tienda)
 	"G": {"uso": "esclusa"}, "C": {"uso": "calidad"}, "D": {"uso": "investigacion"}, "F": {"uso": "camara_fria"},
-	"H": {"uso": "lavado"}, "U": {"uso": "residuos"}}
+	"H": {"uso": "lavado"}, "U": {"uso": "residuos"},
+	# (20 dic) y las del animalario
+	"W": {"uso": "vestuario"}, "Y": {"uso": "ensayos"}, "N": {"uso": "necropsia"}, "J": {"uso": "cuarentena"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -234,6 +244,42 @@ const PLANOS := {
 		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
 		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
 		"##FFFFFFFFFFFFFFFFF#GGGGGGGGGG#HHHHHHHHH#UUUUUUU##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (20 dic, el dueño) el animalario de la torre, 50 × 30, en cinco estancias como uno de verdad. Arriba, la sala de colonias (V,
+	# 30 × 15: la grande, en línea con la entrada) y la de ensayos (Y, 15 × 15); abajo, la cuarentena (J, 14 × 10, aparte: no da a
+	# las colonias), el vestuario (W, 16 × 10: se entra por él) y la sala de necropsias (N, 14 × 10, la parte sucia). Del vestuario
+	# se da la vuelta entera: colonias, ensayos, necropsias y otra vez al vestuario; la cuarentena, al fondo, la única sin salida
+	"animalario": [
+		"##################################################",
+		"##################################################",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV YYYYYYYYYYYYYYY##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV YYYYYYYYYYYYYYY##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#YYYYYYYYYYYYYYY##",
+		"########################  ##############  ########",   # no-tr
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ WWWWWWWWWWWWWWWW NNNNNNNNNNNNNN##",   # no-tr
+		"##JJJJJJJJJJJJJJ WWWWWWWWWWWWWWWW NNNNNNNNNNNNNN##",   # no-tr
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
+		"##JJJJJJJJJJJJJJ#WWWWWWWWWWWWWWWW#NNNNNNNNNNNNNN##",
 		"########################EE########################",
 		"########################EE########################",
 	],

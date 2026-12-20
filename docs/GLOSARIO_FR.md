@@ -191,6 +191,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | Informatique · Ressources humaines · Marketing · Sécurité |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Salle des serveurs · Archives · Centre de données · Salle de photocopie · Laboratoire |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Salle blanche de production · Vestiaire et sas · Contrôle qualité · Laboratoire de recherche · Chambre froide et réserve · Lavage et stérilisation · Local à déchets |
+| Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Animalerie · Salle des colonies · Salle d'essais · Salle de nécropsie · Quarantaine |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |
 | control de productividad · escolta(s) | contrôle de productivité · garde(s) du corps |

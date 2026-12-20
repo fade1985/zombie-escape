@@ -2383,7 +2383,7 @@ msgstr "1%s"
 msgid "%dº%s"
 msgstr "%d%s"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Vestuario"
 msgstr "Раздевалка"
 
@@ -2576,6 +2576,18 @@ msgid "Sala limpia de producción"
 msgstr "Чистый цех"
 
 #: scripts/mapa/tienda.gd
+msgid "Animalario"
+msgstr "Виварий"
+
+#: scripts/mapa/tienda.gd
+msgid "ANIMALARIO"
+msgstr "ВИВАРИЙ"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de colonias"
+msgstr "Зал колоний"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2630,6 +2642,18 @@ msgstr "Мойка и стерилизация"
 #: scripts/mapa/tienda.gd
 msgid "Sala de residuos"
 msgstr "Комната для отходов"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de ensayos"
+msgstr "Зал испытаний"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de necropsias"
+msgstr "Секционная"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarentena"
+msgstr "Карантин"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

@@ -140,6 +140,7 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | IT · Personalabteilung · Marketing · Konzernsicherheit |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Serverraum · Archiv · Rechenzentrum · Kopierraum · Labor |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Produktionsreinraum · Umkleide und Schleuse · Qualitätskontrolle · Forschungslabor · Kühlraum und Lager · Spülraum und Sterilisation · Abfallraum |
+| Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Tierversuchslabor · Kolonieraum · Versuchsraum · Sektionsraum · Quarantäne |
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |
 | control de productividad · escolta(s) | Leistungskontrolle · Leibwächter |

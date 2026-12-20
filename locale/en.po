@@ -2379,7 +2379,7 @@ msgstr "1%s"
 msgid "%dº%s"
 msgstr "%d%s"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Vestuario"
 msgstr "Locker room"
 
@@ -2572,6 +2572,18 @@ msgid "Sala limpia de producción"
 msgstr "Production Clean Room"
 
 #: scripts/mapa/tienda.gd
+msgid "Animalario"
+msgstr "Animal Facility"
+
+#: scripts/mapa/tienda.gd
+msgid "ANIMALARIO"
+msgstr "ANIMAL LAB"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de colonias"
+msgstr "Colony Room"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2626,6 +2638,18 @@ msgstr "Washing and Sterilization"
 #: scripts/mapa/tienda.gd
 msgid "Sala de residuos"
 msgstr "Waste Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de ensayos"
+msgstr "Testing Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de necropsias"
+msgstr "Necropsy Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarentena"
+msgstr "Quarantine"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

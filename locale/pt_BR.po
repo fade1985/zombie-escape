@@ -2379,7 +2379,7 @@ msgstr "T%s"
 msgid "%dº%s"
 msgstr "%d%s"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Vestuario"
 msgstr "Vestiário"
 
@@ -2572,6 +2572,18 @@ msgid "Sala limpia de producción"
 msgstr "Sala limpa de produção"
 
 #: scripts/mapa/tienda.gd
+msgid "Animalario"
+msgstr "Biotério"
+
+#: scripts/mapa/tienda.gd
+msgid "ANIMALARIO"
+msgstr "BIOTÉRIO"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de colonias"
+msgstr "Sala das Colônias"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Estoque"
 
@@ -2626,6 +2638,18 @@ msgstr "Lavagem e esterilização"
 #: scripts/mapa/tienda.gd
 msgid "Sala de residuos"
 msgstr "Sala de resíduos"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de ensayos"
+msgstr "Sala de testes"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de necropsias"
+msgstr "Sala de necropsia"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarentena"
+msgstr "Quarentena"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

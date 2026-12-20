@@ -202,6 +202,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | TI · Recursos Humanos · Marketing · Segurança corporativa |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Sala dos servidores · Arquivo · Data center · Sala de cópias · Laboratório |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Sala limpa de produção · Vestiário e antecâmara · Controle de qualidade · Laboratório de pesquisa · Câmara fria e estoque · Lavagem e esterilização · Sala de resíduos |
+| Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Biotério · Sala das Colônias · Sala de testes · Sala de necropsia · Quarentena |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
 | control de productividad · escolta(s) | controle de produtividade · guarda-costas |
