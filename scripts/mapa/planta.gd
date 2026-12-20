@@ -600,6 +600,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			elif p.tipo == "personal":
 				sitio.zombis = []
 				sitio.fuga = true   # (la cinemática está por hacer: hasta entonces, ni limpio ni cerrado; partida.gd)
+			# (20 dic, el dueño) en el animalario, las ratas topo obreras; al caer, sale la reina (peligros/terrario_reina.gd)
+			elif p.tipo == "terrario":
+				sitio.zombis = load("res://scripts/peligros/terrario_reina.gd").obreras(sitio)
+				sitio.fuga = true
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En

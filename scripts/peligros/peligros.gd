@@ -33,6 +33,7 @@
 #   gas.gd      las rejillas del gas de la sala grande (Recursos Humanos)   {tipo, sala, rejillas ([{x, y, fase}]),
 #               valvula ({x, y, alcance, sala}: valvula.gd, en la pared del archivo o de otra habitación de dentro), abierto, avisado}
 #   personal_laboratorio.gd  los trabajadores del laboratorio de la torre (aún no es un peligro: les falta la fuga)
+#   terrario_reina.gd  la reina de las ratas topo del animalario: su terrario se llena de mutágeno y revienta
 #   especimenes.gd  la escena de la Sala de especímenes: el científico de Velaria rompe los tanques de mutágeno
 #               {tipo, sala, tipos (los durmientes de los tanques), hecho}
 class_name Peligros
@@ -198,6 +199,11 @@ static func de_tienda(sitio: Dictionary) -> Array:
 		"laboratorio":
 			# (19 dic, el dueño) los trabajadores del laboratorio (personal_laboratorio.gd), que mutarán con la fuga del mutágeno
 			torre = {"tipo": "personal", "sala": sitio.apt.salas[0].id, "hecho": false}
+		"animalario":
+			# (20 dic, el dueño) el terrario de la reina de las ratas topo, que revienta al caer las obreras (terrario_reina.gd)
+			for s in sitio.apt.salas:
+				if s.uso == "tienda":
+					torre = {"tipo": "terrario", "sala": s.id, "hecho": false}
 	if not torre.is_empty():
 		lista.append(torre)
 	return lista

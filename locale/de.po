@@ -5029,6 +5029,18 @@ msgstr "ES TUT WEH!!!"
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "Was für ein Gestank! Der Boden ist voller Säurescheiße: Tritt nicht rein"
 
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FALLO DE SEGURIDAD!!!"
+msgstr "SICHERHEITSAUSFALL!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FUGA DE MUTÁGENO!!!"
+msgstr "MUTAGEN TRITT AUS!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"
+msgstr "SIE WACHT AUF!!!"
+
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con las mancuernas del suelo: si piso una, me la pego"
 msgstr "Vorsicht mit den Hanteln am Boden: Wenn ich auf eine trete, leg ich mich lang"

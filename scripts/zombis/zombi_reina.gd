@@ -17,9 +17,16 @@ const QUEMA := 0.5           # y del fuego y los charcos
 const CERCA := 130.0         # mientras espera para atacar, hasta dónde se acerca
 const SE_ROMPEN := 0.4       # en qué punto de "romperse" saltan las placas
 const ENCOGE_CADA := 2.5     # herida, los golpes la encogen, pero solo de vez en cuando
+const ENTRADA := ["cayendo", "rugiendo"]   # (al salir del terrario)
 const PLACA := [Color("#8a7650"), Color("#6b5a3c"), Color("#a8946a"), Color("#7a3fd0")]
 
+const VUELO := 0.55          # el salto con el que sale del terrario
+const ALTO := 96.0
+const RUGE := 1.2
+
 var placas := true
+var sale_de := Vector2.ZERO  # (al salir del terrario: de dónde salta, desde donde cae)
+var pie := Vector2.ZERO      # dónde va su dibujo (el Sprite de la escena)
 var rotas := false           # (ya han saltado, aunque siga rugiendo)
 var clonc_t := 0.0
 var encoge_t := 0.0
@@ -45,6 +52,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
+	pie = sprite.position
 	importante = true   # (Ninja no la mata de un golpe)
 
 
@@ -64,7 +72,7 @@ func mirar_hacia(v: Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	clonc_t -= delta
 	encoge_t -= delta
-	if estado == "romperse":   # (ni aturdida ni mareada: que ruja)
+	if estado in ENTRADA or estado == "romperse":   # (ni aturdida ni mareada: que ruja)
 		aturdido = 0.0
 		liado = 0.0
 	super(delta)
@@ -82,7 +90,54 @@ func andar(delta: float, johnny: Node2D) -> void:
 	super(delta, johnny)
 
 
+# Sale de su terrario (peligros/terrario_reina.gd): ya está en el sitio donde cae, y su dibujo llega desde "donde" de un salto,
+# con la boca abierta. Al caer, retumba y ruge; hasta entonces no se le puede hacer nada
+func saltar_desde(donde: Vector2) -> void:
+	sale_de = donde - position
+	direccion = "s"
+	empezar("cayendo")
+	boca_abierta()
+
+
+func boca_abierta() -> void:
+	poner_animacion("salir", true)
+	sprite.pause()
+	sprite.frame = 4
+
+
+func al_caer() -> void:
+	sprite.position = pie
+	$Sombra.visible = true
+	empezar("rugiendo")
+	Sonido.tocar("pisoton")
+	Sonido.tocar("rugido")
+	Temblor.temblar(15.0)
+	EfectoSuelo.soltar(get_parent(), "pisoton", global_position + Vector2(0, 20), 0.9)
+	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
+	if johnny and not johnny.get("escena") and global_position.distance_to(johnny.global_position) < 90.0:
+		johnny.empujar(global_position.direction_to(johnny.global_position) * 600.0)   # (que no le caiga encima)
+
+
 func estado_propio(delta: float, johnny: Node2D) -> void:
+	if estado == "cayendo":
+		t += delta
+		pedir_velocidad(Vector2.ZERO)
+		var k := minf(t / VUELO, 1.0)
+		sprite.position = ((pie + sale_de * (1.0 - k) + Vector2(0, -sin(k * PI) * ALTO)) / 2.0).round() * 2.0
+		$Sombra.visible = k > 0.5
+		if k >= 1.0:
+			al_caer()
+		return
+	if estado == "rugiendo":
+		t += delta
+		pedir_velocidad(Vector2.ZERO)
+		sprite.position.x = pie.x + (2.0 if int(t * 24.0) % 2 == 0 and t < RUGE * 0.8 else 0.0)
+		if t >= RUGE:
+			sprite.position = pie
+			espera = 0.8
+			estado = "andar"
+			poner_animacion("reposo", true)
+		return
 	if estado != "romperse":
 		super(delta, johnny)
 		return
@@ -120,7 +175,7 @@ func protegida() -> bool:
 
 
 func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
-	if bajo_tierra or estado == "romperse" or estado == "muerto":
+	if bajo_tierra or estado in ENTRADA or estado == "romperse" or estado == "muerto":
 		return
 	if protegida():   # (sin sangre ni destello: se tiene que ver que no le duele)
 		rebotar(fuerza)
@@ -141,7 +196,7 @@ func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 
 
 func herir(cantidad: float, color := Color.WHITE) -> void:
-	if estado == "romperse":
+	if estado in ENTRADA or estado == "romperse":
 		return
 	super(cantidad * (QUEMA if placas else 1.0), color)
 	mirar_si_se_rompen()

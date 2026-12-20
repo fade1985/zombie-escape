@@ -5029,6 +5029,18 @@ msgstr "IT HURTS!!!"
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "What a stench! The floor's covered in acid crap: don't step in it"
 
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FALLO DE SEGURIDAD!!!"
+msgstr "SECURITY FAILURE!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FUGA DE MUTÁGENO!!!"
+msgstr "MUTAGEN LEAK!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"
+msgstr "IT'S WAKING UP!!!"
+
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con las mancuernas del suelo: si piso una, me la pego"
 msgstr "Careful with the dumbbells on the floor: if I step on one, I'm going down"

@@ -5021,6 +5021,18 @@ msgstr "好痛啊！！！"
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "臭死了！地上全是带酸的屎：别踩"
 
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FALLO DE SEGURIDAD!!!"
+msgstr "安全系统故障！！！"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FUGA DE MUTÁGENO!!!"
+msgstr "诱变剂泄漏！！！"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"
+msgstr "它醒过来了！！！"
+
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con las mancuernas del suelo: si piso una, me la pego"
 msgstr "小心地上的哑铃：踩到一个我就得摔个狗啃泥"

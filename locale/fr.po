@@ -5029,6 +5029,18 @@ msgstr "J'AI MAL !!!"
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "Quelle puanteur ! Le sol est couvert de merde acide : n'y marche pas"
 
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FALLO DE SEGURIDAD!!!"
+msgstr "DÉFAILLANCE DE SÉCURITÉ !!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FUGA DE MUTÁGENO!!!"
+msgstr "FUITE DE MUTAGÈNE !!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"
+msgstr "ELLE SE RÉVEILLE !!!"
+
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con las mancuernas del suelo: si piso una, me la pego"
 msgstr "Attention aux haltères par terre : si je marche sur un, je me ramasse"

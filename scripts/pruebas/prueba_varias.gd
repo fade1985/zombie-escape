@@ -6642,3 +6642,87 @@ func probar_reina() -> void:
 	Captura.foto("captura-reina-muerta.png")
 	print("Reina, al final: %s (esperado: muerto); siguen contando %d (esperado: 0)" % [reina.estado, get_tree().get_nodes_in_group("zombis").size()])
 	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --terrario" (20 dic; con --arriba, la puerta arriba): la escena de la reina de las ratas topo
+# (peligros/terrario_reina.gd). Entera y, luego, deprisa (ya vista). Fotos: captura-terrario-<vez>-<momento>.png; con "--gif",
+# además, seguidas (captura-terrario-gif-NNN.png)
+func probar_terrario() -> void:
+	var lado := "arriba" if "--arriba" in OS.get_cmdline_user_args() else "abajo"
+	var gif := "--gif" in OS.get_cmdline_user_args()
+	var n_gif := 0
+	Guardado.cambiar(func(g): g.cinematicas = [])
+	for vez in ["entera", "deprisa"]:
+		for intento in 60:
+			Planta.semilla = 3500 + intento
+			await ir_al_animalario()
+			if planta.sitios[aqui].apt.entrada.lado == lado:
+				break
+		Planta.semilla = 0
+		var sitio: Dictionary = planta.sitios[aqui]
+		if sitio.get("tienda", "") != "animalario" or sitio.apt.entrada.lado != lado:
+			print("ERROR DE LA PRUEBA: no sale el animalario con la puerta %s" % lado)
+			break
+		var e: Node = peligro_de("terrario")
+		e.datos.prueba = false
+		johnny.invencible = true
+		johnny.modo = "quieto"
+		var ratas: Array = get_tree().get_nodes_in_group("zombis")
+		var fuera_de_sitio := ratas.filter(func(z): return mapa.zona_en(z.position) != e.datos.sala \
+			or mapa.suelo_cerca(z.position).distance_to(z.position) > 6.0).size()
+		for s in sitio.apt.salas:
+			mapa.vistas[s.id] = true
+			mapa.niebla[s.id] = 0.0
+		mapa.actualizar_niebla(0.0)
+		johnny.global_position = mapa.suelo_cerca(e.terrario.position + Vector2(40, 90))
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		print("Terrario (%s): %d obreras (esperado: 6), mal puestas %d (esperado: 0); limpio %s, hecho %s (esperado: false, false)" % [
+			vez, ratas.size(), fuera_de_sitio, sitio.limpio, e.datos.hecho])
+		Captura.foto("captura-terrario-%s-antes.png" % vez)
+		for z in ratas:
+			if z.bajo_tierra:
+				z.salir_a_la_luz()
+			z.recibir_golpe(999, Vector2.RIGHT * 100.0)
+		var t0 := Time.get_ticks_msec()
+		var hechas := {}
+		var parado := false
+		var reina: Node2D = null
+		for paso in 1500:
+			await get_tree().physics_frame
+			parado = parado or johnny.escena
+			if gif and vez == "entera" and paso % 5 == 0 and paso > 40:
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-terrario-gif-%03d.png" % n_gif)
+				n_gif += 1
+			var momento := ""
+			if e.datos.hecho:
+				if reina == null:
+					for z in get_tree().get_nodes_in_group("zombis"):
+						reina = z
+					print("   revienta a los %.1f s; la sala, limpia: %s (esperado: false)" % [(Time.get_ticks_msec() - t0) / 1000.0, sitio.limpio])
+				momento = reina.estado if reina.estado != "cayendo" or reina.t > 0.25 else ""
+			elif e.rajas > 0:
+				momento = "rajas-%d" % e.rajas
+			elif e.mutada > 0.5:
+				momento = "mutando"
+			elif e.lleno > 0.3:
+				momento = "llenando"
+			elif e.empezada and e.tiempo > 0.0 and e.alarma:
+				momento = "alarma"
+			if momento != "" and not hechas.has(momento):
+				hechas[momento] = true
+				await get_tree().create_timer(0.12).timeout
+				Captura.foto("captura-terrario-%s-%s.png" % [vez, momento])
+			if momento == "andar" and not johnny.escena and Temblor.desplazamiento.length() < 1.0:
+				break
+		print("   %s; Johnny, parado: %s (esperado: %s); al final, libre: %s; vista: %s (esperado: true)" % [hechas.keys(), parado,
+			vez == "entera", not johnny.escena, Guardado.cinematica_vista("reina")])
+		if reina:
+			reina.recibir_golpe(99999, Vector2.RIGHT)
+			await get_tree().create_timer(1.8).timeout
+			reina.recibir_golpe(99999, Vector2.RIGHT)
+			await get_tree().create_timer(1.6).timeout
+			Captura.foto("captura-terrario-%s-despues.png" % vez)
+			print("   muerta la reina (%s), la sala, limpia: %s (esperado: true); el terrario: %s" % [reina.estado, sitio.limpio, e.terrario.datos.tipo])
+	get_tree().quit()

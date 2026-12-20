@@ -251,6 +251,7 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"viento": preload("res://scripts/peligros/viento.gd"), "camaras": preload("res://scripts/peligros/camaras.gd"),
 	"gas": preload("res://scripts/peligros/gas.gd"),
 	"especimenes": preload("res://scripts/peligros/especimenes.gd"),   # (la escena del científico y los tanques de mutágeno)
+	"terrario": preload("res://scripts/peligros/terrario_reina.gd"),   # (la reina de las ratas topo del animalario)
 	"personal": preload("res://scripts/peligros/personal_laboratorio.gd")}   # (los trabajadores del laboratorio de la torre)
 # Lo que cuelga de la pared de arriba del cuarto de la limpieza de la portera (tools/guias_limpieza.py): fregonas
 # (las que más) y cubos, uno detrás de otro con este hueco entre ellos (en píxeles del dibujo, [mínimo, máximo])
@@ -704,6 +705,11 @@ func partir(nodo: Node2D, dibujar: Callable) -> void:
 						desde.y = otra.f0 + otra.fondo
 					else:
 						hasta.y = s.f0 + s.fondo
+				if sitio.tienda == "animalario" and s.uso == "tienda":   # (20 dic: las colonias, con su alarma y el mutágeno del terrario, en cuadros)
+					for f in range(int(desde.y), int(hasta.y), TROZO_LUZ):
+						for c in range(int(desde.x), int(hasta.x), TROZO_LUZ):
+							trozos.append(Rect2(c, f, mini(TROZO_LUZ, int(hasta.x) - c), mini(TROZO_LUZ, int(hasta.y) - f)))
+					continue
 				trozos.append(Rect2(desde, hasta - desde))
 		"especimenes":
 			# (19 dic: con las luces de alarma, los neones y los doce tanques, tampoco cabían) una sola sala: en cuadros de TROZO_LUZ casillas
@@ -1601,6 +1607,9 @@ func poner_neon_por_estancias() -> void:
 		for salida in sitio.salidas:
 			if salida.dir == "arriba":
 				neon.huecos.append([salida.en - 38.0, salida.en + 38.0])
+		if neon.rojo:   # (la de las colonias: sus luces de alarma, apagadas hasta el fallo de seguridad, terrario_reina.gd)
+			alarmas_animalario(neon, s)
+			capas_de_alarmas(neon)
 		cosas.add_child(neon)
 
 
@@ -1618,6 +1627,12 @@ func alarmas_laboratorio(s: Dictionary) -> Array:
 	return PELIGROS.personal.ALARMAS[sitio.apt.entrada.lado].get(s.uso, []).map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
 
 
+# Y las de la sala de colonias del animalario, en los huecos entre sus muebles: apagadas hasta el fallo de seguridad (terrario_reina.gd)
+func alarmas_animalario(neon: Node2D, s: Dictionary) -> void:
+	neon.alarmas = PELIGROS.terrario.ALARMAS[sitio.apt.entrada.lado].map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
+	neon.alarma = false
+
+
 # (9 dic, el dueño) los mismos tubos en la pared de arriba de las estancias del laboratorio de la torre que no dan al muro de fuera
 # (tienen un tabique encima: Tienda.PLANOS "laboratorio"), de punta a punta de su pared, sin tapar sus puertas
 func poner_neon_tabiques() -> void:
@@ -1630,6 +1645,8 @@ func poner_neon_tabiques() -> void:
 		if sitio.get("tienda", "") == "laboratorio":
 			neon.alarmas = alarmas_laboratorio(s)
 		neon.rojo = s.uso in LUZ_ROJA.get(sitio.tienda, [])
+		if neon.rojo:
+			alarmas_animalario(neon, s)
 		neon.position = Vector2(0, s.f0 * CASILLA + 1)
 		neon.desde = s.c0 * CASILLA
 		neon.hasta = (s.c0 + s.ancho) * CASILLA

@@ -5037,6 +5037,18 @@ msgstr "МНЕ БОЛЬНО!!!"
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "Ну и вонь! Пол в кислотном дерьме: не наступай"
 
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FALLO DE SEGURIDAD!!!"
+msgstr "СБОЙ СИСТЕМЫ БЕЗОПАСНОСТИ!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡FUGA DE MUTÁGENO!!!"
+msgstr "УТЕЧКА МУТАГЕНА!!!"
+
+#: scripts/peligros/terrario_reina.gd
+msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"
+msgstr "ОНА ПРОСЫПАЕТСЯ!!!"
+
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con las mancuernas del suelo: si piso una, me la pego"
 msgstr "Осторожно, гантели на полу: наступлю — и растянусь"

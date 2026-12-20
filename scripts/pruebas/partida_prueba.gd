@@ -578,6 +578,9 @@
 #   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
 #                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
+#   --terrario          (con --edificio torre; con --arriba, la puerta arriba) la reina de las ratas topo sale de su terrario (20 dic):
+#                       las obreras de la sala, la alarma, el mutágeno llenándolo, el reventón, ella fuera, y que la sala no se da
+#                       por limpia hasta que cae; y otra vez deprisa, con la cinemática ya vista (con --gif, fotos seguidas) [prueba_varias.gd]
 #   --reina             (con --edificio torre) la reina de las ratas topo, mutada (20 dic): su tamaño, un ataque entero, que los
 #                       golpes rebotan menos cuando olisquea, cómo se le rompen las placas a media vida (ni un golpe enorme la
 #                       mata antes), el ataque herida y cómo muere (con --gif, fotos seguidas) [prueba_varias.gd]
@@ -1571,6 +1574,9 @@ func empezar_prueba() -> void:
 	elif "--sala-entera" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_entera()
+	elif "--terrario" in args:
+		set_process(false)   # sin la prueba larga
+		probar_terrario()
 	elif "--reina" in args:
 		set_process(false)   # sin la prueba larga
 		probar_reina()

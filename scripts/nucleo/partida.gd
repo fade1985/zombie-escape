@@ -1186,6 +1186,7 @@ func _physics_process(delta: float) -> void:
 		# (el laboratorio de la torre, hasta su cinemática: aún no hay zombis, pero ya no se sale; 20 dic, el dueño)
 		if not cerrada:
 			cerrar_salida()
+		rescatar_atascados(delta)   # (las ratas topo del animalario, antes de que salga su reina)
 		return
 	rescatar_atascados(delta)
 	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio)
@@ -2735,6 +2736,29 @@ func ir_al_jefe(tipo: String) -> void:
 	nueva_planta(num)
 	for i in planta.sitios.size():
 		if planta.sitios[i].tipo == "jefe":
+			await montar(i, 0)
+			return
+
+
+# El panel de pruebas (F9, «Ir a»): el animalario de la torre, que aún no sale en la partida, con sus ratas topo y su reina. La escena
+# del terrario sale siempre entera y no se apunta como vista
+func ir_al_animalario() -> void:
+	if en_pruebas():
+		for sala in get_tree().get_nodes_in_group("sala_pruebas"):
+			sala.quedarse_con_lo_de_aqui()
+	guarda_partida = false
+	if edificio != "torre":
+		edificio = "torre"
+		ed = Edificios.datos(edificio)
+		Sonido.edificio = edificio
+		orden_jefes = ed.get("minijefes", []).duplicate()
+	Planta.departamento_forzado = "animalario"
+	nueva_planta(1)
+	Planta.departamento_forzado = ""
+	for i in planta.sitios.size():
+		if planta.sitios[i].get("tienda", "") == "animalario":
+			for p in planta.sitios[i].get("peligros", []):
+				p.prueba = true
 			await montar(i, 0)
 			return
 

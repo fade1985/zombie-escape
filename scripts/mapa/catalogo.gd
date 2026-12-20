@@ -128,7 +128,7 @@ const MUEBLES := {
 	# y el muro de colonias, las cajas de las ratas topo unidas por tubos, para la pared de arriba: entero y reventado
 	"animcolonia": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-gpt"},
 	"animcolonia_rota": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-roto-gpt"},
-	# y el terrario de la reina, en el centro: entero, con ella dormida y su luz dentro, y reventado (aún no se usa: para cuando salga)
+	# y el terrario de la reina, en el centro: entero, con ella dormida y su luz dentro, y reventado (cuando sale: peligros/terrario_reina.gd)
 	"animterrario": {"len": 240, "dep": 48, "paredes": "", "archivo": "terrario-reina-gpt", "luz": Color("#ff8a4a")},
 	# y el puesto de vigilancia: la cámara de los túneles, la gráfica (que corre) y el micrófono con el que las escuchaban
 	"animpuesto": {"len": 112, "dep": 32, "paredes": "", "archivo": "puesto-vigilancia-gpt", "luz": Color("#4fd07a")},
