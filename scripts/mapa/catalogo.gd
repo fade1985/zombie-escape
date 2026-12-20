@@ -1383,10 +1383,10 @@ const SALAS := {
 			["invcamara", 36.25, "libre", 5.41], ["invcamara", 36.25, "libre", 9.86], ["invcamarabrotes", 36.25, "libre", 14.31],
 			["invdeposito", 43.125, "libre", 0.6875], ["invcamara", 42.75, "libre", 5.41], ["invcamara", 42.75, "libre", 9.86], ["invcamarabrotes", 42.75, "libre", 14.31]]}},
 	# la sala de germinación del invernadero (14 × 10): en la pared de arriba, la estantería de cultivo con luces a la izquierda y la cámara de
-	# crecimiento a la derecha; con la puerta abajo, esa pared tiene en medio la puerta a la nave, y la incubadora va en la esquina de abajo
-	# a la izquierda; con la puerta arriba, la puerta a la nave está en la de abajo, y la incubadora, en medio de las otras dos
+	# crecimiento a la derecha; con la puerta abajo, esa pared tiene en medio la puerta a la nave, y la incubadora va suelta en medio de la sala,
+	# que se pueda rodear (el dueño); con la puerta arriba, la puerta a la nave está en la de abajo, y la incubadora, en medio de las otras dos
 	"germinacion-invernadero": {"colocados": {
-		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 2.0, "libre", 9.5]],
+		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 7.0, "libre", 6.0]],
 		"arriba": [["investanteria", 2.2], ["invincubadora", 7.0], ["invcrecimiento", 11.75]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
