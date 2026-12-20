@@ -1358,15 +1358,16 @@ const SALAS := {
 		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
 			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
-	# (el dueño): en cada esquina de arriba, un depósito de riego, y debajo, pegadas a la pared de su lado, las cámaras de cultivo con flores
-	# en columna (dos con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista); sueltas, una a cada lado, dos
+	# (el dueño): en cada esquina de arriba, un depósito de riego, y debajo, pegadas a la pared de su lado y alineadas con él, las cámaras de
+	# cultivo en columna, con flores y la última con brotes (dos con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la
+	# vista); sueltas, una a cada lado, dos
 	# cámaras con brotes; y el centro, libre: ahí irá la planta madre
 	"tienda-invernadero": {"colocados": {
-		"abajo": [["invdeposito", 2.875], ["invdeposito", 43.125],
-			["invcamara", 3.25, "libre", 5.1], ["invcamara", 3.25, "libre", 9.5], ["invcamara", 42.75, "libre", 5.1], ["invcamara", 42.75, "libre", 9.5],
+		"abajo": [["invdeposito", 3.25, "libre", 0.6875], ["invdeposito", 42.75, "libre", 0.6875],
+			["invcamara", 3.25, "libre", 5.1], ["invcamarabrotes", 3.25, "libre", 9.5], ["invcamara", 42.75, "libre", 5.1], ["invcamarabrotes", 42.75, "libre", 9.5],
 			["invcamarabrotes", 12.5, "libre", 7.3], ["invcamarabrotes", 33.5, "libre", 7.3]],
-		"arriba": [["invdeposito", 2.875], ["invdeposito", 43.125],
-			["invcamara", 3.25, "libre", 5.41], ["invcamara", 3.25, "libre", 9.86], ["invcamara", 3.25, "libre", 14.31], ["invcamara", 42.75, "libre", 5.41], ["invcamara", 42.75, "libre", 9.86], ["invcamara", 42.75, "libre", 14.31],
+		"arriba": [["invdeposito", 3.25, "libre", 0.6875], ["invdeposito", 43.125, "libre", 0.6875],   # (el de la derecha, del todo en la esquina: centrado pisaba la puerta de al lado)
+			["invcamara", 3.25, "libre", 5.41], ["invcamara", 3.25, "libre", 9.86], ["invcamarabrotes", 3.25, "libre", 14.31], ["invcamara", 42.75, "libre", 5.41], ["invcamara", 42.75, "libre", 9.86], ["invcamarabrotes", 42.75, "libre", 14.31],
 			["invcamarabrotes", 12.5, "libre", 9.3], ["invcamarabrotes", 33.5, "libre", 9.3]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
