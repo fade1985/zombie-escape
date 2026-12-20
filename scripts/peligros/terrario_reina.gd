@@ -121,7 +121,8 @@ func cerrar_puertas(si: bool) -> void:
 
 # Ya vista en otro animalario: todo como queda al acabar. A la reina y a las obreras las saca partida.gd (montar), dormidas
 func ya_salida() -> void:
-	mapa.sitio.zombis = obreras(mapa.sitio) + [{"tipo": "reina", "pos": sitio_de_salida()}]
+	# (ella, en su sitio sin más, sin sitio_de_salida(): la sala se está montando y aún no está el mapa de por dónde se anda)
+	mapa.sitio.zombis = obreras(mapa.sitio) + [{"tipo": "reina", "pos": terrario.position + Vector2(0, SALE)}]
 	mapa.sitio.fuga = false
 	datos.hecho = true
 	romper()
