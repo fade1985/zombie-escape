@@ -5901,14 +5901,15 @@ func probar_durmiente_fuego() -> void:
 	await get_tree().create_timer(0.2).timeout
 	var fallos: Array = []
 	# ── lanzándole bolas a Johnny desde los 8 lados: quieto; pegado a él; y apartándose cuando el otro ya no gira ──
-	for modo in ["quieto", "pegado", "aparta"]:
-		for i in 8:
+	# (y "lejos", casi a su alcance, solo de lado: hacia arriba y hacia abajo no cabe en la sala)
+	for modo in ["quieto", "pegado", "aparta", "lejos"]:
+		for i in ([0, 4] if modo == "lejos" else range(8)):
 			var lado := Vector2.from_angle(i * PI / 4.0)
 			johnny.global_position = centro
 			johnny.vida = 100
 			johnny.invulnerable = 0.0
 			johnny.estados.clear()
-			var z: Node2D = meter_zombi("fuego", johnny.position - lado * (40.0 if modo == "pegado" else 190.0))
+			var z: Node2D = meter_zombi("fuego", johnny.position - lado * {"pegado": 40.0, "lejos": 440.0}.get(modo, 190.0))
 			z.dormido = false
 			z.espera = 0.0
 			var antes: int = johnny.vida
@@ -5916,6 +5917,8 @@ func probar_durmiente_fuego() -> void:
 			var pasos := 0
 			for paso in 200:
 				await get_tree().physics_frame
+				if modo == "lejos" and pasos == 0 and z.estado == "andar" and paso > 5:   # (tiene que tirar desde ahí, sin acercarse)
+					break
 				if modo == "aparta" and (bola or (z.estado == "coger" and z.t_ataque > z.APUNTA)) and pasos < 20:
 					johnny.global_position += lado.orthogonal() * 190.0 / 60.0   # (a paso de Johnny)
 				if not is_instance_valid(bola):
@@ -5926,9 +5929,9 @@ func probar_durmiente_fuego() -> void:
 							bola = n
 					continue
 				pasos += 1
-				if modo == "quieto" and (pasos in [2, 8, 20] or (bola.reventando and bola.t < 0.1)):
+				if modo in ["quieto", "lejos"] and (pasos in [2, 8, 20] or (bola.reventando and bola.t < 0.1)):
 					await RenderingServer.frame_post_draw
-					Captura.foto("captura-fuego-%s-%s.png" % [z.direccion, "estallido" if bola.reventando else str(pasos)])
+					Captura.foto("captura-fuego-%s%s-%s.png" % ["lejos-" if modo == "lejos" else "", z.direccion, "estallido" if bola.reventando else str(pasos)])
 			print("Fuego · %s hacia %s: la bola dura %d pasos, quita %d · arde %s" % [modo, z.direccion, pasos, antes - johnny.vida,
 				johnny.estados.has("fuego")])
 			if pasos == 0 or (johnny.vida < antes) == (modo == "aparta") or johnny.estados.has("fuego") == (modo == "aparta"):

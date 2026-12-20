@@ -11,7 +11,7 @@
 # Números provisionales: se ajustan jugando.
 extends Zombi
 
-const A_TIRO := 300.0
+const A_TIRO := 460.0        # (casi media pantalla de ancho, que son 480; el dueño, 20 dic: antes, 300)
 const CERCA := 130.0         # mientras descansa, no se acerca más
 const AVISO := 0.6           # (los seis primeros dibujos de su ataque, a 10 por segundo)
 const APUNTA := 0.35
