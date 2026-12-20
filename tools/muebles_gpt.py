@@ -546,6 +546,10 @@ MUEBLES = {
     "invflores2": ("assets/sources/invernadero-gpt/mesa-flores-2-gpt.webp", "assets/sprites/mueble-invflores2.png", 104, 56, True, (), ((230, 395), (560, 395))),
     "invbrotes": ("assets/sources/invernadero-gpt/mesa-brotes-gpt.webp", "assets/sprites/mueble-invbrotes.png", 104, 40, True),
     "invdeposito": ("assets/sources/invernadero-gpt/deposito-riego-gpt.webp", "assets/sprites/mueble-invdeposito.png", 92, 50, True, (), ((550, 200), (250, 130))),
+    # y las cámaras de cultivo de cristal que las sustituyen en la nave (20 dic, el dueño: «parece el jardín de una persona normal, no de
+    # un poderoso laboratorio»; de su dibujo), con las flores y con brotes
+    "invcamara": ("assets/sources/invernadero-gpt/camara-flores-gpt.webp", "assets/sprites/mueble-invcamara.png", 104, 67, True, (), ((439, 44), (628, 41), (259, 45))),
+    "invcamarabrotes": ("assets/sources/invernadero-gpt/camara-brotes-gpt.webp", "assets/sprites/mueble-invcamarabrotes.png", 104, 52, True, (), ((373, 111), (587, 109))),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

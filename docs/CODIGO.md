@@ -470,8 +470,9 @@ en una línea.
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
   **Vestíbulo de trasplantes** (`trasplantes`, se entra por él), la **Nave de cultivo** (la grande, uso `tienda`, de lado a lado), la
   **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Los muebles de la
-  nave (`inv*`, `tools/muebles_gpt.py`; fotos, textos y originales en `assets/sources/invernadero-gpt`): dos depósitos de riego con el mutágeno en la ventanita, mesas
-  de cultivo con la flor del VD-7 (`invflores`, `invflores2`), de brotes (`invbrotes`) y macetas (`invmaceta`, el modelo de la planta trampa); el centro, libre para la planta madre. Se juega en
+  nave (`inv*`, `tools/muebles_gpt.py`; fotos, textos y originales en `assets/sources/invernadero-gpt`): dos depósitos de riego con el mutágeno en la ventanita y, para que
+  parezca de laboratorio (el dueño), cámaras de cultivo de cristal en filas, con la flor del VD-7 (`invcamara`) y con brotes (`invcamarabrotes`); el centro, libre para la planta madre.
+  Las mesas abiertas y la maceta (`invflores`, `invflores2`, `invbrotes`, `invmaceta`, el modelo de la planta trampa) siguen en el catálogo, sin usar. Se juega en
   F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
   `--departamentos --tipo invernadero`.
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
