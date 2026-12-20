@@ -163,6 +163,7 @@ const MUEBLES := {
 	# muestras, con los viales
 	"invevaporador": {"len": 88, "dep": 32, "paredes": "", "archivo": "evaporador-gpt"},
 	"invfrigorifico": {"len": 116, "dep": 44, "paredes": "", "archivo": "frigorifico-gpt"},
+	"invsecador": {"len": 78, "dep": 44, "paredes": "", "archivo": "secador-gpt"},   # (el secador de bandejas, con las flores secándose)
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1393,11 +1394,11 @@ const SALAS := {
 		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 7.0, "libre", 6.0]],
 		"arriba": [["investanteria", 2.2], ["invincubadora", 7.0], ["invcrecimiento", 11.75]]}},
 	# el secadero y extracción del invernadero (14 × 10): en la pared de arriba, a la izquierda, el frigorífico de muestras (con la puerta
-	# abajo, esa pared tiene en medio la puerta a la nave), y suelto en medio de la sala, que se pueda rodear, el evaporador rotativo. (A la
-	# derecha de la pared de arriba irá el secador de bandejas)
+	# abajo, esa pared tiene en medio la puerta a la nave), y a la derecha, el secador de bandejas; y suelto en medio de la sala, que se
+	# pueda rodear, el evaporador rotativo
 	"secadero-invernadero": {"colocados": {
-		"abajo": [["invfrigorifico", 2.0], ["invevaporador", 7.0, "libre", 6.0]],
-		"arriba": [["invfrigorifico", 2.0], ["invevaporador", 7.0, "libre", 6.0]]}},
+		"abajo": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]],
+		"arriba": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
