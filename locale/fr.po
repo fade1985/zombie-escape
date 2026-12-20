@@ -434,6 +434,22 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "Il arrive quand une caméra te repère. Son gilet arrête la moitié d'une balle de face et son taser te paralyse : contourne-le."
 
 #: scripts/datos/bestiario.gd
+msgid "La rata topo"
+msgstr "Le rat-taupe"
+
+#: scripts/datos/bestiario.gd
+msgid "Una obrera de la colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea."
+msgstr "Une ouvrière de la colonie, aveugle et affamée. Quand la terre fonce vers toi, écarte-toi, puis frappe pendant qu'elle renifle."
+
+#: scripts/datos/bestiario.gd
+msgid "La reina de las ratas topo"
+msgstr "La reine des rats-taupes"
+
+#: scripts/datos/bestiario.gd
+msgid "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los golpes le rebotan en las placas: dale cuando olisquea, hasta que se le rompan."
+msgstr "Elle dormait tranquille jusqu'à ce que son terrarium se remplisse de mutagène. Les coups rebondissent sur ses plaques : frappe quand elle renifle, jusqu'à ce qu'elles cassent."
+
+#: scripts/datos/bestiario.gd
 msgid "La directora de Recursos Humanos"
 msgstr "La DRH"
 

@@ -435,6 +435,22 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "Приходит, когда тебя замечает камера. Бронежилет спереди держит полпули, а электрошокер парализует: обходи его."
 
 #: scripts/datos/bestiario.gd
+msgid "La rata topo"
+msgstr "Землекоп"
+
+#: scripts/datos/bestiario.gd
+msgid "Una obrera de la colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea."
+msgstr "Рабочая особь из колонии, слепая и голодная. Когда земля поползёт к тебе, отойди в сторону и бей, пока она принюхивается."
+
+#: scripts/datos/bestiario.gd
+msgid "La reina de las ratas topo"
+msgstr "Королева землекопов"
+
+#: scripts/datos/bestiario.gd
+msgid "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los golpes le rebotan en las placas: dale cuando olisquea, hasta que se le rompan."
+msgstr "Мирно спала, пока её террариум не залило мутагеном. Удары отскакивают от пластин: бей, когда она принюхивается, пока они не треснут."
+
+#: scripts/datos/bestiario.gd
 msgid "La directora de Recursos Humanos"
 msgstr "Директор по персоналу"
 

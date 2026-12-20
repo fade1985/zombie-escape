@@ -55,7 +55,7 @@ const ZOMBIS := {
 	# Sala de especímenes (especimenes.gd); su dibujo, de 112 px reducido al alto de Johnny (assets/sources/engendro-gpt)
 	"engendro": preload("res://escenas/personajes/zombi_engendro.tscn"),
 	"fuego": preload("res://escenas/personajes/zombi_fuego.tscn"),   # el durmiente de fuego del laboratorio de la torre (de momento, solo F9)
-	# la rata topo obrera del animalario de la torre (20 dic): ataca por debajo del suelo (zombi_rata.gd). De momento, solo F9
+	# la rata topo obrera del animalario de la torre (20 dic): ataca por debajo del suelo (zombi_rata.gd)
 	"rata": preload("res://escenas/personajes/zombi_rata.tscn"),
 	"reina": preload("res://escenas/personajes/zombi_reina.tscn"),   # la reina de las ratas topo, mutada (animalario de la torre)
 	"antidisturbios": preload("res://escenas/personajes/antidisturbios.tscn"),   # minijefes del centro comercial
@@ -2740,7 +2740,7 @@ func ir_al_jefe(tipo: String) -> void:
 			return
 
 
-# El panel de pruebas (F9, «Ir a»): el animalario de la torre, que aún no sale en la partida, con sus ratas topo y su reina. La escena
+# El panel de pruebas (F9, «Ir a»): el animalario de la torre, con sus ratas topo y su reina, sin buscarlo por las plantas. La escena
 # del terrario sale siempre entera y no se apunta como vista
 func ir_al_animalario() -> void:
 	if en_pruebas():

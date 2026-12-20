@@ -94,7 +94,7 @@ const TIPOS := {
 		"color": Color("#e6f7ff"), "edificio": "torre", "limpia": true},
 	# (20 dic, el dueño) el animalario, donde Velaria prueba con ratas topo desnudas: del mismo tamaño, en cinco estancias (su plano,
 	# PLANOS "animalario"); la sala grande es la de las colonias ("venta"), con luz roja (Mapa.LUZ_ROJA), las ratas topo y su reina
-	# (peligros/terrario_reina.gd). De momento, sin salir en la partida (Planta.SALAS_TORRE): se mira con --departamentos --tipo animalario
+	# (peligros/terrario_reina.gd). Sale en la partida desde el 20 dic (Planta.SALAS_TORRE)
 	"animalario": {"nombre": "Animalario", "neon": "ANIMALARIO", "salas": ["vestuario", "ensayos", "necropsia", "cuarentena"], "venta": "Sala de colonias",   # [traducir]
 		"color": Color("#ffd9d2"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así

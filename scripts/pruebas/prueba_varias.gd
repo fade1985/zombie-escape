@@ -6726,3 +6726,82 @@ func probar_terrario() -> void:
 			Captura.foto("captura-terrario-%s-despues.png" % vez)
 			print("   muerta la reina (%s), la sala, limpia: %s (esperado: true); el terrario: %s" % [reina.estado, sitio.limpio, e.terrario.datos.tipo])
 	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --salas-torre" (20 dic): las salas de cada planta de la torre, con el animalario ya en la partida
+# (Planta.salas_de_torre). Cuántas veces sale cada una, dónde cae la página del científico muerto, entrar en el animalario por su puerta,
+# matar a todos y volver a salir, y las fichas de la rata y la reina en el ordenador. Fotos: captura-salas-torre-<puerta, ficha-X>.png
+func probar_salas_torre() -> void:
+	for num in [1, 2]:   # (pocas: generar una planta tarda más de medio segundo)
+		var t0 := Time.get_ticks_msec()
+		var veces := {}
+		var puertas := {}
+		var paginas := {}
+		var arriba := 0
+		for i in (24 if num == 1 else 10):
+			Planta.semilla = 5000 + i * 7
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			var tipos: Array = p.sitios.filter(func(s): return s.tipo == "apartamento").map(func(s): return s.tienda)
+			if p.sitios.any(func(s): return s.get("tienda", "") == "animalario" and s.apt.entrada.lado == "abajo"):
+				arriba += 1
+			for t in tipos:
+				veces[t] = veces.get(t, 0) + 1
+			puertas[tipos.size()] = puertas.get(tipos.size(), 0) + 1
+			if not p.get("cientifico", {}).is_empty():
+				var s: Dictionary = p.sitios[p.cientifico.sitio]
+				for sala in s.apt.salas:
+					if Rect2(sala.c0 * 32, sala.f0 * 32, sala.ancho * 32, sala.fondo * 32).has_point(p.cientifico.pos):
+						paginas[s.tienda + "/" + sala.uso] = paginas.get(s.tienda + "/" + sala.uso, 0) + 1
+		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda); el animalario, en una puerta de arriba, %d" % [
+			num, Time.get_ticks_msec() - t0, veces, puertas, paginas, arriba])
+	# la puerta del animalario en la pared de arriba, con su cartel, y entrar por ella
+	for i in 60:
+		Planta.semilla = 6000 + i
+		var p: Dictionary = Planta.generar(2, edificio, jefe_de(2))
+		if p.sitios.any(func(s): return s.get("tienda", "") == "animalario" and s.apt.entrada.lado == "abajo"):
+			break
+	Guardado.cambiar(func(g):
+		g.cinematicas = ["reina"]
+		g.bestiario = [])
+	nueva_planta(2)
+	Planta.semilla = 0
+	planta.sitios[0].limpio = true
+	planta.cientifico = {}
+	await montar(0, 0, false)
+	await get_tree().create_timer(0.4).timeout
+	johnny.invencible = true
+	for puerta in mapa.puertas:
+		var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
+		if salida.get("a", 0) > 0 and planta.sitios[salida.a].get("tienda", "") == "animalario":
+			johnny.position = puerta.position + Vector2(0, 60)
+			johnny.get_node("Camara").reset_smoothing()
+			await get_tree().create_timer(0.4).timeout
+			Captura.foto("captura-salas-torre-puerta.png")
+			cruzar(puerta.indice)
+			break
+	await get_tree().create_timer(2.0).timeout
+	var sitio: Dictionary = planta.sitios[aqui]
+	print("Salas: dentro de «%s», cerrada %s (esperado: animalario, true); vistos %s (esperado: la rata)" % [sitio.get("tienda", ""), cerrada, Guardado.cargar().bestiario])
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.recibir_golpe(999, Vector2.RIGHT)
+	var sala: int = peligro_de("terrario").datos.sala
+	for s in sitio.apt.salas:
+		if s.id == sala:
+			johnny.position = mapa.suelo_cerca(s.centro + Vector2(0, 130))
+	await get_tree().create_timer(8.0).timeout
+	for vez in 12:
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.recibir_golpe(9999, Vector2.RIGHT)
+		await get_tree().create_timer(1.6).timeout
+		if sitio.limpio:
+			break
+	print("Salas: al final, limpio %s, cerrada %s (esperado: true, false); vistos %s; matados %s (esperado: 6 y 1)" % [sitio.limpio, cerrada,
+		Guardado.cargar().bestiario, matados])
+	# sus fichas, en el ordenador
+	Guardado.cambiar(func(g): g.matados = matados.duplicate())
+	ordenador.encender(self)
+	for id in ["rata", "reina"]:
+		ordenador.abrir("colecciones", "z_" + id)
+		await get_tree().create_timer(0.6, true).timeout
+		Captura.foto("captura-salas-torre-ficha-%s.png" % id)
+	get_tree().quit()

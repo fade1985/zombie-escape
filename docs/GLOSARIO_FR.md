@@ -40,6 +40,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | los Apartamentos · el Centro comercial | les Appartements · le Centre commercial | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
 | Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | l'employé de bureau · le garde du corps de Velaria · TOC ! | |
+| La rata topo · la reina de las ratas topo | Le rat-taupe · La reine des rats-taupes | |
 | Canal 8 · CANAL8.TV | Canal 8 · CANAL8.TV | |
 | Turno infinito (programa) | Jour sans fin | guiño a *Un jour sans fin* (*Groundhog Day*) |
 | Dirección (de Velaria) · Gerencia (del centro) | Direction · Gérance | SOLO DIRECCIÓN = *RÉSERVÉ À LA DIRECTION* |

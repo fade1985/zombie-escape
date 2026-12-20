@@ -82,8 +82,9 @@ static var rescate_planta := 0
 # La joyería del centro comercial (parte 9): una por partida, en esta planta (la pone partida.gd al empezar; 0 =
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
-# Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar). El animalario (20 dic) no está: se está haciendo
-const SALAS_TORRE := ["especimenes", "laboratorio"]
+# Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar; el animalario, desde el 20 dic, el dueño). En la
+# planta 14, donde solo caben dos, se sortean (salas_de_torre)
+const SALAS_TORRE := ["especimenes", "laboratorio", "animalario"]
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -230,6 +231,22 @@ static func aviso_de(salida: Dictionary) -> String:
 	return texto
 
 
+# Las salas de la torre de una planta con "caben" puertas normales: todas o, si no caben, las que digan los dados de esta planta (en la
+# 14, dos de las tres: 20 dic). Con su propia tirada, para no mover las demás
+static func salas_de_torre(caben: int) -> Array:
+	var salas: Array = SALAS_TORRE.duplicate()
+	var tirada := absi(hash([rng.seed, "salas"]))   # no-tr
+	while salas.size() > maxi(caben, 1):
+		salas.remove_at(tirada % salas.size())
+		tirada /= 7
+	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario entre ellas donde caiga: si no, siempre le tocaría una de
+	# las puertas de abajo, las que no llevan cartel)
+	if "animalario" in salas:
+		salas.erase("animalario")
+		salas.insert(tirada % (salas.size() + 1), "animalario")
+	return salas
+
+
 # Genera la planta número "num". Devuelve:
 #   num, nombre      número (1 = baja) y nombre de la planta (en español, como todos los nombres y avisos de aquí:
 #                    se enseñan con nombre_de, nombre_de_sitio y aviso_de, ver «Los nombres»)
@@ -311,9 +328,9 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if ed.generador == "departamento":
 		# (9 dic, el dueño) en Torre Velaria, mientras se rehacen sus departamentos uno a uno: la sala del jefe (Tienda.TIPOS
 		# "oficina": el local destrozado de Tienda.generar), una Sala de especímenes (o, en las pruebas, departamento_forzado)
-		# en la primera puerta normal, el laboratorio en la segunda (9 dic, el dueño)
-		# y las demás, cerradas con su cartel de «CERRADO» (puerta.gd)
-		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else SALAS_TORRE
+		# y, en otra puerta normal, el laboratorio (9 dic, el dueño) y el animalario (20 dic, el dueño; salas_de_torre),
+		# y las demás, si quedan, cerradas con su cartel de «CERRADO» (puerta.gd)
+		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else salas_de_torre(libres.size() - 1)
 		for h in libres:
 			if h == de_jefa:
 				tipo_de[h.letra] = "oficina"
@@ -654,18 +671,19 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		sin_evento = normales.filter(func(i): return i != de_sos)
 	if sin_evento.is_empty():
 		sin_evento = normales
-	var otros: Array = sin_evento.filter(func(i): return i != donde)
+	var otros: Array = sin_evento.filter(func(i): return i != donde or ed.cerrojo == "tarjeta")   # (en la torre no hay llave en el suelo)
 	if otros.is_empty():
 		otros = sin_evento
 	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd; ni en el
-	# laboratorio, con su personal: 19 dic, el dueño. Mientras la torre solo tenga esas dos salas, sus páginas no salen)
+	# laboratorio, con su personal: 19 dic, el dueño. En la torre, de momento, solo en el animalario, y fuera de las colonias: ahí sale la reina, terrario_reina.gd)
 	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
 		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
 			# (ni en la cámara acorazada de la joyería, que está cerrada)
 			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
-				or s.id != planta.superviviente.sala) and s.uso != "acorazada"))
+				or s.id != planta.superviviente.sala) and s.uso != "acorazada"
+				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") == "animalario")))
 		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
 		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
 		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)

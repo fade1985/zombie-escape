@@ -433,6 +433,22 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "被摄像头发现时他就会赶来。防弹背心能从正面挡掉一半子弹，电击枪会让你动弹不得：绕到他身后。"
 
 #: scripts/datos/bestiario.gd
+msgid "La rata topo"
+msgstr "裸鼹鼠"
+
+#: scripts/datos/bestiario.gd
+msgid "Una obrera de la colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea."
+msgstr "群落里的工鼠，又瞎又饿。看到泥土朝你涌来就闪开，趁它嗅来嗅去时打它。"
+
+#: scripts/datos/bestiario.gd
+msgid "La reina de las ratas topo"
+msgstr "裸鼹鼠女王"
+
+#: scripts/datos/bestiario.gd
+msgid "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los golpes le rebotan en las placas: dale cuando olisquea, hasta que se le rompan."
+msgstr "它本来睡得好好的，直到饲养箱灌满了诱变剂。攻击会被甲片弹开：趁它嗅探时下手，直到甲片碎裂。"
+
+#: scripts/datos/bestiario.gd
 msgid "La directora de Recursos Humanos"
 msgstr "人事总监"
 
