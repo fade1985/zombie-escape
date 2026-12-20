@@ -47,12 +47,12 @@ if not os.path.isdir(SRC) and os.path.isdir(f'assets/sources/{ID}-48'):
 cfg = json.load(open(f'{SRC}/superviviente.json', encoding='utf-8')) if os.path.exists(f'{SRC}/superviviente.json') else {}
 CW, CH = 96, 96          # la casilla
 PX, PY = 48, 78          # los pies dentro de la casilla
-FX, FY = 24, 46          # los pies en el dibujo quieto de 48×48 (la última fila con píxeles)
-OX, OY = PX - FX, PY - FY   # (24, 32): dónde va el dibujo quieto dentro de la casilla
 IDLE_FPS, WALK_FPS, ATK_FPS, FALL_FPS = 5, 12, 15, 12
 TIRADOR = ID in ('policia', 'militar', 'policiagpt', 'militargpt')   # lleva un arma de fuego: fogonazo que limpiar y boca que buscar
 
 rot = {d: Image.open(f'{SRC}/rotations/{d}.png').convert('RGBA') for d in DIRS}
+FX, FY = rot['south'].width // 2, rot['south'].height - 2   # los pies en el dibujo quieto: (24, 46) en los de 48×48 (la última fila con píxeles)
+OX, OY = PX - FX, PY - FY   # (24, 32): dónde va el dibujo quieto dentro de la casilla
 
 
 def cell(im, x=0, y=0):

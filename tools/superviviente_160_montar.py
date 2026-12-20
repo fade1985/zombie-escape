@@ -41,9 +41,16 @@ ESPEJO = {"south-west": "south-east", "west": "east", "north-west": "north-east"
 PELAR = 2
 OSCURO = 60   # (lo que se toma por contorno: el canal más claro, por debajo de esto)
 PIES160 = (80, 158 - PELAR)   # los pies en las rotaciones de 160 ya peladas (la fila de debajo de las botas, en medio)
+ENSANCHE = 1
 ALTO = 46             # lo que mide en el juego, con su borde: lo de Johnny y el militar
 if os.path.exists(f"{DE}/../tamano.json"):   # (o lo que diga su tamano.json: el personal del laboratorio, 47)
-    ALTO = json.load(open(f"{DE}/../tamano.json"))["alto"]
+    TAMANO = json.load(open(f"{DE}/../tamano.json"))
+    ALTO = TAMANO["alto"]
+    # ("ensanche": 1.15, un 15 % más ancho: el científico, 20 dic, que al lado de Johnny parecía pequeño; ver docs/ZOMBIS_112.md)
+    ENSANCHE = TAMANO.get("ensanche", 1)
+# el lienzo del dibujo quieto y de andar: 48, o más si no cabe (superviviente.py lo saca de lo que mida el dibujo)
+L = 48 if ALTO <= 47 else 56
+PIES48 = (L // 2, L - 2)
 BORDE = "#050202"   # el del contorno de Johnny
 
 
@@ -66,7 +73,7 @@ K = (ALTO - 2) / (caja[3] - caja[1])
 
 
 def reducir(f, pies, lienzo, pies_lienzo):
-    return reducida(pelar(f), pies, {"casilla": lienzo, "pies": list(pies_lienzo), "borde": BORDE, "k": K})
+    return reducida(pelar(f), pies, {"casilla": lienzo, "pies": list(pies_lienzo), "borde": BORDE, "k": K, "ensanche": ENSANCHE})
 
 
 def frames(anim, d):
@@ -88,7 +95,7 @@ rot160, rot48 = {}, {}
 for d in VISTAS:
     rot160[d] = Image.open(f"{DE}/rotaciones/{d}.png").convert("RGBA")
     # los pies en (24, 47) del de 48: con el borde de debajo, la última fila con algo es la 46 (superviviente.py)
-    rot48[d] = reducir(rot160[d], PIES160, 48, (24, 46))
+    rot48[d] = reducir(rot160[d], PIES160, L, PIES48)
     print(f"quieto {d:11s} caja {rot48[d].getbbox()}")
 
 
@@ -118,7 +125,7 @@ for anim, carpeta in (("andar", "walk"), ("cojear", "cojear")):
         b0 = pelar(fs[0]).getbbox()
         pies = ((b0[0] + b0[2]) / 2, max(pelar(f).getbbox()[3] for f in fs))
         for n, f in enumerate(fs):
-            guardar(carpeta, d, n, reducir(f, pies, 48, (24, 46)))
+            guardar(carpeta, d, n, reducir(f, pies, L, PIES48))
         print(f"{anim:6s} {d:11s} 8 fotogramas")
 
 # las de 9 fotogramas (el 0, el quieto): en un lienzo de 96 con el quieto en (24, 32), como las de superviviente.py
@@ -134,7 +141,7 @@ for anim, carpeta, vistas in (("descarga", "accion", VISTAS), ("caida", "caido",
         assert len(fs) == 9, f"{anim}/{d} tiene {len(fs)} fotogramas, no 9"
         pies = donde_quieto(fs[0], rot160[d])
         cuadro = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
-        cuadro.paste(rot48[d], (24, 32))
+        cuadro.paste(rot48[d], (48 - PIES48[0], 78 - PIES48[1]))
         guardar(carpeta, d, 0, cuadro)
         for n in range(1, 9):
             guardar(carpeta, d, n, reducir(fs[n], pies, 96, (48, 78)))
@@ -150,7 +157,7 @@ if os.path.isdir(f"{DE}/morir/south"):
     a, b = pelar(fs[0]).getbbox(), pelar(enc[-1]).getbbox()
     pies = (px + a[0] - b[0], py + a[3] - b[3])
     cuadro = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
-    cuadro.paste(rot48["south"], (24, 32))
+    cuadro.paste(rot48["south"], (48 - PIES48[0], 78 - PIES48[1]))
     guardar("morir", "south", 0, cuadro)
     for n in range(1, 9):
         guardar("morir", "south", n, reducir(fs[n], pies, 96, (48, 78)))

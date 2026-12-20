@@ -17,6 +17,7 @@ Medía lo mismo de alto que Johnny, pero GPT y PixelLab lo dibujan con proporcio
 hombros estrechos) y Johnny es cabezón y ancho. Antes de enseñarlo, comparar de frente con Johnny: alto 46, cabeza 12, hombros
 21 y unos 800 píxeles pintados. Si se queda corto, en `reducir`: `"k"` un poco mayor (2 a 4 píxeles más de alto) y
 `"ensanche": 1.1` (un 10 % más ancho). El científico pasó de 47 × 21 (675 píxeles) a 50 × 24 (830).
+Los que monta `superviviente_160_montar.py` (el científico vivo) lo llevan en su `tamano.json`: `{"alto": 50, "ensanche": 1.15}`.
 
 **El explosivo (20 nov)** se hizo igual: el dibujo de frente lo hizo GPT (fondo magenta, porque va de negro), y
 `tools/explosivo_112.py` lo deja en la referencia de 112 para PixelLab («Explosivo gabardina 112», id
