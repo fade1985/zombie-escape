@@ -14,6 +14,11 @@ const ESTADOS := [preload("res://assets/sprites/planta-madre-viva-latido.png"),
 	preload("res://assets/sprites/planta-madre-marchita1-latido.png"), preload("res://assets/sprites/planta-madre-marchita2-latido.png"),
 	preload("res://assets/sprites/planta-madre-marchita3-latido.png"), preload("res://assets/sprites/planta-madre-muerta.png")]
 const FOTOGRAMAS := 8
+# La tira de raíces que cubre la pared de arriba de la nave, de punta a punta, por detrás de la planta y de los muebles (se repite: sus
+# dos puntas casan). Late a la vez que la planta: sus 8 fotogramas, uno debajo de otro (tools/planta_madre.py). Al morir, seca y quieta
+const RAICES := preload("res://assets/sprites/planta-madre-raices-pared-latido.png")
+const RAICES_SECAS := preload("res://assets/sprites/planta-madre-raices-pared-secas.png")
+const RAICES_BAJO := 4.0       # lo que baja la tira por debajo del pie del muro (el resto, en la cara de la pared)
 # Lo que dura cada fotograma del latido: más despacio cuanto más marchita
 const LATIDO := [0.11, 0.13, 0.16, 0.2]
 # Lo que sube el dibujo por encima del pie del muro (21 dic, el dueño: la flor, en la pared y no en el suelo): la flor queda a caballo
@@ -24,6 +29,7 @@ var datos: Dictionary
 var mapa: Node
 var nave: Dictionary
 var dibujo: Sprite2D
+var raices: Sprite2D
 var estado := 0                # 0, viva; 1 a 3, marchita (las válvulas cerradas); 4, muerta
 var latido := 0.0              # por dónde va el latido, en fotogramas (de ida y vuelta: 0 a 14)
 
@@ -36,6 +42,18 @@ func montar(d: Dictionary, m: Node) -> void:
 	var c: float = m.CASILLA
 	var x: float = (nave.c0 + nave.ancho / 2.0) * c
 	var pared: float = nave.f0 * c
+	# las raíces de la pared, justo por detrás de la planta
+	raices = Sprite2D.new()
+	raices.texture = RAICES
+	raices.centered = false
+	raices.scale = Vector2(2, 2)
+	raices.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	raices.region_enabled = true
+	raices.region_rect = Rect2(0, 0, nave.ancho * c / 2.0, RAICES_SECAS.get_height())
+	raices.position = Vector2(nave.c0 * c, pared + 1.0)
+	raices.offset = Vector2(0, -(RAICES_SECAS.get_height() * 2.0 - RAICES_BAJO + 1.0) / 2.0)
+	m.cosas.add_child(raices)
+	raices.set_meta("sala", d.sala)
 	dibujo = Sprite2D.new()
 	dibujo.centered = false
 	dibujo.scale = Vector2(2, 2)
@@ -57,6 +75,9 @@ func poner_estado(e: int) -> void:
 	dibujo.texture = ESTADOS[e]
 	dibujo.hframes = FOTOGRAMAS if e < 4 else 1
 	dibujo.frame = 0
+	if is_instance_valid(raices):
+		raices.texture = RAICES if e < 4 else RAICES_SECAS
+		raices.region_rect.position.y = 0
 
 
 func _process(delta: float) -> void:
@@ -66,8 +87,11 @@ func _process(delta: float) -> void:
 	latido = fmod(latido + delta / LATIDO[estado], vuelta)
 	var f := int(latido)
 	dibujo.frame = f if f < FOTOGRAMAS else vuelta - f
+	raices.region_rect.position.y = dibujo.frame * RAICES_SECAS.get_height()
 
 
 func _exit_tree() -> void:
 	if is_instance_valid(dibujo):
 		dibujo.queue_free()
+	if is_instance_valid(raices):
+		raices.queue_free()

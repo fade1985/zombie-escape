@@ -6,6 +6,9 @@
 # lo rojo y lo claro del medio de la planta viva, con los huecos de dentro rellenos; vale para todos los estados, que encajan uno
 # encima de otro). Lo morado o verde que PixelLab deja fuera de la máscara (la flor, un pelo movida), se cambia por lo del dibujo.
 # Sale una hoja por estado, con los 8 fotogramas en fila: assets/sprites/planta-madre-<estado>-latido.png. La muerta no late.
+# Y la tira de raíces de la pared (raices-pared, de muebles_gpt.py), que late igual (pixellab/raices-pared; la segunda toma, con el
+# latido más fuerte: la primera casi no se movía): sus 8 fotogramas, uno DEBAJO de otro (planta-madre-raices-pared-latido.png), para
+# que el juego la repita de lado a lado por toda la pared escogiendo la fila. La seca no late.
 #   py tools/planta_madre.py   (y luego Godot --headless --path . --import)
 import colorsys
 from collections import deque
@@ -75,3 +78,13 @@ for estado in ESTADOS:
         hoja.paste(f, (i * W, 0))
     hoja.save(HOJA % estado)
     print(f"{HOJA % estado}: {FOTOGRAMAS} de {W}x{H}")
+
+# la tira de la pared
+tira = [Image.open("assets/sources/planta-madre-gpt/pixellab/raices-pared/%d.png" % (i + 1)).convert("RGBA") for i in range(FOTOGRAMAS)]
+W, H = tira[0].size
+hoja = Image.new("RGBA", (W, H * FOTOGRAMAS), (0, 0, 0, 0))
+for i, f in enumerate(tira):
+    f.putalpha(f.split()[3].point(lambda v: 255 if v > 110 else 0))
+    hoja.paste(f, (0, i * H))
+hoja.save("assets/sprites/planta-madre-raices-pared-latido.png")
+print(f"assets/sprites/planta-madre-raices-pared-latido.png: {FOTOGRAMAS} de {W}x{H}")

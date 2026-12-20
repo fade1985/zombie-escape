@@ -576,6 +576,10 @@ MUEBLES = {
     "planta_marchita2": ("assets/sources/planta-madre-gpt/planta-marchita-2-gpt.webp", "assets/sprites/planta-madre-marchita2.png", 160, 109, False),
     "planta_marchita3": ("assets/sources/planta-madre-gpt/planta-marchita-3-gpt.webp", "assets/sprites/planta-madre-marchita3.png", 160, 109, False),
     "planta_muerta": ("assets/sources/planta-madre-gpt/planta-muerta-gpt.webp", "assets/sprites/planta-madre-muerta.png", 160, 109, False),
+    # y la tira de raíces que cubre la pared de arriba de la nave a los dos lados de la planta, que se repite (sus dos puntas casan), viva
+    # y seca (al morir la planta), por la misma caja; todo el negro puro, fuera (los huecos de la red no se llegan desde el borde)
+    "raices_pared": ("assets/sources/planta-madre-gpt/raices-pared-gpt.webp", "assets/sprites/planta-madre-raices-pared.png", 192, 30, False, (), "negro"),
+    "raices_pared_secas": ("assets/sources/planta-madre-gpt/raices-pared-secas-gpt.webp", "assets/sprites/planta-madre-raices-pared-secas.png", 192, 30, False, (), "negro"),
 }
 
 
@@ -587,6 +591,7 @@ RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42,
            "assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp": (77, 27, 723, 790), "assets/sources/animalario-gpt/carro-comida-gpt.webp": (71, 35, 761, 778)}
 RECORTE.update({f"assets/sources/planta-madre-gpt/planta-{n}-gpt.webp": (14, 4, 785, 528)
                 for n in ("viva", "marchita-1", "marchita-2", "marchita-3", "muerta")})
+RECORTE.update({f"assets/sources/planta-madre-gpt/{n}-gpt.webp": (0, 204, 800, 327) for n in ("raices-pared", "raices-pared-secas")})
 
 
 def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):
