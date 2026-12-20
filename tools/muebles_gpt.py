@@ -561,6 +561,11 @@ MUEBLES = {
     "invfrigorifico": ("assets/sources/invernadero-gpt/frigorifico-gpt.webp", "assets/sprites/mueble-invfrigorifico.png", 58, 70, True),
     # y el secador de bandejas, con las flores secándose (20 dic, el dueño; de su foto)
     "invsecador": ("assets/sources/invernadero-gpt/secador-gpt.webp", "assets/sprites/mueble-invsecador.png", 39, 70, True),
+    # y los del vestíbulo de trasplantes (20 dic, el dueño; de sus fotos): la mesa de trasplantes y el fregadero doble (sin los huecos entre
+    # barras, patas y tuberías) y la balda de pared, colgada (abajo, en el código)
+    "invmesa": ("assets/sources/invernadero-gpt/mesa-trasplantes-gpt.webp", "assets/sprites/mueble-invmesa.png", 72, 64, True, (), ((719, 121), (588, 767), (715, 462), (289, 755), (1244, 771), (1090, 796), (650, 166), (609, 164))),
+    "invfregadero": ("assets/sources/invernadero-gpt/fregadero-doble-gpt.webp", "assets/sprites/mueble-invfregadero.png", 80, 64, True, (), ((403, 87), (308, 408), (487, 408), (345, 193))),
+    "invbalda": ("assets/sources/invernadero-gpt/balda-gpt.webp", "assets/sprites/mueble-invbalda.png", 64, 37, True, (), ((439, 261), (474, 317))),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }
@@ -658,6 +663,18 @@ if "espejoprobador" in (sys.argv[1:] or ["espejoprobador"]):
     esp = Image.open(ruta).convert("RGBA")
     lienzo = Image.new("RGBA", (esp.width, esp.height + 11), (0, 0, 0, 0))
     lienzo.paste(esp, (0, 0))
+    lienzo.save(ruta)
+    with open(ruta.replace(".png", ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"cell": [lienzo.width, lienzo.height], "pivot": [lienzo.width // 2, lienzo.height], "scale": 1,
+                   "anims": {"idle": {"fps": 1, "dirs": {"south": {"row": 0, "frames": 1}}}}}, f, indent=2)
+        f.write("\n")
+
+# la balda del vestíbulo de trasplantes, colgada en la pared: 20 píxeles transparentes debajo (20 dic, el dueño)
+if "invbalda" in (sys.argv[1:] or ["invbalda"]):
+    ruta = MUEBLES["invbalda"][1]
+    balda = Image.open(ruta).convert("RGBA")
+    lienzo = Image.new("RGBA", (balda.width, balda.height + 20), (0, 0, 0, 0))
+    lienzo.paste(balda, (0, 0))
     lienzo.save(ruta)
     with open(ruta.replace(".png", ".json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"cell": [lienzo.width, lienzo.height], "pivot": [lienzo.width // 2, lienzo.height], "scale": 1,

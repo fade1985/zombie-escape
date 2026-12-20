@@ -164,6 +164,11 @@ const MUEBLES := {
 	"invevaporador": {"len": 88, "dep": 32, "paredes": "", "archivo": "evaporador-gpt"},
 	"invfrigorifico": {"len": 116, "dep": 44, "paredes": "", "archivo": "frigorifico-gpt"},
 	"invsecador": {"len": 78, "dep": 44, "paredes": "", "archivo": "secador-gpt"},   # (el secador de bandejas, con las flores secándose)
+	# y los del vestíbulo de trasplantes (20 dic, el dueño; de sus fotos): la mesa de trasplantes, el fregadero doble y la balda de pared,
+	# colgada (su dibujo lleva 20 píxeles transparentes debajo)
+	"invmesa": {"len": 144, "dep": 40, "paredes": "", "archivo": "mesa-trasplantes-gpt"},
+	"invfregadero": {"len": 160, "dep": 36, "paredes": "", "archivo": "fregadero-doble-gpt"},
+	"invbalda": {"len": 128, "dep": 24, "paredes": "", "archivo": "balda-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1399,6 +1404,13 @@ const SALAS := {
 	"secadero-invernadero": {"colocados": {
 		"abajo": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]],
 		"arriba": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]]}},
+	# el vestíbulo de trasplantes del invernadero (16 × 10; se entra por él, y tiene puertas en las cuatro paredes): en la pared de arriba, el
+	# fregadero a la izquierda y la balda colgada a la derecha, y la mesa de trasplantes en la esquina de abajo a la izquierda; el centro,
+	# libre para cruzar de una puerta a otra. (Con la puerta arriba, la mesa, más arriba y apartada de la puerta de la izquierda: la pared
+	# de abajo es un tabique que tapa las últimas filas)
+	"trasplantes-invernadero": {"colocados": {
+		"abajo": [["invfregadero", 2.8], ["invbalda", 13.2], ["invmesa", 2.6, "libre", 9.375]],
+		"arriba": [["invfregadero", 2.8], ["invbalda", 13.2], ["invmesa", 4.0, "libre", 6.4]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
