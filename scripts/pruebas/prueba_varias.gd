@@ -5854,6 +5854,16 @@ func probar_engendro(tipo := "engendro") -> void:
 	if ataque == 0:
 		Captura.fallar("ningún %s ha atacado a Johnny" % tipo)
 		return
+	# ── un golpe que no los mata: cada uno, el gesto de recibirlo hacia donde mira (captura-<tipo>-golpe-N.png) ──
+	if ellos[0].sprite.sprite_frames.has_animation("golpe_n"):
+		for z in ellos:
+			z.recibir_golpe(1, (z.global_position - johnny.global_position).normalized() * 60.0)
+		for k in 4:
+			await get_tree().create_timer(0.08).timeout
+			if k == 0:
+				print("%s: al golpe, %s (esperado: golpe_...)" % [tipo, ellos.map(func(z): return str(z.sprite.animation))])
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-%s-golpe-%d.png" % [tipo, k])
 	# ── cayendo y muertos ──
 	for z in ellos:
 		z.herir(999.0)

@@ -90,15 +90,20 @@ def limpio(im):
 
 
 # El golpe de espaldas (20 dic, el dueño): la primera toma hundía la cabeza hacia delante, al revés que las demás vistas. El bueno es
-# el de pixellab/golpe-norte-b, entero de PixelLab; lo más agachado (3 a 5), solo un fotograma. El golpe-norte-c (se le ven las gafas del
-# revés) también salió bien, pero al tamaño del juego el pelo parecía una barba y daba la impresión de mirar de frente
-GOLPE_NORTE = ["b/1", "b/2", "b/2", "b/3", "b/6", "b/6", "b/7", "b/8"]
+# el de pixellab/golpe-norte-b (la cabeza, hacia atrás), pero en un fotograma se agachaba 35 píxeles y parecía un salto: se queda en
+# la mitad del camino, con los pasos intermedios de golpe-norte-e, y la altura cambia poco a poco, como en las demás (136, 124, 124...)
+GOLPE_NORTE = ["e/1", "e/2", "e/2", "e/2", "e/1", "e/0", "b/8", "b/8"]
 
 
 def golpe_norte():
     for n, de in enumerate(GOLPE_NORTE, 1):
         toma, k = de.split("/")
         im = limpio(Image.open(CARPETA + f"pixellab/golpe-norte-{toma}/frame_{int(k):03d}.png").convert("RGBA"))
+        x0, y0, x1, y1 = im.crop((0, im.getbbox()[3] - 9, im.width, im.height)).getbbox()   # (los pies, siempre en el mismo sitio)
+        pie = im.getbbox()[3]
+        lienzo = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+        lienzo.paste(im, (round(111 - (x0 + x1) / 2), 188 - pie))
+        im = lienzo
         px = im.load()
         for y in range(im.height):   # (la piel, que en estas tomas salía más parda, del verde de las demás)
             for x in range(im.width):
