@@ -1,5 +1,5 @@
 TEXTOS PARA PIXELLAB: EL DURMIENTE CIENTÍFICO DE TORRE VELARIA (160 px, 20 dic)
-LANZADO (20 dic): el personaje y sus cuatro animaciones en las cinco direcciones, 34 generaciones; y 2 más al repetir dos zarpazos. TOTAL: 36.
+LANZADO (20 dic): el personaje y sus cuatro animaciones en las cinco direcciones, 34 generaciones; 2 más al repetir dos zarpazos y 1 al repetir el golpe de espaldas. TOTAL: 37.
 Personaje: «Durmiente científico Velaria 160», id d0137602-db5a-41ed-a763-be2683de06ef. Grupos:
   andar    5c447569-9621-44f3-b6f5-62f054701cd7 (sureste, este y noreste) · «andar abierto» a31e1dc8-b004-447b-89f6-bd965eb0b144 (sur y norte)
   zarpazo  c23c406c-0431-49aa-a32f-b945a1fdc8e1 · noreste y norte no valen (se giran y enseñan la cara): los buenos son los repetidos del
@@ -95,3 +95,8 @@ back view of the zombie scientist walking away toward the top right: the camera 
 
 ARRIBA (north)
 back view of the zombie scientist facing the far wall: the camera stays behind him and only the back of his lab coat, with its belt and two buttons, and the back of his messy hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top of the image, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place
+
+==================== 7. GOLPE DE ESPALDAS, REPETIDO (pixminimax, 8 fotogramas; 1 generación) ====================
+Grupo ff716f9a-bd3f-441a-b0f6-b34c03ad1ca0 (pixellab/golpe-norte-2). El dueño vio que de espaldas echaba la cabeza hacia delante. Esta toma
+deja el cuerpo bien (centrado, con los brazos abiertos), pero la cabeza seguía hundida: se le pone la suya del principio de la caída de
+espaldas (muerte/north/4), que sí va hacia atrás (tools/durmiente_cientifico.py, golpe_norte).
