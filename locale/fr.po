@@ -7870,6 +7870,10 @@ msgstr "Te revoilà le concierge de toujours."
 msgid "Te pones: %s. Se queda puesta."
 msgstr "Tu enfiles : %s. Il reste équipé."
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "Tu enfiles : %s. Téléchargement en cours : visible dans un instant."
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "EN DIRECT"

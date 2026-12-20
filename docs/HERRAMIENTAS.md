@@ -5,6 +5,8 @@ Lo que hace cada herramienta de `tools/` y las recetas para rehacer cada dibujo 
 ya no usa nadie están en `tools/viejos/`.
 
 - **Los mensajes de los jugadores:** `mensajes.py` lista los de «Contáctanos» (nuevos y analizados) y los marca (`docs/MENSAJES.md`).
+- **Que la web pese menos** (`docs/WEB.md`): `menos_colores.py` deja los dibujos de GPT en 255 colores como mucho (pasarlo tras añadir
+  dibujos nuevos) y `skins_web.py` junta las skins en `skins.zip`, que la web baja aparte.
 - **El trailer:** `trailer.py` lo graba con el Movie Maker de Godot y lo monta con ffmpeg (ver `docs/TRAILER.md`).
 - **El bot:** `bot.py` lanza al jugador automático (contra los jefes, partidas enteras o carreras) y hace los resúmenes
   (ver `docs/BOT.md`).

@@ -7891,6 +7891,10 @@ msgstr "Ты снова старый добрый дворник."
 msgid "Te pones: %s. Se queda puesta."
 msgstr "Надето: %s. Так и останется."
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "Надето: %s. Идет загрузка: скоро появится."
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "ПРЯМОЙ ЭФИР"

@@ -60,6 +60,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "production" ]; then tipo=--export-release; else tipo=--export-debug; fi
           ~/godot/godot --headless --path . $tipo "Web" web/index.html
           test -f web/index.pck   # si la exportación falla, no se publica nada
+          python3 tools/skins_web.py   # las skins, aparte: web/skins.zip (docs/WEB.md)
           ls -la web
 
       # production, a la web de siempre; cualquier otra rama, a una versión de prueba con su propio enlace

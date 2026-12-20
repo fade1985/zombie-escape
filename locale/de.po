@@ -7870,6 +7870,10 @@ msgstr "Du bist wieder der gute alte Hausmeister."
 msgid "Te pones: %s. Se queda puesta."
 msgstr "Angezogen: %s. Bleibt an."
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "Angezogen: %s. Wird noch geladen: gleich zu sehen."
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "LIVE"

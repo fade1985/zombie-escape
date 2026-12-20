@@ -175,6 +175,7 @@ static func desbloquear(id: String) -> bool:
 	Guardado.cambiar(func(g):
 		g.skins.append(id)
 		g.skins_nuevo = true)   # (la taquilla lo enseña con un «!» hasta que se abra)
+	SkinsWeb.pedir()
 	return true
 
 
@@ -189,7 +190,10 @@ static func hoja(de_siempre: SpriteFrames, id: String) -> SpriteFrames:
 	if not id in LISTA:
 		return de_siempre
 	var ruta := de_siempre.resource_path.trim_suffix(".tres") + "-" + id + ".tres"
-	return load(ruta) if ResourceLoader.exists(ruta) else de_siempre
+	if ResourceLoader.exists(ruta):
+		return load(ruta)
+	SkinsWeb.pedir()   # (en la web van aparte y se bajan la primera vez que hacen falta; hasta que lleguen, la de siempre)
+	return de_siempre
 
 
 # Por cuánto se multiplica el daño de la fregona con esa skin

@@ -291,6 +291,8 @@ func elegir(id: String) -> bool:
 	Sonido.tocar("cambiar")
 	info.text = Idioma.t("Vuelves a ser el conserje de siempre.") if id == "" \
 		else Idioma.t("Te pones: %s. Se queda puesta.") % Skins.nombre(id)
+	if id != "" and SkinsWeb.falta():
+		info.text = Idioma.t("Te pones: %s. Se está descargando: lo verás en un momento.") % Skins.nombre(id)
 	info.add_theme_color_override("font_color", Tema.VERDE)
 	refrescar()
 	marcar(id)

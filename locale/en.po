@@ -7870,6 +7870,10 @@ msgstr "You're the same old janitor again."
 msgid "Te pones: %s. Se queda puesta."
 msgstr "You put on: %s. It stays on."
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "You put on: %s. Still downloading: you'll see it in a moment."
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "LIVE"

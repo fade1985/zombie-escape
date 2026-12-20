@@ -58,7 +58,16 @@
 - **Para medir:** lo que baja de verdad, con
   `curl -s -H "Accept-Encoding: br, gzip" -o /dev/null -w "%{size_download}" https://zombie-escape-two.vercel.app/index.pck`;
   y lo que va dentro del `.pck`, leyendo su lista de archivos con `py` (empieza por `GDPC`).
-- **Idea pendiente:** cargar los jefes en un segundo paquete mientras se juega (ahorraría unos 10 MB al empezar): partir el juego
+- **20 dic, de 62 a 42 MB** (había crecido con la torre, las skins y los dibujos de GPT; lo pidió el dueño):
+  - **Las skins van aparte**, en `skins.zip` (14 MB): el preset «Web» no las mete en el juego (`exclude_filter`, un patrón
+    `conserje-48-*-<skin>.*` por skin) y `python3 tools/skins_web.py` las junta después de exportar (lo hace el robot; a mano,
+    `py tools/skins_web.py`, que lo deja en `web/`). Las baja `scripts/nucleo/skins_web.gd`, jugando, solo si hace falta una: quien no
+    tiene skins no se las descarga. Mientras llegan, Johnny sale como siempre; si falla, lo vuelve a intentar. **Skin nueva:** añadir
+    su patrón al preset «Web» (`py tools/skins_web.py --comprobar` lo mira, y va en `antes_de_version.py`). El `.exe` las lleva dentro.
+  - **Menos colores:** `py tools/menos_colores.py` deja los dibujos de GPT en 255 como mucho; a la vista son iguales y pesan la mitad.
+    Pasarlo después de añadir dibujos de GPT (los que ya están, ni los toca). Los originales, en el commit `fb35af9f6`.
+  - Los mapas de relieve de prueba (`*_n.png`) ya no se exportan.
+- **Idea pendiente:** cargar los jefes (y la música) en un segundo paquete mientras se juega (ahorraría unos 10 MB al empezar): partir el juego
   en dos `.pck` sin que salga ningún jefe antes de que llegue el suyo. Es más delicado y se dejó para ver antes cómo va esto.
 
 ### La pantalla de carga

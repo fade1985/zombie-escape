@@ -123,6 +123,17 @@ def main():
         mal.append("traducciones")
     else:
         print("bien")
+    # las skins de la web: que el preset las deje fuera todas (van aparte, en skins.zip)
+    print("skins de la web...", end=" ", flush=True)
+    r = subprocess.run([sys.executable, os.path.join(CARPETA, "tools", "skins_web.py"), "--comprobar"], cwd=CARPETA,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    if r.returncode:
+        print("FALLA")
+        print("     " + r.stderr.strip())
+        mal.append("skins de la web")
+    else:
+        print("bien")
     print()
     if mal:
         print("NO ESTÁ LISTA: fallan %s. Lo que dijo cada una, en capturas/antes_de_version/" % ", ".join(mal))

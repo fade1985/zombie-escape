@@ -3911,6 +3911,7 @@ func probar_derrota() -> void:
 	for a in get_tree().get_nodes_in_group("aliados"):   # (que el que le acompaña no se meta)
 		a.process_mode = Node.PROCESS_MODE_DISABLED
 	johnny.resucitado = true   # (sin el Desfibrilador, por si lo tiene el guardado de prueba)
+	johnny.copia_usada = true  # (ni la segunda vida de la skin del becario, por si la lleva puesta)
 	johnny.vida = 99999        # (que los golpes de prueba no lo tiren)
 	# 1) quién le pega: cada golpe apunta quién ha sido
 	var quien: Array = []

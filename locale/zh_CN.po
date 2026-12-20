@@ -7849,6 +7849,10 @@ msgstr "你又变回了那个普普通通的清洁工。"
 msgid "Te pones: %s. Se queda puesta."
 msgstr "你换上了：%s。会一直穿着。"
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "你换上了：%s。正在下载，马上就能看到。"
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "直播"

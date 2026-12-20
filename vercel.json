@@ -7,7 +7,7 @@
   "outputDirectory": "web",
   "headers": [
     {
-      "source": "/(.*)\\.(wasm|pck)",
+      "source": "/(.*)\\.(wasm|pck|zip)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]

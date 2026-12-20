@@ -7870,6 +7870,10 @@ msgstr "Você volta a ser o zelador de sempre."
 msgid "Te pones: %s. Se queda puesta."
 msgstr "Você vestiu: %s. Fica vestida."
 
+#: scripts/ui/taquilla.gd
+msgid "Te pones: %s. Se está descargando: lo verás en un momento."
+msgstr "Você vestiu: %s. Ainda está baixando: vai aparecer em um momento."
+
 #: scripts/ui/tele.gd
 msgid "EN DIRECTO"
 msgstr "AO VIVO"

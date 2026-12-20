@@ -723,6 +723,7 @@ en una línea.
   la partida de un jugador) ha ido limpia. Detrás, Godot suelta al apagarse unas líneas de «leaked at exit» y «resources
   still in use»: son los dibujos y letras que guardan las `static var` de los scripts, no afectan y se dejan (9 nov).
   Se prueba con `--registro`.
+- `skins_web.gd` (`SkinsWeb`): en la web, baja aparte las hojas de las skins la primera vez que hacen falta (`docs/WEB.md`); en el `.exe`, nada.
 - `contacto.gd` (`Contacto`): «Contáctanos» de Opciones → General (la página, `contacto()` de `opciones.gd`). Manda el
   mensaje del jugador (solo el texto, sin datos técnicos) a `api/contacto.js`,
   en Vercel, que abre un aviso en el repositorio privado de mensajes. En las pruebas no sale nada del ordenador. Todo en
