@@ -1,5 +1,5 @@
 TEXTOS PARA PIXELLAB: EL DURMIENTE CIENTÍFICO DE TORRE VELARIA (160 px, 20 dic)
-LANZADO (20 dic): el personaje y sus cuatro animaciones en las cinco direcciones, 34 generaciones; 2 más al repetir dos zarpazos y 1 al repetir el golpe de espaldas. TOTAL: 37.
+LANZADO (20 dic): el personaje y sus cuatro animaciones en las cinco direcciones, 34 generaciones; 2 más al repetir dos zarpazos y 6 al repetir el golpe de espaldas. TOTAL: 42.
 Personaje: «Durmiente científico Velaria 160», id d0137602-db5a-41ed-a763-be2683de06ef. Grupos:
   andar    5c447569-9621-44f3-b6f5-62f054701cd7 (sureste, este y noreste) · «andar abierto» a31e1dc8-b004-447b-89f6-bd965eb0b144 (sur y norte)
   zarpazo  c23c406c-0431-49aa-a32f-b945a1fdc8e1 · noreste y norte no valen (se giran y enseñan la cara): los buenos son los repetidos del
@@ -96,7 +96,13 @@ back view of the zombie scientist walking away toward the top right: the camera 
 ARRIBA (north)
 back view of the zombie scientist facing the far wall: the camera stays behind him and only the back of his lab coat, with its belt and two buttons, and the back of his messy hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top of the image, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place
 
-==================== 7. GOLPE DE ESPALDAS, REPETIDO (pixminimax, 8 fotogramas; 1 generación) ====================
-Grupo ff716f9a-bd3f-441a-b0f6-b34c03ad1ca0 (pixellab/golpe-norte-2). El dueño vio que de espaldas echaba la cabeza hacia delante. Esta toma
-deja el cuerpo bien (centrado, con los brazos abiertos), pero la cabeza seguía hundida: se le pone la suya del principio de la caída de
-espaldas (muerte/north/4), que sí va hacia atrás (tools/durmiente_cientifico.py, golpe_norte).
+==================== 7. GOLPE DE ESPALDAS, REPETIDO (8 fotogramas; 6 generaciones en cuatro tomas) ====================
+El dueño vio que de espaldas echaba la cabeza hacia delante.
+1.ª (pixminimax, 1; grupo ff716f9a-bd3f-441a-b0f6-b34c03ad1ca0): el cuerpo, bien; la cabeza, otra vez hundida. Se probó a ponerle otra
+    cabeza por código y al dueño no le gustó (no parecía de su tamaño).
+A (esqueleto, taking-punch, 3; grupo e14c4606-c62c-41b9-bf22-196c75d97714): se gira y levanta los puños. No vale.
+B (pixminimax, 1; grupo f13f5595-ccb6-47b3-bf8a-ff14ae0ea704), LA QUE VALE (pixellab/golpe-norte-b). Lo que funcionó: decirle que EMPIEZA A
+    CAERSE de espaldas hacia el espectador y cómo se ve la cabeza:
+    seen from behind, facing away from the viewer: the zombie scientist starts to fall stiffly BACKWARD, toward the viewer: his upper body and his head tilt back toward the viewer, so his whole head, getting a little bigger, is seen from above with all his brown hair, in front of his shoulders; his arms swing up and out to both sides to keep his balance and his knees bend; then he catches himself before falling and pulls back up to standing straight seen from behind; he never bends forward and he never hides his head; both feet stay planted in place
+C (pixminimax, 1; grupo 077b86c1-b997-47e6-aced-72c7a6ee93a6; pixellab/golpe-norte-c): «throws his head back to look straight up at the
+    ceiling...», con la cara y las gafas del revés. Bien dibujada, pero en pequeño parece que mira de frente.

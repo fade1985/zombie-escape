@@ -89,38 +89,22 @@ def limpio(im):
     return im
 
 
-# El golpe de espaldas (20 dic, el dueño): en las dos tomas de PixelLab hundía la cabeza hacia delante, al revés que en las demás vistas.
-# El cuerpo es el de la segunda (pixellab/golpe-norte-2: centrado, con los brazos abiertos) y la cabeza, la suya de cuando empieza a caer
-# de espaldas (muerte/north/4): echada hacia atrás, con la coronilla hacia la cámara y por delante del cuello. Por cada fotograma, de qué
-# fotograma es el cuerpo y cuántas filas asoma la cabeza por encima del cuello (menos filas, más echada hacia atrás)
-GOLPE_NORTE = {1: (2, 11), 2: (3, 7), 3: (4, 6), 4: (5, 6), 5: (6, 8), 6: (7, 12), 7: (8, 18), 8: (0, None)}
+# El golpe de espaldas (20 dic, el dueño): la primera toma hundía la cabeza hacia delante, al revés que las demás vistas. El bueno es
+# el de pixellab/golpe-norte-b, entero de PixelLab; lo más agachado (3 a 5), solo un fotograma. El golpe-norte-c (se le ven las gafas del
+# revés) también salió bien, pero al tamaño del juego el pelo parecía una barba y daba la impresión de mirar de frente
+GOLPE_NORTE = ["b/1", "b/2", "b/2", "b/3", "b/6", "b/6", "b/7", "b/8"]
 
 
 def golpe_norte():
-    caida = limpio(Image.open(CARPETA + "pixellab/muerte/north/frame_004.png").convert("RGBA"))
-    cabeza = caida.crop((96, 95, 125, 121))
-    px = cabeza.load()
-    for y in range(cabeza.height):
-        for x in range(cabeza.width):
-            # (fuera los hombros y el cuello de la bata; y la nuca, redonda)
-            dentro = (3, 26) if y >= 17 else (0, 28)
-            dentro = {22: (6, 22), 23: (7, 21), 24: (8, 20), 25: (10, 18)}.get(y, dentro)
-            if not dentro[0] <= x <= dentro[1] or y >= 17 and min(px[x, y][:3]) > 95:
-                px[x, y] = (0, 0, 0, 0)
-    for n, (de, asoma) in GOLPE_NORTE.items():
-        im = limpio(Image.open(CARPETA + f"pixellab/golpe-norte-2/frame_{de:03d}.png").convert("RGBA"))
-        if asoma is not None:
-            p = im.load()
-            cuello = next(y for y in range(im.height) if sum(p[x, y][3] > 0 and min(p[x, y][:3]) > 85 for x in range(104, 119)) >= 7)
-            for x in range(92, 131):   # (la cabeza de antes, con sus orejas)
-                for y in range(cuello + (2 if x < 102 or x > 120 else 0)):
-                    p[x, y] = (0, 0, 0, 0)
-            im.alpha_composite(cabeza, (111 - 14, cuello - asoma))
-            for y in range(cuello + 20, 150):   # (las manos, que en esta toma salían pardas, del verde de las demás)
-                for x in [*range(50, 84), *range(138, 172)]:
-                    h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in p[x, y][:3]))
-                    if p[x, y][3] and 35 <= h * 360 <= 90 and s > 0.25 and v > 0.2:
-                        p[x, y] = tuple(round(c * 255) for c in colorsys.hsv_to_rgb(75 / 360, max(s, 0.45), min(0.8, v * 1.4))) + (255,)
+    for n, de in enumerate(GOLPE_NORTE, 1):
+        toma, k = de.split("/")
+        im = limpio(Image.open(CARPETA + f"pixellab/golpe-norte-{toma}/frame_{int(k):03d}.png").convert("RGBA"))
+        px = im.load()
+        for y in range(im.height):   # (la piel, que en estas tomas salía más parda, del verde de las demás)
+            for x in range(im.width):
+                h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in px[x, y][:3]))
+                if px[x, y][3] and 48 <= h * 360 <= 90 and s > 0.28 and v > 0.2:
+                    px[x, y] = tuple(round(c * 255) for c in colorsys.hsv_to_rgb(75 / 360, max(s, 0.45), min(0.8, v * 1.3))) + (255,)
         im.save(CARPETA + f"animaciones/golpe/north/frame_{n:03d}.png")
 
 
@@ -129,7 +113,7 @@ def animaciones():
     for d in durmiente_fuego.VISTAS:
         shutil.copy(CARPETA + f"pixellab/rotaciones/{d}.png", CARPETA + f"animaciones/rotaciones/{d}.png")
     for anim in sorted(os.listdir(CARPETA + "pixellab")):
-        if anim in ("rotaciones", "golpe-norte-2"):
+        if anim == "rotaciones" or anim.startswith("golpe-norte"):
             continue
         for d in sorted(os.listdir(CARPETA + f"pixellab/{anim}")):
             os.makedirs(CARPETA + f"animaciones/{anim}/{d}", exist_ok=True)

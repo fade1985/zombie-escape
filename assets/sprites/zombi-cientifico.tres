@@ -114,7 +114,7 @@ margin = Rect2(37, 22, 66, 30)
 
 [sub_resource type="AtlasTexture" id="t22"]
 atlas = ExtResource("hoja")
-region = Rect2(650, 155, 35, 65)
+region = Rect2(684, 155, 35, 65)
 margin = Rect2(32, 23, 61, 31)
 
 [sub_resource type="AtlasTexture" id="t23"]
@@ -179,7 +179,7 @@ margin = Rect2(36, 22, 72, 28)
 
 [sub_resource type="AtlasTexture" id="t35"]
 atlas = ExtResource("hoja")
-region = Rect2(695, 155, 24, 65)
+region = Rect2(729, 155, 24, 65)
 margin = Rect2(36, 23, 72, 31)
 
 [sub_resource type="AtlasTexture" id="t36"]
@@ -199,7 +199,7 @@ margin = Rect2(36, 23, 72, 29)
 
 [sub_resource type="AtlasTexture" id="t39"]
 atlas = ExtResource("hoja")
-region = Rect2(729, 155, 24, 65)
+region = Rect2(763, 155, 24, 65)
 margin = Rect2(36, 23, 72, 31)
 
 [sub_resource type="AtlasTexture" id="t40"]
@@ -274,7 +274,7 @@ margin = Rect2(29, 22, 66, 30)
 
 [sub_resource type="AtlasTexture" id="t54"]
 atlas = ExtResource("hoja")
-region = Rect2(763, 155, 35, 65)
+region = Rect2(797, 155, 35, 65)
 margin = Rect2(29, 23, 61, 31)
 
 [sub_resource type="AtlasTexture" id="t55"]
@@ -359,7 +359,7 @@ margin = Rect2(38, 23, 75, 30)
 
 [sub_resource type="AtlasTexture" id="t71"]
 atlas = ExtResource("hoja")
-region = Rect2(554, 155, 21, 65)
+region = Rect2(588, 155, 21, 65)
 margin = Rect2(38, 24, 75, 31)
 
 [sub_resource type="AtlasTexture" id="t72"]
@@ -369,7 +369,7 @@ margin = Rect2(36, 23, 72, 30)
 
 [sub_resource type="AtlasTexture" id="t73"]
 atlas = ExtResource("hoja")
-region = Rect2(585, 155, 24, 65)
+region = Rect2(619, 155, 24, 65)
 margin = Rect2(36, 24, 72, 31)
 
 [sub_resource type="AtlasTexture" id="t74"]
@@ -379,7 +379,7 @@ margin = Rect2(37, 23, 75, 30)
 
 [sub_resource type="AtlasTexture" id="t75"]
 atlas = ExtResource("hoja")
-region = Rect2(619, 155, 21, 65)
+region = Rect2(653, 155, 21, 65)
 margin = Rect2(37, 24, 75, 31)
 
 [sub_resource type="AtlasTexture" id="t76"]
@@ -409,7 +409,7 @@ margin = Rect2(30, 23, 66, 30)
 
 [sub_resource type="AtlasTexture" id="t81"]
 atlas = ExtResource("hoja")
-region = Rect2(808, 155, 35, 65)
+region = Rect2(842, 155, 35, 65)
 margin = Rect2(27, 24, 61, 31)
 
 [sub_resource type="AtlasTexture" id="t82"]
@@ -419,17 +419,17 @@ margin = Rect2(27, 22, 57, 28)
 
 [sub_resource type="AtlasTexture" id="t83"]
 atlas = ExtResource("hoja")
-region = Rect2(476, 231, 36, 62)
+region = Rect2(595, 231, 36, 62)
 margin = Rect2(34, 28, 60, 34)
 
 [sub_resource type="AtlasTexture" id="t84"]
 atlas = ExtResource("hoja")
-region = Rect2(76, 231, 30, 63)
+region = Rect2(152, 231, 30, 63)
 margin = Rect2(36, 27, 66, 33)
 
 [sub_resource type="AtlasTexture" id="t85"]
 atlas = ExtResource("hoja")
-region = Rect2(853, 155, 27, 65)
+region = Rect2(887, 155, 27, 65)
 margin = Rect2(37, 25, 69, 31)
 
 [sub_resource type="AtlasTexture" id="t86"]
@@ -454,22 +454,22 @@ margin = Rect2(29, 22, 62, 29)
 
 [sub_resource type="AtlasTexture" id="t90"]
 atlas = ExtResource("hoja")
-region = Rect2(522, 231, 32, 62)
+region = Rect2(641, 231, 32, 62)
 margin = Rect2(35, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t91"]
 atlas = ExtResource("hoja")
-region = Rect2(522, 231, 32, 62)
+region = Rect2(641, 231, 32, 62)
 margin = Rect2(35, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t92"]
 atlas = ExtResource("hoja")
-region = Rect2(116, 231, 26, 63)
+region = Rect2(192, 231, 26, 63)
 margin = Rect2(37, 26, 70, 33)
 
 [sub_resource type="AtlasTexture" id="t93"]
 atlas = ExtResource("hoja")
-region = Rect2(890, 155, 22, 65)
+region = Rect2(924, 155, 22, 65)
 margin = Rect2(40, 24, 74, 31)
 
 [sub_resource type="AtlasTexture" id="t94"]
@@ -499,17 +499,17 @@ margin = Rect2(26, 22, 60, 29)
 
 [sub_resource type="AtlasTexture" id="t99"]
 atlas = ExtResource("hoja")
-region = Rect2(564, 231, 37, 62)
+region = Rect2(683, 231, 37, 62)
 margin = Rect2(34, 27, 59, 34)
 
 [sub_resource type="AtlasTexture" id="t100"]
 atlas = ExtResource("hoja")
-region = Rect2(1353, 155, 32, 64)
+region = Rect2(1387, 155, 32, 64)
 margin = Rect2(35, 25, 64, 32)
 
 [sub_resource type="AtlasTexture" id="t101"]
 atlas = ExtResource("hoja")
-region = Rect2(922, 155, 24, 65)
+region = Rect2(956, 155, 24, 65)
 margin = Rect2(38, 24, 72, 31)
 
 [sub_resource type="AtlasTexture" id="t102"]
@@ -539,22 +539,22 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t107"]
 atlas = ExtResource("hoja")
-region = Rect2(1395, 155, 37, 64)
+region = Rect2(1429, 155, 37, 64)
 margin = Rect2(36, 25, 59, 32)
 
 [sub_resource type="AtlasTexture" id="t108"]
 atlas = ExtResource("hoja")
-region = Rect2(1442, 155, 34, 64)
+region = Rect2(1476, 155, 34, 64)
 margin = Rect2(37, 25, 62, 32)
 
 [sub_resource type="AtlasTexture" id="t109"]
 atlas = ExtResource("hoja")
-region = Rect2(956, 155, 30, 65)
+region = Rect2(990, 155, 30, 65)
 margin = Rect2(37, 24, 66, 31)
 
 [sub_resource type="AtlasTexture" id="t110"]
 atlas = ExtResource("hoja")
-region = Rect2(996, 155, 27, 65)
+region = Rect2(1030, 155, 27, 65)
 margin = Rect2(37, 24, 69, 31)
 
 [sub_resource type="AtlasTexture" id="t111"]
@@ -579,22 +579,22 @@ margin = Rect2(36, 21, 70, 28)
 
 [sub_resource type="AtlasTexture" id="t115"]
 atlas = ExtResource("hoja")
-region = Rect2(152, 231, 26, 63)
+region = Rect2(228, 231, 26, 63)
 margin = Rect2(33, 26, 70, 33)
 
 [sub_resource type="AtlasTexture" id="t116"]
 atlas = ExtResource("hoja")
-region = Rect2(1329, 231, 24, 61)
+region = Rect2(1407, 231, 24, 61)
 margin = Rect2(34, 28, 72, 35)
 
 [sub_resource type="AtlasTexture" id="t117"]
 atlas = ExtResource("hoja")
-region = Rect2(611, 231, 25, 62)
+region = Rect2(730, 231, 25, 62)
 margin = Rect2(33, 27, 71, 34)
 
 [sub_resource type="AtlasTexture" id="t118"]
 atlas = ExtResource("hoja")
-region = Rect2(1486, 155, 25, 64)
+region = Rect2(1520, 155, 25, 64)
 margin = Rect2(35, 25, 71, 32)
 
 [sub_resource type="AtlasTexture" id="t119"]
@@ -619,22 +619,22 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t123"]
 atlas = ExtResource("hoja")
-region = Rect2(1521, 155, 37, 64)
+region = Rect2(1555, 155, 37, 64)
 margin = Rect2(23, 25, 59, 32)
 
 [sub_resource type="AtlasTexture" id="t124"]
 atlas = ExtResource("hoja")
-region = Rect2(1568, 155, 34, 64)
+region = Rect2(1602, 155, 34, 64)
 margin = Rect2(25, 25, 62, 32)
 
 [sub_resource type="AtlasTexture" id="t125"]
 atlas = ExtResource("hoja")
-region = Rect2(1033, 155, 30, 65)
+region = Rect2(1067, 155, 30, 65)
 margin = Rect2(29, 24, 66, 31)
 
 [sub_resource type="AtlasTexture" id="t126"]
 atlas = ExtResource("hoja")
-region = Rect2(1073, 155, 27, 65)
+region = Rect2(1107, 155, 27, 65)
 margin = Rect2(32, 24, 69, 31)
 
 [sub_resource type="AtlasTexture" id="t127"]
@@ -659,17 +659,17 @@ margin = Rect2(34, 22, 60, 29)
 
 [sub_resource type="AtlasTexture" id="t131"]
 atlas = ExtResource("hoja")
-region = Rect2(646, 231, 37, 62)
+region = Rect2(765, 231, 37, 62)
 margin = Rect2(25, 27, 59, 34)
 
 [sub_resource type="AtlasTexture" id="t132"]
 atlas = ExtResource("hoja")
-region = Rect2(1612, 155, 32, 64)
+region = Rect2(1646, 155, 32, 64)
 margin = Rect2(29, 25, 64, 32)
 
 [sub_resource type="AtlasTexture" id="t133"]
 atlas = ExtResource("hoja")
-region = Rect2(1110, 155, 24, 65)
+region = Rect2(1144, 155, 24, 65)
 margin = Rect2(34, 24, 72, 31)
 
 [sub_resource type="AtlasTexture" id="t134"]
@@ -694,22 +694,22 @@ margin = Rect2(33, 22, 62, 29)
 
 [sub_resource type="AtlasTexture" id="t138"]
 atlas = ExtResource("hoja")
-region = Rect2(693, 231, 32, 62)
+region = Rect2(812, 231, 32, 62)
 margin = Rect2(29, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t139"]
 atlas = ExtResource("hoja")
-region = Rect2(693, 231, 32, 62)
+region = Rect2(812, 231, 32, 62)
 margin = Rect2(29, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t140"]
 atlas = ExtResource("hoja")
-region = Rect2(188, 231, 26, 63)
+region = Rect2(264, 231, 26, 63)
 margin = Rect2(33, 26, 70, 33)
 
 [sub_resource type="AtlasTexture" id="t141"]
 atlas = ExtResource("hoja")
-region = Rect2(1144, 155, 22, 65)
+region = Rect2(1178, 155, 22, 65)
 margin = Rect2(34, 24, 74, 31)
 
 [sub_resource type="AtlasTexture" id="t142"]
@@ -724,32 +724,32 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t144"]
 atlas = ExtResource("hoja")
-region = Rect2(1654, 155, 34, 64)
+region = Rect2(1688, 155, 34, 64)
 margin = Rect2(32, 25, 62, 32)
 
 [sub_resource type="AtlasTexture" id="t145"]
 atlas = ExtResource("hoja")
-region = Rect2(224, 231, 35, 63)
+region = Rect2(300, 231, 35, 63)
 margin = Rect2(31, 26, 61, 33)
 
 [sub_resource type="AtlasTexture" id="t146"]
 atlas = ExtResource("hoja")
-region = Rect2(735, 231, 36, 62)
+region = Rect2(854, 231, 36, 62)
 margin = Rect2(30, 27, 60, 34)
 
 [sub_resource type="AtlasTexture" id="t147"]
 atlas = ExtResource("hoja")
-region = Rect2(781, 231, 36, 62)
+region = Rect2(900, 231, 36, 62)
 margin = Rect2(30, 27, 60, 34)
 
 [sub_resource type="AtlasTexture" id="t148"]
 atlas = ExtResource("hoja")
-region = Rect2(269, 231, 35, 63)
+region = Rect2(345, 231, 35, 63)
 margin = Rect2(31, 26, 61, 33)
 
 [sub_resource type="AtlasTexture" id="t149"]
 atlas = ExtResource("hoja")
-region = Rect2(1698, 155, 34, 64)
+region = Rect2(1732, 155, 34, 64)
 margin = Rect2(32, 25, 62, 32)
 
 [sub_resource type="AtlasTexture" id="t150"]
@@ -764,27 +764,27 @@ margin = Rect2(35, 22, 69, 29)
 
 [sub_resource type="AtlasTexture" id="t152"]
 atlas = ExtResource("hoja")
-region = Rect2(827, 231, 33, 62)
+region = Rect2(946, 231, 33, 62)
 margin = Rect2(31, 27, 63, 34)
 
 [sub_resource type="AtlasTexture" id="t153"]
 atlas = ExtResource("hoja")
-region = Rect2(870, 231, 32, 62)
+region = Rect2(989, 231, 32, 62)
 margin = Rect2(31, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t154"]
 atlas = ExtResource("hoja")
-region = Rect2(912, 231, 30, 62)
+region = Rect2(1031, 231, 30, 62)
 margin = Rect2(31, 27, 66, 34)
 
 [sub_resource type="AtlasTexture" id="t155"]
 atlas = ExtResource("hoja")
-region = Rect2(952, 231, 29, 62)
+region = Rect2(1071, 231, 29, 62)
 margin = Rect2(31, 27, 67, 34)
 
 [sub_resource type="AtlasTexture" id="t156"]
 atlas = ExtResource("hoja")
-region = Rect2(1742, 155, 28, 64)
+region = Rect2(1776, 155, 28, 64)
 margin = Rect2(31, 25, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t157"]
@@ -804,27 +804,27 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t160"]
 atlas = ExtResource("hoja")
-region = Rect2(1780, 155, 33, 64)
+region = Rect2(1814, 155, 33, 64)
 margin = Rect2(30, 25, 63, 32)
 
 [sub_resource type="AtlasTexture" id="t161"]
 atlas = ExtResource("hoja")
-region = Rect2(314, 231, 32, 63)
+region = Rect2(390, 231, 32, 63)
 margin = Rect2(30, 26, 64, 33)
 
 [sub_resource type="AtlasTexture" id="t162"]
 atlas = ExtResource("hoja")
-region = Rect2(1823, 155, 28, 64)
+region = Rect2(1857, 155, 28, 64)
 margin = Rect2(31, 25, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t163"]
 atlas = ExtResource("hoja")
-region = Rect2(1176, 155, 26, 65)
+region = Rect2(1210, 155, 26, 65)
 margin = Rect2(32, 24, 70, 31)
 
 [sub_resource type="AtlasTexture" id="t164"]
 atlas = ExtResource("hoja")
-region = Rect2(1212, 155, 23, 65)
+region = Rect2(1246, 155, 23, 65)
 margin = Rect2(34, 24, 73, 31)
 
 [sub_resource type="AtlasTexture" id="t165"]
@@ -844,32 +844,32 @@ margin = Rect2(39, 22, 78, 29)
 
 [sub_resource type="AtlasTexture" id="t168"]
 atlas = ExtResource("hoja")
-region = Rect2(356, 231, 29, 63)
+region = Rect2(432, 231, 29, 63)
 margin = Rect2(32, 26, 67, 33)
 
 [sub_resource type="AtlasTexture" id="t169"]
 atlas = ExtResource("hoja")
-region = Rect2(1443, 231, 32, 59)
+region = Rect2(1521, 231, 32, 59)
 margin = Rect2(29, 30, 64, 37)
 
 [sub_resource type="AtlasTexture" id="t170"]
 atlas = ExtResource("hoja")
-region = Rect2(1711, 231, 33, 58)
+region = Rect2(1789, 231, 33, 58)
 margin = Rect2(28, 31, 63, 38)
 
 [sub_resource type="AtlasTexture" id="t171"]
 atlas = ExtResource("hoja")
-region = Rect2(1485, 231, 32, 59)
+region = Rect2(1563, 231, 32, 59)
 margin = Rect2(29, 30, 64, 37)
 
 [sub_resource type="AtlasTexture" id="t172"]
 atlas = ExtResource("hoja")
-region = Rect2(1363, 231, 30, 61)
+region = Rect2(1441, 231, 30, 61)
 margin = Rect2(30, 28, 66, 35)
 
 [sub_resource type="AtlasTexture" id="t173"]
 atlas = ExtResource("hoja")
-region = Rect2(1861, 155, 25, 64)
+region = Rect2(1895, 155, 25, 64)
 margin = Rect2(33, 25, 71, 32)
 
 [sub_resource type="AtlasTexture" id="t174"]
@@ -884,112 +884,112 @@ margin = Rect2(36, 23, 74, 30)
 
 [sub_resource type="AtlasTexture" id="t176"]
 atlas = ExtResource("hoja")
-region = Rect2(1937, 231, 37, 57)
-margin = Rect2(30, 32, 59, 39)
+region = Rect2(1930, 155, 33, 64)
+margin = Rect2(32, 25, 63, 32)
 
 [sub_resource type="AtlasTexture" id="t177"]
 atlas = ExtResource("hoja")
-region = Rect2(0, 305, 39, 55)
-margin = Rect2(29, 34, 57, 41)
+region = Rect2(0, 305, 41, 54)
+margin = Rect2(28, 35, 55, 42)
 
 [sub_resource type="AtlasTexture" id="t178"]
 atlas = ExtResource("hoja")
-region = Rect2(49, 305, 37, 55)
-margin = Rect2(30, 34, 59, 41)
+region = Rect2(0, 305, 41, 54)
+margin = Rect2(28, 35, 55, 42)
 
 [sub_resource type="AtlasTexture" id="t179"]
 atlas = ExtResource("hoja")
-region = Rect2(96, 305, 36, 55)
-margin = Rect2(30, 34, 60, 41)
+region = Rect2(206, 305, 41, 52)
+margin = Rect2(28, 37, 55, 44)
 
 [sub_resource type="AtlasTexture" id="t180"]
 atlas = ExtResource("hoja")
-region = Rect2(1984, 231, 35, 56)
-margin = Rect2(31, 33, 61, 40)
+region = Rect2(51, 305, 41, 54)
+margin = Rect2(28, 35, 55, 42)
 
 [sub_resource type="AtlasTexture" id="t181"]
 atlas = ExtResource("hoja")
-region = Rect2(1754, 231, 34, 58)
-margin = Rect2(31, 31, 62, 38)
+region = Rect2(51, 305, 41, 54)
+margin = Rect2(28, 35, 55, 42)
 
 [sub_resource type="AtlasTexture" id="t182"]
 atlas = ExtResource("hoja")
-region = Rect2(991, 231, 31, 62)
-margin = Rect2(33, 27, 65, 34)
+region = Rect2(471, 231, 33, 63)
+margin = Rect2(32, 26, 63, 33)
 
 [sub_resource type="AtlasTexture" id="t183"]
 atlas = ExtResource("hoja")
-region = Rect2(514, 78, 24, 66)
+region = Rect2(200, 155, 24, 66)
 margin = Rect2(36, 23, 72, 30)
 
 [sub_resource type="AtlasTexture" id="t184"]
 atlas = ExtResource("hoja")
-region = Rect2(395, 231, 29, 63)
+region = Rect2(514, 231, 29, 63)
 margin = Rect2(35, 26, 67, 33)
 
 [sub_resource type="AtlasTexture" id="t185"]
 atlas = ExtResource("hoja")
-region = Rect2(1527, 231, 32, 59)
+region = Rect2(1605, 231, 32, 59)
 margin = Rect2(35, 30, 64, 37)
 
 [sub_resource type="AtlasTexture" id="t186"]
 atlas = ExtResource("hoja")
-region = Rect2(1798, 231, 33, 58)
+region = Rect2(1832, 231, 33, 58)
 margin = Rect2(35, 31, 63, 38)
 
 [sub_resource type="AtlasTexture" id="t187"]
 atlas = ExtResource("hoja")
-region = Rect2(1569, 231, 32, 59)
+region = Rect2(1647, 231, 32, 59)
 margin = Rect2(35, 30, 64, 37)
 
 [sub_resource type="AtlasTexture" id="t188"]
 atlas = ExtResource("hoja")
-region = Rect2(1403, 231, 30, 61)
+region = Rect2(1481, 231, 30, 61)
 margin = Rect2(36, 28, 66, 35)
 
 [sub_resource type="AtlasTexture" id="t189"]
 atlas = ExtResource("hoja")
-region = Rect2(1896, 155, 25, 64)
+region = Rect2(1973, 155, 25, 64)
 margin = Rect2(38, 25, 71, 32)
 
 [sub_resource type="AtlasTexture" id="t190"]
 atlas = ExtResource("hoja")
-region = Rect2(200, 155, 23, 66)
+region = Rect2(234, 155, 23, 66)
 margin = Rect2(38, 23, 73, 30)
 
 [sub_resource type="AtlasTexture" id="t191"]
 atlas = ExtResource("hoja")
-region = Rect2(233, 155, 22, 66)
+region = Rect2(267, 155, 22, 66)
 margin = Rect2(38, 23, 74, 30)
 
 [sub_resource type="AtlasTexture" id="t192"]
 atlas = ExtResource("hoja")
-region = Rect2(1931, 155, 33, 64)
+region = Rect2(2008, 155, 33, 64)
 margin = Rect2(33, 25, 63, 32)
 
 [sub_resource type="AtlasTexture" id="t193"]
 atlas = ExtResource("hoja")
-region = Rect2(434, 231, 32, 63)
+region = Rect2(553, 231, 32, 63)
 margin = Rect2(34, 26, 64, 33)
 
 [sub_resource type="AtlasTexture" id="t194"]
 atlas = ExtResource("hoja")
-region = Rect2(1974, 155, 28, 64)
+region = Rect2(0, 231, 28, 64)
 margin = Rect2(37, 25, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t195"]
 atlas = ExtResource("hoja")
-region = Rect2(1245, 155, 26, 65)
+region = Rect2(1279, 155, 26, 65)
 margin = Rect2(38, 24, 70, 31)
 
 [sub_resource type="AtlasTexture" id="t196"]
 atlas = ExtResource("hoja")
-region = Rect2(1281, 155, 23, 65)
+region = Rect2(1315, 155, 23, 65)
 margin = Rect2(39, 24, 73, 31)
 
 [sub_resource type="AtlasTexture" id="t197"]
 atlas = ExtResource("hoja")
-region = Rect2(265, 155, 19, 66)
+region = Rect2(299, 155, 19, 66)
 margin = Rect2(40, 23, 77, 30)
 
 [sub_resource type="AtlasTexture" id="t198"]
@@ -1004,32 +1004,32 @@ margin = Rect2(39, 22, 78, 29)
 
 [sub_resource type="AtlasTexture" id="t200"]
 atlas = ExtResource("hoja")
-region = Rect2(1032, 231, 33, 62)
+region = Rect2(1110, 231, 33, 62)
 margin = Rect2(32, 27, 63, 34)
 
 [sub_resource type="AtlasTexture" id="t201"]
 atlas = ExtResource("hoja")
-region = Rect2(1075, 231, 32, 62)
+region = Rect2(1153, 231, 32, 62)
 margin = Rect2(33, 27, 64, 34)
 
 [sub_resource type="AtlasTexture" id="t202"]
 atlas = ExtResource("hoja")
-region = Rect2(1117, 231, 30, 62)
+region = Rect2(1195, 231, 30, 62)
 margin = Rect2(35, 27, 66, 34)
 
 [sub_resource type="AtlasTexture" id="t203"]
 atlas = ExtResource("hoja")
-region = Rect2(1157, 231, 29, 62)
+region = Rect2(1235, 231, 29, 62)
 margin = Rect2(36, 27, 67, 34)
 
 [sub_resource type="AtlasTexture" id="t204"]
 atlas = ExtResource("hoja")
-region = Rect2(2012, 155, 28, 64)
+region = Rect2(38, 231, 28, 64)
 margin = Rect2(37, 25, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t205"]
 atlas = ExtResource("hoja")
-region = Rect2(294, 155, 26, 66)
+region = Rect2(328, 155, 26, 66)
 margin = Rect2(37, 23, 70, 30)
 
 [sub_resource type="AtlasTexture" id="t206"]
@@ -1044,122 +1044,122 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t208"]
 atlas = ExtResource("hoja")
-region = Rect2(330, 155, 28, 66)
+region = Rect2(364, 155, 28, 66)
 margin = Rect2(34, 22, 68, 30)
 
 [sub_resource type="AtlasTexture" id="t209"]
 atlas = ExtResource("hoja")
-region = Rect2(1196, 231, 35, 62)
+region = Rect2(1274, 231, 35, 62)
 margin = Rect2(31, 25, 61, 34)
 
 [sub_resource type="AtlasTexture" id="t210"]
 atlas = ExtResource("hoja")
-region = Rect2(296, 305, 41, 48)
+region = Rect2(257, 305, 41, 48)
 margin = Rect2(28, 34, 55, 48)
 
 [sub_resource type="AtlasTexture" id="t211"]
 atlas = ExtResource("hoja")
-region = Rect2(165, 370, 37, 38)
+region = Rect2(165, 369, 37, 38)
 margin = Rect2(30, 42, 59, 58)
 
 [sub_resource type="AtlasTexture" id="t212"]
 atlas = ExtResource("hoja")
-region = Rect2(1557, 305, 45, 40)
+region = Rect2(1518, 305, 45, 40)
 margin = Rect2(26, 39, 51, 56)
 
 [sub_resource type="AtlasTexture" id="t213"]
 atlas = ExtResource("hoja")
-region = Rect2(498, 370, 43, 36)
+region = Rect2(498, 369, 43, 36)
 margin = Rect2(27, 44, 53, 60)
 
 [sub_resource type="AtlasTexture" id="t214"]
 atlas = ExtResource("hoja")
-region = Rect2(1030, 370, 44, 34)
+region = Rect2(1030, 369, 44, 34)
 margin = Rect2(26, 48, 52, 62)
 
 [sub_resource type="AtlasTexture" id="t215"]
 atlas = ExtResource("hoja")
-region = Rect2(1170, 305, 43, 41)
+region = Rect2(1131, 305, 43, 41)
 margin = Rect2(27, 48, 53, 55)
 
 [sub_resource type="AtlasTexture" id="t216"]
 atlas = ExtResource("hoja")
-region = Rect2(1612, 305, 43, 40)
+region = Rect2(1573, 305, 43, 40)
 margin = Rect2(27, 48, 53, 56)
 
 [sub_resource type="AtlasTexture" id="t217"]
 atlas = ExtResource("hoja")
-region = Rect2(1665, 305, 43, 40)
+region = Rect2(1626, 305, 43, 40)
 margin = Rect2(27, 48, 53, 56)
 
 [sub_resource type="AtlasTexture" id="t218"]
 atlas = ExtResource("hoja")
-region = Rect2(1223, 305, 43, 41)
+region = Rect2(1184, 305, 43, 41)
 margin = Rect2(27, 48, 53, 55)
 
 [sub_resource type="AtlasTexture" id="t219"]
 atlas = ExtResource("hoja")
-region = Rect2(1276, 305, 43, 41)
+region = Rect2(1237, 305, 43, 41)
 margin = Rect2(27, 48, 53, 55)
 
 [sub_resource type="AtlasTexture" id="t220"]
 atlas = ExtResource("hoja")
-region = Rect2(368, 155, 29, 66)
+region = Rect2(402, 155, 29, 66)
 margin = Rect2(34, 23, 67, 30)
 
 [sub_resource type="AtlasTexture" id="t221"]
 atlas = ExtResource("hoja")
-region = Rect2(1611, 231, 40, 59)
+region = Rect2(1689, 231, 40, 59)
 margin = Rect2(30, 26, 56, 37)
 
 [sub_resource type="AtlasTexture" id="t222"]
 atlas = ExtResource("hoja")
-region = Rect2(500, 305, 45, 43)
+region = Rect2(461, 305, 45, 43)
 margin = Rect2(27, 38, 51, 53)
 
 [sub_resource type="AtlasTexture" id="t223"]
 atlas = ExtResource("hoja")
-region = Rect2(1836, 305, 45, 39)
+region = Rect2(1797, 305, 45, 39)
 margin = Rect2(25, 40, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t224"]
 atlas = ExtResource("hoja")
-region = Rect2(1891, 305, 45, 39)
+region = Rect2(1852, 305, 45, 39)
 margin = Rect2(25, 39, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t225"]
 atlas = ExtResource("hoja")
-region = Rect2(1329, 305, 45, 41)
+region = Rect2(1290, 305, 45, 41)
 margin = Rect2(25, 38, 51, 55)
 
 [sub_resource type="AtlasTexture" id="t226"]
 atlas = ExtResource("hoja")
-region = Rect2(1946, 305, 45, 39)
+region = Rect2(1907, 305, 45, 39)
 margin = Rect2(26, 41, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t227"]
 atlas = ExtResource("hoja")
-region = Rect2(268, 370, 46, 37)
+region = Rect2(268, 369, 46, 37)
 margin = Rect2(26, 45, 50, 59)
 
 [sub_resource type="AtlasTexture" id="t228"]
 atlas = ExtResource("hoja")
-region = Rect2(610, 305, 46, 42)
+region = Rect2(571, 305, 46, 42)
 margin = Rect2(26, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t229"]
 atlas = ExtResource("hoja")
-region = Rect2(666, 305, 46, 42)
+region = Rect2(627, 305, 46, 42)
 margin = Rect2(26, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t230"]
 atlas = ExtResource("hoja")
-region = Rect2(722, 305, 46, 42)
+region = Rect2(683, 305, 46, 42)
 margin = Rect2(26, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t231"]
 atlas = ExtResource("hoja")
-region = Rect2(778, 305, 46, 42)
+region = Rect2(739, 305, 46, 42)
 margin = Rect2(26, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t232"]
@@ -1169,57 +1169,57 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t233"]
 atlas = ExtResource("hoja")
-region = Rect2(0, 231, 28, 64)
+region = Rect2(76, 231, 28, 64)
 margin = Rect2(34, 24, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t234"]
 atlas = ExtResource("hoja")
-region = Rect2(1841, 231, 38, 58)
+region = Rect2(1875, 231, 38, 58)
 margin = Rect2(29, 29, 58, 38)
 
 [sub_resource type="AtlasTexture" id="t235"]
 atlas = ExtResource("hoja")
-region = Rect2(1384, 305, 49, 41)
+region = Rect2(1345, 305, 49, 41)
 margin = Rect2(23, 48, 47, 55)
 
 [sub_resource type="AtlasTexture" id="t236"]
 atlas = ExtResource("hoja")
-region = Rect2(551, 370, 50, 36)
+region = Rect2(551, 369, 50, 36)
 margin = Rect2(23, 52, 46, 60)
 
 [sub_resource type="AtlasTexture" id="t237"]
 atlas = ExtResource("hoja")
-region = Rect2(910, 370, 50, 35)
+region = Rect2(910, 369, 50, 35)
 margin = Rect2(23, 54, 46, 61)
 
 [sub_resource type="AtlasTexture" id="t238"]
 atlas = ExtResource("hoja")
-region = Rect2(1084, 370, 51, 34)
+region = Rect2(1084, 369, 51, 34)
 margin = Rect2(23, 56, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t239"]
 atlas = ExtResource("hoja")
-region = Rect2(1694, 370, 51, 32)
+region = Rect2(1694, 369, 51, 32)
 margin = Rect2(23, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t240"]
 atlas = ExtResource("hoja")
-region = Rect2(1755, 370, 51, 32)
+region = Rect2(1755, 369, 51, 32)
 margin = Rect2(23, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t241"]
 atlas = ExtResource("hoja")
-region = Rect2(1755, 370, 51, 32)
+region = Rect2(1755, 369, 51, 32)
 margin = Rect2(23, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t242"]
 atlas = ExtResource("hoja")
-region = Rect2(1755, 370, 51, 32)
+region = Rect2(1755, 369, 51, 32)
 margin = Rect2(23, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t243"]
 atlas = ExtResource("hoja")
-region = Rect2(1755, 370, 51, 32)
+region = Rect2(1755, 369, 51, 32)
 margin = Rect2(23, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t244"]
@@ -1229,117 +1229,117 @@ margin = Rect2(36, 22, 73, 29)
 
 [sub_resource type="AtlasTexture" id="t245"]
 atlas = ExtResource("hoja")
-region = Rect2(407, 155, 27, 66)
+region = Rect2(441, 155, 27, 66)
 margin = Rect2(35, 22, 69, 30)
 
 [sub_resource type="AtlasTexture" id="t246"]
 atlas = ExtResource("hoja")
-region = Rect2(1241, 231, 34, 62)
+region = Rect2(1319, 231, 34, 62)
 margin = Rect2(32, 24, 62, 34)
 
 [sub_resource type="AtlasTexture" id="t247"]
 atlas = ExtResource("hoja")
-region = Rect2(192, 305, 42, 53)
+region = Rect2(102, 305, 42, 53)
 margin = Rect2(28, 31, 54, 43)
 
 [sub_resource type="AtlasTexture" id="t248"]
 atlas = ExtResource("hoja")
-region = Rect2(834, 305, 46, 42)
+region = Rect2(795, 305, 46, 42)
 margin = Rect2(25, 42, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t249"]
 atlas = ExtResource("hoja")
-region = Rect2(347, 305, 45, 45)
+region = Rect2(308, 305, 45, 45)
 margin = Rect2(24, 44, 51, 51)
 
 [sub_resource type="AtlasTexture" id="t250"]
 atlas = ExtResource("hoja")
-region = Rect2(1718, 305, 49, 40)
+region = Rect2(1679, 305, 49, 40)
 margin = Rect2(23, 48, 47, 56)
 
 [sub_resource type="AtlasTexture" id="t251"]
 atlas = ExtResource("hoja")
-region = Rect2(611, 370, 50, 36)
+region = Rect2(611, 369, 50, 36)
 margin = Rect2(23, 54, 46, 60)
 
 [sub_resource type="AtlasTexture" id="t252"]
 atlas = ExtResource("hoja")
-region = Rect2(1145, 370, 51, 34)
+region = Rect2(1145, 369, 51, 34)
 margin = Rect2(23, 56, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t253"]
 atlas = ExtResource("hoja")
-region = Rect2(1206, 370, 51, 34)
+region = Rect2(1206, 369, 51, 34)
 margin = Rect2(23, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t254"]
 atlas = ExtResource("hoja")
-region = Rect2(1267, 370, 51, 34)
+region = Rect2(1267, 369, 51, 34)
 margin = Rect2(23, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t255"]
 atlas = ExtResource("hoja")
-region = Rect2(1328, 370, 51, 34)
+region = Rect2(1328, 369, 51, 34)
 margin = Rect2(23, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t256"]
 atlas = ExtResource("hoja")
-region = Rect2(444, 155, 24, 66)
+region = Rect2(478, 155, 24, 66)
 margin = Rect2(36, 23, 72, 30)
 
 [sub_resource type="AtlasTexture" id="t257"]
 atlas = ExtResource("hoja")
-region = Rect2(1314, 155, 29, 65)
+region = Rect2(1348, 155, 29, 65)
 margin = Rect2(34, 22, 67, 31)
 
 [sub_resource type="AtlasTexture" id="t258"]
 atlas = ExtResource("hoja")
-region = Rect2(142, 305, 40, 55)
+region = Rect2(1971, 231, 40, 55)
 margin = Rect2(28, 28, 56, 41)
 
 [sub_resource type="AtlasTexture" id="t259"]
 atlas = ExtResource("hoja")
-region = Rect2(2001, 305, 39, 39)
+region = Rect2(1962, 305, 39, 39)
 margin = Rect2(29, 38, 57, 57)
 
 [sub_resource type="AtlasTexture" id="t260"]
 atlas = ExtResource("hoja")
-region = Rect2(402, 305, 33, 45)
+region = Rect2(363, 305, 33, 45)
 margin = Rect2(32, 43, 63, 51)
 
 [sub_resource type="AtlasTexture" id="t261"]
 atlas = ExtResource("hoja")
-region = Rect2(212, 370, 46, 38)
+region = Rect2(212, 369, 46, 38)
 margin = Rect2(25, 51, 50, 58)
 
 [sub_resource type="AtlasTexture" id="t262"]
 atlas = ExtResource("hoja")
-region = Rect2(671, 370, 49, 36)
+region = Rect2(671, 369, 49, 36)
 margin = Rect2(24, 54, 47, 60)
 
 [sub_resource type="AtlasTexture" id="t263"]
 atlas = ExtResource("hoja")
-region = Rect2(730, 370, 50, 36)
+region = Rect2(730, 369, 50, 36)
 margin = Rect2(23, 54, 46, 60)
 
 [sub_resource type="AtlasTexture" id="t264"]
 atlas = ExtResource("hoja")
-region = Rect2(324, 370, 49, 37)
+region = Rect2(324, 369, 49, 37)
 margin = Rect2(24, 54, 47, 59)
 
 [sub_resource type="AtlasTexture" id="t265"]
 atlas = ExtResource("hoja")
-region = Rect2(383, 370, 49, 37)
+region = Rect2(383, 369, 49, 37)
 margin = Rect2(24, 54, 47, 59)
 
 [sub_resource type="AtlasTexture" id="t266"]
 atlas = ExtResource("hoja")
-region = Rect2(324, 370, 49, 37)
+region = Rect2(324, 369, 49, 37)
 margin = Rect2(24, 54, 47, 59)
 
 [sub_resource type="AtlasTexture" id="t267"]
 atlas = ExtResource("hoja")
-region = Rect2(383, 370, 49, 37)
+region = Rect2(383, 369, 49, 37)
 margin = Rect2(24, 54, 47, 59)
 
 [sub_resource type="AtlasTexture" id="t268"]
@@ -1349,57 +1349,57 @@ margin = Rect2(37, 22, 73, 29)
 
 [sub_resource type="AtlasTexture" id="t269"]
 atlas = ExtResource("hoja")
-region = Rect2(478, 155, 27, 66)
+region = Rect2(512, 155, 27, 66)
 margin = Rect2(34, 22, 69, 30)
 
 [sub_resource type="AtlasTexture" id="t270"]
 atlas = ExtResource("hoja")
-region = Rect2(1285, 231, 34, 62)
+region = Rect2(1363, 231, 34, 62)
 margin = Rect2(30, 24, 62, 34)
 
 [sub_resource type="AtlasTexture" id="t271"]
 atlas = ExtResource("hoja")
-region = Rect2(244, 305, 42, 53)
+region = Rect2(154, 305, 42, 53)
 margin = Rect2(26, 31, 54, 43)
 
 [sub_resource type="AtlasTexture" id="t272"]
 atlas = ExtResource("hoja")
-region = Rect2(890, 305, 46, 42)
+region = Rect2(851, 305, 46, 42)
 margin = Rect2(25, 42, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t273"]
 atlas = ExtResource("hoja")
-region = Rect2(445, 305, 45, 45)
+region = Rect2(406, 305, 45, 45)
 margin = Rect2(27, 44, 51, 51)
 
 [sub_resource type="AtlasTexture" id="t274"]
 atlas = ExtResource("hoja")
-region = Rect2(1777, 305, 49, 40)
+region = Rect2(1738, 305, 49, 40)
 margin = Rect2(24, 48, 47, 56)
 
 [sub_resource type="AtlasTexture" id="t275"]
 atlas = ExtResource("hoja")
-region = Rect2(790, 370, 50, 36)
+region = Rect2(790, 369, 50, 36)
 margin = Rect2(23, 54, 46, 60)
 
 [sub_resource type="AtlasTexture" id="t276"]
 atlas = ExtResource("hoja")
-region = Rect2(1389, 370, 51, 34)
+region = Rect2(1389, 369, 51, 34)
 margin = Rect2(22, 56, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t277"]
 atlas = ExtResource("hoja")
-region = Rect2(1450, 370, 51, 34)
+region = Rect2(1450, 369, 51, 34)
 margin = Rect2(22, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t278"]
 atlas = ExtResource("hoja")
-region = Rect2(1511, 370, 51, 34)
+region = Rect2(1511, 369, 51, 34)
 margin = Rect2(22, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t279"]
 atlas = ExtResource("hoja")
-region = Rect2(1572, 370, 51, 34)
+region = Rect2(1572, 369, 51, 34)
 margin = Rect2(22, 57, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t280"]
@@ -1409,117 +1409,117 @@ margin = Rect2(37, 22, 74, 29)
 
 [sub_resource type="AtlasTexture" id="t281"]
 atlas = ExtResource("hoja")
-region = Rect2(38, 231, 28, 64)
+region = Rect2(114, 231, 28, 64)
 margin = Rect2(34, 24, 68, 32)
 
 [sub_resource type="AtlasTexture" id="t282"]
 atlas = ExtResource("hoja")
-region = Rect2(1889, 231, 38, 58)
+region = Rect2(1923, 231, 38, 58)
 margin = Rect2(29, 29, 58, 38)
 
 [sub_resource type="AtlasTexture" id="t283"]
 atlas = ExtResource("hoja")
-region = Rect2(1443, 305, 49, 41)
+region = Rect2(1404, 305, 49, 41)
 margin = Rect2(24, 48, 47, 55)
 
 [sub_resource type="AtlasTexture" id="t284"]
 atlas = ExtResource("hoja")
-region = Rect2(850, 370, 50, 36)
+region = Rect2(850, 369, 50, 36)
 margin = Rect2(23, 52, 46, 60)
 
 [sub_resource type="AtlasTexture" id="t285"]
 atlas = ExtResource("hoja")
-region = Rect2(970, 370, 50, 35)
+region = Rect2(970, 369, 50, 35)
 margin = Rect2(23, 54, 46, 61)
 
 [sub_resource type="AtlasTexture" id="t286"]
 atlas = ExtResource("hoja")
-region = Rect2(1633, 370, 51, 34)
+region = Rect2(1633, 369, 51, 34)
 margin = Rect2(22, 56, 45, 62)
 
 [sub_resource type="AtlasTexture" id="t287"]
 atlas = ExtResource("hoja")
-region = Rect2(1816, 370, 51, 32)
+region = Rect2(1816, 369, 51, 32)
 margin = Rect2(22, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t288"]
 atlas = ExtResource("hoja")
-region = Rect2(1877, 370, 51, 32)
+region = Rect2(1877, 369, 51, 32)
 margin = Rect2(22, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t289"]
 atlas = ExtResource("hoja")
-region = Rect2(1877, 370, 51, 32)
+region = Rect2(1877, 369, 51, 32)
 margin = Rect2(22, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t290"]
 atlas = ExtResource("hoja")
-region = Rect2(1877, 370, 51, 32)
+region = Rect2(1877, 369, 51, 32)
 margin = Rect2(22, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t291"]
 atlas = ExtResource("hoja")
-region = Rect2(1877, 370, 51, 32)
+region = Rect2(1877, 369, 51, 32)
 margin = Rect2(22, 58, 45, 64)
 
 [sub_resource type="AtlasTexture" id="t292"]
 atlas = ExtResource("hoja")
-region = Rect2(515, 155, 29, 66)
+region = Rect2(549, 155, 29, 66)
 margin = Rect2(33, 23, 67, 30)
 
 [sub_resource type="AtlasTexture" id="t293"]
 atlas = ExtResource("hoja")
-region = Rect2(1661, 231, 40, 59)
+region = Rect2(1739, 231, 40, 59)
 margin = Rect2(26, 26, 56, 37)
 
 [sub_resource type="AtlasTexture" id="t294"]
 atlas = ExtResource("hoja")
-region = Rect2(555, 305, 45, 43)
+region = Rect2(516, 305, 45, 43)
 margin = Rect2(24, 38, 51, 53)
 
 [sub_resource type="AtlasTexture" id="t295"]
 atlas = ExtResource("hoja")
-region = Rect2(0, 370, 45, 39)
+region = Rect2(0, 369, 45, 39)
 margin = Rect2(26, 40, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t296"]
 atlas = ExtResource("hoja")
-region = Rect2(55, 370, 45, 39)
+region = Rect2(55, 369, 45, 39)
 margin = Rect2(26, 39, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t297"]
 atlas = ExtResource("hoja")
-region = Rect2(1502, 305, 45, 41)
+region = Rect2(1463, 305, 45, 41)
 margin = Rect2(26, 38, 51, 55)
 
 [sub_resource type="AtlasTexture" id="t298"]
 atlas = ExtResource("hoja")
-region = Rect2(110, 370, 45, 39)
+region = Rect2(110, 369, 45, 39)
 margin = Rect2(25, 41, 51, 57)
 
 [sub_resource type="AtlasTexture" id="t299"]
 atlas = ExtResource("hoja")
-region = Rect2(442, 370, 46, 37)
+region = Rect2(442, 369, 46, 37)
 margin = Rect2(24, 45, 50, 59)
 
 [sub_resource type="AtlasTexture" id="t300"]
 atlas = ExtResource("hoja")
-region = Rect2(946, 305, 46, 42)
+region = Rect2(907, 305, 46, 42)
 margin = Rect2(24, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t301"]
 atlas = ExtResource("hoja")
-region = Rect2(1002, 305, 46, 42)
+region = Rect2(963, 305, 46, 42)
 margin = Rect2(24, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t302"]
 atlas = ExtResource("hoja")
-region = Rect2(1058, 305, 46, 42)
+region = Rect2(1019, 305, 46, 42)
 margin = Rect2(24, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t303"]
 atlas = ExtResource("hoja")
-region = Rect2(1114, 305, 46, 42)
+region = Rect2(1075, 305, 46, 42)
 margin = Rect2(24, 45, 50, 54)
 
 [sub_resource type="AtlasTexture" id="t304"]
