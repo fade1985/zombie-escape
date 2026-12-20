@@ -6,8 +6,8 @@
 #      dueño, en vez de «¡¡¡NUNCA NOS DETENDRÉIS!!!»; FRASES, en rojo, encima);
 #   3. los tanques revientan todos a la vez (su dibujo pasa a tanque_roto); de cada uno sale un engendro, aturdido
 #      (espabilando) un momento;
-#   4. entonces el científico se encoge temblando y pide ayuda, Johnny ya se puede mover y los durmientes van primero a por
-#      el científico (grupo "primero", zombi.gd) y, cuando cae, a por Johnny.
+#   4. entonces el científico se encoge temblando y pide ayuda, y los durmientes van primero a por él (grupo "primero", zombi.gd);
+#      Johnny no se puede mover, ni la cámara se va, hasta que le matan (20 dic, el dueño). Después, van a por Johnny.
 # Ya hecho ("hecho" en sus datos, que se quedan en la planta), no se repite: los tanques siguen rotos.
 # Y la cinemática sale una sola vez (Guardado, "cinematicas"; 20 dic, el dueño): en las demás Salas de especímenes se empieza justo
 # después (ya_reventados), con los tanques rotos, los durmientes fuera y el científico pidiendo ayuda.
@@ -34,7 +34,8 @@ const TECLEA := 0.6            # lo que teclea, ya de vuelta en el panel, antes 
 const AYUDA := "¡¡¡AYÚDAME, POR FAVOR!!!"   # [traducir]
 const AYUDA_DURA := 2.8
 const RESPIRO := 0.9           # sin cinemática, lo que tardan los durmientes en echar a andar desde que entra Johnny
-const AYUDA_SE_VE := 1.3       # lo que se queda la cámara con él mientras la pide
+const MUERTO_SE_VE := 0.5      # lo que se queda la cámara con él desde que le matan
+const ESPERA_MAX := 15.0       # si en este tiempo no le han matado (se han quedado trabados), se suelta a Johnny de todas formas
 # Las luces de alarma de la pared de arriba: a cuántas casillas del muro de la izquierda (donde había un armario de datos)
 const ALARMAS := {"abajo": [10.0, 19.5, 26.5, 36.0], "arriba": [11.219, 19.781, 26.219, 34.781]}
 const CADA := 0.0              # entre tanque y tanque (6 dic, el dueño: todos a la vez)
@@ -355,7 +356,15 @@ func escena(johnny: Node2D) -> void:
 	if vivo():
 		cientifico.poner_modo("encogido")
 		cientifico.decir(Idioma.t(AYUDA), AYUDA_DURA)
-		await esperar(AYUDA_SE_VE)
+		# a los durmientes les queda el trabajo: Johnny lo ve sin poder moverse
+		var falta := ESPERA_MAX
+		while vivo() and falta > 0.0:
+			await get_tree().physics_frame
+			if not is_inside_tree():
+				return
+			if not get_tree().paused:
+				falta -= get_physics_process_delta_time()
+		await esperar(MUERTO_SE_VE)
 	soltar(johnny)
 
 

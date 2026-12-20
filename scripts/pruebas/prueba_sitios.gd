@@ -3842,14 +3842,24 @@ func probar_especimenes() -> void:
 		get_tree().get_nodes_in_group("zombis").filter(func(z): return z != c).size(), johnny.escena, c.modo])
 	Captura.foto("captura-especimenes-4-encogido.png")
 	# los durmientes, primero a por el científico
+	var foto_matando := false
 	var vida: int = johnny.vida
 	var t := 0.0
-	while c.estado != "muerto" and t < 12.0:
-		await get_tree().create_timer(0.2).timeout
-		t += 0.2
+	var suelto := false   # (20 dic, el dueño: Johnny no se mueve hasta que le matan)
+	while c.estado != "muerto" and t < 14.0:
+		suelto = suelto or not johnny.escena
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+		if t > 2.0 and not foto_matando:
+			foto_matando = true
+			Captura.foto("captura-especimenes-4b-le-matan.png")
 	print("Especímenes: el científico muerto a los %.1f s, Johnny sin tocar %s (esperado: unos segundos y true)" % [t, johnny.vida == vida])
 	await get_tree().create_timer(0.6).timeout
 	Captura.foto("captura-especimenes-5-muerto.png")
+	print("Especímenes: Johnny suelto antes de que muera %s, y después %s (esperado: false y true)" % [suelto, not johnny.escena])
+	if suelto or johnny.escena or c.estado != "muerto":
+		Captura.fallar("Johnny tenía que estar quieto hasta que mataran al científico, y suelto después")
+		return
 	await get_tree().create_timer(2.0).timeout
 	var a_por: Array = get_tree().get_nodes_in_group("zombis").map(func(z): return z.objetivo() == johnny)
 	print("Especímenes: después, a por Johnny %d de %d (esperado: todos)" % [a_por.count(true), a_por.size()])
