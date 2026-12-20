@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj084yx0cfetp"
-path="res://.godot/imported/llamarada-mascara.png-bbde85f47f03d3498ca4f59ced686f30.ctex"
+uid="uid://c0ngnia3f7yow"
+path="res://.godot/imported/bola-mascara.png-d9808b1e418ef3630bd40719cf478213.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/llamarada-mascara.png"
-dest_files=["res://.godot/imported/llamarada-mascara.png-bbde85f47f03d3498ca4f59ced686f30.ctex"]
+source_file="res://assets/sprites/bola-mascara.png"
+dest_files=["res://.godot/imported/bola-mascara.png-d9808b1e418ef3630bd40719cf478213.ctex"]
 
 [params]
 

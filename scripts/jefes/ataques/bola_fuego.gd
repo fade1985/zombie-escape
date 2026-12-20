@@ -3,6 +3,7 @@
 # con una pared o un mueble (con un chisporroteo) y, si le da a Johnny, le quita lo suyo y le deja ardiendo un
 # momento (el estado "fuego" de estados.gd, con los números de "quema").
 # Se crea con BolaFuego.new() y se le ponen desde, velocidad, dano y quema antes de meterla en la escena.
+# La del durmiente de fuego (zombis/bola_mascara.gd) hereda de esta: cambia el dibujo, la altura ("alto") y cómo revienta
 class_name BolaFuego
 extends Node2D
 
@@ -18,16 +19,18 @@ var quema := {"fuego": {}}   # lo que arde Johnny al darle
 var dueno: Node2D = null     # quien la lanza (para la skin del glotón: johnny.gd, devolver())
 var vida := VIDA
 var t := 0.0
+var alto := ALTO
+var luz: PointLight2D
 
 
 func _ready() -> void:
 	add_to_group("balas_zombi")   # así se borran al enfadarse el jefe, como las demás balas de los malos
 	z_index = 5
 	global_position = desde
-	var luz := LUZ.instantiate()
+	luz = LUZ.instantiate()
 	luz.radio = 80.0
 	luz.fuerza = 0.7
-	luz.position = Vector2(0, -ALTO)
+	luz.position = Vector2(0, -alto)
 	add_child(luz)
 
 
@@ -46,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	global_position = despues
 	# chispas que se quedan atrás
 	if randf() < delta * 40.0:
-		Particulas.soltar(self, global_position + Vector2(randf_range(-4, 4), -ALTO + randf_range(-4, 4)),
+		Particulas.soltar(self, global_position + Vector2(randf_range(-4, 4), -alto + randf_range(-4, 4)),
 			-velocidad * 0.15 + Vector2(randf_range(-20, 20), randf_range(-50, -10)), Llamas.FUEGO[randi() % 4], 2, 0.35)
 	queue_redraw()
 	var johnny := get_tree().get_first_node_in_group("jugador")
@@ -60,12 +63,16 @@ func _physics_process(delta: float) -> void:
 
 # Se deshace en chispas
 func apagarse() -> void:
+	soltar_chispas()
+	queue_free()
+
+
+func soltar_chispas() -> void:
 	Sonido.tocar("chisporroteo")
 	for i in 8:
 		var a := randf() * TAU
-		Particulas.soltar(self, global_position + Vector2(0, -ALTO), Vector2(cos(a) * 90.0, sin(a) * 60.0 - 30.0),
+		Particulas.soltar(self, global_position + Vector2(0, -alto), Vector2(cos(a) * 90.0, sin(a) * 60.0 - 30.0),
 			Llamas.FUEGO[i % 4], randf_range(2, 3), 0.4)
-	queue_free()
 
 
 # Una bola con el corazón amarillo y el borde rojo, y la cola de fuego que deja (tres bultos cada vez más
@@ -78,11 +85,11 @@ func _draw() -> void:
 	var late := 1.0 + 0.12 * sin(t * 25.0)
 	for j in 3:
 		var i: int = 3 - j   # de atrás adelante, para que los de delante tapen a los de detrás
-		var p := (Vector2(0, -ALTO) + d * (i * 9.0) + d.orthogonal() * sin(t * 18.0 + i) * 3.0).snapped(Vector2(2, 2))
+		var p := (Vector2(0, -alto) + d * (i * 9.0) + d.orthogonal() * sin(t * 18.0 + i) * 3.0).snapped(Vector2(2, 2))
 		var r := (RADIO - i * 2.5) * late
 		Formas.disco(self, p, r + 2.0, Llamas.FUEGO[4])
 		Formas.disco(self, p, r, Llamas.FUEGO[3] if i > 1 else Llamas.FUEGO[2])
-	var c := Vector2(0, -ALTO).snapped(Vector2(2, 2))
+	var c := Vector2(0, -alto).snapped(Vector2(2, 2))
 	Formas.disco(self, c, RADIO * late + 2.0, Llamas.FUEGO[4])
 	Formas.disco(self, c, RADIO * late, Llamas.FUEGO[2])
 	Formas.disco(self, c, RADIO * 0.65 * late, Llamas.FUEGO[1])

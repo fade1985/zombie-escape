@@ -165,9 +165,9 @@ en una línea.
   salas de la torre (`planta.gd`, `horda`: `OFICINISTAS`; los escoltas, desde la planta 12 hacia abajo; los `ESCOLTAS_SEGURIDAD` fijos de
   una sala `"seguridad"`, dormidos desde el 9 dic hasta que se rehaga Seguridad corporativa). Pruebas: `--captura --edificio
   torre --oficinista` y `--escolta` (en la Sala de especímenes ya hecha, `ir_a_peleas`).
-  `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; de momento, solo en F9): a tiro, coge aire
-  (`AVISO`) y echa por la máscara una llamarada que no gira (`llamarada_mascara.gd`, girada a píxeles por su shader) y que
-  paran paredes y muebles; `lumbre.gdshader` hace brillar a oscuras las llamas de su dibujo. Prueba: `--captura --durmiente-fuego`.
+  `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; sale en la fuga): a tiro, coge aire (`AVISO`) y
+  escupe por la máscara una bola de fuego que va recta (20 dic, el dueño; antes, una llamarada): `bola_mascara.gd`, que hereda de la del
+  bombero (`bola_fuego.gd`) con su dibujo de PixelLab girado a píxeles por su shader, y revienta al dar en Johnny, en paredes o en muebles; `lumbre.gdshader` hace brillar a oscuras las llamas de su dibujo. Prueba: `--captura --durmiente-fuego`.
   `zombi_unas.gd`, el de las uñas (23 nov; su dibujo, en `docs/ZOMBIS_112.md`): copiado del oficinista, guarda las
   distancias y cada 2,5-3 s, si ve a Johnny y hay paso libre, se planta y dispara 3 uñas en abanico (12° entre una y
   otra; `bala_zombi.gd`, forma `"una"`, a la altura de su mano, `alto`). Sin zarpazo: acorralado, dispara a quemarropa.

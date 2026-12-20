@@ -40,7 +40,8 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con
   `durmiente_fuego.py animaciones` y la hoja, `assets/sprites/zombi-fuego`, la monta `hoja_112.py durmiente-fuego-gpt`.
-  Su llamarada (`llamarada/`, también de PixelLab), con `durmiente_fuego.py llamarada`: `assets/sprites/llamarada-mascara.png`.
+  Su bola de fuego y el estallido (`bola/`, también de PixelLab), con `durmiente_fuego.py bola`: `assets/sprites/bola-mascara.png`.
+  (En `llamarada/`, la llamarada que echaba hasta el 20 dic; ya no se usa.)
 - **Los bidones amontonados del laboratorio** (16 dic, el dueño): `bidones_amontonados.py` hace `mueble-labrbidones.png` (la sala de
   residuos del laboratorio de la torre) con el bidón azul de GPT ya reducido (`muebles_gpt.py labrbidon`): ocho, en tres filas al
   tresbolillo como en la foto del dueño (`referencias/residuos-bidones.jpg`), las de atrás más oscuras. Si se rehace el bidón, se vuelve a pasar.

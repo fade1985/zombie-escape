@@ -5867,8 +5867,9 @@ func probar_engendro() -> void:
 
 
 # Con "-- --captura --durmiente-fuego": el durmiente de fuego del laboratorio (19 dic; zombi_fuego.tscn), en la sala de pruebas:
-# su tamaño (captura-fuego-tamano.png), soplando a Johnny desde los 8 lados (captura-fuego-<lado>-N.png) y lo que le quita,
-# que apartándose a tiempo no le da, que la pared corta la llama (captura-fuego-pared.png), que el fuego no le hace nada, y cayendo
+# su tamaño (captura-fuego-tamano.png), lanzándole bolas de fuego a Johnny desde los 8 lados (captura-fuego-<lado>-N.png) y lo que
+# le quitan, también pegado a él; que apartándose a tiempo no le dan, que la pared las para (captura-fuego-pared-N.png), que el fuego
+# no le hace nada, y cayendo
 func probar_durmiente_fuego() -> void:
 	await pulsar_y_esperar(KEY_F9)
 	var sala: SalaArmas = null
@@ -5899,69 +5900,74 @@ func probar_durmiente_fuego() -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	var fallos: Array = []
-	# ── soplando a Johnny, quieto, desde los 8 lados ("aparta": se quita de en medio cuando el otro ya no gira) ──
-	for aparta in [false, true]:
+	# ── lanzándole bolas a Johnny desde los 8 lados: quieto; pegado a él; y apartándose cuando el otro ya no gira ──
+	for modo in ["quieto", "pegado", "aparta"]:
 		for i in 8:
 			var lado := Vector2.from_angle(i * PI / 4.0)
 			johnny.global_position = centro
 			johnny.vida = 100
 			johnny.invulnerable = 0.0
 			johnny.estados.clear()
-			var z: Node2D = meter_zombi("fuego", johnny.position - lado * 130.0)
+			var z: Node2D = meter_zombi("fuego", johnny.position - lado * (40.0 if modo == "pegado" else 190.0))
 			z.dormido = false
 			z.espera = 0.0
 			var antes: int = johnny.vida
-			var sopla := 0
+			var bola: BolaMascara = null
+			var pasos := 0
 			for paso in 200:
 				await get_tree().physics_frame
-				if z.estado == "coger" and z.t_ataque > z.APUNTA and aparta:
+				if modo == "aparta" and (bola or (z.estado == "coger" and z.t_ataque > z.APUNTA)) and pasos < 20:
 					johnny.global_position += lado.orthogonal() * 190.0 / 60.0   # (a paso de Johnny)
-				if z.estado == "soplar":
-					sopla += 1
-					if aparta:
-						johnny.global_position += lado.orthogonal() * 190.0 / 60.0 * (1.0 if sopla < 20 else 0.0)
-					if not aparta and sopla in [4, 40]:
-						await RenderingServer.frame_post_draw
-						Captura.foto("captura-fuego-%s-%d.png" % [z.direccion, sopla])
-				elif sopla > 0:
-					if not aparta and i == 0:
-						for k in 4:
-							await get_tree().create_timer(0.06).timeout
-							await RenderingServer.frame_post_draw
-							Captura.foto("captura-fuego-apaga-%d.png" % k)
-					break
-			print("Fuego · %s hacia %s: sopla %d pasos, quita %d · arde %s" % ["apartándose" if aparta else "quieto", z.direccion,
-				sopla, antes - johnny.vida, johnny.estados.has("fuego")])
-			if sopla == 0 or (johnny.vida < antes) == aparta:
-				fallos.append("%s %s" % [z.direccion, "aparta" if aparta else "quieto"])
+				if not is_instance_valid(bola):
+					if pasos > 0:   # (ya ha reventado)
+						break
+					for n in get_tree().get_nodes_in_group("balas_zombi"):
+						if n is BolaMascara:
+							bola = n
+					continue
+				pasos += 1
+				if modo == "quieto" and (pasos in [2, 8, 20] or (bola.reventando and bola.t < 0.1)):
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-fuego-%s-%s.png" % [z.direccion, "estallido" if bola.reventando else str(pasos)])
+			print("Fuego · %s hacia %s: la bola dura %d pasos, quita %d · arde %s" % [modo, z.direccion, pasos, antes - johnny.vida,
+				johnny.estados.has("fuego")])
+			if pasos == 0 or (johnny.vida < antes) == (modo == "aparta") or johnny.estados.has("fuego") == (modo == "aparta"):
+				fallos.append("%s %s" % [z.direccion, modo])
 			z.queue_free()
-	# ── la pared corta la llama: pegado a la de arriba, soplando hacia ella ──
+			for n in get_tree().get_nodes_in_group("balas_zombi"):
+				n.queue_free()
+			await get_tree().physics_frame
+	# ── la pared para la bola: cerca de la de la derecha, hacia ella; y con la máscara metida en la pared, también ──
 	johnny.invencible = true
 	johnny.global_position = centro
-	var z2: Node2D = meter_zombi("fuego", centro)
-	z2.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().physics_frame
 	var rayo := PhysicsRayQueryParameters2D.create(centro + Vector2(60, 0), centro + Vector2(2000, 0), 1)
 	var pared: Vector2 = get_world_2d().direct_space_state.intersect_ray(rayo).get("position", centro)
-	z2.global_position = pared - Vector2(90, 0)
-	z2.process_mode = Node.PROCESS_MODE_INHERIT
 	johnny.global_position = pared - Vector2(230, 0)
-	z2.dormido = false
-	z2.espera = 9.0
-	z2.direccion = "e"
-	z2.llamarada.position = Vector2(34, -39)
-	z2.llamarada.z_index = 1
-	z2.estado = "soplar"
-	z2.sprite.play("ataque_e")
-	z2.sprite.pause()
-	z2.llamarada.encender(0.0)
-	await get_tree().create_timer(0.6).timeout
-	print("Fuego · contra la pared: el corte, a %s (esperado: 28 en el medio: la pared a 90, menos los 34 que se adelanta la máscara)" % [z2.llamarada.cortes])
-	if absf(z2.llamarada.cortes[3] - 28.0) > 2.0:
-		fallos.append("pared")
-	await RenderingServer.frame_post_draw
-	Captura.foto("captura-fuego-pared.png")
-	z2.queue_free()
+	for lejos in [90.0, 24.0]:
+		var z2: Node2D = meter_zombi("fuego", pared - Vector2(lejos, 0))
+		z2.process_mode = Node.PROCESS_MODE_DISABLED
+		z2.direccion = "e"
+		z2.angulo = 0.0
+		z2.sprite.play("ataque_e")
+		z2.sprite.pause()
+		z2.sprite.frame = z2.SOPLA
+		await get_tree().physics_frame
+		z2.escupir(null)
+		var de_pared: BolaMascara = get_tree().get_nodes_in_group("balas_zombi").filter(func(n): return n is BolaMascara)[0]
+		for paso in 60:
+			await get_tree().physics_frame
+			if de_pared.reventando:
+				break
+		print("Fuego · contra la pared, a %.0f: revienta %s, a %.0f de ella (esperado: true, entre 0 y 30)" % [lejos,
+			de_pared.reventando, pared.x - de_pared.global_position.x])
+		if not de_pared.reventando or pared.x - de_pared.global_position.x < 0.0 or pared.x - de_pared.global_position.x > 30.0:
+			fallos.append("pared a %.0f" % lejos)
+		await get_tree().create_timer(0.08).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-fuego-pared-%.0f.png" % lejos)
+		z2.queue_free()
+		await get_tree().create_timer(0.5).timeout
 	# ── el fuego no le hace nada, y cae ──
 	johnny.global_position = centro
 	var z3: Node2D = meter_zombi("fuego", centro + Vector2(110, -20))
