@@ -12,6 +12,12 @@ Lo hace `tools/reducir.py`, que también usa `tools/zombi.py` para los de hoja e
 `"casilla": [80, 88]`). Si el dibujo tiene muchas rayas negras finas y reducido sale casi negro, `"realce": true` lo deja
 más nítido y algo más claro.
 
+**Igualar el volumen, no solo la altura (20 dic, el científico):** «lo veo más pequeño que el resto, siempre me pasa lo mismo».
+Medía lo mismo de alto que Johnny, pero GPT y PixelLab lo dibujan con proporciones de persona de verdad (cabeza pequeña y
+hombros estrechos) y Johnny es cabezón y ancho. Antes de enseñarlo, comparar de frente con Johnny: alto 46, cabeza 12, hombros
+21 y unos 800 píxeles pintados. Si se queda corto, en `reducir`: `"k"` un poco mayor (2 a 4 píxeles más de alto) y
+`"ensanche": 1.1` (un 10 % más ancho). El científico pasó de 47 × 21 (675 píxeles) a 50 × 24 (830).
+
 **El explosivo (20 nov)** se hizo igual: el dibujo de frente lo hizo GPT (fondo magenta, porque va de negro), y
 `tools/explosivo_112.py` lo deja en la referencia de 112 para PixelLab («Explosivo gabardina 112», id
 `bdee687d-8c1c-4375-8a37-4e256db3fea0`; los textos, en `assets/sources/explosivo-112-gpt/textos-pixellab.txt`). Solo

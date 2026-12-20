@@ -6,6 +6,9 @@ Lo usan tools/hoja_112.py y tools/zombi.py cuando la ficha del zombi trae "reduc
   - "casilla": lo que mide la casilla nueva. Lo que se reduce sale de su ancho: ancho nuevo / ancho de la casilla grande.
   - "pies": dónde quedan los pies en la casilla nueva (la grande los tiene en su sitio de siempre).
   - "borde": el color del borde de 1 píxel por fuera de la figura (#050202, el del contorno de Johnny).
+  - "ensanche" (si se pone): cuánto más ancho que alto queda (1.1 = un 10 % más). Para los dibujos de proporciones de persona
+    de verdad, que al lado de Johnny (cabezón y ancho de hombros) parecían más pequeños siendo igual de altos (el
+    científico, 20 dic).
   - "realce" (si se pone true): más nítido y un poco más claro. Para dibujos con muchas rayas negras finas (el de
     tentáculos), que al mezclar colores ensucian la piel y lo dejan casi negro.
 Se reduce mezclando colores, como los muebles (LANCZOS premultiplicado: el fondo transparente no tiñe los bordes), y el
@@ -29,14 +32,15 @@ def reducida(f, pies_grande, ficha):
     k = ficha.get('k', ancho / f.width)
     px_, py_ = ficha['pies']
     # el trozo del dibujo grande que cae en la casilla nueva, con los pies en su sitio (puede empezar en medio píxel)
-    x0, y0 = pies_grande[0] - px_ / k, pies_grande[1] - py_ / k
+    kx = k * ficha.get('ensanche', 1)
+    x0, y0 = pies_grande[0] - px_ / kx, pies_grande[1] - py_ / k
     # (por si el trozo se sale un poco del dibujo grande) 8, y más solo si hace falta: al de las uñas (de 220 a 94 con
     # los pies abajo) se le salía por arriba. No se pone más a todos porque cambia un poco cómo mezcla los bordes y
     # las hojas ya hechas (el explosivo) saldrían distintas.
     aire = max(8, int(-min(x0, y0)) + 2)
     grande = Image.new('RGBA', (f.width + 2 * aire, f.height + 2 * aire), (0, 0, 0, 0))
     grande.paste(f, (aire, aire))
-    caja = (x0 + aire, y0 + aire, x0 + aire + ancho / k, y0 + aire + alto / k)
+    caja = (x0 + aire, y0 + aire, x0 + aire + ancho / kx, y0 + aire + alto / k)
     out = grande.convert('RGBa').resize((ancho, alto), Image.LANCZOS, box=caja).convert('RGBA')
     alfa = out.split()[3].point(lambda v: 255 if v > 110 else 0)
     if ficha.get('realce'):
