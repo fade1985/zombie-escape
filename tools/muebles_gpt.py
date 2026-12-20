@@ -528,6 +528,8 @@ MUEBLES = {
     # y el puesto de vigilancia (20 dic, el dueño; de su foto), con la cámara de los túneles y el micrófono. Sus luces, en
     # tools/luces_laboratorio.py
     "animpuesto": ("assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp", "assets/sprites/mueble-animpuesto.png", 56, 66, True, (), ((330, 265),)),   # (el hueco de detrás del micrófono)
+    # y el carro de comida (20 dic, el dueño; de su foto), con los boniatos y las zanahorias
+    "animcarro": ("assets/sources/animalario-gpt/carro-comida-gpt.webp", "assets/sprites/mueble-animcarro.png", 46, 50, True, ()),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }
@@ -538,7 +540,7 @@ MUEBLES = {
 RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42, 1572, 919),
            "assets/sources/animalario-gpt/muro-colonias-gpt.webp": (18, 14, 782, 524), "assets/sources/animalario-gpt/muro-colonias-roto-gpt.webp": (17, 16, 783, 524),
            "assets/sources/animalario-gpt/terrario-reina-gpt.webp": (14, 15, 786, 524), "assets/sources/animalario-gpt/terrario-reina-roto-gpt.webp": (14, 10, 786, 524),
-           "assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp": (77, 27, 723, 790)}
+           "assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp": (77, 27, 723, 790), "assets/sources/animalario-gpt/carro-comida-gpt.webp": (71, 35, 761, 778)}
 
 
 def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):

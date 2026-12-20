@@ -132,6 +132,8 @@ const MUEBLES := {
 	"animterrario": {"len": 240, "dep": 48, "paredes": "", "archivo": "terrario-reina-gpt", "luz": Color("#ff8a4a")},
 	# y el puesto de vigilancia: la cámara de los túneles, la gráfica (que corre) y el micrófono con el que las escuchaban
 	"animpuesto": {"len": 112, "dep": 32, "paredes": "", "archivo": "puesto-vigilancia-gpt", "luz": Color("#4fd07a")},
+	# y el carro de comida, con los boniatos y las zanahorias
+	"animcarro": {"len": 92, "dep": 28, "paredes": "", "archivo": "carro-comida-gpt"},
 	"animterrario_rota": {"len": 240, "dep": 48, "paredes": "", "archivo": "terrario-reina-roto-gpt", "luz": Color("#a33a5a")},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
@@ -1298,14 +1300,15 @@ const SALAS := {
 	# (20 dic, el dueño) el animalario, en cinco estancias (Tienda.PLANOS "animalario"). La sala de colonias (30 × 15): a cada lado, dos
 	# estanterías de jaulas, una entera y otra reventada, en diagonal; y en la pared de arriba, el muro de colonias, a tramos, tres,
 	# alternando reventados y enteros, y a la derecha, junto a la puerta a ensayos, el puesto de vigilancia (con la puerta arriba, que
-	# está en esa pared, entre medias). En el centro, el terrario de la reina. Las demás estancias, vacías de momento
+	# está en esa pared, entre medias). En el centro, el terrario de la reina. Y dos carros de comida, uno
+	# pegado al terrario y otro a una estantería, para no dejar rincones estrechos. Las demás estancias, vacías de momento
 	"tienda-animalario": {"colocados": {
 		"abajo": [["animcolonia", 4.45], ["animcolonia_rota", 12.15], ["animcolonia", 19.85], ["animpuesto", 26.5],
-			["animterrario", 15.0, "libre", 8.8],
+			["animterrario", 15.0, "libre", 8.8], ["animcarro", 9.7, "libre", 9.2], ["animcarro", 22.3, "libre", 6.0],
 			["animjaulas", 4.0, "libre", 6.0], ["animjaulas_rota", 4.0, "libre", 10.8],
 			["animjaulas_rota", 26.0, "libre", 6.0], ["animjaulas", 26.0, "libre", 10.8]],
 		"arriba": [["animcolonia_rota", 3.85], ["animcolonia", 10.95], ["animcolonia_rota", 18.05], ["animpuesto", 27.2],
-			["animterrario", 15.0, "libre", 9.8],
+			["animterrario", 15.0, "libre", 9.8], ["animcarro", 9.7, "libre", 10.2], ["animcarro", 22.3, "libre", 12.2],
 			["animjaulas", 4.0, "libre", 6.5], ["animjaulas_rota", 4.0, "libre", 12.2],
 			["animjaulas_rota", 26.0, "libre", 6.5], ["animjaulas", 26.0, "libre", 12.2]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
