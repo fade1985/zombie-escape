@@ -1607,7 +1607,7 @@ func poner_neon_por_estancias() -> void:
 		for salida in sitio.salidas:
 			if salida.dir == "arriba":
 				neon.huecos.append([salida.en - 38.0, salida.en + 38.0])
-		if neon.rojo:   # (la de las colonias: sus luces de alarma, apagadas hasta el fallo de seguridad, terrario_reina.gd)
+		if sitio.tienda == "animalario":   # (sus luces de alarma, apagadas hasta el fallo de seguridad, terrario_reina.gd)
 			alarmas_animalario(neon, s)
 			capas_de_alarmas(neon)
 		cosas.add_child(neon)
@@ -1627,9 +1627,9 @@ func alarmas_laboratorio(s: Dictionary) -> Array:
 	return PELIGROS.personal.ALARMAS[sitio.apt.entrada.lado].get(s.uso, []).map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
 
 
-# Y las de la sala de colonias del animalario, en los huecos entre sus muebles: apagadas hasta el fallo de seguridad (terrario_reina.gd)
+# Y las de cada estancia del animalario, en los huecos entre sus muebles: apagadas hasta el fallo de seguridad (terrario_reina.gd)
 func alarmas_animalario(neon: Node2D, s: Dictionary) -> void:
-	neon.alarmas = PELIGROS.terrario.ALARMAS[sitio.apt.entrada.lado].map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
+	neon.alarmas = PELIGROS.terrario.ALARMAS[sitio.apt.entrada.lado].get(s.uso, []).map(func(x): return roundf((s.c0 + x) * CASILLA / 2.0) * 2.0)
 	neon.alarma = false
 
 
@@ -1645,7 +1645,7 @@ func poner_neon_tabiques() -> void:
 		if sitio.get("tienda", "") == "laboratorio":
 			neon.alarmas = alarmas_laboratorio(s)
 		neon.rojo = s.uso in LUZ_ROJA.get(sitio.tienda, [])
-		if neon.rojo:
+		if sitio.get("tienda", "") == "animalario":
 			alarmas_animalario(neon, s)
 		neon.position = Vector2(0, s.f0 * CASILLA + 1)
 		neon.desde = s.c0 * CASILLA

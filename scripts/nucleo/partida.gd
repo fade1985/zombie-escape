@@ -1183,10 +1183,9 @@ func _physics_process(delta: float) -> void:
 	if sitio.tipo == "pasillo" or sitio.limpio:
 		return
 	if sitio.get("fuga", false):
-		# (el laboratorio de la torre, hasta su cinemática: aún no hay zombis, pero ya no se sale; 20 dic, el dueño)
+		# (el laboratorio y el animalario de la torre, hasta su cinemática: aún no hay zombis, pero ya no se sale; 20 dic, el dueño)
 		if not cerrada:
 			cerrar_salida()
-		rescatar_atascados(delta)   # (las ratas topo del animalario, antes de que salga su reina)
 		return
 	rescatar_atascados(delta)
 	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio)
@@ -2411,7 +2410,7 @@ func sangre(tipo: String, zombi: Node2D) -> void:
 const ATASCADO := 0.5
 func rescatar_atascados(delta: float) -> void:
 	for z in get_tree().get_nodes_in_group("zombis"):
-		if z.has_meta("ventana") or z.get("estado") == "muerto":
+		if z.has_meta("ventana") or z.get("estado") == "muerto" or z.get("bajo_tierra"):   # (la rata topo pasa por debajo de los tabiques)
 			continue
 		if mapa.zona_en(z.position) >= 0:
 			if z.has_meta("atascado"):
@@ -2741,8 +2740,8 @@ func ir_al_jefe(tipo: String) -> void:
 
 
 # El panel de pruebas (F9, «Ir a»): el animalario de la torre, con sus ratas topo y su reina, sin buscarlo por las plantas. La escena
-# del terrario sale siempre entera y no se apunta como vista
-func ir_al_animalario() -> void:
+# del terrario sale siempre y no se apunta como vista (con "de_prueba" a false, como en la partida)
+func ir_al_animalario(de_prueba := true) -> void:
 	if en_pruebas():
 		for sala in get_tree().get_nodes_in_group("sala_pruebas"):
 			sala.quedarse_con_lo_de_aqui()
@@ -2758,7 +2757,7 @@ func ir_al_animalario() -> void:
 	for i in planta.sitios.size():
 		if planta.sitios[i].get("tienda", "") == "animalario":
 			for p in planta.sitios[i].get("peligros", []):
-				p.prueba = true
+				p.prueba = de_prueba
 			await montar(i, 0)
 			return
 

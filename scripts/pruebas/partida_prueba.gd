@@ -578,11 +578,13 @@
 #   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
 #                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
+#   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
+#                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
 #   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (20 dic: con el animalario, tres; en la 14, dos a sorteo), su
 #                       puerta con el cartel de la huella, entrar por ella como en la partida, y las fichas de las ratas topo [prueba_varias.gd]
 #   --terrario          (con --edificio torre; con --arriba, la puerta arriba) la reina de las ratas topo sale de su terrario (20 dic):
-#                       las obreras de la sala, la alarma, el mutágeno llenándolo, el reventón, ella fuera, y que la sala no se da
-#                       por limpia hasta que cae; y otra vez deprisa, con la cinemática ya vista (con --gif, fotos seguidas) [prueba_varias.gd]
+#                       antes, sin ratas y con las puertas cerradas; la escena; las de las demás estancias, dormidas hasta un tiro; por
+#                       cada una que cae viene otra hasta que cae la reina; y la segunda vez, sin escena (con --gif, fotos seguidas) [prueba_varias.gd]
 #   --reina             (con --edificio torre) la reina de las ratas topo, mutada (20 dic): su tamaño, un ataque entero, que los
 #                       golpes rebotan menos cuando olisquea, cómo se le rompen las placas a media vida (ni un golpe enorme la
 #                       mata antes), el ataque herida y cómo muere (con --gif, fotos seguidas) [prueba_varias.gd]
@@ -1585,6 +1587,9 @@ func empezar_prueba() -> void:
 	elif "--reina" in args:
 		set_process(false)   # sin la prueba larga
 		probar_reina()
+	elif "--tabiques" in args:
+		set_process(false)   # sin la prueba larga
+		probar_tabiques()
 	elif "--rata" in args:
 		set_process(false)   # sin la prueba larga
 		probar_rata()

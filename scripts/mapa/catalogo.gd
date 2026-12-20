@@ -126,15 +126,23 @@ const MUEBLES := {
 	"animjaulas": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-gpt"},
 	"animjaulas_rota": {"len": 132, "dep": 36, "paredes": "", "archivo": "estanteria-jaulas-rota-gpt"},
 	# y el muro de colonias, las cajas de las ratas topo unidas por tubos, para la pared de arriba: entero y reventado
-	"animcolonia": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-gpt"},
-	"animcolonia_rota": {"len": 208, "dep": 32, "paredes": "", "archivo": "muro-colonias-roto-gpt"},
+	# (20 dic, el dueño: en la pared, ningún mueble asoma por encima del tabique: de alto, como mucho, 96 más su fondo; por eso 44 y 36)
+	"animcolonia": {"len": 208, "dep": 44, "paredes": "", "archivo": "muro-colonias-gpt"},
+	"animcolonia_rota": {"len": 208, "dep": 44, "paredes": "", "archivo": "muro-colonias-roto-gpt"},
 	# y el terrario de la reina, en el centro: entero, con ella dormida y su luz dentro, y reventado (cuando sale: peligros/terrario_reina.gd)
 	"animterrario": {"len": 240, "dep": 48, "paredes": "", "archivo": "terrario-reina-gpt", "luz": Color("#ff8a4a")},
 	# y el puesto de vigilancia: la cámara de los túneles, la gráfica (que corre) y el micrófono con el que las escuchaban
-	"animpuesto": {"len": 112, "dep": 32, "paredes": "", "archivo": "puesto-vigilancia-gpt", "luz": Color("#4fd07a")},
+	"animpuesto": {"len": 112, "dep": 36, "paredes": "", "archivo": "puesto-vigilancia-gpt", "luz": Color("#4fd07a")},
 	# y el carro de comida, con los boniatos y las zanahorias
 	"animcarro": {"len": 92, "dep": 28, "paredes": "", "archivo": "carro-comida-gpt"},
 	"animterrario_rota": {"len": 240, "dep": 48, "paredes": "", "archivo": "terrario-reina-roto-gpt", "luz": Color("#a33a5a")},
+	# (20 dic, el dueño) y los de las otras estancias del animalario, de sus fotos: la mesa de necropsias con su pila, las jaulas de aislamiento
+	# con su filtro de aire, la mesa de operaciones con la lámpara encendida y la báscula
+	"animnecropsia": {"len": 160, "dep": 44, "paredes": "", "archivo": "mesa-necropsias-gpt"},
+	"animfiltro": {"len": 208, "dep": 28, "paredes": "", "archivo": "jaulas-filtro-gpt"},
+	"animoperaciones": {"len": 144, "dep": 36, "paredes": "", "archivo": "mesa-operaciones-gpt", "luz": Color("#ffe6c0")},
+	"animbascula": {"len": 112, "dep": 32, "paredes": "", "archivo": "bascula-gpt"},
+	"animfregadero": {"len": 116, "dep": 30, "paredes": "", "archivo": "fregadero-gpt"},   # (el "lablfregadero", a tamaño de persona)
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1301,7 +1309,7 @@ const SALAS := {
 	# estanterías de jaulas, una entera y otra reventada, en diagonal; y en la pared de arriba, el muro de colonias, a tramos, tres,
 	# alternando reventados y enteros, y a la derecha, junto a la puerta a ensayos, el puesto de vigilancia (con la puerta arriba, que
 	# está en esa pared, entre medias). En el centro, el terrario de la reina. Y dos carros de comida, uno
-	# pegado al terrario y otro a una estantería, para no dejar rincones estrechos. Las demás estancias, vacías de momento
+	# pegado al terrario y otro a una estantería, para no dejar rincones estrechos
 	"tienda-animalario": {"colocados": {
 		"abajo": [["animcolonia", 4.45], ["animcolonia_rota", 12.15], ["animcolonia", 19.85], ["animpuesto", 26.5],
 			["animterrario", 15.0, "libre", 8.8], ["animcarro", 9.7, "libre", 9.2], ["animcarro", 22.3, "libre", 6.0],
@@ -1311,6 +1319,33 @@ const SALAS := {
 			["animterrario", 15.0, "libre", 9.8], ["animcarro", 9.7, "libre", 10.2], ["animcarro", 22.3, "libre", 12.2],
 			["animjaulas", 4.0, "libre", 6.5], ["animjaulas_rota", 4.0, "libre", 12.2],
 			["animjaulas_rota", 26.0, "libre", 6.5], ["animjaulas", 26.0, "libre", 12.2]]}},
+	# el vestuario del animalario (16 × 10; se entra por él): en la pared de arriba, dos armarios de batas a la izquierda de la puerta y dos
+	# lavamanos a la derecha; y dos bancos de cambio, en las dos esquinas de abajo. (20 dic, el dueño) En todas las estancias, una luz de
+	# alarma en un hueco de la pared de arriba (peligros/terrario_reina.gd, ALARMAS)
+	"vestuario-animalario": {"colocados": {
+		"abajo": [["labvarmario", 1.8], ["labvarmario", 4.4], ["labvlavamanos", 11.5], ["labvlavamanos", 14.3],
+			["labvbanco", 2.02, "libre", 9.5], ["labvbanco", 13.98, "libre", 9.5]],
+		"arriba": [["labvarmario", 1.8], ["labvarmario", 4.4], ["labvlavamanos", 11.8], ["labvlavamanos", 14.5],
+			["labvbanco", 2.02, "libre", 6.45], ["labvbanco", 13.98, "libre", 6.45]]}},
+	# la sala de necropsias (14 × 10): en la pared de arriba, el fregadero, con la alarma encima, la mesa de los cortantes, el congelador de las
+	# muestras y, en la de la derecha, el cubo rojo; suelta, la mesa de necropsias, a la derecha, dejando libre el paso entre sus dos puertas. El
+	# fregadero, apartado de la esquina: ahí va la hoja abierta de la puerta al vestuario
+	"necropsia-animalario": {"colocados": {
+		"abajo": [["animfregadero", 3.4], ["labrmesa", 9.9], ["labfcongelador", 12.2], ["labrcubo", 13.53, "libre", 2.4], ["animnecropsia", 9.8, "libre", 6.2]],
+		"arriba": [["animfregadero", 3.4], ["labrmesa", 9.9], ["labfcongelador", 12.2], ["labrcubo", 13.53, "libre", 2.0], ["animnecropsia", 9.8, "libre", 4.3]]}},
+	# la cuarentena (14 × 10): en la pared de arriba, las jaulas de aislamiento con su filtro, la cabina de guantes y, junto a la
+	# puerta, la alarma; y dos bidones azules en la esquina de abajo a la izquierda
+	"cuarentena-animalario": {"colocados": {
+		"abajo": [["animfiltro", 3.6], ["labguantes", 9.0], ["labrbidon", 0.55, "libre", 9.5], ["labrbidon", 1.65, "libre", 9.5]],
+		"arriba": [["animfiltro", 3.6], ["labguantes", 9.0], ["labrbidon", 0.55, "libre", 6.5], ["labrbidon", 1.65, "libre", 6.5]]}},
+	# la sala de ensayos (15 × 15): en la pared de arriba, algo separadas para que no asomen por encima, dos estanterías de jaulas, una entera y otra reventada; la mesa de operaciones, entre
+	# las dos (con la puerta arriba, que está en esa pared, a la derecha); y por la sala, la báscula, pegada a la izquierda, y la mesa del
+	# microscopio, a la derecha
+	"ensayos-animalario": {"colocados": {
+		"abajo": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 7.5, "libre", 4.4],
+			["animbascula", 1.77, "libre", 10.5], ["labmicroscopio", 12.7, "libre", 10.0]],
+		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
+			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

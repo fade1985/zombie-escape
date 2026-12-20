@@ -35,6 +35,9 @@ LUCES = {
     # y su puesto de vigilancia: las dos pantallas, la barra roja, el piloto del micrófono, los tres botones y el del ordenador
     "animpuesto": [(2, 2, 27, 17, FIJA), (30, 2, 51, 17, FIJA), (52, 3, 54, 17, FIJA), (27, 23, 29, 25, LENTO), (21, 39, 24, 42, FIJA),
                    (27, 39, 29, 42, FIJA), (32, 39, 35, 42, A_RATOS), (19, 52, 20, 53, DOBLE)],
+    # y las de las otras estancias del animalario: la pantalla del filtro de aire de las jaulas y la de la báscula, con sus tres botones
+    "animfiltro": [(49, 18, 55, 22, FIJA, "#ff6a70")],
+    "animbascula": [(2, 2, 9, 5, FIJA, "#35c858"), (3, 6, 4, 7, A_RATOS, "#ff4a40"), (5, 6, 6, 7, LENTO, "#ffc040"), (7, 6, 8, 7, FIJA, "#40f050")],
 }
 # la gráfica que corre hacia la izquierda: su zona, que da una vuelta entera en los ocho cuadros (sus dos puntas casan)
 ONDAS = {"animpuesto": (30, 2, 51, 17)}
@@ -44,6 +47,8 @@ LUNAS = {"animterrario": (55, 69, 64, 78), "animterrario_rota": (55, 69, 64, 78)
 DENTRO = {"animterrario": (4, 10, 116, 65, 120)}
 # las dos pantallas de la mesa del microscopio se buscan por su color (no son un rectángulo justo): todo lo azul vivo de esta zona
 PANTALLAS_AZULES = {"labmicroscopio": (18, 0, 62, 16)}
+# las bombillas de la lámpara de la mesa de operaciones, también por su color: lo cálido y claro de esta zona
+BOMBILLAS = {"animoperaciones": (24, 13, 52, 25)}
 
 
 def avivar(c, k=1.18):
@@ -56,7 +61,7 @@ def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
 
 
-for tipo in sys.argv[1:] or sorted(set(LUCES) | set(PANTALLAS_AZULES)):
+for tipo in sys.argv[1:] or sorted(set(LUCES) | set(PANTALLAS_AZULES) | set(BOMBILLAS)):
     ruta = f"assets/sprites/mueble-{tipo}.png"
     original = Image.open(ruta).convert("RGBA")
     w, h = original.size
@@ -85,6 +90,13 @@ for tipo in sys.argv[1:] or sorted(set(LUCES) | set(PANTALLAS_AZULES)):
                 for x in range(x0, x1):
                     c = im.getpixel((x, y))
                     if c[3] and c[2] >= 170 and c[2] > c[0] * 1.5:
+                        nucleo.putpixel((x, y), avivar(c))
+        if tipo in BOMBILLAS:
+            x0, y0, x1, y1 = BOMBILLAS[tipo]
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    c = im.getpixel((x, y))
+                    if c[3] and c[0] > 165 and c[0] - c[2] > 9:
                         nucleo.putpixel((x, y), avivar(c))
         if tipo in LUNAS:
             x0, y0, x1, y1 = LUNAS[tipo]

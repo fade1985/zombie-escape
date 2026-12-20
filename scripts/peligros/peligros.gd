@@ -200,7 +200,7 @@ static func de_tienda(sitio: Dictionary) -> Array:
 			# (19 dic, el dueño) los trabajadores del laboratorio (personal_laboratorio.gd), que mutarán con la fuga del mutágeno
 			torre = {"tipo": "personal", "sala": sitio.apt.salas[0].id, "hecho": false}
 		"animalario":
-			# (20 dic, el dueño) el terrario de la reina de las ratas topo, que revienta al caer las obreras (terrario_reina.gd)
+			# (20 dic, el dueño) el terrario de la reina de las ratas topo, que revienta al entrar Johnny en las colonias (terrario_reina.gd)
 			for s in sitio.apt.salas:
 				if s.uso == "tienda":
 					torre = {"tipo": "terrario", "sala": s.id, "hecho": false}

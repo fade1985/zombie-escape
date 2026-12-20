@@ -3665,7 +3665,10 @@ func probar_departamentos() -> void:
 			await get_tree().create_timer(0.4).timeout
 			print("Departamento %s (puerta %s): muebles %d (esperado: %d)" % [tipo, lado, get_tree().get_nodes_in_group("muebles").size(), esperado])
 			johnny.position = Vector2(sitio.ancho / 2.0, sitio.alto / 2.0)
+			var extra = sitio.get("arriba_extra", ARRIBA_EXTRA)
+			sitio.arriba_extra = maxf(140.0, get_viewport_rect().size.y * 2.0 - sitio.alto)   # (20 dic: solo para la foto, que salga entera la pared de arriba; y a la mitad justa, sin rayas)
 			await foto_entera(sitio, "captura-torre-%s-%s.png" % [tipo, lado])
+			sitio.arriba_extra = extra
 			if tipo in ["especimenes", "laboratorio", "animalario"]:   # (y de cerca, junto a la pared de arriba: sus neones)
 				johnny.position = Vector2(sitio.ancho / 2.0 - 200.0, 64.0 + 150.0)
 				johnny.get_node("Camara").reset_smoothing()

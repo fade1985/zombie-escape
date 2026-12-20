@@ -1,14 +1,19 @@
 # La reina de las ratas topo sale de su terrario (20 dic, lo pensó el dueño): en la sala de colonias del animalario de Torre Velaria
-# duerme rosa y tranquila, porque aún no ha mutado. Las obreras sueltas (obreras(), las pone planta.gd) sí. Cuando cae la última
-# y Johnny está en la sala, un fallo de seguridad lo cambia todo:
-#   1. saltan las alarmas de la pared y la cámara se va al terrario;
+# duerme rosa y tranquila, porque aún no ha mutado. Todo está en calma: no hay ni una rata suelta y las puertas de dentro no se abren
+# (cerrar_puertas), menos la del vestuario a las colonias. Al pasar Johnny por ella, el sistema se sobrecarga:
+#   1. saltan las alarmas de todas las estancias, la cámara se va al terrario y encima se lee «¡¡¡SOBRECARGA EN EL SISTEMA!!!»;
 #   2. por las rejillas de arriba cae mutágeno y el terrario se llena (pintar); dentro, la reina y las crías se van poniendo
 #      verdes (terrario-reina-mutada.png, de tools/terrario_reina.py) y ella abre los ojos;
 #   3. golpea el cristal, que se va rajando, y revienta: cristales y mutágeno por todas partes y el mueble, roto (animterrario_rota);
-#   4. salta fuera ya mutada y con su caparazón, ruge, y a pelear (zombi_reina.gd, saltar_desde).
-# La cinemática entera, con Johnny quieto, solo la primera vez (Guardado, "cinematicas", "reina"); en las demás partidas pasa lo
-# mismo más deprisa y sin parar a Johnny ni mover la cámara. Mientras no ha salido, el sitio ni está limpio ni se abre (sitio.fuga,
-# partida.gd). Ya hecho ("hecho" en sus datos, que se quedan en la planta), el terrario sigue roto. Lo monta mapa.gd (PELIGROS).
+#   4. salta fuera ya mutada y con su caparazón, ruge, y a pelear (zombi_reina.gd, saltar_desde). A la vez salen las obreras
+#      (SITIOS): las de las colonias, del suelo y despiertas; las de las demás estancias, dormidas, hasta que Johnny entre o dispare.
+#      Y las puertas ya se abren.
+# Mientras la reina viva, cada obrera que cae la sustituye otra, que viene por debajo del suelo desde otra estancia (reponer); esas no
+# sueltan nada. Muerta ella, no vienen más.
+# La cinemática sale una sola vez (Guardado, "cinematicas", "reina"): en los demás animalarios se empieza como queda al acabar
+# (ya_salida), con el terrario roto, las puertas sin cerrar y todas dormidas, como en el laboratorio. Mientras no ha salido, el sitio ni
+# está limpio ni se abre (sitio.fuga, partida.gd). Ya hecho ("hecho" en sus datos, que se quedan en la planta), el terrario sigue
+# roto. Lo monta mapa.gd (PELIGROS).
 extends Node2D
 
 const MUTADA := preload("res://assets/sprites/terrario-reina-mutada.png")
@@ -19,22 +24,30 @@ const CHARCO := preload("res://escenas/armas/charco.tscn")
 const LUZ_SUAVE := preload("res://escenas/luces/luz_suave.tres")
 const MORADO := Color("#8a3fe0")
 const TERRARIO := "animterrario"
-# Dónde están las obreras sueltas, en casillas desde la esquina de la sala, según el lado de la entrada
-const SITIOS := {"abajo": [[8.3, 5.2], [15.0, 4.6], [21.0, 10.5], [8.0, 12.6], [13.5, 12.6], [19.0, 12.8]],
-	"arriba": [[8.3, 5.4], [13.0, 5.6], [20.0, 7.0], [7.8, 13.2], [14.0, 13.2], [19.5, 12.4]]}
-# Las luces de alarma, en los huecos de la pared entre los muebles (mapa.gd): a cuántas casillas
-const ALARMAS := {"abajo": [8.3, 16.0], "arriba": [7.4, 14.5]}
-const ESPERA := 0.9            # desde que cae la última hasta que salta la alarma
+# Dónde están las obreras sueltas, en casillas desde la esquina de cada estancia, según el lado de la entrada (20 dic, el dueño: que
+# sean bastantes, para que agobie; por todo el animalario menos el vestuario, por donde se entra)
+const SITIOS := {"abajo": {"tienda": [[8.3, 5.2], [15.0, 4.6], [21.0, 10.5], [8.0, 12.6], [13.5, 12.6], [19.0, 12.8], [22.6, 8.6], [8.3, 3.2]],
+		"ensayos": [[2.6, 4.6], [12.4, 4.6], [5.0, 8.6], [9.6, 9.4]], "necropsia": [[3.2, 4.0], [4.6, 8.4], [9.6, 8.8]],
+		"cuarentena": [[3.4, 3.6], [6.4, 7.6], [9.6, 4.4]]},
+	"arriba": {"tienda": [[8.3, 5.4], [13.0, 5.6], [20.0, 7.0], [7.8, 13.2], [14.0, 13.2], [19.5, 12.4], [22.0, 4.6], [22.2, 9.4]],
+		"ensayos": [[2.8, 4.6], [5.2, 10.6], [9.4, 9.8], [7.6, 13.4]], "necropsia": [[3.2, 2.8], [4.4, 5.4], [8.4, 6.0]],
+		"cuarentena": [[3.4, 3.0], [6.4, 5.4], [9.6, 3.4]]}}
+# Las luces de alarma de cada estancia, en los huecos de la pared de arriba entre los muebles (mapa.gd): a cuántas casillas (20 dic, el
+# dueño: en las cinco; en la de necropsias, encima del fregadero). Saltan todas a la vez
+const ALARMAS := {"abajo": {"tienda": [8.3, 16.0], "vestuario": [6.19], "ensayos": [7.5], "necropsia": [3.4], "cuarentena": [12.4]},
+	"arriba": {"tienda": [7.4, 14.5], "vestuario": [9.87], "ensayos": [5.89], "necropsia": [3.4], "cuarentena": [12.4]}}
 const CAMARA := 0.8            # lo que tarda la cámara en ir y en volver
-const AVISOS := ["¡¡¡FALLO DE SEGURIDAD!!!", "¡¡¡FUGA DE MUTÁGENO!!!"]   # [traducir]
+const ENTRA := 40.0            # lo que anda Johnny hacia dentro, para no quedarse en la puerta
+const AVISO := "¡¡¡SOBRECARGA EN EL SISTEMA!!!"   # [traducir]
 const GRITO := "¡¡¡SE ESTÁ DESPERTANDO!!!"   # [traducir]
-const AVISO_DURA := 1.7
+const AVISO_DURA := 2.0
 const LLENA := 3.4             # lo que tarda en llenarse el terrario
 const MUTA := 1.6              # lo que tarda en ponerse verde (empieza cuando el mutágeno la cubre)
 const CUBRE := 0.45            # lo lleno que está cuando empieza a cambiar
 const GOLPES := 3              # las veces que golpea el cristal
 const ENTRE_GOLPES := 0.5
-const DEPRISA := 2.2           # sin cinemática, todo va así de rápido
+const REPONE := [3.0, 5.0]     # desde que cae una obrera hasta que sale la que la sustituye
+const LEJOS := 110.0           # las que salen del suelo en las colonias, ninguna más cerca de Johnny
 const SALE := 74.0             # a cuánto del pie del terrario cae
 # Por dentro del cristal, en píxeles del dibujo del mueble (120 × 80), y las rejillas de las que cae el mutágeno
 const DENTRO := Rect2i(4, 10, 112, 55)
@@ -51,9 +64,8 @@ var terrario: Node2D = null
 var capa: Node2D               # lo que se pinta encima del terrario: el mutágeno, la reina mutando y las rajas
 var brillo: PointLight2D
 var empezada := false
-var sin_ratas := 0.0
+var vienen: Array = []         # lo que les falta para salir a las que sustituyen a las que han caído
 var tiempo := 0.0
-var rapidez := 1.0
 var lleno := 0.0               # de 0 a 1
 var mutada := 0.0              # de 0 a 1
 var despierta := false
@@ -63,13 +75,13 @@ var burbujas: Array = []
 var alarma := false
 
 
-# Las obreras que esperan en la sala de colonias (planta.gd)
+# Las obreras, en las estancias de ese sitio
 static func obreras(sitio: Dictionary) -> Array:
+	var lista := []
 	for s in sitio.apt.salas:
-		if s.uso == "tienda":
-			return SITIOS[sitio.apt.entrada.lado].map(func(p): return {"tipo": "rata",
-				"pos": (Vector2(s.c0 + p[0], s.f0 + p[1]) * 32.0).round()})
-	return []
+		lista += SITIOS[sitio.apt.entrada.lado].get(s.uso, []).map(func(p): return {"tipo": "rata",
+			"pos": (Vector2(s.c0 + p[0], s.f0 + p[1]) * 32.0).round()})
+	return lista
 
 
 func montar(d: Dictionary, m: Node) -> void:
@@ -86,12 +98,34 @@ func montar(d: Dictionary, m: Node) -> void:
 	if d.hecho:
 		poner_charco()
 		return
+	if not m.sitio.limpio:   # (limpio sin haber salido: las pruebas)
+		if Guardado.cinematica_vista("reina") and not d.get("prueba", false):
+			ya_salida()
+			return
+		cerrar_puertas(true)
 	capa = Node2D.new()
 	var propio := CanvasItemMaterial.new()
 	propio.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED   # (el mutágeno luce)
 	capa.material = propio
 	capa.draw.connect(pintar)
 	terrario.add_child(capa)
+
+
+# Las puertas de dentro, menos la del vestuario a las colonias: cerradas hasta que sale la reina
+func cerrar_puertas(si: bool) -> void:
+	for hoja in mapa.hojas:
+		var usos: Array = [mapa.sitio.apt.salas[hoja.hueco.a].uso, mapa.sitio.apt.salas[hoja.hueco.b].uso]
+		if not ("vestuario" in usos and "tienda" in usos):
+			hoja.bloqueada = si
+
+
+# Ya vista en otro animalario: todo como queda al acabar. A la reina y a las obreras las saca partida.gd (montar), dormidas
+func ya_salida() -> void:
+	mapa.sitio.zombis = obreras(mapa.sitio) + [{"tipo": "reina", "pos": sitio_de_salida()}]
+	mapa.sitio.fuga = false
+	datos.hecho = true
+	romper()
+	poner_alarma(true)
 
 
 func _exit_tree() -> void:
@@ -103,18 +137,16 @@ func _physics_process(delta: float) -> void:
 	tiempo += delta
 	if alarma and mapa.sitio.limpio:
 		poner_alarma(false)
-	if empezada or datos.hecho or mapa.sitio.limpio:
+	if mapa.sitio.limpio:
 		return
 	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
 	if johnny == null or not johnny.vivo or johnny.get_parent() != mapa.cosas:
 		return
-	if not get_tree().get_nodes_in_group("zombis").is_empty() or mapa.zona_en(johnny.position) != datos.sala:
-		sin_ratas = 0.0
-		return
-	sin_ratas += delta
-	if sin_ratas >= ESPERA:
+	if datos.hecho:
+		reponer(delta, johnny)
+	elif not empezada and terrario and mapa.zona_en(johnny.position) == datos.sala:
 		empezada = true
-		escena(johnny, datos.get("prueba", false) or not Guardado.cinematica_vista("reina"))
+		escena(johnny)
 
 
 func _process(delta: float) -> void:
@@ -140,21 +172,17 @@ func _process(delta: float) -> void:
 
 # ── La escena ──
 
-func escena(johnny: Node2D, entera: bool) -> void:
-	rapidez = 1.0 if entera else DEPRISA
+func escena(johnny: Node2D) -> void:
 	var fuera := sitio_de_salida()
-	if entera:
-		johnny.escena = true
-		johnny.escena_meta = Vector2.INF
-		if johnny.position.distance_to(fuera) < 170.0:   # (donde va a caer ella: se aparta)
-			johnny.escena_meta = apartarse(johnny.position, fuera)
-		mover_camara(terrario.position + Vector2(0, -10), johnny)
+	johnny.escena = true
+	johnny.escena_meta = johnny.position + Vector2(0, signf(terrario.position.y - johnny.position.y) * ENTRA)
+	if johnny.position.distance_to(fuera) < 170.0:   # (donde va a caer ella: se aparta)
+		johnny.escena_meta = apartarse(johnny.position, fuera)
+	mover_camara(terrario.position + Vector2(0, -10), johnny)
 	poner_alarma(true)
-	if entera:
-		await esperar(CAMARA * 0.8)   # (que la cámara haya llegado)
-	letrero(AVISOS[0])
+	await esperar(CAMARA * 0.8)   # (que la cámara haya llegado)
+	letrero(AVISO)
 	await esperar(AVISO_DURA)
-	letrero(AVISOS[1])
 	brillo = PointLight2D.new()
 	brillo.texture = LUZ_SUAVE
 	brillo.texture_scale = 260.0 / 128.0
@@ -165,7 +193,7 @@ func escena(johnny: Node2D, entera: bool) -> void:
 	mapa.cosas.add_child(brillo)
 	Sonido.tocar("chorro_acido")
 	var t := create_tween()
-	t.tween_property(self, "lleno", 1.0, LLENA / rapidez).set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "lleno", 1.0, LLENA).set_trans(Tween.TRANS_SINE)
 	var cada := 0.0
 	var pasa := 0.0
 	while lleno < CUBRE:
@@ -176,7 +204,7 @@ func escena(johnny: Node2D, entera: bool) -> void:
 		if pasa >= cada:
 			cada += 0.45
 			Sonido.tocar("chisporroteo")
-	create_tween().tween_property(self, "mutada", 1.0, MUTA / rapidez)
+	create_tween().tween_property(self, "mutada", 1.0, MUTA)
 	await esperar(MUTA)
 	tiembla = 0.35
 	despierta = true
@@ -194,10 +222,10 @@ func escena(johnny: Node2D, entera: bool) -> void:
 		await esperar(ENTRE_GOLPES - 0.08 * i)
 	reventar()
 	var reina: Node2D = soltar_reina(fuera)
+	soltar_obreras(johnny)
+	cerrar_puertas(false)
 	datos.hecho = true
 	mapa.sitio.fuga = false
-	if not entera:
-		return
 	if not datos.get("prueba", false):
 		Guardado.apuntar_cinematica("reina")
 	while is_instance_valid(reina) and reina.estado in ["cayendo", "rugiendo"]:
@@ -210,7 +238,7 @@ func escena(johnny: Node2D, entera: bool) -> void:
 
 
 func esperar(s: float) -> void:
-	await get_tree().create_timer(s / rapidez, false, true).timeout
+	await get_tree().create_timer(s, false, true).timeout
 
 
 func mover_camara(a: Vector2, johnny: Node2D) -> void:
@@ -242,38 +270,44 @@ func apartarse(de: Vector2, fuera: Vector2) -> Vector2:
 
 func poner_alarma(si: bool) -> void:
 	alarma = si
-	for n in get_tree().get_nodes_in_group("neon_torre"):
-		if n.rojo:
+	for n in mapa.get_tree().get_nodes_in_group("neon_torre"):
+		if not n.alarmas.is_empty():
 			n.alarma = si
-			n.suena = si
+			n.suena = si and n.rojo   # (la sirena, una vez: la de las colonias)
 			n.tiempo = 0.0
-			n.fuerte = 9.0 / rapidez if si else 0.0
+			n.fuerte = 9.0 if si else 0.0
 
 
+# Lo que se lee encima del terrario, en rojo, como si lo dijera un enemigo (el dueño)
 func letrero(texto: String) -> void:
-	var l := Zombi.texto_flotante(mapa.cosas, terrario.position + Vector2(0, -206), Idioma.t(texto), Color.WHITE, 32, true, AVISO_DURA / rapidez)
+	var l := Zombi.texto_flotante(mapa.cosas, terrario.position + Vector2(0, -206), Idioma.t(texto), Tema.ROJO, 32, true, AVISO_DURA)
 	var sin_luz := CanvasItemMaterial.new()
 	sin_luz.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	l.material = sin_luz
 
 
 func reventar() -> void:
-	terrario.datos.tipo = TERRARIO + "_rota"
-	terrario.get_node("Sprite").texture = ROTO
-	terrario.get_node("Sprite").position.x = 0.0
-	if terrario.has_node("Luz"):
-		terrario.get_node("Luz").texture = ROTO_LUZ
-		terrario.get_node("Luz").position.x = 0.0
+	romper()
 	capa.queue_free()
 	var luz := brillo
 	create_tween().tween_property(luz, "energy", 0.0, 3.0).finished.connect(luz.queue_free)
-	poner_charco()
 	Sonido.tocar("cristal")
 	Sonido.tocar("explosion")
 	Temblor.temblar(16.0)
 	Luz.destello(self, terrario.position + Vector2(0, -50), 320.0, 0.7, 1.3, Color("#b070ff"))
 	Cachos.lanzar(mapa.cosas, terrario.position + Vector2(0, 6), 26, {"hoja": CRISTALES, "color": MORADO, "efecto": "sangre-morada",
 		"salpicones": 60, "mancha": 1.4})
+
+
+# El mueble, roto, y lo derramado
+func romper() -> void:
+	terrario.datos.tipo = TERRARIO + "_rota"
+	terrario.get_node("Sprite").texture = ROTO
+	terrario.get_node("Sprite").position.x = 0.0
+	if terrario.has_node("Luz"):
+		terrario.get_node("Luz").texture = ROTO_LUZ
+		terrario.get_node("Luz").position.x = 0.0
+	poner_charco()
 
 
 # El mutágeno derramado delante del terrario roto
@@ -294,6 +328,50 @@ func soltar_reina(fuera: Vector2) -> Node2D:
 	z.dormido = false
 	z.saltar_desde(terrario.position + Vector2(0, -24))
 	return z
+
+
+# Las de las colonias salen del suelo, a la vista; las demás, dormidas en su estancia
+func soltar_obreras(johnny: Node2D) -> void:
+	for o in obreras(mapa.sitio):
+		var donde: Vector2 = o.pos
+		var aqui: bool = mapa.zona_en(donde) == datos.sala
+		if aqui and donde.distance_to(johnny.position) < LEJOS:
+			var suelo: Vector2 = mapa.suelo_cerca(johnny.position + johnny.position.direction_to(donde) * LEJOS * 1.3)
+			if suelo != Vector2.INF and mapa.zona_en(suelo) == datos.sala:
+				donde = suelo
+		var z := sacar_obrera(donde)
+		z.dormido = not aqui
+		if aqui:
+			z.brotar("temblor")
+
+
+func sacar_obrera(donde: Vector2) -> Node2D:
+	var z: Node2D = get_tree().current_scene.meter_zombi("rata", donde)
+	z.zona = mapa.zona_en(z.position)
+	return z
+
+
+# Mientras viva la reina, siempre hay tantas obreras como al principio: por cada una que cae, al rato viene otra por debajo del suelo
+func reponer(delta: float, johnny: Node2D) -> void:
+	var tipos: Array = get_tree().get_nodes_in_group("zombis").map(func(z): return z.get_meta("tipo", ""))
+	if not "reina" in tipos:
+		vienen.clear()
+		return
+	var todas := obreras(mapa.sitio)
+	while tipos.count("rata") + vienen.size() < todas.size():
+		vienen.append(randf_range(REPONE[0], REPONE[1]))
+	for i in vienen.size():
+		vienen[i] -= delta
+	var ya: int = vienen.find_custom(func(f): return f <= 0.0)
+	if ya < 0:
+		return
+	vienen.remove_at(ya)
+	# de una estancia en la que no está Johnny
+	var otras := todas.filter(func(o): return mapa.zona_en(o.pos) != mapa.zona_en(johnny.position))
+	var z := sacar_obrera(otras.pick_random().pos)
+	z.set_meta("llamado", true)   # (no sueltan nada, como los que llama un jefe: si no, serían munición y dinero sin fin)
+	z.dormido = false
+	z.brotar("bajo")
 
 
 # ── El dibujo: en píxeles del mueble (120 × 80, los pies en 60,80), cada uno 2 unidades ──

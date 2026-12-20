@@ -5046,12 +5046,8 @@ msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "Quelle puanteur ! Le sol est couvert de merde acide : n'y marche pas"
 
 #: scripts/peligros/terrario_reina.gd
-msgid "¡¡¡FALLO DE SEGURIDAD!!!"
-msgstr "DÉFAILLANCE DE SÉCURITÉ !!!"
-
-#: scripts/peligros/terrario_reina.gd
-msgid "¡¡¡FUGA DE MUTÁGENO!!!"
-msgstr "FUITE DE MUTAGÈNE !!!"
+msgid "¡¡¡SOBRECARGA EN EL SISTEMA!!!"
+msgstr "SURCHARGE DU SYSTÈME !!!"
 
 #: scripts/peligros/terrario_reina.gd
 msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"

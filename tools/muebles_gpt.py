@@ -530,6 +530,14 @@ MUEBLES = {
     "animpuesto": ("assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp", "assets/sprites/mueble-animpuesto.png", 56, 66, True, (), ((330, 265),)),   # (el hueco de detrás del micrófono)
     # y el carro de comida (20 dic, el dueño; de su foto), con los boniatos y las zanahorias
     "animcarro": ("assets/sources/animalario-gpt/carro-comida-gpt.webp", "assets/sprites/mueble-animcarro.png", 46, 50, True, ()),
+    # y los de las otras estancias (20 dic, el dueño; de sus fotos): la mesa de necropsias, las jaulas de aislamiento con su filtro de aire,
+    # la mesa de operaciones con su lámpara y la báscula. Las luces de las tres últimas, en tools/luces_laboratorio.py
+    "animnecropsia": ("assets/sources/animalario-gpt/mesa-necropsias-gpt.webp", "assets/sprites/mueble-animnecropsia.png", 80, 42, True),
+    "animfiltro": ("assets/sources/animalario-gpt/jaulas-filtro-gpt.webp", "assets/sprites/mueble-animfiltro.png", 104, 58, True, (), "negro"),
+    "animoperaciones": ("assets/sources/animalario-gpt/mesa-operaciones-gpt.webp", "assets/sprites/mueble-animoperaciones.png", 72, 77, True, (), "negro"),
+    "animbascula": ("assets/sources/animalario-gpt/bascula-gpt.webp", "assets/sprites/mueble-animbascula.png", 56, 47, True),
+    # y el fregadero de la sala de necropsias, el del lavado del laboratorio a tamaño de persona (20 dic, el dueño: se veía muy pequeño)
+    "animfregadero": ("assets/sources/laboratorio-gpt/fregadero-gpt.webp", "assets/sprites/mueble-animfregadero.png", 58, 40, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

@@ -5046,12 +5046,8 @@ msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
 msgstr "Was für ein Gestank! Der Boden ist voller Säurescheiße: Tritt nicht rein"
 
 #: scripts/peligros/terrario_reina.gd
-msgid "¡¡¡FALLO DE SEGURIDAD!!!"
-msgstr "SICHERHEITSAUSFALL!!!"
-
-#: scripts/peligros/terrario_reina.gd
-msgid "¡¡¡FUGA DE MUTÁGENO!!!"
-msgstr "MUTAGEN TRITT AUS!!!"
+msgid "¡¡¡SOBRECARGA EN EL SISTEMA!!!"
+msgstr "SYSTEMÜBERLASTUNG!!!"
 
 #: scripts/peligros/terrario_reina.gd
 msgid "¡¡¡SE ESTÁ DESPERTANDO!!!"

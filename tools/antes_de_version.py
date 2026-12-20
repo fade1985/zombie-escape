@@ -47,6 +47,7 @@ PRUEBAS = [
     ("rodear-muebles", ["--edificio", "centro", "--rodear-muebles"], 200),   # (los muebles sueltos de la tienda de ropa se rodean)
     ("dependientas", ["--edificio", "centro", "--dependientas"], 200),   # (cada tienda de ropa, con su dependienta)
     ("abandonar", ["--edificio", "torre", "--llegada", "--abandonar"], 200),   # (abandonar a media cinemática no para el juego en negro)
+    ("tabiques", ["--edificio", "torre", "--tabiques"], 200),   # (las ratas topo, de una habitación a otra por debajo de los tabiques)
     ("salas-torre", ["--edificio", "torre", "--salas-torre"], 200),   # (el animalario en la partida: ratas, reina, puerta y fichas)
     ("fuga", ["--edificio", "torre", "--fuga"], 250),   # (la cinemática del laboratorio: mutan todos y la sala se cierra y se abre)
 ]

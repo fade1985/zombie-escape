@@ -6405,7 +6405,7 @@ func probar_camara_abajo() -> void:
 # Con "-- --captura --edificio torre --rata" (20 dic): la rata topo del animalario (zombi_rata.gd), en su sala de colonias. Su
 # tamaño al lado de Johnny y del vecino (captura-rata-tamano.png); un ataque entero con Johnny quieto, con una foto de cada
 # parte (captura-rata-<parte>.png) y que muerde; apartándose mientras tiembla el suelo, que no; que bajo tierra no se le puede
-# hacer nada y olisqueando sí; cinco a la vez, que nunca atacan más de dos ni se meten en una pared; y cómo caen. Con
+# hacer nada y olisqueando sí; cinco a la vez, que nunca atacan más de las que toca ("turnos") ni se meten en una pared; y cómo caen. Con
 # "--gif", además, fotos seguidas del ataque (captura-rata-gif-NNN.png)
 func probar_rata() -> void:
 	Planta.departamento_forzado = "animalario"
@@ -6515,7 +6515,7 @@ func probar_rata() -> void:
 		if paso in [150, 330, 510]:
 			await RenderingServer.frame_post_draw
 			Captura.foto("captura-rata-grupo-%d.png" % paso)
-	print("Ratas en grupo: atacando a la vez, como mucho %d (esperado: 2); han atacado %d de 5; mordiscos en 14 s, %d; en una pared, %d (esperado: 0)" % [
+	print("Ratas en grupo: atacando a la vez, como mucho %d (esperado: 4); han atacado %d de 5; mordiscos en 14 s, %d; en una pared, %d (esperado: 0)" % [
 		mas, atacaron.size(), golpes_grupo, en_pared])
 	# ── y cómo caen ──
 	for z in grupo:
@@ -6528,6 +6528,117 @@ func probar_rata() -> void:
 	Captura.foto("captura-rata-muertas.png")
 	print("Ratas muertas: %d de 5; siguen contando %d (esperado: 0)" % [grupo.filter(func(z): return z.estado == "muerto").size(),
 		get_tree().get_nodes_in_group("zombis").size()])
+	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --tabiques" (20 dic; con --arriba, la puerta arriba): las ratas topo, por debajo de los tabiques.
+# Johnny, quieto en el vestuario con las puertas cerradas y la cinemática ya vista: recién entrado, todas duermen; dispara y cuándo llega la primera y cuántas acaban
+# en su sala, si alguna sale dentro de una pared, los mordiscos en 25 s y los milisegundos por paso; y luego, en ensayos y en la
+# cuarentena, que le siguen. Fotos: captura-tabiques-<lado>-<sala>-<segundos>.png
+func probar_tabiques() -> void:
+	var lado := "arriba" if "--arriba" in OS.get_cmdline_user_args() else "abajo"
+	Guardado.cambiar(func(g): g.cinematicas = ["reina"])
+	for intento in 60:
+		Planta.semilla = 3500 + intento
+		await ir_al_animalario(false)
+		if planta.sitios[aqui].apt.entrada.lado == lado:
+			break
+	Planta.semilla = 0
+	var sitio: Dictionary = planta.sitios[aqui]
+	johnny.modo = "quieto"
+	peligro_de("terrario").set_physics_process(false)   # (que no vengan más)
+	for z in get_tree().get_nodes_in_group("zombis"):
+		if z.get_meta("tipo") == "reina":
+			z.free()
+	await get_tree().create_timer(1.5).timeout
+	var ratas: Array = get_tree().get_nodes_in_group("zombis")
+	var despiertas := ratas.filter(func(z): return not z.dormido).size()
+	var por_sala := {}
+	for z in ratas:
+		var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
+		por_sala[uso] = por_sala.get(uso, 0) + 1
+	print("Tabiques (%s): %d ratas, %s; despiertas antes de disparar, %d (esperado: 0)" % [lado, ratas.size(), por_sala, despiertas])
+	johnny.oir_disparo()
+	for uso in ["vestuario", "ensayos", "cuarentena"]:
+		var sala: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == uso)[0]
+		var puesto: Vector2 = mapa.suelo_cerca(sala.centro)
+		var primera := -1.0
+		var llegadas := {}
+		var mal := 0
+		var bajo_pared := 0
+		var mordiscos := 0
+		var atacan := 0
+		var lento := 0.0
+		for paso in 1500 if uso == "vestuario" else 900:
+			johnny.global_position = puesto
+			johnny.vida = 100
+			await get_tree().physics_frame
+			lento = maxf(lento, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+			if johnny.invulnerable > 0.0:
+				mordiscos += 1
+				johnny.invulnerable = 0.0
+			for z in ratas:
+				var zona: int = mapa.zona_en(z.global_position)
+				if zona < 0:
+					bajo_pared += 1
+					if not z.bajo_tierra:
+						mal += 1
+				elif zona == sala.id:
+					llegadas[z] = true
+					if primera < 0.0:
+						primera = paso / 60.0
+			atacan = maxi(atacan, ratas[0].atacando())
+			if paso in [120, 240, 420, 720]:
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-tabiques-%s-%s-%d.png" % [lado, uso, paso / 60])
+		print("   en %s: despiertas %d de %d; la primera llega a los %.1f s y llegan %d; cruzando paredes, %d pasos; fuera de la tierra en una pared, %d (esperado: 0); atacando a la vez, como mucho %d; mordiscos %d; el paso más lento, %.1f ms" % [
+			uso, ratas.filter(func(z): return not z.dormido).size(), ratas.size(), primera, llegadas.size(), bajo_pared, mal, atacan, mordiscos, lento])
+	# apretadas contra la pared de abajo de las colonias: diez salen del suelo a la vez en el mismo sitio, con la reina encima; ninguna
+	# puede acabar al otro lado de la pared
+	var abajo: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	var rincon: Vector2 = mapa.suelo_cerca(Vector2(abajo.centro.x, (abajo.f0 + abajo.fondo) * 32.0 - 10.0))
+	johnny.global_position = rincon + Vector2(0, -60)
+	var gorda: Node2D = meter_zombi("reina", rincon)
+	var salidas := 0
+	for tanda in 6:
+		for z in ratas.slice(0, 10):
+			z.global_position = rincon + Vector2(randf_range(-6, 6), 0)
+			z.esconderse()
+			z.salir_a_la_luz()
+			z.estado = "olisquear"
+			z.t = 0.0
+		gorda.global_position = rincon + Vector2(0, -12)
+		for paso in 50:
+			johnny.vida = 100
+			await get_tree().physics_frame
+			for z in ratas:
+				if not z.bajo_tierra and mapa.zona_en(z.global_position) < 0:
+					salidas += 1
+	print("   apretadas contra la pared: fuera de la sala, %d pasos (esperado: 0)" % salidas)
+	gorda.queue_free()
+	# y la reina, de las colonias a la cuarentena; y las alarmas de todas las estancias, encendidas (captura-tabiques-<lado>-alarmas.png)
+	for z in ratas:
+		z.queue_free()
+	var colonias: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	var reina: Node2D = meter_zombi("reina", mapa.suelo_cerca(colonias.centro + Vector2(0, 110)))
+	var donde: Vector2 = johnny.global_position
+	var tarda := -1.0
+	for paso in 1200:
+		johnny.global_position = donde
+		johnny.vida = 100
+		await get_tree().physics_frame
+		if reina.estado == "olisquear" and mapa.zona_en(reina.global_position) == mapa.zona_en(donde):
+			tarda = paso / 60.0
+			break
+	print("   la reina llega de las colonias a la cuarentena y muerde a los %.1f s (esperado: más de 0)" % tarda)
+	reina.queue_free()
+	peligro_de("terrario").poner_alarma(true)
+	for n in get_tree().get_nodes_in_group("neon_torre"):
+		n.suena = false
+	sitio.arriba_extra = maxf(140.0, get_viewport_rect().size.y * 2.0 - sitio.alto)
+	for n in get_tree().get_nodes_in_group("neon_torre"):
+		n.tiempo = 0.6   # (la foto, 0,6 s después: encendidas)
+	await foto_entera(sitio, "captura-tabiques-%s-alarmas.png" % lado, true)
 	get_tree().quit()
 
 
@@ -6651,17 +6762,30 @@ func probar_reina() -> void:
 
 
 # Con "-- --captura --edificio torre --terrario" (20 dic; con --arriba, la puerta arriba): la escena de la reina de las ratas topo
-# (peligros/terrario_reina.gd). Entera y, luego, deprisa (ya vista). Fotos: captura-terrario-<vez>-<momento>.png; con "--gif",
+# (peligros/terrario_reina.gd). La primera vez: al entrar no hay ratas y las puertas no se abren, menos la de las colonias; al pasar,
+# la escena; salen todas, las de las demás estancias dormidas, que con la fregona siguen durmiendo y con un tiro van a por él; por cada una que cae
+# viene otra, hasta que cae la reina. La segunda: sin escena, como queda al acabar. Fotos: captura-terrario-<momento>.png; con "--gif",
 # además, seguidas (captura-terrario-gif-NNN.png)
 func probar_terrario() -> void:
 	var lado := "arriba" if "--arriba" in OS.get_cmdline_user_args() else "abajo"
 	var gif := "--gif" in OS.get_cmdline_user_args()
 	var n_gif := 0
 	Guardado.cambiar(func(g): g.cinematicas = [])
-	for vez in ["entera", "deprisa"]:
+	var cuantas := func() -> Dictionary:
+		var r := {"ratas": 0, "dormidas": 0, "reinas": 0, "nuevas": 0}
+		for z in get_tree().get_nodes_in_group("zombis"):
+			if z.get_meta("tipo") == "reina":
+				r.reinas += 1
+				continue
+			r.ratas += 1
+			r.dormidas += int(z.dormido)
+			r.nuevas += int(z.has_meta("llamado"))
+		return r
+	var cerradas := func() -> int: return mapa.hojas.filter(func(h): return h.bloqueada).size()
+	for vez in ["primera", "segunda"]:
 		for intento in 60:
 			Planta.semilla = 3500 + intento
-			await ir_al_animalario()
+			await ir_al_animalario(false)
 			if planta.sitios[aqui].apt.entrada.lado == lado:
 				break
 		Planta.semilla = 0
@@ -6670,43 +6794,42 @@ func probar_terrario() -> void:
 			print("ERROR DE LA PRUEBA: no sale el animalario con la puerta %s" % lado)
 			break
 		var e: Node = peligro_de("terrario")
-		e.datos.prueba = false
 		johnny.invencible = true
 		johnny.modo = "quieto"
-		var ratas: Array = get_tree().get_nodes_in_group("zombis")
-		var fuera_de_sitio := ratas.filter(func(z): return mapa.zona_en(z.position) != e.datos.sala \
-			or mapa.suelo_cerca(z.position).distance_to(z.position) > 6.0).size()
-		for s in sitio.apt.salas:
-			mapa.vistas[s.id] = true
-			mapa.niebla[s.id] = 0.0
-		mapa.actualizar_niebla(0.0)
-		johnny.global_position = mapa.suelo_cerca(e.terrario.position + Vector2(40, 90))
+		await get_tree().create_timer(1.0).timeout
+		Captura.foto("captura-terrario-entrar-%s.png" % vez)
+		print("Terrario (%s, puerta %s): al entrar, %s; puertas que no se abren %d de %d; la salida cerrada %s; terrario %s" % [vez, lado, cuantas.call(),
+			cerradas.call(), mapa.hojas.size(), cerrada, e.terrario.datos.tipo])
+		print("   (esperado: %s)" % ("0 ratas y 0 reinas; 4 de 5; true; animterrario" if vez == "primera" else "18 ratas dormidas y 1 reina; 0 de 5; true; animterrario_rota"))
+		var ficha: Dictionary = sitio.apt.salas[e.datos.sala]
+		for hoja in mapa.hojas:
+			var usos: Array = [sitio.apt.salas[hoja.hueco.a].uso, sitio.apt.salas[hoja.hueco.b].uso]
+			if "vestuario" in usos and "tienda" in usos:
+				johnny.global_position = mapa.suelo_cerca(hoja.caja.get_center() + Vector2(0, 50 if ficha.centro.y > hoja.caja.get_center().y else -50))
 		johnny.get_node("Camara").reset_smoothing()
-		await get_tree().create_timer(0.5).timeout
-		print("Terrario (%s): %d obreras (esperado: 6), mal puestas %d (esperado: 0); limpio %s, hecho %s (esperado: false, false)" % [
-			vez, ratas.size(), fuera_de_sitio, sitio.limpio, e.datos.hecho])
-		Captura.foto("captura-terrario-%s-antes.png" % vez)
-		for z in ratas:
-			if z.bajo_tierra:
-				z.salir_a_la_luz()
-			z.recibir_golpe(999, Vector2.RIGHT * 100.0)
+		if vez == "segunda":
+			await get_tree().create_timer(2.5).timeout
+			Captura.foto("captura-terrario-segunda-dentro.png")
+			print("   dentro de las colonias: %s, Johnny parado %s (esperado: 10 dormidas, false)" % [cuantas.call(), johnny.escena])
+			break
 		var t0 := Time.get_ticks_msec()
 		var hechas := {}
-		var parado := false
-		var reina: Node2D = null
+		var mordido_en_escena := 0
 		for paso in 1500:
 			await get_tree().physics_frame
-			parado = parado or johnny.escena
-			if gif and vez == "entera" and paso % 5 == 0 and paso > 40:
+			if gif and paso % 5 == 0:
 				await RenderingServer.frame_post_draw
 				Captura.foto("captura-terrario-gif-%03d.png" % n_gif)
 				n_gif += 1
+			if johnny.escena and johnny.invulnerable > 0.0:
+				mordido_en_escena += 1
 			var momento := ""
 			if e.datos.hecho:
-				if reina == null:
-					for z in get_tree().get_nodes_in_group("zombis"):
-						reina = z
-					print("   revienta a los %.1f s; la sala, limpia: %s (esperado: false)" % [(Time.get_ticks_msec() - t0) / 1000.0, sitio.limpio])
+				if not hechas.has("fuera"):
+					print("   revienta a los %.1f s: %s; puertas que no se abren %d (esperado: 18 ratas, 10 dormidas, 1 reina; 0)" % [
+						(Time.get_ticks_msec() - t0) / 1000.0, cuantas.call(), cerradas.call()])
+					hechas["fuera"] = true
+				var reina: Node2D = get_tree().get_nodes_in_group("zombis").filter(func(z): return z.get_meta("tipo") == "reina")[0]
 				momento = reina.estado if reina.estado != "cayendo" or reina.t > 0.25 else ""
 			elif e.rajas > 0:
 				momento = "rajas-%d" % e.rajas
@@ -6714,23 +6837,46 @@ func probar_terrario() -> void:
 				momento = "mutando"
 			elif e.lleno > 0.3:
 				momento = "llenando"
-			elif e.empezada and e.tiempo > 0.0 and e.alarma:
-				momento = "alarma"
+			elif e.empezada and e.alarma:
+				momento = "alarma" if hechas.has("empieza") else "empieza"
 			if momento != "" and not hechas.has(momento):
 				hechas[momento] = true
-				await get_tree().create_timer(0.12).timeout
-				Captura.foto("captura-terrario-%s-%s.png" % [vez, momento])
-			if momento == "andar" and not johnny.escena and Temblor.desplazamiento.length() < 1.0:
+				await get_tree().create_timer(1.0 if momento == "empieza" else 0.12).timeout
+				Captura.foto("captura-terrario-%s.png" % momento)
+			if e.datos.hecho and not johnny.escena and Temblor.desplazamiento.length() < 1.0:
 				break
-		print("   %s; Johnny, parado: %s (esperado: %s); al final, libre: %s; vista: %s (esperado: true)" % [hechas.keys(), parado,
-			vez == "entera", not johnny.escena, Guardado.cinematica_vista("reina")])
-		if reina:
-			reina.recibir_golpe(99999, Vector2.RIGHT)
-			await get_tree().create_timer(1.8).timeout
-			reina.recibir_golpe(99999, Vector2.RIGHT)
-			await get_tree().create_timer(1.6).timeout
-			Captura.foto("captura-terrario-%s-despues.png" % vez)
-			print("   muerta la reina (%s), la sala, limpia: %s (esperado: true); el terrario: %s" % [reina.estado, sitio.limpio, e.terrario.datos.tipo])
+		print("   %s; al final, Johnny libre %s; vista %s; mordiscos en la escena %d (esperado: true, true, 0)" % [hechas.keys(), not johnny.escena,
+			Guardado.cinematica_vista("reina"), mordido_en_escena])
+		# a golpes: las de las demás estancias siguen dormidas, y por cada una que cae viene otra
+		for tanda in 3:
+			for z in get_tree().get_nodes_in_group("zombis").filter(func(q): return q.get_meta("tipo") == "rata" and not q.dormido):
+				z.recibir_golpe(999, Vector2.RIGHT * 100.0)
+			await get_tree().create_timer(0.3).timeout
+			var quedan: Dictionary = cuantas.call()
+			await get_tree().create_timer(6.0).timeout
+			print("   a golpes, %d: quedan %s y, a los 6 s, %s (esperado: otra vez 18, 10 dormidas)" % [tanda + 1, quedan, cuantas.call()])
+		Captura.foto("captura-terrario-nuevas.png")
+		johnny.oir_disparo()
+		await get_tree().create_timer(6.0).timeout
+		var cerca: int = get_tree().get_nodes_in_group("zombis").filter(func(z): return mapa.zona_en(z.position) == e.datos.sala).size()
+		print("   tras un tiro: %s, y en la sala de Johnny %d de 19 (esperado: 0 dormidas)" % [cuantas.call(), cerca])
+		Captura.foto("captura-terrario-tiro.png")
+		for golpe in 2:
+			for z in get_tree().get_nodes_in_group("zombis"):
+				if z.get_meta("tipo") == "reina":
+					if z.bajo_tierra:
+						z.salir_a_la_luz()
+					z.recibir_golpe(99999, Vector2.RIGHT)
+			await get_tree().create_timer(2.2).timeout
+		var sin_reina: Dictionary = cuantas.call()
+		await get_tree().create_timer(6.0).timeout
+		print("   sin la reina: %s; a los 6 s, %s (esperado: 0 reinas y las mismas ratas); limpia %s (esperado: false)" % [sin_reina, cuantas.call(), sitio.limpio])
+		for z in get_tree().get_nodes_in_group("zombis"):
+			if z.bajo_tierra:
+				z.salir_a_la_luz()
+			z.recibir_golpe(999, Vector2.RIGHT)
+		await get_tree().create_timer(6.0).timeout
+		print("   muertas todas: %s; limpia %s, la salida cerrada %s (esperado: 0 y 0; true, false)" % [cuantas.call(), sitio.limpio, cerrada])
 	get_tree().quit()
 
 
@@ -6787,7 +6933,7 @@ func probar_salas_torre() -> void:
 			break
 	await get_tree().create_timer(2.0).timeout
 	var sitio: Dictionary = planta.sitios[aqui]
-	print("Salas: dentro de «%s», cerrada %s (esperado: animalario, true); vistos %s (esperado: la rata)" % [sitio.get("tienda", ""), cerrada, Guardado.cargar().bestiario])
+	print("Salas: dentro de «%s», cerrada %s (esperado: animalario, true); vistos %s (esperado: las dos)" % [sitio.get("tienda", ""), cerrada, Guardado.cargar().bestiario])
 	for z in get_tree().get_nodes_in_group("zombis"):
 		z.recibir_golpe(999, Vector2.RIGHT)
 	var sala: int = peligro_de("terrario").datos.sala
@@ -6801,7 +6947,7 @@ func probar_salas_torre() -> void:
 		await get_tree().create_timer(1.6).timeout
 		if sitio.limpio:
 			break
-	print("Salas: al final, limpio %s, cerrada %s (esperado: true, false); vistos %s; matados %s (esperado: 6 y 1)" % [sitio.limpio, cerrada,
+	print("Salas: al final, limpio %s, cerrada %s (esperado: true, false); vistos %s; matados %s (esperado: 18 o más y 1)" % [sitio.limpio, cerrada,
 		Guardado.cargar().bestiario, matados])
 	# sus fichas, en el ordenador
 	Guardado.cambiar(func(g): g.matados = matados.duplicate())
