@@ -1532,7 +1532,7 @@ func probar_tiendas_fijas() -> void:
 	for tipo in Tienda.PLANOS:
 		if solo != "" and tipo != solo or not Tienda.TIPOS.has(tipo):   # (ropa-antigua: el plano viejo, solo para la torre)
 			continue
-		for lado in ["abajo", "arriba"]:
+		for lado in (["abajo"] if tipo in Planta.SOLO_PUERTA_ARRIBA else ["abajo", "arriba"]):   # (el invernadero, nunca del revés)
 			var t := Tienda.generar(0, tipo, false, lado)
 			var esperado: int = 0
 			for s in t.salas:
@@ -3630,7 +3630,7 @@ func probar_departamentos() -> void:
 	for tipo in Tienda.de_edificio("torre"):
 		if solo != "" and tipo != solo:
 			continue
-		for lado in ["abajo", "arriba"]:
+		for lado in (["abajo"] if tipo in Planta.SOLO_PUERTA_ARRIBA else ["abajo", "arriba"]):   # (el invernadero, nunca del revés)
 			var t := Tienda.generar(0, tipo, false, lado)
 			var esperado: int = 0
 			for s in t.salas:
@@ -4023,11 +4023,11 @@ func probar_fuga() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F9 («Ir a»), con la puerta abajo y
-# arriba. Cuántos enemigos hay en cada estancia; y Johnny en la nave de cultivo. Fotos: captura-invernadero-<lado>-puerta.png (recién
+# Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F9 («Ir a»), con la puerta abajo
+# (del revés ya no sale). Cuántos enemigos hay en cada estancia; y Johnny en la nave de cultivo. Fotos: captura-invernadero-<lado>-puerta.png (recién
 # entrado), -nave.png y -centro.png
 func probar_invernadero() -> void:
-	for lado in ["abajo", "arriba"]:
+	for lado in ["abajo"]:   # (desde el 21 dic, nunca del revés: Planta.SOLO_PUERTA_ARRIBA)
 		for intento in 60:
 			Planta.semilla = 3500 + intento
 			await ir_a_sala_de_torre("invernadero")
@@ -4056,6 +4056,41 @@ func probar_invernadero() -> void:
 		johnny.get_node("Camara").reset_smoothing()
 		await get_tree().create_timer(0.4).timeout
 		Captura.foto("captura-invernadero-%s-centro.png" % lado)
+	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --planta-madre" (21 dic): la planta madre del invernadero (peligros/planta_madre.gd), en la pared de
+# arriba de la nave, sin enemigos y con Johnny delante, y cómo se marchita: un estado por cada válvula cerrada, hasta muerta. Y que el
+# invernadero nunca sale del revés (Planta.SOLO_PUERTA_ARRIBA): con 30 semillas, siempre con la entrada abajo. Fotos:
+# captura-planta-madre.png y captura-planta-madre-estado<N>.png
+func probar_planta_madre() -> void:
+	var lados := {}
+	for intento in 30:
+		Planta.semilla = 3500 + intento
+		await ir_a_sala_de_torre("invernadero")
+		var lado: String = planta.sitios[aqui].apt.entrada.lado
+		lados[lado] = lados.get(lado, 0) + 1
+	Planta.semilla = 0
+	print("Planta madre: el invernadero, con la entrada %s (esperado: siempre abajo)" % [lados])
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.queue_free()
+	var p: Node = peligro_de("planta_madre")
+	if p == null:
+		Captura.fallar("no hay planta madre en el invernadero")
+		return
+	johnny.position = Vector2((p.nave.c0 + p.nave.ancho / 2.0) * 32.0 + 90.0, (p.nave.f0 + 6.5) * 32.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.5).timeout
+	Captura.foto("captura-planta-madre.png")
+	var antes: int = p.dibujo.frame
+	await get_tree().create_timer(0.35).timeout
+	print("Planta madre: el latido de las raíces, del fotograma %d al %d (esperado: distintos)" % [antes, p.dibujo.frame])
+	for e in range(1, 5):
+		p.poner_estado(e)
+		await get_tree().create_timer(0.1).timeout
+		Captura.foto("captura-planta-madre-estado%d.png" % e)
 	get_tree().quit()
 
 

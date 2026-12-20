@@ -85,6 +85,9 @@ static var joyeria_planta := 0
 # Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar; el animalario, desde el 20 dic, el dueño). En la
 # planta 14, donde solo caben dos, se sortean (salas_de_torre)
 const SALAS_TORRE := ["especimenes", "laboratorio", "animalario"]
+# Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
+# el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
+const SOLO_PUERTA_ARRIBA := ["invernadero"]
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -331,6 +334,15 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		# y, en otra puerta normal, el laboratorio (9 dic, el dueño) y el animalario (20 dic, el dueño; salas_de_torre),
 		# y las demás, si quedan, cerradas con su cartel de «CERRADO» (puerta.gd)
 		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else salas_de_torre(libres.size() - 1)
+		# (las de SOLO_PUERTA_ARRIBA, las primeras: se reparten por el orden de los huecos, y los de arriba van delante; y la oficina,
+		# si no, abajo, para que no les quite el único hueco de arriba que haya)
+		var solo_arriba: Array = salas_torre.filter(func(t): return t in SOLO_PUERTA_ARRIBA)
+		if not solo_arriba.is_empty():
+			salas_torre = solo_arriba + salas_torre.filter(func(t): return t not in SOLO_PUERTA_ARRIBA)
+			var de_arriba := libres.filter(func(h): return h.dir == "arriba")
+			if de_jefa.dir == "arriba" and de_arriba.size() <= solo_arriba.size():
+				var de_abajo := libres.filter(func(h): return h.dir != "arriba")
+				de_jefa = de_abajo[rng.randi() % de_abajo.size()]
 		for h in libres:
 			if h == de_jefa:
 				tipo_de[h.letra] = "oficina"

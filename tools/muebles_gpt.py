@@ -568,6 +568,14 @@ MUEBLES = {
     "invbalda": ("assets/sources/invernadero-gpt/balda-gpt.webp", "assets/sprites/mueble-invbalda.png", 64, 37, True, (), ((439, 261), (474, 317))),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
+    # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en
+    # estrella, en sus cinco estados (viva y marchitándose con cada válvula cerrada, hasta muerta), todos recortados por la misma caja
+    # (RECORTE) para que encajen uno encima de otro
+    "planta_viva": ("assets/sources/planta-madre-gpt/planta-viva-gpt.webp", "assets/sprites/planta-madre-viva.png", 160, 109, False),
+    "planta_marchita1": ("assets/sources/planta-madre-gpt/planta-marchita-1-gpt.webp", "assets/sprites/planta-madre-marchita1.png", 160, 109, False),
+    "planta_marchita2": ("assets/sources/planta-madre-gpt/planta-marchita-2-gpt.webp", "assets/sprites/planta-madre-marchita2.png", 160, 109, False),
+    "planta_marchita3": ("assets/sources/planta-madre-gpt/planta-marchita-3-gpt.webp", "assets/sprites/planta-madre-marchita3.png", 160, 109, False),
+    "planta_muerta": ("assets/sources/planta-madre-gpt/planta-muerta-gpt.webp", "assets/sprites/planta-madre-muerta.png", 160, 109, False),
 }
 
 
@@ -577,6 +585,8 @@ RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42,
            "assets/sources/animalario-gpt/muro-colonias-gpt.webp": (18, 14, 782, 524), "assets/sources/animalario-gpt/muro-colonias-roto-gpt.webp": (17, 16, 783, 524),
            "assets/sources/animalario-gpt/terrario-reina-gpt.webp": (14, 15, 786, 524), "assets/sources/animalario-gpt/terrario-reina-roto-gpt.webp": (14, 10, 786, 524),
            "assets/sources/animalario-gpt/puesto-vigilancia-gpt.webp": (77, 27, 723, 790), "assets/sources/animalario-gpt/carro-comida-gpt.webp": (71, 35, 761, 778)}
+RECORTE.update({f"assets/sources/planta-madre-gpt/planta-{n}-gpt.webp": (14, 4, 785, 528)
+                for n in ("viva", "marchita-1", "marchita-2", "marchita-3", "muerta")})
 
 
 def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):

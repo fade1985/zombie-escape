@@ -204,6 +204,11 @@ static func de_tienda(sitio: Dictionary) -> Array:
 			for s in sitio.apt.salas:
 				if s.uso == "tienda":
 					torre = {"tipo": "terrario", "sala": s.id, "hecho": false}
+		"invernadero":
+			# (20 dic, el dueño) la planta madre, pegada a la pared en el medio de la nave de cultivo (planta_madre.gd)
+			for s in sitio.apt.salas:
+				if s.uso == "tienda":
+					torre = {"tipo": "planta_madre", "sala": s.id, "hecho": false}
 	if not torre.is_empty():
 		lista.append(torre)
 	return lista
