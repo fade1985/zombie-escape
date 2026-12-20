@@ -159,6 +159,10 @@ const MUEBLES := {
 	"invincubadora": {"len": 112, "dep": 32, "paredes": "", "archivo": "incubadora-gpt"},
 	"investanteria": {"len": 128, "dep": 44, "paredes": "", "archivo": "estanteria-luces-gpt"},
 	"invcrecimiento": {"len": 136, "dep": 44, "paredes": "", "archivo": "camara-crecimiento-gpt"},
+	# y los del secadero y extracción (20 dic, el dueño; de sus fotos): el evaporador rotativo, con el veneno de la flor, y el frigorífico de
+	# muestras, con los viales
+	"invevaporador": {"len": 88, "dep": 32, "paredes": "", "archivo": "evaporador-gpt"},
+	"invfrigorifico": {"len": 116, "dep": 44, "paredes": "", "archivo": "frigorifico-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1388,6 +1392,12 @@ const SALAS := {
 	"germinacion-invernadero": {"colocados": {
 		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 7.0, "libre", 6.0]],
 		"arriba": [["investanteria", 2.2], ["invincubadora", 7.0], ["invcrecimiento", 11.75]]}},
+	# el secadero y extracción del invernadero (14 × 10): en la pared de arriba, a la izquierda, el frigorífico de muestras (con la puerta
+	# abajo, esa pared tiene en medio la puerta a la nave), y suelto en medio de la sala, que se pueda rodear, el evaporador rotativo. (A la
+	# derecha de la pared de arriba irá el secador de bandejas)
+	"secadero-invernadero": {"colocados": {
+		"abajo": [["invfrigorifico", 2.0], ["invevaporador", 7.0, "libre", 6.0]],
+		"arriba": [["invfrigorifico", 2.0], ["invevaporador", 7.0, "libre", 6.0]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

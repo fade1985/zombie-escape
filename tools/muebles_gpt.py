@@ -555,6 +555,10 @@ MUEBLES = {
     "invincubadora": ("assets/sources/invernadero-gpt/incubadora-gpt.webp", "assets/sprites/mueble-invincubadora.png", 56, 58, True),
     "investanteria": ("assets/sources/invernadero-gpt/estanteria-luces-gpt.webp", "assets/sprites/mueble-investanteria.png", 64, 67, True, (), ((196, 449), (600, 440))),
     "invcrecimiento": ("assets/sources/invernadero-gpt/camara-crecimiento-gpt.webp", "assets/sprites/mueble-invcrecimiento.png", 68, 66, True),
+    # y los del secadero y extracción (20 dic, el dueño; de sus fotos): el evaporador rotativo, suelto (sin los huecos entre el cristal y la
+    # barra), y el frigorífico de muestras, para la pared (no asoma por encima del tabique: 58 de ancho)
+    "invevaporador": ("assets/sources/invernadero-gpt/evaporador-gpt.webp", "assets/sprites/mueble-invevaporador.png", 44, 72, True, (), ((291, 409), (317, 158), (314, 291), (425, 568), (441, 453))),
+    "invfrigorifico": ("assets/sources/invernadero-gpt/frigorifico-gpt.webp", "assets/sprites/mueble-invfrigorifico.png", 58, 70, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

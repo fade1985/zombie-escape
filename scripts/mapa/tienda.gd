@@ -98,7 +98,7 @@ const TIPOS := {
 	"animalario": {"nombre": "Animalario", "neon": "ANIMALARIO", "salas": ["vestuario", "ensayos", "necropsia", "cuarentena"], "venta": "Sala de colonias",   # [traducir]
 		"color": Color("#ffd9d2"), "edificio": "torre", "limpia": true},
 	# (20 dic, el dueño) el invernadero, donde Velaria cultiva la flor de la que sale el VD-7: del mismo tamaño, en cuatro estancias (su
-	# plano, PLANOS "invernadero"), todas con la luz blanca de la torre; la sala grande es la nave de cultivo ("venta"); de momento, con muebles solo ella y la germinación. Aún sin salir en la partida
+	# plano, PLANOS "invernadero"), todas con la luz blanca de la torre; la sala grande es la nave de cultivo ("venta"); de momento, sin muebles en el vestíbulo de trasplantes. Aún sin salir en la partida
 	# (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo invernadero
 	"invernadero": {"nombre": "Invernadero", "neon": "INVERNADERO", "salas": ["trasplantes", "germinacion", "secadero"], "venta": "Nave de cultivo",   # [traducir]
 		"color": Color("#ecd2ff"), "edificio": "torre", "limpia": true},
