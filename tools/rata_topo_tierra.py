@@ -4,13 +4,16 @@ Sale en assets/sprites/rata-topo-tierra.png, en casillas de 44 × 30 píxeles (e
   fila 0: el bulto (4 dibujos, las placas bailan)      fila 1: el surco levantado (4 distintos)
   fila 2: el mismo surco, ya hundido (4)               fila 3: el agujero abriéndose (4; el último, abierto)
   fila 4: el borde de delante del agujero (4, a la vez que los de la fila 3): va por encima de la rata y le tapa los pies
-Uso (desde la carpeta del proyecto):  py tools/rata_topo_tierra.py
+Y otra igual con el doble de tamaño, para la reina (assets/sprites/rata-reina-tierra.png, casillas de 88 × 60): no es la pequeña
+agrandada, que se le verían los píxeles gordos, sino dibujada más grande, con más trozos.
+Uso (desde la carpeta del proyecto):  py tools/rata_topo_tierra.py          y    py tools/rata_topo_tierra.py reina
 """
-import math, random
+import math, random, sys
 from PIL import Image
 
-W, H = 44, 30
-CX, CY = 22, 16
+K = 2 if 'reina' in sys.argv else 1
+W, H = 44 * K, 30 * K
+CX, CY = 22 * K, 16 * K
 BORDE = (13, 9, 12)
 TIERRA = [(52, 36, 28), (78, 55, 40), (104, 76, 54), (130, 98, 70)]
 LOSA = [(70, 74, 86), (98, 103, 116), (128, 133, 146), (160, 165, 176)]
@@ -28,6 +31,9 @@ def contorno(im):
 
 def monton(rx, ry, alto, trozos, semilla, baile=0, losas=0.5, cy=CY):
     """Un montón de trozos (placas y terrones): cada píxel es del trozo más cercano; entre trozos, la grieta oscura."""
+    rx, ry, cy = rx * K, ry * K, cy * K
+    alto = round(alto * K * 0.9) if K > 1 else alto
+    trozos = round(trozos * 1.8) if K > 1 else trozos
     r = random.Random(semilla)
     ps = []
     for i in range(trozos):
@@ -92,16 +98,17 @@ for n in range(4):
     rx, ry = 20 * k, 10 * k
     im = monton(rx, ry, 2, 16, 77, 0, 0.45, 17)
     px = im.load()
-    hx, hy = rx * 0.68, ry * 0.58
+    hx, hy = rx * K * 0.68, ry * K * 0.58
     for y in range(H):
         for x in range(W):
-            d = math.hypot((x + 0.5 - CX) / hx, (y + 0.5 - 16) / hy)
+            d = math.hypot((x + 0.5 - CX) / hx, (y + 0.5 - CY) / hy)
             if d < 1:
-                px[x, y] = ((6, 4, 7) if d < 0.8 or y > 16 else (30, 20, 18)) + (255,)
+                px[x, y] = ((6, 4, 7) if d < 0.8 or y > CY else (30, 20, 18)) + (255,)
     poner(im, n, 3)
     # delante: un montoncito que sube un poco por encima del canto del agujero
     f = monton(rx, ry * 0.5, 4, 14, 91, 0, 0.4, 17 + ry * 0.52)
     poner(f, n, 4)
 
-hoja.save('assets/sprites/rata-topo-tierra.png')
-print('assets/sprites/rata-topo-tierra.png', hoja.size)
+DESTINO = 'assets/sprites/%s-tierra.png' % ('rata-reina' if K > 1 else 'rata-topo')
+hoja.save(DESTINO)
+print(DESTINO, hoja.size)

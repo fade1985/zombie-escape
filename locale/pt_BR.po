@@ -1887,7 +1887,7 @@ msgstr "VOCÊ TÁ PRESO!"
 msgid "¡EL ESCUDO AGUANTA!"
 msgstr "O ESCUDO AGUENTA!"
 
-#: scripts/jefes/antidisturbios.gd
+#: scripts/jefes/antidisturbios.gd scripts/zombis/zombi_reina.gd
 msgid "¡CLONC!"
 msgstr "CLONC!"
 

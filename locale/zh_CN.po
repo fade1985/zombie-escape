@@ -1885,7 +1885,7 @@ msgstr "你被捕了！"
 msgid "¡EL ESCUDO AGUANTA!"
 msgstr "盾牌还撑得住！"
 
-#: scripts/jefes/antidisturbios.gd
+#: scripts/jefes/antidisturbios.gd scripts/zombis/zombi_reina.gd
 msgid "¡CLONC!"
 msgstr "当！"
 

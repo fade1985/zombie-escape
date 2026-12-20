@@ -19,7 +19,7 @@ ESTADOS = {"walk": "andar", "idle": "reposo", "attack": "ataque", "hurt": "golpe
            # gritar señalando, encogerse de miedo y, encogido, morir (tools/superviviente.py)
            "teclear": "teclear", "hablar": "hablar", "encogido": "encogido", "morir": "morir", "quemarse": "quemarse",
            # las de la rata topo del animalario (tools/rata_topo_limpiar.py): cavar hasta desaparecer, salir del suelo mordiendo y oler el aire
-           "meterse": "meterse", "salir": "salir", "olisquear": "olisquear",
+           "meterse": "meterse", "salir": "salir", "olisquear": "olisquear", "romperse": "romperse",   # (y la reina, cuando se le rompen las placas)
            "salto": "salto"}   # y el salto del durmiente grande de la Sala de especímenes (tools/hoja_112.py)
 # Direcciones: sur, sureste, este, noreste, norte, noroeste, oeste, suroeste
 DIRS = {"south": "s", "south-east": "se", "east": "e", "north-east": "ne",

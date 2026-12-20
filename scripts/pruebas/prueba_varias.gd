@@ -6523,3 +6523,122 @@ func probar_rata() -> void:
 	print("Ratas muertas: %d de 5; siguen contando %d (esperado: 0)" % [grupo.filter(func(z): return z.estado == "muerto").size(),
 		get_tree().get_nodes_in_group("zombis").size()])
 	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --reina" (20 dic): la reina de las ratas topo, mutada (zombi_reina.gd), en la sala de
+# colonias. Su tamaño al lado de Johnny y de las obreras (captura-reina-tamano.png); un ataque con cada parte
+# (captura-reina-<parte>.png; herida, captura-reina-herida-<parte>.png), quieto (muerde) y apartándose (no); lo que le quita un
+# golpe andando y olisqueando; que ni un golpe de 999 la mata con placas, sino que se le rompen; y cómo muere. Con "--gif", además,
+# fotos seguidas (captura-reina-gif-NNN.png)
+func probar_reina() -> void:
+	Planta.departamento_forzado = "animalario"
+	var sitio := await ir_a_departamento("animalario", "abajo")
+	Planta.departamento_forzado = ""
+	if sitio.is_empty():
+		print("ERROR DE LA PRUEBA: no sale el animalario")
+		get_tree().quit()
+		return
+	for z in get_tree().get_nodes_in_group("zombis") + get_tree().get_nodes_in_group("aliados"):
+		z.queue_free()
+	var colonias: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	var centro: Vector2 = mapa.suelo_cerca(colonias.centro + Vector2(30, -120))
+	Luz.apagada = true
+	johnny.modo = "quieto"
+	johnny.global_position = centro
+	johnny.direccion = "s"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.5).timeout
+	var fila: Array = []
+	for i in 4:
+		var z: Node2D = meter_zombi(["rata", "reina", "reina", "reina"][i], johnny.position + Vector2([-75, 120, -240, 300][i], 0))
+		z.process_mode = Node.PROCESS_MODE_DISABLED
+		z.mirar_hacia([Vector2.DOWN, Vector2.DOWN, Vector2.RIGHT, Vector2.LEFT][i])
+		z.poner_animacion("reposo")
+		for hijo in z.get_children():
+			if hijo is CanvasItem and not hijo in [z.sprite, z.get_node("Sombra")]:
+				hijo.visible = false
+		fila.append(z)
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-reina-tamano.png")
+	for z in fila:
+		z.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	var gif := "--gif" in OS.get_cmdline_user_args()
+	var cuenta := [0]
+	var foto_gif := func(paso: int) -> void:
+		if gif and paso % 5 == 0:
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-reina-gif-%03d.png" % cuenta[0])
+			cuenta[0] += 1
+	johnny.vida = 100
+	var reina: Node2D = meter_zombi("reina", centro + Vector2(260, 10))
+	reina.espera = 0.6
+	for herida in [false, true]:
+		for aparta in [false, true]:
+			reina.espera = 0.6
+			johnny.global_position = centro
+			var antes: int = reina.vida
+			if reina.estado == "andar":
+				reina.recibir_golpe(20, Vector2.RIGHT * 100.0)
+			var andando: int = antes - reina.vida
+			var partes: Array = []
+			var golpes := 0
+			var enterrada := 0
+			var fuera := 0
+			for paso in 900:
+				await get_tree().physics_frame
+				await foto_gif.call(paso)
+				if partes.is_empty() or partes[-1] != reina.estado:
+					partes.append(reina.estado)
+				var marca := "foto_%s_%s" % [herida, reina.estado]
+				if reina.t > 0.3 and not aparta and reina.estado in reina.PROPIOS and not reina.has_meta(marca):
+					reina.set_meta(marca, true)
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-reina-%s%s.png" % ["herida-" if herida else "", reina.estado])
+				if johnny.invulnerable > 0.0:
+					golpes += 1
+					johnny.invulnerable = 0.0
+				johnny.vida = 100
+				if aparta:
+					johnny.global_position = centro + (Vector2(-150, 0) if reina.estado in ["temblor", "salir", "olisquear"] else Vector2.ZERO)
+				antes = reina.vida
+				if reina.estado == "bajo":
+					reina.recibir_golpe(20, Vector2.RIGHT * 100.0)
+					reina.herir(5.0)
+					enterrada += antes - reina.vida
+				if reina.estado == "olisquear" and reina.t > 0.5 and fuera == 0:
+					reina.recibir_golpe(20, Vector2.RIGHT * 100.0)
+					fuera = antes - reina.vida
+				if reina.estado == "andar" and "olisquear" in partes:
+					break
+				if mapa.zona_en(reina.global_position) < 0:
+					print("ERROR: la reina, en una pared (%s, %s)" % [reina.estado, reina.global_position])
+			print("Reina %s (%s): %s; muerde %d (esperado: %d); un golpe de 20, andando: %d (%s); bajo tierra: %d (esperado: 0); olisqueando: %d (esperado: 20)" % [
+				"herida" if herida else "con placas", "se aparta" if aparta else "quieto", partes, golpes, 0 if aparta else 1,
+				andando, "esperado: 20" if herida else "esperado: 2", enterrada, fuera])
+		if not herida:
+			reina.recibir_golpe(999, Vector2.RIGHT * 100.0)
+			print("Reina, golpe de 999 con placas: vida %d de %d, %s (esperado: se queda en más de la mitad o romperse)" % [reina.vida, reina.vida_max, reina.estado])
+			if reina.placas and reina.estado != "romperse":
+				reina.recibir_golpe(9999, Vector2.RIGHT * 100.0)
+			var fotos := 0
+			for paso in 200:
+				await get_tree().physics_frame
+				await foto_gif.call(paso)
+				if paso in [10, 34, 42, 60]:
+					fotos += 1
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-reina-romperse-%d.png" % fotos)
+				if reina.estado != "romperse":
+					break
+			print("Reina, rota: placas %s (esperado: false); vida %d de %d (esperado: la mitad); %s" % [reina.placas, reina.vida, reina.vida_max, reina.estado])
+	reina.recibir_golpe(999, Vector2.RIGHT * 120.0)
+	for paso in 130:
+		await get_tree().physics_frame
+		await foto_gif.call(paso)
+		if paso == 30:
+			Captura.foto("captura-reina-cayendo.png")
+	Captura.foto("captura-reina-muerta.png")
+	print("Reina, al final: %s (esperado: muerto); siguen contando %d (esperado: 0)" % [reina.estado, get_tree().get_nodes_in_group("zombis").size()])
+	get_tree().quit()

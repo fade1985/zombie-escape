@@ -5,6 +5,7 @@ class_name TierraTopo
 extends Node2D
 
 const HOJA := preload("res://assets/sprites/rata-topo-tierra.png")
+const HOJA_REINA := preload("res://assets/sprites/rata-reina-tierra.png")   # la de la reina: el doble de grande
 const CASILLA := Vector2(44, 30)
 const CENTRO := Vector2(22, 17)   # el punto de la casilla que va en su sitio
 const ABRE := 0.3                 # lo que tarda en abrirse el agujero
@@ -16,7 +17,7 @@ const MAXIMO := 90                # trozos a la vez: si hay más, se quitan los 
 var tipo := "agujero"
 var t := 0.0
 var version := 0
-var escala := 1.0   # (para la reina, más adelante: el doble)
+var escala := 1.0   # (la de la reina, 2: con su hoja, que no es la otra agrandada)
 
 
 static func poner(sala: Node, tipo_: String, donde: Vector2, escala_ := 1.0) -> TierraTopo:
@@ -57,5 +58,6 @@ func fase() -> int:
 
 
 static func pintar(quien: CanvasItem, columna: int, fila: int, donde: Vector2, escala_ := 1.0) -> void:
-	quien.draw_texture_rect_region(HOJA, Rect2(donde - CENTRO * 2.0 * escala_, CASILLA * 2.0 * escala_),
-		Rect2(Vector2(columna, fila) * CASILLA, CASILLA))
+	var casilla := CASILLA * escala_
+	quien.draw_texture_rect_region(HOJA_REINA if escala_ > 1.0 else HOJA, Rect2(donde - CENTRO * 2.0 * escala_, casilla * 2.0),
+		Rect2(Vector2(columna, fila) * casilla, casilla))

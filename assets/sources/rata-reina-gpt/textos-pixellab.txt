@@ -1,0 +1,25 @@
+PIXELLAB: LA REINA MUTADA DE LAS RATAS TOPO (176 px, 20 dic)
+Referencia: referencia-176.png (de reina-mutada-gpt.webp, de GPT, con py tools/rata_reina_referencia.py). En el juego, a 72/112 de su
+tamaño (72 píxeles de ancho de frente, el doble que la obrera).
+Cinco direcciones: south, south-east, east, north-east y north; las del oeste, en espejo.
+
+Con placas: «Rata topo reina mutada 176», id 6870e444-96f9-4932-b3dc-62549109a2ba (v3 con referencia, quadruped, bear: 4).
+La prueba de perfil costó 9 (de ella solo se usa «salir mordiendo»; «andar» y «andar pesado» no valen).
+No borrar nada en PixelLab sin permiso del dueño.
+
+LAS PLACAS SE LE ROMPEN A MEDIA VIDA (lo decidió el dueño, 20 dic): hay dos juegos de vistas, con el mismo cuerpo.
+  pixellab/poses              con placas; de espaldas vale north-nuca.png (py tools/rata_reina_nuca.py)
+  pixellab/poses-sin-placas   la BUENA sin placas: estado «Sin placas» de la misma reina, id 2952829c-c064-40bb-8a15-2d92895bc5dd
+                              (create_character_state, 25 generaciones: todas las vistas a la vez y el mismo animal). Piel verde como el
+                              resto, heridas rojas y trozos de placa clavados. El lomo entero en carne viva NO: parecían placas rosas.
+Para animar: modo pixminimax (1 por dirección con 8 fotogramas); la de espaldas con placas, con north-nuca.png de custom_start_frame_url.
+Lo que no valió (10): edit_image_pro_flash sobre la de frente (6, pintaba las placas de rojo) y el personaje
+319db286-b65d-4296-86ab-6632742e49c0 (4, al girarla salía otro animal). Gastado hasta aquí: 44.
+
+ANIMADA ENTERA (20 dic, 64 generaciones; 108 con todo). Modo pixminimax, 1 por dirección (el andar de 16 fotogramas, 1 o 2).
+Los textos están en PixelLab, en cada animación. En pixellab/crudo, tal como salen (placas = 6870e444, heridas = 2952829c); con
+py tools/rata_reina_limpiar.py salen limpias y en el mismo sitio, en pixellab/animaciones:
+  con placas: andar, meterse, salir, olisquear, golpe, romperse (12; del cuerpo con placas al de sin ellas, con end_frame_url)
+  sin placas: andar, meterse, salir, olisquear, golpe, muerte (12)
+Lo que se aprendió: de espaldas, «rear view of a huge hairless green wrinkled animal... its face, eyes and mouth are never visible» y
+no nombrar al animal; en north-east, decir que la cabeza no se gira hacia el que mira, o le pinta un ojo de dibujo animado.

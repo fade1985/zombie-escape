@@ -578,6 +578,9 @@
 #   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
 #                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
+#   --reina             (con --edificio torre) la reina de las ratas topo, mutada (20 dic): su tamaño, un ataque entero, que los
+#                       golpes rebotan menos cuando olisquea, cómo se le rompen las placas a media vida (ni un golpe enorme la
+#                       mata antes), el ataque herida y cómo muere (con --gif, fotos seguidas) [prueba_varias.gd]
 #   --fuga              (con --edificio torre) la cinemática de la fuga del laboratorio, con la puerta abajo y arriba [prueba_sitios.gd]
 #   --durmiente-fuego   el durmiente de fuego del laboratorio (19 dic): su tamaño, soplando hacia los 8 lados, lo que quita, que
 #                       apartándose no da, que la pared lo corta, que el fuego no le quema y cómo cae [prueba_varias.gd]
@@ -1568,6 +1571,9 @@ func empezar_prueba() -> void:
 	elif "--sala-entera" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_entera()
+	elif "--reina" in args:
+		set_process(false)   # sin la prueba larga
+		probar_reina()
 	elif "--rata" in args:
 		set_process(false)   # sin la prueba larga
 		probar_rata()

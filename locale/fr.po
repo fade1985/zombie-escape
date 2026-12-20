@@ -1887,7 +1887,7 @@ msgstr "TU ES ARRÊTÉ !"
 msgid "¡EL ESCUDO AGUANTA!"
 msgstr "LE BOUCLIER TIENT !"
 
-#: scripts/jefes/antidisturbios.gd
+#: scripts/jefes/antidisturbios.gd scripts/zombis/zombi_reina.gd
 msgid "¡CLONC!"
 msgstr "CLONG !"
 

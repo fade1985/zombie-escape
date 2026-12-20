@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/personajes/zombi_normal.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/zombis/zombi_reina.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/rata-reina.tres" id="ropa"]
+
+[sub_resource type="CircleShape2D" id="cuerpo"]
+radius = 18.0
+
+[node name="Zombi" instance=ExtResource("base")]
+script = ExtResource("script")
+vida_max = 260
+velocidad = 75.0
+dano = 20
+radio = 42.0
+empuje = 0.2
+giro = 6.0
+bamboleo = 0.05
+altura = 106.0
+ropas = Array[SpriteFrames]([ExtResource("ropa")])
+
+[node name="Sombra" parent="." index="0"]
+position = Vector2(0, 16)
+ancho = 136.0
+alto = 46.0
+
+[node name="Choque" parent="." index="1"]
+shape = SubResource("cuerpo")
+
+[node name="Sprite" parent="." index="2"]
+position = Vector2(0, 26)
+sprite_frames = ExtResource("ropa")
+offset = Vector2(-77, -106)
+
+[node name="Agente" parent="." index="3"]
+max_speed = 75.0

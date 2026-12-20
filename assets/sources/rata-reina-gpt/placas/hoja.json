@@ -1,0 +1,15 @@
+{
+  "sprite": "rata-reina",
+  "lienzo": {"casilla": 240, "pose": 176},
+  "sin_oeste": true,
+  "reposo": {"cintura": 100, "baja": 3},
+  "reducir": {"casilla": 154, "pies": [77, 132], "borde": "#050202"},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 14},
+    "hurt": {"de": "golpe", "desde": 1, "duracion": 0.4},
+    "meterse": {"de": "meterse", "desde": 1, "duracion": 1.2},
+    "salir": {"de": "salir", "duracion": 0.85, "impacto": 3},
+    "olisquear": {"de": "olisquear", "desde": 2, "fps": 6, "bucle": true},
+    "romperse": {"de": "romperse", "desde": 1, "duracion": 1.3}
+  }
+}

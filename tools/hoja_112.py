@@ -38,6 +38,8 @@ La ficha (hoja.json), por ejemplo la de la dependienta:
   - "lienzo": {"casilla": 220, "pose": 160}: si el personaje no es de 112 (el de las uñas, 23 nov, se hizo a 160 para
     que tuviera más detalle): la pose de pie mide "pose" y las animaciones van en una casilla de "casilla" (las de
     otro tamaño se ponen en su centro). Los pies, en el centro y 2 píxeles por encima de lo de abajo de la pose.
+  - "sin_oeste": true: sin las tres direcciones del oeste, para que la hoja pese casi la mitad (la reina de las ratas topo, 20 dic):
+    su script da la vuelta al dibujo (flip_h; zombi_reina.gd, mirar_hacia).
   - Si una dirección tiene menos fotogramas que south (el andar north-east de la dependienta, 7 y no 8), cada uno dura
     algo más para que vaya al mismo ritmo.
 
@@ -586,6 +588,11 @@ if 'piel_verde' in FICHA:
 
 # ═════════════ Hoja apretada ═════════════
 # cada fotograma distinto, recortado con su aire; los repetidos (el grito en las 8 direcciones...), una sola vez
+if FICHA.get('sin_oeste'):
+    for _, b, _ in bloques:
+        for d in ESPEJO:
+            b.pop(d, None)
+    DIRS = PROPIAS
 unicos, trozos = {}, []
 for _, b, _ in bloques:
     for fs in b.values():

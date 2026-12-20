@@ -1887,7 +1887,7 @@ msgstr "YOU'RE UNDER ARREST!"
 msgid "¡EL ESCUDO AGUANTA!"
 msgstr "THE SHIELD HOLDS!"
 
-#: scripts/jefes/antidisturbios.gd
+#: scripts/jefes/antidisturbios.gd scripts/zombis/zombi_reina.gd
 msgid "¡CLONC!"
 msgstr "CLANK!"
 

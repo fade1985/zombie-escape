@@ -25,3 +25,6 @@ web/*
 !web/.gdignore
 # Lo que crea la herramienta de Vercel
 .vercel/
+
+# Los fotogramas limpios de la reina de las ratas topo: copias de pixellab/crudo, se rehacen con py tools/rata_reina_limpiar.py
+assets/sources/rata-reina-gpt/*/animaciones/

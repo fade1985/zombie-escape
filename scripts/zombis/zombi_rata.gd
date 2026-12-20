@@ -6,25 +6,27 @@
 #   "temblor"    ha llegado: se para y el suelo tiembla, con el círculo de aviso. Es el momento de apartarse
 #   "salir"      sale mordiendo
 #   "olisquear"  fuera, oliendo el aire un par de segundos: es cuando hay que darle
-# Nunca atacan más de TURNOS a la vez: las demás corretean alrededor de Johnny esperando. La tierra: efectos/tierra_topo.gd.
+# Nunca atacan más de dos (turnos) a la vez: las demás corretean alrededor de Johnny esperando. La tierra: efectos/tierra_topo.gd.
 # El dibujo: assets/sources/rata-topo-gpt (tools/rata_topo_limpiar.py y tools/hoja_112.py).
 extends Zombi
 
-const TURNOS := 2
-const ATACA := 320.0         # a qué distancia de Johnny se mete en el suelo
-const RONDA := 170.0         # y a cuál le ronda mientras espera
-const RAPIDEZ_BAJO := 185.0  # por debajo del suelo (Johnny corre a 210)
-const BAJO_MAX := 4.5        # segundos como mucho bajo tierra: si no le pilla, sale donde esté
-const AVISO := 0.6           # lo que tiembla el suelo antes de salir
-const MORDISCO := 46.0       # hasta dónde muerde al salir
-const OLISQUEA := 2.4        # lo que se queda fuera oliendo el aire
-const ESPERA := [0.7, 1.8]   # y lo que tarda en poder volver a meterse
-const DENTRO := 0.55         # en qué punto de meterse ya no se le puede dar
-const FUERA := 0.22          # y en cuál de salir muerde (su hoja: "impacto")
-const SURCO := 24.0          # cada cuánto deja un trozo de surco
-const INTOCABLE := -9999.0   # su radio bajo tierra: ni los golpes, ni las balas, ni las explosiones, ni el apuntado le alcanzan
+# (sus números van en variables, y no en "const", porque la reina los cambia: zombi_reina.gd)
+var turnos := 2
+var ataca := 320.0         # a qué distancia de Johnny se mete en el suelo
+var ronda := 170.0         # y a cuál le ronda mientras espera
+var rapidez_bajo := 185.0  # por debajo del suelo (Johnny corre a 210)
+var bajo_max := 4.5        # segundos como mucho bajo tierra: si no le pilla, sale donde esté
+var aviso := 0.6           # lo que tiembla el suelo antes de salir
+var mordisco := 46.0       # hasta dónde muerde al salir
+var olisquea := 2.4        # lo que se queda fuera oliendo el aire
+var espera_entre := [0.7, 1.8]   # y lo que tarda en poder volver a meterse
+var dentro := 0.55         # en qué punto de meterse ya no se le puede dar
+var fuera := 0.22          # y en cuál de salir muerde (su hoja: "impacto")
+var surco := 24.0          # cada cuánto deja un trozo de surco
+var grande := 1.0          # su agujero y su tierra (la reina, el doble)
 # Dónde queda el suelo en sus dibujos de meterse y salir, según hacia dónde mira (en píxeles, desde el 0 del dibujo)
-const SUELO := {"s": 3, "se": 4, "so": 4, "e": 0, "o": 0, "ne": -1, "no": -1, "n": -4}
+var suelo_dibujo := {"s": 3, "se": 4, "so": 4, "e": 0, "o": 0, "ne": -1, "no": -1, "n": -4}
+const INTOCABLE := -9999.0   # su radio bajo tierra: ni los golpes, ni las balas, ni las explosiones, ni el apuntado le alcanzan
 const PROPIOS := ["meterse", "bajo", "temblor", "salir", "olisquear"]
 
 var bajo_tierra := false
@@ -48,12 +50,12 @@ func _ready() -> void:
 	delante = Node2D.new()
 	delante.draw.connect(func():
 		if is_instance_valid(agujero):
-			TierraTopo.pintar(delante, agujero.fase(), 4, Vector2.ZERO))
+			TierraTopo.pintar(delante, agujero.fase(), 4, Vector2.ZERO, grande))
 	delante.visible = false
 	add_child(delante)
 	bulto = Node2D.new()
 	bulto.z_index = -1   # por debajo de los muebles y de la gente
-	bulto.draw.connect(func(): TierraTopo.pintar(bulto, int(tiempo * 12.0) % 4, 0, Vector2.ZERO))
+	bulto.draw.connect(func(): TierraTopo.pintar(bulto, int(tiempo * 12.0) % 4, 0, Vector2.ZERO, grande))
 	bulto.visible = false
 	add_child(bulto)
 
@@ -70,7 +72,7 @@ func andar(delta: float, johnny: Node2D) -> void:
 		return
 	espera -= delta * ritmo
 	var d := distancia_a(johnny)
-	if espera <= 0.0 and d < ATACA and libre_hasta(johnny.global_position) and atacando() < TURNOS:
+	if espera <= 0.0 and d < ataca and libre_hasta(johnny.global_position) and atacando() < turnos:
 		empezar("meterse")
 		mirar_hacia(johnny.global_position - global_position)
 		poner_animacion("meterse", true)
@@ -78,11 +80,11 @@ func andar(delta: float, johnny: Node2D) -> void:
 		return
 	# mientras espera, le ronda: corre alrededor de él sin acercarse más de la cuenta
 	var meta := johnny.global_position
-	if d < RONDA * 1.4:
+	if d < ronda * 1.4:
 		if trabado > 0.3:
 			lado = -lado
 		var desde := johnny.global_position.direction_to(global_position)
-		meta = johnny.global_position + desde.rotated(lado * 0.7) * RONDA
+		meta = johnny.global_position + desde.rotated(lado * 0.7) * ronda
 	ir_hacia(delta, camino_hacia(meta), velocidad)
 
 
@@ -101,7 +103,7 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 				abrir_agujero()
 			if k > 0.2:
 				escarbar(delta, 26.0)
-			if k >= DENTRO and not bajo_tierra:
+			if k >= dentro and not bajo_tierra:
 				esconderse()
 			if k >= 0.99:
 				empezar("bajo")
@@ -114,21 +116,21 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 			bulto.position = Vector2(randi_range(-1, 1), sprite.position.y / 2.0 + randi_range(-1, 1)) * 2.0
 			bulto.queue_redraw()
 			escarbar(delta, 34.0)
-			Aviso.abanico(self, Vector2(0, 6), 0.0, PI, MORDISCO, clampf(t / AVISO, 0.0, 1.0), tiempo)
-			if t >= AVISO:
+			Aviso.abanico(self, Vector2(0, 6) * grande, 0.0, PI, mordisco, clampf(t / aviso, 0.0, 1.0), tiempo)
+			if t >= aviso:
 				asomar(johnny)
 		"salir":
 			pedir_velocidad(Vector2.ZERO)
 			var k := avance_animacion()
-			if not mordido and k >= FUERA:
+			if not mordido and k >= fuera:
 				mordido = true
-				if johnny and global_position.distance_to(johnny.global_position) < MORDISCO:
+				if johnny and global_position.distance_to(johnny.global_position) < mordisco:
 					Sonido.tocar("mordisco")
 					dar_zarpazo(johnny)
 		"olisquear":
 			pedir_velocidad(Vector2.ZERO)
-			if t >= OLISQUEA / ritmo:
-				espera = randf_range(ESPERA[0], ESPERA[1])
+			if t >= olisquea / ritmo:
+				espera = randf_range(espera_entre[0], espera_entre[1])
 				estado = "andar"
 
 
@@ -139,11 +141,11 @@ func ir_por_debajo(delta: float, johnny: Node2D) -> void:
 	if johnny and johnny.vivo:
 		meta = johnny.global_position + desvio
 	var llega := global_position.distance_to(meta) < 10.0
-	if llega or t > BAJO_MAX:
+	if llega or t > bajo_max:
 		# no sale debajo de un mueble: al suelo libre más cercano
 		var mapa := get_tree().get_first_node_in_group("mapa")
 		var sitio: Vector2 = mapa.suelo_cerca(global_position) if mapa else global_position
-		if sitio == Vector2.INF or sitio.distance_to(global_position) < 6.0 or t > BAJO_MAX + 2.0:
+		if sitio == Vector2.INF or sitio.distance_to(global_position) < 6.0 or t > bajo_max + 2.0:
 			if sitio != Vector2.INF:
 				global_position = sitio
 			empezar("temblor")
@@ -151,15 +153,15 @@ func ir_por_debajo(delta: float, johnny: Node2D) -> void:
 			return
 		meta = sitio
 	var hacia := global_position.direction_to(meta) if libre_hasta(meta) else camino_hacia(meta)
-	var paso := minf(RAPIDEZ_BAJO * delta, global_position.distance_to(meta))
+	var paso := minf(rapidez_bajo * delta, global_position.distance_to(meta))
 	var mapa_ := get_tree().get_first_node_in_group("mapa")
 	if mapa_ == null or mapa_.zona_en(global_position + hacia * paso) >= 0:   # (nunca dentro de un muro)
 		global_position += hacia * paso
 	mirar_hacia(hacia)
 	avanzado += paso
-	if avanzado >= SURCO:
-		avanzado -= SURCO
-		TierraTopo.poner(get_parent(), "surco", position + Vector2(randf_range(-3, 3), sprite.position.y))
+	if avanzado >= surco:
+		avanzado -= surco
+		TierraTopo.poner(get_parent(), "surco", position + Vector2(randf_range(-3, 3), sprite.position.y), grande)
 		Sonido.tocar("cavar")
 	bulto.position = Vector2(0, sprite.position.y)
 	bulto.queue_redraw()
@@ -177,21 +179,21 @@ func asomar(johnny: Node2D) -> void:
 	salir_a_la_luz()
 	poner_animacion("salir", true)
 	Sonido.tocar("cavar")
-	for i in 14:
-		Particulas.volar(self, global_position + Vector2(randf_range(-16, 16), 8), 4.0, Vector2.from_angle(randf() * TAU) * randf_range(30, 110),
+	for i in roundi(14 * grande * grande):
+		Particulas.volar(self, global_position + Vector2(randf_range(-16, 16), 8) * grande, 4.0, Vector2.from_angle(randf() * TAU) * randf_range(30, 110) * grande,
 			randf_range(90, 190), terron(), [2.0, 4.0].pick_random(), null, Color.TRANSPARENT, Vector2.ZERO, false)
 
 
 func abrir_agujero() -> void:
-	agujero = TierraTopo.poner(get_parent(), "agujero", position + Vector2(0, sprite.position.y + SUELO[direccion] * 2.0 - 4.0))
+	agujero = TierraTopo.poner(get_parent(), "agujero", position + Vector2(0, sprite.position.y + suelo_dibujo[direccion] * 2.0 - 4.0 * grande), grande)
 	delante.position = agujero.position - position
 	Sonido.tocar("cavar")
 
 
 # Los terrones que saltan mientras cava ("n" por segundo)
 func escarbar(delta: float, n: float) -> void:
-	if randf() < n * delta:
-		Particulas.volar(self, global_position + Vector2(randf_range(-18, 18), 8), 6.0, Vector2(randf_range(-60, 60), randf_range(-30, 30)),
+	if randf() < n * grande * delta:
+		Particulas.volar(self, global_position + Vector2(randf_range(-18, 18), 8) * grande, 6.0, Vector2(randf_range(-60, 60), randf_range(-30, 30)),
 			randf_range(50, 110), terron(), [2.0, 4.0].pick_random(), null, Color.TRANSPARENT, Vector2.ZERO, false)
 
 
@@ -291,7 +293,7 @@ func encogerse() -> void:
 	if estado == "salir" and not mordido:
 		return
 	if estado in PROPIOS:
-		espera = maxf(espera, randf_range(ESPERA[0], ESPERA[1]))
+		espera = maxf(espera, randf_range(espera_entre[0], espera_entre[1]))
 	super()
 
 

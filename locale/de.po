@@ -1887,7 +1887,7 @@ msgstr "DU BIST VERHAFTET!"
 msgid "¡EL ESCUDO AGUANTA!"
 msgstr "DER SCHILD HÄLT!"
 
-#: scripts/jefes/antidisturbios.gd
+#: scripts/jefes/antidisturbios.gd scripts/zombis/zombi_reina.gd
 msgid "¡CLONC!"
 msgstr "KLONK!"
 
