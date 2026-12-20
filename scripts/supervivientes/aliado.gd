@@ -506,7 +506,7 @@ func zombi_cercano() -> Node2D:
 	var mejor: Node2D = null
 	var cerca := VISTA
 	for z in get_tree().get_nodes_in_group("zombis"):
-		if z.get("dormido") or z.get("estado") == "muerto" or not z.visible:
+		if z.get("dormido") or z.get("estado") == "muerto" or not z.visible or z.get("bajo_tierra"):   # (la rata topo)
 			continue
 		var d := global_position.distance_to(z.global_position)
 		if d >= cerca:

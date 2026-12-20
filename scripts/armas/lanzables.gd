@@ -617,7 +617,7 @@ func mas_cercano() -> Node2D:
 	var cerca: float = alcance()
 	var mapa := get_tree().get_first_node_in_group("mapa")
 	for zombi in get_tree().get_nodes_in_group("zombis"):
-		if mapa and mapa.oculto(zombi.global_position):
+		if mapa and mapa.oculto(zombi.global_position) or zombi.get("bajo_tierra"):   # (la rata topo)
 			continue
 		var d: float = johnny.global_position.distance_to(zombi.global_position)
 		if d < cerca and (mapa == null or mapa.muro_entre(johnny.global_position, zombi.global_position).is_empty()):

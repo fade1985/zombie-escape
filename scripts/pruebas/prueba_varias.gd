@@ -6394,3 +6394,132 @@ func probar_camara_abajo() -> void:
 	await tramo.call("bajando", abajo.y - 260.0, false, "abajo", abajo.x)
 	await tramo.call("quieto abajo", abajo.y, true, "abajo", abajo.x)
 	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --rata" (20 dic): la rata topo del animalario (zombi_rata.gd), en su sala de colonias. Su
+# tamaño al lado de Johnny y del vecino (captura-rata-tamano.png); un ataque entero con Johnny quieto, con una foto de cada
+# parte (captura-rata-<parte>.png) y que muerde; apartándose mientras tiembla el suelo, que no; que bajo tierra no se le puede
+# hacer nada y olisqueando sí; cinco a la vez, que nunca atacan más de dos ni se meten en una pared; y cómo caen. Con
+# "--gif", además, fotos seguidas del ataque (captura-rata-gif-NNN.png)
+func probar_rata() -> void:
+	Planta.departamento_forzado = "animalario"
+	var sitio := await ir_a_departamento("animalario", "abajo")
+	Planta.departamento_forzado = ""
+	if sitio.is_empty():
+		print("ERROR DE LA PRUEBA: no sale el animalario")
+		get_tree().quit()
+		return
+	for z in get_tree().get_nodes_in_group("zombis") + get_tree().get_nodes_in_group("aliados"):
+		z.queue_free()
+	var colonias: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	var centro: Vector2 = mapa.suelo_cerca(colonias.centro + Vector2(30, -120))
+	Luz.apagada = true   # (sin la penumbra, para que se vea todo; una foto del grupo, con ella)
+	johnny.modo = "quieto"
+	johnny.global_position = centro
+	johnny.direccion = "s"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.5).timeout
+	var fila: Array = []
+	for i in 4:
+		var z: Node2D = meter_zombi(["normal", "rata", "rata", "rata"][i], johnny.position + Vector2([-65, 75, 160, 245][i], 0))
+		z.process_mode = Node.PROCESS_MODE_DISABLED
+		z.sprite.play("reposo_" + ["s", "s", "e", "ne"][i])
+		for hijo in z.get_children():   # (parado así, la barra de vida y lo demás no se ponen en su sitio: solo el dibujo)
+			if hijo is CanvasItem and not hijo in [z.sprite, z.get_node("Sombra")]:
+				hijo.visible = false
+		fila.append(z)
+	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-rata-tamano.png")
+	for z in fila:
+		z.queue_free()
+	await get_tree().create_timer(0.2).timeout
+	# ── un ataque entero: quieto (muerde), apartándose (no) y pegándole ──
+	var gif := "--gif" in OS.get_cmdline_user_args()
+	var cuantas_gif := 0
+	for aparta in [false, true]:
+		var rata: Node2D = meter_zombi("rata", centro + Vector2(230, 10))
+		rata.vida_max = 60
+		rata.vida = 60
+		rata.espera = 0.3
+		johnny.vida = 100
+		johnny.global_position = centro
+		var partes: Array = []
+		var golpes := 0
+		var bajo_dano := 0
+		var fuera_dano := 0
+		for paso in 600:
+			await get_tree().physics_frame
+			if not aparta and gif and paso % 5 == 0:
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-rata-gif-%03d.png" % cuantas_gif)
+				cuantas_gif += 1
+			if partes.is_empty() or partes[-1] != rata.estado:
+				partes.append(rata.estado)
+			if rata.t > 0.25 and not aparta and rata.estado in rata.PROPIOS and not rata.has_meta(rata.estado):
+				rata.set_meta(rata.estado, true)
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-rata-%s.png" % rata.estado)
+			if johnny.invulnerable > 0.0:
+				golpes += 1
+				johnny.invulnerable = 0.0
+			johnny.global_position = centro + (Vector2(-120, 0) if aparta and rata.estado in ["temblor", "salir", "olisquear"] else Vector2.ZERO)
+			var antes: int = rata.vida
+			if rata.estado == "bajo":
+				rata.recibir_golpe(5, Vector2.RIGHT * 100.0)
+				rata.herir(5.0)
+				bajo_dano += antes - rata.vida
+			if aparta and rata.estado == "olisquear" and rata.t > 0.5:
+				rata.recibir_golpe(5, Vector2.RIGHT * 100.0)
+				fuera_dano += antes - rata.vida
+				await get_tree().create_timer(0.15).timeout
+				Captura.foto("captura-rata-golpe.png")
+				break
+			if rata.estado == "andar" and partes.size() > 2:
+				break
+		print("Rata (%s): %s; muerde %d (esperado: %d); bajo tierra le quitan %d (esperado: 0); olisqueando, %d%s" % [
+			"se aparta" if aparta else "quieto", partes, golpes, 0 if aparta else 1, bajo_dano, fuera_dano, " (esperado: 5)" if aparta else ""])
+		rata.queue_free()
+		await get_tree().create_timer(0.2).timeout
+	# ── cinco a la vez, 14 s ──
+	johnny.global_position = centro
+	var grupo: Array = []
+	for i in 5:
+		var donde: Vector2 = centro + Vector2.from_angle(TAU * i / 5.0) * 210.0
+		grupo.append(meter_zombi("rata", mapa.suelo_cerca(donde)))
+	var mas := 0
+	var golpes_grupo := 0
+	var en_pared := 0
+	var atacaron := {}
+	for paso in 840:
+		await get_tree().physics_frame
+		mas = maxi(mas, grupo[0].atacando())
+		for z in grupo:
+			if mapa.zona_en(z.global_position) < 0:
+				en_pared += 1
+				print("Rata en una pared: %s, %s" % [z.estado, z.global_position])
+			if z.estado == "bajo":
+				atacaron[z] = true
+		if johnny.invulnerable > 0.0:
+			golpes_grupo += 1
+			johnny.invulnerable = 0.0
+		johnny.vida = 100
+		johnny.global_position = centro
+		Luz.apagada = not paso in range(300, 331)
+		if paso in [150, 330, 510]:
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-rata-grupo-%d.png" % paso)
+	print("Ratas en grupo: atacando a la vez, como mucho %d (esperado: 2); han atacado %d de 5; mordiscos en 14 s, %d; en una pared, %d (esperado: 0)" % [
+		mas, atacaron.size(), golpes_grupo, en_pared])
+	# ── y cómo caen ──
+	for z in grupo:
+		if z.bajo_tierra:
+			z.salir_a_la_luz()
+		z.recibir_golpe(999, Vector2.RIGHT * 120.0)
+	await get_tree().create_timer(0.25).timeout
+	Captura.foto("captura-rata-cayendo.png")
+	await get_tree().create_timer(1.5).timeout
+	Captura.foto("captura-rata-muertas.png")
+	print("Ratas muertas: %d de 5; siguen contando %d (esperado: 0)" % [grupo.filter(func(z): return z.estado == "muerto").size(),
+		get_tree().get_nodes_in_group("zombis").size()])
+	get_tree().quit()

@@ -1,0 +1,174 @@
+TEXTOS PARA PIXELLAB: LA RATA TOPO OBRERA (144 px, 20 dic)
+Referencia: referencia-144.png (sale de rata-verde-gpt.webp, de GPT, con py tools/rata_topo_referencia.py).
+Verde, porque el mutágeno vuelve verde la piel, como a los durmientes (el dueño). La rosa (rata-rosa-gpt.webp) es como eran antes.
+Cinco direcciones: south, south-east, east, north-east y north. Las tres del oeste salen en espejo.
+El agujero, la tierra y el bulto que avanza los pone el juego: en PixelLab, la rata sola.
+
+LA BUENA: «Rata topo obrera FINAL 144», id 42040c0b-46f3-426a-8f22-7f1c2750c190 (con cola, sin orejas, venas moradas y nada morado en
+la cabeza; la pose north, con la cola retocada a mano e importada: 0,25). 49 generaciones en total, contando las dos pruebas de personaje:
+  correr     f58c6ac8-fae8-41a7-885e-90bc4af0a397  15      meterse  5f9291df-8f04-4f2a-a509-e8ccddb9ccc4  5
+  salir      06621882-c284-4b8c-8313-ee7a537d3594  5       olisquear  f805cbc8-6688-4d1e-a7ba-39fdbff0c797  5
+  golpe      a423987f-27db-425d-b1e2-8aca626c5435  5       muerte  497d1577-6484-4045-bfc8-db5e1980d9d4  5
+De espaldas (north), salir, golpe y muerte la giraban y le pintaban otra cara: rehechas sin nombrar al animal ni la boca («rear view of
+a hairless green wrinkled animal... its face, eyes and mouth are never visible»), 3 más: ae7a41d9-1e5e-42ed-934d-1cc1f459bf54 (salir),
+c9534763-fc3c-4732-90e6-8ef4a301bb4e (golpe) y 88121c41-cf9c-4917-ae26-836141e47c2e (muerte). En pixellab/north están esas.
+Descartadas (no borrar sin permiso del dueño): b7923868-c5fa-4b7e-8d9a-7bf86bd5b18f (con ampollas en la cabeza; la prueba de más abajo),
+24892942-8cdb-4a32-b25d-e5818cb7013e (con orejas y sin cola) y f746fcf2-7d4f-439b-a647-972a2c0ca89d (de espaldas, dos colas).
+Para montarla: py tools/rata_topo_limpiar.py · py tools/hoja_112.py rata-topo-gpt · py tools/rata_topo_tierra.py
+
+Para el bestiario, cuando salga en la partida (scripts/datos/bestiario.gd, LISTA; y traducirlo): «La rata topo» · «Una obrera de la
+colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea.»
+
+PRUEBA (solo de perfil, east): personaje 3 + correr 3 + meterse 1 + salir mordiendo 1 = 8 generaciones
+
+
+==================== 1. EL PERSONAJE · 3 generaciones ====================
+
+create_character, modo v3, con la referencia (144 × 144), body_type quadruped, template cat, view low top-down
+Nombre: Rata topo obrera 144
+Descripción:
+mutant naked mole-rat the size of a dog, standing on its four legs, long tube-shaped body with bald wrinkled rotten green skin full of ring-shaped folds and thin flat glowing purple veins (#a35cff) under the skin of the back, the sides and the legs, the head plain green without any purple, completely smooth back of the head with nothing growing out of it, big heavy head held low, tiny glowing white blind eyes, wide pink snout, open mouth with two very long yellowish front teeth, short strong green legs with bare pinkish paws, big front paws with long dirty yellowish digging claws, short bare pink tail, no whiskers, no hair
+
+
+==================== 2. CORRER (8 fotogramas) · 3 por dirección ====================
+
+Modo esqueleto (skeleton-v3) con la plantilla running-8-frames, la de correr del cuerpo de gato (sin texto: la plantilla lleva el movimiento)
+
+
+==================== 3. METERSE BAJO TIERRA (8 fotogramas, modo barato pixminimax) · 1 por dirección ====================
+
+personaje: mutant naked mole-rat the size of a dog with wrinkled rotten green skin, a pink snout, two long yellowish front teeth and big digging claws
+
+DERECHA
+mutant naked mole-rat seen from the side in profile, facing right, pushes its head and front paws down toward the ground and digs very fast with its two big front claws, the paws scooping backward one after the other under its chest, its head and shoulders going lower and lower while its rear end stays raised, until it is diving head first and steeply downward with its rear end and tail pointing up; it stays in the same place and keeps facing right the whole time; only the animal, no dirt, no dust, no hole
+Pose de partida: standing on its four legs in profile facing right, head held low
+
+
+==================== 4. SALIR MORDIENDO (8 fotogramas, modo barato pixminimax) · 1 por dirección ====================
+
+personaje: mutant naked mole-rat the size of a dog with wrinkled rotten green skin, a pink snout, two long yellowish front teeth and big digging claws
+
+DERECHA
+mutant naked mole-rat seen from the side in profile, facing right, crouches for an instant, then bursts upward: its head and front half rise steeply with the front paws off the ground and the claws spread, its mouth opens very wide showing the two long front teeth, then the jaws snap shut in a fast violent bite at the top of the movement, and it drops back down onto its four legs; its hind legs stay in the same place and it keeps facing right the whole time; only the animal, no dirt, no dust, no blood, no motion lines
+Pose de partida: standing on its four legs in profile facing right, head held low
+
+
+==================== HECHO (20 dic): LA PRUEBA, 8 generaciones ====================
+
+«Rata topo obrera 144», id b7923868-c5fa-4b7e-8d9a-7bf86bd5b18f. De perfil (east), en animaciones/:
+  correr   grupo 1a1f2a25-3ef5-4174-a9ce-218ab8753fe5 (lienzo 192)
+  meterse  grupo 46deb6d9-b44b-4ae1-b8a9-63faf7c8e349 (lienzo 180): se hunde ella sola; el suelo queda recto en la fila 135
+  salir    grupo 0058800f-bca0-40dd-9721-8a27c604deca (lienzo 180; en PixelLab, «salir mordiendo»): la boca abierta, en el 3 y el 4
+
+
+==================== LOS TEXTOS DE LAS DEMÁS DIRECCIONES Y ANIMACIONES (ya hechas) ====================
+
+correr en las otras cuatro direcciones (12), meterse y salir en las otras cuatro (4 + 4), y en las cinco: olisquear (5),
+golpe (5) y muerte (5-10). Modo barato (pixminimax) menos correr. El personaje, como arriba.
+
+
+-------------------- METERSE (8 fotogramas) --------------------
+
+ABAJO
+mutant naked mole-rat seen from the front, facing the viewer, pushes its head and front paws down toward the ground and digs very fast with its two big front claws, the paws scooping backward one after the other under its chest, its head and shoulders sinking lower and lower into the ground in front of it, toward the viewer, while its rear end stays raised, until it is diving head first with only its rear end and tail pointing up; it stays in the same place and keeps facing the viewer the whole time; only the animal, no dirt, no dust, no hole
+Pose de partida: standing on its four legs, seen from the front, facing the viewer, head held low
+
+ABAJO-DERECHA
+mutant naked mole-rat seen in three-quarter view, facing down and to the right, pushes its head and front paws down toward the ground and digs very fast with its two big front claws, the paws scooping backward one after the other under its chest, its head and shoulders sinking lower and lower into the ground in front of it, toward the bottom right, while its rear end stays raised, until it is diving head first with only its rear end and tail pointing up; it stays in the same place and keeps facing down-right the whole time; only the animal, no dirt, no dust, no hole
+Pose de partida: standing on its four legs, seen in three-quarter view, facing down and to the right, head held low
+
+ARRIBA-DERECHA
+mutant naked mole-rat seen in three-quarter view from behind, facing up and to the right, pushes its head and front paws down toward the ground and digs very fast with its two big front claws, the paws scooping backward one after the other under its chest, its head and shoulders sinking lower and lower into the ground in front of it, toward the top right, while its rear end stays raised, until it is diving head first with only its rear end and tail pointing up; it stays in the same place and keeps facing up-right the whole time; only the animal, no dirt, no dust, no hole
+Pose de partida: standing on its four legs, seen in three-quarter view from behind, facing up and to the right, head held low
+
+ARRIBA
+mutant naked mole-rat seen from behind, facing away from the viewer, pushes its head and front paws down toward the ground and digs very fast with its two big front claws, the paws scooping backward one after the other under its chest, its head and shoulders sinking lower and lower into the ground in front of it, away from the viewer, while its rear end stays raised, until it is diving head first with only its rear end and tail pointing up; it stays in the same place and keeps its back to the viewer the whole time; only the animal, no dirt, no dust, no hole
+Pose de partida: standing on its four legs, seen from behind, facing away from the viewer, head held low
+
+
+-------------------- SALIR MORDIENDO (8) --------------------
+
+ABAJO
+mutant naked mole-rat seen from the front, facing the viewer, crouches for an instant, then bursts upward: its head and front half rise steeply with the front paws off the ground and the claws spread, its mouth opens very wide toward the viewer with the two long front teeth, then the jaws snap shut in a fast violent bite at the top of the movement, and it drops back down onto its four legs; its hind legs stay in the same place and it keeps facing the viewer the whole time; only the animal, no dirt, no dust, no blood, no motion lines
+Pose de partida: standing on its four legs, seen from the front, facing the viewer, head held low
+
+ABAJO-DERECHA
+mutant naked mole-rat seen in three-quarter view, facing down and to the right, crouches for an instant, then bursts upward: its head and front half rise steeply with the front paws off the ground and the claws spread, its mouth opens very wide toward the bottom right with the two long front teeth, then the jaws snap shut in a fast violent bite at the top of the movement, and it drops back down onto its four legs; its hind legs stay in the same place and it keeps facing down-right the whole time; only the animal, no dirt, no dust, no blood, no motion lines
+Pose de partida: standing on its four legs, seen in three-quarter view, facing down and to the right, head held low
+
+ARRIBA-DERECHA
+mutant naked mole-rat seen in three-quarter view from behind, facing up and to the right, crouches for an instant, then bursts upward: its head and front half rise steeply with the front paws off the ground and the claws spread, its mouth opens very wide toward the top right with the two long front teeth, then the jaws snap shut in a fast violent bite at the top of the movement, and it drops back down onto its four legs; its hind legs stay in the same place and it keeps facing up-right the whole time; only the animal, no dirt, no dust, no blood, no motion lines
+Pose de partida: standing on its four legs, seen in three-quarter view from behind, facing up and to the right, head held low
+
+ARRIBA
+mutant naked mole-rat seen from behind, facing away from the viewer, crouches for an instant, then bursts upward: its head and front half rise steeply with the front paws off the ground and the claws spread, its mouth opens very wide away from the viewer with the two long front teeth, then the jaws snap shut in a fast violent bite at the top of the movement, and it drops back down onto its four legs; its hind legs stay in the same place and it keeps its back to the viewer the whole time; only the animal, no dirt, no dust, no blood, no motion lines
+Pose de partida: standing on its four legs, seen from behind, facing away from the viewer, head held low
+
+
+-------------------- OLISQUEAR (8, en bucle) --------------------
+
+ABAJO
+mutant naked mole-rat seen from the front, facing the viewer, raises its head high with the snout pointing up and sniffs the air, its wide pink snout twitching and its head swaying slowly a little to one side and then to the other, searching by smell because it is blind, its body breathing heavily; its four paws stay planted in the same place, it keeps facing the viewer and ends in the same raised pose; only the animal, no smoke, no lines
+Pose de partida: standing on its four legs, seen from the front, facing the viewer, head held low
+
+ABAJO-DERECHA
+mutant naked mole-rat seen in three-quarter view, facing down and to the right, raises its head high with the snout pointing up and sniffs the air, its wide pink snout twitching and its head swaying slowly a little to one side and then to the other, searching by smell because it is blind, its body breathing heavily; its four paws stay planted in the same place, it keeps facing down-right and ends in the same raised pose; only the animal, no smoke, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view, facing down and to the right, head held low
+
+DERECHA
+mutant naked mole-rat seen from the side in profile, facing right, raises its head high with the snout pointing up and sniffs the air, its wide pink snout twitching and its head swaying slowly a little to one side and then to the other, searching by smell because it is blind, its body breathing heavily; its four paws stay planted in the same place, it keeps facing right in profile and ends in the same raised pose; only the animal, no smoke, no lines
+Pose de partida: standing on its four legs, seen from the side in profile, facing right, head held low
+
+ARRIBA-DERECHA
+mutant naked mole-rat seen in three-quarter view from behind, facing up and to the right, raises its head high with the snout pointing up and sniffs the air, its wide pink snout twitching and its head swaying slowly a little to one side and then to the other, searching by smell because it is blind, its body breathing heavily; its four paws stay planted in the same place, it keeps facing up-right and ends in the same raised pose; only the animal, no smoke, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view from behind, facing up and to the right, head held low
+
+ARRIBA
+mutant naked mole-rat seen from behind, facing away from the viewer, raises its head high with the snout pointing up and sniffs the air, its wide pink snout twitching and its head swaying slowly a little to one side and then to the other, searching by smell because it is blind, its body breathing heavily; its four paws stay planted in the same place, it keeps its back to the viewer and ends in the same raised pose; only the animal, no smoke, no lines
+Pose de partida: standing on its four legs, seen from behind, facing away from the viewer, head held low
+
+
+-------------------- GOLPE (8) --------------------
+
+ABAJO
+mutant naked mole-rat seen from the front, facing the viewer, flinches in sudden pain: its head jerks back and down between its shoulders, its eyes squeeze shut, its back arches up and its whole body shrinks back a little, then it recovers and returns to its starting pose; its four paws stay in the same place and it keeps facing the viewer the whole time; only the animal, no blood, no stars, no lines
+Pose de partida: standing on its four legs, seen from the front, facing the viewer, head held low
+
+ABAJO-DERECHA
+mutant naked mole-rat seen in three-quarter view, facing down and to the right, flinches in sudden pain: its head jerks back and down between its shoulders, its eyes squeeze shut, its back arches up and its whole body shrinks back a little, then it recovers and returns to its starting pose; its four paws stay in the same place and it keeps facing down-right the whole time; only the animal, no blood, no stars, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view, facing down and to the right, head held low
+
+DERECHA
+mutant naked mole-rat seen from the side in profile, facing right, flinches in sudden pain: its head jerks back and down between its shoulders, its eyes squeeze shut, its back arches up and its whole body shrinks back a little, then it recovers and returns to its starting pose; its four paws stay in the same place and it keeps facing right in profile the whole time; only the animal, no blood, no stars, no lines
+Pose de partida: standing on its four legs, seen from the side in profile, facing right, head held low
+
+ARRIBA-DERECHA
+mutant naked mole-rat seen in three-quarter view from behind, facing up and to the right, flinches in sudden pain: its head jerks back and down between its shoulders, its eyes squeeze shut, its back arches up and its whole body shrinks back a little, then it recovers and returns to its starting pose; its four paws stay in the same place and it keeps facing up-right the whole time; only the animal, no blood, no stars, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view from behind, facing up and to the right, head held low
+
+ARRIBA
+mutant naked mole-rat seen from behind, facing away from the viewer, flinches in sudden pain: its head jerks back and down between its shoulders, its eyes squeeze shut, its back arches up and its whole body shrinks back a little, then it recovers and returns to its starting pose; its four paws stay in the same place and it keeps its back to the viewer the whole time; only the animal, no blood, no stars, no lines
+Pose de partida: standing on its four legs, seen from behind, facing away from the viewer, head held low
+
+
+-------------------- MUERTE (12) --------------------
+
+ABAJO
+mutant naked mole-rat seen from the front, facing the viewer, suddenly gives way: its front legs fold, its head drops to the ground, its body rolls heavily over onto its side with the legs curling up, and it lies dead and completely still on its side with the mouth open and the tail limp; it stays in the same place; only the animal, no blood, no dust, no lines
+Pose de partida: standing on its four legs, seen from the front, facing the viewer, head held low
+
+ABAJO-DERECHA
+mutant naked mole-rat seen in three-quarter view, facing down and to the right, suddenly gives way: its front legs fold, its head drops to the ground, its body rolls heavily over onto its side with the legs curling up, and it lies dead and completely still on its side with the mouth open and the tail limp; it stays in the same place; only the animal, no blood, no dust, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view, facing down and to the right, head held low
+
+DERECHA
+mutant naked mole-rat seen from the side in profile, facing right, suddenly gives way: its front legs fold, its head drops to the ground, its body rolls heavily over onto its side with the legs curling up, and it lies dead and completely still on its side with the mouth open and the tail limp; it stays in the same place; only the animal, no blood, no dust, no lines
+Pose de partida: standing on its four legs, seen from the side in profile, facing right, head held low
+
+ARRIBA-DERECHA
+mutant naked mole-rat seen in three-quarter view from behind, facing up and to the right, suddenly gives way: its front legs fold, its head drops to the ground, its body rolls heavily over onto its side with the legs curling up, and it lies dead and completely still on its side with the mouth open and the tail limp; it stays in the same place; only the animal, no blood, no dust, no lines
+Pose de partida: standing on its four legs, seen in three-quarter view from behind, facing up and to the right, head held low
+
+ARRIBA
+mutant naked mole-rat seen from behind, facing away from the viewer, suddenly gives way: its front legs fold, its head drops to the ground, its body rolls heavily over onto its side with the legs curling up, and it lies dead and completely still on its side with the mouth open and the tail limp; it stays in the same place; only the animal, no blood, no dust, no lines
+Pose de partida: standing on its four legs, seen from behind, facing away from the viewer, head held low

@@ -1,0 +1,14 @@
+{
+  "sprite": "rata-topo",
+  "lienzo": {"casilla": 180, "pose": 144},
+  "reposo": {"cintura": 74, "baja": 2},
+  "reducir": {"casilla": 66, "pies": [33, 58], "borde": "#050202"},
+  "animaciones": {
+    "walk": {"de": "correr", "fps": 14},
+    "hurt": {"de": "golpe", "desde": 1, "duracion": 0.35},
+    "death": {"de": "muerte", "desde": 1, "duracion": 0.9},
+    "meterse": {"de": "meterse", "desde": 1, "duracion": 0.9},
+    "salir": {"de": "salir", "duracion": 0.72, "impacto": 2},
+    "olisquear": {"de": "olisquear", "desde": 2, "fps": 7, "bucle": true}
+  }
+}

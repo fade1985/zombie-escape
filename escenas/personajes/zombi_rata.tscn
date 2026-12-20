@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/personajes/zombi_normal.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/zombis/zombi_rata.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/rata-topo.tres" id="ropa"]
+
+[node name="Zombi" instance=ExtResource("base")]
+script = ExtResource("script")
+vida_max = 12
+velocidad = 150.0
+dano = 8
+empuje = 1.4
+giro = 10.0
+bamboleo = 0.1
+altura = 62.0
+ropas = Array[SpriteFrames]([ExtResource("ropa")])
+
+[node name="Sombra" parent="." index="0"]
+position = Vector2(0, 4)
+ancho = 54.0
+alto = 20.0
+
+[node name="Sprite" parent="." index="2"]
+position = Vector2(0, 14)
+sprite_frames = ExtResource("ropa")
+offset = Vector2(-33, -49)
+
+[node name="Agente" parent="." index="3"]
+max_speed = 150.0

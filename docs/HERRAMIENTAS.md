@@ -649,6 +649,7 @@ ya no usa nadie están en `tools/viejos/`.
   `pixelfx/hojas.mjs` (dibujar cada variante, recortar y pegar en las hojas).
   `pixelfx/bocanadas.mjs` hace `bocanadas-fuego.png`, las bocanadas de fuego y de humo de "fire-breath" en 10 tamaños y
   10 edades, para el chorro del lanzallamas del bombero (`node tools/pixelfx/bocanadas.mjs <pixelfx> assets/sprites`).
+- **La rata topo del animalario (20 dic):** `rata_topo_referencia.py` (la de GPT, sin bigotes, del verde de los durmientes y con las venas moradas → la referencia de 144 para PixelLab), `rata_topo_limpiar.py` (de `pixellab/` a `animaciones/`: quita motas, y alarga «meterse» y «salir» para que se hunda y asome del todo), `hoja_112.py rata-topo-gpt` (la hoja) y `rata_topo_tierra.py` (el agujero, el surco y el bulto, por código).
 - **Hojas de PixelLab:** `bajar_zip.py`, `bajar.py`, `bajar_fotogramas.py` (bajar), `hacer_frames.py` (hoja →
   animaciones), `jefe_hoja.py` (jefes: `py tools/jefe_hoja.py gloton-72 jefe-gloton`; cada jefe en su ficha `JEFES`),
   `superviviente.py`, `zombi.py` + `png.py`, `piel.py`, `piel_verde.py` (la piel del verde del vecino, ver abajo), `espejo_oeste.py`, `hoja.py` (hoja de revisión); `hoja_112.py` (los zombis de 112 px, como la dependienta: hoja apretada, cada fotograma recortado con su `margin`; receta en `docs/ZOMBIS_112.md`). `reducir.py`: reduce un zombi detallado a la altura de Johnny con su borde negro; lo usan `hoja_112.py` y `zombi.py` si la ficha trae `"reducir"` (cómo, al principio del archivo).

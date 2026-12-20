@@ -100,6 +100,9 @@ const EFECTOS := {
 	# una puerta de dentro que se abre (mapa/puerta_bano.gd): el chirrido de las bisagras y el golpecito contra el tope
 	"crujido": {"hueco": 120, "notas": [[190, 0.2, "sierra", 0.016, 130], [300, 0.1, "sierra", 0.01, -110, 0.15],
 		[95, 0.07, "triangulo", 0.045, -30, 0.26]]},
+	# la rata topo del animalario (zombi_rata.gd): la tierra y las placas del suelo que se levantan
+	"cavar": {"hueco": 110, "notas": [[900, 0.14, "ruido", 0.022, -600], [82, 0.12, "triangulo", 0.05, -30],
+		[1500, 0.04, "ruido", 0.012, -700, 0.06]]},
 	# la ducha de aire del laboratorio de la torre (mapa/ducha_aire.gd): sus puertas de cristal, que se deslizan, y el soplido al limpiar
 	"corredera": {"hueco": 120, "notas": [[1100, 0.22, "ruido", 0.014, -500], [130, 0.07, "triangulo", 0.035, -40, 0.2]]},
 	"ducha_aire": {"hueco": 300, "notas": [[5200, 1.1, "ruido", 0.03, -1800], [1600, 1.3, "ruido", 0.022, -500, 0.04]]},

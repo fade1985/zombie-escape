@@ -575,6 +575,9 @@
 #                       revienten los tanques (captura-sala-<lado>-antes/despues.png; a oscuras, -oscuras.png)             [prueba_varias.gd]
 #   --engendro          el engendro de la Sala de especímenes (7 dic, de prueba): su tamaño al lado de Johnny y de los vecinos,
 #                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
+#   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
+#                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
+#                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --fuga              (con --edificio torre) la cinemática de la fuga del laboratorio, con la puerta abajo y arriba [prueba_sitios.gd]
 #   --durmiente-fuego   el durmiente de fuego del laboratorio (19 dic): su tamaño, soplando hacia los 8 lados, lo que quita, que
 #                       apartándose no da, que la pared lo corta, que el fuego no le quema y cómo cae [prueba_varias.gd]
@@ -1565,6 +1568,9 @@ func empezar_prueba() -> void:
 	elif "--sala-entera" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_entera()
+	elif "--rata" in args:
+		set_process(false)   # sin la prueba larga
+		probar_rata()
 	elif "--engendro" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro()
