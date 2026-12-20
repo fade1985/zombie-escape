@@ -2,8 +2,10 @@
 # (mueble-<tipo>-luz.png) que el juego pinta encima del mueble sin que le afecte la oscuridad (mueble.gd, luz_mueble.gd). Sale del propio
 # dibujo del mueble: los píxeles de cada pantalla o botón, avivados, con un resplandor alrededor. Son 8 cuadros, uno al lado del
 # otro, que se turnan: los pilotos que parpadean se apagan en algunos.
-#   py tools/luces_laboratorio.py          (después, importar: --headless --path . --import)
+#   py tools/luces_laboratorio.py [mueble...]   (sin ninguno, todos; después, importar: --headless --path . --import)
 # Si se cambia el dibujo de uno de estos muebles, hay que mirar otra vez dónde están sus luces.
+import sys
+
 from PIL import Image, ImageFilter
 
 CUADROS = 8
@@ -27,7 +29,14 @@ LUCES = {
     "labfcongelador": [(5, 17, 9, 19, FIJA)],
     "labfnevera": [(4, 4, 7, 6, FIJA, "#58e0e8"), (11, 4, 12, 6, FIJA, "#ff4848"), (15, 4, 16, 6, LENTO, "#ff4848"),
                    (21, 4, 22, 6, FIJA, "#4a90ff"), (24, 4, 25, 6, A_RATOS, "#4a90ff")],
+    # el terrario de la reina del animalario (20 dic, el dueño): sus tres pilotos; reventado, los tres en rojo
+    "animterrario": [(77, 71, 79, 74, FIJA, "#4ef03a"), (82, 71, 84, 74, LENTO, "#4ef03a"), (86, 71, 88, 74, A_RATOS, "#ff4040")],
+    "animterrario_rota": [(77, 71, 80, 74, LENTO, "#ff3a30"), (82, 71, 85, 74, LENTO, "#ff3a30"), (86, 71, 89, 74, LENTO, "#ff3a30")],
 }
+# la luna morada de la placa de Velaria, también por su color: todo lo morado vivo de esta zona
+LUNAS = {"animterrario": (55, 69, 64, 78), "animterrario_rota": (55, 69, 64, 78)}
+# lo que se ve tras un cristal con su luz dentro (el terrario entero: para que se vea a la reina a oscuras): su zona y cuánto luce (0-255)
+DENTRO = {"animterrario": (4, 10, 116, 65, 120)}
 # las dos pantallas de la mesa del microscopio se buscan por su color (no son un rectángulo justo): todo lo azul vivo de esta zona
 PANTALLAS_AZULES = {"labmicroscopio": (18, 0, 62, 16)}
 
@@ -42,7 +51,7 @@ def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
 
 
-for tipo in sorted(set(LUCES) | set(PANTALLAS_AZULES)):
+for tipo in sys.argv[1:] or sorted(set(LUCES) | set(PANTALLAS_AZULES)):
     ruta = f"assets/sprites/mueble-{tipo}.png"
     im = Image.open(ruta).convert("RGBA")
     w, h = im.size
@@ -65,9 +74,24 @@ for tipo in sorted(set(LUCES) | set(PANTALLAS_AZULES)):
                     c = im.getpixel((x, y))
                     if c[3] and c[2] >= 170 and c[2] > c[0] * 1.5:
                         nucleo.putpixel((x, y), avivar(c))
+        if tipo in LUNAS:
+            x0, y0, x1, y1 = LUNAS[tipo]
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    c = im.getpixel((x, y))
+                    if c[3] and c[2] > 140 and c[2] > c[1] * 1.5 and c[0] > 80:
+                        nucleo.putpixel((x, y), avivar(c, 1.3))
         # el resplandor: premultiplicado, para que no se oscurezca al difuminar
         halo = nucleo.convert("RGBa").filter(ImageFilter.GaussianBlur(1.8)).convert("RGBA")
         halo.putalpha(halo.split()[3].point(lambda v: min(140, int(v * 1.1))))
-        tira.paste(Image.alpha_composite(halo, nucleo), (w * n, 0))
+        capa = Image.alpha_composite(halo, nucleo)
+        if tipo in DENTRO:
+            x0, y0, x1, y1, cuanto = DENTRO[tipo]
+            dentro = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            trozo = im.crop((x0, y0, x1, y1))
+            trozo.putalpha(trozo.split()[3].point(lambda v: cuanto if v else 0))
+            dentro.paste(trozo, (x0, y0))
+            capa = Image.alpha_composite(dentro, capa)
+        tira.paste(capa, (w * n, 0))
     tira.save(ruta.replace(".png", "-luz.png"))
     print(f"{tipo}: {w}x{h}, {CUADROS} cuadros")
