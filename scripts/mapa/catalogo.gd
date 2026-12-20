@@ -154,6 +154,11 @@ const MUEBLES := {
 	# las flores y con brotes, que sustituyen en la nave a las mesas abiertas y las macetas (estas se quedan en el catálogo)
 	"invcamara": {"len": 208, "dep": 44, "paredes": "", "archivo": "camara-flores-gpt"},
 	"invcamarabrotes": {"len": 208, "dep": 44, "paredes": "", "archivo": "camara-brotes-gpt"},
+	# y los de la sala de germinación (20 dic, el dueño; de sus fotos): la incubadora de semillas, la estantería de cultivo con luces y la
+	# cámara de crecimiento de dos puertas. En la pared, de alto como mucho 96 más su fondo
+	"invincubadora": {"len": 112, "dep": 32, "paredes": "", "archivo": "incubadora-gpt"},
+	"investanteria": {"len": 128, "dep": 44, "paredes": "", "archivo": "estanteria-luces-gpt"},
+	"invcrecimiento": {"len": 136, "dep": 44, "paredes": "", "archivo": "camara-crecimiento-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1377,6 +1382,12 @@ const SALAS := {
 			["invdeposito", 29.75, "libre", 0.6875], ["invcamara", 29.75, "libre", 5.41], ["invcamara", 29.75, "libre", 9.86], ["invcamarabrotes", 29.75, "libre", 14.31],
 			["invcamara", 36.25, "libre", 5.41], ["invcamara", 36.25, "libre", 9.86], ["invcamarabrotes", 36.25, "libre", 14.31],
 			["invdeposito", 43.125, "libre", 0.6875], ["invcamara", 42.75, "libre", 5.41], ["invcamara", 42.75, "libre", 9.86], ["invcamarabrotes", 42.75, "libre", 14.31]]}},
+	# la sala de germinación del invernadero (14 × 10): en la pared de arriba, la estantería de cultivo con luces a la izquierda y la cámara de
+	# crecimiento a la derecha; con la puerta abajo, esa pared tiene en medio la puerta a la nave, y la incubadora va en la esquina de abajo
+	# a la izquierda; con la puerta arriba, la puerta a la nave está en la de abajo, y la incubadora, en medio de las otras dos
+	"germinacion-invernadero": {"colocados": {
+		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 2.0, "libre", 9.5]],
+		"arriba": [["investanteria", 2.2], ["invincubadora", 7.0], ["invcrecimiento", 11.75]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)

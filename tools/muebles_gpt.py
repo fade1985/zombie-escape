@@ -550,6 +550,11 @@ MUEBLES = {
     # un poderoso laboratorio»; de su dibujo), con las flores y con brotes
     "invcamara": ("assets/sources/invernadero-gpt/camara-flores-gpt.webp", "assets/sprites/mueble-invcamara.png", 104, 67, True, (), ((439, 44), (628, 41), (259, 45))),
     "invcamarabrotes": ("assets/sources/invernadero-gpt/camara-brotes-gpt.webp", "assets/sprites/mueble-invcamarabrotes.png", 104, 52, True, (), ((373, 111), (587, 109))),
+    # y los de la sala de germinación (20 dic, el dueño; de sus fotos): la incubadora de semillas, la estantería de cultivo con luces (en la
+    # pared no asoma por encima del tabique: 64 de ancho) y la cámara de crecimiento de dos puertas
+    "invincubadora": ("assets/sources/invernadero-gpt/incubadora-gpt.webp", "assets/sprites/mueble-invincubadora.png", 56, 58, True),
+    "investanteria": ("assets/sources/invernadero-gpt/estanteria-luces-gpt.webp", "assets/sprites/mueble-investanteria.png", 64, 67, True, (), ((196, 449), (600, 440))),
+    "invcrecimiento": ("assets/sources/invernadero-gpt/camara-crecimiento-gpt.webp", "assets/sprites/mueble-invcrecimiento.png", 68, 66, True),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
 }

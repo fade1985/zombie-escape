@@ -465,14 +465,15 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
-  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: solo con los muebles de la nave, con una horda normal, y **sin
+  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: solo con los muebles de la nave y la germinación, con una horda normal, y **sin
   salir en la partida**, que saca las de `Planta.SALAS_TORRE`): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
   **Vestíbulo de trasplantes** (`trasplantes`, se entra por él), la **Nave de cultivo** (la grande, uso `tienda`, de lado a lado), la
   **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Los muebles de la
   nave (`inv*`, `tools/muebles_gpt.py`; fotos, textos y originales en `assets/sources/invernadero-gpt`): dos depósitos de riego con el mutágeno en la ventanita y, para que
   parezca de laboratorio (el dueño), cámaras de cultivo de cristal en tres columnas a cada lado (con su depósito de riego encima), con la flor del VD-7 (`invcamara`) y con brotes (`invcamarabrotes`); el centro, libre para la planta madre.
-  Las mesas abiertas y la maceta (`invflores`, `invflores2`, `invbrotes`, `invmaceta`, el modelo de la planta trampa) siguen en el catálogo, sin usar. Se juega en
+  Las mesas abiertas y la maceta (`invflores`, `invflores2`, `invbrotes`, `invmaceta`, el modelo de la planta trampa) siguen en el catálogo, sin usar.
+  La germinación tiene la incubadora de semillas (`invincubadora`), la estantería de cultivo con luces (`investanteria`) y la cámara de crecimiento de dos puertas (`invcrecimiento`). Se juega en
   F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
   `--departamentos --tipo invernadero`.
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
