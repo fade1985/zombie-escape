@@ -1358,15 +1358,16 @@ const SALAS := {
 		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
 			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
-	# (el dueño): las cámaras de cultivo con flores, pegadas a la pared que no tiene puertas (con la puerta abajo, la de arriba; con la
-	# puerta arriba, la de abajo), de dos en dos en las esquinas, y entre ellas los dos depósitos de riego; sueltas por la sala, a cada
-	# lado, dos cámaras con brotes; y el centro, libre: ahí irá la planta madre
+	# (el dueño): las cámaras de cultivo con flores, pegadas a las paredes de los lados, tres en columna en cada una (con la puerta arriba,
+	# apartadas de la esquina de arriba, que tiene una puerta al lado); en la pared de arriba, los dos depósitos de riego; sueltas, una a
+	# cada lado, dos cámaras con brotes; y el centro, libre: ahí irá la planta madre
 	"tienda-invernadero": {"colocados": {
-		"abajo": [["invcamara", 3.75], ["invcamara", 10.25], ["invdeposito", 16.9], ["invdeposito", 29.1], ["invcamara", 35.75], ["invcamara", 42.25],
-			["invcamarabrotes", 5.25, "libre", 8.0], ["invcamarabrotes", 11.75, "libre", 8.0], ["invcamarabrotes", 34.25, "libre", 8.0], ["invcamarabrotes", 40.75, "libre", 8.0]],
-		"arriba": [["invcamara", 3.75, "libre", 14.31], ["invcamara", 10.25, "libre", 14.31], ["invdeposito", 16.9, "libre", 14.31], ["invdeposito", 29.1, "libre", 14.31],
-			["invcamara", 35.75, "libre", 14.31], ["invcamara", 42.25, "libre", 14.31],
-			["invcamarabrotes", 5.25, "libre", 6.5], ["invcamarabrotes", 11.75, "libre", 6.5], ["invcamarabrotes", 34.25, "libre", 6.5], ["invcamarabrotes", 40.75, "libre", 6.5]]}},
+		"abajo": [["invdeposito", 14.0], ["invdeposito", 32.0],
+			["invcamara", 3.25, "libre", 0.6875], ["invcamara", 3.25, "libre", 5.1], ["invcamara", 3.25, "libre", 9.5], ["invcamara", 42.75, "libre", 0.6875], ["invcamara", 42.75, "libre", 5.1], ["invcamara", 42.75, "libre", 9.5],
+			["invcamarabrotes", 12.5, "libre", 7.3], ["invcamarabrotes", 33.5, "libre", 7.3]],
+		"arriba": [["invdeposito", 14.0], ["invdeposito", 32.0],
+			["invcamara", 3.25, "libre", 5.41], ["invcamara", 3.25, "libre", 9.86], ["invcamara", 3.25, "libre", 14.31], ["invcamara", 42.75, "libre", 5.41], ["invcamara", 42.75, "libre", 9.86], ["invcamara", 42.75, "libre", 14.31],
+			["invcamarabrotes", 12.5, "libre", 9.3], ["invcamarabrotes", 33.5, "libre", 9.3]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los
 	# departamentos de la torre, que se rehacen uno a uno; era el aseo de Recursos Humanos)
