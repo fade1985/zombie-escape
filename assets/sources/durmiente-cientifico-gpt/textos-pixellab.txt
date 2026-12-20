@@ -1,0 +1,97 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE CIENTÍFICO DE TORRE VELARIA (160 px, 20 dic)
+LANZADO (20 dic): el personaje y sus cuatro animaciones en las cinco direcciones, 34 generaciones; y 2 más al repetir dos zarpazos. TOTAL: 36.
+Personaje: «Durmiente científico Velaria 160», id d0137602-db5a-41ed-a763-be2683de06ef. Grupos:
+  andar    5c447569-9621-44f3-b6f5-62f054701cd7 (sureste, este y noreste) · «andar abierto» a31e1dc8-b004-447b-89f6-bd965eb0b144 (sur y norte)
+  zarpazo  c23c406c-0431-49aa-a32f-b945a1fdc8e1 · noreste y norte no valen (se giran y enseñan la cara): los buenos son los repetidos del
+           apartado 6, noreste a53bceb3-bcda-4141-90b7-e14c2754b4a2 y norte 6f2fb31b-480a-4015-b0e6-cbc417f85cd7. El 3 de sureste traía rayas negras: es una copia del 4
+  golpe    5a71c6a3-1edd-451d-89b6-42f786ae58e5 · pintó estrellas de cómic rojas y amarillas aunque se pidió que no («no stars» las llama):
+           quitadas con durmiente_cientifico.py animaciones. La próxima vez, no nombrarlas
+  muerte   3c6f35c6-58d6-4633-afba-53a7875d0c72 · sin sangre. La de perfil empieza con 4 fotogramas quieto: se los salta durmiente_cientifico.py
+Bajadas en pixellab/, limpias en animaciones/ y montadas con hoja_112.py (hoja.json) en assets/sprites/zombi-cientifico.
+Referencias: referencia-160-<vista>.png (cómo salen, en tools/durmiente_cientifico.py). La de frente es la referencia (south) y las
+otras cuatro, sus direcciones (direction_images), como el científico vivo. Las del oeste, en espejo en el juego.
+
+COSTE: personaje 4 · andar (esqueleto, 3 por dirección) 15 · zarpazo (modo barato, 1 por dirección) 5 · golpe (igual) 5 · muerte
+(igual) 5. TOTAL: 34 generaciones.
+
+==================== 1. EL PERSONAJE (create_character, v3) ====================
+Nombre: Durmiente científico Velaria 160
+zombie scientist with yellowish olive green skin, messy short dark brown hair, untidy short full beard, crooked thin gold-rimmed glasses, pale eyes, long dirty torn white lab coat with a ragged lower edge and a few dark red dried stains, white ID card with a purple crescent moon on the breast pocket, loose blue tie, black trousers with a tear at the knee, black leather shoes, green bony clawed hands, arms hanging at the sides, empty hands
+
+==================== 2. ANDAR (skeleton-v3, walking-8-frames) ====================
+Sin texto: lo lleva la plantilla. Abajo-derecha, derecha y arriba-derecha: stride 1.15, arm_swing 0.6.
+Abajo y arriba: posture 1, stride 0.9, arm_swing 0.6 (para que no cruce las piernas, como el de las uñas).
+
+En las tres que siguen (pixminimax) va además, como personaje: zombie scientist with green skin, messy brown hair and beard, glasses, a torn dirty white lab coat and a blue tie
+
+==================== 3. ZARPAZO (pixminimax, 8 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer: the zombie scientist takes one short step toward the viewer, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+Pose de partida: standing straight facing the viewer, arms hanging at his sides
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the zombie scientist takes one short step toward the bottom right, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+Pose de partida: standing straight in three-quarter view facing down and to the right, arms hanging at his sides
+
+DERECHA (east)
+seen from the side in profile, facing right: the zombie scientist takes one short step to the right, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+Pose de partida: standing straight seen from the side in profile facing right, arms hanging at his sides
+
+ARRIBA-DERECHA (north-east)
+seen in three-quarter view from behind, facing up and to the right: the zombie scientist takes one short step toward the top right, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+Pose de partida: standing straight in three-quarter view from behind, facing up and to the right, arms hanging at his sides
+
+ARRIBA (north)
+seen from behind, facing away from the viewer: the zombie scientist takes one short step away from the viewer, toward the top of the image, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+Pose de partida: standing straight seen from behind, arms hanging at his sides
+
+==================== 4. GOLPE (pixminimax, 8 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer: the zombie scientist suddenly loses his balance: his head and upper body jerk backward away from the viewer, toward the top of the image, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no stars, no marks around him
+Pose de partida: standing straight facing the viewer, arms hanging at his sides
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the zombie scientist suddenly loses his balance: his head and upper body jerk backward toward the top left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no stars, no marks around him
+Pose de partida: standing straight in three-quarter view facing down and to the right, arms hanging at his sides
+
+DERECHA (east)
+seen from the side in profile, facing right: the zombie scientist suddenly loses his balance: his head and upper body jerk backward to the left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no stars, no marks around him
+Pose de partida: standing straight seen from the side in profile facing right, arms hanging at his sides
+
+ARRIBA-DERECHA (north-east)
+seen in three-quarter view from behind, facing up and to the right: the zombie scientist suddenly loses his balance: his head and upper body jerk backward toward the bottom left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no stars, no marks around him
+Pose de partida: standing straight in three-quarter view from behind, facing up and to the right, arms hanging at his sides
+
+ARRIBA (north)
+seen from behind, facing away from the viewer: the zombie scientist suddenly loses his balance: his head and upper body jerk backward toward the viewer, toward the bottom of the image, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no stars, no marks around him
+Pose de partida: standing straight seen from behind, arms hanging at his sides
+
+==================== 5. MUERTE (pixminimax, 12 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer: the body of the zombie scientist suddenly gives way and he falls stiffly BACKWARD, away from the viewer, toward the top of the image; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the lab coat spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+Pose de partida: standing straight facing the viewer, arms hanging at his sides
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the body of the zombie scientist suddenly gives way and he falls stiffly BACKWARD, toward the top left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the lab coat spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+Pose de partida: standing straight in three-quarter view facing down and to the right, arms hanging at his sides
+
+DERECHA (east)
+seen from the side in profile, facing right: the body of the zombie scientist suddenly gives way and he falls stiffly BACKWARD, to the left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the lab coat spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+Pose de partida: standing straight seen from the side in profile facing right, arms hanging at his sides
+
+ARRIBA-DERECHA (north-east)
+seen in three-quarter view from behind, facing up and to the right: the body of the zombie scientist suddenly gives way and he falls stiffly BACKWARD, toward the bottom left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the lab coat spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+Pose de partida: standing straight in three-quarter view from behind, facing up and to the right, arms hanging at his sides
+
+ARRIBA (north)
+seen from behind, facing away from the viewer: the body of the zombie scientist suddenly gives way and he falls stiffly BACKWARD, toward the viewer, toward the bottom of the image; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the lab coat spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+Pose de partida: standing straight seen from behind, arms hanging at his sides
+
+(Los del apartado 6, de una dirección cada uno, con «back view» delante y sin decirle lo que no debe hacer, salieron a la primera.)
+
+==================== 6. ZARPAZO DE ESPALDAS, REPETIDO (pixminimax, 8 fotogramas; 2 generaciones) ====================
+ARRIBA-DERECHA (north-east)
+back view of the zombie scientist walking away toward the top right: the camera stays behind him and only the back of his lab coat and the back of his messy hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top right, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place
+
+ARRIBA (north)
+back view of the zombie scientist facing the far wall: the camera stays behind him and only the back of his lab coat, with its belt and two buttons, and the back of his messy hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top of the image, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place

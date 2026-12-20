@@ -36,6 +36,10 @@ ya no usa nadie están en `tools/viejos/`.
   `luces_laboratorio.py` del propio dibujo de cada mueble: si se cambia uno, revisar ahí dónde están sus luces y volver a pasarla.
   El líquido que GPT dibuja azul en esos muebles se pasa antes al morado del mutágeno con `liquido_laboratorio.py` (saca los `-morado.png`).
 - **La alarma de Torre Velaria** (19 dic): `alarma_torre.py` ajusta la toma 4 de PixelLab a un toque por segundo, en bucle y al compás de la luz roja (`assets/sonidos/alarma-torre.ogg`).
+- **El durmiente científico** (20 dic; el de la Sala de especímenes, ya durmiente): `durmiente_cientifico.py` limpia su dibujo de GPT
+  (`assets/sources/durmiente-cientifico-gpt/`); `superviviente_referencia.py` con su carpeta y 160, y `durmiente_cientifico.py borde`. Lo bajado de
+  PixelLab se limpia con `durmiente_cientifico.py animaciones` (quita las estrellas de cómic del golpe) y la hoja, `assets/sprites/zombi-cientifico`,
+  la monta `hoja_112.py durmiente-cientifico-gpt`: a la altura del científico vivo y con la piel del verde del vecino.
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con

@@ -54,6 +54,8 @@ const ZOMBIS := {
 	# el engendro (7 dic, de prueba): un durmiente normal, deforme y sin terminar, que sale de los tanques pequeños de la
 	# Sala de especímenes (especimenes.gd); su dibujo, de 112 px reducido al alto de Johnny (assets/sources/engendro-gpt)
 	"engendro": preload("res://escenas/personajes/zombi_engendro.tscn"),
+	# el científico de la Sala de especímenes, ya convertido en durmiente (20 dic): uno normal, de zarpazos (de momento, solo F9)
+	"durmiente_cientifico": preload("res://escenas/personajes/zombi_cientifico.tscn"),
 	"fuego": preload("res://escenas/personajes/zombi_fuego.tscn"),   # el durmiente de fuego del laboratorio de la torre (de momento, solo F9)
 	# la rata topo obrera del animalario de la torre (20 dic): ataca por debajo del suelo (zombi_rata.gd)
 	"rata": preload("res://escenas/personajes/zombi_rata.tscn"),
@@ -108,7 +110,7 @@ const BILLETE_ZOMBI := 0.8         # lo que suelta cada durmiente además del mu
 const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido": Color("#9ed36d"),
 	"explosivo": Color("#c3d96b"), "tentaculos": Color("#86b8aa"), "venenoso": Color("#b5e655"), "portera": Color("#cbb994"),
 	"vigilante": Color("#a6d655"), "dependienta": Color("#93c46a"), "guardia": Color("#a6d655"),
-	"oficinista": Color("#9cb87a"), "escolta": Color("#93ad84"), "unas": Color("#768650"), "engendro": Color("#8fc46a"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "fuego": Color("#d8d4cc"),
+	"oficinista": Color("#9cb87a"), "escolta": Color("#93ad84"), "unas": Color("#768650"), "engendro": Color("#8fc46a"), "durmiente_cientifico": Color("#8fc46a"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "fuego": Color("#d8d4cc"),
 	"antidisturbios": Color("#3b4252"), "cocinero": Color("#8a9a6a"), "modista": Color("#93b07a"),
 	"mascota": Color("#c9a13b"), "gerente": Color("#8f9f80"), "gloton": Color("#b9a06e"), "gymbro": Color("#c2b48a"),
 	"bombero": Color("#6b6158"), "cientifico_jefe": Color("#d9d6c8"), "directora": Color("#9aa88a"),

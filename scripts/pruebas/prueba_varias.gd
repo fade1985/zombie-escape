@@ -5784,8 +5784,9 @@ func probar_unas() -> void:
 # de pruebas, con Johnny quieto e invencible: su tamaño, quieto de frente al lado de Johnny, del vecino y de la vecina
 # (captura-engendro-tamano.png); seis andando hacia Johnny desde seis lados (captura-engendro-andar-N.png); dándole
 # zarpazos (captura-engendro-ataque-N.png, sin las rayas blancas que pintó PixelLab); cayendo (captura-engendro-muriendo-N.png,
-# sin el chorro de sangre) y ya muertos (captura-engendro-muertos.png)
-func probar_engendro() -> void:
+# sin el chorro de sangre) y ya muertos (captura-engendro-muertos.png). Con "--durmiente-cientifico", lo mismo con el
+# durmiente científico (20 dic; captura-durmiente_cientifico-...)
+func probar_engendro(tipo := "engendro") -> void:
 	await pulsar_y_esperar(KEY_F9)
 	var sala: SalaArmas = null
 	for n in mapa.get_children():
@@ -5805,7 +5806,7 @@ func probar_engendro() -> void:
 	await get_tree().create_timer(0.3).timeout
 	# ── el tamaño: en fila, todos de frente ──
 	var fila: Array = []
-	var tipos := ["normal", "vecina", "engendro", "engendro"]
+	var tipos := ["normal", "vecina", tipo, tipo]
 	for i in tipos.size():
 		var z: Node2D = meter_zombi(tipos[i], johnny.position + Vector2(70 + i * 75, 0))
 		z.process_mode = Node.PROCESS_MODE_DISABLED   # (quietos: ni andan ni atacan)
@@ -5819,7 +5820,7 @@ func probar_engendro() -> void:
 		z.sprite.play("quieto_e" if i == 3 else "quieto_s")   # (el último, de perfil)
 	await get_tree().create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
-	Captura.foto("captura-engendro-tamano.png")
+	Captura.foto("captura-%s-tamano.png" % tipo)
 	for z in fila:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
@@ -5827,7 +5828,7 @@ func probar_engendro() -> void:
 	var lados := [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1), Vector2(-1, 0)]
 	var ellos: Array = []
 	for v in lados:
-		var z: Node2D = meter_zombi("engendro", johnny.position + v.normalized() * 260.0)
+		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * 260.0)
 		z.dormido = false
 		ellos.append(z)
 	var vistas := {}
@@ -5841,17 +5842,17 @@ func probar_engendro() -> void:
 		var atacando := ellos.any(func(z): return str(z.sprite.animation).begins_with("ataque"))
 		if andando and andar < 4 and paso % 12 == 0:
 			await RenderingServer.frame_post_draw
-			Captura.foto("captura-engendro-andar-%d.png" % andar)
+			Captura.foto("captura-%s-andar-%d.png" % [tipo, andar])
 			andar += 1
 		elif atacando and ataque < 4 and paso % 4 == 0:
 			await RenderingServer.frame_post_draw
-			Captura.foto("captura-engendro-ataque-%d.png" % ataque)
+			Captura.foto("captura-%s-ataque-%d.png" % [tipo, ataque])
 			ataque += 1
 		if ataque >= 4:
 			break
-	print("Engendro: animaciones vistas %s (esperado: andar y ataque)" % [vistas.keys()])
+	print("%s: animaciones vistas %s (esperado: andar y ataque)" % [tipo, vistas.keys()])
 	if ataque == 0:
-		Captura.fallar("ningún engendro ha atacado a Johnny")
+		Captura.fallar("ningún %s ha atacado a Johnny" % tipo)
 		return
 	# ── cayendo y muertos ──
 	for z in ellos:
@@ -5859,10 +5860,10 @@ func probar_engendro() -> void:
 	for k in 4:
 		await get_tree().create_timer(0.18).timeout
 		await RenderingServer.frame_post_draw
-		Captura.foto("captura-engendro-muriendo-%d.png" % k)
+		Captura.foto("captura-%s-muriendo-%d.png" % [tipo, k])
 	await get_tree().create_timer(2.0).timeout
-	Captura.foto("captura-engendro-muertos.png")
-	print("Engendro: TODO BIEN")
+	Captura.foto("captura-%s-muertos.png" % tipo)
+	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()
 
 
