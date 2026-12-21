@@ -40,6 +40,11 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-cientifico-gpt/`); `superviviente_referencia.py` con su carpeta y 160, y `durmiente_cientifico.py borde`. Lo bajado de
   PixelLab se limpia con `durmiente_cientifico.py animaciones` (quita las estrellas de cómic del golpe) y la hoja, `assets/sprites/zombi-cientifico`,
   la monta `hoja_112.py durmiente-cientifico-gpt`: a la altura del científico vivo y con la piel del verde del vecino.
+- **El durmiente sujeto de pruebas** (22 dic; el preso del mono naranja): la misma receta que el científico, sobre su carpeta
+  (`assets/sources/durmiente-sujeto-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`): `durmiente_sujeto.py` (el dibujo de GPT),
+  `superviviente_referencia.py` con su carpeta y 160, `durmiente_sujeto.py borde`, PixelLab, `durmiente_sujeto.py animaciones`
+  (quita las estelas del zarpazo y deja el golpe de espaldas a medio camino, `REPETIR`) y `hoja_112.py durmiente-sujeto-gpt`
+  (`assets/sprites/zombi-sujeto`, con la ficha del científico: sale de su mismo tamaño).
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con

@@ -1,0 +1,25 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE SUJETO DE PRUEBAS DE TORRE VELARIA (160 px, 22 dic)
+Misma receta que el durmiente científico (assets/sources/durmiente-cientifico-gpt/textos-pixellab.txt), con lo que se aprendió allí:
+el golpe sin nombrar las estrellas y los zarpazos de espaldas con «back view» delante desde el principio.
+Personaje: «Durmiente sujeto de pruebas Velaria 160», id c89ceaa0-1dbd-494c-a129-9fabbf5e1601 (4 generaciones).
+Referencias: referencia-160-<vista>.png (py tools/durmiente_sujeto.py, superviviente_referencia.py y durmiente_sujeto.py borde).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images). Las del oeste, en espejo en el juego.
+
+COSTE PREVISTO: personaje 4 · andar (esqueleto, 3 por dirección) 15 · zarpazo (pixminimax, 1 por dirección) 5 · golpe 5 · muerte 5.
+TOTAL: 34 generaciones.
+
+==================== 1. EL PERSONAJE (create_character, v3) ====================
+Nombre: Durmiente sujeto de pruebas Velaria 160
+zombie man, a test subject prisoner, with yellowish olive green skin, messy short dark brown hair, short stubble beard, pale glowing eyes, dirty torn bright orange one-piece prison jumpsuit buttoned up the front with a collar and two breast pockets, white t-shirt at the neck, torn patches showing green skin on the sleeve and the knee, a few dark red dried stains, dark grey shoes, green bony clawed hands, arms hanging at the sides, empty hands
+
+LANZADO (22 dic): el personaje y las cuatro animaciones en las cinco direcciones, 34 generaciones. Los textos, los del científico
+(cambiando «the zombie scientist» por «the zombie prisoner» y quitando la bata), con los zarpazos de espaldas del apartado 6 y el
+golpe de espaldas de la toma B. Con pixminimax hace falta además action_description, y subject_description:
+«zombie prisoner with green skin in a torn bright orange jumpsuit».
+  andar    c486da44-1f56-4015-a1ca-68d208fd53a9 (sureste, este y noreste) · «andar abierto» f4837e35-8606-4d78-9f7c-1d026102ec8d (sur y norte)
+  zarpazo  0a763d6a-5982-4a86-8b48-55687f764334 · el 3 de frente traía una estela verde enorme (se pone el 2) y el 5 de perfil, una
+           raya amarilla (la quita durmiente_sujeto.py)
+  golpe    08125c92-5d75-4c8a-b831-76c8a67cd486 · sin estrellas (no se nombraron). De perfil, unas gotas naranjas sueltas (fuera, por
+           estar sueltas). De espaldas, la toma B otra vez: se agacha 42 píxeles; se queda en el fotograma 2 (REPETIR)
+  muerte   fa42d848-b6af-4899-9a65-cd08ef2301e3 · bien a la primera
+Bajadas en pixellab/ (del zip), limpias en animaciones/ y montadas con hoja_112.py (hoja.json, la del científico) en assets/sprites/zombi-sujeto.
