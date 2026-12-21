@@ -4,8 +4,9 @@
 # zombi.gd) con tres cosas suyas:
 #   - Puñetazo de arriba abajo: si Johnny está cerca, levanta los dos puños cerrados y los estampa. Avisa en el suelo con
 #     un abanico rojo (se esquiva) y, si le pilla, le quita DANO_PUNO y le tira.
-#   - Salto: si Johnny está lejos, se agacha y salta hacia él. En el aire no se le puede dar y se ve en el suelo la zona
-#     donde cae; al caer, si Johnny está dentro, le quita DANO_SALTO y le tira (como el del Gymbro, gymbro.gd).
+#   - Salto: si Johnny está lejos, se agacha y salta hacia él. En el aire se le puede dar, pero nada le corta el salto (si le
+#     aturden o le congelan, le hace efecto al caer: 21 dic), y se ve en el suelo la zona donde cae;
+#     al caer, si Johnny está dentro, le quita DANO_SALTO y le tira (como el del Gymbro, gymbro.gd).
 #   - Ampollas: cada golpe o bala que recibe salpica ácido hasta donde está Johnny y deja allí un charco (como el Glotón,
 #     gloton.gd). A él no le quema.
 # No se encoge con los golpes (pesa demasiado) y no hay animación de morir: cae como los que no la tienen (zombi.gd).
@@ -56,7 +57,18 @@ func _physics_process(delta: float) -> void:
 	salpico_t -= delta
 	if estado != "muerto":
 		sprite.position = Vector2(0, PIE)   # (la de la escena; el salto la sube en animar_salto)
-	super(delta)
+	# En el aire, lo que le aturde o le marea espera a que caiga: si le cortara el salto (zombi.gd, mareo), se quedaría sin
+	# choques y atravesaría las paredes
+	if estado == "salto":
+		var aturdido_antes := aturdido
+		var liado_antes := liado
+		aturdido = 0.0
+		liado = 0.0
+		super(delta)
+		aturdido = maxf(aturdido, aturdido_antes)
+		liado = maxf(liado, liado_antes)
+	else:
+		super(delta)
 	if estado == "muerto":
 		return
 	if estado in ["aviso_puno", "puno", "agacharse", "salto", "aterrizar"]:
@@ -134,7 +146,6 @@ func estado_propio(_delta: float, johnny: Node2D) -> void:
 			fijar("salto", ATERRIZA + clampi(int(t / ATERRIZAR * resto), 0, maxi(0, resto - 1)))
 			if t >= ATERRIZAR:
 				estado = "andar"
-				espera_salto = randf_range(ESPERA_SALTO[0], ESPERA_SALTO[1])
 				espera_puno = 0.6
 
 
@@ -186,6 +197,7 @@ func aterrizar(johnny: Node2D) -> void:
 	$Choque.set_deferred("disabled", false)
 	estado = "aterrizar"
 	t = 0.0
+	espera_salto = randf_range(ESPERA_SALTO[0], ESPERA_SALTO[1])   # (aquí, por si al caer está aturdido y no acaba de aterrizar)
 	Sonido.tocar("pisoton")
 	Temblor.temblar(12.0)
 	EfectoSuelo.soltar(get_parent(), "pisoton", global_position + pies(), RADIO_SALTO / EfectoSuelo.ONDA_PISOTON)

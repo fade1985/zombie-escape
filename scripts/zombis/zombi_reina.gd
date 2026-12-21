@@ -72,9 +72,10 @@ func mirar_hacia(v: Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	clonc_t -= delta
 	encoge_t -= delta
-	if estado in ENTRADA or estado == "romperse":   # (ni aturdida ni mareada: que ruja)
+	if estado in ENTRADA or estado == "romperse":   # (ni aturdida ni mareada, ni a medio despertar: que ruja)
 		aturdido = 0.0
 		liado = 0.0
+		espabilando = 0.0
 	super(delta)
 
 
@@ -178,6 +179,9 @@ func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 	if bajo_tierra or estado in ENTRADA or estado == "romperse" or estado == "muerto":
 		return
 	if protegida():   # (sin sangre ni destello: se tiene que ver que no le duele)
+		if dormido:   # (pero la despierta, como a todos: zombi.gd)
+			despertar()
+			espabilando = 0.0
 		rebotar(fuerza)
 		cantidad = maxi(1, roundi(cantidad * REBOTA))
 		vida -= cantidad

@@ -7,7 +7,8 @@
 # cada válvula de riego cerrada, hasta muerta. Todos del mismo tamaño y encajados uno encima de otro. La flor no se mueve nunca: solo
 # laten sus raíces, que se hinchan y se deshinchan como venas (21 dic, el dueño). Ese latido, de PixelLab, con la flor del dibujo
 # pegada encima, en una hoja de 8 fotogramas por estado (tools/planta_madre.py), que va de ida y vuelta; la muerta, quieta.
-# Lo monta mapa.gd (PELIGROS) con los datos que le pone peligros.gd: {tipo, sala, hecho}.
+# Lo monta mapa.gd (PELIGROS) con los datos que le pone peligros.gd: {tipo, sala, hecho}. Sus dibujos van en "cosas" y se van con el
+# mapa: aquí no se borran al salir de la escena, porque el mapa se guarda y se vuelve a él (partida.gd, dejar_mapa).
 # Cómo pelea (21 dic, el dueño): se le puede disparar y pegar siempre, menos cuando es inmune, y el fuego le hace el doble. Lo que
 # recibe los golpes es su "blanco" (Blanco, abajo): un cuerpo en el grupo "zombis", en el suelo justo delante de la flor, como los
 # sacos del cocinero, con su barra de vida (barra_zombi.gd, más ancha). Mientras quede, la sala no está limpia. Ataca:
@@ -140,15 +141,6 @@ func _process(delta: float) -> void:
 	var f := int(latido)
 	dibujo.frame = f if f < FOTOGRAMAS else vuelta - f
 	raices.region_rect.position.y = dibujo.frame * RAICES_SECAS.get_height()
-
-
-func _exit_tree() -> void:
-	if is_instance_valid(dibujo):
-		dibujo.queue_free()
-	if is_instance_valid(raices):
-		raices.queue_free()
-	if is_instance_valid(blanco):
-		blanco.queue_free()
 
 
 # ── La pelea ──
@@ -326,6 +318,11 @@ class Blanco extends CharacterBody2D:
 
 	func recibir_golpe(cantidad: int, fuerza: Vector2, _de_lleno := false, _de_aliado := false) -> void:
 		planta.recibir(cantidad, fuerza)
+
+	# (como un zombi: lo usan las pruebas para limpiar la sala de golpe)
+	func morir() -> void:
+		if estado != "muerto":
+			planta.morir()
 
 	# Daño sin golpe (el fuego, que llega con su color, y los estados)
 	func herir(cantidad: float, color := Color.WHITE) -> void:
