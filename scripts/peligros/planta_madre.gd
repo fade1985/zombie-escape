@@ -14,6 +14,7 @@
 # sacos del cocinero, con su barra de vida (barra_zombi.gd, más ancha). Mientras quede, la sala no está limpia. Ataca:
 #   - escupiendo ácido, el del Glotón y el engendro: el chorro verde (Particulas.salpicar_hasta) hasta donde está Johnny y allí un
 #     charco "sangre_gloton". Solo con Johnny dentro de la nave (desde la pared no ve las otras estancias). La flor no se mueve.
+#   - con raíces del suelo (raiz_suelo.gd): revientan el suelo donde está Johnny, avisando antes. Esté en la estancia que esté.
 # Al bajarle al 75, al 50 y al 25 % de la vida se suelta una válvula de riego (de las tres estancias pequeñas, al azar) y se vuelve
 # INMUNE (la barra, gris) hasta que Johnny la cierra; la primera vez, Johnny grita que algo anda mal y que debería revisar las
 # válvulas. Cada válvula cerrada la deja un estado más marchita, y con las tres cerradas ya se la puede matar.
@@ -50,6 +51,8 @@ const DELANTE := 26.0         # su blanco, por delante del pie del muro (en el s
 const BOCA := 40.0            # lo alta que está la boca de la flor sobre su blanco (los números salen ahí: más arriba no se ven)
 const FUEGO_X := 2.0          # lo que le hace el fuego, veces
 const ACIDO_CADA := [2.2, 3.2]   # entre dos escupitajos (cada válvula cerrada, un poco más deprisa)
+const RAIZ := preload("res://scripts/peligros/raiz_suelo.gd")
+const RAIZ_CADA := [3.4, 4.8]    # entre dos raíces del suelo (igual: más deprisa cuanto más marchita)
 const VERDE := Color("#b9d12b")  # el ácido, como el del engendro (zombi_gigante.gd)
 const SAVIA := [Color("#7a2f8f"), Color("#b04fc4"), Color("#5f8f3a")]   # lo que salta al darle
 
@@ -57,6 +60,8 @@ var blanco: Blanco
 var dibujo_x := 0.0
 var liberadas := 0            # válvulas soltadas (la última sigue abierta hasta que Johnny la cierra)
 var acido_t := 1.5
+var raiz_t := 2.5
+var raices_sacadas := 0       # (las que lleva: para las pruebas)
 var sacude := 0.0
 var destello := 0.0
 var llamas: Llamas
@@ -169,14 +174,30 @@ func pelear(delta: float) -> void:
 	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
 	if johnny == null or not johnny.vivo or johnny.get("escena"):
 		return
+	# las raíces del suelo, esté donde esté (dentro del invernadero)
+	var zona: int = mapa.zona_en(mapa.to_local(johnny.global_position))
+	if zona >= 0:
+		raiz_t -= delta
+		if raiz_t <= 0.0:
+			raiz_t = randf_range(RAIZ_CADA[0], RAIZ_CADA[1]) * (1.0 - 0.1 * estado)
+			sacar_raiz(johnny.global_position)
 	# el ácido, solo con Johnny dentro de la nave
-	if mapa.zona_en(mapa.to_local(johnny.global_position)) != datos.sala:
+	if zona != datos.sala:
 		acido_t = maxf(acido_t, 1.0)
 		return
 	acido_t -= delta
 	if acido_t <= 0.0:
 		acido_t = randf_range(ACIDO_CADA[0], ACIDO_CADA[1]) * (1.0 - 0.12 * estado)
 		escupir(johnny.global_position)
+
+
+# Unas raíces del suelo que revientan en "donde" (donde está Johnny), avisando antes
+func sacar_raiz(donde: Vector2) -> void:
+	raices_sacadas += 1
+	var raiz: Node2D = RAIZ.new()
+	raiz.quien = blanco
+	raiz.position = (mapa.cosas.to_local(donde) / 2.0).round() * 2.0 - Vector2(0, RAIZ.ORDEN)   # (en píxel entero; ORDEN: nunca tapa a Johnny)
+	mapa.cosas.add_child(raiz)
 
 
 # Un escupitajo de ácido desde la boca de la flor hasta "hasta" (donde está Johnny), y allí su charco, como el del engendro

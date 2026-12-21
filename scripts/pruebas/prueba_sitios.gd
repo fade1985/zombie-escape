@@ -4104,7 +4104,8 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	var b: Node = p.blanco
 	var en_zombis: bool = b.is_in_group("zombis")
 	print("Planta madre: vida %d de %d, en el grupo zombis: %s (esperado: 360 de 360, true)" % [b.vida, b.vida_max, en_zombis])
-	p.acido_t = 99.0   # (el ácido, luego)
+	p.acido_t = 99.0   # (el ácido y las raíces, luego)
+	p.raiz_t = 99.0
 	for i in 3:
 		b.recibir_golpe(10, Vector2(0, -400))
 		await get_tree().create_timer(0.12).timeout
@@ -4141,8 +4142,12 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	for c in get_tree().get_nodes_in_group("charcos"):
 		c.queue_free()
 	p.acido_t = 0.3
+	p.raiz_t = 0.5
+	var sacadas: int = p.raices_sacadas
 	await get_tree().create_timer(4.0).timeout
 	print("Planta madre: con Johnny en %s (fuera de la nave), charcos %d (esperado: 0)" % [pequena.uso, charcos.call()])
+	print("Planta madre: con Johnny fuera de la nave, raíces del suelo %d (esperado: 1 o más)" % (p.raices_sacadas - sacadas))
+	await probar_raices_suelo(p)
 	# hasta matarla: dos umbrales más, cada uno con su válvula
 	for v in 2:
 		b.recibir_golpe(100, Vector2(0, -400))
@@ -4156,6 +4161,35 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	johnny.get_node("Camara").reset_smoothing()
 	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-planta-madre-muerta.png")
+
+
+# (21 dic) Las raíces del suelo de la planta madre (raiz_suelo.gd): salen donde está Johnny avisando antes, le pinchan si se queda
+# encima y no si se aparta, y se van solas. Fotos: captura-planta-madre-raiz-aviso.png, -raiz-fuera.png y -raiz-hundiendose.png
+func probar_raices_suelo(p: Node) -> void:
+	for r in get_tree().get_nodes_in_group("raices_suelo"):
+		r.queue_free()
+	p.acido_t = 99.0
+	p.raiz_t = 99.0
+	johnny.position = Vector2((p.nave.c0 + p.nave.ancho / 2.0) * 32.0 + 90.0, (p.nave.f0 + 6.5) * 32.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	p.sacar_raiz(johnny.global_position)
+	await get_tree().create_timer(0.6).timeout
+	Captura.foto("captura-planta-madre-raiz-aviso.png")
+	var quieto: Node = get_tree().get_nodes_in_group("raices_suelo")[0]
+	await get_tree().create_timer(0.6).timeout
+	Captura.foto("captura-planta-madre-raiz-fuera.png")
+	print("Planta madre: raíz con Johnny quieto encima, le pincha %s (esperado: true)" % quieto.has_meta("pincho"))
+	await get_tree().create_timer(1.0).timeout
+	Captura.foto("captura-planta-madre-raiz-hundiendose.png")
+	p.sacar_raiz(johnny.global_position)
+	var apartado: Node = get_tree().get_nodes_in_group("raices_suelo").back()
+	await get_tree().create_timer(0.3).timeout
+	johnny.position.x += 120.0
+	await get_tree().create_timer(1.2).timeout
+	print("Planta madre: raíz con Johnny apartado a tiempo, le pincha %s (esperado: false)" % apartado.has_meta("pincho"))
+	await get_tree().create_timer(2.0).timeout
+	print("Planta madre: al rato, raíces que quedan %d (esperado: 0)" % get_tree().get_nodes_in_group("raices_suelo").size())
 
 
 # Con "-- --captura --edificio torre --volver-torre" (21 dic): cada sala de Torre Velaria, limpia, se deja como estaba al salir al
