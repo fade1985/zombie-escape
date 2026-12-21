@@ -7028,3 +7028,138 @@ func probar_salas_torre() -> void:
 		await get_tree().create_timer(0.6, true).timeout
 		Captura.foto("captura-salas-torre-ficha-%s.png" % id)
 	get_tree().quit()
+
+# El modo dev (F10: nucleo/modo_dev.gd y ui/panel_dev.gd): se abre con su tecla y se pulsan sus botones de verdad. Viaja a
+# todos los sitios de una planta de cada edificio y a las azoteas, pide salas concretas, prueba los trucos y el inventario
+# y mira que el archivo del guardado se queda como estaba. Al primer fallo, se cierra diciendo cuál. Va en dos partes:
+# «--dev viajar» y «--dev trucos» (los trucos, el inventario y la sala de F9)
+func probar_dev() -> void:
+	var antes := FileAccess.get_file_as_string(Guardado.archivo)
+	await get_tree().create_timer(0.5).timeout
+	await tecla_dev()
+	esperar_que(dev.panel.fondo != null and get_tree().paused, "F10 abre el panel")
+	esperar_que(not dev.activo, "abrirlo no activa nada")
+	await foto_dev("viajar")
+	await tecla_dev()
+	esperar_que(dev.panel.fondo == null and not get_tree().paused, "F10 lo cierra")
+	if Captura.dato("--dev") == "trucos":
+		await probar_dev_trucos()
+	else:
+		await probar_dev_viajar()
+	esperar_que(FileAccess.get_file_as_string(Guardado.archivo) == antes, "el archivo del guardado no ha cambiado")
+	dev.al_salir()
+	esperar_que(Guardado.en_memoria.is_empty(), "al salir vuelve el guardado de verdad")
+	print("Dev: todo bien")
+	get_tree().quit()
+
+
+func probar_dev_viajar() -> void:
+	for id in ["torre", "centro", "apartamentos"]:
+		for num in [2, Planta.PLANTAS]:
+			var vista := dev.mirar(id, num)
+			for i in vista.planta.sitios.size():
+				await dev_viaja(vista, i)
+				esperar_que(edificio == id and planta.num == num and aqui == i, "viaje a %s, planta %d, sitio %d" % [id, num, i])
+	for pedido in [["centro", "joyeria"], ["centro", "farmacia"], ["torre", "invernadero"], ["torre", "animalario"]]:
+		var vista := dev.mirar(pedido[0], 1, {"tienda": pedido[1]})
+		await dev_viaja(vista, dev.sitio_de(vista.planta, {"tienda": pedido[1]}))
+		esperar_que(planta.sitios[aqui].get("tienda", "") == pedido[1], "pedir " + pedido[1])
+	var con_jefe := dev.mirar("centro", 3, {"jefe": "mascota"})
+	await dev_viaja(con_jefe, dev.sitio_de(con_jefe.planta, {"jefe": "mascota"}))
+	esperar_que(planta.jefe == "mascota" and planta.sitios[aqui].tipo == "jefe", "pedir el jefe mascota")
+	Captura.foto("captura-dev-letrero.png")
+
+
+func probar_dev_trucos() -> void:
+	# en un piso con zombis
+	var piso := dev.mirar("apartamentos", 3)
+	for i in piso.planta.sitios.size():
+		if piso.planta.sitios[i].tipo == "apartamento":
+			await dev_viaja(piso, i)
+			break
+	await get_tree().create_timer(0.3).timeout
+	esperar_que(cerrada and planta.sitios[aqui].zombis.size() > 0, "la puerta se cierra con zombis dentro")
+	dev.poner_puertas(true)
+	await get_tree().create_timer(0.3).timeout
+	esperar_que(not cerrada, "puertas abiertas")
+	dev.poner_invencible(true)
+	var vida: int = johnny.vida
+	johnny.quitar_vida(30)
+	esperar_que(johnny.vida == vida, "invencible")
+	dev.poner_invencible(false)
+	johnny.quitar_vida(30)
+	esperar_que(johnny.vida == vida - 30, "sin invencible, pierde vida")
+	dev.curar()
+	esperar_que(johnny.vida == johnny.stats.vida_max, "curar")
+	dev.poner_letal(true)
+	esperar_que(johnny.arma().dano > 9999, "un golpe mata")
+	dev.poner_letal(false)
+	dev.poner_atravesar(true)
+	johnny.position = Vector2(-60, -60)
+	dev.poner_atravesar(false)
+	esperar_que(mapa.zona_en(johnny.position) >= 0 and johnny.collision_mask != 0, "al dejar de atravesar, vuelve al suelo")
+	dev.matar_todos()
+	await get_tree().create_timer(0.5).timeout
+	esperar_que(planta.sitios[aqui].limpio, "matar a todos limpia el piso")
+	# el inventario
+	dev.vaciar()
+	dev.arma("escopeta", 3, true)
+	dev.arma("katana", 2, true)
+	esperar_que(johnny.huecos == {"cuerpo": "katana", "fuego": "escopeta"} and johnny.calidad("escopeta") == 3, "dar armas")
+	dev.arma("katana", 0, false)
+	esperar_que(johnny.huecos.cuerpo == "fregona", "quitar un arma")
+	dev.lanzable("molotov", 1, true)
+	esperar_que(lanzables.total("molotov") == 1, "dar un lanzable")
+	dev.lanzable("molotov", 0, false)
+	esperar_que(lanzables.total("molotov") == 0, "quitarlo")
+	for id in ["cinta", "gasolina", "botiquin", "pizza", "pieza_especial"]:
+		var n := dev.cuantos(id)
+		dev.objeto(id, true)
+		esperar_que(dev.cuantos(id) > n, "dar " + id)
+		dev.objeto(id, false)
+		esperar_que(dev.cuantos(id) == n, "quitar " + id)
+	dev.dinero(0)
+	dev.dinero(1000)
+	dev.mutageno(0)
+	dev.mutageno(10)
+	esperar_que(cartera() == 1000 and Guardado.cargar().dolares == 1000 and mutageno_total() == 10, "dólares y mutágeno")
+	await tecla_dev()
+	dev.panel.elegida = "Dios"
+	dev.panel.pintar(false)
+	await foto_dev("dios")
+	dev.panel.elegida = "Inventario"
+	dev.panel.pintar(false)
+	await foto_dev("inventario")
+	await tecla_dev()
+	# la sala de F9, con el baúl de pruebas encima de la copia
+	await pulsar_y_esperar(KEY_F9)
+	var de_prueba := Guardado.cargar()
+	Guardado.cambiar(func(g): g.baul["pizza"] = 77)
+	esperar_que(Guardado.cargar().baul.get("pizza", 0) == 77 and Guardado.en_memoria.baul.get("pizza", 0) != 77, "el baúl de F9, aparte")
+	esperar_que(not de_prueba.baul_equipo.is_empty(), "el baúl de F9 tiene sus armas")
+	await pulsar_y_esperar(KEY_F9)
+
+
+func esperar_que(si: bool, que: String) -> void:
+	if si:
+		print("Dev: bien, ", que)
+	else:
+		Captura.fallar("modo dev: " + que)
+
+
+func tecla_dev() -> void:
+	var t := InputEventKey.new()
+	t.keycode = KEY_F10
+	t.pressed = true
+	Input.parse_input_event(t)
+	await get_tree().create_timer(0.2, true).timeout
+
+
+func foto_dev(cual: String) -> void:
+	await get_tree().create_timer(0.3, true).timeout
+	Captura.foto("captura-dev-%s.png" % cual)
+
+
+func dev_viaja(vista: Dictionary, sitio: int) -> void:
+	await dev.viajar(vista, sitio)
+	await get_tree().physics_frame

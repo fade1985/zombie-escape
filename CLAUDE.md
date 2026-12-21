@@ -6,7 +6,7 @@ Aquí va **solo lo que hace falta siempre**. El detalle está en `docs/` y se le
 |---|---|
 | `docs/CODIGO.md` | Qué hace cada escena, script y asset |
 | `docs/HERRAMIENTAS.md` | Qué hace cada herramienta de `tools/` y las recetas para rehacer cada dibujo: se lee al hacer o retocar un dibujo |
-| `docs/CONTROLES.md` | Teclas, mando, móvil, la sala de pruebas (F9 y su panel), sala de mantenimiento, guardado |
+| `docs/CONTROLES.md` | Teclas, mando, móvil, la sala de pruebas (F9 y su panel), el modo dev (F10), sala de mantenimiento, guardado |
 | `docs/IDIOMAS.md`, `docs/GLOSARIO_EN.md` (y `_PT_BR`, `_DE`, `_FR`, `_RU`, `_ZH_CN`) | Cómo se escribe un texto para que se traduzca (`Idioma.t`), la herramienta `py tools/traducciones.py` y cómo se dice cada cosa en cada idioma: se leen al escribir o cambiar cualquier texto del juego |
 | `docs/ESCRITORIO.md` | La versión de Windows: exportar el `.exe`, probarlo, la pantalla completa (F11) y lo que falta |
 | `docs/MENSAJES.md` | «Contáctanos»: adónde llegan los mensajes de los jugadores y cómo se analizan (avisar al dueño si hay nuevos) |

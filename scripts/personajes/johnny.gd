@@ -168,6 +168,9 @@ const METER_DURA := 0.2    # lo que tarda cada una en asentarse
 var deposito := 0.0        # el lanzallamas, el lanza ácido y el lanza rayos: los segundos de chorro que le quedan en el depósito
 var municion_sin_fin := false   # la sala de pruebas: se recarga sin gastar munición (ni gasolina, ni bidones, ni baterías)
 var invencible := false    # la sala de pruebas: no pierde vida
+var golpe_letal := false   # el modo dev (modo_dev.gd): cada golpe o bala quita DANO_LETAL...
+var rapidez_dev := 1.0     # ...y anda y esquiva más deprisa
+const DANO_LETAL := 99999.0
 var gracia := 0            # el golpe de gracia de las Épicas cuerpo a cuerpo: los golpes que han dado desde el último
 						   # crítico seguro (Armas.TRUCO; golpear)
 var mirando_chorro := ""   # hacia dónde miraba echando el chorro en el paso de antes (mirar_con_chorro)
@@ -362,7 +365,7 @@ func arma_de(id: String) -> Dictionary:
 		extra += Skins.quema(skin) - 1.0
 	if adrenalina():
 		extra += Talentos.ADRENALINA.dano    # Adrenalina: por debajo de la mitad de la vida
-	w.dano = w.dano * (1.0 + extra)
+	w.dano = DANO_LETAL if golpe_letal else w.dano * (1.0 + extra)
 	# (Frenesí, los golpes; Gatillo fácil, los disparos)
 	w.ritmo = w.ritmo * stats.ritmo * (stats.ritmo_cuerpo if w.tipo == "cuerpo" else stats.ritmo_fuego)
 	w.alcance = w.alcance * stats.alcance * (stats.alcance_cuerpo if w.tipo == "cuerpo" else 1.0)
@@ -597,6 +600,7 @@ func _physics_process(delta: float) -> void:
 		rapidez *= Estados.frenado(estados)   # el frío de la cámara, el calambrazo del agua
 		if adrenalina():
 			rapidez *= 1.0 + Talentos.ADRENALINA.velocidad
+		rapidez *= rapidez_dev
 		rapidez *= Skins.rapidez(skin)   # (la mascota, skins.gd: un 15 % más)
 		if girando():
 			rapidez *= arma().get("lenta", 1.0)   # la gatling pesa: mientras dispara, anda más despacio
@@ -660,7 +664,7 @@ func poner_sin_armas() -> void:
 # La esquiva: sale lanzado hacia donde se mueve (o, quieto, hacia donde mira) y un momento no le hacen daño
 func esquivar(pedido: Vector2) -> void:
 	esquiva_dir = pedido.normalized() if pedido.length() > 0.1 else Vector2.from_angle(DIRS.find(direccion) * PI / 4)
-	velocity = esquiva_dir * stats.velocidad * ESQUIVA_RAPIDEZ
+	velocity = esquiva_dir * stats.velocidad * ESQUIVA_RAPIDEZ * rapidez_dev
 	esquiva_t = ESQUIVA
 	esquiva_espera = stats.esquiva_espera
 	invulnerable = maxf(invulnerable, 0.3)

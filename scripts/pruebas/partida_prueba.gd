@@ -24,6 +24,8 @@
 #   --huecos            los tres huecos de guardado: el guardado viejo pasa al hueco 1, cambiar de hueco, los ajustes de
 #                       todos, la pantalla «Elige partida» y borrar uno (sus propios archivos)  [prueba_huecos.gd;
 #                       lo lanza menu_principal.gd]
+#   --dev viajar|trucos el modo dev (F10): viajar por los tres edificios, o sus trucos y el inventario; y que el guardado de
+#                       verdad no cambia nada                                              [prueba_varias.gd]
 #   --jefe X            el jefe de la 1ª planta (centro: el antidisturbios si no se dice; Apartamentos: la portera, en la
 #                       planta baja). OJO: solo elige el jefe; a secas, sin otra opción de esta lista, es la prueba larga
 #   --porqueria, --gimnasio, --cubos, --llamas   (con --jefe gloton, gymbro, portera o bombero) la habitación de ese
@@ -1707,6 +1709,9 @@ func empezar_prueba() -> void:
 	elif "--logros" in args:
 		set_process(false)   # sin la prueba larga
 		probar_logros()
+	elif "--dev" in args:
+		set_process(false)   # sin la prueba larga
+		probar_dev()
 	elif "--vida-colores" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vida_colores()
