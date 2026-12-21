@@ -15,8 +15,8 @@
 #   - escupiendo ácido, el del Glotón y el engendro: el chorro verde (Particulas.salpicar_hasta) hasta donde está Johnny y allí un
 #     charco "sangre_gloton". Solo con Johnny dentro de la nave (desde la pared no ve las otras estancias). La flor no se mueve.
 #   - con raíces del suelo (raiz_suelo.gd): revientan el suelo donde está Johnny, avisando antes. Esté en la estancia que esté.
-# Al bajarle al 75, al 50 y al 25 % de la vida se suelta una válvula de riego (de las tres estancias pequeñas, al azar) y se vuelve
-# INMUNE (la barra, gris) hasta que Johnny la cierra; la primera vez, Johnny grita que algo anda mal y que debería revisar las
+# Al bajarle al 75, al 50 y al 25 % de la vida se suelta una válvula de riego (valvula_riego.gd: una en cada estancia pequeña, se
+# suelta una al azar) y se vuelve INMUNE (la barra, gris) hasta que Johnny la cierra; la primera vez, Johnny grita que algo anda mal y que debería revisar las
 # válvulas. Cada válvula cerrada la deja un estado más marchita, y con las tres cerradas ya se la puede matar.
 extends Node2D
 
@@ -52,11 +52,13 @@ const BOCA := 40.0            # lo alta que está la boca de la flor sobre su bl
 const FUEGO_X := 2.0          # lo que le hace el fuego, veces
 const ACIDO_CADA := [2.2, 3.2]   # entre dos escupitajos (cada válvula cerrada, un poco más deprisa)
 const RAIZ := preload("res://scripts/peligros/raiz_suelo.gd")
+const VALVULA := preload("res://scripts/peligros/valvula_riego.gd")
 const RAIZ_CADA := [3.4, 4.8]    # entre dos raíces del suelo (igual: más deprisa cuanto más marchita)
 const VERDE := Color("#b9d12b")  # el ácido, como el del engendro (zombi_gigante.gd)
 const SAVIA := [Color("#7a2f8f"), Color("#b04fc4"), Color("#5f8f3a")]   # lo que salta al darle
 
 var blanco: Blanco
+var valvulas: Array = []      # sus tres válvulas de riego (valvula_riego.gd)
 var dibujo_x := 0.0
 var liberadas := 0            # válvulas soltadas (la última sigue abierta hasta que Johnny la cierra)
 var acido_t := 1.5
@@ -107,6 +109,11 @@ func montar(d: Dictionary, m: Node) -> void:
 	# (y con la luz de lo que está en un muro, como las caras de muro: la de su habitación solo alumbra del pie del muro para abajo,
 	# y la dejaba a oscuras. mapa.separar_salas no la cambia si ya lleva su sala)
 	dibujo.set_meta("sala", d.sala)
+	for v in d.get("valvulas", []):
+		var nodo: Node2D = VALVULA.new()
+		nodo.montar(v, self, m)
+		m.cosas.add_child(nodo)
+		valvulas.append(nodo)
 	if d.get("hecho", false):   # (ya muerta, de otra vez)
 		poner_estado(4)
 		return
@@ -267,10 +274,16 @@ func recibir(cuanto: float, fuerza: Vector2, color := Color.WHITE) -> void:
 		morir()
 
 
-# Al llegar a un umbral: se vuelve inmune y se suelta una válvula (las válvulas, en la parte 3). La primera vez, Johnny grita
+# Al llegar a un umbral: se suelta una válvula al azar de las que siguen envueltas y se vuelve inmune hasta que Johnny la cierra. La
+# primera vez, Johnny grita. (Si no hubiera ninguna, que no pasa, se marchita sin más: nunca se queda inmune para siempre)
 func soltar_valvula() -> void:
 	liberadas += 1
+	var envueltas := valvulas.filter(func(v): return is_instance_valid(v) and v.datos.estado == "envuelta")
+	if envueltas.is_empty():
+		poner_estado(mini(estado + 1, 3))
+		return
 	blanco.inmune = true
+	envueltas.pick_random().soltar()
 	Sonido.tocar("rugido")
 	Temblor.temblar(8.0)
 	if liberadas == 1:

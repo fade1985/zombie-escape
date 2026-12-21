@@ -295,7 +295,9 @@ const PLANOS := {
 	],
 	# (20 dic, el dueño) el invernadero de la torre, 50 × 30, en cuatro estancias. Arriba, la nave de cultivo (V, 46 × 15: de lado a
 	# lado); abajo, la germinación (I, 14 × 10), el vestíbulo de trasplantes (M, 16 × 10: se entra por él, en línea con la puerta de la
-	# nave) y el secadero y extracción (S, 14 × 10). Las tres dan a la nave y entre sí: se da la vuelta entera, sin callejones
+	# nave) y el secadero y extracción (S, 14 × 10). Las tres dan a la nave y entre sí: se da la vuelta entera, sin callejones. (21 dic,
+	# el dueño) las tres puertas a la nave, una casilla a la derecha del centro: a la izquierda de cada pared va su válvula de riego, y la
+	# puerta, en medio de los dos muebles de esa pared (Catalogo.SALAS "<uso>-invernadero")
 	"invernadero": [
 		"##################################################",
 		"##################################################",
@@ -314,7 +316,7 @@ const PLANOS := {
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
 		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
-		"########  ##############  ##############  ########",   # no-tr
+		"#########  ##############  ##############  #######",   # no-tr
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",

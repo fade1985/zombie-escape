@@ -478,6 +478,23 @@ en una línea.
   El vestíbulo de trasplantes, la mesa de trasplantes (`invmesa`), el fregadero doble (`invfregadero`) y la balda colgada (`invbalda`, con 20 píxeles transparentes debajo). Se juega en
   F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
   `--departamentos --tipo invernadero`.
+  **La planta madre** (20-21 dic, el dueño; `peligros/planta_madre.gd`, peligro `planta_madre` de `peligros.gd`): la flor gigante
+  pegada a la pared de arriba de la nave, con sus raíces por la pared (dibujos de GPT en `assets/sources/planta-madre-gpt`, cinco estados
+  que se van marchitando: `poner_estado`). No se mueve, pero pelea como un enemigo fuerte de sala (no es el jefe de la planta): su
+  `Blanco` (un CharacterBody2D en el grupo "zombis", delante del pie de la pared) recibe balas, golpes, explosiones y fuego (el fuego,
+  el doble), y lleva la barra de vida de los zombis (`barra_zombi.gd`, más ancha, `VIDA` 360; gris mientras es inmune). Ataca con el
+  **ácido** del engendro (`escupir`, cada `ACIDO_CADA`, solo con Johnny en la nave) y con las **raíces del suelo**
+  (`peligros/raiz_suelo.gd`, cada `RAIZ_CADA`, en cualquier estancia): el suelo revienta bajo Johnny con el aviso redondo (`Aviso`),
+  las púas salen de golpe y pinchan si no se aparta (`DANO`) y se hunden; dibujo y animación de PixelLab (`tools/raices_suelo.py` monta
+  la hoja `planta-madre-raices-suelo.png` desde `assets/sources/planta-madre-gpt/pixellab/raices-suelo`), ordenada `ORDEN` más atrás
+  para no tapar nunca a Johnny. Al 75, 50 y 25 % de vida (`UMBRALES`) suelta una de sus **tres válvulas de riego** al azar y se vuelve
+  inmune (la primera vez Johnny grita «¡¡¡ALGO ANDA MAL!!!» y «¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!»): `peligros/valvula_riego.gd`, una
+  pegada a la izquierda de la pared de arriba de cada estancia pequeña (a su derecha, los dos muebles de esa pared con la puerta a la
+  nave en medio), envuelta en raíces, abierta (chorreando, con el «!» de `exclamacion.gd` encima) o cerrada (tres dibujos de GPT
+  encajados, `tools/muebles_gpt.py` `valvula_*`). Johnny la cierra plantándose delante, como la del gas: la planta deja de ser inmune
+  y se marchita un estado más. Muerta, la sala cuenta como limpia (`datos.hecho`) y sigue muerta al volver. Prueba:
+  `--captura --edificio torre --planta-madre` (con la foto del invernadero entero y las válvulas marcadas,
+  `captura-planta-madre-valvulas-mapa.png`).
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
   `laboratorio`): la cabina blindada de la presidenta (dibujada con código, con `presidenta.png` dentro, de
   `py tools/presidenta_hoja.py`), las 6 cápsulas (muebles `capsule`/`capsuleopen`), las mesas (`labbench`), los láseres, el gas

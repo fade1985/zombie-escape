@@ -1396,20 +1396,23 @@ const SALAS := {
 	# crecimiento a la derecha; con la puerta abajo, esa pared tiene en medio la puerta a la nave, y la incubadora va suelta en medio de la sala,
 	# que se pueda rodear (el dueño); con la puerta arriba, la puerta a la nave está en la de abajo, y la incubadora, en medio de las otras dos
 	"germinacion-invernadero": {"colocados": {
-		"abajo": [["investanteria", 2.2], ["invcrecimiento", 11.75], ["invincubadora", 7.0, "libre", 6.0]],
+		"abajo": [["investanteria", 4.5], ["invcrecimiento", 11.625], ["invincubadora", 7.0, "libre", 6.0]],
 		"arriba": [["investanteria", 2.2], ["invincubadora", 7.0], ["invcrecimiento", 11.75]]}},
 	# el secadero y extracción del invernadero (14 × 10): en la pared de arriba, a la izquierda, el frigorífico de muestras (con la puerta
 	# abajo, esa pared tiene en medio la puerta a la nave), y a la derecha, el secador de bandejas; y suelto en medio de la sala, que se
 	# pueda rodear, el evaporador rotativo
 	"secadero-invernadero": {"colocados": {
-		"abajo": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]],
+		"abajo": [["invfrigorifico", 4.44], ["invsecador", 10.97], ["invevaporador", 7.0, "libre", 6.0]],
 		"arriba": [["invfrigorifico", 2.0], ["invsecador", 12.0], ["invevaporador", 7.0, "libre", 6.0]]}},
+	# (21 dic, el dueño) con la puerta abajo (la que sale), en la pared de arriba de las tres estancias pequeñas, a la izquierda, la
+	# válvula de riego (peligros.gd), y a su derecha, los dos muebles con la puerta a la nave centrada entre ellos y los tres, centrados
+	# en lo que queda de pared
 	# el vestíbulo de trasplantes del invernadero (16 × 10; se entra por él, y tiene puertas en las cuatro paredes): en la pared de arriba, el
 	# fregadero a la izquierda y la balda colgada a la derecha; y la mesa de trasplantes, suelta en medio, que se pueda rodear (el dueño),
 	# con paso de sobra entre ella y las cuatro puertas (con la puerta arriba, algo más arriba: la pared de abajo es un tabique que tapa
 	# las últimas filas)
 	"trasplantes-invernadero": {"colocados": {
-		"abajo": [["invfregadero", 2.8], ["invbalda", 13.2], ["invmesa", 8.0, "libre", 5.5]],
+		"abajo": [["invfregadero", 4.9], ["invbalda", 12.6], ["invmesa", 8.0, "libre", 5.5]],
 		"arriba": [["invfregadero", 2.8], ["invbalda", 13.2], ["invmesa", 8.0, "libre", 5.4]]}},
 	# el cuarto de la limpieza donde se encierra la limpiadora de noche (planta.gd, cuarto_limpieza): el carro y un cubo de
 	# basura donde iban el lavabo y el váter del aseo. (9 dic, el dueño: dormido, como su rescate, desde que se quitaron los

@@ -4065,13 +4065,17 @@ func probar_invernadero() -> void:
 # (probar_planta_madre_pelea). Fotos: captura-planta-madre.png, captura-planta-madre-estado<N>.png y las de la pelea
 func probar_planta_madre() -> void:
 	var lados := {}
+	var valvulas := {}
 	for intento in 30:
 		Planta.semilla = 3500 + intento
 		await ir_a_sala_de_torre("invernadero")
 		var lado: String = planta.sitios[aqui].apt.entrada.lado
 		lados[lado] = lados.get(lado, 0) + 1
+		var n_valvulas: int = peligro_de("planta_madre").valvulas.size()
+		valvulas[n_valvulas] = valvulas.get(n_valvulas, 0) + 1
 	Planta.semilla = 0
 	print("Planta madre: el invernadero, con la entrada %s (esperado: siempre abajo)" % [lados])
+	print("Planta madre: cuántas válvulas de riego salen, %s (esperado: siempre 3)" % [valvulas])
 	johnny.invencible = true
 	johnny.modo = "quieto"
 	for z in get_tree().get_nodes_in_group("zombis"):
@@ -4104,8 +4108,12 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	var b: Node = p.blanco
 	var en_zombis: bool = b.is_in_group("zombis")
 	print("Planta madre: vida %d de %d, en el grupo zombis: %s (esperado: 360 de 360, true)" % [b.vida, b.vida_max, en_zombis])
+	if p.valvulas.size() != 3:
+		Captura.fallar("planta madre: %d válvulas de riego (esperadas 3)" % p.valvulas.size())
+		return
 	p.acido_t = 99.0   # (el ácido y las raíces, luego)
 	p.raiz_t = 99.0
+	await foto_valvulas_mapa(p)
 	for i in 3:
 		b.recibir_golpe(10, Vector2(0, -400))
 		await get_tree().create_timer(0.12).timeout
@@ -4118,14 +4126,17 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	Captura.foto("captura-planta-madre-golpes.png")
 	b.recibir_golpe(200, Vector2(0, -400))
 	print("Planta madre: un golpe de 200, vida %d, inmune %s, válvulas sueltas %d (esperado: 270, true, 1)" % [b.vida, b.inmune, p.liberadas])
+	print("Planta madre: las válvulas, %s (esperado: tres, una abierta y dos envueltas)" % [p.valvulas.map(func(v): return v.datos.estado)])
 	b.recibir_golpe(50, Vector2(0, -400))
 	print("Planta madre: inmune, otro golpe de 50, vida %d (esperado: 270)" % b.vida)
 	await get_tree().create_timer(0.4).timeout
 	Captura.foto("captura-planta-madre-inmune.png")
 	await get_tree().create_timer(0.9).timeout
 	Captura.foto("captura-planta-madre-inmune2.png")
-	p.valvula_cerrada()
+	await cerrar_valvula_abierta(p, true)
 	print("Planta madre: válvula cerrada, estado %d, inmune %s (esperado: 1, false)" % [p.estado, b.inmune])
+	johnny.position = Vector2((p.nave.c0 + p.nave.ancho / 2.0) * 32.0 + 90.0, (p.nave.f0 + 6.5) * 32.0)
+	johnny.get_node("Camara").reset_smoothing()
 	# el ácido: con Johnny en la nave, escupe y deja su charco; fuera de la nave, no
 	var charcos := func() -> int: return get_tree().get_nodes_in_group("charcos").filter(func(c): return c.tipo == "sangre_gloton").size()
 	p.acido_t = 0.3
@@ -4151,8 +4162,9 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	# hasta matarla: dos umbrales más, cada uno con su válvula
 	for v in 2:
 		b.recibir_golpe(100, Vector2(0, -400))
-		p.valvula_cerrada()
-	print("Planta madre: tres válvulas cerradas, estado %d, vida %d (esperado: 3, 90)" % [p.estado, b.vida])
+		await cerrar_valvula_abierta(p)
+	print("Planta madre: tres válvulas cerradas, estado %d, vida %d, válvulas %s (esperado: 3, 90, las tres cerradas)" % [p.estado, b.vida,
+		p.valvulas.map(func(v): return v.datos.estado)])
 	b.recibir_golpe(100, Vector2(0, -400))
 	await get_tree().create_timer(0.5).timeout
 	print("Planta madre: muerta, estado %d, en el grupo zombis %s, hecho %s (esperado: 4, false, true)" % [p.estado,
@@ -4161,6 +4173,85 @@ func probar_planta_madre_pelea(p: Node) -> void:
 	johnny.get_node("Camara").reset_smoothing()
 	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-planta-madre-muerta.png")
+
+
+# (21 dic, el dueño) Dónde van las tres válvulas de riego: todo el invernadero de una vez (la cámara, alejada y sin límites, con la
+# luz a tope) y un aro rojo en cada válvula. captura-planta-madre-valvulas-mapa.png
+func foto_valvulas_mapa(p: Node) -> void:
+	var camara: Camera2D = johnny.get_node("Camara")
+	var antes := {"zoom": camara.zoom, "l": camara.limit_left, "r": camara.limit_right, "t": camara.limit_top, "b": camara.limit_bottom}
+	var apt: Dictionary = mapa.sitio.apt
+	var x0 := 1 << 30
+	var x1 := -(1 << 30)
+	var y0 := 1 << 30
+	var y1 := -(1 << 30)
+	for s in apt.salas:
+		x0 = mini(x0, s.c0); x1 = maxi(x1, s.c0 + s.ancho); y0 = mini(y0, s.f0); y1 = maxi(y1, s.f0 + s.fondo)
+	var centro: Vector2 = mapa.to_global(Vector2((x0 + x1) / 2.0, (y0 + y1) / 2.0 - 1.5) * 32.0)
+	var z: float = minf(960.0 / ((x1 - x0 + 2) * 32.0), 640.0 / ((y1 - y0 + 5) * 32.0))
+	camara.limit_left = -100000; camara.limit_right = 100000; camara.limit_top = -100000; camara.limit_bottom = 100000
+	camara.zoom = Vector2(z, z)
+	var aros := []
+	for v in p.valvulas:
+		var aro := Line2D.new()
+		aro.width = 6.0
+		aro.default_color = Color("#ff3030")
+		aro.z_index = 50
+		for i in 33:
+			aro.add_point(Vector2(cos(i * TAU / 32.0), sin(i * TAU / 32.0)) * 62.0 + Vector2(0, -50))
+		var luz := CanvasItemMaterial.new()
+		luz.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		aro.material = luz
+		v.add_child(aro)
+		aros.append(aro)
+	var dia: CanvasModulate = get_tree().get_first_node_in_group("ambiente") if get_tree().get_first_node_in_group("ambiente") is CanvasModulate else null
+	var color_antes := dia.color if dia else Color.WHITE
+	if dia:
+		dia.color = Color(0.75, 0.75, 0.8)
+	var j_antes: Vector2 = johnny.position
+	johnny.global_position = centro
+	camara.reset_smoothing()
+	await get_tree().create_timer(0.4).timeout
+	Captura.foto("captura-planta-madre-valvulas-mapa.png")
+	print("Planta madre: las válvulas de riego, en %s (la foto de dónde van)" % [p.valvulas.map(func(v): return apt.salas[v.datos.sala].uso)])
+	for a in aros:
+		a.queue_free()
+	if dia:
+		dia.color = color_antes
+	camara.zoom = antes.zoom
+	camara.limit_left = antes.l; camara.limit_right = antes.r; camara.limit_top = antes.t; camara.limit_bottom = antes.b
+	johnny.position = j_antes
+	camara.reset_smoothing()
+
+
+# (21 dic) Johnny va a la válvula de riego que está abierta (valvula_riego.gd) y se planta delante: se cierra. Con "fotos", una
+# de una envuelta, otra de la abierta con su «!» (desde un poco más abajo, sin cerrarla) y otra de la cerrada: captura-planta-
+# madre-valvula-envuelta.png, -valvula-abierta.png y -valvula-cerrada.png
+func cerrar_valvula_abierta(p: Node, fotos := false) -> void:
+	var abiertas: Array = p.valvulas.filter(func(v): return v.datos.estado == "abierta")
+	if abiertas.size() != 1:
+		Captura.fallar("planta madre: %d válvulas abiertas (esperada una)" % abiertas.size())
+		return
+	var v: Node = abiertas[0]
+	if fotos:
+		var envuelta: Node = p.valvulas.filter(func(o): return o.datos.estado == "envuelta")[0]
+		johnny.position = Vector2(envuelta.datos.x + 60.0, envuelta.datos.y + 150.0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		Captura.foto("captura-planta-madre-valvula-envuelta.png")
+		johnny.position = Vector2(v.datos.x + 60.0, v.datos.y + 150.0)
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		Captura.foto("captura-planta-madre-valvula-abierta.png")
+		print("Planta madre: Johnny cerca pero no delante, la válvula sigue %s (esperado: abierta)" % v.datos.estado)
+	johnny.position = Vector2(v.datos.x, v.datos.y + 40.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	print("Planta madre: Johnny delante de la válvula de %s, %s (esperado: cerrada)" % [mapa.sitio.apt.salas[v.datos.sala].uso,
+		v.datos.estado])
+	if fotos:
+		await get_tree().create_timer(0.3).timeout
+		Captura.foto("captura-planta-madre-valvula-cerrada.png")
 
 
 # (21 dic) Las raíces del suelo de la planta madre (raiz_suelo.gd): salen donde está Johnny avisando antes, le pinchan si se queda
