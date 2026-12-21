@@ -1,23 +1,27 @@
 # Unas raíces del suelo de la planta madre del invernadero de la torre (21 dic, el dueño; planta_madre.gd): púas de raíz, como los
 # neumatóforos de los manglares, que revientan el suelo donde está Johnny y hay que esquivar. La planta las saca cada pocos segundos
-# esté Johnny en la estancia que esté. Primero avisan: el suelo se agrieta (el último fotograma, solo el suelo reventado) y el aviso
-# redondo de siempre (Aviso) se va llenando; luego las púas salen de golpe y, si Johnny sigue encima, le pinchan; se quedan un
-# momento y se hunden, y el suelo reventado se apaga.
-# El dibujo y la animación, enteros de PixelLab (tools/raices_suelo.py): 9 fotogramas de las púas hundiéndose, del todo fuera (0) a
-# solo el suelo reventado (8). Hacia atrás, salen. Va en "cosas" (ordenado por su "y"), pero nunca tapa a Johnny (21 dic, el dueño):
-# se ordena como si estuviera ORDEN más al fondo, a la altura de la punta de sus púas, así que quien las pisa va siempre delante.
+# esté Johnny en la estancia que esté. Primero avisan: el suelo se agrieta (sin abrirse) y el aviso redondo de siempre (Aviso) se va
+# llenando; luego las púas salen rompiendo el suelo y, si Johnny sigue encima, le pinchan; se quedan un momento y se hunden, y el
+# agujero se apaga.
+# (22 dic, el dueño) rehechas con GPT y animadas en PixelLab (tools/raices_suelo.py): 33 fotogramas, la salida (0, el suelo agrietado,
+# a SALIDA, las raíces fuera: el suelo se rompe a la vez que suben y las piedras solo se abren) y el hundimiento (con los trozos de
+# suelo quietos, hasta el agujero, ULTIMO). Va en "cosas" (ordenado por su "y"), pero nunca tapa a Johnny (21 dic, el dueño): se
+# ordena como si estuviera ORDEN más al fondo, a la altura de la punta de sus púas, así que quien las pisa va siempre delante.
 # El nodo va ahí, y el dibujo, el aviso y el pinchazo, ORDEN más abajo: en el pie de las púas, donde está Johnny.
 extends Node2D
 
 const HOJA := preload("res://assets/sprites/planta-madre-raices-suelo.png")
-const FOTOGRAMAS := 9
-const PIE := Vector2(32, 52)  # el pie de las púas, en el dibujo
-const APARECE := 0.15         # lo que tarda en verse el suelo agrietado
+const FOTOGRAMAS := 33
+const SALIDA := 16            # el fotograma de las raíces fuera (del 0 al 16, salen; del 17 al 32, se hunden)
+const ULTIMO := 32            # el agujero, ya hundidas
+const PIE := Vector2(32, 51)  # el centro del suelo roto, en el dibujo
+const APARECE := 0.3          # lo que tarda en verse el suelo agrietado
 const AVISO := 0.95           # lo que avisa antes de salir (desde que se agrieta el suelo)
-const SALE := 0.16            # lo que tardan en salir del todo
+const SALE := 0.5             # lo que tardan en salir del todo, rompiendo el suelo
+const PINCHA := 0.25          # a qué parte de la salida pinchan (ya casi arriba)
 const ARRIBA := 0.7           # lo que se quedan fuera
 const HUNDE := 0.75           # lo que tardan en hundirse
-const APAGA := 0.3            # y en apagarse el suelo reventado
+const APAGA := 0.3            # y en apagarse el agujero
 const RADIO := 46.0           # hasta dónde pinchan al salir
 const ORDEN := 110.0          # lo que se ordena más al fondo que su pie (lo alto de las púas)
 const DANO := 15
@@ -36,7 +40,7 @@ func _ready() -> void:
 	sprite = Sprite2D.new()
 	sprite.texture = HOJA
 	sprite.hframes = FOTOGRAMAS
-	sprite.frame = FOTOGRAMAS - 1
+	sprite.frame = 0
 	sprite.centered = false
 	sprite.scale = Vector2(2, 2)
 	sprite.offset = -PIE
@@ -49,25 +53,25 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	t += delta
 	tiempo += delta
-	var ultimo := FOTOGRAMAS - 1
-	# mientras solo es suelo reventado, a ras de suelo como los charcos (Johnny lo pisa por encima); las púas, ordenadas con los demás
-	z_index = -1 if sprite.frame == ultimo else 0
+	# mientras es solo suelo (agrietado, o el agujero), a ras de suelo como los charcos (Johnny lo pisa por encima); las púas,
+	# ordenadas con los demás
+	z_index = -1 if sprite.frame <= 1 or sprite.frame >= ULTIMO - 2 else 0
 	if t < AVISO:
 		# el suelo se agrieta y el aviso se va llenando
 		sprite.modulate.a = minf(1.0, t / APARECE)
-		sprite.frame = ultimo
+		sprite.frame = 0
 		Aviso.abanico(self, Vector2(0, ORDEN), 0.0, PI, RADIO, clampf(t / AVISO, 0.0, 1.0), tiempo)
 		return
 	var s := t - AVISO
 	if s < SALE:
-		# salen de golpe (la animación, hacia atrás), y a media subida pinchan
-		sprite.frame = ultimo - mini(ultimo, int(s / SALE * FOTOGRAMAS))
-		if not pinchado and s >= SALE * 0.4:
+		# salen rompiendo el suelo y, ya casi arriba, pinchan
+		sprite.frame = mini(SALIDA, int(s / SALE * (SALIDA + 1)))
+		if not pinchado and s >= SALE * PINCHA:
 			pinchar()
 		return
 	if not salio:
 		salio = true
-		sprite.frame = 0
+		sprite.frame = SALIDA
 		if not pinchado:
 			pinchar()
 	s -= SALE
@@ -75,10 +79,10 @@ func _process(delta: float) -> void:
 		return
 	s -= ARRIBA
 	if s < HUNDE:
-		sprite.frame = mini(ultimo, int(s / HUNDE * FOTOGRAMAS))
+		sprite.frame = mini(ULTIMO, SALIDA + 1 + int(s / HUNDE * (ULTIMO - SALIDA)))
 		return
 	s -= HUNDE
-	sprite.frame = ultimo
+	sprite.frame = ULTIMO
 	sprite.modulate.a = 1.0 - s / APAGA
 	if s >= APAGA:
 		queue_free()

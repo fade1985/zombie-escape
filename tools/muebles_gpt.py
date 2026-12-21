@@ -582,6 +582,9 @@ MUEBLES = {
     "raices_pared_secas": ("assets/sources/planta-madre-gpt/raices-pared-secas-gpt.webp", "assets/sprites/planta-madre-raices-pared-secas.png", 192, 30, False, (), "negro"),
     # (21 dic) las válvulas de riego del invernadero (peligros/valvula_riego.gd): cerrada, abierta (suelta, regando a la planta) y
     # envuelta en raíces; las tres con el mismo recorte (RECORTE), para que encajen una encima de otra
+    # (21 dic) las raíces del suelo de la planta madre, de GPT: de aquí sale la animación de PixelLab (raiz_suelo.gd)
+    "raices_suelo": ("assets/sources/planta-madre-gpt/raices-suelo-gpt.webp", "assets/sources/planta-madre-gpt/pixellab/raices-suelo-gpt/reducida.png", 44, 56, False),
+    "raices_suelo_grietas": ("assets/sources/planta-madre-gpt/raices-suelo-grietas-gpt.webp", "assets/sources/planta-madre-gpt/pixellab/raices-suelo-gpt/grietas.png", 44, 56, False),
     "valvula_cerrada": ("assets/sources/planta-madre-gpt/valvula-cerrada-gpt.webp", "assets/sprites/valvula-riego-cerrada.png", 26, 56, False),
     "valvula_abierta": ("assets/sources/planta-madre-gpt/valvula-abierta-gpt.webp", "assets/sprites/valvula-riego-abierta.png", 26, 56, False),
     "valvula_envuelta": ("assets/sources/planta-madre-gpt/valvula-envuelta-gpt.webp", "assets/sprites/valvula-riego-envuelta.png", 26, 56, False),
@@ -597,6 +600,8 @@ RECORTE = {"assets/sources/ropa/alfombra-probador-destrozada-gpt.webp": (40, 42,
 RECORTE.update({f"assets/sources/planta-madre-gpt/planta-{n}-gpt.webp": (14, 4, 785, 528)
                 for n in ("viva", "marchita-1", "marchita-2", "marchita-3", "muerta")})
 RECORTE.update({f"assets/sources/planta-madre-gpt/{n}-gpt.webp": (0, 204, 800, 327) for n in ("raices-pared", "raices-pared-secas")})
+# (las raíces del suelo y el suelo agrietado de antes de salir, con el mismo recorte: encajan una encima de otra)
+RECORTE.update({f"assets/sources/planta-madre-gpt/raices-suelo{n}-gpt.webp": (96, 20, 699, 779) for n in ("", "-grietas")})
 # (sin los trozos rectos de tubería de arriba y de abajo: así cabe en la cara de la pared; de ancho, lo que sobresalen las raíces)
 RECORTE.update({f"assets/sources/planta-madre-gpt/valvula-{n}-gpt.webp": (135, 100, 607, 1110) for n in ("cerrada", "abierta", "envuelta")})
 

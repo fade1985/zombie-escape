@@ -4255,7 +4255,8 @@ func cerrar_valvula_abierta(p: Node, fotos := false) -> void:
 
 
 # (21 dic) Las raíces del suelo de la planta madre (raiz_suelo.gd): salen donde está Johnny avisando antes, le pinchan si se queda
-# encima y no si se aparta, y se van solas. Fotos: captura-planta-madre-raiz-aviso.png, -raiz-fuera.png y -raiz-hundiendose.png
+# encima y no si se aparta, y se van solas. Fotos: captura-planta-madre-raiz-aviso.png, -raiz-saliendo.png, -raiz-fuera.png y
+# -raiz-hundiendose.png
 func probar_raices_suelo(p: Node) -> void:
 	for r in get_tree().get_nodes_in_group("raices_suelo"):
 		r.queue_free()
@@ -4268,7 +4269,9 @@ func probar_raices_suelo(p: Node) -> void:
 	await get_tree().create_timer(0.6).timeout
 	Captura.foto("captura-planta-madre-raiz-aviso.png")
 	var quieto: Node = get_tree().get_nodes_in_group("raices_suelo")[0]
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.7).timeout
+	Captura.foto("captura-planta-madre-raiz-saliendo.png")
+	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-planta-madre-raiz-fuera.png")
 	print("Planta madre: raíz con Johnny quieto encima, le pincha %s (esperado: true)" % quieto.has_meta("pincho"))
 	await get_tree().create_timer(1.0).timeout
