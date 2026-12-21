@@ -30,7 +30,9 @@ func _process(_delta: float) -> void:
 		return
 	# encajada en la cuadrícula del dibujo aunque el zombi esté entre dos píxeles
 	global_position = ((zombi.global_position + Vector2(0, -alto)) / P).round() * P
-	var inmune: bool = zombi.get("inmune") == true
+	# (solo si es una variable, la de la planta madre: en los zombis "inmune" es una función, y compararla con true da error)
+	var dato: Variant = zombi.get("inmune")
+	var inmune: bool = dato is bool and dato
 	if parte != antes or inmune != gris:
 		antes = parte
 		gris = inmune
