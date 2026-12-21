@@ -4094,6 +4094,61 @@ func probar_planta_madre() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --volver-torre" (21 dic): cada sala de Torre Velaria, limpia, se deja como estaba al salir al
+# pasillo y volver, con los mapas guardados como en el juego (las demás pruebas rehacen el mapa en cada entrada). Sin cinemáticas
+func probar_volver_torre() -> void:
+	guarda_mapas = true
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	for tipo in Planta.SALAS_TORRE + ["invernadero"]:
+		Guardado.cambiar(func(g): g.cinematicas = ["fuga", "especimenes", "reina"])
+		await ir_a_sala_de_torre(tipo, false)
+		var idx := aqui
+		await get_tree().create_timer(1.0).timeout
+		var habia := get_tree().get_nodes_in_group("zombis").size()
+		for intento in 40:   # (hasta que no quede nadie: la reina, sin sus placas, y el científico, sin su inmunidad)
+			for z in get_tree().get_nodes_in_group("zombis"):
+				if z.get("placas"):
+					z.quedarse_herida()
+				if z.get("bajo_tierra"):
+					z.salir_a_la_luz()
+				z.vida = 0
+				z.morir()
+			await get_tree().create_timer(0.1).timeout
+			if planta.sitios[idx].limpio:
+				break
+		await get_tree().create_timer(0.5).timeout
+		var guardado := mapa
+		var antes := como_esta_la_sala(idx)
+		await montar(0, 0, false)
+		await get_tree().create_timer(0.4).timeout
+		await montar(idx, 0, false)
+		await get_tree().create_timer(0.6).timeout
+		var ahora := como_esta_la_sala(idx)
+		var bien: bool = habia > 0 and antes.limpio and mapa == guardado and antes == ahora
+		if tipo == "invernadero":   # (la planta madre sigue ahí y late)
+			var p := peligro_de("planta_madre")
+			bien = bien and is_instance_valid(p.dibujo) and is_instance_valid(p.raices)
+			if bien:
+				var latido: float = p.latido
+				await get_tree().create_timer(0.35).timeout
+				bien = p.latido != latido
+		print("Volver a %s: había %d, limpia %s, igual que antes %s (esperado: más de 0, true y true)" % [tipo, habia, antes.limpio, bien])
+		if not bien:
+			Captura.fallar("al volver a %s no está como se dejó: %s -> %s" % [tipo, antes, ahora])
+			return
+	print("Volver a las salas de la torre: TODO BIEN")
+	get_tree().quit()
+
+
+# Lo que no puede cambiar en una sala limpia por salir y volver
+func como_esta_la_sala(idx: int) -> Dictionary:
+	return {"limpio": planta.sitios[idx].limpio, "cerrada": cerrada, "zombis": get_tree().get_nodes_in_group("zombis").size(),
+		"muebles": mapa.muebles.map(func(m): return m.datos.tipo), "charcos": get_tree().get_nodes_in_group("charcos").size(),
+		"neones": get_tree().get_nodes_in_group("neon_torre").map(func(n): return [n.corte, n.alarma, n.suena]),
+		"camara": Temblor.desplazamiento, "escena": johnny.escena}
+
+
 func peligro_de(tipo: String) -> Node:
 	for p in mapa.peligros:
 		if p.datos.tipo == tipo:

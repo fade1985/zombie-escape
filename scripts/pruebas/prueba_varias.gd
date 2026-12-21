@@ -6189,6 +6189,35 @@ func probar_gigante() -> void:
 	print("Gigante, salto: estados %s, %.1f s en el aire (esperado: ~0,9), golpes a Johnny %d" % [estados, en_aire, golpes])
 	g.queue_free()
 	await get_tree().create_timer(0.2).timeout
+	# ── aturdido (y luego congelado) en pleno salto: cae igual y vuelve a chocar (21 dic: atravesaba las paredes) ──
+	for como in ["aturdido", "congelado"]:
+		g = meter_zombi("gigante", sitio + Vector2(380, -60))
+		g.espera_salto = 0.0
+		g.espera_puno = 99.0
+		estados = []
+		var parado := false
+		for paso in 360:
+			await get_tree().physics_frame
+			johnny.global_position = sitio
+			johnny.invulnerable = 0.0
+			if estados.is_empty() or estados[-1] != g.estado:
+				estados.append(g.estado)
+				if g.estado == "aterrizar":
+					g.espera_salto = 99.0
+			if g.estado == "salto" and g.t > 0.3 and not g.has_meta("dado"):
+				g.set_meta("dado", true)
+				if como == "aturdido":
+					ArmasCreadas.aturdir(g, 1.5)
+				else:
+					g.congelar(1.5)
+			parado = parado or (g.estado == "andar" and g.aturdido > 0.0 and "aterrizar" in estados)
+		var choca: bool = not g.get_node("Choque").disabled
+		print("Gigante, %s en el aire: estados %s, parado al caer %s, vuelve a chocar %s (esperado: aterriza, true y true)" % [como, estados, parado, choca])
+		if not "aterrizar" in estados or not parado or not choca:
+			Captura.fallar("el gigante, %s en pleno salto, no cae bien" % como)
+			return
+		g.queue_free()
+		await get_tree().create_timer(0.2).timeout
 	# ── las ampollas ──
 	g = meter_zombi("gigante", sitio + Vector2(0, -190))
 	g.process_mode = Node.PROCESS_MODE_DISABLED
@@ -6564,6 +6593,10 @@ func probar_tabiques() -> void:
 	for z in get_tree().get_nodes_in_group("zombis"):
 		if z.get_meta("tipo") == "reina":
 			z.free()
+	# (sin el científico muerto: si cae donde se pone Johnny, se abre su página y el juego se queda en pausa; 21 dic)
+	for n in mapa.cosas.get_children():
+		if n.get_script() == CIENTIFICO:
+			n.queue_free()
 	await get_tree().create_timer(1.5).timeout
 	var ratas: Array = get_tree().get_nodes_in_group("zombis")
 	var despiertas := ratas.filter(func(z): return not z.dormido).size()
@@ -6607,6 +6640,9 @@ func probar_tabiques() -> void:
 				Captura.foto("captura-tabiques-%s-%s-%d.png" % [lado, uso, paso / 60])
 		print("   en %s: despiertas %d de %d; la primera llega a los %.1f s y llegan %d; cruzando paredes, %d pasos; fuera de la tierra en una pared, %d (esperado: 0); atacando a la vez, como mucho %d; mordiscos %d; el paso más lento, %.1f ms" % [
 			uso, ratas.filter(func(z): return not z.dormido).size(), ratas.size(), primera, llegadas.size(), bajo_pared, mal, atacan, mordiscos, lento])
+		if llegadas.is_empty() or mal > 0 or get_tree().paused:
+			Captura.fallar("las ratas no llegan a %s o salen dentro de una pared (el juego en pausa: %s)" % [uso, get_tree().paused])
+			return
 	# apretadas contra la pared de abajo de las colonias: diez salen del suelo a la vez en el mismo sitio, con la reina encima; ninguna
 	# puede acabar al otro lado de la pared
 	var abajo: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
@@ -6645,6 +6681,9 @@ func probar_tabiques() -> void:
 			tarda = paso / 60.0
 			break
 	print("   la reina llega de las colonias a la cuarentena y muerde a los %.1f s (esperado: más de 0)" % tarda)
+	if tarda < 0.0 or salidas > 0:
+		Captura.fallar("la reina no llega a la cuarentena o alguna rata se sale de la sala")
+		return
 	reina.queue_free()
 	peligro_de("terrario").poner_alarma(true)
 	for n in get_tree().get_nodes_in_group("neon_torre"):
@@ -6772,6 +6811,24 @@ func probar_reina() -> void:
 			Captura.foto("captura-reina-cayendo.png")
 	Captura.foto("captura-reina-muerta.png")
 	print("Reina, al final: %s (esperado: muerto); siguen contando %d (esperado: 0)" % [reina.estado, get_tree().get_nodes_in_group("zombis").size()])
+	# dormida, un golpe que le rebota la despierta; y si se le rompen las placas a medio despertar, acaba de romperse (21 dic: se quedaba
+	# rompiéndose para siempre, sin que se le pudiera hacer nada, y la puerta no se abría)
+	johnny.global_position = centro
+	reina = meter_zombi("reina", centro + Vector2(260, 10))
+	reina.dormido = true
+	reina.recibir_golpe(20, Vector2.RIGHT * 100.0)
+	var despierta: bool = not reina.dormido
+	reina.espabilando = 2.0
+	reina.recibir_golpe(99999, Vector2.RIGHT * 100.0)
+	for paso in 300:
+		await get_tree().physics_frame
+		johnny.vida = 100
+		if not reina.placas:
+			break
+	print("Reina dormida: un golpe la despierta %s; rota a medio despertar, placas %s, %s (esperado: true, false y andar)" % [despierta, reina.placas, reina.estado])
+	if not despierta or reina.placas:
+		Captura.fallar("la reina, golpeada dormida o a medio despertar, se queda atascada")
+		return
 	get_tree().quit()
 
 

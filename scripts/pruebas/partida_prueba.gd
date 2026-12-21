@@ -446,6 +446,8 @@
 #   --volver            salir de un sitio y volver lo deja como estaba: un piso a medias, ya limpio, el pasillo, el jefe,
 #                       el superviviente, los eventos, la sala de pruebas y lo que ocupa una planta entera; con
 #                       --edificio centro --joyeria, también el guardia y la joyería         [prueba_sitios.gd]
+#   --volver-torre      (con --edificio torre) lo mismo con cada sala de Torre Velaria, ya limpia, y con el invernadero: sus muebles,
+#                       charcos, luces y la planta madre siguen como estaban (21 dic)          [prueba_sitios.gd]
 #   --puertas           las puertas de dentro de los pisos (con --edificio centro, de las tiendas) y de la sala de
 #                       mantenimiento: cerradas, Johnny y un zombi las abren, Johnny las cierra a mano (como el
 #                       baúl) y las vuelve a abrir, y siguen abiertas; delante de una, J, el clic, RT y el
@@ -1414,6 +1416,9 @@ func empezar_prueba() -> void:
 	elif "--invernadero" in args:
 		set_process(false)   # sin la prueba larga
 		probar_invernadero()
+	elif "--volver-torre" in args:
+		set_process(false)   # sin la prueba larga
+		probar_volver_torre()
 	elif "--planta-madre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_planta_madre()
