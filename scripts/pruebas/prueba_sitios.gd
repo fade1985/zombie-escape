@@ -4225,7 +4225,7 @@ func foto_valvulas_mapa(p: Node) -> void:
 
 
 # (21 dic) Johnny va a la válvula de riego que está abierta (valvula_riego.gd) y se planta delante: se cierra. Con "fotos", una
-# de una envuelta, otra de la abierta con su «!» (desde un poco más abajo, sin cerrarla) y otra de la cerrada: captura-planta-
+# de una envuelta, otra de la abierta (desde un poco más abajo, sin cerrarla) y otra de la cerrada: captura-planta-
 # madre-valvula-envuelta.png, -valvula-abierta.png y -valvula-cerrada.png
 func cerrar_valvula_abierta(p: Node, fotos := false) -> void:
 	var abiertas: Array = p.valvulas.filter(func(v): return v.datos.estado == "abierta")
@@ -4269,11 +4269,15 @@ func probar_raices_suelo(p: Node) -> void:
 	await get_tree().create_timer(0.6).timeout
 	Captura.foto("captura-planta-madre-raiz-aviso.png")
 	var quieto: Node = get_tree().get_nodes_in_group("raices_suelo")[0]
+	var antes_pincho: Vector2 = johnny.global_position
 	await get_tree().create_timer(0.7).timeout
 	Captura.foto("captura-planta-madre-raiz-saliendo.png")
 	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-planta-madre-raiz-fuera.png")
 	print("Planta madre: raíz con Johnny quieto encima, le pincha %s (esperado: true)" % quieto.has_meta("pincho"))
+	print("Planta madre: y le aparta de un empujón, %d unidades (esperado: más de 46, fuera de las púas)" %
+		roundi(johnny.global_position.distance_to(antes_pincho)))
+	johnny.global_position = antes_pincho   # (de vuelta, para las fotos de las púas hundiéndose)
 	await get_tree().create_timer(1.0).timeout
 	Captura.foto("captura-planta-madre-raiz-hundiendose.png")
 	p.sacar_raiz(johnny.global_position)

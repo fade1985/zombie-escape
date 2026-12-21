@@ -1,7 +1,7 @@
 # Unas raíces del suelo de la planta madre del invernadero de la torre (21 dic, el dueño; planta_madre.gd): púas de raíz, como los
 # neumatóforos de los manglares, que revientan el suelo donde está Johnny y hay que esquivar. La planta las saca cada pocos segundos
-# esté Johnny en la estancia que esté. Primero avisan: el suelo se agrieta (sin abrirse) y el aviso redondo de siempre (Aviso) se va
-# llenando; luego las púas salen rompiendo el suelo y, si Johnny sigue encima, le pinchan; se quedan un momento y se hunden, y el
+# esté Johnny en la estancia que esté. Primero avisan: el suelo se agrieta, sin abrirse (22 dic, el dueño: sin el aviso redondo de
+# siempre, Aviso; solo las grietas); luego las púas salen rompiendo el suelo y, si Johnny sigue encima, le pinchan; se quedan un momento y se hunden, y el
 # agujero se apaga.
 # (22 dic, el dueño) rehechas con GPT y animadas en PixelLab (tools/raices_suelo.py): 33 fotogramas, la salida (0, el suelo agrietado,
 # a SALIDA, las raíces fuera: el suelo se rompe a la vez que suben y las piedras solo se abren) y el hundimiento (con los trozos de
@@ -25,10 +25,10 @@ const APAGA := 0.3            # y en apagarse el agujero
 const RADIO := 46.0           # hasta dónde pinchan al salir
 const ORDEN := 110.0          # lo que se ordena más al fondo que su pie (lo alto de las púas)
 const DANO := 15
+const EMPUJON := 900.0        # (22 dic, el dueño) al pincharle, le aparta de un empujón: no se queda encima de las púas
 
 var quien: Node               # quien las saca (el blanco de la planta madre), para Johnny (de quién es el golpe)
 var t := 0.0
-var tiempo := 0.0
 var pinchado := false         # (si ya ha pinchado a Johnny)
 var salio := false
 var sprite: Sprite2D
@@ -52,15 +52,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	t += delta
-	tiempo += delta
 	# mientras es solo suelo (agrietado, o el agujero), a ras de suelo como los charcos (Johnny lo pisa por encima); las púas,
 	# ordenadas con los demás
 	z_index = -1 if sprite.frame <= 1 or sprite.frame >= ULTIMO - 2 else 0
 	if t < AVISO:
-		# el suelo se agrieta y el aviso se va llenando
+		# el suelo se agrieta
 		sprite.modulate.a = minf(1.0, t / APARECE)
 		sprite.frame = 0
-		Aviso.abanico(self, Vector2(0, ORDEN), 0.0, PI, RADIO, clampf(t / AVISO, 0.0, 1.0), tiempo)
 		return
 	var s := t - AVISO
 	if s < SALE:
@@ -88,7 +86,8 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-# Al salir: retumba y, si Johnny está encima, le pincha
+# Al salir: retumba y, si Johnny está encima, le pincha y le aparta de un empujón, hacia fuera de las púas (si está justo en
+# medio, a un lado, al azar)
 func pinchar() -> void:
 	pinchado = true
 	Sonido.tocar("pisoton")
@@ -97,6 +96,11 @@ func pinchar() -> void:
 	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
 	if johnny == null or johnny.get("escena"):
 		return
-	if johnny.global_position.distance_to(global_position + Vector2(0, ORDEN)) < RADIO:   # (lo mismo que marca el aviso)
+	var centro := global_position + Vector2(0, ORDEN)
+	if johnny.global_position.distance_to(centro) < RADIO:
 		set_meta("pincho", true)   # (para las pruebas)
 		johnny.recibir_dano(DANO, quien if is_instance_valid(quien) else null)
+		var hacia: Vector2 = johnny.global_position - centro
+		if hacia.length() < 6.0:
+			hacia = Vector2.LEFT if randf() < 0.5 else Vector2.RIGHT
+		johnny.empujar(hacia.normalized() * EMPUJON)

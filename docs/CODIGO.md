@@ -484,14 +484,14 @@ en una línea.
   `Blanco` (un CharacterBody2D en el grupo "zombis", delante del pie de la pared) recibe balas, golpes, explosiones y fuego (el fuego,
   el doble), y lleva la barra de vida de los zombis (`barra_zombi.gd`, más ancha, `VIDA` 360; gris mientras es inmune). Ataca con el
   **ácido** del engendro (`escupir`, cada `ACIDO_CADA`, solo con Johnny en la nave) y con las **raíces del suelo**
-  (`peligros/raiz_suelo.gd`, cada `RAIZ_CADA`, en cualquier estancia): el suelo revienta bajo Johnny con el aviso redondo (`Aviso`),
-  las púas salen rompiendo el suelo (las piedras solo se abren) y pinchan si no se aparta (`DANO`), y se hunden con los trozos de
+  (`peligros/raiz_suelo.gd`, cada `RAIZ_CADA`, en cualquier estancia): avisan solo con el suelo agrietado bajo Johnny (sin el aviso
+  redondo, `Aviso`: el dueño), las púas salen rompiendo el suelo (las piedras solo se abren) y pinchan si no se aparta (`DANO`), y se hunden con los trozos de
   suelo quietos; dibujos de GPT (las raíces fuera y el suelo solo agrietado) animados en PixelLab (`tools/raices_suelo.py` monta la hoja
   `planta-madre-raices-suelo.png`, 33 fotogramas, desde `assets/sources/planta-madre-gpt/pixellab/raices-suelo-gpt`), ordenada `ORDEN`
   más atrás para no tapar nunca a Johnny. Al 75, 50 y 25 % de vida (`UMBRALES`) suelta una de sus **tres válvulas de riego** al azar y se vuelve
   inmune (la primera vez Johnny grita «¡¡¡ALGO ANDA MAL!!!» y «¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!»): `peligros/valvula_riego.gd`, una
   pegada a la izquierda de la pared de arriba de cada estancia pequeña (a su derecha, los dos muebles de esa pared con la puerta a la
-  nave en medio), envuelta en raíces, abierta (chorreando, con el «!» de `exclamacion.gd` encima) o cerrada (tres dibujos de GPT
+  nave en medio), envuelta en raíces, abierta (chorreando, sin «!» encima: el dueño) o cerrada (tres dibujos de GPT
   encajados, `tools/muebles_gpt.py` `valvula_*`). Johnny la cierra plantándose delante, como la del gas: la planta deja de ser inmune
   y se marchita un estado más. Muerta, la sala cuenta como limpia (`datos.hecho`) y sigue muerta al volver. Prueba:
   `--captura --edificio torre --planta-madre` (con la foto del invernadero entero y las válvulas marcadas,

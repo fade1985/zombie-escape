@@ -1,6 +1,6 @@
 # Una válvula de riego del invernadero de la torre (21 dic, el dueño; planta_madre.gd): hay tres, una en la pared de arriba de cada
 # estancia pequeña (germinación, secadero y vestíbulo de trasplantes). Riegan a la planta madre. Empiezan envueltas en sus raíces;
-# cuando a la planta le bajan la vida hasta un umbral, suelta una al azar (soltar: abierta, chorreando, con un «!» que bota encima) y
+# cuando a la planta le bajan la vida hasta un umbral, suelta una al azar (soltar: abierta, chorreando; 22 dic, el dueño: sin «!» encima) y
 # se vuelve inmune hasta que Johnny la cierra plantándose delante, como la válvula del gas (valvula.gd). Cerrada, ya no se abre.
 # Los dibujos, de GPT (assets/sources/planta-madre-gpt, reducidos con tools/muebles_gpt.py): cerrada, abierta y envuelta, encajados
 # uno encima de otro. El nodo va en el pie de la pared, en "cosas", para ordenarse con la cara del muro, y con la luz de su sala.
@@ -18,7 +18,6 @@ var datos: Dictionary
 var planta: Node
 var mapa: Node
 var sprite: Sprite2D
-var marca: Node2D            # el «!» de encima, mientras está abierta
 var listo := true            # hay que apartarse antes de volver a usarla
 var sacude := 0.0
 var gotea := 0.0
@@ -36,8 +35,6 @@ func montar(d: Dictionary, p: Node, m: Node) -> void:
 	add_child(sprite)
 	poner()
 	set_meta("sala", d.sala)   # (con la luz de lo que está en un muro, como la planta madre)
-	marca = m.marca_encima(self, DIBUJOS.cerrada.resource_path, func(): return datos.estado == "abierta")
-	marca.position.y += ABAJO + 20.0
 
 
 func poner() -> void:
@@ -56,7 +53,6 @@ func soltar() -> void:
 	for i in 16:
 		Particulas.soltar(self, global_position + Vector2(randf_range(-16, 16), -randf_range(20, 120)),
 			Vector2(randf_range(-160, 160), randf_range(-120, 40)), RAIZ[i % 3], randf_range(3, 5), 0.5)
-	marca.refrescar()
 
 
 func _physics_process(delta: float) -> void:
@@ -93,6 +89,5 @@ func cerrar() -> void:
 	for i in 8:
 		Particulas.soltar(self, global_position + Vector2(0, -60), Vector2(randf_range(-70, 70), randf_range(-80, 20)),
 			AGUA[i % 2], 2, 0.3)
-	marca.refrescar()
 	if is_instance_valid(planta):
 		planta.valvula_cerrada()
