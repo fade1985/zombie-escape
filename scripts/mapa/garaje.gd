@@ -104,7 +104,7 @@ static func empezar_prueba(cond: String) -> void:
 # ...o esto, para una partida normal (y al volver al menú: fuera el guardado de mentira del reto de prueba)
 static func quitar() -> void:
 	if prueba:
-		Guardado.en_memoria = {}
+		Guardado.olvidar_memoria()
 		prueba = false
 	activo = false
 	fecha = ""

@@ -152,6 +152,22 @@ En **Elige edificio**, la **N** abre todos los edificios hasta cerrar el juego.
 `--evento X`...) está al principio de `scripts/pruebas/partida_prueba.gd`, con el archivo de cada una; encima de
 cada prueba se explica lo que comprueba y las fotos que saca.
 
+## El modo dev (F10)
+
+**F10**, desde cualquier sitio, para el juego y abre el panel del modo dev (F10, Esc o B lo cierran). Vale donde vale F9: en
+el editor, en las pruebas y en las versiones de prueba; en la web de verdad y en el `.exe` no hace nada.
+
+| Pestaña | Qué tiene |
+|---|---|
+| Viajar | se elige **edificio**, **planta** y **sitio** (pasillo, mantenimiento, trasteros, cada piso, tienda o departamento, y el jefe), aunque su puerta esté cerrada. En la planta en la que se está, los sitios siguen como estén. **Sortear otras salas** cambia lo que toca en las demás. **Pedir una sala concreta** rehace la planta con esa tienda, departamento o minijefe |
+| Dios | **Invencible**, **Munición sin fin** (hay que recargar), **Un golpe mata**, **Atravesar paredes**, **Correr más**, **Puertas abiertas** (ni llaves ni encierro; las cerraduras quitadas no vuelven), **Curar del todo** y **Matar a todos** (los jefes que en ese momento son inmunes aguantan) |
+| Inventario | con **Modo: DAR** o **QUITAR** y la **Calidad**: armas, lanzables, munición, curas, materiales, comida, la llave, dólares y mutágeno. Respeta lo que cabe. **Vaciarlo todo** deja solo la fregona |
+
+Al usar lo primero (abrir el panel no cuenta), sale **DEV** arriba a la izquierda y la partida **deja de guardarse**: juega con
+una copia del guardado en la memoria, que se tira al salir de la partida. Ni récords, ni logros, ni dólares, ni baúl, ni lo
+que se cambie en Opciones se queda, y «Continuar partida» sigue al principio de la planta en la que estaba. Desde el garaje
+del Reto del día no se puede viajar. Se prueba con `-- --captura --dev viajar` y `--dev trucos`.
+
 ## La sala de mantenimiento
 
 La partida empieza aquí. Tres estancias de 10 × 10 una al lado de otra (arriba pone en cuál estás):

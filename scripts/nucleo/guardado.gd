@@ -23,7 +23,8 @@ const HUECOS := 3
 # {baul, baul_equipo}, que solo vive en la memoria; al archivo se sigue escribiendo el baúl de verdad, sin tocarlo
 static var baul_prueba := {}
 # El guardado de mentira (el Reto del día de prueba, desde el panel de F9: garaje.gd, empezar): mientras tiene algo, todo
-# se lee de esta copia y se escribe en ella, en la memoria; el archivo no se toca. Garaje.quitar lo vacía (16 nov)
+# se lee de esta copia y se escribe en ella, en la memoria; el archivo no se toca. Garaje.quitar lo vacía (16 nov). El
+# modo dev (F10: modo_dev.gd) también lo usa, hasta salir de la partida
 static var en_memoria := {}
 
 # Lo que tiene un guardado nuevo. Al cargar uno viejo, lo que le falte se rellena con esto
@@ -118,9 +119,7 @@ const GARAJE := {"fecha": "", "records": {}}
 
 
 static func cargar() -> Dictionary:
-	if not en_memoria.is_empty():
-		return en_memoria.duplicate(true)
-	var s := cargar_archivo()
+	var s: Dictionary = cargar_archivo() if en_memoria.is_empty() else en_memoria.duplicate(true)
 	if not baul_prueba.is_empty():
 		s.baul = baul_prueba.baul.duplicate(true)
 		s.baul_equipo = baul_prueba.baul_equipo.duplicate(true)
@@ -280,7 +279,14 @@ static var ajustes_comunes := {}   # los últimos ajustes escritos en guardado-a
 # nuevo ocupa su sitio. Pase lo que pase, siempre queda uno entero: el bueno o la copia (cargar mira los dos)
 static func escribir(s: Dictionary) -> void:
 	if not en_memoria.is_empty():   # (el guardado de mentira: no va al archivo)
+		if not baul_prueba.is_empty():   # (con el baúl de pruebas puesto, lo del baúl se queda en él, como abajo)
+			baul_prueba = {"baul": s.baul.duplicate(true), "baul_equipo": s.baul_equipo.duplicate(true)}
+			s = s.duplicate()
+			s.baul = en_memoria.baul
+			s.baul_equipo = en_memoria.baul_equipo
 		en_memoria = s.duplicate(true)
+		ajustes_leidos = s.ajustes.duplicate(true)
+		ajustes_de = archivo
 		escrituras += 1
 		return
 	# con el baúl de pruebas puesto, lo que cambia en el baúl se queda en él y al archivo va el de verdad
@@ -298,6 +304,14 @@ static func escribir(s: Dictionary) -> void:
 	ajustes_leidos = s.ajustes.duplicate(true)
 	ajustes_de = archivo
 	escrituras += 1
+
+
+# Fuera el guardado de mentira: se vuelve al del archivo, y se olvida lo que se recordaba del otro
+static func olvidar_memoria() -> void:
+	en_memoria = {}
+	ajustes_de = ""
+	escrituras += 1
+	Tutoriales.vistos_de = ""
 
 
 # Escribe "datos" en el archivo "a" sin que se pueda quedar a medias (ver escribir)

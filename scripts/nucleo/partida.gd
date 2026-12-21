@@ -179,6 +179,7 @@ var menus := MENUS.new()   # la pausa y el cartel del final
 var ordenador := ORDENADOR.new()   # la pantalla de ConserjeOS
 var taquilla := TAQUILLA.new()     # la ventanita de la taquilla de las skins de Johnny (skins.gd)
 var panel_pruebas := PANEL_PRUEBAS.new()   # el panel de la sala de pruebas (tecla P allí dentro)
+var dev := ModoDev.new()           # el modo dev (tecla F10, desde cualquier sitio: modo_dev.gd)
 var de_pruebas := {}       # de dónde se vino a la sala de pruebas (F9): {planta, sitio, pos}, para volver allí
 var presentacion := PRESENTACION.new()   # la presentación de cada jefe al aparecer (ui/presentacion.gd)
 var presentar_en_prueba := false   # en la partida de prueba la presentación se salta, salvo en la suya (--presentacion)
@@ -285,6 +286,8 @@ func _ready() -> void:
 	add_child(raton)
 	add_child(panel_pruebas)
 	panel_pruebas.partida = self   # (los atajos funcionan sin haber abierto antes el panel)
+	dev.preparar(self)
+	add_child(dev)
 	presentacion.preparar(self)
 	lanzables.johnny = johnny
 	lanzables.partida = self
@@ -503,6 +506,7 @@ func _exit_tree() -> void:
 		JavaScriptBridge.get_interface("window").removeEventListener("blur", al_ocultar)
 	if semilla_propia:
 		Planta.semilla = 0   # (la siguiente partida sortea la suya)
+	dev.al_salir()
 	tirar_mapas()
 
 
@@ -519,10 +523,11 @@ func empezar_prueba() -> void:
 	pass
 
 
-func nueva_planta(num: int) -> void:
+# "hecha": la planta ya generada, si se ha mirado antes de ir (el modo dev, modo_dev.gd)
+func nueva_planta(num: int, hecha := {}) -> void:
 	guardar_guardia()   # el guardia es de la planta que se deja: se apunta antes de cambiarla (la azotea ni tiene)
 	tirar_mapas()
-	planta = Planta.generar(num, edificio, jefe_de(num))
+	planta = hecha if not hecha.is_empty() else Planta.generar(num, edificio, jefe_de(num))
 	Registro.apuntar("Planta %d de %s%s" % [num, edificio, " (azotea)" if planta.get("azotea", false) else ""])   # no-tr (para el registro: registro.gd)
 	if ed.cerrojo == "tarjeta" and tiene_tarjeta():
 		planta.tiene_llave = true   # (la torre: con la tarjeta de nivel 1, todas las puertas del pasillo abiertas)
@@ -538,6 +543,7 @@ func nueva_planta(num: int) -> void:
 	johnny.escudo = johnny.stats.escudo + johnny.escudo_mut
 	johnny.escudo_tope = johnny.escudo
 	johnny.aliento_usado = false   # (y el Segundo aliento vuelve a estar listo)
+	dev.abrir_puertas()   # (solo con sus «Puertas abiertas»)
 
 
 # ¿Lleva Johnny la tarjeta de nivel 1 de Torre Velaria? (6 dic, el dueño) Abre todas las puertas del pasillo de cada
@@ -1224,6 +1230,8 @@ func _physics_process(delta: float) -> void:
 
 # La puerta por la que ha entrado Johnny se cierra detrás de él: no se sale hasta que no quede ningún zombi
 func cerrar_salida() -> void:
+	if dev.puertas:   # (el modo dev, con las puertas abiertas)
+		return
 	cerrada = true
 	actualizar_puertas()
 	decir(Idioma.t("¡La puerta se ha cerrado detrás de ti!"))
@@ -2623,6 +2631,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 		return
 	if evento.keycode == KEY_F9 and (OS.is_debug_build() or captura):   # (la sala de pruebas: en el editor y en las versiones de prueba de la web, no en el juego terminado)
 		pruebas()
+	elif evento.keycode == KEY_F10 and (OS.is_debug_build() or captura):   # (el modo dev: donde F9)
+		dev.abrir_panel()
 	elif evento.keycode == KEY_P and aqui == planta.armas:
 		abrir_panel_pruebas()
 	elif aqui == planta.armas and panel_pruebas.atajo(evento):

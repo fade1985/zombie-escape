@@ -30,6 +30,8 @@ PRUEBAS = [
     ("centro-azotea", ["--edificio", "centro", "--azotea"], 200),
     ("torre", ["--edificio", "torre", "--torre"], 200),
     ("continuar", ["--continuar"], 200),
+    ("dev-viajar", ["--dev", "viajar"], 200),   # (el modo dev, F10: viajar, sin tocar el guardado)
+    ("dev-trucos", ["--dev", "trucos"], 200),   # (y sus trucos y el inventario)
     ("huecos", ["--huecos"], 200),
     ("registro", ["--registro"], 200),
     ("horda", ["--evento", "horda"], 200),
