@@ -382,7 +382,7 @@
 #   --invernadero       (con --edificio torre) el invernadero, entrando como desde F9 (siempre con la puerta abajo): quién hay en
 #                       cada estancia, con fotos de la entrada y de la nave de cultivo      [prueba_sitios.gd]
 #   --planta-madre      (con --edificio torre) la planta madre del invernadero y cómo se marchita, con fotos; y que el
-#                       invernadero nunca sale del revés                                    [prueba_sitios.gd]
+#                       invernadero nunca sale del revés; y su pelea: balas, fuego, inmune, ácido y muerte [prueba_sitios.gd]
 #   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
 #                       limpia, se cierra sola y un zombi la abre, con fotos                 [prueba_sitios.gd]
 #   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada sala,

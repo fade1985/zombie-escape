@@ -1945,7 +1945,7 @@ msgstr "我要转正了！"
 msgid "¡A ARDER!"
 msgstr "消防演习！"
 
-#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/zombis/zombi.gd
+#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/peligros/planta_madre.gd scripts/zombis/zombi.gd
 msgid "¡INMUNE!"
 msgstr "免疫！"
 
@@ -5056,6 +5056,14 @@ msgstr "啊啊啊！！！"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME DUELE!!!"
 msgstr "好痛啊！！！"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡ALGO ANDA MAL!!!"
+msgstr "不对劲！！！"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!"
+msgstr "该去检查一下阀门了！！！"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"

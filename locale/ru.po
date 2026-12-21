@@ -1949,7 +1949,7 @@ msgstr "МЕНЯ ВОЗЬМУТ В ШТАТ!"
 msgid "¡A ARDER!"
 msgstr "ГОРИ ЯСНО!"
 
-#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/zombis/zombi.gd
+#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/peligros/planta_madre.gd scripts/zombis/zombi.gd
 msgid "¡INMUNE!"
 msgstr "НЕ БЕРЕТ!"
 
@@ -5072,6 +5072,14 @@ msgstr "АААААА!!!"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME DUELE!!!"
 msgstr "МНЕ БОЛЬНО!!!"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡ALGO ANDA MAL!!!"
+msgstr "ЧТО-ТО НЕ ТАК!!!"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!"
+msgstr "НАДО ПРОВЕРИТЬ ВЕНТИЛИ!!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
