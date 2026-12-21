@@ -4061,8 +4061,8 @@ func probar_invernadero() -> void:
 
 # Con "-- --captura --edificio torre --planta-madre" (21 dic): la planta madre del invernadero (peligros/planta_madre.gd), en la pared de
 # arriba de la nave, sin enemigos y con Johnny delante, y cómo se marchita: un estado por cada válvula cerrada, hasta muerta. Y que el
-# invernadero nunca sale del revés (Planta.SOLO_PUERTA_ARRIBA): con 30 semillas, siempre con la entrada abajo. Fotos:
-# captura-planta-madre.png y captura-planta-madre-estado<N>.png
+# invernadero nunca sale del revés (Planta.SOLO_PUERTA_ARRIBA): con 30 semillas, siempre con la entrada abajo. Y su pelea
+# (probar_planta_madre_pelea). Fotos: captura-planta-madre.png, captura-planta-madre-estado<N>.png y las de la pelea
 func probar_planta_madre() -> void:
 	var lados := {}
 	for intento in 30:
@@ -4075,7 +4075,8 @@ func probar_planta_madre() -> void:
 	johnny.invencible = true
 	johnny.modo = "quieto"
 	for z in get_tree().get_nodes_in_group("zombis"):
-		z.queue_free()
+		if z.get_meta("tipo", "") != "planta_madre":   # (ella misma está en el grupo, para que le den las balas)
+			z.queue_free()
 	var p: Node = peligro_de("planta_madre")
 	if p == null:
 		Captura.fallar("no hay planta madre en el invernadero")
@@ -4091,7 +4092,70 @@ func probar_planta_madre() -> void:
 		p.poner_estado(e)
 		await get_tree().create_timer(0.1).timeout
 		Captura.foto("captura-planta-madre-estado%d.png" % e)
+	p.poner_estado(0)
+	await probar_planta_madre_pelea(p)
 	get_tree().quit()
+
+
+# (21 dic) La pelea de la planta madre: las balas le quitan, el fuego el doble, al 75 % se vuelve inmune (barra gris) y Johnny grita;
+# al cerrar la válvula se marchita un estado; escupe ácido con Johnny en la nave (y no fuera); con las tres cerradas, muere. Fotos:
+# captura-planta-madre-golpes.png, -inmune.png, -inmune2.png, -acido.png y -muerta.png
+func probar_planta_madre_pelea(p: Node) -> void:
+	var b: Node = p.blanco
+	var en_zombis: bool = b.is_in_group("zombis")
+	print("Planta madre: vida %d de %d, en el grupo zombis: %s (esperado: 360 de 360, true)" % [b.vida, b.vida_max, en_zombis])
+	p.acido_t = 99.0   # (el ácido, luego)
+	for i in 3:
+		b.recibir_golpe(10, Vector2(0, -400))
+		await get_tree().create_timer(0.12).timeout
+	print("Planta madre: tres balas de 10, vida %d (esperado: 330)" % b.vida)
+	var antes: int = b.vida
+	for i in 4:
+		b.herir(5.5, Llamas.FUEGO[2])
+	print("Planta madre: fuego 4 × 5,5, le quita %d (esperado: 44, el doble)" % (antes - b.vida))
+	await get_tree().create_timer(0.3).timeout
+	Captura.foto("captura-planta-madre-golpes.png")
+	b.recibir_golpe(200, Vector2(0, -400))
+	print("Planta madre: un golpe de 200, vida %d, inmune %s, válvulas sueltas %d (esperado: 270, true, 1)" % [b.vida, b.inmune, p.liberadas])
+	b.recibir_golpe(50, Vector2(0, -400))
+	print("Planta madre: inmune, otro golpe de 50, vida %d (esperado: 270)" % b.vida)
+	await get_tree().create_timer(0.4).timeout
+	Captura.foto("captura-planta-madre-inmune.png")
+	await get_tree().create_timer(0.9).timeout
+	Captura.foto("captura-planta-madre-inmune2.png")
+	p.valvula_cerrada()
+	print("Planta madre: válvula cerrada, estado %d, inmune %s (esperado: 1, false)" % [p.estado, b.inmune])
+	# el ácido: con Johnny en la nave, escupe y deja su charco; fuera de la nave, no
+	var charcos := func() -> int: return get_tree().get_nodes_in_group("charcos").filter(func(c): return c.tipo == "sangre_gloton").size()
+	p.acido_t = 0.3
+	await get_tree().create_timer(0.75).timeout
+	Captura.foto("captura-planta-madre-acido.png")
+	await get_tree().create_timer(1.0).timeout
+	print("Planta madre: ácido con Johnny en la nave, charcos %d (esperado: 1 o más)" % charcos.call())
+	var pequena: Dictionary = {}
+	for s in planta.sitios[aqui].apt.salas:
+		if s.uso != "tienda":
+			pequena = s
+			break
+	johnny.position = Vector2((pequena.c0 + pequena.ancho / 2.0) * 32.0, (pequena.f0 + pequena.fondo / 2.0) * 32.0)
+	for c in get_tree().get_nodes_in_group("charcos"):
+		c.queue_free()
+	p.acido_t = 0.3
+	await get_tree().create_timer(4.0).timeout
+	print("Planta madre: con Johnny en %s (fuera de la nave), charcos %d (esperado: 0)" % [pequena.uso, charcos.call()])
+	# hasta matarla: dos umbrales más, cada uno con su válvula
+	for v in 2:
+		b.recibir_golpe(100, Vector2(0, -400))
+		p.valvula_cerrada()
+	print("Planta madre: tres válvulas cerradas, estado %d, vida %d (esperado: 3, 90)" % [p.estado, b.vida])
+	b.recibir_golpe(100, Vector2(0, -400))
+	await get_tree().create_timer(0.5).timeout
+	print("Planta madre: muerta, estado %d, en el grupo zombis %s, hecho %s (esperado: 4, false, true)" % [p.estado,
+		b.is_in_group("zombis"), p.datos.hecho])
+	johnny.position = Vector2((p.nave.c0 + p.nave.ancho / 2.0) * 32.0 + 90.0, (p.nave.f0 + 6.5) * 32.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	Captura.foto("captura-planta-madre-muerta.png")
 
 
 # Con "-- --captura --edificio torre --volver-torre" (21 dic): cada sala de Torre Velaria, limpia, se deja como estaba al salir al
@@ -4126,10 +4190,12 @@ func probar_volver_torre() -> void:
 		await get_tree().create_timer(0.6).timeout
 		var ahora := como_esta_la_sala(idx)
 		var bien: bool = habia > 0 and antes.limpio and mapa == guardado and antes == ahora
-		if tipo == "invernadero":   # (la planta madre sigue ahí y late)
+		if tipo == "invernadero":   # (la planta madre sigue ahí; desde que pelea, al limpiar la sala muere: sigue muerta y ya no late)
 			var p := peligro_de("planta_madre")
 			bien = bien and is_instance_valid(p.dibujo) and is_instance_valid(p.raices)
-			if bien:
+			if p.blanco != null:
+				bien = bien and p.estado == 4
+			elif bien:
 				var latido: float = p.latido
 				await get_tree().create_timer(0.35).timeout
 				bien = p.latido != latido

@@ -1947,7 +1947,7 @@ msgstr "ILS VONT M'EMBAUCHER !"
 msgid "¡A ARDER!"
 msgstr "AU FEU !"
 
-#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/zombis/zombi.gd
+#: scripts/jefes/bombero.gd scripts/jefes/cientifico_jefe.gd scripts/jefes/cocinero.gd scripts/jefes/minijefe.gd scripts/peligros/planta_madre.gd scripts/zombis/zombi.gd
 msgid "¡INMUNE!"
 msgstr "IMMUNISÉ !"
 
@@ -5064,6 +5064,14 @@ msgstr "AAAHHH !!!"
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡ME DUELE!!!"
 msgstr "J'AI MAL !!!"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡ALGO ANDA MAL!!!"
+msgstr "QUELQUE CHOSE CLOCHE !!!"
+
+#: scripts/peligros/planta_madre.gd
+msgid "¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!"
+msgstr "JE DEVRAIS ALLER VÉRIFIER LES VANNES !!!"
 
 #: scripts/peligros/porqueria.gd
 msgid "¡Qué peste! El suelo está lleno de mierda con ácido: no la pises"
