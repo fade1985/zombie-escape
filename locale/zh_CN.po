@@ -2656,6 +2656,18 @@ msgid "Nave de cultivo"
 msgstr "栽培大厅"
 
 #: scripts/mapa/tienda.gd
+msgid "Morgue"
+msgstr "停尸房"
+
+#: scripts/mapa/tienda.gd
+msgid "MORGUE"
+msgstr "停尸房"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de cadáveres"
+msgstr "遗体冷藏室"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2734,6 +2746,18 @@ msgstr "育苗室"
 #: scripts/mapa/tienda.gd
 msgid "Secadero y extracción"
 msgstr "干燥与提取室"
+
+#: scripts/mapa/tienda.gd
+msgid "Recepción de cuerpos"
+msgstr "遗体接收处"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de autopsias"
+msgstr "验尸室"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala del incinerador"
+msgstr "焚化室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

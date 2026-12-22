@@ -107,9 +107,10 @@ const TELE_EN := {
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
 	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
-	"durmiente_cientifico": 1.0}
-# Las salas donde solo salen durmientes de un tipo (22 dic, el dueño: en el invernadero, los científicos)
-const SOLO_DE := {"invernadero": "durmiente_cientifico"}
+	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0}
+# Las salas donde solo salen durmientes de un tipo (22 dic, el dueño: en el invernadero, los científicos;
+# en la morgue, los sujetos de pruebas, que son los que acaban allí)
+const SOLO_DE := {"invernadero": "durmiente_cientifico", "morgue": "durmiente_sujeto"}
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
 const BASE := 5.0

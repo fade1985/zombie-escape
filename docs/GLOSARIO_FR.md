@@ -195,6 +195,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Salle blanche de production · Vestiaire et sas · Contrôle qualité · Laboratoire de recherche · Chambre froide et réserve · Lavage et stérilisation · Local à déchets |
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Animalerie · Salle des colonies · Salle d'essais · Salle de nécropsie · Quarantaine |
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Serre · Salle de culture · Salle de rempotage · Salle de germination · Séchage et extraction |
+| Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Morgue · Dépôt des corps · Réception des corps · Salle d'autopsie · Salle de l'incinérateur |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |
 | control de productividad · refuerzos | contrôle de productivité · renforts |

@@ -2664,6 +2664,18 @@ msgid "Nave de cultivo"
 msgstr "Зал выращивания"
 
 #: scripts/mapa/tienda.gd
+msgid "Morgue"
+msgstr "Морг"
+
+#: scripts/mapa/tienda.gd
+msgid "MORGUE"
+msgstr "МОРГ"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de cadáveres"
+msgstr "Хранилище тел"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2742,6 +2754,18 @@ msgstr "Проращивание"
 #: scripts/mapa/tienda.gd
 msgid "Secadero y extracción"
 msgstr "Сушка и экстракция"
+
+#: scripts/mapa/tienda.gd
+msgid "Recepción de cuerpos"
+msgstr "Приёмная тел"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de autopsias"
+msgstr "Прозекторская"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala del incinerador"
+msgstr "Крематорий"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

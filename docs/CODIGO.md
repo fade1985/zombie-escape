@@ -468,6 +468,11 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
+  **Morgue** (22 dic, tipo `morgue` de `Tienda.TIPOS`; se está haciendo: sin muebles, y **sin salir en la partida**, que saca las de
+  `Planta.SALAS_TORRE`): una sala normal, sin evento (el dueño), con una horda solo de sujetos de pruebas (`Planta.SOLO_DE`). Suelo, pared,
+  puertas y luz del laboratorio, en **cuatro estancias** (`Tienda.PLANOS` `morgue`, letras `r a i`, en minúscula): la **Recepción de cuerpos**
+  (`recepcion`, se entra por ella), el **Depósito de cadáveres** (la grande, uso `tienda`), la **Sala de autopsias** (`autopsias`) y la **Sala del
+  incinerador** (`incinerador`). Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Prueba: `--captura --edificio torre --morgue`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el

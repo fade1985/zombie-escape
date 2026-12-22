@@ -102,6 +102,11 @@ const TIPOS := {
 	# el 22 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo invernadero
 	"invernadero": {"nombre": "Invernadero", "neon": "INVERNADERO", "salas": ["trasplantes", "germinacion", "secadero"], "venta": "Nave de cultivo",   # [traducir]
 		"color": Color("#ecd2ff"), "edificio": "torre", "limpia": true},
+	# (22 dic, el dueño) la morgue, donde Velaria guarda a los sujetos que no aguantaron el ensayo: del mismo tamaño, en cuatro estancias
+	# (su plano, PLANOS "morgue"); la sala grande es el depósito de cadáveres ("venta"). Una sala normal, sin evento (lo decidió él). De
+	# momento sin muebles y sin salir en la partida (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo morgue
+	"morgue": {"nombre": "Morgue", "neon": "MORGUE", "salas": ["recepcion", "autopsias", "incinerador"], "venta": "Depósito de cadáveres",   # [traducir]
+		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -117,7 +122,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	# (20 dic, el dueño) y las del animalario
 	"vestuario": "Vestuario", "ensayos": "Sala de ensayos", "necropsia": "Sala de necropsias", "cuarentena": "Cuarentena",
 	# (20 dic, el dueño) y las del invernadero
-	"trasplantes": "Vestíbulo de trasplantes", "germinacion": "Germinación", "secadero": "Secadero y extracción"}
+	"trasplantes": "Vestíbulo de trasplantes", "germinacion": "Germinación", "secadero": "Secadero y extracción",
+	# (22 dic, el dueño) y las de la morgue
+	"recepcion": "Recepción de cuerpos", "autopsias": "Sala de autopsias", "incinerador": "Sala del incinerador"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -133,6 +140,8 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   F  cámara fría y almacén   H  lavado y esterilización   U  sala de residuos (la sala limpia de producción es la V)
 #   y las del animalario (20 dic):  W  vestuario   Y  sala de ensayos   N  sala de necropsias   J  cuarentena   (las colonias, la V)
 #   y las del invernadero (20 dic):  M  vestíbulo de trasplantes   I  germinación   S  secadero y extracción   (la nave de cultivo, la V)
+#   y las de la morgue (22 dic; en minúscula, que ya no quedan mayúsculas):  r  recepción de cuerpos   a  sala de autopsias
+#   i  sala del incinerador   (el depósito de cadáveres, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -148,7 +157,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	# (20 dic) y las del animalario
 	"W": {"uso": "vestuario"}, "Y": {"uso": "ensayos"}, "N": {"uso": "necropsia"}, "J": {"uso": "cuarentena"},
 	# (20 dic) y las del invernadero
-	"M": {"uso": "trasplantes"}, "I": {"uso": "germinacion"}, "S": {"uso": "secadero"}}
+	"M": {"uso": "trasplantes"}, "I": {"uso": "germinacion"}, "S": {"uso": "secadero"},
+	# (22 dic) y las de la morgue
+	"r": {"uso": "recepcion"}, "a": {"uso": "autopsias"}, "i": {"uso": "incinerador"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -327,6 +338,42 @@ const PLANOS := {
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
 		"##IIIIIIIIIIIIII#MMMMMMMMMMMMMMMM#SSSSSSSSSSSSSS##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (22 dic, el dueño) la morgue de la torre, 50 × 30, en cuatro estancias. Arriba, la sala de autopsias (a, 16 × 15) y el depósito de
+	# cadáveres (V, 29 × 15: la grande); abajo, la recepción de cuerpos (r, 27 × 10: se entra por ella, en línea con la puerta del
+	# depósito) y la sala del incinerador (i, 18 × 10). El camino de un cuerpo: recepción, depósito, autopsias e incinerador; se da la
+	# vuelta por los dos lados, sin callejones
+	"morgue": [
+		"##################################################",
+		"##################################################",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",   # no-tr
+		"##aaaaaaaaaaaaaaaa VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",   # no-tr
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##aaaaaaaaaaaaaaaa#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"#########  #############  ############  ##########",   # no-tr
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr iiiiiiiiiiiiiiiiii##",   # no-tr
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr iiiiiiiiiiiiiiiiii##",   # no-tr
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"########################EE########################",
 		"########################EE########################",
 	],

@@ -165,6 +165,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Production Clean Room · Changing Room and Airlock · Quality Control · Research Lab · Cold Room and Storeroom · Washing and Sterilization · Waste Room |
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Animal Facility · Colony Room · Testing Room · Necropsy Room · Quarantine |
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Greenhouse · Grow Hall · Potting Room · Germination Room · Drying and Extraction Room |
+| Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Morgue · Body Storage · Body Intake · Autopsy Room · Incinerator Room |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
 | control de productividad · refuerzos | productivity check · reinforcements |

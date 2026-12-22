@@ -2660,6 +2660,18 @@ msgid "Nave de cultivo"
 msgstr "Anbauhalle"
 
 #: scripts/mapa/tienda.gd
+msgid "Morgue"
+msgstr "Leichenhalle"
+
+#: scripts/mapa/tienda.gd
+msgid "MORGUE"
+msgstr "LEICHENHALLE"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de cadáveres"
+msgstr "Leichenlager"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Lager"
 
@@ -2738,6 +2750,18 @@ msgstr "Keimraum"
 #: scripts/mapa/tienda.gd
 msgid "Secadero y extracción"
 msgstr "Trocknung und Extraktion"
+
+#: scripts/mapa/tienda.gd
+msgid "Recepción de cuerpos"
+msgstr "Leichenannahme"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de autopsias"
+msgstr "Obduktionsraum"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala del incinerador"
+msgstr "Verbrennungsraum"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

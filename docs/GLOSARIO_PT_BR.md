@@ -206,6 +206,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Sala limpa de produção · Vestiário e antecâmara · Controle de qualidade · Laboratório de pesquisa · Câmara fria e estoque · Lavagem e esterilização · Sala de resíduos |
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Biotério · Sala das Colônias · Sala de testes · Sala de necropsia · Quarentena |
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Estufa · Área de cultivo · Sala de transplantes · Sala de germinação · Secagem e extração |
+| Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Necrotério · Depósito de cadáveres · Recepção de corpos · Sala de autópsia · Sala do incinerador |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
 | control de productividad · refuerzos | controle de produtividade · reforços |

@@ -2660,6 +2660,18 @@ msgid "Nave de cultivo"
 msgstr "Grow Hall"
 
 #: scripts/mapa/tienda.gd
+msgid "Morgue"
+msgstr "Morgue"
+
+#: scripts/mapa/tienda.gd
+msgid "MORGUE"
+msgstr "MORGUE"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de cadáveres"
+msgstr "Body Storage"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2738,6 +2750,18 @@ msgstr "Germination Room"
 #: scripts/mapa/tienda.gd
 msgid "Secadero y extracción"
 msgstr "Drying and Extraction Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Recepción de cuerpos"
+msgstr "Body Intake"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de autopsias"
+msgstr "Autopsy Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala del incinerador"
+msgstr "Incinerator Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
