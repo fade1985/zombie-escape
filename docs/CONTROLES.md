@@ -154,7 +154,8 @@ cada prueba se explica lo que comprueba y las fotos que saca.
 
 ## El modo dev (F10)
 
-**F10**, desde cualquier sitio, para el juego y abre el panel del modo dev (F10, Esc o B lo cierran). Vale donde vale F9: en
+**F10** (con el mando, los dos sticks pulsados a la vez: **L3 + R3**), desde cualquier sitio, para el juego y abre el panel del
+modo dev (F10, L3 + R3, Esc o B lo cierran; dentro, la cruceta o el stick izquierdo mueven la marca y A pulsa). Vale donde vale F9: en
 el editor, en las pruebas y en las versiones de prueba; en la web de verdad y en el `.exe` no hace nada.
 
 | Pestaña | Qué tiene |

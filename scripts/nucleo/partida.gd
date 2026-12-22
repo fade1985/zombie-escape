@@ -2635,12 +2635,14 @@ func _unhandled_input(evento: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			usar_cura(id)
 			return
+	if ModoDev.lo_pide(evento) and (OS.is_debug_build() or captura) and not cambiando and not presentacion.activa:   # (el modo dev: donde F9)
+		get_viewport().set_input_as_handled()
+		dev.abrir_panel()
+		return
 	if not (evento is InputEventKey and evento.pressed and not evento.echo) or cambiando or presentacion.activa:
 		return
 	if evento.keycode == KEY_F9 and (OS.is_debug_build() or captura):   # (la sala de pruebas: en el editor y en las versiones de prueba de la web, no en el juego terminado)
 		pruebas()
-	elif evento.keycode == KEY_F10 and (OS.is_debug_build() or captura):   # (el modo dev: donde F9)
-		dev.abrir_panel()
 	elif evento.keycode == KEY_P and aqui == planta.armas:
 		abrir_panel_pruebas()
 	elif aqui == planta.armas and panel_pruebas.atajo(evento):

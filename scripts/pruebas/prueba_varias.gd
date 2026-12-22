@@ -7115,6 +7115,13 @@ func probar_dev() -> void:
 	await foto_dev("viajar")
 	await tecla_dev()
 	esperar_que(dev.panel.fondo == null and not get_tree().paused, "F10 lo cierra")
+	# con el mando, L3 + R3 (22 dic): uno solo no hace nada
+	await sticks_dev([JOY_BUTTON_LEFT_STICK])
+	esperar_que(dev.panel.fondo == null, "L3 solo no lo abre")
+	await sticks_dev([JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK])
+	esperar_que(dev.panel.fondo != null and get_tree().paused, "L3 + R3 lo abre")
+	await sticks_dev([JOY_BUTTON_RIGHT_STICK, JOY_BUTTON_LEFT_STICK])
+	esperar_que(dev.panel.fondo == null and not get_tree().paused, "R3 + L3 lo cierra")
 	if Captura.dato("--dev") == "trucos":
 		await probar_dev_trucos()
 	else:
@@ -7239,6 +7246,17 @@ func tecla_dev() -> void:
 	t.pressed = true
 	Input.parse_input_event(t)
 	await get_tree().create_timer(0.2, true).timeout
+
+
+# Pulsa esos botones del mando, uno detrás de otro sin soltar, y luego los suelta
+func sticks_dev(cuales: Array) -> void:
+	for pulsado in [true, false]:
+		for b in cuales:
+			var e := InputEventJoypadButton.new()
+			e.button_index = b
+			e.pressed = pulsado
+			Input.parse_input_event(e)
+			await get_tree().create_timer(0.1, true).timeout
 
 
 func foto_dev(cual: String) -> void:

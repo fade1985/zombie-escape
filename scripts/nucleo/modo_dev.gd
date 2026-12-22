@@ -1,4 +1,4 @@
-# El modo dev: la tecla F10, desde cualquier sitio (donde vale F9: el editor, las pruebas y las versiones de prueba de la
+# El modo dev: la tecla F10 (con el mando, los dos sticks pulsados a la vez: L3 + R3), desde cualquier sitio (donde vale F9: el editor, las pruebas y las versiones de prueba de la
 # web), abre su panel (ui/panel_dev.gd). Aquí está lo que hacen sus botones:
 #   Viajar       a cualquier sitio de cualquier planta de cualquier edificio, aunque su puerta esté cerrada
 #   Dios         invencible, munición sin fin, matar de un golpe, atravesar paredes, correr, puertas abiertas...
@@ -27,6 +27,16 @@ func preparar(p: Node) -> void:
 	panel.dev = self
 	panel.partida = p
 	add_child(panel)
+
+
+# ¿Es F10 o, con el mando, L3 + R3 (el segundo stick que se pulsa, con el otro ya pulsado)? Abre y cierra el panel
+static func lo_pide(evento: InputEvent) -> bool:
+	if evento is InputEventKey:
+		return evento.pressed and not evento.echo and evento.keycode == KEY_F10
+	if not (evento is InputEventJoypadButton and evento.pressed):
+		return false
+	var otro: int = {JOY_BUTTON_LEFT_STICK: JOY_BUTTON_RIGHT_STICK, JOY_BUTTON_RIGHT_STICK: JOY_BUTTON_LEFT_STICK}.get(evento.button_index, -1)
+	return otro >= 0 and Input.is_joy_button_pressed(evento.device, otro)
 
 
 func abrir_panel() -> void:

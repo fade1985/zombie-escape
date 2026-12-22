@@ -1,6 +1,6 @@
 # El panel del modo dev (F10: nucleo/modo_dev.gd, donde está lo que hace cada botón). Con el juego parado: a la izquierda,
 # las pestañas (Viajar, Dios, Inventario); a la derecha, sus botones por apartados, que se deslizan si no caben. Va con el
-# ratón o el dedo, el teclado (flechas e Intro) o el mando. F10, Esc o B lo cierran
+# ratón o el dedo, el teclado (flechas e Intro) o el mando. F10, L3 + R3, Esc o B lo cierran
 extends CanvasLayer
 
 const PESTANAS := ["Viajar", "Dios", "Inventario"]
@@ -299,7 +299,6 @@ func quitar() -> void:
 func _unhandled_input(evento: InputEvent) -> void:
 	if fondo == null:
 		return
-	if evento.is_action_pressed("ui_cancel") or evento.is_action_pressed("pausa") \
-			or (evento is InputEventKey and evento.pressed and not evento.echo and evento.keycode == KEY_F10):
+	if evento.is_action_pressed("ui_cancel") or evento.is_action_pressed("pausa") or ModoDev.lo_pide(evento):
 		get_viewport().set_input_as_handled()
 		cerrar()
