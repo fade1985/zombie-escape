@@ -316,8 +316,18 @@ func avanzar_horda(delta: float) -> void:
 		premio()
 
 
-# Qué zombis salen: cada planta, peores (en el centro comercial, también vigilantes)
+# Qué zombis salen: cada planta, peores (en el centro comercial, también vigilantes). En Torre Velaria,
+# solo los suyos (22 dic, el dueño), ninguno de los otros edificios: los que fueron gente de Velaria; desde la planta 13,
+# engendros y, desde la 12, alguno de fuego (pocos: uno de cada diez más o menos, que tira de lejos)
 func tipos_horda(num: int) -> Array:
+	if partida.ed.generador == "departamento":
+		var suyos := ["durmiente_cientifico", "durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
+		suyos += suyos
+		if num >= 2:
+			suyos.append("engendro")
+		if num >= 3:
+			suyos.append("durmiente_fuego")
+		return suyos
 	var nivel: int = HORDA.nivel + num
 	var tipos := ["lento", "normal", "normal"]
 	if nivel >= 2:
@@ -409,7 +419,7 @@ func probar(que: String) -> void:
 				por_planta[num] = por_planta.get(num, 0) + 1
 		por_partida[cuantos] = por_partida.get(cuantos, 0) + 1
 	partida.captura = true
-	partida.planta.num = 1
+	partida.planta.num = int(Captura.dato("--num", "1"))   # (con --num N, la horda de esa planta)
 	forzado = guardado
 	usados = []
 	nueva_planta()
@@ -568,8 +578,14 @@ func probar_horda(foto: Callable, esperar: Callable) -> void:
 	var a_la_izquierda := z.filter(func(zz): return zz.global_position.x < johnny.global_position.x).size()
 	var cerca := z.filter(func(zz): return zz.global_position.distance_to(johnny.global_position) < HORDA.lejos).size()
 	print("Horda · salió %s · en el pasillo %d (esperado %d) · a la izquierda de Johnny %d y a la derecha %d (esperado: mitad y mitad) · ya cerca de Johnny %d" % [
-		horda.salio, z.size(), roundi(HORDA.zombis),
+		horda.salio, z.size(), roundi(HORDA.zombis * (1.0 + HORDA.por_planta * (partida.planta.num - 1))),
 		a_la_izquierda, z.size() - a_la_izquierda, cerca])
+	var han_salido := {}
+	for zz in z:
+		var t_: String = zz.get_meta("tipo", "?")
+		han_salido[t_] = han_salido.get(t_, 0) + 1
+	print("Horda · han salido: %s%s" % [han_salido, "" if partida.ed.generador != "departamento" or han_salido.keys().all(
+		func(id): return Bestiario.LISTA[id].edificios == ["torre"]) else " · MAL: hay de otros edificios"])
 	await esperar.call(2.5)   # (salen fuera de pantalla: que lleguen a verse para la foto)
 	foto.call("horda")
 	# (18 nov) en plena horda no se cruza ninguna puerta: ni la de un piso ni ninguna otra

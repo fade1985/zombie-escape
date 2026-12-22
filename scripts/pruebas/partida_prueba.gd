@@ -671,7 +671,8 @@
 #   --farmaceutica      (con --edificio centro) solo la escolta de la farmacéutica, cojeando herida hasta las escaleras
 #                       (captura-escolta.png y captura-escolta-cojea.png)               [escolta.gd, probar()]
 #   --evento X          ese evento sorpresa: apagon (con un superviviente pidiendo ayuda a oscuras: fotos
-#                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta); vale con --edificio X                [eventos.gd, probar()]
+#                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta;
+#                       con --num N, la horda de esa planta); vale con --edificio X          [eventos.gd, probar()]
 #   --banco             lo quitado desaparece del guardado; luego el banco, las armas de efecto y Colecciones (con
 #                       --edificio torre, también la ficha de la secretaria: captura-bestiario-torre.png)
 #                                                                                            [prueba_larga.gd]

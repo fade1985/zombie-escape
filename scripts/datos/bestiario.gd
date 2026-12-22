@@ -217,7 +217,7 @@ static func de(nodo) -> String:
 
 
 # Los de la llegada a la torre (llegada_torre.gd), que se juega una vez (la secretaria y el directivo salen también con la
-# directora, el presentador y las cámaras; el sujeto de pruebas, solo ahí). Quien ya la haya superado los tiene
+# directora, el presentador y, los tres, en la horda del pasillo, que no sale en todas las partidas). Quien ya la haya superado los tiene
 # por vistos (guardado.gd, cargar_archivo): si no, no podría completar nunca el bestiario ni su logro
 const SOLO_LLEGADA := ["durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 
