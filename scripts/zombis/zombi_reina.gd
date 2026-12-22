@@ -35,7 +35,7 @@ var no_se_gira := false     # (un golpe no le da la vuelta en mitad de un ataque
 
 func _init() -> void:
 	turnos = 1
-	agrieta = false
+	remueve = false
 	ataca = 430.0
 	ronda = 0.0          # (no corretea alrededor: va derecha, andar)
 	rapidez_bajo = 150.0

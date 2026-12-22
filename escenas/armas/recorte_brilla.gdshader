@@ -1,4 +1,4 @@
-// Como recorte.gdshader, para lo que brilla por sí mismo: no le afecta la penumbra (las grietas de la rata topo, grietas_topo.gd)
+// Como recorte.gdshader, para lo que brilla por sí mismo: no le afecta la penumbra (el aviso de la rata topo, suelo_topo.gd)
 shader_type canvas_item;
 render_mode unshaded;
 

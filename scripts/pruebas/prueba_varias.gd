@@ -6539,7 +6539,7 @@ func probar_rata() -> void:
 			"se aparta" if aparta else "quieto", partes, golpes, 0 if aparta else 1, bajo_dano, fuera_dano, " (esperado: 5)" if aparta else ""])
 		rata.queue_free()
 		await get_tree().create_timer(0.2).timeout
-	# ── el aviso: las grietas (22 dic), al empezar, a medias y al rojo; con luz, en la penumbra y con la alarma ──
+	# ── el aviso: la tierra removida (22 dic), al empezar, a medias y al rojo; con luz, en la penumbra y con la alarma ──
 	for luz in ["luz", "penumbra", "alarma"]:
 		Luz.apagada = luz == "luz"
 		if luz == "alarma":
@@ -6556,15 +6556,15 @@ func probar_rata() -> void:
 			if hechas < 3 and rata.t >= [0.15, 0.36, 0.54][hechas]:
 				hechas += 1
 				await RenderingServer.frame_post_draw
-				Captura.foto("captura-rata-grietas-%s-%d.png" % [luz, hechas])
+				Captura.foto("captura-rata-aviso-%s-%d.png" % [luz, hechas])
 		var aviso_: Node = rata.get_node_or_null("Aviso")
-		print("Rata, grietas (%s): %d fotos (esperado: 3); el círculo, sin pintar %s y para el bot %s (esperado: true las dos)" % [
+		print("Rata, el aviso (%s): %d fotos (esperado: 3); el círculo, sin pintar %s y para el bot %s (esperado: true las dos)" % [
 			luz, hechas, aviso_ != null and aviso_.oculto, aviso_ != null and aviso_.largo == rata.mordisco])
 		rata.queue_free()
 	peligro_de("terrario").poner_alarma(false)
 	Luz.apagada = true
 	await get_tree().create_timer(1.5).timeout
-	print("Rata, grietas que quedan al rato: %d (esperado: 0)" % get_tree().get_nodes_in_group("grietas_topo").size())
+	print("Rata, avisos que quedan al rato: %d (esperado: 0)" % get_tree().get_nodes_in_group("suelo_topo").size())
 	# ── cinco a la vez, 14 s ──
 	johnny.global_position = centro
 	johnny.vida = 100
