@@ -61,6 +61,10 @@ const ZOMBIS := {
 	# falda de tubo; una normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en
 	# assets/sources/durmiente-secretaria-gpt)
 	"durmiente_secretaria": preload("res://escenas/personajes/zombi_secretaria.tscn"),
+	# los dos de la morgue de la torre (23 dic, el dueño; de momento, solo F9): el forense, con delantal verde, mascarilla y guantes, y el
+	# nomuerto, un muerto de los nichos con la piel gris, la bata y la etiqueta en el pie. Normales, de zarpazos
+	"durmiente_forense": preload("res://escenas/personajes/zombi_forense.tscn"),
+	"nomuerto": preload("res://escenas/personajes/zombi_nomuerto.tscn"),
 	# un directivo de Velaria, ya convertido en durmiente (22 dic): de traje, camisa blanca, corbata rosa y pelo blanco; uno
 	# normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en assets/sources/durmiente-directivo-gpt)
 	"durmiente_directivo": preload("res://escenas/personajes/zombi_directivo.tscn"),
@@ -118,7 +122,7 @@ const BILLETE_ZOMBI := 0.8         # lo que suelta cada durmiente además del mu
 const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido": Color("#9ed36d"),
 	"explosivo": Color("#c3d96b"), "tentaculos": Color("#86b8aa"), "venenoso": Color("#b5e655"), "portera": Color("#cbb994"),
 	"vigilante": Color("#a6d655"), "dependienta": Color("#93c46a"), "guardia": Color("#a6d655"),
-	"unas": Color("#768650"), "engendro": Color("#8fc46a"), "durmiente_cientifico": Color("#8fc46a"), "durmiente_sujeto": Color("#8fc46a"), "durmiente_secretaria": Color("#8fc46a"), "durmiente_directivo": Color("#8fc46a"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "durmiente_fuego": Color("#d8d4cc"),
+	"unas": Color("#768650"), "engendro": Color("#8fc46a"), "durmiente_cientifico": Color("#8fc46a"), "durmiente_sujeto": Color("#8fc46a"), "durmiente_secretaria": Color("#8fc46a"), "durmiente_directivo": Color("#8fc46a"), "durmiente_forense": Color("#8fc46a"), "nomuerto": Color("#8f9fae"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "durmiente_fuego": Color("#d8d4cc"),
 	"antidisturbios": Color("#3b4252"), "cocinero": Color("#8a9a6a"), "modista": Color("#93b07a"),
 	"mascota": Color("#c9a13b"), "gerente": Color("#8f9f80"), "gloton": Color("#b9a06e"), "gymbro": Color("#c2b48a"),
 	"bombero": Color("#6b6158"), "cientifico_jefe": Color("#d9d6c8"), "directora": Color("#9aa88a"),

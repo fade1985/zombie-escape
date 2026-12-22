@@ -55,6 +55,10 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-directivo-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_directivo.py`;
   `hoja_112.py durmiente-directivo-gpt` → `assets/sprites/zombi-directivo` (la ficha de la secretaria, con más `luz` y un
   `tinte` azul marino: el traje salía como una mancha negra).
+- **El forense y el nomuerto** (23 dic; los dos de la morgue): la receta de la secretaria, sobre sus carpetas (`assets/sources/durmiente-forense-gpt/`
+  y `assets/sources/nomuerto-gpt/`) y con `durmiente_forense.py` y `nomuerto.py`. `borde` quita además el fondo negro encerrado entre las piernas
+  (`huecos`); `animaciones` deja blanca la mascarilla del forense (`blancos`) y agranda los ojos del nomuerto (`ojos`), que al reducir se perdían.
+  `hoja_112.py <carpeta>` → `assets/sprites/zombi-forense` y `zombi-nomuerto` (este, sin `piel_verde`: su piel es gris azulada).
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con

@@ -1,0 +1,13 @@
+{
+  "sprite": "zombi-nomuerto",
+  "lienzo": {"casilla": 220, "pose": 160},
+  "reposo": {"cintura": 83, "baja": 3},
+  "reducir": {"casilla": 96, "pies": [48, 78], "borde": "#050202", "k": 0.31, "ensanche": 1.22},
+  "luz": {"gamma": 0.72, "sat_max": 0.3},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 10},
+    "attack": {"de": "zarpazo", "desde": 1, "duracion": 0.55, "impacto": 4},
+    "hurt": {"de": "golpe", "desde": 1, "duracion": 0.35},
+    "death": {"de": "muerte", "desde": 1, "duracion": 0.9, "alinear": true}
+  }
+}

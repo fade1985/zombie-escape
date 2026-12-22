@@ -1,0 +1,14 @@
+TEXTOS PARA PIXELLAB: EL NOMUERTO (160 px, 23 dic)
+Misma receta que el durmiente directivo (assets/sources/durmiente-directivo-gpt/textos-pixellab.txt): los mismos textos cambiando
+«the zombie executive» por «the grey zombie», con sus correcciones ya puestas: el zarpazo acaba en «the air around him stays empty and dark»; el
+golpe empieza por «is shoved and loses his balance» y acaba en «the floor around his feet stays clean and empty», y la muerte, en «the
+floor around him stays clean and empty» (sin nombrar efectos ni sangre). direction_prompts pide las OCHO claves: las tres del oeste, de relleno.
+Personaje: «Nomuerto Velaria 160», id 0d28e966-9ae1-4b61-963d-287fb7e08948 (4 generaciones).
+zombie man, a dead body from a morgue, with pale bluish grey skin, completely bald head with a line of black stitches from ear to ear, hollow cheeks, shining white eyes, loose dirty white hospital gown with small light blue diamonds, dark navy neck border and a torn lower edge, bare grey legs and bare feet, a cream cardboard tag tied to the big toe, white hospital bracelet, bony clawed hands, arms hanging at the sides, empty hands
+subject_description: «bald zombie with pale bluish grey skin, a stitched scalp, a loose dirty white hospital gown and bare feet».
+
+  andar    e2d7db7b-3e3f-4d89-9257-86405cbd915e (sureste, este y noreste) · «andar abierto» 130647a6-6028-4c13-bc20-f4bf30686d60 (sur y norte)
+  zarpazo  0bf77050-63f8-4fe7-aa72-16567d4e9870 (rayas negras en un fotograma de sur y otro de sureste: REPETIR)
+  golpe    3c78ada9-fac0-4518-ae39-46dd1ed9eb13
+  muerte   52487e53-c8d9-4902-873d-53f498f58e63
+TOTAL: 34 generaciones.

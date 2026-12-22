@@ -1,0 +1,16 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE FORENSE (160 px, 23 dic)
+Misma receta que el durmiente directivo (assets/sources/durmiente-directivo-gpt/textos-pixellab.txt): los mismos textos cambiando
+«the zombie executive» por «the zombie doctor», con sus correcciones ya puestas: el zarpazo acaba en «the air around him stays empty and dark»; el
+golpe empieza por «is shoved and loses his balance» y acaba en «the floor around his feet stays clean and empty», y la muerte, en «the
+floor around him stays clean and empty» (sin nombrar efectos ni sangre). direction_prompts pide las OCHO claves: las tres del oeste, de relleno.
+Personaje: «Durmiente forense Velaria 160», id e6784fbf-39bd-41ef-a6c8-8b0dadb15520 (4 generaciones).
+zombie man, a morgue forensic doctor, with yellowish olive green skin, bald on top with short grey hair on the sides, pale eyes, crooked white surgical mask over the nose and mouth, long shiny emerald green plastic apron with a ragged lower edge and a few dark red dried stains, short-sleeved blue surgical scrubs and blue trousers, dirty white sleeve covers, blue rubber gloves, tall black rubber boots, arms hanging at the sides, empty hands
+subject_description: «bald zombie morgue doctor with green skin, a white surgical mask, a long green plastic apron over blue scrubs, blue rubber gloves and black rubber boots».
+
+  andar    6ff40893-abdc-44d0-a0c8-e45dffc0ca89 (sureste, este y noreste) · «andar abierto» f8b9c79f-707a-493c-b019-592cd4dbc773 (sur y norte)
+  zarpazo  740fb054-89fa-4802-966d-0bd112c23077: valen sur, sureste y este (el noreste y el norte se giraban y enseñaban la mascarilla)
+           «zarpazo noreste 2» 554acc18-61af-4030-835b-dddaa0fc5c04 y «zarpazo norte 2» 171713eb-2e3d-41bb-804c-d993dd2c166a: valen. Lo que
+           funcionó: un subject_description sin cara («zombie seen from behind, bald crown with short grey hair at the back of the head...»)
+  golpe    ea63f0a2-ad16-41ae-9616-a2d3acc605a9 (de espaldas pinta la cara del revés: se queda en el fotograma 1, REPETIR)
+  muerte   55d56c6c-3a17-4036-a43d-8725ae78bcfd
+TOTAL: 36 generaciones.

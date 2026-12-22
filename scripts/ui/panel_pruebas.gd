@@ -26,6 +26,7 @@ const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "exp
 	"durmiente_sujeto": "Durmiente sujeto de pruebas",   # (y este)
 	"durmiente_secretaria": "Durmiente secretaria",   # (y esta)
 	"durmiente_directivo": "Durmiente directivo",   # (y este)
+	"durmiente_forense": "Durmiente forense", "nomuerto": "Nomuerto",   # (y estos dos, de la morgue)
 	"durmiente_fuego": "Durmiente de fuego",   # (y este, del laboratorio)
 	"rata": "Rata topo", "reina": "Reina rata topo"}   # (y estas dos, del animalario)
 const CUANTOS := [1, 3, 5, 10]
