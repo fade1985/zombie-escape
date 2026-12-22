@@ -28,7 +28,7 @@ const PRIMERO := 3.5
 const LASER := {"aviso": 1.0, "dura": 1.8, "ancho": 16.0, "dano": 15, "dano_zombi": 40, "dano_jefe": 20}
 const DOS_LASERES := 0.45                # en automático, la probabilidad de que salgan dos a la vez
 const CAPSULAS_DE_GOLPE := 2
-const SUJETOS := ["normal", "rapido"]
+const SUJETO := "durmiente_sujeto"         # quién sale (22 dic, el dueño: antes, vecinos y críos, que no son de la torre)
 const POCOS := 2                         # abre cápsulas si quedan como mucho estos zombis por ahí
 const GAS := {"dura": 5.0, "radio": 95.0}
 const ROJO := Color(1.0, 0.18, 0.2)
@@ -269,7 +269,7 @@ func abrir_capsulas() -> void:
 				Vector2(randf_range(-60, 60), randf_range(-90, -20)), Color("#7dffb0"), 3, 0.5)
 		var partida := get_tree().current_scene
 		if partida and partida.has_method("meter_zombi"):
-			var zombi: Node2D = partida.meter_zombi(SUJETOS.pick_random(), Vector2(m.x, m.y + m.h / 2.0 + 30.0))
+			var zombi: Node2D = partida.meter_zombi(SUJETO, Vector2(m.x, m.y + m.h / 2.0 + 30.0))
 			if zombi and zombi.has_method("despertar"):
 				zombi.despertar()
 	Sonido.tocar("siseo")
