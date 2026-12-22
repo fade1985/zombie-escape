@@ -159,7 +159,7 @@ el editor, en las pruebas y en las versiones de prueba; en la web de verdad y en
 
 | Pestaña | Qué tiene |
 |---|---|
-| Viajar | se elige **edificio**, **planta** y **sitio** (pasillo, mantenimiento, trasteros, cada piso, tienda o departamento, y el jefe), aunque su puerta esté cerrada. En la planta en la que se está, los sitios siguen como estén. **Sortear otras salas** cambia lo que toca en las demás. **Pedir una sala concreta** rehace la planta con esa tienda, departamento o minijefe |
+| Viajar | se elige **edificio**, **planta** y **sitio** (pasillo, mantenimiento, trasteros, cada piso, tienda o departamento, y el jefe), aunque su puerta esté cerrada. **Lo que hay ahora en esta planta**: lo que le ha tocado; en la que se está, los sitios siguen como estén. **Las demás salas** y **Los demás jefes**: lo que no ha tocado; al pedirlo, la planta se monta de nuevo con ello. **Cambiarlas al azar** cambia lo que toca en las demás plantas (en la que se está, no) |
 | Dios | **Invencible**, **Munición sin fin** (hay que recargar), **Un golpe mata**, **Atravesar paredes**, **Correr más**, **Puertas abiertas** (ni llaves ni encierro; las cerraduras quitadas no vuelven), **Curar del todo** y **Matar a todos** (los jefes que en ese momento son inmunes aguantan) |
 | Inventario | con **Modo: DAR** o **QUITAR** y la **Calidad**: armas, lanzables, munición, curas, materiales, comida, la llave, dólares y mutágeno. Respeta lo que cabe. **Vaciarlo todo** deja solo la fregona |
 

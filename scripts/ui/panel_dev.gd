@@ -111,17 +111,8 @@ func pintar_viajar() -> void:
 		boton(Edificios.LISTA[id].nombre, mirar.bind(id, vista.num), id == vista.edificio)
 	apartado("Planta")
 	for num in range(1, Planta.PLANTAS + 1):
-		var nombre := Planta.nombre_torre_es(num) if vista.edificio == "torre" else \
-			"Azotea" if num == Planta.PLANTAS else Planta.nombre_planta_es(num)
-		boton(nombre, mirar.bind(vista.edificio, num), num == vista.num)
-	boton("Sortear otras salas", func():
-		dev.otro_sorteo()
-		vista = dev.mirar(vista.edificio, vista.num)
-		if is_same(vista.planta, partida.planta):
-			pintar(true, "En la planta en la que estás no cambia nada: elige otra")
-		else:
-			pintar())
-	apartado("Ir a un sitio de esa planta")
+		boton(nombre_de_planta(num), mirar.bind(vista.edificio, num), num == vista.num)
+	apartado("Lo que hay ahora en esta planta")
 	for i in vista.planta.sitios.size():
 		var s: Dictionary = vista.planta.sitios[i]
 		if s.tipo in ["armas", "expo"]:   # (a esos, con F9)
@@ -130,15 +121,34 @@ func pintar_viajar() -> void:
 		if s.tipo == "jefe":
 			nombre = "Jefe: " + partida.panel_pruebas.JEFES.get(vista.planta.jefe, vista.planta.jefe)
 		boton(nombre, ir.bind(i), is_same(vista.planta, partida.planta) and i == partida.aqui)
-	# lo que no haya tocado en esa planta: se rehace con ello (en la última no hay más que el jefe final: en la de antes)
-	apartado("O pedir una sala concreta (rehace la planta)")
+	# lo que no ha tocado en esa planta: se monta de nuevo con ello (en la última no hay más que el jefe final: en la de antes)
+	var se_monta := "monta la planta de nuevo"
+	if vista.num == Planta.PLANTAS:
+		se_monta = "te lleva a: %s, montada de nuevo" % nombre_de_planta(Planta.PLANTAS - 1)
 	if vista.edificio != "apartamentos":
+		apartado("Las demás salas (%s)" % se_monta)
 		var tipos := Tienda.de_edificio(vista.edificio) + (["joyeria"] if vista.edificio == "centro" else [])
 		for t in tipos:
-			boton(Tienda.TIPOS[t].nombre, pedir.bind({"tienda": t}))
+			if dev.sitio_de(vista.planta, {"tienda": t}) < 0:
+				boton(Tienda.TIPOS[t].nombre, pedir.bind({"tienda": t}))
+	apartado("Los demás jefes (%s)" % se_monta)
 	for jefe in Edificios.LISTA[vista.edificio].minijefes:
-		if partida.ZOMBIS.has(jefe):
+		if partida.ZOMBIS.has(jefe) and jefe != vista.planta.jefe:
 			boton("Jefe: " + partida.panel_pruebas.JEFES.get(jefe, jefe), pedir.bind({"jefe": jefe}))
+	apartado("Que toquen otras salas en las plantas")
+	boton("Cambiarlas al azar", func():
+		dev.otro_sorteo()
+		vista = dev.mirar(vista.edificio, vista.num)
+		if is_same(vista.planta, partida.planta):
+			pintar(true, "Cambiadas en las demás plantas: en la que estás todo sigue igual")
+		else:
+			pintar(true, "Salas cambiadas: arriba tienes las nuevas"))
+
+
+func nombre_de_planta(num: int) -> String:
+	if vista.edificio == "torre":
+		return Planta.nombre_torre_es(num)
+	return "Azotea" if num == Planta.PLANTAS else Planta.nombre_planta_es(num)
 
 
 func mirar(edificio: String, num: int) -> void:

@@ -7127,6 +7127,19 @@ func probar_dev() -> void:
 
 
 func probar_dev_viajar() -> void:
+	# el panel: cada sala y cada minijefe de la torre, una sola vez (22 dic)
+	await tecla_dev()
+	for num in [2, Planta.PLANTAS]:
+		dev.panel.mirar("torre", num)
+		await foto_dev("torre-%d" % num)
+		var textos: Array = dev.panel.botones.map(func(b): return b.text)
+		for t in Tienda.de_edificio("torre"):
+			esperar_que(textos.count(Tienda.TIPOS[t].nombre) == 1, "%s, una vez en el panel" % t)
+		for j in Edificios.LISTA.torre.minijefes:
+			esperar_que(textos.count("Jefe: " + panel_pruebas.JEFES.get(j, j)) == 1, "el jefe %s, una vez en el panel" % j)
+	dev.panel.rollo.scroll_vertical = 10000
+	await foto_dev("torre-abajo")
+	await tecla_dev()
 	for id in ["torre", "centro", "apartamentos"]:
 		for num in [2, Planta.PLANTAS]:
 			var vista := dev.mirar(id, num)
