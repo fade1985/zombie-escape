@@ -449,6 +449,14 @@ msgid "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los g
 msgstr "它本来睡得好好的，直到饲养箱灌满了诱变剂。攻击会被甲片弹开：趁它嗅探时下手，直到甲片碎裂。"
 
 #: scripts/datos/bestiario.gd
+msgid "La planta madre"
+msgstr "母株"
+
+#: scripts/datos/bestiario.gd
+msgid "De ella salen todas las flores del VD-7. Cuando nada le haga daño, busca la válvula de riego que se ha soltado y ciérrala. El fuego le sienta fatal."
+msgstr "所有VD-7之花都源自它。当什么都伤不了它时，去找松开的灌溉阀门并关上。它最怕火。"
+
+#: scripts/datos/bestiario.gd
 msgid "La directora de Recursos Humanos"
 msgstr "人事总监"
 

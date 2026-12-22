@@ -592,8 +592,10 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
-#   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (20 dic: con el animalario, tres; en la 14, dos a sorteo), su
+#   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (de las cuatro, dos en la 14 y tres en las demás, a sorteo), su
 #                       puerta con el cartel de la huella, entrar por ella como en la partida, y las fichas de las ratas topo [prueba_varias.gd]
+#   --entrar-invernadero (con --edificio torre) el invernadero en la partida (22 dic): su puerta con su cartel, entrar por ella,
+#                       matar a todos y a la planta madre cerrando sus válvulas, que se abra la salida, y su ficha [prueba_varias.gd]
 #   --terrario          (con --edificio torre; con --arriba, la puerta arriba) la reina de las ratas topo sale de su terrario (20 dic):
 #                       antes, sin ratas y con las puertas cerradas; la escena; las de las demás estancias, dormidas hasta un tiro; por
 #                       cada una que cae viene otra hasta que cae la reina; y la segunda vez, sin escena (con --gif, fotos seguidas) [prueba_varias.gd]
@@ -1599,6 +1601,9 @@ func empezar_prueba() -> void:
 	elif "--sala-entera" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_entera()
+	elif "--entrar-invernadero" in args:
+		set_process(false)   # sin la prueba larga
+		probar_entrar_invernadero()
 	elif "--salas-torre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_salas_torre()

@@ -45,6 +45,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Torre Velaria · Turno infinito · Dirección · Velaria Noche | Torre Velaria · Turno Infinito · Diretoria · Velaria Noite | |
 | Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | o funcionário · o guarda-costas da Velaria · TOC! | |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
+| La planta madre | A planta-mãe | |
 | durmiente · noctámbulo | adormecido · noctâmbulo | |
 | Sujeto 0 · sujetos | Sujeito 0 · sujeitos (y *cobaias* en los gritos de Salas) | |
 | piso (vivienda) · edificio | apartamento (*apto.*) · prédio | |

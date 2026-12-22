@@ -3490,7 +3490,7 @@ func probar_torre() -> void:
 		for s in p.sitios:
 			if s.tipo in ["apartamento", "jefe"] and not s.get("azotea", false):
 				lista.append("%s%s (%s)" % ["[jefe] " if s.tipo == "jefe" else "", s.nombre, ", ".join(s.apt.salas.map(func(x): return x.nombre))])
-		print("Torre, %s (%s): mantenimiento %s · %s · cerradas %d (esperado: el jefe y las de Planta.salas_de_torre: en la 14, dos de las tres; ninguna cerrada)" % [
+		print("Torre, %s (%s): mantenimiento %s · %s · cerradas %d (esperado: el jefe y las de Planta.salas_de_torre: dos en la 14 y tres en las demás; ninguna cerrada)" % [
 			Planta.nombre_de(p), p.nombre, p.mantenimiento >= 0, " · ".join(lista) if not lista.is_empty() else "sin salas",
 			p.sitios[0].salidas.filter(func(s): return s.get("cerrada_sala", false)).size()])
 		nombres.append(Planta.nombre_de(p))

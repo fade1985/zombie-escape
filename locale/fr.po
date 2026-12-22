@@ -450,6 +450,14 @@ msgid "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los g
 msgstr "Elle dormait tranquille jusqu'à ce que son terrarium se remplisse de mutagène. Les coups rebondissent sur ses plaques : frappe quand elle renifle, jusqu'à ce qu'elles cassent."
 
 #: scripts/datos/bestiario.gd
+msgid "La planta madre"
+msgstr "La plante mère"
+
+#: scripts/datos/bestiario.gd
+msgid "De ella salen todas las flores del VD-7. Cuando nada le haga daño, busca la válvula de riego que se ha soltado y ciérrala. El fuego le sienta fatal."
+msgstr "Toutes les fleurs du VD-7 viennent d'elle. Quand rien ne la blesse, cherche la vanne d'arrosage qui s'est libérée et ferme-la. Elle déteste le feu."
+
+#: scripts/datos/bestiario.gd
 msgid "La directora de Recursos Humanos"
 msgstr "La DRH"
 

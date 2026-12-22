@@ -94,6 +94,11 @@ const LISTA := {
 		"frase": "Dormía tan tranquila hasta que su terrario se llenó de mutágeno. Los golpes le rebotan en las placas: dale cuando olisquea, hasta que se le rompan.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/rata-reina.tres",
 		"recorte": Rect2i(40, 42, 74, 74), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# la planta madre del invernadero (22 dic): no nace por meter_zombi, la apunta planta_madre.gd al entrar Johnny en su nave
+	"planta_madre": {"nombre": "La planta madre",
+		"frase": "De ella salen todas las flores del VD-7. Cuando nada le haga daño, busca la válvula de riego que se ha soltado y ciérrala. El fuego le sienta fatal.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/planta-madre-viva.png",
+		"recorte": Rect2i(0, 0, 160, 109), "retrato": "", "escala": 2, "jefe": false},
 	"directora": {"nombre": "La directora de Recursos Humanos",
 		"frase": "Su sello cae del techo: si te pilla, te despide y te quedas sin el arma de fuego. Con su gente delante, aguanta el doble.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/jefe-directora.tres",

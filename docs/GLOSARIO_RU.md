@@ -46,6 +46,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
 | Durmientes de la torre: oficinista · escolta de Velaria · ¡TOC! | Офисный работник · Телохранитель Velaria · ТУК! | |
 | La rata topo · la reina de las ratas topo | Землекоп · Королева землекопов | |
+| La planta madre | Материнское растение | |
 | VD-7 · Marta Ruiz · Elena · Canal 8 | VD-7 · Марта Руис · Елена · Канал 8 | |
 | Dirección (de Velaria) · gerencia (del centro) | Дирекция · руководство | |
 | Durmientes: vecino, vecina, arrastrado, crío, dinamitero, el de los tentáculos, gordo, el de las uñas | Сосед, Соседка, Ползун, Пацан, Подрывник, Спрут, Толстяк, Ногтемёт | |

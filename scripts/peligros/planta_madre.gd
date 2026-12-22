@@ -73,6 +73,7 @@ var fuego_texto := 0.0
 var fuego_resto := 0.0
 var inmune_avisado := 0.0
 var tiempo := 0.0
+var vista := false            # ya apuntada en el bestiario (al entrar Johnny en la nave)
 
 
 func montar(d: Dictionary, m: Node) -> void:
@@ -192,6 +193,9 @@ func pelear(delta: float) -> void:
 	if zona != datos.sala:
 		acido_t = maxf(acido_t, 1.0)
 		return
+	if not vista:
+		vista = true
+		Bestiario.apuntar("planta_madre")
 	acido_t -= delta
 	if acido_t <= 0.0:
 		acido_t = randf_range(ACIDO_CADA[0], ACIDO_CADA[1]) * (1.0 - 0.12 * estado)
@@ -316,6 +320,7 @@ func morir() -> void:
 	blanco.get_node("Choque").set_deferred("disabled", true)
 	datos.hecho = true
 	poner_estado(4)
+	contar()
 	dibujo.position.x = dibujo_x
 	dibujo.self_modulate = Color.WHITE
 	if llamas:
@@ -326,6 +331,18 @@ func morir() -> void:
 	for i in 30:
 		Particulas.soltar(blanco, blanco.global_position + Vector2(randf_range(-60, 60), -BOCA + randf_range(-40, 30)),
 			Vector2.from_angle(randf() * TAU) * randf_range(60, 200), SAVIA[i % 3], randf_range(3, 5), 0.7)
+
+
+# Muerta: cuenta como un durmiente más (no nace por partida.meter_zombi, que es quien los cuenta): a los matados de su ficha, y da su
+# mutágeno y su premio, que cae delante de ella
+func contar() -> void:
+	var partida := get_tree().current_scene
+	if partida == null or not partida.has_method("contar_matado") or partida.en_pruebas():
+		return
+	partida.muertos += 1
+	partida.contar_matado("planta_madre")
+	partida.llenar_mutageno(partida.mutageno_de("planta_madre"))
+	partida.soltar_premio_durmiente(blanco.position + Vector2(0, 40))
 
 
 # Lo que reciben los golpes: en el grupo "zombis" (con radio, vida y recibir_golpe), para que las balas, los golpes, las

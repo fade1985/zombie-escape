@@ -6968,6 +6968,8 @@ func probar_salas_torre() -> void:
 			var tipos: Array = p.sitios.filter(func(s): return s.tipo == "apartamento").map(func(s): return s.tienda)
 			if p.sitios.any(func(s): return s.get("tienda", "") == "animalario" and s.apt.entrada.lado == "abajo"):
 				arriba += 1
+			if p.sitios.any(func(s): return s.get("tienda", "") == "invernadero" and s.apt.entrada.lado != "abajo"):
+				Captura.fallar("salas de la torre: el invernadero, del revés (planta %d, semilla %d)" % [num, Planta.semilla])
 			for t in tipos:
 				veces[t] = veces.get(t, 0) + 1
 			puertas[tipos.size()] = puertas.get(tipos.size(), 0) + 1
@@ -6976,7 +6978,7 @@ func probar_salas_torre() -> void:
 				for sala in s.apt.salas:
 					if Rect2(sala.c0 * 32, sala.f0 * 32, sala.ancho * 32, sala.fondo * 32).has_point(p.cientifico.pos):
 						paginas[s.tienda + "/" + sala.uso] = paginas.get(s.tienda + "/" + sala.uso, 0) + 1
-		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda); el animalario, en una puerta de arriba, %d" % [
+		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda ni invernadero/tienda); el animalario, en una puerta de arriba, %d" % [
 			num, Time.get_ticks_msec() - t0, veces, puertas, paginas, arriba])
 	# la puerta del animalario en la pared de arriba, con su cartel, y entrar por ella
 	for i in 60:
@@ -7028,6 +7030,68 @@ func probar_salas_torre() -> void:
 		ordenador.abrir("colecciones", "z_" + id)
 		await get_tree().create_timer(0.6, true).timeout
 		Captura.foto("captura-salas-torre-ficha-%s.png" % id)
+	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --entrar-invernadero" (22 dic): el invernadero en la partida, de principio a fin, entrando por su
+# puerta del pasillo. Fotos: captura-entrar-invernadero-<puerta, dentro, nave, ficha>.png
+func probar_entrar_invernadero() -> void:
+	for i in 60:
+		Planta.semilla = 7000 + i
+		var p: Dictionary = Planta.generar(2, edificio, jefe_de(2))
+		if p.sitios.any(func(s): return s.get("tienda", "") == "invernadero"):
+			break
+	Guardado.cambiar(func(g): g.bestiario = [])
+	nueva_planta(2)
+	Planta.semilla = 0
+	planta.sitios[0].limpio = true
+	planta.cientifico = {}
+	await montar(0, 0, false)
+	await get_tree().create_timer(0.4).timeout
+	johnny.invencible = true
+	for puerta in mapa.puertas:
+		var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
+		if salida.get("a", 0) > 0 and planta.sitios[salida.a].get("tienda", "") == "invernadero":
+			johnny.position = puerta.position + Vector2(0, 60)
+			johnny.get_node("Camara").reset_smoothing()
+			await get_tree().create_timer(0.4).timeout
+			Captura.foto("captura-entrar-invernadero-puerta.png")
+			cruzar(puerta.indice)
+			break
+	await get_tree().create_timer(2.0).timeout
+	var sitio: Dictionary = planta.sitios[aqui]
+	if sitio.get("tienda", "") != "invernadero":
+		Captura.fallar("invernadero: al cruzar su puerta se llega a «%s»" % sitio.get("tienda", ""))
+		return
+	Captura.foto("captura-entrar-invernadero-dentro.png")
+	var p: Node = peligro_de("planta_madre")
+	print("Invernadero: cerrada %s, vista la planta %s (esperado: true, false: aún no ha entrado en la nave)" % [cerrada,
+		"planta_madre" in Guardado.cargar().bestiario])
+	for z in get_tree().get_nodes_in_group("zombis"):
+		if z != p.blanco:
+			z.recibir_golpe(9999, Vector2.RIGHT)
+	johnny.position = Vector2((p.nave.c0 + p.nave.ancho / 2.0) * 32.0 + 90.0, (p.nave.f0 + 6.5) * 32.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(1.6).timeout
+	Captura.foto("captura-entrar-invernadero-nave.png")
+	print("Invernadero: sin durmientes y con la planta viva, limpio %s, vista %s (esperado: false, true)" % [sitio.limpio,
+		"planta_madre" in Guardado.cargar().bestiario])
+	var antes := [muertos, mutageno_barra]
+	for vez in 3:
+		p.blanco.recibir_golpe(9999, Vector2.RIGHT)
+		await cerrar_valvula_abierta(p)
+	p.blanco.recibir_golpe(9999, Vector2.RIGHT)
+	await get_tree().create_timer(2.0).timeout
+	print("Invernadero: muerta, limpio %s, cerrada %s, matados %s, muertos +%d, mutágeno +%d (esperado: true, false, la planta 1, +1, +20)" % [
+		sitio.limpio, cerrada, matados.get("planta_madre", 0), muertos - antes[0], mutageno_barra - antes[1]])
+	if not sitio.limpio or cerrada or matados.get("planta_madre", 0) != 1:
+		Captura.fallar("invernadero: la planta madre no cuenta o la sala no se abre")
+		return
+	Guardado.cambiar(func(g): g.matados = matados.duplicate())
+	ordenador.encender(self)
+	ordenador.abrir("colecciones", "z_planta_madre")
+	await get_tree().create_timer(0.6, true).timeout
+	Captura.foto("captura-entrar-invernadero-ficha.png")
 	get_tree().quit()
 
 # El modo dev (F10: nucleo/modo_dev.gd y ui/panel_dev.gd): se abre con su tecla y se pulsan sus botones de verdad. Viaja a

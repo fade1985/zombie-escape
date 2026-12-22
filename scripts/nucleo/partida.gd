@@ -138,7 +138,7 @@ const BILLETES_JEFA := 10          # lo único que suelta cada jefe al caer, tam
 # puntos de la barra (el que no está, como el vecino: dependienta, vigilante, oficinista, escolta, maniquí...). Los jefes
 # y los zombis que llama un jefe, nada
 const MUTAGENO_ZOMBI := {"lento": 1, "normal": 2, "vecina": 2, "rapido": 3, "venenoso": 4, "tentaculos": 5,
-	"explosivo": 5, "guardia": 5, "unas": 4, "fuego": 5}
+	"explosivo": 5, "guardia": 5, "unas": 4, "fuego": 5, "planta_madre": 20}
 const MUTAGENO_OTRO := 2
 const MUTAGENO_BARRA := 100   # lo que hay que llenar para un mutágeno
 const CHAPA_UI := preload("res://scripts/ui/chapa.gd")   # (su MAXIMO, el tope)

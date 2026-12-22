@@ -474,14 +474,14 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
-  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; se está haciendo: ya amueblado, con una horda normal, y **sin
-  salir en la partida**, que saca las de `Planta.SALAS_TORRE`): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
+  **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
+  horda normal y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
   **Vestíbulo de trasplantes** (`trasplantes`, se entra por él), la **Nave de cultivo** (la grande, uso `tienda`, de lado a lado), la
   **Germinación** (`germinacion`) y el **Secadero y extracción** (`secadero`); las tres pequeñas dan a la nave y al vestíbulo. Los muebles de la
   nave (`inv*`, `tools/muebles_gpt.py`; fotos, textos y originales en `assets/sources/invernadero-gpt`): dos depósitos de riego con el mutágeno en la ventanita y, para que
   parezca de laboratorio (el dueño), cámaras de cultivo de cristal en tres columnas a cada lado (con su depósito de riego encima), con la flor del VD-7 (`invcamara`) y con brotes (`invcamarabrotes`); el centro, libre para la planta madre.
-  Las mesas abiertas y la maceta (`invflores`, `invflores2`, `invbrotes`, `invmaceta`, el modelo de la planta trampa) siguen en el catálogo, sin usar.
+  Las mesas abiertas y la maceta (`invflores`, `invflores2`, `invbrotes`, `invmaceta`, que iba a ser la planta trampa) siguen en el catálogo, sin usar.
   La germinación tiene la incubadora de semillas (`invincubadora`), la estantería de cultivo con luces (`investanteria`) y la cámara de crecimiento de dos puertas (`invcrecimiento`).
   El secadero, el evaporador rotativo (`invevaporador`, suelto en medio), el frigorífico de muestras (`invfrigorifico`) y el secador de bandejas (`invsecador`).
   El vestíbulo de trasplantes, la mesa de trasplantes (`invmesa`), el fregadero doble (`invfregadero`) y la balda colgada (`invbalda`, con 20 píxeles transparentes debajo). Se juega en
@@ -502,7 +502,9 @@ en una línea.
   pegada a la izquierda de la pared de arriba de cada estancia pequeña (a su derecha, los dos muebles de esa pared con la puerta a la
   nave en medio), envuelta en raíces, abierta (chorreando, sin «!» encima: el dueño) o cerrada (tres dibujos de GPT
   encajados, `tools/muebles_gpt.py` `valvula_*`). Johnny la cierra plantándose delante, como la del gas: la planta deja de ser inmune
-  y se marchita un estado más. Muerta, la sala cuenta como limpia (`datos.hecho`) y sigue muerta al volver. Prueba:
+  y se marchita un estado más. Muerta, la sala cuenta como limpia (`datos.hecho`) y sigue muerta al volver. Como no
+  nace por `meter_zombi`, ella misma se apunta en el bestiario (al entrar Johnny en la nave) y se cuenta al morir (`contar`: 20 de mutágeno y un premio).
+  Prueba de la sala entera, desde su puerta: `--captura --edificio torre --entrar-invernadero`; de ella:
   `--captura --edificio torre --planta-madre` (con la foto del invernadero entero y las válvulas marcadas,
   `captura-planta-madre-valvulas-mapa.png`).
   Y `laboratorio.gd`, la planta 10 de la torre (`planta.gd`, `laboratorio`, en lugar de la azotea; suelo y pared
@@ -1079,7 +1081,7 @@ en una línea.
   Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
   para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del
   jefe (tipo `"oficina"`, «Oficina destrozada», `"solo_jefe"`: no sale en el sorteo, `Tienda.de_edificio`) y las de
-  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): Sala de especímenes, laboratorio y animalario; en la 14, donde solo caben dos, a
+  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las cuatro (Sala de especímenes, laboratorio, animalario e invernadero), dos en la 14 y tres en las demás, a
   sorteo, y el animalario, en cualquiera de sus puertas (20 dic; prueba: `--salas-torre`). Como ya las llenan, la página del científico muerto
   vuelve a salir: en el animalario, fuera de las colonias. Si sobrara alguna puerta, iría **cerrada**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
   `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD

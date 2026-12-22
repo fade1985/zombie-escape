@@ -51,6 +51,7 @@ PRUEBAS = [
     ("abandonar", ["--edificio", "torre", "--llegada", "--abandonar"], 200),   # (abandonar a media cinemática no para el juego en negro)
     ("tabiques", ["--edificio", "torre", "--tabiques"], 200),   # (las ratas topo, de una habitación a otra por debajo de los tabiques)
     ("salas-torre", ["--edificio", "torre", "--salas-torre"], 200),   # (el animalario en la partida: ratas, reina, puerta y fichas)
+    ("entrar-invernadero", ["--edificio", "torre", "--entrar-invernadero"], 200),   # (el invernadero en la partida: la planta madre, sus válvulas y su ficha)
     ("volver-torre", ["--edificio", "torre", "--volver-torre"], 200),   # (salir de cada sala de la torre y volver la deja como estaba)
     ("fuga", ["--edificio", "torre", "--fuga"], 250),   # (la cinemática del laboratorio: mutan todos y la sala se cierra y se abre)
 ]

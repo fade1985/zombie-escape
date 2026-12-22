@@ -40,6 +40,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | Velaria Corp. · Torre Velaria · Velaria Noche · Turno infinito | Velaria Corp. · Velaria-Turm · Velaria Nacht · Endlosschicht | |
 | Durmientes de la torre: oficinista · escolta de Velaria · ¡TOC! | Büroangestellter · Velaria-Leibwächter · TOCK! | |
 | La rata topo · la reina de las ratas topo | Der Nacktmull · Die Nacktmull-Königin | |
+| La planta madre | Die Mutterpflanze | |
 | Canal 8 · CANAL8.TV | Kanal 8 · KANAL8.TV | |
 | ConserjeOS · CONSERJE OS 95 · C:\MANTENIMIENTO | HausmeisterOS · HAUSMEISTER OS 95 · C:\WARTUNG | |
 | Dirección (de Velaria) · gerencia (del centro) | Geschäftsleitung · Leitung | |

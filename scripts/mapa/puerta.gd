@@ -86,7 +86,8 @@ const LECTOR_VERDE := preload("res://assets/sprites/lector-tarjeta-verde.png")
 # la fuente de agua (9 dic, el dueño; antes, en medio de la puerta como el de «CERRADO»)
 const CARTELES_SALA := {"especimenes": preload("res://assets/sprites/cartel-biopeligro.png"),
 	"laboratorio": preload("res://assets/sprites/cartel-matraz.png"),
-	"animalario": preload("res://assets/sprites/cartel-huella.png")}   # (una huella: 20 dic, tools/cartel_huella.py)
+	"animalario": preload("res://assets/sprites/cartel-huella.png"),   # (una huella: 20 dic, tools/cartel_huella.py)
+	"invernadero": preload("res://assets/sprites/cartel-invernadero.png")}   # (una flor: 22 dic, tools/cartel_invernadero.py)
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
 # Las placas del pasillo, como en un edificio de verdad: la letra de cada piso junto a su puerta, de latón y rota, torcida en
 # su sitio en la pared de arriba y arrancada y tirada en el suelo en la de abajo (tools/placas_rotas.py: A, B, C y D, una al lado de
