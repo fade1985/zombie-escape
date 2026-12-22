@@ -119,6 +119,8 @@ const POR_NIVEL := 1.1
 const EXTRA_POR_SALA := 2
 # Los empleados de Torre Velaria ya convertidos: el público del presentador y los que llegan cuando te ve una cámara
 const EMPLEADOS := ["durmiente_secretaria", "durmiente_directivo"]
+# Y los de zarpazos de siempre de la torre: la base de la horda del pasillo (eventos.gd) y del garaje (garaje.gd)
+const GENTE_TORRE := ["durmiente_cientifico", "durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 # Y en las tiendas del centro comercial (M84: con el presupuesto solo salían unos 9 por tienda; así, unos 27, como un
 # piso): en la sala de venta, en los baños y en las demás salas (almacén, cocina, rebotica...)
 const EXTRA_TIENDA := {"tienda": 14, "bano": 1, "otra": 3}

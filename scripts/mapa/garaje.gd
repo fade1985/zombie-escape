@@ -324,6 +324,13 @@ func jefe_de(n: int) -> String:
 
 # Qué durmientes salen: primero los lentos y los normales, y cada pocas oleadas, peores (y los del edificio)
 func tipos(n: int) -> Array:
+	if partida.ed.generador == "departamento":   # Torre Velaria: solo los suyos (22 dic, el dueño), como en la horda del pasillo
+		var suyos: Array = Planta.GENTE_TORRE + Planta.GENTE_TORRE
+		if n >= 7:
+			suyos.append("engendro")
+		if n >= 12:
+			suyos.append("durmiente_fuego")
+		return suyos
 	var lista := ["lento", "normal", "normal"]
 	if partida.ed.generador == "apartamento":
 		lista.append("vecina")

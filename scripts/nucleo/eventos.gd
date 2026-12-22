@@ -321,8 +321,7 @@ func avanzar_horda(delta: float) -> void:
 # engendros y, desde la 12, alguno de fuego (pocos: uno de cada diez más o menos, que tira de lejos)
 func tipos_horda(num: int) -> Array:
 	if partida.ed.generador == "departamento":
-		var suyos := ["durmiente_cientifico", "durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
-		suyos += suyos
+		var suyos: Array = Planta.GENTE_TORRE + Planta.GENTE_TORRE
 		if num >= 2:
 			suyos.append("engendro")
 		if num >= 3:

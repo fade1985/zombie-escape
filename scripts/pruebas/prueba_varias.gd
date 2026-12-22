@@ -5559,6 +5559,12 @@ func probar_garaje() -> void:
 			jefes.append("%d: %s" % [n, garaje.jefe_de(n)])
 	print("Garaje: jefes %s (esperado: los 4 minijefes en la 5, 10, 15 y 20 y el final en la 25) | durmientes 1ª %d, 25ª %d (esperado: 4, 52)" % [
 		jefes, Garaje.durmientes(1), Garaje.durmientes(Garaje.OLEADAS)])
+	for n in [1, 7, 12, Garaje.OLEADAS]:   # quién puede salir (en la torre, solo los suyos: 22 dic)
+		var salen := {}
+		for id in garaje.tipos(n):
+			salen[id] = true
+		print("Garaje: en la oleada %d pueden salir %s%s" % [n, ", ".join(salen.keys()), "" if edificio != "torre" or salen.keys().all(
+			func(id): return Bestiario.LISTA[id].edificios == ["torre"]) else " · MAL: hay de otros edificios"])
 	var antes := dolares
 	garaje.arrancar()
 	await get_tree().create_timer(Garaje.ESPERA + 1.0, false).timeout
