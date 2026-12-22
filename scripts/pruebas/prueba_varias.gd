@@ -6771,6 +6771,32 @@ func probar_reina() -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	var gif := "--gif" in OS.get_cmdline_user_args()
+	# ── el aviso: el montón de tierra (22 dic), al empezar, a medias y al rojo; con luz y con la alarma ──
+	for luz in ["luz", "alarma"]:
+		Luz.apagada = luz == "luz"
+		peligro_de("terrario").poner_alarma(luz == "alarma")
+		await get_tree().create_timer(0.6).timeout
+		var tiembla: Node2D = meter_zombi("reina", centro + Vector2(10, 14))
+		for n in get_tree().get_nodes_in_group("tierra_topo"):   # (el agujero de la anterior)
+			n.queue_free()
+		tiembla.brotar("temblor")
+		var hechas := 0
+		while is_instance_valid(tiembla) and tiembla.estado == "temblor":
+			await get_tree().physics_frame
+			johnny.vida = 100
+			if hechas < 3 and tiembla.t >= [0.2, 0.57, 0.85][hechas]:
+				hechas += 1
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-reina-aviso-%s-%d.png" % [luz, hechas])
+		var aviso_: Node = tiembla.get_node_or_null("Aviso")
+		print("Reina, el aviso (%s): %d fotos (esperado: 3); el círculo, sin pintar %s y para el bot %s (esperado: true las dos)" % [
+			luz, hechas, aviso_ != null and aviso_.oculto, aviso_ != null and aviso_.largo == tiembla.mordisco])
+		tiembla.queue_free()
+	peligro_de("terrario").poner_alarma(false)
+	Luz.apagada = true
+	await get_tree().create_timer(1.5).timeout
+	print("Reina, avisos que quedan al rato: %d (esperado: 0)" % get_tree().get_nodes_in_group("suelo_topo").size())
+	johnny.invulnerable = 0.0
 	var cuenta := [0]
 	var foto_gif := func(paso: int) -> void:
 		if gif and paso % 5 == 0:

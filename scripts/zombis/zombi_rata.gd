@@ -27,7 +27,6 @@ var dentro := 0.55         # en qué punto de meterse ya no se le puede dar
 var fuera := 0.22          # y en cuál de salir muerde (su hoja: "impacto")
 var surco := 24.0          # cada cuánto deja un trozo de surco
 var grande := 1.0          # su agujero y su tierra (la reina, el doble)
-var remueve := true        # avisa haciendo crecer el montón de tierra (la reina, de momento, con el círculo de los jefes)
 # Dónde queda el suelo en sus dibujos de meterse y salir, según hacia dónde mira (en píxeles, desde el 0 del dibujo)
 var suelo_dibujo := {"s": 3, "se": 4, "so": 4, "e": 0, "o": 0, "ne": -1, "no": -1, "n": -4}
 const ESPABILA := [0.4, 2.2]   # lo que tarda en ponerse en marcha al despertar (no salen todas a la vez)
@@ -140,17 +139,16 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 		"temblor":
 			bulto.visible = true
 			var k := clampf(t / aviso, 0.0, 1.0)
-			var tiembla := 2 if remueve and k > 0.5 else 1   # (sube y tiembla cada vez más)
-			bulto.position = Vector2(randi_range(-tiembla, tiembla), sprite.position.y / 2.0 + randi_range(-1, 1) - (roundi(k * 3.0) if remueve else 0)) * 2.0
-			if remueve:   # (al final se pone rojo, como la tierra de alrededor)
-				brasa.modulate.a = SueloTopo.rojo(k)
-				brasa.queue_redraw()
+			var tiembla := 2 if k > 0.5 else 1   # (sube y tiembla cada vez más)
+			bulto.position = Vector2(randi_range(-tiembla, tiembla), sprite.position.y / 2.0 + randi_range(-1, 1) - roundi(k * 3.0)) * 2.0
+			brasa.modulate.a = SueloTopo.rojo(k)   # (al final se pone rojo, como la tierra de alrededor)
+			brasa.queue_redraw()
 			bulto.queue_redraw()
-			escarbar(delta, 34.0 + (60.0 * k if remueve else 0.0))
-			if remueve and not is_instance_valid(removida) and se_nota():
-				removida = SueloTopo.poner(get_parent(), position + Vector2(0, 6) * grande, mordisco, aviso - t)
+			escarbar(delta, 34.0 + 60.0 * k)
+			if not is_instance_valid(removida) and se_nota():
+				removida = SueloTopo.poner(get_parent(), position + Vector2(0, 6) * grande, mordisco, aviso - t, grande)
 			# (el círculo, sin pintar, sigue ahí para el bot: es como ve los avisos)
-			Aviso.abanico(self, Vector2(0, 6) * grande, 0.0, PI, mordisco, k, tiempo).oculto = remueve
+			Aviso.abanico(self, Vector2(0, 6) * grande, 0.0, PI, mordisco, k, tiempo).oculto = true
 			if t >= aviso:
 				asomar(johnny)
 		"salir":

@@ -1,4 +1,4 @@
-# El aviso de la rata topo (zombi_rata.gd; 22 dic, el dueño: en lugar del círculo rojo, y sin líneas ni grietas, que parecían
+# El aviso de la rata topo y, el doble de grande, de la reina (zombi_rata.gd; 22 dic, el dueño: en lugar del círculo rojo, y sin líneas ni grietas, que parecían
 # pelos): el montón de tierra crece. Alrededor del bulto se levantan más trozos de suelo (los del surco, tierra_topo.gd) hasta
 # ocupar lo que alcanza su mordisco: de ahí hay que apartarse. Al final (BRILLA) todo se pone rojo, también a oscuras: sale ya.
 # Luego se apaga. Va suelto en el suelo, por debajo del bulto, y recortado en las paredes como los demás efectos (Recorte).
@@ -13,16 +13,18 @@ const APAGA := 0.6      # lo que tarda en irse cuando ya ha salido (s)
 const ROJO := Color(2.6, 0.75, 0.5)   # (multiplica al dibujo: la tierra, al rojo)
 
 var radio := 46.0
+var grande := 1.0        # (la reina, 2: sus propios dibujos)
 var dura := 0.6
 var t := 0.0
 var trozos: Array = []   # [hacia dónde, qué dibujo], de atrás adelante
 var brasa: Node2D        # el rojo, encima y sin que le afecte la penumbra
 
 
-static func poner(sala: Node, donde: Vector2, radio_: float, dura_: float) -> SueloTopo:
+static func poner(sala: Node, donde: Vector2, radio_: float, dura_: float, grande_ := 1.0) -> SueloTopo:
 	var n := SueloTopo.new()
 	n.radio = radio_
 	n.dura = dura_
+	n.grande = grande_
 	n.position = (donde / 2.0).round() * 2.0
 	n.z_index = -2   # (en el suelo, como el surco y el agujero)
 	n.material = Recorte.material("suelo")
@@ -66,4 +68,4 @@ func _draw() -> void:
 func pintar(quien: CanvasItem) -> void:
 	var k := lerpf(0.4, 1.0, clampf(t / dura / CRECE, 0.0, 1.0))
 	for z in trozos:
-		TierraTopo.pintar(quien, z[1], 1, ((z[0] * (Vector2(radio, radio) - MEDIO) * k + Vector2(0, 3)) / 2.0).round() * 2.0)
+		TierraTopo.pintar(quien, z[1], 1, ((z[0] * (Vector2(radio, radio) - MEDIO * grande) * k + Vector2(0, 3) * grande) / 2.0).round() * 2.0, grande)
