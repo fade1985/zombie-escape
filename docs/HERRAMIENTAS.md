@@ -40,6 +40,8 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-cientifico-gpt/`); `superviviente_referencia.py` con su carpeta y 160, y `durmiente_cientifico.py borde`. Lo bajado de
   PixelLab se limpia con `durmiente_cientifico.py animaciones` (quita las estrellas de cómic del golpe) y la hoja, `assets/sprites/zombi-cientifico`,
   la monta `hoja_112.py durmiente-cientifico-gpt`: a la altura del científico vivo y con la piel del verde del vecino.
+  Desde el 22 dic, con el borde menos negro: `borde_suave` en su ficha (`borde_suave.py`) aclara la segunda fila del borde y el
+  pantalón; la línea negra de fuera, el pelo y los zapatos no se tocan. Vale para otros zombis: se pone en su ficha y se ajusta.
 - **El durmiente sujeto de pruebas** (22 dic; el preso del mono naranja): la misma receta que el científico, sobre su carpeta
   (`assets/sources/durmiente-sujeto-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`): `durmiente_sujeto.py` (el dibujo de GPT),
   `superviviente_referencia.py` con su carpeta y 160, `durmiente_sujeto.py borde`, PixelLab, `durmiente_sujeto.py animaciones`

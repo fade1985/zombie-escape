@@ -5,6 +5,7 @@
   "reducir": {"casilla": 96, "pies": [48, 78], "borde": "#050202", "k": 0.31, "ensanche": 1.1},
   "luz": {"gamma": 0.82, "sat_max": 0.16},
   "piel_verde": {"tono": [52, 125], "viveza": [0.13, 1], "claridad": [0.14, 0.9], "mancha": 3, "luz": [1.35, 0.09]},
+  "borde_suave": {"oscuro": 62, "mezcla": 0.66, "pantalon": {"sube": [15, 17, 24], "por": 1.25, "largo": 9, "minimo": 16}},
   "animaciones": {
     "walk": {"de": "andar", "fps": 10},
     "attack": {"de": "zarpazo", "desde": 1, "duracion": 0.55, "impacto": 4},

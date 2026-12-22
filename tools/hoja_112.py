@@ -35,6 +35,7 @@ La ficha (hoja.json), por ejemplo la de la dependienta:
     cinta de la dinamita, verde oliva más vivo, se quedaba verde chillón).
   - "piel_verde": {...}: la piel, del verde de la del vecino (tools/piel_verde.py; desde el 20 nov, como los demás
     durmientes normales); --mascara carpeta la deja de rosa en esa carpeta para ver lo que elige.
+  - "borde_suave": {...}: la segunda fila del borde y el pantalón, más claros (tools/borde_suave.py; el científico, 22 dic).
   - "lienzo": {"casilla": 220, "pose": 160}: si el personaje no es de 112 (el de las uñas, 23 nov, se hizo a 160 para
     que tuviera más detalle): la pose de pie mide "pose" y las animaciones van en una casilla de "casilla" (las de
     otro tamaño se ponen en su centro). Los pies, en el centro y 2 píxeles por encima de lo de abajo de la pose.
@@ -585,6 +586,19 @@ if 'piel_verde' in FICHA:
                     verdes[k] = pv.pintar(f.copy(), (255, 0, 255) if MASCARA else None)
                 nuevos.append(verdes[k])
             b[d] = nuevos
+
+# ═════════════ Borde suave (si la ficha lo pide) ═════════════
+# "borde_suave": {...} (el durmiente científico, 22 dic): aclara la segunda fila del borde y el pantalón (tools/borde_suave.py)
+if 'borde_suave' in FICHA and not MASCARA:
+    import borde_suave
+    suaves = {}   # (los dibujos repetidos, una vez: así la hoja los sigue juntando)
+    for _, b, _ in bloques:
+        for d in b:
+            for i, f in enumerate(b[d]):
+                k = f.tobytes()
+                if k not in suaves:
+                    suaves[k] = borde_suave.pintar(f.copy(), FICHA['borde_suave'])
+                b[d][i] = suaves[k]
 
 # ═════════════ Hoja apretada ═════════════
 # cada fotograma distinto, recortado con su aire; los repetidos (el grito en las 8 direcciones...), una sola vez
