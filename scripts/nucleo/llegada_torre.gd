@@ -19,10 +19,11 @@ const ELITE := preload("res://escenas/personajes/tropa_elite.tscn")
 const LLAVE := preload("res://assets/sprites/objeto-llave-puerta.png")
 const BILLETE := preload("res://scripts/efectos/billete.gd")
 # La horda: tres tandas de durmientes de la torre, que salen fuera de la pantalla por la izquierda. Desde el 22 dic
-# (el dueño), los sujetos de pruebas (el mono naranja) y los científicos, en vez de los vecinos de los Apartamentos
+# (el dueño), los sujetos de pruebas (el mono naranja), los científicos y las secretarias, uno de cada, en vez de los
+# vecinos de los Apartamentos
 const TANDAS := [7, 7, 7]
 const TANDA_CADA := 2.5
-const TIPOS := ["durmiente_sujeto", "durmiente_cientifico"]
+const TIPOS := ["durmiente_sujeto", "durmiente_cientifico", "durmiente_secretaria"]
 const FUERA := 700.0          # a cuánto de Johnny, por la izquierda, salen (fuera de la pantalla)
 const ARMAS := ["mp5", "bate"]   # lo que suelta la primera élite que cae (de calidad Normal)
 const MARCHA := 150.0         # lo deprisa que se va la fila hacia la escalera de incendios, en la azotea

@@ -60,7 +60,8 @@ const ZOMBIS := {
 	# preso; uno normal, de zarpazos (de momento, solo F9; su dibujo, en assets/sources/durmiente-sujeto-gpt)
 	"durmiente_sujeto": preload("res://escenas/personajes/zombi_sujeto.tscn"),
 	# una secretaria de Velaria, ya convertida en durmiente (22 dic): con los cascos del teléfono, la blusa de volantes y la
-	# falda de tubo; una normal, de zarpazos (de momento, solo F9; su dibujo, en assets/sources/durmiente-secretaria-gpt)
+	# falda de tubo; una normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en
+	# assets/sources/durmiente-secretaria-gpt)
 	"durmiente_secretaria": preload("res://escenas/personajes/zombi_secretaria.tscn"),
 	"fuego": preload("res://escenas/personajes/zombi_fuego.tscn"),   # el durmiente de fuego del laboratorio de la torre (de momento, solo F9)
 	# la rata topo obrera del animalario de la torre (20 dic): ataca por debajo del suelo (zombi_rata.gd)
