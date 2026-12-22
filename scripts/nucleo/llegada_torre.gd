@@ -6,10 +6,10 @@
 #      (helicoptero.gd) se posa en el helipuerto, Johnny baja escoltado por dos élites y otras cuatro le esperan en media
 #      luna («¡¡¡NO TE MUEVAS!!!»); todos van hacia la escalera de incendios y se funde a negro. Esc la salta.
 #   2. El evento en el pasillo de la Planta 14: llegan por la escalera rodeándole («¡¡¡NI UNA TONTERÍA!!!»), suena la
-#      alarma, las élites se ponen en posición y por la izquierda llega la horda de vecinos («¡¡¡DISPARAD!!!»). Al caer
+#      alarma, las élites se ponen en posición y por la izquierda llega la horda de durmientes («¡¡¡DISPARAD!!!»). Al caer
 #      la primera élite, salen despedidas a los pies de Johnny la llave de las esposas, la MP5 y el bate; al coger la
 #      llave se suelta («¡¡¡POR FIN PUEDO MOVERME!!!») y ya lo maneja el jugador. Las élites solo disparan a los zombis
-#      (elite.gd), pero Johnny puede matarlas; no dan nada (los vecinos, lo de siempre). Cuando no queda nadie, aparece
+#      (elite.gd), pero Johnny puede matarlas; no dan nada (los durmientes, lo de siempre). Cuando no queda nadie, aparece
 #      la tarjeta de nivel 1 (la llave de la planta: partida._al_coger_llave) y se apunta en el guardado. La alarma no
 #      se apaga ya nunca (19 dic, el dueño).
 # Johnny, mientras tanto, va solo ("escena" y "esposado" en johnny.gd). Lo monta partida.gd (llegada_torre).
@@ -18,10 +18,11 @@ extends Node
 const ELITE := preload("res://escenas/personajes/tropa_elite.tscn")
 const LLAVE := preload("res://assets/sprites/objeto-llave-puerta.png")
 const BILLETE := preload("res://scripts/efectos/billete.gd")
-# La horda: tres tandas de vecinos, de los dos dibujos, que salen fuera de la pantalla por la izquierda
+# La horda: tres tandas de durmientes de la torre, que salen fuera de la pantalla por la izquierda. Desde el 22 dic
+# (el dueño), los sujetos de pruebas (el mono naranja) y los científicos, en vez de los vecinos de los Apartamentos
 const TANDAS := [7, 7, 7]
 const TANDA_CADA := 2.5
-const TIPOS := ["normal", "vecina"]
+const TIPOS := ["durmiente_sujeto", "durmiente_cientifico"]
 const FUERA := 700.0          # a cuánto de Johnny, por la izquierda, salen (fuera de la pantalla)
 const ARMAS := ["mp5", "bate"]   # lo que suelta la primera élite que cae (de calidad Normal)
 const MARCHA := 150.0         # lo deprisa que se va la fila hacia la escalera de incendios, en la azotea
@@ -280,7 +281,7 @@ func _physics_process(_delta: float) -> void:
 				soltado = true
 				soltar_cosas(e.global_position)
 				break
-	# se acaba cuando ya no queda nadie en pie: ni élites ni vecinos (y ya han salido todas las tandas)
+	# se acaba cuando ya no queda nadie en pie: ni élites ni durmientes (y ya han salido todas las tandas)
 	if liberado and tandas_hechas >= TANDAS.size() and get_tree().get_nodes_in_group("zombis").is_empty():
 		acabar()
 

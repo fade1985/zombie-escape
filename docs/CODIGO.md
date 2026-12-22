@@ -268,8 +268,8 @@ en una línea.
 - **La llegada a Torre Velaria** (6 dic): `llegada_torre.gd` (la monta `partida.llegada_torre` la primera vez, mientras
   `llegada_pendiente()`: hasta superarla, "llegada_torre" en el guardado; la cinemática en la azotea, solo una vez,
   "llegada_azotea"). La cinemática en la azotea del centro (el helicóptero se posa, la escolta, la media luna; Esc la
-  salta) y el evento del pasillo de la Planta 14 (alarma, `neon_torre.alarma`; tres tandas de vecinos por la izquierda; al
-  caer la primera élite, la llave de las esposas, la MP5, solo con su cargador, y el bate; los vecinos de la horda no sueltan
+  salta) y el evento del pasillo de la Planta 14 (alarma, `neon_torre.alarma`; tres tandas de durmientes por la izquierda, sujetos de pruebas y científicos desde el 22 dic; al
+  caer la primera élite, la llave de las esposas, la MP5, solo con su cargador, y el bate; los durmientes de la horda no sueltan
   munición, meta "sin_municion"; al acabar, la tarjeta de nivel 1 como la llave de la
   planta, y `tiene_tarjeta()` ya es cierto, y la alarma sigue para siempre (19 dic); su dibujo, `assets/ui/iconos/tarjeta.png`, de GPT con `tools/muebles_gpt.py`,
   en el suelo y en la mochila de la torre). Johnny va solo mientras tanto (`johnny.escena`, `escena_meta`, `esposado`), con las
