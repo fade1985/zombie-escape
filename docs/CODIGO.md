@@ -472,7 +472,7 @@ en una línea.
   de aislamiento con su filtro de aire, en la cuarentena (`animfiltro`), y en ensayos, la mesa de operaciones con la lámpara encendida
   (`animoperaciones`; `BOMBILLAS` de `tools/luces_laboratorio.py`) y la báscula (`animbascula`); y el fregadero de necropsias (`animfregadero`), el del laboratorio más grande. El centro y el paso entre puertas, libres: ahí puede salir el
   científico muerto. Prueba: `--captura --edificio torre --departamentos --tipo animalario` (y `--abiertas`).
-  **Morgue** (22 dic, tipo `morgue` de `Tienda.TIPOS`; en la partida desde el 23 dic, `Planta.SALAS_TORRE`; aún sin cartel en su puerta): una horda de secretarias y forenses (`Planta.SOLO_DE`) y luego su evento. Suelo, pared,
+  **Morgue** (22 dic, tipo `morgue` de `Tienda.TIPOS`; en la partida desde el 23 dic, `Planta.SALAS_TORRE`): una horda de secretarias y forenses (`Planta.SOLO_DE`) y luego su evento. Suelo, pared,
   puertas y luz del laboratorio, en **cuatro estancias** (`Tienda.PLANOS` `morgue`, letras `r a i`, en minúscula): la **Recepción de cuerpos**
   (`recepcion`, se entra por ella), el **Depósito de cadáveres** (la grande, uso `tienda`), la **Sala de autopsias** (`autopsias`) y la **Sala del
   incinerador** (`incinerador`). Muebles (`mor*`, de fotos del dueño y GPT; textos en
@@ -486,7 +486,7 @@ en una línea.
   probarla; al volver al depósito, doce nomuertos se levantan de las camillas (`morcamilla_vacia`, de `tools/camilla_vacia.py`) y salen de los
   cajones; se levantan una y otra vez hasta que los pilla el suelo del incinerador (`FogonesDamero.quemar_zombis` → `quemar_del_todo`), y solo
   entonces cuentan y dan premio. Con dos levantados sin quemar a ninguno, una pista; con otros dos, la segunda.
-  Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Pruebas: `--captura --edificio torre --morgue` y `--morgue-evento`.
+  Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Pruebas: `--captura --edificio torre --morgue` y `--morgue-evento`; su puerta, `--entrar-morgue`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
