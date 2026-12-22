@@ -585,6 +585,7 @@
 #                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
 #   --durmiente-cientifico  lo mismo que --engendro, con el durmiente científico de la torre (20 dic) [prueba_varias.gd]
 #   --durmiente-sujeto  lo mismo, con el durmiente sujeto de pruebas de la torre (22 dic, mono naranja) [prueba_varias.gd]
+#   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
 #   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
 #                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
@@ -1618,6 +1619,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-sujeto" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_sujeto")
+	elif "--durmiente-secretaria" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("durmiente_secretaria")
 	elif "--engendro" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro()

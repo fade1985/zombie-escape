@@ -25,6 +25,7 @@ const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "exp
 	"gigante": "Durmiente grande", "engendro": "Engendro",   # (sin atajo: de la 11 en adelante; estos dos, de la Sala de especímenes de Torre Velaria)
 	"durmiente_cientifico": "Durmiente científico",   # (y este, también de la torre)
 	"durmiente_sujeto": "Durmiente sujeto de pruebas",   # (y este)
+	"durmiente_secretaria": "Durmiente secretaria",   # (y esta)
 	"fuego": "Durmiente de fuego",   # (y este, del laboratorio)
 	"rata": "Rata topo", "reina": "Reina rata topo"}   # (y estas dos, del animalario)
 const CUANTOS := [1, 3, 5, 10]

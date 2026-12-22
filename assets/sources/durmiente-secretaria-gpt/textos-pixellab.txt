@@ -1,0 +1,30 @@
+TEXTOS PARA PIXELLAB: LA DURMIENTE SECRETARIA DE TORRE VELARIA (160 px, 22 dic)
+Misma receta que el durmiente sujeto de pruebas (assets/sources/durmiente-sujeto-gpt/textos-pixellab.txt), que a su vez es la del
+científico (assets/sources/durmiente-cientifico-gpt/textos-pixellab.txt): los mismos textos cambiando «the zombie scientist» por
+«the zombie secretary» y «his» por «her», el zarpazo de espaldas con «back view» delante, el golpe de espaldas de la toma B y la
+muerte sin la bata («her hair spread on the floor»).
+Personaje: «Durmiente secretaria Velaria 160», id dfa167d1-b22e-44e8-a28c-b816735d235f (4 generaciones).
+Referencias: referencia-160-<vista>.png (py tools/durmiente_secretaria.py, superviviente_referencia.py y durmiente_secretaria.py borde).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images). Las del oeste, en espejo en el juego.
+
+COSTE: personaje 4 · andar (esqueleto, 3 por dirección) 15 · zarpazo (pixminimax, 1 por dirección) 5 · golpe 5 · muerte 5 · muerte de
+frente repetida 1. TOTAL: 35 generaciones.
+
+==================== 1. EL PERSONAJE (create_character, v3) ====================
+Nombre: Durmiente secretaria Velaria 160
+zombie woman, an office secretary, with yellowish olive green skin, messy straight reddish-brown hair with a fringe, dark grey telephone headset with a small microphone, pale eyes, dirty torn long-sleeved white blouse with big ruffles at the neckline and a few dark red dried stains, very dark grey knee-length pencil skirt with a wide waistband, small white ID card with a purple crescent moon clipped to the waist, green bare legs, black high-heeled shoes, green bony clawed hands, arms hanging at the sides, empty hands
+
+Con pixminimax, subject_description: «zombie secretary with green skin, messy reddish-brown hair, a telephone headset, a torn white
+ruffled blouse and a dark grey pencil skirt».
+
+LANZADO (22 dic):
+  andar    0697ad25-87ec-45e5-b485-d3f4e3f29aef (sureste, este y noreste; stride 1.15, arm_swing 0.6)
+           «andar abierto» cc6d9357-ae15-4f27-b8fb-e80f578bdad5 (sur y norte; posture 1, stride 0.9, arm_swing 0.6)
+  zarpazo  3db27292-190e-4c85-9667-dbde90182bc3 · bien a la primera
+  golpe    8d8da618-23b6-465a-abd4-7daa0540b664 · de espaldas abre los brazos en cruz y hunde un poco la cabeza (fotogramas 3 a 6),
+           como les pasó al científico y al sujeto
+  muerte   9d15f73a-3db2-491c-b294-9841217bf407 · la de frente daba una vuelta en el aire y acababa cabeza abajo: repetida aparte,
+           «muerte sur 2» 516f6a89-d9ed-413b-a6ef-31dd2d47111b, que vale (la mala, fuera de git). Su texto:
+           seen from the front, facing the viewer, the camera always in front of her: the zombie secretary goes limp and tips over BACKWARD like a stiff plank, away from the viewer; her head moves up toward the top of the image while her feet stay at the bottom, near the viewer; she ends lying flat on her back on the floor, her head at the top of the image and her shoes at the bottom, her face looking up at the ceiling, arms spread limp at her sides, completely still; she never turns over, never flips and never spins in the air; no blood, no effects of any kind
+Bajadas del zip (api.pixellab.ai/mcp/characters/<id>/download) en pixellab/: «andar abierto» junto con «andar» y «muerte sur 2» como
+muerte/south.

@@ -45,6 +45,10 @@ ya no usa nadie están en `tools/viejos/`.
   `superviviente_referencia.py` con su carpeta y 160, `durmiente_sujeto.py borde`, PixelLab, `durmiente_sujeto.py animaciones`
   (quita las estelas del zarpazo y deja el golpe de espaldas a medio camino, `REPETIR`) y `hoja_112.py durmiente-sujeto-gpt`
   (`assets/sprites/zombi-sujeto`, con la ficha del científico: sale de su mismo tamaño).
+- **La durmiente secretaria** (22 dic; con los cascos del teléfono): la misma receta que el sujeto, sobre su carpeta
+  (`assets/sources/durmiente-secretaria-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_secretaria.py`
+  (deja el golpe de espaldas a medio camino, `REPETIR`); `hoja_112.py durmiente-secretaria-gpt` → `assets/sprites/zombi-secretaria`
+  (la ficha del sujeto, menos ancha: `ensanche` 1,15).
 - **El durmiente de fuego** (19 dic, el dueño; el personal, ya mutado): `durmiente_fuego.py` limpia su dibujo de GPT
   (`assets/sources/durmiente-fuego-gpt/`) y lo ensancha para que el cuerpo mida lo que el del personal; `superviviente_referencia.py`
   con su carpeta y 160, y `durmiente_fuego.py borde`. Los textos de PixelLab, en `textos-pixellab.txt`. Lo bajado se limpia con
