@@ -373,10 +373,10 @@ func probar_reto() -> void:
 	Captura.foto("captura-reto-tutorial.png")
 	var ventana := find_children("*", "", true, false).filter(func(n): return n is Tutorial)
 	print("Reto del día · tutorial abierto: %s · juego parado: %s (esperado: true, true)" % [not ventana.is_empty(), get_tree().paused])
+	tutoriales_prueba = false   # (antes de cerrarla: si no, sale la siguiente de la cola, «cambiar de arma», y el baúl no se abre)
 	for v in ventana:
 		v.cerrar()
 	await get_tree().create_timer(0.3, true).timeout
-	tutoriales_prueba = false
 	# lo que no vale con cada condición: en el baúl, un arma de cada familia, un lanzable y unas vendas
 	var hoy := Garaje.condicion
 	Guardado.cambiar(func(g):
