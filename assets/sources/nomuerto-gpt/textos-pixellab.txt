@@ -12,3 +12,13 @@ subject_description: «bald zombie with pale bluish grey skin, a stitched scalp,
   golpe    3c78ada9-fac0-4518-ae39-46dd1ed9eb13
   muerte   52487e53-c8d9-4902-873d-53f498f58e63
 TOTAL: 34 generaciones.
+
+REHECHO EN VERDE (23 dic, el dueño: «del mismo color que el resto de sleepers»): el de arriba, gris, ya no se usa. Mismos textos con «the green
+zombie», sobre las referencias ya pintadas de verde (tools/nomuerto.py borde).
+Personaje: «Nomuerto verde Velaria 160», id 4179c7f3-93ef-4364-a62f-688906689d4d (4 generaciones).
+subject_description: «bald zombie with olive green skin, a stitched scalp, a loose dirty white hospital gown and bare green feet».
+  andar    3466ece5-7b21-4029-90b7-5bbadac9dbf6 (sureste, este y noreste) · «andar abierto» 49d8722f-0079-43eb-8dd7-9b8e0fcbb4da (sur y norte)
+  zarpazo  17f89217-295f-4473-aeb7-b942d38ef432 (estelas en un fotograma de cuatro direcciones: REPETIR)
+  golpe    5cef5a68-fb9f-48eb-8f19-51a4eef1257c
+  muerte   70f73c09-dccf-4d31-a207-2a0a024fdcc2
+TOTAL: otras 34 generaciones.
