@@ -5786,7 +5786,7 @@ func probar_unas() -> void:
 # zarpazos (captura-engendro-ataque-N.png, sin las rayas blancas que pintó PixelLab); cayendo (captura-engendro-muriendo-N.png,
 # sin el chorro de sangre) y ya muertos (captura-engendro-muertos.png). Con "--durmiente-cientifico", lo mismo con el
 # durmiente científico (20 dic; captura-durmiente_cientifico-...) con "--durmiente-sujeto", con el sujeto de pruebas (22 dic)
-# y con "--durmiente-secretaria", con la secretaria (22 dic)
+# con "--durmiente-secretaria", con la secretaria (22 dic) y con "--durmiente-directivo", con el directivo (22 dic)
 func probar_engendro(tipo := "engendro") -> void:
 	await pulsar_y_esperar(KEY_F9)
 	var sala: SalaArmas = null

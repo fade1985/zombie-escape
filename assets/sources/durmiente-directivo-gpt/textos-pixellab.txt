@@ -1,0 +1,87 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE DIRECTIVO DE TORRE VELARIA (160 px, 22 dic)
+Misma receta que la durmiente secretaria (assets/sources/durmiente-secretaria-gpt/textos-pixellab.txt), que es la del científico
+(assets/sources/durmiente-cientifico-gpt/textos-pixellab.txt): sus textos cambiando «the zombie scientist» por «the zombie
+executive», el zarpazo de espaldas con «back view» delante, el golpe de espaldas de la toma B, y la muerte de frente ya con el texto
+que le valió a la secretaria (la normal daba una vuelta en el aire).
+Dibujo de GPT (22 dic): bien a la primera; el traje sale casi negro, no azul marino.
+Referencias: referencia-160-<vista>.png (py tools/durmiente_directivo.py, superviviente_referencia.py y durmiente_directivo.py borde).
+La de frente es la referencia (south) y las otras cuatro, sus direcciones (direction_images). Las del oeste, en espejo en el juego.
+
+COSTE: personaje 4 · andar (esqueleto, 3 por dirección) 15 · zarpazo (pixminimax, 1 por dirección) 5 · golpe 5 · muerte 5.
+TOTAL: 34 generaciones.
+
+==================== 1. EL PERSONAJE (create_character, v3) ====================
+Nombre: Durmiente directivo Velaria 160
+zombie executive, an older man with yellowish olive green skin, messy short white hair combed back, wrinkled face, pale eyes, open very dark navy suit jacket with a torn lapel, wrinkled half-untucked white shirt with a few dark red dried stains, loose crooked pink tie, small white ID card with a purple crescent moon on the breast pocket, black belt, very dark navy suit trousers with a tear at the knee, black leather shoes, gold wristwatch, green bony clawed hands, arms hanging at the sides, empty hands
+
+==================== 2. ANDAR (skeleton-v3, walking-8-frames) ====================
+Sin texto: lo lleva la plantilla. Abajo-derecha, derecha y arriba-derecha: stride 1.15, arm_swing 0.6.
+Abajo y arriba («andar abierto»): posture 1, stride 0.9, arm_swing 0.6.
+
+En las tres que siguen (pixminimax) va además, como personaje (subject_description):
+zombie executive with green skin, messy white hair, an open dark navy suit, a white shirt and a loose pink tie
+
+==================== 3. ZARPAZO (pixminimax, 8 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer: the zombie executive takes one short step toward the viewer, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the zombie executive takes one short step toward the bottom right, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+
+DERECHA (east)
+seen from the side in profile, facing right: the zombie executive takes one short step to the right, lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard in a big diagonal clawing motion in front of his chest, then lowers the arm and returns to standing upright; the legs stay close together under the body; he keeps the same facing the whole time and never turns; no effects of any kind, no trails, no glow
+
+ARRIBA-DERECHA (north-east)
+back view of the zombie executive walking away toward the top right: the camera stays behind him and only the back of his dark suit jacket and the back of his messy white hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top right, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place
+
+ARRIBA (north)
+back view of the zombie executive facing the far wall: the camera stays behind him and only the back of his dark suit jacket and the back of his messy white hair are seen in every frame; without turning his body or his head, he raises his right arm high over his shoulder with the fingers spread like claws, then swings it down hard toward the top of the image, in front of him and away from the camera, leaning forward a little, then lets the arm drop and stands upright again; both feet stay almost in place
+
+==================== 4. GOLPE (pixminimax, 8 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer: the zombie executive suddenly loses his balance: his head and upper body jerk backward away from the viewer, toward the top of the image, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no marks around him
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the zombie executive suddenly loses his balance: his head and upper body jerk backward toward the top left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no marks around him
+
+DERECHA (east)
+seen from the side in profile, facing right: the zombie executive suddenly loses his balance: his head and upper body jerk backward to the left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no marks around him
+
+ARRIBA-DERECHA (north-east)
+seen in three-quarter view from behind, facing up and to the right: the zombie executive suddenly loses his balance: his head and upper body jerk backward toward the bottom left, his back arches and his arms swing out loosely, his knees bend while both feet stay planted in place without stepping, then he slowly straightens and returns to his upright starting pose; he keeps the same facing the whole time and never turns; no effects of any kind, no blood, no marks around him
+
+ARRIBA (north)
+seen from behind, facing away from the viewer: the zombie executive starts to fall stiffly BACKWARD, toward the viewer: his upper body and his head tilt back toward the viewer, so his whole head, getting a little bigger, is seen from above with all his white hair, in front of his shoulders; his arms swing up and out to both sides to keep his balance and his knees bend; then he catches himself before falling and pulls back up to standing straight seen from behind; he never bends forward and he never hides his head; both feet stay planted in place
+
+==================== 5. MUERTE (pixminimax, 12 fotogramas) ====================
+ABAJO (south)
+seen from the front, facing the viewer, the camera always in front of him: the zombie executive goes limp and tips over BACKWARD like a stiff plank, away from the viewer; his head moves up toward the top of the image while his feet stay at the bottom, near the viewer; he ends lying flat on his back on the floor, his head at the top of the image and his shoes at the bottom, his face looking up at the ceiling, arms spread limp at his sides, completely still; he never turns over, never flips and never spins in the air; no blood, no effects of any kind
+
+ABAJO-DERECHA (south-east)
+seen in three-quarter view, facing down and to the right: the body of the zombie executive suddenly gives way and he falls stiffly BACKWARD, toward the top left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the open suit jacket spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+
+DERECHA (east)
+seen from the side in profile, facing right: the body of the zombie executive suddenly gives way and he falls stiffly BACKWARD, to the left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the open suit jacket spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+
+ARRIBA-DERECHA (north-east)
+seen in three-quarter view from behind, facing up and to the right: the body of the zombie executive suddenly gives way and he falls stiffly BACKWARD, toward the bottom left; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the open suit jacket spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+
+ARRIBA (north)
+seen from behind, facing away from the viewer: the body of the zombie executive suddenly gives way and he falls stiffly BACKWARD, toward the viewer, toward the bottom of the image; his back and the back of his head reach the floor first; he ends lying flat on his back on the floor, face up, arms spread limp, the open suit jacket spread on the floor, completely still; he never falls forward and never lands face down; no blood, no effects of any kind
+
+==================== LANZADO (22 dic) ====================
+Personaje: «Durmiente directivo Velaria 160», id b857d9f7-0484-4264-a3b3-80ae4cca22fe (4 generaciones).
+  andar    b610bd82-55ed-46e1-941f-d84bfe2aaa39 (sureste, este y noreste) · «andar abierto» d74035ff-71f7-4f72-b1a9-88eed11f2eb4
+           (sur y norte). Bien a la primera.
+  zarpazo  41448160-75d0-40c7-8b7b-e2365b0b9ffe: solo vale el norte. De frente y de lado pintó rayas amarillas y estelas
+           (aunque se pidió «no effects, no trails, no glow»: nombrarlas las trae) y el noreste se giraba y enseñaba la corbata.
+           «zarpazo 2» 02f9e43c-d4d0-4517-8e37-c80441fd9b20 (sur, sureste y este; sin nombrar los efectos, «the air around him
+           stays empty and dark»): valen. Su noreste se volvió a girar.
+           «zarpazo noreste 3» fa87bf25-eab8-49fc-a933-0d4886fcf014, LA QUE VALE: «his back stays turned to the camera in every
+           frame ... never his tie, never his shirt and never his face; keeping his chest pointed toward the top right corner».
+  golpe    a2ad17da-7874-499b-b041-40a137b11ce3: solo vale el norte. Los otros cuatro, con charcos de sangre (se pidió «no blood»).
+           «golpe 2» 27168a41-fd1a-425b-a7d0-743441232b8f (sur, sureste, este y noreste; «is shoved», «the floor around his
+           feet stays clean and empty»): valen.
+  muerte   916daea2-2358-4cd5-ae06-e51f2852b069: bien a la primera (la de frente, con el texto de la secretaria).
+TOTAL: 34 + 9 repetidas = 43 generaciones.
+Bajadas del zip en pixellab/ (cada dirección, de la toma que vale; las malas, fuera de git).
