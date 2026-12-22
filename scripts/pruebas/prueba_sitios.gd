@@ -4100,13 +4100,19 @@ func probar_morgue() -> void:
 		await get_tree().create_timer(0.6).timeout
 		var por_sala := {}
 		for z in get_tree().get_nodes_in_group("zombis"):
-			if z.get_meta("tipo", "") != "durmiente_sujeto":
-				Captura.fallar("morgue: hay un «%s» (solo sujetos de pruebas)" % z.get_meta("tipo", ""))
+			if not z.get_meta("tipo", "") in ["durmiente_secretaria", "durmiente_forense"]:
+				Captura.fallar("morgue: hay un «%s» (solo secretarias y forenses)" % z.get_meta("tipo", ""))
 				return
 			var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
 			por_sala[uso] = por_sala.get(uso, 0) + 1
 			z.queue_free()
-		print("Morgue (puerta %s): sitio «%s» (esperado: Morgue), sujetos %s (en la recepción, solo lejos de la puerta)" % [lado, sitio.nombre, por_sala])
+		print("Morgue (puerta %s): sitio «%s» (esperado: Morgue), durmientes %s (en la recepción, solo lejos de la puerta)" % [lado, sitio.nombre, por_sala])
+		if "--morgue-evento" in OS.get_cmdline_user_args():
+			if not await probar_evento_morgue(sitio, lado):
+				return
+			continue
+		peligro_de("morgue").datos.hecho = true   # (sin el evento, que tiene su prueba)
+		sitio.pendiente = false
 		var camara: Camera2D = johnny.get_node("Camara")
 		for s in sitio.apt.salas:
 			johnny.position = Vector2(s.c0 + s.ancho / 2.0, s.f0 + s.fondo / 2.0) * 32.0
@@ -4126,6 +4132,83 @@ func probar_morgue() -> void:
 		Captura.foto("captura-morgue-%s-entera.png" % lado)
 		camara.zoom = Vector2.ONE
 	get_tree().quit()
+
+
+# El evento de la morgue (peligros/morgue.gd), con la sala recién vaciada: la puerta sigue cerrada; al probarla, sus dos frases; al entrar en
+# el depósito, los doce nomuertos; matarlos (también con el molotov) no sirve: se levantan, y salen las dos pistas; el suelo del incinerador
+# acaba con ellos, de pie o tendidos; y al quemar al último, la sala se da por limpia y se abre
+func probar_evento_morgue(sitio: Dictionary, lado: String) -> bool:
+	var m: Node = peligro_de("morgue")
+	var camara: Camera2D = johnny.get_node("Camara")
+	var mal := []
+	var ver := func(que: String, bien: bool) -> void:
+		print("Morgue (puerta %s) · %s: %s" % [lado, que, "BIEN" if bien else "MAL"])
+		if not bien:
+			mal.append(que)
+	johnny.position = mapa.suelo_cerca(johnny.position)
+	await get_tree().create_timer(0.5).timeout
+	ver.call("vacía, la puerta sigue cerrada", cerrada and not sitio.limpio and m.fase == "investigar")
+	cruzar(0)
+	await get_tree().create_timer(0.4).timeout
+	Captura.foto("captura-morgue-evento-%s-1-puerta.png" % lado)
+	await get_tree().create_timer(2.0).timeout
+	Captura.foto("captura-morgue-evento-%s-2-algo.png" % lado)
+	ver.call("ha probado la puerta", m.extranado and cerrada)
+	var s: Dictionary = sitio.apt.salas.filter(func(x): return x.uso == "tienda")[0]
+	johnny.position = mapa.suelo_cerca(Vector2(s.c0 + s.ancho / 2.0, s.f0 + s.fondo - 4.0) * 32.0)
+	camara.reset_smoothing()
+	await get_tree().create_timer(0.75).timeout
+	Captura.foto("captura-morgue-evento-%s-3-salen.png" % lado)
+	await get_tree().create_timer(3.4).timeout
+	Captura.foto("captura-morgue-evento-%s-4-pelea.png" % lado)
+	var zs: Array = get_tree().get_nodes_in_group("nomuertos")
+	ver.call("salen doce y quedan de pie (%d, %d)" % [zs.size(), zs.filter(func(z): return z.is_in_group("zombis")).size()],
+		zs.size() == 12 and zs.all(func(z): return z.is_in_group("zombis") and mapa.zona_en(z.position) >= 0))
+	# matarlos no sirve
+	var dinero := dolares
+	zs[0].prender(5.0)
+	for i in 5:
+		zs[i].herir(99999.0)
+	await get_tree().create_timer(1.6).timeout
+	Captura.foto("captura-morgue-evento-%s-5-tendidos.png" % lado)
+	ver.call("tendidos cinco, sin premio", zs.slice(0, 5).all(func(z): return z.estado == "muerto" and not z.is_in_group("zombis")) and dolares == dinero and not sitio.limpio)
+	await get_tree().create_timer(4.6).timeout
+	Captura.foto("captura-morgue-evento-%s-6-pista.png" % lado)
+	ver.call("se levantan con toda la vida (%d) y sale la primera pista" % m.levantados,
+		m.levantados == 5 and m.pistas == 1 and zs.slice(0, 5).all(func(z): return z.is_in_group("zombis") and z.vida == z.vida_max and z.arder_t <= 0.0))
+	for i in [6, 7]:
+		zs[i].herir(99999.0)
+	await get_tree().create_timer(6.4).timeout
+	Captura.foto("captura-morgue-evento-%s-7-pista.png" % lado)
+	ver.call("la segunda pista", m.pistas == 2)
+	# al incinerador: seis de pie y seis tendidos, y el suelo de verdad
+	var inc: Dictionary = sitio.apt.salas.filter(func(x): return x.uso == "incinerador")[0]
+	var o := Vector2(inc.c0, inc.f0) * 32.0
+	var fogones: Node = peligro_de("fogones_suelo")
+	johnny.position = o + Vector2(32 * 7.5, 32 * 5.7)
+	camara.reset_smoothing()
+	for i in 12:
+		zs[i].position = o + Vector2(32 * (2.5 + 1.2 * (i % 10)), 32 * (6.3 if i < 6 else 6.9))
+		zs[i].zona = inc.id
+	await get_tree().physics_frame
+	for i in 6:
+		zs[i].herir(99999.0)
+	fogones.espera = 0.2
+	await get_tree().create_timer(1.75).timeout
+	Captura.foto("captura-morgue-evento-%s-8-fuego.png" % lado)
+	for i in 14:   # (los que se escapen del primer fuego caen en los siguientes)
+		if sitio.limpio:
+			break
+		for z in zs:
+			if is_instance_valid(z) and not z.rematado and mapa.zona_en(z.position) != inc.id:
+				z.position = o + Vector2(32 * 7.5, 32 * 6.5)
+		fogones.espera = minf(fogones.espera, 0.2)
+		await get_tree().create_timer(1.5).timeout
+	ver.call("quemados los doce (%d): limpia y abierta" % m.quemados, m.quemados == 12 and sitio.limpio and not cerrada)
+	Captura.foto("captura-morgue-evento-%s-9-fin.png" % lado)
+	if not mal.is_empty():
+		Captura.fallar("evento de la morgue: %s" % [mal])
+	return mal.is_empty()
 
 
 # El suelo del incinerador de la morgue (peligros/fogones_suelo.gd): Johnny quieto dentro y tres sujetos, uno en un cuadro de cada tanda y

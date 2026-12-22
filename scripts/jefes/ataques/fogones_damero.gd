@@ -107,6 +107,11 @@ func quemar_zombis() -> void:
 		var q := t - empieza(tanda) - aviso
 		if q < 0.0 or q > QUEMA:
 			continue
+		# los nomuertos de la morgue, de pie o tendidos: este fuego acaba con ellos de una vez (zombi_nomuerto.gd)
+		for z in get_tree().get_nodes_in_group("nomuertos"):
+			if z.se_levanta and not quemados[tanda].has(z) and sala.has_point(z.global_position) and de_tanda(z.global_position) == tanda:
+				quemados[tanda][z] = true
+				z.quemar_del_todo()
 		for z in get_tree().get_nodes_in_group("zombis"):
 			if quemados[tanda].has(z) or not sala.has_point(z.global_position) or de_tanda(z.global_position) != tanda:
 				continue

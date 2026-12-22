@@ -103,7 +103,7 @@ const TIPOS := {
 	"invernadero": {"nombre": "Invernadero", "neon": "INVERNADERO", "salas": ["trasplantes", "germinacion", "secadero"], "venta": "Nave de cultivo",   # [traducir]
 		"color": Color("#ecd2ff"), "edificio": "torre", "limpia": true},
 	# (22 dic, el dueño) la morgue, donde Velaria guarda a los sujetos que no aguantaron el ensayo: del mismo tamaño, en cuatro estancias
-	# (su plano, PLANOS "morgue"); la sala grande es el depósito de cadáveres ("venta"). Una sala normal, sin evento (lo decidió él). De
+	# (su plano, PLANOS "morgue"); la sala grande es el depósito de cadáveres ("venta"). Su evento (23 dic): peligros/morgue.gd. De
 	# momento, sin salir en la partida (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo morgue
 	"morgue": {"nombre": "Morgue", "neon": "MORGUE", "salas": ["recepcion", "autopsias", "incinerador"], "venta": "Depósito de cadáveres",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},

@@ -33,6 +33,7 @@
 #   gas.gd      las rejillas del gas de la sala grande (Recursos Humanos)   {tipo, sala, rejillas ([{x, y, fase}]),
 #               valvula ({x, y, alcance, sala}: valvula.gd, en la pared del archivo o de otra habitación de dentro), abierto, avisado}
 #   personal_laboratorio.gd  los trabajadores del laboratorio de la torre (aún no es un peligro: les falta la fuga)
+#   morgue.gd         el evento de la morgue: los nomuertos que se levantan   {tipo, sala (la del depósito), hecho}
 #   fogones_suelo.gd  el suelo del incinerador de la morgue, que quema en damero   {tipo, sala, casillas (Rect2i)}
 #   terrario_reina.gd  la reina de las ratas topo del animalario: su terrario se llena de mutágeno y revienta
 #   especimenes.gd  la escena de la Sala de especímenes: el científico de Velaria rompe los tanques de mutágeno
@@ -210,7 +211,10 @@ static func de_tienda(sitio: Dictionary) -> Array:
 					torre = {"tipo": "terrario", "sala": s.id, "hecho": false}
 		"morgue":
 			# (22 dic, el dueño) el suelo del incinerador, que quema en damero como el de la cocina del cocinero (fogones_suelo.gd)
+			# y su evento (23 dic): los nomuertos de las camillas y los cajones del depósito (morgue.gd)
 			for s in sitio.apt.salas:
+				if s.uso == "tienda":
+					lista.append({"tipo": "morgue", "sala": s.id, "hecho": false})
 				if s.uso == "incinerador":
 					# (con la puerta arriba, el tabique de debajo tapa sus tres últimas filas: ahí, sin rejillas, que no queme sin verse)
 					var tapadas := 3 if sitio.apt.entrada.lado == "arriba" else 0

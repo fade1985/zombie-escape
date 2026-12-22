@@ -1058,7 +1058,7 @@ func cruzar(i: int) -> void:
 	if sitio.tipo != "pasillo" and cerrada:
 		if supervivientes.en_horda():
 			decir(Idioma.t("Aguanta: aún está forzando la cerradura"))
-		else:
+		elif not mapa.peligros.any(func(p): return p.has_method("al_probar_puerta") and p.al_probar_puerta()):   # (la morgue de la torre tiene su frase)
 			gran_aviso(Idioma.t("¡¡¡SE HA ATASCADO!!!"))   # (cada vez: la puerta se abre al no quedar zombis)
 		Sonido.tocar("no")
 		return
@@ -1208,7 +1208,8 @@ func _physics_process(delta: float) -> void:
 			cerrar_salida()
 		return
 	rescatar_atascados(delta)
-	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio)
+	var quedan: bool = not get_tree().get_nodes_in_group("zombis").is_empty() or (sitio.tipo == "jefe" and not jefa_salio) \
+		or sitio.get("pendiente", false)   # (la morgue de la torre, hasta quemar a los nomuertos: peligros/morgue.gd)
 	mirar_ring(sitio)
 	# Nada más entrar, la puerta se cierra detrás de Johnny: ya no se vuelve al pasillo hasta matarlos a todos (9 nov;
 	# antes se cerraba al alejarse 110 de ella y daba tiempo a darse la vuelta y salir)

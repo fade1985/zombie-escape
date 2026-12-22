@@ -473,6 +473,22 @@ msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe
 msgstr "他举起拳头就闪开，他蹲下就是要跳。你每打他一下，都会溅你一身酸液：别站着不动。"
 
 #: scripts/datos/bestiario.gd
+msgid "El forense"
+msgstr "法医"
+
+#: scripts/datos/bestiario.gd
+msgid "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos."
+msgstr "他曾经剖开死者，查明他们的死因。现在你可以问问他自己，不过他只会用爪子回答。"
+
+#: scripts/datos/bestiario.gd
+msgid "El nomuerto"
+msgstr "不死者"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo guardaron en un cajón con una etiqueta en el pie, y no se da por muerto. Se levantará una y otra vez: llévalo al fuego del incinerador."
+msgstr "他被塞进抽屉，脚上还挂着标签，可他就是不肯死。他会一次又一次爬起来：把他引到焚化炉的火里去。"
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "裸鼹鼠"
 
@@ -5104,6 +5120,22 @@ msgstr "味道怪怪的……不过对我没用"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "总裁逃向停机坪了！实验室进入自动模式"
+
+#: scripts/peligros/morgue.gd
+msgid "¡¡¡SIGUE BLOQUEADA!!!"
+msgstr "门还是锁着！！！"
+
+#: scripts/peligros/morgue.gd
+msgid "Algo anda mal aquí..."
+msgstr "这里不对劲……"
+
+#: scripts/peligros/morgue.gd
+msgid "Debo intentar otra cosa..."
+msgstr "得试试别的办法……"
+
+#: scripts/peligros/morgue.gd
+msgid "Seguro que el fuego del incinerador es la clave..."
+msgstr "焚化炉的火一定是关键……"
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"

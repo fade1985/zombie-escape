@@ -475,6 +475,22 @@ msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe
 msgstr "Поднял кулаки — отойди, присел — сейчас прыгнет. А каждый твой удар обрызгивает тебя кислотой: не стой на месте."
 
 #: scripts/datos/bestiario.gd
+msgid "El forense"
+msgstr "Патологоанатом"
+
+#: scripts/datos/bestiario.gd
+msgid "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos."
+msgstr "Он вскрывал мертвецов, чтобы узнать, что с ними случилось. Теперь об этом можно спросить его самого, но отвечает он только когтями."
+
+#: scripts/datos/bestiario.gd
+msgid "El nomuerto"
+msgstr "Неупокоенный"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo guardaron en un cajón con una etiqueta en el pie, y no se da por muerto. Se levantará una y otra vez: llévalo al fuego del incinerador."
+msgstr "Его убрали в ячейку с биркой на ноге, но мёртвым он себя не считает. Он будет вставать снова и снова: замани его в огонь мусоросжигателя."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Землекоп"
 
@@ -5120,6 +5136,22 @@ msgstr "Странный запах... но мне он ничего не дел
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "Президент бежит к вертолётной площадке! Лаборатория работает сама"
+
+#: scripts/peligros/morgue.gd
+msgid "¡¡¡SIGUE BLOQUEADA!!!"
+msgstr "ВСЁ ЕЩЁ ЗАПЕРТО!!!"
+
+#: scripts/peligros/morgue.gd
+msgid "Algo anda mal aquí..."
+msgstr "Что-то здесь не так..."
+
+#: scripts/peligros/morgue.gd
+msgid "Debo intentar otra cosa..."
+msgstr "Надо попробовать что-то другое..."
+
+#: scripts/peligros/morgue.gd
+msgid "Seguro que el fuego del incinerador es la clave..."
+msgstr "Огонь печи — вот где разгадка..."
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"

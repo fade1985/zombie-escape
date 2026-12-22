@@ -107,10 +107,10 @@ const TELE_EN := {
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
 	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
-	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0}
-# Las salas donde solo salen durmientes de un tipo (22 dic, el dueño: en el invernadero, los científicos;
-# en la morgue, los sujetos de pruebas, que son los que acaban allí)
-const SOLO_DE := {"invernadero": "durmiente_cientifico", "morgue": "durmiente_sujeto"}
+	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_forense": 1.0}
+# Las salas donde solo salen unos durmientes concretos (22 y 23 dic, el dueño: en el invernadero, los científicos; en la morgue, las
+# secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd)
+const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"]}
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
 const BASE := 5.0
@@ -1046,7 +1046,7 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 		if sitio.tienda == "joyeria":   # la joyería tiene más seguridad: más vigilantes
 			tipos += ["vigilante", "vigilante"]
 	if SOLO_DE.has(sitio.get("tienda", "")):
-		tipos = [SOLO_DE[sitio.tienda]]
+		tipos = SOLO_DE[sitio.tienda].duplicate()
 	var area := 0
 	for s in apt.salas:
 		area += s.casillas

@@ -474,6 +474,22 @@ msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe
 msgstr "Se levantar os punhos, saia da frente; se se agachar, vai pular. E cada golpe que você dá respinga ácido em você: não fique parado."
 
 #: scripts/datos/bestiario.gd
+msgid "El forense"
+msgstr "O legista"
+
+#: scripts/datos/bestiario.gd
+msgid "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos."
+msgstr "Abria os mortos para saber o que tinha acontecido com eles. Agora você poderia perguntar a ele, mas ele só responde com garras."
+
+#: scripts/datos/bestiario.gd
+msgid "El nomuerto"
+msgstr "O não morto"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo guardaron en un cajón con una etiqueta en el pie, y no se da por muerto. Se levantará una y otra vez: llévalo al fuego del incinerador."
+msgstr "Guardaram ele numa gaveta com uma etiqueta no pé, e ele não se dá por morto. Vai se levantar de novo e de novo: leve-o até o fogo do incinerador."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "A rata-toupeira"
 
@@ -5112,6 +5128,22 @@ msgstr "Cheiro estranho... mas em mim não faz nada"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "A presidente está fugindo para o heliponto! O laboratório fica no automático"
+
+#: scripts/peligros/morgue.gd
+msgid "¡¡¡SIGUE BLOQUEADA!!!"
+msgstr "CONTINUA TRANCADA!!!"
+
+#: scripts/peligros/morgue.gd
+msgid "Algo anda mal aquí..."
+msgstr "Tem algo errado aqui..."
+
+#: scripts/peligros/morgue.gd
+msgid "Debo intentar otra cosa..."
+msgstr "Preciso tentar outra coisa..."
+
+#: scripts/peligros/morgue.gd
+msgid "Seguro que el fuego del incinerador es la clave..."
+msgstr "O fogo do incinerador deve ser a chave..."
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"

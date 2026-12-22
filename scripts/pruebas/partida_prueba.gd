@@ -383,8 +383,10 @@
 #                       con todas sus puertas de dentro abiertas)                          [prueba_sitios.gd]
 #   --invernadero       (con --edificio torre) el invernadero, entrando como desde F9 (siempre con la puerta abajo): quién hay en
 #                       cada estancia, con fotos de la entrada y de la nave de cultivo      [prueba_sitios.gd]
+#   --morgue-evento     (con --edificio torre) el evento de la morgue entero, con la puerta abajo y arriba: la puerta cerrada y sus frases,
+#                       los nomuertos, que se levantan, las pistas y el suelo que los quema [prueba_sitios.gd]
 #   --morgue            (con --edificio torre) la morgue, entrando como desde F9, con la puerta abajo y arriba: quién hay en cada
-#                       estancia (solo sujetos de pruebas), con una foto de cada una y la planta entera [prueba_sitios.gd]
+#                       estancia (solo secretarias y forenses), con una foto de cada una y la planta entera [prueba_sitios.gd]
 #   --planta-madre      (con --edificio torre) la planta madre del invernadero y cómo se marchita, con fotos; y que el
 #                       invernadero nunca sale del revés; y su pelea: balas, fuego, inmune, ácido y muerte [prueba_sitios.gd]
 #   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
@@ -1422,7 +1424,7 @@ func empezar_prueba() -> void:
 	elif "--invernadero" in args:
 		set_process(false)   # sin la prueba larga
 		probar_invernadero()
-	elif "--morgue" in args:
+	elif "--morgue" in args or "--morgue-evento" in args:
 		set_process(false)   # sin la prueba larga
 		probar_morgue()
 	elif "--volver-torre" in args:

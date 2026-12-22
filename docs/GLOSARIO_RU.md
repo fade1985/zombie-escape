@@ -191,6 +191,7 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Виварий · Зал колоний · Зал испытаний · Секционная · Карантин |
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Оранжерея · Зал выращивания · Пересадочная · Проращивание · Сушка и экстракция |
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Морг · Хранилище тел · Приёмная тел · Прозекторская · Крематорий |
+| Durmientes de la morgue (23 dic): el forense · el nomuerto | Патологоанатом · Неупокоенный |
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |
 | control de productividad · refuerzos | проверка продуктивности · подкрепление |

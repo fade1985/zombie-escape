@@ -474,6 +474,22 @@ msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe
 msgstr "If he raises his fists, step aside; if he crouches, he's about to jump. And every hit you land splashes you with acid: don't stand still."
 
 #: scripts/datos/bestiario.gd
+msgid "El forense"
+msgstr "The Coroner"
+
+#: scripts/datos/bestiario.gd
+msgid "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos."
+msgstr "He opened up the dead to find out what had happened to them. Now you could ask him the same, but he only answers with claws."
+
+#: scripts/datos/bestiario.gd
+msgid "El nomuerto"
+msgstr "The Undead"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo guardaron en un cajón con una etiqueta en el pie, y no se da por muerto. Se levantará una y otra vez: llévalo al fuego del incinerador."
+msgstr "They filed him away in a drawer with a tag on his toe, and he refuses to stay dead. He'll get up again and again: lead him to the incinerator fire."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "The Mole-Rat"
 
@@ -5112,6 +5128,22 @@ msgstr "Smells funny... but it does nothing to me"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "The president is fleeing to the helipad! The lab is on autopilot now"
+
+#: scripts/peligros/morgue.gd
+msgid "¡¡¡SIGUE BLOQUEADA!!!"
+msgstr "STILL LOCKED!!!"
+
+#: scripts/peligros/morgue.gd
+msgid "Algo anda mal aquí..."
+msgstr "Something's wrong here..."
+
+#: scripts/peligros/morgue.gd
+msgid "Debo intentar otra cosa..."
+msgstr "I have to try something else..."
+
+#: scripts/peligros/morgue.gd
+msgid "Seguro que el fuego del incinerador es la clave..."
+msgstr "The incinerator fire must be the key..."
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"

@@ -261,6 +261,7 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"terrario": preload("res://scripts/peligros/terrario_reina.gd"),   # (la reina de las ratas topo del animalario)
 	"personal": preload("res://scripts/peligros/personal_laboratorio.gd"),   # (los trabajadores del laboratorio de la torre)
 	"planta_madre": preload("res://scripts/peligros/planta_madre.gd"),
+	"morgue": preload("res://scripts/peligros/morgue.gd"),   # (los nomuertos de la morgue de la torre)
 	"fogones_suelo": preload("res://scripts/peligros/fogones_suelo.gd")}   # (la planta madre del invernadero de la torre)
 # Lo que cuelga de la pared de arriba del cuarto de la limpieza de la portera (tools/guias_limpieza.py): fregonas
 # (las que más) y cubos, uno detrás de otro con este hueco entre ellos (en píxeles del dibujo, [mínimo, máximo])

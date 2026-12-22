@@ -483,8 +483,8 @@ func probar_colecciones() -> void:
 		var suyos: Array = Bestiario.de_familia(fam)
 		suman += suyos.size()
 		print("Familia %s: %d/%d vistos" % [fam, suyos.filter(func(id): return id in g.bestiario).size(), suyos.size()])
-	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 39:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic)
-		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 39 y 39)" % [suman, Bestiario.LISTA.size()])
+	if suman != Bestiario.salen().size() or Bestiario.salen().size() != 39:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic)
+		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 39 y 39)" % [suman, Bestiario.salen().size()])
 	# ningún enemigo se llama como un peligro: el cartel de derrota no sabría cuál de los dos ha sido (menus.gd)
 	var repetidos := Bestiario.LISTA.keys().filter(func(id): return id in menus.PELIGROS)
 	if not repetidos.is_empty():

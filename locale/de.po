@@ -474,6 +474,22 @@ msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe
 msgstr "Hebt er die Fäuste, weich aus; duckt er sich, springt er gleich. Und jeder Treffer bespritzt dich mit Säure: Bleib nicht stehen."
 
 #: scripts/datos/bestiario.gd
+msgid "El forense"
+msgstr "Der Gerichtsmediziner"
+
+#: scripts/datos/bestiario.gd
+msgid "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos."
+msgstr "Er öffnete die Toten, um herauszufinden, was ihnen passiert war. Jetzt könntest du ihn das fragen, aber er antwortet nur mit Klauen."
+
+#: scripts/datos/bestiario.gd
+msgid "El nomuerto"
+msgstr "Der Untote"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo guardaron en un cajón con una etiqueta en el pie, y no se da por muerto. Se levantará una y otra vez: llévalo al fuego del incinerador."
+msgstr "Man hat ihn mit einem Zettel am Zeh in ein Fach geschoben, aber er bleibt nicht tot. Er steht immer wieder auf: Locke ihn ins Feuer der Verbrennungsanlage."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Der Nacktmull"
 
@@ -5112,6 +5128,22 @@ msgstr "Riecht komisch... aber mir macht das nichts"
 #: scripts/peligros/laboratorio.gd
 msgid "¡La presidenta huye hacia el helipuerto! El laboratorio se queda en automático"
 msgstr "Die Präsidentin flieht zum Landeplatz! Das Labor läuft jetzt automatisch"
+
+#: scripts/peligros/morgue.gd
+msgid "¡¡¡SIGUE BLOQUEADA!!!"
+msgstr "IMMER NOCH ZU!!!"
+
+#: scripts/peligros/morgue.gd
+msgid "Algo anda mal aquí..."
+msgstr "Hier stimmt was nicht..."
+
+#: scripts/peligros/morgue.gd
+msgid "Debo intentar otra cosa..."
+msgstr "Ich muss was anderes versuchen..."
+
+#: scripts/peligros/morgue.gd
+msgid "Seguro que el fuego del incinerador es la clave..."
+msgstr "Das Feuer der Verbrennungsanlage muss die Lösung sein..."
 
 #: scripts/peligros/personal_laboratorio.gd
 msgid "¡¡¡HAN MANIPULADO LOS SISTEMAS DE SEGURIDAD!!!"
