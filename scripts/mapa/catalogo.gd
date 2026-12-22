@@ -170,6 +170,17 @@ const MUEBLES := {
 	"invfregadero": {"len": 160, "dep": 36, "paredes": "", "archivo": "fregadero-doble-gpt"},
 	"invbalda": {"len": 128, "dep": 24, "paredes": "", "archivo": "balda-gpt"},
 	# y la cabina de guantes (aislador), sobre su bastidor de patas
+	# Los de la morgue de la torre (22 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "mor*"): los cajones de los muertos, cerrados
+	# y con uno abierto y la bandeja fuera; la camilla con el cuerpo tapado; la mesa de autopsias y su lámpara de pie; el mostrador de la
+	# recepción; el incinerador, encendido, y las bolsas de residuos. Lo que luce, en tools/luces_laboratorio.py
+	"morcajones": {"len": 174, "dep": 44, "paredes": "", "archivo": "cajones-gpt"},
+	"morcajones_abierto": {"len": 174, "dep": 44, "paredes": "", "archivo": "cajones-abierto-gpt"},
+	"morcamilla": {"len": 140, "dep": 32, "paredes": "", "archivo": "camilla-gpt"},
+	"mormesa": {"len": 184, "dep": 44, "paredes": "", "archivo": "mesa-autopsias-gpt"},
+	"morlampara": {"len": 100, "dep": 24, "paredes": "", "archivo": "lampara-gpt", "luz": Color("#eef4ff")},
+	"mormostrador": {"len": 200, "dep": 40, "paredes": "", "archivo": "mostrador-gpt"},
+	"morincinerador": {"len": 160, "dep": 60, "paredes": "", "archivo": "incinerador-gpt", "luz": Color("#ff9a4a")},
+	"morbolsas": {"len": 68, "dep": 30, "paredes": "", "archivo": "bolsas-gpt"},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
 	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
@@ -1372,6 +1383,30 @@ const SALAS := {
 			["animbascula", 1.77, "libre", 10.5], ["labmicroscopio", 12.7, "libre", 10.0]],
 		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
 			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
+	# (22 dic, el dueño) la morgue, en cuatro estancias (Tienda.PLANOS "morgue"). El depósito de cadáveres (29 × 15): la pared de arriba,
+	# llena de cajones (con la puerta arriba, esa pared tiene dos puertas: solo los que caben entre ellas y a su derecha), y tres camillas
+	"tienda-morgue": {"colocados": {
+		"abajo": [["morcajones", 3.62], ["morcajones_abierto", 9.06], ["morcajones", 14.5], ["morcajones", 19.94], ["morcajones_abierto", 25.38],
+			["morcamilla", 10.5, "libre", 8.0], ["morcamilla", 24.5, "libre", 6.5], ["morcamilla", 24.5, "libre", 10.0]],
+		"arriba": [["morcajones", 10.3], ["morcajones_abierto", 15.74], ["morcajones", 25.0],
+			["morcamilla", 10.5, "libre", 8.0], ["morcamilla", 24.5, "libre", 7.5], ["morcamilla", 24.5, "libre", 11.0]]}},
+	# la recepción de cuerpos (27 × 10; se entra por ella): el mostrador entre las dos puertas de arriba, y a la izquierda, dos armarios de batas y una camilla
+	"recepcion-morgue": {"colocados": {
+		"abajo": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4], ["morcamilla", 4.5, "libre", 7.5]],
+		"arriba": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4], ["morcamilla", 4.5, "libre", 5.0]]}},
+	# la sala de autopsias (16 × 15): dos mesas, cada una con su lámpara de pie al lado, y en la pared de arriba el fregadero, la mesa de los
+	# cortantes, el congelador de muestras y el cubo rojo
+	"autopsias-morgue": {"colocados": {
+		"abajo": [["animfregadero", 3.0], ["labrmesa", 7.0], ["labfcongelador", 10.0], ["labrcubo", 14.5],
+			["mormesa", 5.6, "libre", 5.8], ["morlampara", 1.75, "libre", 6.3, "espejo"],
+			["mormesa", 11.4, "libre", 10.6], ["morlampara", 7.55, "libre", 11.1, "espejo"]],
+		"arriba": [["animfregadero", 3.0], ["labfcongelador", 11.0], ["labrmesa", 13.0], ["labrcubo", 15.2],
+			["mormesa", 5.6, "libre", 7.0], ["morlampara", 1.75, "libre", 7.5, "espejo"],
+			["mormesa", 11.4, "libre", 11.6], ["morlampara", 7.55, "libre", 12.1, "espejo"]]}},
+	# la sala del incinerador (18 × 10): el incinerador en la pared de arriba, las bolsas a su lado, esperando, y dos cubos rojos
+	"incinerador-morgue": {"colocados": {
+		"abajo": [["morincinerador", 13.2], ["morbolsas", 16.8], ["morbolsas", 4.0], ["labrcubo", 1.0], ["morcamilla", 12.5, "libre", 7.5]],
+		"arriba": [["morincinerador", 9.0], ["morbolsas", 12.8], ["morbolsas", 15.2], ["labrcubo", 1.0]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
 	# cultivo con flores y la última con brotes (dos cámaras con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista).

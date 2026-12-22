@@ -566,6 +566,16 @@ MUEBLES = {
     "invmesa": ("assets/sources/invernadero-gpt/mesa-trasplantes-gpt.webp", "assets/sprites/mueble-invmesa.png", 72, 64, True, (), ((719, 121), (588, 767), (715, 462), (289, 755), (1244, 771), (1090, 796), (650, 166), (609, 164))),
     "invfregadero": ("assets/sources/invernadero-gpt/fregadero-doble-gpt.webp", "assets/sprites/mueble-invfregadero.png", 80, 64, True, (), ((403, 87), (308, 408), (487, 408), (345, 193))),
     "invbalda": ("assets/sources/invernadero-gpt/balda-gpt.webp", "assets/sprites/mueble-invbalda.png", 64, 37, True, (), ((439, 261), (474, 317))),
+    # Los de la morgue de la torre (22 dic, el dueño; de sus fotos): los cajones, cerrados y con uno abierto (para la pared: no asoman por
+    # encima del tabique), la camilla con el cuerpo tapado, la mesa de autopsias y su lámpara, el mostrador, el incinerador y las bolsas
+    "morcajones": ("assets/sources/morgue-gpt/cajones-gpt.webp", "assets/sprites/mueble-morcajones.png", 87, 70, True, (), "negro"),
+    "morcajones_abierto": ("assets/sources/morgue-gpt/cajones-abierto-gpt.webp", "assets/sprites/mueble-morcajones_abierto.png", 87, 70, True, (), "negro"),
+    "morcamilla": ("assets/sources/morgue-gpt/camilla-gpt.webp", "assets/sprites/mueble-morcamilla.png", 76, 43, True, (), "negro"),
+    "mormesa": ("assets/sources/morgue-gpt/mesa-autopsias-gpt.webp", "assets/sprites/mueble-mormesa.png", 92, 51, True, (), "negro"),
+    "morlampara": ("assets/sources/morgue-gpt/lampara-gpt.webp", "assets/sprites/mueble-morlampara.png", 50, 66, True, (), "negro"),
+    "mormostrador": ("assets/sources/morgue-gpt/mostrador-gpt.webp", "assets/sprites/mueble-mormostrador.png", 100, 41, True, (), "negro"),
+    "morincinerador": ("assets/sources/morgue-gpt/incinerador-gpt.webp", "assets/sprites/mueble-morincinerador.png", 80, 77, True, (), "negro"),
+    "morbolsas": ("assets/sources/morgue-gpt/bolsas-gpt.webp", "assets/sprites/mueble-morbolsas.png", 34, 35, True, (), "negro"),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en
