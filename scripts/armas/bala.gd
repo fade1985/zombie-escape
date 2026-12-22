@@ -83,14 +83,12 @@ func _physics_process(delta: float) -> void:
 				continue
 			var fuerza := velocidad.normalized() * EMPUJE * empuje
 			Zombi.critico = critico   # (su número sale en amarillo)
-			Zombi.de_bala = true
 			Zombi.sin_encoger = sin_encoger
 			if de_aliado and zombi is Minijefe:
 				zombi.recibir_golpe(dano, fuerza, false, true)
 			else:
 				zombi.recibir_golpe(dano, fuerza)
 			Zombi.critico = false
-			Zombi.de_bala = false
 			Zombi.sin_encoger = false
 			if escudo:
 				rebotar(zombi)

@@ -365,7 +365,7 @@ func probar_historia() -> void:
 # Colecciones (bestiario.gd y el programa del ordenador; también solo, con --coleccion): deja en el guardado
 # parte de los enemigos vistos y unos cuantos matados, y hace las fotos: el escritorio con el aviso de "¡NUEVO!"
 # (captura-escritorio-nuevo.png), la pestaña de los durmientes con el vecino (captura-colecciones.png), la de los
-# sonámbulos con el gerente sin ver (la interrogación) (captura-bestiario-falta.png), los durmientes con el oficinista
+# sonámbulos con el gerente sin ver (la interrogación) (captura-bestiario-falta.png), los durmientes con la secretaria
 # (captura-bestiario-torre.png), los sonámbulos con la criatura, el más grande (captura-bestiario-grande.png), y su
 # segunda página con el Sujeto 1 (captura-bestiario-pagina.png). Luego cuenta en la terminal lo visto de cada familia,
 # comprueba los totales, las flechas de las páginas y que matar uno lo apunta
@@ -373,7 +373,7 @@ func probar_colecciones() -> void:
 	# lo que la prueba ha ido apuntando sola (meter_zombi avisa al bestiario con cada enemigo que nace)
 	print("Bestiario apuntado por la prueba hasta aquí: %s" % [Guardado.cargar().get("bestiario", [])])
 	var vistos: Array = ["normal", "lento", "rapido", "explosivo", "venenoso", "portera", "criatura", "dependienta",
-		"tentaculos", "guardia", "antidisturbios", "maniqui", "gerente_mutado", "oficinista", "escolta", "durmiente_cientifico",
+		"tentaculos", "guardia", "antidisturbios", "maniqui", "gerente_mutado", "durmiente_cientifico",
 		"durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo", "durmiente_fuego", "engendro", "gigante"]
 	Guardado.cambiar(func(g):
 		g.bestiario = vistos
@@ -411,7 +411,7 @@ func probar_colecciones() -> void:
 	await get_tree().create_timer(0.4).timeout
 	Captura.foto("captura-bestiario-falta.png")
 	print("Con z_gerente: pestaña %s, página %d (esperado: sonambulos, 0)" % [ordenador.familia_vista, ordenador.pagina_vista])
-	ordenador.abrir("colecciones", "z_oficinista")
+	ordenador.abrir("colecciones", "z_durmiente_secretaria")
 	await get_tree().create_timer(0.4).timeout
 	Captura.foto("captura-bestiario-torre.png")
 	ordenador.abrir("colecciones", "z_criatura")
@@ -483,8 +483,8 @@ func probar_colecciones() -> void:
 		var suyos: Array = Bestiario.de_familia(fam)
 		suman += suyos.size()
 		print("Familia %s: %d/%d vistos" % [fam, suyos.filter(func(id): return id in g.bestiario).size(), suyos.size()])
-	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 41:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic)
-		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 41 y 41)" % [suman, Bestiario.LISTA.size()])
+	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 39:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic)
+		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 39 y 39)" % [suman, Bestiario.LISTA.size()])
 	# ningún enemigo se llama como un peligro: el cartel de derrota no sabría cuál de los dos ha sido (menus.gd)
 	var repetidos := Bestiario.LISTA.keys().filter(func(id): return id in menus.PELIGROS)
 	if not repetidos.is_empty():
@@ -493,16 +493,18 @@ func probar_colecciones() -> void:
 	# quien ya ha superado la llegada a la torre tiene por vistos a los que solo salen en ella (guardado.gd)
 	Guardado.cambiar(func(h):
 		h.llegada_torre = true
-		h.bestiario = ["normal"])
+		h.bestiario = ["normal", "oficinista"]   # (el oficinista ya no existe: se quita solo)
+		h.sujetos_nuevos = ["escolta"])
 	Guardado.olvidar_memoria()
 	var ya: Array = Guardado.cargar().bestiario
 	print("Con la llegada superada, vistos: %s (esperado: normal y los tres de la llegada)" % [ya])
-	if ya.size() != 4 or not Bestiario.SOLO_LLEGADA.all(func(id): return id in ya):
+	if ya.size() != 4 or not Bestiario.SOLO_LLEGADA.all(func(id): return id in ya) or "escolta" in Guardado.cargar().sujetos_nuevos:
 		Captura.fallar("Colecciones: los de la llegada a la torre no se dan por vistos")
 		return
 	Guardado.cambiar(func(h):
 		h.llegada_torre = false
-		h.bestiario = g.bestiario)
+		h.bestiario = g.bestiario
+		h.sujetos_nuevos = g.sujetos_nuevos)
 	# matar uno lo cuenta en la partida (al acabar pasa al guardado); en la sala de pruebas, no (ver meter_zombi)
 	var antes: int = matados.get("lento", 0)
 	contar_matado("lento")

@@ -29,7 +29,6 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 |---|---|---|
 | Johnny | Johnny | letras latinas (la marca) |
 | Velaria · Velaria Corp. · Torre Velaria | Velaria · Velaria公司 · Velaria大厦 | latinas |
-| Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | 上班族 · Velaria保镖 · 咚！ | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | 科学家 · 实验对象 · 女秘书 · 高管 · 火焰沉睡者 · 畸形体 · 大块头沉睡者 | |
 | La rata topo · la reina de las ratas topo | 裸鼹鼠 · 裸鼹鼠女王 | |
 | La planta madre | 母株 | |
@@ -200,4 +199,4 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | 温室 · 栽培大厅 · 移栽室 · 育苗室 · 干燥与提取室 |
 | Logros: Reestructuración · Horas extra | 企业重组 · 加班 |
 | Tutoriales: Peligros de la torre | 大厦里的危险 |
-| control de productividad · escolta(s) | 效率检查 · 保镖 |
+| control de productividad · refuerzos | 效率检查 · 增援 |

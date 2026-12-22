@@ -419,22 +419,6 @@ msgid "Lleva la llave maestra de la planta y lo sabe. Hasta que ruge, nada le ha
 msgstr "У него мастер-ключ от этажа, и он это знает. Пока не заревёт, его ничто не берёт; как только тебя увидит, ревёт и зовёт своих охранников."
 
 #: scripts/datos/bestiario.gd
-msgid "El oficinista"
-msgstr "Офисный работник"
-
-#: scripts/datos/bestiario.gd
-msgid "Sigue atendiendo llamadas que nunca llegan. No se te acerca: te tira la grapadora y, si vas a por él, se aparta."
-msgstr "Всё ещё отвечает на звонки, которых не будет. Близко не подходит: кидает степлер, а если пойдёшь на него — отступает."
-
-#: scripts/datos/bestiario.gd
-msgid "El escolta de Velaria"
-msgstr "Телохранитель Velaria"
-
-#: scripts/datos/bestiario.gd
-msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y su táser te deja tieso: rodéalo."
-msgstr "Приходит, когда тебя замечает камера. Бронежилет спереди держит полпули, а электрошокер парализует: обходи его."
-
-#: scripts/datos/bestiario.gd
 msgid "El científico"
 msgstr "Учёный"
 
@@ -4490,8 +4474,8 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "Он не уйдет, пока не скопирует файлы Velaria: дверь закрывается, и входят спящие. Защищай его, пока он не закончит."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras escoltas."
-msgstr "Пока он копирует, в комнате срабатывают камеры: разбей их выстрелом заранее — и телохранителей будет меньше."
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "Пока он копирует, в комнате срабатывают камеры: разбей их выстрелом заранее — и подкрепления будет меньше."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "La limpiadora de noche"
@@ -4926,8 +4910,8 @@ msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mes
 msgstr "Разбитые окна затягивают тебя наружу: проходи вплотную к столам. Спящие, дошедшие до края, вылетают вниз."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan escoltas: rómpela de un tiro antes."
-msgstr "Если тебя заметит камера, сработает сигнализация и придут телохранители: разбей её выстрелом заранее."
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "Если тебя заметит камера, сработает сигнализация и придёт подкрепление: разбей её выстрелом заранее."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
@@ -8086,10 +8070,6 @@ msgstr "Показать все снова"
 #: scripts/ui/tutorial.gd
 msgid "Volverán a salir desde el principio"
 msgstr "Снова будут появляться с самого начала"
-
-#: scripts/zombis/zombi_escolta.gd
-msgid "¡TOC!"
-msgstr "ТУК!"
 
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"

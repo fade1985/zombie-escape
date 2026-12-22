@@ -127,7 +127,6 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | Sujeto 0 · «Asunto:» | Subject 0 · «Subject:» |
 | Torre Velaria · Turno infinito · Dirección · SOLO DIRECCIÓN · Velaria Noche | Velaria Tower · Endless Shift · Head Office · DIRECTOR ONLY · Velaria Night |
 | Torre: Planta 10 (la del laboratorio; del 14 se baja al 10) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Floor 10 · keycard · Level 1 |
-| Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! (bala en el chaleco) | the Office Worker · the Velaria Bodyguard · TOK! |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | the Scientist · The Test Subject · The Secretary · The Executive · The Fire Sleeper · The Spawn · The Big Sleeper |
 | La rata topo · la reina de las ratas topo | The Mole-Rat · The Mole-Rat Queen |
 | La planta madre | The Mother Plant |
@@ -168,4 +167,4 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Greenhouse · Grow Hall · Potting Room · Germination Room · Drying and Extraction Room |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
-| control de productividad · escolta(s) | productivity check · bodyguard(s) |
+| control de productividad · refuerzos | productivity check · reinforcements |

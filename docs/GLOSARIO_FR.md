@@ -39,7 +39,6 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Poste de sécurité · Cuisine centrale · Atelier de couture · Magasin de jouets | |
 | los Apartamentos · el Centro comercial | les Appartements · le Centre commercial | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
-| Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | l'employé de bureau · le garde du corps de Velaria · TOC ! | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | le scientifique · Le cobaye · La secrétaire · Le cadre dirigeant · Le dormeur de feu · L'avorton · Le grand dormeur | |
 | La rata topo · la reina de las ratas topo | Le rat-taupe · La reine des rats-taupes | |
 | La planta madre | La plante mère | |
@@ -198,4 +197,4 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Serre · Salle de culture · Salle de rempotage · Salle de germination · Séchage et extraction |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |
-| control de productividad · escolta(s) | contrôle de productivité · garde(s) du corps |
+| control de productividad · refuerzos | contrôle de productivité · renforts |

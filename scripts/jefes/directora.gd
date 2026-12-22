@@ -5,7 +5,7 @@
 #   - Sello de despido: lanza el sello hacia arriba y cae donde está Johnny (su marca roja y su sombra, antes: se esquiva
 #     apartándose). Si le pilla, «¡DESPEDIDO!»: DANO_SELLO y DESPIDO segundos sin el arma de fuego (johnny.gd, despedir()).
 #     Lo que cae, en cae_encima.gd.
-#   - Evaluación de desempeño: llama a 3 oficinistas. Mientras quede alguno de pie, a ella le entra la mitad del daño (se
+#   - Evaluación de desempeño: llama a 3 secretarias. Mientras quede alguno de pie, a ella le entra la mitad del daño (se
 #     ve una línea de ella a cada uno y, al pegarle, «½»). Cuando cae el último, se lleva un disgusto («¡INACEPTABLE!»).
 #   - Lluvia de cajas: caen CAJAS cajas de cartón alrededor de Johnny (una, encima), cada una con su marca antes.
 # Enfadada (a media vida): el sello cae en tres sitios seguidos (donde vaya estando Johnny) y llama a 5.
@@ -13,7 +13,7 @@
 extends Minijefe
 
 const VELOCIDAD := 75.0
-const REFUERZO := "oficinista"
+const REFUERZO := "durmiente_secretaria"   # (22 dic: antes, oficinistas, que ya no existen)
 const EVALUADOS := [3, 5]          # los que llama (normal y enfadada)
 const ESPERA_EVALUACION := 14.0    # entre una llamada y la siguiente
 const PROTECCION := 0.5            # lo que le entra de cada golpe mientras queda alguno de los suyos
@@ -131,12 +131,12 @@ func lluvia(johnny: Node2D) -> void:
 		soltar("caja", donde, AVISO_CAJA + i * 0.12, DANO_CAJA)
 
 
-# Los oficinistas que le quedan de pie (los que llama en la evaluación: en su sala no hay otros)
+# Las secretarias que le quedan de pie (las que llama en la evaluación: en su sala no hay otras)
 func evaluados() -> Array:
 	return get_tree().get_nodes_in_group("zombis").filter(func(z): return z.get_meta("tipo", "") == REFUERZO)
 
 
-# Mientras le queden oficinistas, la mitad del daño
+# Mientras le queden secretarias, la mitad del daño
 func danar(cantidad: int, _fuerza: Vector2, _de_lleno: bool) -> int:
 	if evaluados().is_empty():
 		return cantidad

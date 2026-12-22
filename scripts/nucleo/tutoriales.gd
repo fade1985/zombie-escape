@@ -158,7 +158,7 @@ const LISTA := {
 	"rescate_copia": {"grupo": "Supervivientes", "titulo": "El informático joven", "icono": "medico",
 		"cuando": "Al encontrar al informático joven",
 		"lineas": ["No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe.",
-			"Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras escoltas."]},
+			"Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."]},
 	"rescate_valvulas": {"grupo": "Supervivientes", "titulo": "La limpiadora de noche", "icono": "medico",
 		"cuando": "Al encontrar a la limpiadora de noche",
 		"lineas": ["Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una.",
@@ -278,7 +278,7 @@ const LISTA := {
 	"peligros_torre": {"grupo": "Más edificios", "titulo": "Peligros de la torre", "icono": "alerta",
 		"cuando": "En el primer departamento con peligro",
 		"lineas": ["Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando.",
-			"Si una cámara te ve, salta la alarma y llegan escoltas: rómpela de un tiro antes.",
+			"Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes.",
 			"El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."]},
 	# (6 dic: la llegada a la torre, llegada_torre.gd, al quitarse Johnny las esposas)
 	"llegada": {"grupo": "Más edificios", "titulo": "La llegada a la torre", "icono": "torre",

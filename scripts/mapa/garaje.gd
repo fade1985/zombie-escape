@@ -332,9 +332,8 @@ func tipos(n: int) -> Array:
 	if n >= 7:
 		lista += ["explosivo", "venenoso", "unas"]   # (y el de las uñas, en todos los edificios)
 	if n >= 9:
-		match partida.ed.generador:
-			"tienda": lista.append("vigilante")
-			"departamento": lista += ["oficinista", "escolta"]
+		if partida.ed.generador == "tienda":
+			lista.append("vigilante")
 	if n >= 12:
 		lista.append("tentaculos")
 	return lista

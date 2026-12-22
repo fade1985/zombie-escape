@@ -2718,7 +2718,7 @@ func probar_vecino_gpt(tipo := "normal", nombre := "vecino", otras: Array = []) 
 
 # Con "--captura --durmientes": los doce durmientes normales en fila, con la piel del mismo verde (20 nov, "piel_verde"
 # en su ficha: tools/piel_verde.py): el vecino (la referencia), la vecina, el arrastrado, el crío, el dinamitero, el de
-# tentáculos, la dependienta, el vigilante, la vigilante, el guardia, el oficinista y el escolta. Quietos (solo se mueve
+# tentáculos, la dependienta, el vigilante, la vigilante, el guardia, la secretaria y el directivo. Quietos (solo se mueve
 # el dibujo), de frente: reposo, andar, atacar, golpe y muerte, y andando de lado. Fotos captura-durmientes-*.png
 func probar_durmientes() -> void:
 	await pulsar_y_esperar(KEY_F9)
@@ -2739,7 +2739,7 @@ func probar_durmientes() -> void:
 	await get_tree().create_timer(0.2).timeout
 	johnny.get_node("Sprite").visible = false   # (la cámara va con él: los zombis, alrededor)
 	var tipos := ["normal", "vecina", "lento", "rapido", "explosivo", "tentaculos", "dependienta", "vigilante", "vigilante",
-		"guardia", "oficinista", "escolta"]
+		"guardia", "durmiente_secretaria", "durmiente_directivo"]
 	var todos: Array = []
 	for i in tipos.size():
 		# (en dos filas de seis: en una no caben en la sala)

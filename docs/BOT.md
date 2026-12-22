@@ -240,7 +240,7 @@ Lo que se sale de lo normal:
 - **Antidisturbios:** el 70–95 % del daño es de los vigilantes que llama.
 - **Bombero:** el 55–73 % es del fuego del suelo.
 - **Glotón:** la porquería hace un 20–36 %. Las veces que pierde, el Glotón se queda con un 30 % de vida.
-- **Directora:** la mitad del daño es de los oficinistas.
+- **Directora:** la mitad del daño es de los oficinistas (desde el 22 dic, secretarias: sin volver a medir).
 - **Los tres finales:** no los gana nunca, ni el bueno. Les deja un 58–70 % de vida.
 
 #### 2 bis. Todos los minijefes en la planta 2 (comparación justa)

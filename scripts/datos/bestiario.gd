@@ -76,15 +76,7 @@ const LISTA := {
 		"frase": "Lleva la llave maestra de la planta y lo sabe. Hasta que ruge, nada le hace daño; en cuanto te ve, ruge y llama a sus guardias.",
 		"edificios": ["centro"], "hoja": "res://assets/sprites/zombi-guardia.tres",
 		"recorte": Rect2i(32, 32, 31, 47), "retrato": "quieto_s", "escala": 2, "jefe": false},
-	# los de Torre Velaria (parte 4 del plan)
-	"oficinista": {"nombre": "El oficinista",
-		"frase": "Sigue atendiendo llamadas que nunca llegan. No se te acerca: te tira la grapadora y, si vas a por él, se aparta.",
-		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-oficinista.tres",
-		"recorte": Rect2i(36, 33, 22, 46), "retrato": "quieto_s", "escala": 2, "jefe": false},
-	"escolta": {"nombre": "El escolta de Velaria",
-		"frase": "Llega cuando una cámara te ve. El chaleco le para media bala de frente y su táser te deja tieso: rodéalo.",
-		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-escolta.tres",
-		"recorte": Rect2i(36, 33, 23, 46), "retrato": "quieto_s", "escala": 2, "jefe": false},
+	# los de Torre Velaria. El oficinista y el escolta se quitaron del juego el 22 dic (el dueño)
 	# el científico (22 dic): en la horda de la llegada a la torre y, él solo, en el invernadero
 	"durmiente_cientifico": {"nombre": "El científico",
 		"frase": "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen.",
@@ -224,7 +216,8 @@ static func de(nodo) -> String:
 	return nodo.get_meta("tipo", "")
 
 
-# Los que solo salen en la llegada a la torre (llegada_torre.gd), que se juega una vez. Quien ya la haya superado los tiene
+# Los de la llegada a la torre (llegada_torre.gd), que se juega una vez (la secretaria y el directivo salen también con la
+# directora, el presentador y las cámaras; el sujeto de pruebas, solo ahí). Quien ya la haya superado los tiene
 # por vistos (guardado.gd, cargar_archivo): si no, no podría completar nunca el bestiario ni su logro
 const SOLO_LLEGADA := ["durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 

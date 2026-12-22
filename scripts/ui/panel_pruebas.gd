@@ -20,7 +20,6 @@ const JEFES := {"portera": "Portera", "antidisturbios": "Antidisturbios", "cocin
 	"sujeto_1": "Sujeto 1", "guardia": "Jefe de seguridad"}
 const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "explosivo": "Explosivo",
 	"tentaculos": "Tentáculos", "venenoso": "Venenoso", "vigilante": "Vigilante", "dependienta": "Dependienta",
-	"oficinista": "Oficinista", "escolta": "Escolta de Velaria",
 	"vecina": "Vecina", "unas": "El de las uñas",
 	"gigante": "Durmiente grande", "engendro": "Engendro",   # (sin atajo: de la 11 en adelante; estos dos, de la Sala de especímenes de Torre Velaria)
 	"durmiente_cientifico": "Durmiente científico",   # (y este, también de la torre)

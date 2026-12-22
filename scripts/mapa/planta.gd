@@ -106,7 +106,7 @@ const TELE_EN := {
 
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
-	"vigilante": 1.5, "dependienta": 1.5, "oficinista": 1.5, "escolta": 2.0, "unas": 1.5,
+	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
 	"durmiente_cientifico": 1.0}
 # Las salas donde solo salen durmientes de un tipo (22 dic, el dueño: en el invernadero, los científicos)
 const SOLO_DE := {"invernadero": "durmiente_cientifico"}
@@ -117,10 +117,8 @@ const POR_NIVEL := 1.1
 # Zombis de más en cada habitación de un apartamento, aparte del presupuesto: los más baratos, para que se sienta
 # una horda. Solo los que caben
 const EXTRA_POR_SALA := 2
-const OFICINISTAS := 2          # Torre Velaria: los oficinistas que salen como mucho en cada sala
-# y los escoltas de Velaria que hacen guardia en una sala de tipo "seguridad" (9 dic, el dueño: dormido hasta que se rehaga
-# Seguridad corporativa; ahora ninguna sala es de ese tipo)
-const ESCOLTAS_SEGURIDAD := 2
+# Los empleados de Torre Velaria ya convertidos: el público del presentador y los que llegan cuando te ve una cámara
+const EMPLEADOS := ["durmiente_secretaria", "durmiente_directivo"]
 # Y en las tiendas del centro comercial (M84: con el presupuesto solo salían unos 9 por tienda; así, unos 27, como un
 # piso): en la sala de venta, en los baños y en las demás salas (almacén, cocina, rebotica...)
 const EXTRA_TIENDA := {"tienda": 14, "bano": 1, "otra": 3}
@@ -1044,22 +1042,8 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 			tipos.append("vigilante")
 		if sitio.tienda == "joyeria":   # la joyería tiene más seguridad: más vigilantes
 			tipos += ["vigilante", "vigilante"]
-	# en las salas de Torre Velaria (parte 4 del plan), los suyos: el oficinista en todas (como mucho OFICINISTAS por sala) y,
-	# de la planta 12 abajo, algún escolta de Velaria suelto (como mucho uno). En Seguridad corporativa, ESCOLTAS_SEGURIDAD
-	# seguros (dormido desde el 9 dic: se quitó con los demás departamentos y aún no hay sala "seguridad")
-	var cupo := {}   # cuántos quedan por salir de cada tipo con tope
-	if sitio.get("tienda", "") != "" and Tienda.TIPOS[sitio.tienda].get("edificio", "") == "torre":
-		tipos.append("oficinista")
-		cupo.oficinista = OFICINISTAS
-		if sitio.tienda == "seguridad":
-			tipos.append("escolta")
-			cupo.escolta = ESCOLTAS_SEGURIDAD
-		elif num >= 3:
-			tipos.append("escolta")
-			cupo.escolta = 1
 	if SOLO_DE.has(sitio.get("tienda", "")):
 		tipos = [SOLO_DE[sitio.tienda]]
-		cupo = {}
 	var area := 0
 	for s in apt.salas:
 		area += s.casillas
@@ -1094,10 +1078,6 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 			queda -= COSTE[tipo]
 			if tipo == "dependienta":
 				tipos.erase("dependienta")
-			if cupo.has(tipo):
-				cupo[tipo] -= 1
-				if cupo[tipo] <= 0:
-					tipos.erase(tipo)
 		# y los de más de cada habitación (de los que cuestan hasta 1: lentos, normales y rápidos), lejos de la puerta,
 		# de los muebles y de los otros: los que no caben, se quedan sin salir. En las tiendas, más (EXTRA_TIENDA)
 		var extra := EXTRA_POR_SALA
@@ -1129,19 +1109,6 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 		zombis.append({"tipo": tipo, "pos": pos})
 		if tipo == "dependienta":
 			tipos.erase("dependienta")
-		if cupo.has(tipo):
-			cupo[tipo] -= 1
-			if cupo[tipo] <= 0:
-				tipos.erase(tipo)
-	# en la torre, que no falten: si a suertes no ha salido ningún oficinista (o ningún escolta en Seguridad), uno de los de
-	# siempre se cambia por él
-	for t in cupo:
-		var tope: int = OFICINISTAS if t == "oficinista" else ESCOLTAS_SEGURIDAD if sitio.tienda == "seguridad" else 0
-		if tope > 0 and cupo[t] == tope:
-			for z in zombis:
-				if z.tipo in ["normal", "lento", "rapido"]:
-					z.tipo = t
-					break
 	# y en la tienda de ropa, siempre una dependienta (19 nov, el dueño): si a suertes no ha salido, uno de los de siempre se cambia por ella
 	if sitio.get("tienda", "") == "ropa" and not zombis.any(func(z): return z.tipo == "dependienta"):
 		for z in zombis:

@@ -201,6 +201,7 @@ andar de 12 fotogramas, ataque y golpe de 8 (partida y final iguales), muerte de
 Con la misma receta que el centro comercial (modelo con `create_character_pro_flash` a 48, estilo: el sur del zombi normal;
 animaciones con PixMiniMax, una dirección por llamada). Todo en `assets/pixellab.json` → `torre-parte4`. 76 generaciones.
 
+- (22 dic: el oficinista y el escolta se quitaron del juego; quedan sus fuentes en `assets/sources`.)
 - **Oficinista** (`zombi-oficinista`, fuente `oficinista-48`): camisa blanca, corbata roja torcida y acreditación azul (los
   cascos no se ven). Salió con la piel gris parda: `py tools/piel.py oficinista-48 48 72 0.42` (con un tono más ancho, las
   manchas de la camisa también se volvían verdes) y se importó como personaje nuevo (`95213d8c`, 0,25). Anda con los brazos bajos
@@ -231,7 +232,7 @@ animaciones con PixMiniMax, una dirección por llamada). Todo en `assets/pixella
   atril, foco y pantalla, con `tools/guias_torre.py`). Todo en `assets/pixellab.json` → `torre-presentador`. Hoja con
   `py tools/jefe_hoja.py presentador-72 jefe-presentador` (quita la estela blanca del brazo al chasquear). El cono del grito, los
   haces de los focos, la pantalla blanca y el confeti los dibuja el juego (`presentador.gd`, `confeti.gd`). Su público son
-  oficinistas normales, sentados detrás del respaldo de las butacas.
+  secretarias y directivos (hasta el 22 dic, oficinistas), sentados detrás del respaldo de las butacas.
 - **El becario** (minijefe, 72 px; fuente `becario-72`, hoja `jefe-becario`): camisa blanca que le queda grande, corbata roja
   torcida, acreditación colgada de un cordón azul y una pila de fotocopias bajo el brazo. La misma receta: andar, carrito (suelta
   los papeles y corre inclinado con los brazos por delante, como empujando), lanzar (el café) y muerte (se le esparcen los papeles

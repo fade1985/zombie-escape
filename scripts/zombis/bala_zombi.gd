@@ -10,7 +10,6 @@ var radio := 9.0
 var vida := 6.0
 var forma := "gota"   # "gota": agua sucia de fregar (la portera); "polvo": una nubecita (su giro); "alfiler": una
                       # aguja con la cabeza roja (la modista)
-                      # "taza" y "grapadora": lo que tira el oficinista de Torre Velaria (dan vueltas al volar)
                       # "una": una uña de hueso, la astilla que dispara el de las uñas (zombi_unas.gd)
 var agua: Dictionary = AGUA   # los colores de la gota (AGUA_ROJA, con la portera enfadada)
 var alto := ALTO          # a qué altura vuela (la uña, más alta: a la de la mano del de las uñas, que es muy alto)
@@ -31,14 +30,6 @@ const POLVO := {"borde": Color("#4a4646", 0.6), "oscuro": Color("#857f78", 0.75)
 # La uña del de las uñas: amarilla de hueso, como las del dibujo, con el borde oscuro (sin brillo: es hueso, no cristal)
 const UNA := {"borde": Color("#2a2418"), "oscuro": Color("#98875f"), "medio": Color("#d9c992"),
 	"claro": Color("#efe4b8"), "brillo": Color("#efe4b8")}
-# Lo que tira el oficinista, dibujado a píxeles: o borde, w y s el blanco y la sombra de la taza, c el café, r el rojo
-# y m el metal de la grapadora
-const OBJETOS := {
-	"taza": {"dibujo": ["oooooo..", "occcco..", "owwwsooo", "owwwso.o", "owwwsooo", "owwwso..", ".oooo..."],
-		"colores": {"o": Color("#1d1b2c"), "w": Color("#eeeae0"), "s": Color("#b9b3a6"), "c": Color("#5a3a22")}},
-	"grapadora": {"dibujo": ["ooooooooo", "orrrrrrro", "ooooooooo", ".ommmmmmo", ".oooooooo"],
-		"colores": {"o": Color("#1d1b2c"), "r": Color("#b8333a"), "m": Color("#8d93a0"), "w": Color("#d8dde6")}},
-}
 const PIXEL := 2.0   # un píxel del dibujo
 const ALTO := 22.0   # a qué altura del suelo vuela
 # Los dibujos de la gota ya hechos, por color, tamaño, dirección (16) y estiramiento (3), y los de la nubecita de
@@ -85,11 +76,6 @@ func salpicar(donde: Vector2, hacia: Vector2) -> void:
 		for i in 4:
 			var v := (-hacia.normalized()).rotated(randf_range(-1.2, 1.2)) * randf_range(50.0, 130.0)
 			Particulas.soltar(get_parent(), donde + Vector2(0, -alto), v, [UNA.medio, UNA.oscuro][i % 2], 2, 0.25)
-	elif OBJETOS.has(forma):
-		# se rompe en trocitos de sus colores
-		for i in 6:
-			var v := (-hacia.normalized()).rotated(randf_range(-1.3, 1.3)) * randf_range(60.0, 150.0)
-			Particulas.soltar(get_parent(), donde + Vector2(0, -ALTO), v, OBJETOS[forma].colores.values()[i % 3 + 1], 3, 0.3)
 
 
 # La gota de agua sucia (o la nubecita de polvo, o el alfiler), a la altura del cuerpo y con su sombra en el suelo
@@ -122,23 +108,6 @@ func _draw() -> void:
 			dibujos[clave_una] = dibujar_una(hacia * TAU / 16.0)
 		for p in dibujos[clave_una]:
 			draw_rect(Rect2(p[0] + Vector2(0, -alto), Vector2(PIXEL, PIXEL)), p[1])
-		return
-	if OBJETOS.has(forma):
-		# la taza o la grapadora, dando vueltas: el dibujo girado de cuarto en cuarto (para que los píxeles sigan rectos)
-		var ob: Dictionary = OBJETOS[forma]
-		var filas: Array = ob.dibujo
-		var alto: int = filas.size()
-		var ancho: int = filas[0].length()
-		var cuarto := posmod(int(t * 12.0), 4)
-		for y in alto:
-			for x in ancho:
-				var c: String = filas[y][x]
-				if c == ".":
-					continue
-				var p := Vector2(x - ancho / 2.0, y - alto / 2.0)
-				for _k in cuarto:
-					p = Vector2(-p.y, p.x)
-				draw_rect(Rect2((p * PIXEL).round() + Vector2(0, -ALTO), Vector2(PIXEL, PIXEL)), ob.colores[c])
 		return
 	if forma == "polvo":
 		# la nubecita: da vueltas (4 dibujos) y se hincha un poco al volar

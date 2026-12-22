@@ -192,7 +192,7 @@ func probar_maniquies() -> void:
 # Con "--captura --edificio torre --jefe directora --despacho": la directora de Recursos Humanos (parte 5 de la torre,
 # directora.gd) en su Despacho de Recursos Humanos, con Johnny quieto delante y ella sin moverse de su sitio (cada ataque
 # se le manda a mano). Fotos: el despacho (captura-despacho.png), el sello cayendo (captura-directora-sello.png), Johnny
-# despedido (-despedido), la lluvia de cajas (-cajas), la evaluación con sus oficinistas (-evaluacion), enfadada con los
+# despedido (-despedido), la lluvia de cajas (-cajas), la evaluación con sus secretarias (-evaluacion), enfadada con los
 # tres sellos (-enfadada) y caída (-muerta). Lo que comprueba, en la terminal
 func probar_despacho() -> void:
 	if not await ir_a_la_sala_del_jefe("directora"):
@@ -238,12 +238,12 @@ func probar_despacho() -> void:
 	print("Cajas: cayendo %d (esperado: 6)" % get_tree().get_nodes_in_group("balas_zombi").filter(func(c): return c is CaeEncima).size())
 	Captura.foto("captura-directora-cajas.png")
 	await espera.call(2.0)
-	# la evaluación de desempeño: 3 oficinistas y la mitad del daño
+	# la evaluación de desempeño: 3 secretarias y la mitad del daño
 	jefa.cambiar("llamar")
 	await espera.call(1.1)
 	var antes: int = jefa.vida
 	jefa.recibir_golpe(20, Vector2.UP)
-	print("Evaluación: %d oficinistas, un golpe de 20 le quita %d (esperado: 3 y 10)" % [jefa.evaluados().size(), antes - jefa.vida])
+	print("Evaluación: %d secretarias, un golpe de 20 le quita %d (esperado: 3 y 10)" % [jefa.evaluados().size(), antes - jefa.vida])
 	await espera.call(0.3)
 	Captura.foto("captura-directora-evaluacion.png")
 	for z in jefa.evaluados():
@@ -251,7 +251,7 @@ func probar_despacho() -> void:
 	await espera.call(0.4)
 	antes = jefa.vida
 	jefa.recibir_golpe(20, Vector2.UP)
-	print("Evaluación: sin oficinistas, %d; un golpe de 20 le quita %d (esperado: 0 y 20); estado «%s» (esperado: disgusto)" % [
+	print("Evaluación: sin secretarias, %d; un golpe de 20 le quita %d (esperado: 0 y 20); estado «%s» (esperado: disgusto)" % [
 		jefa.evaluados().size(), antes - jefa.vida, jefa.estado])
 	# enfadada: tres sellos seguidos (donde vaya estando Johnny: aquí se le mueve entre uno y otro)
 	jefa.vida = int(jefa.vida_max * 0.45)
@@ -459,7 +459,7 @@ func probar_fotocopias() -> void:
 	jefa.espera_carrito = 999.0
 	jefa.espera_cafe = 999.0
 	johnny.vida = 999
-	# (sin los demás zombis de la sala, como el escolta de la alarma: que no se metan en las fotos)
+	# (sin los demás zombis de la sala, como los de la alarma: que no se metan en las fotos)
 	var limpiar := func() -> void:
 		for z in get_tree().get_nodes_in_group("zombis"):
 			if z != jefa and not "jefe" in z:
@@ -468,7 +468,7 @@ func probar_fotocopias() -> void:
 	for al in get_tree().get_nodes_in_group("aliados"):   # (ni el superviviente que acompaña a Johnny: dispara a las copias)
 		al.process_mode = Node.PROCESS_MODE_DISABLED
 		al.visible = false
-	for cam in get_tree().get_nodes_in_group("camaras"):   # (sin alarmas que traigan escoltas)
+	for cam in get_tree().get_nodes_in_group("camaras"):   # (sin alarmas que traigan refuerzos)
 		cam.queue_free()
 	johnny.set_physics_process(false)   # (quieto y sin pegar: que no rompa las copias antes de la foto)
 	print("Fotocopias: sala «%s», %d fotocopiadoras (esperado: Sala de fotocopias, 3)" % [planta.sitios[aqui].nombre,

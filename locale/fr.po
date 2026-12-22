@@ -418,22 +418,6 @@ msgid "Lleva la llave maestra de la planta y lo sabe. Hasta que ruge, nada le ha
 msgstr "Il a le passe-partout de l'étage et il le sait. Tant qu'il n'a pas rugi, rien ne lui fait mal ; dès qu'il te voit, il rugit et appelle ses gardes."
 
 #: scripts/datos/bestiario.gd
-msgid "El oficinista"
-msgstr "L'employé de bureau"
-
-#: scripts/datos/bestiario.gd
-msgid "Sigue atendiendo llamadas que nunca llegan. No se te acerca: te tira la grapadora y, si vas a por él, se aparta."
-msgstr "Il répond toujours à des appels qui n'arrivent jamais. Il ne s'approche pas : il te lance son agrafeuse et, si tu fonces sur lui, il recule."
-
-#: scripts/datos/bestiario.gd
-msgid "El escolta de Velaria"
-msgstr "Le garde du corps de Velaria"
-
-#: scripts/datos/bestiario.gd
-msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y su táser te deja tieso: rodéalo."
-msgstr "Il arrive quand une caméra te repère. Son gilet arrête la moitié d'une balle de face et son taser te paralyse : contourne-le."
-
-#: scripts/datos/bestiario.gd
 msgid "El científico"
 msgstr "Le scientifique"
 
@@ -4482,8 +4466,8 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "Il ne part pas sans copier les fichiers de Velaria : la porte se ferme et des dormeurs entrent. Protège-le jusqu'à ce qu'il ait fini."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras escoltas."
-msgstr "Pendant la copie, les caméras de la salle se déclenchent : brise-les d'un tir avant et tu éviteras des gardes du corps."
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "Pendant la copie, les caméras de la salle se déclenchent : brise-les d'un tir avant et tu éviteras des renforts."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "La limpiadora de noche"
@@ -4918,8 +4902,8 @@ msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mes
 msgstr "Les baies vitrées brisées t'aspirent vers l'extérieur : traverse-les en longeant les bureaux. Les dormeurs qui arrivent au bord sont projetés dans le vide."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan escoltas: rómpela de un tiro antes."
-msgstr "Si une caméra te voit, l'alarme se déclenche et des gardes du corps arrivent : brise-la d'un tir avant."
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "Si une caméra te voit, l'alarme se déclenche et des renforts arrivent : brise-la d'un tir avant."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
@@ -8065,10 +8049,6 @@ msgstr "Tous les revoir"
 #: scripts/ui/tutorial.gd
 msgid "Volverán a salir desde el principio"
 msgstr "Ils réapparaîtront depuis le début"
-
-#: scripts/zombis/zombi_escolta.gd
-msgid "¡TOC!"
-msgstr "TOC !"
 
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"

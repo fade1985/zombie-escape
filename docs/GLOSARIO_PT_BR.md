@@ -43,7 +43,6 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Velaria, Velaria Corp., VD-7, Marta Ruiz | igual | |
 | Canal 8 | Canal 8 | |
 | Torre Velaria · Turno infinito · Dirección · Velaria Noche | Torre Velaria · Turno Infinito · Diretoria · Velaria Noite | |
-| Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | o funcionário · o guarda-costas da Velaria · TOC! | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | o cientista · A cobaia · A secretária · O diretor · O adormecido de fogo · A aberração · O adormecido grande | |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
 | La planta madre | A planta-mãe | |
@@ -209,4 +208,4 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Estufa · Área de cultivo · Sala de transplantes · Sala de germinação · Secagem e extração |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
-| control de productividad · escolta(s) | controle de produtividade · guarda-costas |
+| control de productividad · refuerzos | controle de produtividade · reforços |

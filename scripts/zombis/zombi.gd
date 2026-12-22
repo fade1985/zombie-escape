@@ -516,7 +516,7 @@ func empezar_zarpazo(johnny: Node2D) -> void:
 	poner_animacion("ataque", true)
 
 
-# El zarpazo le llega a Johnny (cada tipo puede añadirle lo suyo: el táser del escolta de Velaria lo deja tieso)
+# El zarpazo le llega a Johnny (cada tipo puede añadirle lo suyo)
 func dar_zarpazo(johnny: Node2D) -> void:
 	johnny.recibir_dano(dano, self)
 
@@ -1024,7 +1024,6 @@ func numero_flotante(cantidad: int, hielo := false) -> void:
 # que se note (M15). "critico" lo pone quien pega (johnny.golpear y bala.gd) justo antes de recibir_golpe y lo quita después
 static var critico := false
 static var sin_encoger := false   # lo pone bala.gd con las balas de las élites de la torre (elite.gd): duelen, pero no le paran
-static var de_bala := false   # lo pone bala.gd mientras da a un zombi (el chaleco del escolta de Velaria solo para balas)
 const MUERTE_FUERTE := 360.0   # el empuje de un golpe que revienta al zombi si lo mata (la explosión empuja 374)
 const CRITICO := Color("#ffd23f")
 

@@ -44,7 +44,6 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Пост охраны · Главная кухня · Ателье · Магазин игрушек | |
 | los Apartamentos · el Centro comercial | Жилой дом · Торговый центр (жилой дом, торговый центр en frase) | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
-| Durmientes de la torre: oficinista · escolta de Velaria · ¡TOC! | Офисный работник · Телохранитель Velaria · ТУК! | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Учёный · Подопытный · Секретарша · Топ-менеджер · Огненный спящий · Отродье · Большой спящий | |
 | La rata topo · la reina de las ratas topo | Землекоп · Королева землекопов | |
 | La planta madre | Материнское растение | |
@@ -193,4 +192,4 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Оранжерея · Зал выращивания · Пересадочная · Проращивание · Сушка и экстракция |
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |
-| control de productividad · escolta(s) | проверка продуктивности · телохранитель(и) |
+| control de productividad · refuerzos | проверка продуктивности · подкрепление |

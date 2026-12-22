@@ -717,7 +717,7 @@ ya no usa nadie están en `tools/viejos/`.
   0,3: el borde de la franja del jefe) solo pegado a una zona con 3 píxeles seguros o más; lo casi negro, nunca (el
   contorno de las manos). El tono va en `"tono"` ([50, 60] grados). Se comprueba con `--captura --vigilantes` y
   `--captura --edificio centro --guardia`.
-- **La piel de los durmientes, del verde del vecino (20 nov):** lo pidió el dueño: los once durmientes normales con la
+- **La piel de los durmientes, del verde del vecino (20 nov):** (el oficinista y el escolta se quitaron del juego el 22 dic) lo pidió el dueño: los once durmientes normales con la
   piel del mismo verde que el vecino (`zombi-normal-gpt`, la referencia, que no se toca): la vecina, el arrastrado (era
   marrón: solo cara, brazos y manos), el crío, el dinamitero, el de tentáculos (era casi blanco), la dependienta, los dos vigilantes, el guardia, el
   oficinista y el escolta. El gordo y los jefes, no (decidido por él). Va en su ficha, `"piel_verde": {...}` (en

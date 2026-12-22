@@ -4,7 +4,7 @@
 # copiarlos (aliado.gd: "forzando", como el que fuerza la cerradura), la puerta del departamento se cierra y van
 # entrando zombis por las habitaciones, cada vez más. Hay que protegerle DURA segundos. Y cada ALARMA segundos el
 # programa de copia hace saltar una de las cámaras de seguridad de la sala grande (peligros/camaras.gd): se despiertan
-# todos y, la primera vez que llama esa cámara, llegan escoltas por la puerta. Las cámaras rotas de un disparo ya no
+# todos y, la primera vez que llama esa cámara, llegan refuerzos por la puerta. Las cámaras rotas de un disparo ya no
 # saltan: romperlas antes ahorra sustos. Si lo tumban, como en la horda (no avanza hasta que Johnny lo levanta).
 #
 # Lo monta supervivientes.gd: empezar() al unirse él al equipo y dibujar() en su capa de la pantalla. partida.gd
@@ -17,8 +17,8 @@ const TOPE := 50            # zombis a la vez, como mucho
 const CADA := [3.2, 1.6]    # segundos entre grupo y grupo, al principio y al final
 const GRUPO := [3, 8]       # zombis por grupo, igual
 const ALARMA := 15.0        # cada cuánto hace saltar una cámara
-const TIPOS := [["lento", "normal", "normal", "oficinista"],
-	["normal", "rapido", "oficinista", "oficinista", "explosivo"]]   # la primera mitad y la segunda
+const TIPOS := [["lento", "normal", "normal", "durmiente_secretaria"],
+	["normal", "rapido", "durmiente_secretaria", "durmiente_directivo", "explosivo"]]   # la primera mitad y la segunda
 # Lo que dice (en español; sale con Idioma.t)
 # [traducir]
 const FRASES := [

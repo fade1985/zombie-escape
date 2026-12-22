@@ -9,7 +9,7 @@
 #     está dentro y mira hacia el foco, la pantalla se pone blanca un momento (cegar).
 #   - Confeti («¡SORPRESA!»): cañones de confeti que marcan el suelo donde va estando Johnny y revientan al momento
 #     (confeti.gd).
-#   - El público: al llegar, sienta a PUBLICO oficinistas en las butacas (dormidos y "sentados": zombi.gd). No se
+#   - El público: al llegar, sienta a PUBLICO empleados (secretarias y directivos) en las butacas (dormidos y "sentados": zombi.gd). No se
 #     despiertan ni viéndole ni oyendo tiros, solo si les pegan.
 # Enfadado (a media vida): «¡EN PIE, PÚBLICO!»: el público se levanta todo a la vez. Y grita dos veces y más ancho, los
 # dos focos a la vez y más cañones. Si muere, los que sigan sentados se desploman con él.
@@ -36,7 +36,7 @@ const CANONES := [4, 6]
 const CADA_CANON := 0.35
 const AVISO_CONFETI := 0.9
 const DANO_CONFETI := 10
-const PUBLICO := 10                  # los oficinistas que sienta en las butacas
+const PUBLICO := 10                  # los empleados que sienta en las butacas
 const PIE := 30.0                    # a qué altura dibuja los pies respecto a su centro
 const BUTACAS := "theaterseats"
 const FOCO := "spotlight"
@@ -48,7 +48,7 @@ var espera_confeti := 6.0
 var haces: Array = []                # los focos encendidos: {"foco", "punto", "t"}
 var cegado_t := 0.0                  # lo que le queda a la pantalla blanca
 var sin_cegar := 0.0
-var publico: Array = []              # los oficinistas sentados
+var publico: Array = []              # los empleados sentados
 var onda := {}                       # la onda del grito que se va abriendo (para dibujarla): {"angulo", "abre", "t"}
 var suelo: Node2D                    # lo que se dibuja en el suelo, sin luz: el cono del grito y el círculo de los focos
 var luz: Node2D                      # los haces de luz, por encima de todo
@@ -208,7 +208,7 @@ func sala() -> Rect2:
 
 # ── El público ──
 
-# Sienta a los oficinistas en butacas al azar: de pie justo detrás del respaldo (que les tapa las piernas), mirando al
+# Sienta a los empleados (Planta.EMPLEADOS) en butacas al azar: de pie justo detrás del respaldo (que les tapa las piernas), mirando al
 # escenario, dormidos y "sentados" (zombi.gd: no se despiertan solos)
 func sentar_publico() -> void:
 	var partida := get_tree().current_scene
@@ -222,7 +222,7 @@ func sentar_publico() -> void:
 				asientos.append(m.global_position + Vector2(-largo / 2.0 + (k + 0.5) * largo / 4.0, -Catalogo.MUEBLES[BUTACAS].dep - 20.0))
 	asientos.shuffle()
 	for i in mini(PUBLICO, asientos.size()):
-		var z: Node2D = partida.meter_zombi("oficinista", asientos[i])
+		var z: Node2D = partida.meter_zombi(Planta.EMPLEADOS[i % Planta.EMPLEADOS.size()], asientos[i])
 		z.dormido = true
 		z.sentado = true
 		# (si no, se apartan y se empujan unos a otros, tan juntos, y se salen de su butaca)

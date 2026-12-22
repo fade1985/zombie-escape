@@ -183,6 +183,9 @@ static func cargar_archivo(de := archivo) -> Dictionary:
 			baul[id] = int(s.baul[id])
 	s.baul = baul
 	s.encontrados = s.encontrados.filter(func(id): return Objetos.NOMBRES.has(id))
+	# los enemigos que ya no existen (el oficinista y el escolta, quitados el 22 dic): fuera de lo visto y de los «!»
+	for clave in ["bestiario", "sujetos_nuevos"]:
+		s[clave] = s[clave].filter(func(id): return id in Bestiario.LISTA)
 	# superada la llegada a la torre, los que solo salen en ella cuentan como vistos (22 dic: antes no tenían ficha, y ya no
 	# se pueden volver a ver)
 	if s.llegada_torre:

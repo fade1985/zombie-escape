@@ -1,6 +1,6 @@
 # El de las uñas (23 nov): un vecino alto y flaquísimo, estirado como un palo, con las uñas de los dedos largas como
 # huesos. Las dispara. Sale en todos los edificios desde el nivel 3 (planta.gd, horda) y en el garaje (garaje.gd, tipos).
-# Copiado del oficinista (zombi_oficinista.gd):
+# Copiado del oficinista (que se quitó del juego el 22 dic):
 #   - Guarda las distancias: si Johnny se acerca, se aparta; si se va, le sigue; en medio, se planta.
 #   - Cada ESPERA segundos (más o menos), si le ve y hay paso libre, se planta, echa el brazo atrás y lo lanza: suelta
 #     TIROS uñas en abanico (bala_zombi.gd, forma "una"), que van rectas, se esquivan y se paran en las paredes.
@@ -17,7 +17,7 @@ const ESPERA := 2.5           # entre tiro y tiro (y un pellizco al azar, hasta 
 const TIROS := 3              # uñas por tiro
 const ABANICO := 12.0         # grados entre una uña y la de al lado
 const DANO_TIRO := 6          # lo que quita cada uña
-const VELOCIDAD_TIRO := 300.0 # algo más rápidas que la taza del oficinista (260), pero se esquivan
+const VELOCIDAD_TIRO := 300.0 # algo más rápidas que Johnny (210), pero se esquivan
 const ALTO_MANO := 40.0       # a qué altura vuelan las uñas (las demás balas, a 22: él es muy alto)
 const QUEMARROPA := 70.0      # más cerca que esto (acorralado), dispara aunque no le toque
 

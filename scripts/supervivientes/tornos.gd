@@ -21,8 +21,8 @@ const FRENO := 0.45         # a cuánto de su velocidad va el zombi que pasa por
 const ZONA := 80.0          # lo cerca de un torno que hay que estar para que frene
 const SUBE := 110.0         # a esta distancia del mostrador, sube la persiana
 const PASA := 1.5           # cada cuánto pasa la tarjeta (su gesto)
-const TIPOS := [["lento", "normal", "normal", "oficinista"],
-	["normal", "rapido", "oficinista", "oficinista", "explosivo"]]   # la primera mitad y la segunda
+const TIPOS := [["lento", "normal", "normal", "durmiente_secretaria"],
+	["normal", "rapido", "durmiente_secretaria", "durmiente_directivo", "explosivo"]]   # la primera mitad y la segunda
 # Lo que dice (en español; sale con Idioma.t)
 # [traducir]
 const FRASES := [

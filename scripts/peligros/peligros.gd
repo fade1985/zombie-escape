@@ -152,7 +152,7 @@ const CAMARAS := {
 	"ve": 0.5,           # segundos viendo a Johnny hasta que salta la alarma (sin verle, se vacía a la mitad de ese paso)
 	"alarma": 6.0,       # lo que suena la alarma
 	"descanso": 4.0,     # después, lo que tarda en volver a vigilar
-	"refuerzos": 2,      # los escoltas de Velaria que llegan por la puerta (una vez por cámara)
+	"refuerzos": 2,      # los empleados de Velaria que llegan por la puerta (una vez por cámara)
 	"lejos_puerta": 3,   # la cámara del medio (camaras con "en_medio"), a estas casillas como poco de una puerta
 }
 # El gas de las rejillas (gas.gd; lo tenía Recursos Humanos): el VD-7 del aire acondicionado. A ratos, cada rejilla echa una

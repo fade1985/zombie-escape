@@ -316,8 +316,7 @@ func avanzar_horda(delta: float) -> void:
 		premio()
 
 
-# Qué zombis salen: cada planta, peores (en el centro comercial, también vigilantes; en la torre, oficinistas desde
-# la 2ª planta y escoltas desde la 3ª)
+# Qué zombis salen: cada planta, peores (en el centro comercial, también vigilantes)
 func tipos_horda(num: int) -> Array:
 	var nivel: int = HORDA.nivel + num
 	var tipos := ["lento", "normal", "normal"]
@@ -329,11 +328,6 @@ func tipos_horda(num: int) -> Array:
 		tipos.append("tentaculos")
 	if partida.ed.generador == "tienda" and num >= 2:
 		tipos.append("vigilante")
-	if partida.ed.generador == "departamento":   # Torre Velaria: sus oficinistas y, más arriba, sus escoltas
-		if num >= 2:
-			tipos.append("oficinista")
-		if num >= 3:
-			tipos.append("escolta")
 	return tipos
 
 

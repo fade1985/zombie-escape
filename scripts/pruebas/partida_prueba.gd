@@ -387,10 +387,6 @@
 #                       invernadero nunca sale del revés; y su pelea: balas, fuego, inmune, ácido y muerte [prueba_sitios.gd]
 #   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
 #                       limpia, se cierra sola y un zombi la abre, con fotos                 [prueba_sitios.gd]
-#   --oficinista        (con --edificio torre) el oficinista (tercer edificio, parte 4): cuántos salen en cada sala,
-#                       si tira tazas y grapadoras y si se aparta de Johnny, con fotos      [prueba_sitios.gd]
-#   --escolta           (con --edificio torre) el escolta de Velaria: cuántos salen, el chaleco (media bala de frente)
-#                       y el táser que deja tieso, con fotos                                 [prueba_sitios.gd]
 #   --despacho          (con --edificio torre --jefe directora) la directora de Recursos Humanos en su despacho: el sello
 #                       (despedido: sin arma de fuego), la lluvia de cajas, la evaluación (mitad de daño), enfadada (tres
 #                       sellos) y su muerte, con fotos                                      [prueba_jefes.gd]
@@ -631,7 +627,7 @@
 #   --vigilantes        el vigilante y la vigilante, juntos en sus 8 direcciones: andar, atacar, golpe y muerte (con su
 #                       contorno negro cerrado desde el 19 nov; fotos captura-vigilante-gpt-*.png) [prueba_varias.gd]
 #   --durmientes        los doce durmientes normales en fila (el vecino, la vecina, el arrastrado, el crío, el dinamitero,
-#                       el de tentáculos, la dependienta, los dos vigilantes, el guardia, el oficinista y el escolta), con
+#                       el de tentáculos, la dependienta, los dos vigilantes, el guardia, la secretaria y el directivo), con
 #                       la piel del mismo verde: reposo, andar, atacar, golpe y muerte (captura-durmientes-*.png) [prueba_varias.gd]
 #   --tentaculos        el zombi de tentáculos: andar, avisar y dar el latigazo, el golpe y la muerte, y su tentáculo
 #                       con Johnny abajo, arriba, de lado, en diagonal y junto a una pared [prueba_varias.gd]
@@ -675,10 +671,9 @@
 #   --farmaceutica      (con --edificio centro) solo la escolta de la farmacéutica, cojeando herida hasta las escaleras
 #                       (captura-escolta.png y captura-escolta-cojea.png)               [escolta.gd, probar()]
 #   --evento X          ese evento sorpresa: apagon (con un superviviente pidiendo ayuda a oscuras: fotos
-#                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta: con --edificio
-#                       torre, oficinistas y escoltas); vale con --edificio X                [eventos.gd, probar()]
+#                       apagon-socorro-*), incendio u horda (dice qué zombis salen en cada planta); vale con --edificio X                [eventos.gd, probar()]
 #   --banco             lo quitado desaparece del guardado; luego el banco, las armas de efecto y Colecciones (con
-#                       --edificio torre, también la ficha del oficinista: captura-bestiario-torre.png)
+#                       --edificio torre, también la ficha de la secretaria: captura-bestiario-torre.png)
 #                                                                                            [prueba_larga.gd]
 #   --trailer           el trailer: Johnny juega solo unas escenas con textos y el título (docs/TRAILER.md) [trailer.gd]
 extends "res://scripts/pruebas/prueba_bot.gd"
@@ -1438,12 +1433,6 @@ func empezar_prueba() -> void:
 	elif "--especimenes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_especimenes()
-	elif "--oficinista" in args:
-		set_process(false)   # sin la prueba larga
-		probar_oficinista()
-	elif "--escolta" in args:
-		set_process(false)   # sin la prueba larga
-		probar_escolta()
 	elif "--zombis-tienda" in args:
 		set_process(false)   # sin la prueba larga
 		probar_zombis_tienda()

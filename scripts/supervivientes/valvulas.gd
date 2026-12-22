@@ -199,7 +199,7 @@ func probar() -> void:
 	# unos cuantos zombis más, repartidos por la sala grande (que se vea que duermen)
 	var grande: Dictionary = sitio.apt.salas[0]
 	for i in 6:
-		partida.meter_zombi(["normal", "rapido", "oficinista"][i % 3], Vector2((grande.c0 + 3 + i * 4) * Planta.CASILLA,
+		partida.meter_zombi(["normal", "rapido", "durmiente_secretaria"][i % 3], Vector2((grande.c0 + 3 + i * 4) * Planta.CASILLA,
 			(grande.f0 + grande.fondo / 2.0) * Planta.CASILLA))
 	dormir_zombis()
 	var zombis := get_tree().get_nodes_in_group("zombis")
