@@ -4039,7 +4039,28 @@ func probar_invernadero() -> void:
 		johnny.modo = "quieto"
 		await get_tree().create_timer(0.6).timeout
 		var por_sala := {}
+		# (22 dic, el dueño) solo durmientes científicos: los que hay y, en 20 hordas de cada planta, los que saldrían
+		for num in [1, 2, 3, 4]:
+			var n := 0
+			for i in 20:
+				for z in Planta.horda(sitio, 3, num):
+					n += 1
+					if z.tipo != "durmiente_cientifico":
+						Captura.fallar("invernadero: sale un «%s» (solo científicos)" % z.tipo)
+						return
+			print("Invernadero: planta %d, %.1f durmientes de media, todos científicos" % [15 - num, n / 20.0])
+		var fotografiado := false
 		for z in get_tree().get_nodes_in_group("zombis"):
+			if z.get_meta("tipo", "") == "durmiente_cientifico" and not fotografiado:
+				fotografiado = true
+				johnny.position = z.position + Vector2(0, 60)
+				johnny.get_node("Camara").reset_smoothing()
+				await get_tree().create_timer(0.3).timeout
+				Captura.foto("captura-invernadero-cientificos.png")
+		for z in get_tree().get_nodes_in_group("zombis"):
+			if not Bestiario.de(z) in ["durmiente_cientifico", "planta_madre", ""]:
+				Captura.fallar("invernadero: hay un «%s» (solo científicos)" % Bestiario.de(z))
+				return
 			var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
 			por_sala[uso] = por_sala.get(uso, 0) + 1
 			z.queue_free()
