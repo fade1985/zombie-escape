@@ -4129,11 +4129,11 @@ func probar_morgue() -> void:
 
 
 # El suelo del incinerador de la morgue (peligros/fogones_suelo.gd): Johnny quieto dentro y tres sujetos, uno en un cuadro de cada tanda y
-# otro en la sala de al lado: a los dos de dentro y a Johnny les quema, y al de fuera no; y sin Johnny dentro no se enciende
+# otro en la sala de al lado y otro en la franja de los muebles: a los dos primeros y a Johnny les quema, y a los otros no; y sin Johnny dentro no se enciende
 func probar_fogones_suelo(sitio: Dictionary, camara: Camera2D, lado: String) -> void:
 	var s: Dictionary = sitio.apt.salas.filter(func(x): return x.uso == "incinerador")[0]
 	var o := Vector2(s.c0, s.f0) * 32.0
-	johnny.position = o + Vector2(32 * 8, 32 * 7.5)
+	johnny.position = o + Vector2(32 * 7.5, 32 * 5.7)
 	johnny.invencible = false
 	johnny.invulnerable = 0.0
 	camara.reset_smoothing()
@@ -4143,7 +4143,7 @@ func probar_fogones_suelo(sitio: Dictionary, camara: Camera2D, lado: String) -> 
 	fogones.espera = 0.3
 	var vida: float = johnny.vida
 	var zs := []
-	for p in [Vector2(3.5, 8.5), Vector2(8.0, 8.5), Vector2(-5.0, 8.5)]:
+	for p in [Vector2(4.5, 6.5), Vector2(7.5, 6.5), Vector2(-5.0, 6.5), Vector2(5.0, 1.2)]:
 		var z: Node = meter_zombi("durmiente_sujeto", o + p * 32.0)
 		z.set_physics_process(false)   # (quietos)
 		zs.append(z)
@@ -4156,10 +4156,10 @@ func probar_fogones_suelo(sitio: Dictionary, camara: Camera2D, lado: String) -> 
 		Captura.foto("captura-morgue-%s-fogones-%s.png" % [lado, i + 1])
 	await get_tree().create_timer(0.7).timeout
 	var quita := []
-	for i in 3:
+	for i in 4:
 		quita.append(antes[i] - zs[i].vida if is_instance_valid(zs[i]) else antes[i])
-	print("Morgue (puerta %s): el suelo del incinerador quita %s a Johnny y %s a los sujetos (los dos de dentro y el de fuera)" % [lado, vida - johnny.vida, quita])
-	if vida <= johnny.vida or quita[0] < 12 or quita[1] < 12 or quita[2] != 0:
+	print("Morgue (puerta %s): el suelo del incinerador quita %s a Johnny y %s a los sujetos (los dos de dentro, el de la sala de al lado y el de la franja de los muebles)" % [lado, vida - johnny.vida, quita])
+	if vida <= johnny.vida or quita[0] < 12 or quita[1] < 12 or quita[2] != 0 or quita[3] != 0:
 		Captura.fallar("morgue: el suelo del incinerador no quema como debe")
 	for z in zs:
 		if is_instance_valid(z):

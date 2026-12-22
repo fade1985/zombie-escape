@@ -152,9 +152,7 @@ const ESTILO_TIENDA := {
 	"germinacion-invernadero": [["especimenes"], "especimenes"], "secadero-invernadero": [["especimenes"], "especimenes"],
 	# (22 dic, el dueño) y la morgue
 	"tienda-morgue": [["especimenes"], "especimenes"], "recepcion-morgue": [["especimenes"], "especimenes"],
-	"autopsias-morgue": [["especimenes"], "especimenes"], 
-	# (22 dic, el dueño: el suelo del incinerador, el de la cocina del cocinero, que quema igual: peligros/fogones_suelo.gd)
-	"incinerador-morgue": [["rejilla"], "especimenes"]}
+	"autopsias-morgue": [["especimenes"], "especimenes"], "incinerador-morgue": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -244,6 +242,7 @@ const FELPUDO_PORTAL := preload("res://assets/sprites/felpudo-portal.png")   # e
 const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # la capa de suciedad de las salas destrozadas de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
+const REJILLA_CHICA := preload("res://assets/sprites/suelo-rejilla-chica.png")   # la del incinerador de la morgue (dibujar_fondo; tools/suelo_rejilla.py)
 const FELPUDO_CENTRO := preload("res://assets/sprites/felpudo-centro.png")   # el de la entrada del centro comercial (galería)
 const LABORATORIO := preload("res://scripts/peligros/laboratorio.gd")   # la planta 10 de la torre (el Sujeto 1)
 # Los peligros de las tiendas del centro comercial, y la porquería del Glotón (peligros.gd): cada uno con su nodo
@@ -863,6 +862,12 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 			var y_alfombra: float = s.f0 + (7.5 if sitio.apt.get("lado", "abajo") == "abajo" else 4.25)
 			lienzo.draw_texture_rect(ALFOMBRA_JOYERIA, Rect2(Vector2(roundf((s.c0 + s.ancho / 2.0) * 16 - tam.x / 2.0),
 				roundf(y_alfombra * 16 - tam.y / 2.0)), tam), false)
+	# las rejillas del suelo del incinerador de la morgue de la torre, que queman (22 dic, el dueño; peligros/fogones_suelo.gd)
+	for d in sitio.get("peligros", []):
+		if d.tipo == "fogones_suelo":
+			lienzo.draw_set_transform(Vector2(d.casillas.position) * 32.0, 0.0, Vector2(2, 2))   # (que el dibujo empiece en su esquina)
+			lienzo.draw_texture_rect(REJILLA_CHICA, Rect2(Vector2.ZERO, Vector2(d.casillas.size) * 16.0), true)
+			lienzo.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
 	# la línea amarilla pintada a lo largo del pasillo de las viviendas (viviendas.gd: "linea"), de punta a punta
 	for s in sitio.get("apt", {}).get("salas", []):
 		if s.has("linea"):

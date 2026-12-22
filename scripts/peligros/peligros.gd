@@ -33,7 +33,7 @@
 #   gas.gd      las rejillas del gas de la sala grande (Recursos Humanos)   {tipo, sala, rejillas ([{x, y, fase}]),
 #               valvula ({x, y, alcance, sala}: valvula.gd, en la pared del archivo o de otra habitación de dentro), abierto, avisado}
 #   personal_laboratorio.gd  los trabajadores del laboratorio de la torre (aún no es un peligro: les falta la fuga)
-#   fogones_suelo.gd  el suelo del incinerador de la morgue, que quema en damero   {tipo, sala}
+#   fogones_suelo.gd  el suelo del incinerador de la morgue, que quema en damero   {tipo, sala, casillas (Rect2i)}
 #   terrario_reina.gd  la reina de las ratas topo del animalario: su terrario se llena de mutágeno y revienta
 #   especimenes.gd  la escena de la Sala de especímenes: el científico de Velaria rompe los tanques de mutágeno
 #               {tipo, sala, tipos (los durmientes de los tanques), hecho}
@@ -174,6 +174,9 @@ const GAS := {
 
 # Los peligros de una tienda (el sitio, ya con sus muebles). Vacío si su tipo no tiene. Con su propio dado (de la
 # semilla del sitio): así no cambia nada de lo demás que sale en la planta
+const FRANJA_FOGONES := 2   # las filas de arriba del incinerador de la morgue, las de los muebles, sin rejillas que quemen
+
+
 static func de_tienda(sitio: Dictionary) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(sitio.surtido) + 4111
@@ -209,7 +212,10 @@ static func de_tienda(sitio: Dictionary) -> Array:
 			# (22 dic, el dueño) el suelo del incinerador, que quema en damero como el de la cocina del cocinero (fogones_suelo.gd)
 			for s in sitio.apt.salas:
 				if s.uso == "incinerador":
-					torre = {"tipo": "fogones_suelo", "sala": s.id}
+					# (con la puerta arriba, el tabique de debajo tapa sus tres últimas filas: ahí, sin rejillas, que no queme sin verse)
+					var tapadas := 3 if sitio.apt.entrada.lado == "arriba" else 0
+					torre = {"tipo": "fogones_suelo", "sala": s.id,
+						"casillas": Rect2i(s.c0, s.f0 + FRANJA_FOGONES, s.ancho, s.fondo - FRANJA_FOGONES - tapadas)}
 		"invernadero":
 			# (20 dic, el dueño) la planta madre, pegada a la pared en el medio de la nave de cultivo (planta_madre.gd), y sus tres
 			# válvulas de riego (21 dic), una en la pared de arriba de cada estancia pequeña (valvula_riego.gd), envueltas en raíces:

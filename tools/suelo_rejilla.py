@@ -3,12 +3,12 @@
 # damero, fogones_damero.gd), con su marco atornillado y, por los huecos, lo oscuro de debajo con un poco de brasa. El
 # dibujo es de 128×128 (2×2 paneles, cada uno un poco distinto) y se repite desde la esquina del mapa, como los cuadros
 # del damero: cada cuadro que quema es justo un panel.
-# Uso: py tools/suelo_rejilla.py  ->  assets/sprites/suelo-rejilla.png
+# Y el del incinerador de la morgue de la torre (22 dic, el dueño: cuadros más pequeños), de paneles de 48×48 (3×3 casillas).
+# Uso: py tools/suelo_rejilla.py  ->  assets/sprites/suelo-rejilla.png y suelo-rejilla-chica.png
 import random
 from PIL import Image
 
 PANEL = 64
-LADO = 128
 MARCO = 4          # el marco liso de cada panel
 PASO = 6           # cada cuánto va una barra
 BARRA = 2          # lo que mide la barra
@@ -76,13 +76,16 @@ def panel(im, x0, y0, rnd):
 
 
 def main():
-    im = Image.new("RGB", (LADO, LADO))
-    rnd = random.Random(24)
-    for j in range(LADO // PANEL):
-        for i in range(LADO // PANEL):
-            panel(im, i * PANEL, j * PANEL, rnd)
-    im.save("assets/sprites/suelo-rejilla.png")
-    print("assets/sprites/suelo-rejilla.png", im.size)
+    global PANEL, MARCO
+    # (en la pequeña, el marco un píxel más ancho: así las barras acaban justas)
+    for nombre, PANEL, MARCO in [("suelo-rejilla", 64, 4), ("suelo-rejilla-chica", 48, 5)]:
+        im = Image.new("RGB", (PANEL * 2, PANEL * 2))
+        rnd = random.Random(24)
+        for j in range(2):
+            for i in range(2):
+                panel(im, i * PANEL, j * PANEL, rnd)
+        im.save(f"assets/sprites/{nombre}.png")
+        print(f"assets/sprites/{nombre}.png", im.size)
 
 
 if __name__ == "__main__":

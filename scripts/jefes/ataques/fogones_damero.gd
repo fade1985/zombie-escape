@@ -7,8 +7,8 @@
 # por debajo de ellos). El aviso se dibuja con código, a cuadraditos de 2, y se borra solo al acabar.
 # Se crea con FogonesDamero.new(); se le pone "dueno" y "aviso" (lo que avisa cada tanda) y se mete en la escena
 # en el sitio del jefe.
-# También son los del suelo del incinerador de la morgue de la torre (22 dic; peligros/fogones_suelo.gd): sin dueño, con la sala puesta a
-# mano ("cuarto": sus puertas pillan justo en medio y los rayos se irían por ellas) y quemando también a los zombis ("quema_zombis").
+# También son los del suelo del incinerador de la morgue de la torre (22 dic; peligros/fogones_suelo.gd): sin dueño, con el trozo de suelo que
+# quema puesto a mano ("cuarto", que mide cuadros justos), cuadros más pequeños ("celda" y "efecto") y quemando también a los zombis ("quema_zombis").
 class_name FogonesDamero
 extends Node2D
 
@@ -19,7 +19,9 @@ const MAX_LADO := 1400.0
 
 var dueno: Node2D = null
 var aviso := 1.1
-var cuarto := Rect2()          # la sala, si se sabe (en coordenadas del suelo); vacío, se busca con rayos hasta las paredes
+var cuarto := Rect2()          # lo que quema, si se sabe (en coordenadas del suelo); vacío, se busca con rayos hasta las paredes
+var celda := CELDA             # lo que mide cada cuadro
+var efecto := "fogon-llamas"   # las llamas de cada cuadro (efecto_suelo.gd)
 var quema_zombis := false
 var quemados := [{}, {}]       # los zombis a los que ya les ha dado cada tanda
 var t := 0.0
@@ -41,10 +43,10 @@ func _ready() -> void:
 	var y0 := floorf((global_position.y - arr) / CELDA) * CELDA
 	var x1 := ceilf((global_position.x + der) / CELDA) * CELDA
 	var y1 := ceilf((global_position.y + aba) / CELDA) * CELDA
-	caja = Rect2(x0, y0, x1 - x0, y1 - y0)
+	caja = cuarto if fijo else Rect2(x0, y0, x1 - x0, y1 - y0)
 	sala = Rect2(global_position.x - izq, global_position.y - arr, izq + der, arr + aba)
 	Sonido.tocar("chisporroteo")
-	EfectoSuelo.precalentar(get_parent(), "fogon-llamas")
+	EfectoSuelo.precalentar(get_parent(), efecto)
 
 
 # Lo que hay desde aquí hasta la pared (los muros del mapa; los muebles no lo paran)
@@ -83,7 +85,7 @@ func _physics_process(delta: float) -> void:
 		var q := t - empieza(tanda) - aviso
 		if q < 0.0 or q > QUEMA or dio[tanda] or johnny == null or not johnny.vivo:
 			continue
-		if de_tanda(johnny.global_position) == tanda and (sala if cuarto.has_area() else caja).has_point(johnny.global_position):
+		if de_tanda(johnny.global_position) == tanda and caja.has_point(johnny.global_position):
 			dio[tanda] = true
 			if johnny.esquiva_t > 0.0:
 				johnny.invulnerable = 0.0   # (esquivando dentro del cuadro también quema: hay que salir)
@@ -117,32 +119,20 @@ func quemar_zombis() -> void:
 
 # Salen las llamas en todos los cuadros de una tanda (el efecto de pixelfx, uno en el centro de cada cuadro)
 func prender(tanda: int) -> void:
-	# (con la sala puesta a mano, sus cuadros no encajan justos: las llamas, dentro de un recorte, que no salgan al otro lado de la pared)
-	var donde: Node = get_parent()
-	var esquina := Vector2.ZERO
-	if cuarto.has_area():
-		var recorte := Control.new()
-		recorte.clip_contents = true
-		recorte.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		recorte.position = sala.position
-		recorte.size = sala.size
-		donde.add_child(recorte)
-		get_tree().create_timer(3.0, false).timeout.connect(recorte.queue_free)   # (las llamas duran menos)
-		donde = recorte
-		esquina = sala.position
 	var y := caja.position.y
 	while y < caja.end.y:
 		var x := caja.position.x
 		while x < caja.end.x:
 			if de_tanda(Vector2(x + 1, y + 1)) == tanda:
-				EfectoSuelo.soltar(donde, "fogon-llamas", Vector2(x, y) + Vector2(CELDA, CELDA) / 2.0 - esquina)
-			x += CELDA
-		y += CELDA
+				EfectoSuelo.soltar(get_parent(), efecto, Vector2(x, y) + Vector2(celda, celda) / 2.0)
+			x += celda
+		y += celda
 
 
 # De qué tanda es el cuadro donde cae "p" (0, los "blancos"; 1, los "negros")
 func de_tanda(p: Vector2) -> int:
-	return (floori(p.x / CELDA) + floori(p.y / CELDA)) % 2
+	var q := (p - cuarto.position) / celda   # (sin "cuarto", desde el origen del mapa)
+	return posmod(floori(q.x) + floori(q.y), 2)
 
 
 func _draw() -> void:
@@ -159,10 +149,10 @@ func _draw() -> void:
 			var x := caja.position.x
 			while x < caja.end.x:
 				if de_tanda(Vector2(x + 1, y + 1)) == tanda:
-					var r := Rect2(x, y, CELDA, CELDA).intersection(sala)
+					var r := Rect2(x, y, celda, celda).intersection(sala)
 					pintar_aviso(r, k)
-				x += CELDA
-			y += CELDA
+				x += celda
+			y += celda
 
 
 # Avisando: el borde naranja (palpita cada vez más deprisa) y el cuadro que se va poniendo rojo por dentro, del borde

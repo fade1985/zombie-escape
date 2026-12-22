@@ -1390,7 +1390,7 @@ const SALAS := {
 			["morcamilla", 10.5, "libre", 6.5], ["morcamilla", 10.5, "libre", 10.0], ["morcamilla", 17.5, "libre", 8.25], ["morcamilla", 24.5, "libre", 6.5], ["morcamilla", 24.5, "libre", 10.0]],
 		"arriba": [["morcajones", 10.3], ["morcajones_abierto", 15.74], ["morcajones", 25.0],
 			["morcamilla", 10.5, "libre", 7.5], ["morcamilla", 10.5, "libre", 11.0], ["morcamilla", 17.5, "libre", 9.25], ["morcamilla", 24.5, "libre", 7.5], ["morcamilla", 24.5, "libre", 11.0]]}},
-	# la recepción de cuerpos (27 × 10; se entra por ella): el mostrador entre las dos puertas de arriba, y a la izquierda, dos armarios de batas
+	# la recepción de cuerpos (27 × 11; se entra por ella): el mostrador entre las dos puertas de arriba, y a la izquierda, dos armarios de batas
 	"recepcion-morgue": {"colocados": {
 		"abajo": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4]],
 		"arriba": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4]]}},
@@ -1403,7 +1403,7 @@ const SALAS := {
 		"arriba": [["animfregadero", 3.0], ["labfcongelador", 11.0], ["labrmesa", 13.0], ["labrcubo", 15.2],
 			["mormesa", 5.6, "libre", 7.0], ["morlampara", 1.75, "libre", 7.5, "espejo"],
 			["mormesa", 11.4, "libre", 11.6], ["morlampara", 7.55, "libre", 12.1, "espejo"]]}},
-	# la sala del incinerador (18 × 10): el incinerador en la pared de arriba, las bolsas a su lado, esperando, y dos cubos rojos
+	# la sala del incinerador (18 × 11): el incinerador en la pared de arriba, las bolsas a su lado, esperando, y dos cubos rojos
 	"incinerador-morgue": {"colocados": {
 		"abajo": [["morincinerador", 13.2], ["morbolsas", 16.8], ["morbolsas", 4.0], ["labrcubo", 1.0]],
 		"arriba": [["morincinerador", 9.0], ["morbolsas", 12.8], ["morbolsas", 15.2], ["labrcubo", 1.0]]}},

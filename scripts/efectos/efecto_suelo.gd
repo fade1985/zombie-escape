@@ -122,6 +122,9 @@ const TIPOS := {
 	"fogon-llamas": {"hojas": [preload("res://assets/sprites/fogon-llamas-detras.png"),
 		preload("res://assets/sprites/fogon-llamas-delante.png"), preload("res://assets/sprites/fogon-llamas-brillo.png")],
 		"origen": Vector2(48, 80), "fotogramas": 19},
+	"fogon-llamas-chico": {"hojas": [preload("res://assets/sprites/fogon-llamas-chico-detras.png"),   # (el suelo del incinerador de la morgue)
+		preload("res://assets/sprites/fogon-llamas-chico-delante.png"), preload("res://assets/sprites/fogon-llamas-chico-brillo.png")],
+		"origen": Vector2(40, 72), "fotogramas": 19},
 	"llamada": {"hojas": [preload("res://assets/sprites/llamada-detras.png"),
 		preload("res://assets/sprites/llamada-delante.png"), preload("res://assets/sprites/llamada-brillo.png")],
 		"origen": Vector2(84, 60), "fotogramas": 12},

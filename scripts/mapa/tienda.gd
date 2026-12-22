@@ -341,9 +341,9 @@ const PLANOS := {
 		"########################EE########################",
 		"########################EE########################",
 	],
-	# (22 dic, el dueño) la morgue de la torre, 50 × 30, en cuatro estancias. Arriba, la sala de autopsias (a, 16 × 15) y el depósito de
-	# cadáveres (V, 29 × 15: la grande); abajo, la recepción de cuerpos (r, 27 × 10: se entra por ella, en línea con la puerta del
-	# depósito) y la sala del incinerador (i, 18 × 10). El camino de un cuerpo: recepción, depósito, autopsias e incinerador; se da la
+	# (22 dic, el dueño) la morgue de la torre, 50 × 31, en cuatro estancias. Arriba, la sala de autopsias (a, 16 × 15) y el depósito de
+	# cadáveres (V, 29 × 15: la grande); abajo, la recepción de cuerpos (r, 27 × 11: se entra por ella, en línea con la puerta del
+	# depósito) y la sala del incinerador (i, 18 × 11). El camino de un cuerpo: recepción, depósito, autopsias e incinerador; se da la
 	# vuelta por los dos lados, sin callejones
 	"morgue": [
 		"##################################################",
@@ -371,6 +371,7 @@ const PLANOS := {
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr iiiiiiiiiiiiiiiiii##",   # no-tr
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr iiiiiiiiiiiiiiiiii##",   # no-tr
+		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",

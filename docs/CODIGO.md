@@ -476,7 +476,8 @@ en una línea.
   `assets/sources/morgue-gpt/`): los cajones (`morcajones`, `morcajones_abierto`), que llenan la pared de arriba del depósito; la camilla
   (`morcamilla`); la mesa de autopsias y su lámpara (`mormesa`, `morlampara`); el mostrador (`mormostrador`); el incinerador, con el fuego
   temblando (`morincinerador`, `FUEGO` de `tools/luces_laboratorio.py`), y las bolsas (`morbolsas`).
-  El suelo del incinerador (`peligros/fogones_suelo.gd`) es el de la cocina del cocinero y quema igual, en damero (`FogonesDamero`), cada
+  El suelo del incinerador (`peligros/fogones_suelo.gd`) es de rejillas como la cocina del cocinero, de 3×3 casillas (`suelo-rejilla-chica`,
+  `fogon-llamas-chico`), menos la franja de los muebles, y quema igual, en damero (`FogonesDamero`), cada
   9 s mientras Johnny está dentro y hasta limpiar la sala; quema a Johnny (12) y también a los durmientes (12 y siguen ardiendo).
   Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Prueba: `--captura --edificio torre --morgue`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
