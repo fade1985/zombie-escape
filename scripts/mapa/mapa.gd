@@ -152,7 +152,9 @@ const ESTILO_TIENDA := {
 	"germinacion-invernadero": [["especimenes"], "especimenes"], "secadero-invernadero": [["especimenes"], "especimenes"],
 	# (22 dic, el dueño) y la morgue
 	"tienda-morgue": [["especimenes"], "especimenes"], "recepcion-morgue": [["especimenes"], "especimenes"],
-	"autopsias-morgue": [["especimenes"], "especimenes"], "incinerador-morgue": [["especimenes"], "especimenes"]}
+	"autopsias-morgue": [["especimenes"], "especimenes"], 
+	# (22 dic, el dueño: el suelo del incinerador, el de la cocina del cocinero, que quema igual: peligros/fogones_suelo.gd)
+	"incinerador-morgue": [["rejilla"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).
@@ -259,7 +261,8 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"especimenes": preload("res://scripts/peligros/especimenes.gd"),   # (la escena del científico y los tanques de mutágeno)
 	"terrario": preload("res://scripts/peligros/terrario_reina.gd"),   # (la reina de las ratas topo del animalario)
 	"personal": preload("res://scripts/peligros/personal_laboratorio.gd"),   # (los trabajadores del laboratorio de la torre)
-	"planta_madre": preload("res://scripts/peligros/planta_madre.gd")}   # (la planta madre del invernadero de la torre)
+	"planta_madre": preload("res://scripts/peligros/planta_madre.gd"),
+	"fogones_suelo": preload("res://scripts/peligros/fogones_suelo.gd")}   # (la planta madre del invernadero de la torre)
 # Lo que cuelga de la pared de arriba del cuarto de la limpieza de la portera (tools/guias_limpieza.py): fregonas
 # (las que más) y cubos, uno detrás de otro con este hueco entre ellos (en píxeles del dibujo, [mínimo, máximo])
 const COLGADOS := [preload("res://assets/sprites/colgado-fregona.png"), preload("res://assets/sprites/colgado-fregona.png"),

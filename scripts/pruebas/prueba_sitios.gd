@@ -4113,6 +4113,7 @@ func probar_morgue() -> void:
 			camara.reset_smoothing()
 			await get_tree().create_timer(0.5).timeout
 			Captura.foto("captura-morgue-%s-%s.png" % [lado, s.uso])
+		await probar_fogones_suelo(sitio, camara, lado)
 		# todo de una vez: sin límites y alejada (dentro solo se ven las estancias por las que ya ha pasado)
 		camara.limit_left = -10000
 		camara.limit_right = 10000
@@ -4125,6 +4126,50 @@ func probar_morgue() -> void:
 		Captura.foto("captura-morgue-%s-entera.png" % lado)
 		camara.zoom = Vector2.ONE
 	get_tree().quit()
+
+
+# El suelo del incinerador de la morgue (peligros/fogones_suelo.gd): Johnny quieto dentro y tres sujetos, uno en un cuadro de cada tanda y
+# otro en la sala de al lado: a los dos de dentro y a Johnny les quema, y al de fuera no; y sin Johnny dentro no se enciende
+func probar_fogones_suelo(sitio: Dictionary, camara: Camera2D, lado: String) -> void:
+	var s: Dictionary = sitio.apt.salas.filter(func(x): return x.uso == "incinerador")[0]
+	var o := Vector2(s.c0, s.f0) * 32.0
+	johnny.position = o + Vector2(32 * 8, 32 * 7.5)
+	johnny.invencible = false
+	johnny.invulnerable = 0.0
+	camara.reset_smoothing()
+	var fogones: Node = peligro_de("fogones_suelo")
+	print("Morgue: limpia al vaciarla %s (y el suelo, apagado)" % sitio.get("limpio", false))
+	sitio.limpio = false   # (la prueba la ha vaciado antes: con la sala limpia, el suelo no quema)
+	fogones.espera = 0.3
+	var vida: float = johnny.vida
+	var zs := []
+	for p in [Vector2(3.5, 8.5), Vector2(8.0, 8.5), Vector2(-5.0, 8.5)]:
+		var z: Node = meter_zombi("durmiente_sujeto", o + p * 32.0)
+		z.set_physics_process(false)   # (quietos)
+		zs.append(z)
+	await get_tree().physics_frame
+	var antes := zs.map(func(z): return z.vida)
+	await get_tree().create_timer(1.2).timeout
+	Captura.foto("captura-morgue-%s-fogones-aviso.png" % lado)
+	for i in 2:
+		await get_tree().create_timer(0.45 if i == 0 else 1.75).timeout
+		Captura.foto("captura-morgue-%s-fogones-%s.png" % [lado, i + 1])
+	await get_tree().create_timer(0.7).timeout
+	var quita := []
+	for i in 3:
+		quita.append(antes[i] - zs[i].vida if is_instance_valid(zs[i]) else antes[i])
+	print("Morgue (puerta %s): el suelo del incinerador quita %s a Johnny y %s a los sujetos (los dos de dentro y el de fuera)" % [lado, vida - johnny.vida, quita])
+	if vida <= johnny.vida or quita[0] < 12 or quita[1] < 12 or quita[2] != 0:
+		Captura.fallar("morgue: el suelo del incinerador no quema como debe")
+	for z in zs:
+		if is_instance_valid(z):
+			z.queue_free()
+	johnny.invencible = true
+	johnny.position = o + Vector2(-32 * 6, 32 * 7.5)
+	fogones.espera = 0.3
+	await get_tree().create_timer(0.8).timeout
+	if fogones.espera < 0.3 or fogones.espera > 0.3:
+		Captura.fallar("morgue: el suelo del incinerador se enciende sin Johnny dentro")
 
 
 # Con "-- --captura --edificio torre --planta-madre" (21 dic): la planta madre del invernadero (peligros/planta_madre.gd), en la pared de
