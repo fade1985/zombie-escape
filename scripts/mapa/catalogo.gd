@@ -1384,16 +1384,16 @@ const SALAS := {
 		"arriba": [["animjaulas", 2.9, "libre", 0.8125], ["animjaulas_rota", 12.2, "libre", 0.8125], ["animoperaciones", 11.5, "libre", 6.4],
 			["animbascula", 1.77, "libre", 12.8], ["labmicroscopio", 12.7, "libre", 12.4]]}},
 	# (22 dic, el dueño) la morgue, en cuatro estancias (Tienda.PLANOS "morgue"). El depósito de cadáveres (29 × 15): la pared de arriba,
-	# llena de cajones (con la puerta arriba, esa pared tiene dos puertas: solo los que caben entre ellas y a su derecha), y tres camillas
+	# llena de cajones (con la puerta arriba, esa pared tiene dos puertas: solo los que caben entre ellas y a su derecha), y las cinco camillas (el dueño: todas aquí)
 	"tienda-morgue": {"colocados": {
 		"abajo": [["morcajones", 3.62], ["morcajones_abierto", 9.06], ["morcajones", 14.5], ["morcajones", 19.94], ["morcajones_abierto", 25.38],
-			["morcamilla", 10.5, "libre", 8.0], ["morcamilla", 24.5, "libre", 6.5], ["morcamilla", 24.5, "libre", 10.0]],
+			["morcamilla", 10.5, "libre", 6.5], ["morcamilla", 10.5, "libre", 10.0], ["morcamilla", 17.5, "libre", 8.25], ["morcamilla", 24.5, "libre", 6.5], ["morcamilla", 24.5, "libre", 10.0]],
 		"arriba": [["morcajones", 10.3], ["morcajones_abierto", 15.74], ["morcajones", 25.0],
-			["morcamilla", 10.5, "libre", 8.0], ["morcamilla", 24.5, "libre", 7.5], ["morcamilla", 24.5, "libre", 11.0]]}},
-	# la recepción de cuerpos (27 × 10; se entra por ella): el mostrador entre las dos puertas de arriba, y a la izquierda, dos armarios de batas y una camilla
+			["morcamilla", 10.5, "libre", 7.5], ["morcamilla", 10.5, "libre", 11.0], ["morcamilla", 17.5, "libre", 9.25], ["morcamilla", 24.5, "libre", 7.5], ["morcamilla", 24.5, "libre", 11.0]]}},
+	# la recepción de cuerpos (27 × 10; se entra por ella): el mostrador entre las dos puertas de arriba, y a la izquierda, dos armarios de batas
 	"recepcion-morgue": {"colocados": {
-		"abajo": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4], ["morcamilla", 4.5, "libre", 7.5]],
-		"arriba": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4], ["morcamilla", 4.5, "libre", 5.0]]}},
+		"abajo": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4]],
+		"arriba": [["mormostrador", 15.0, "libre", 4.0], ["labvarmario", 1.8], ["labvarmario", 4.4]]}},
 	# la sala de autopsias (16 × 15): dos mesas, cada una con su lámpara de pie al lado, y en la pared de arriba el fregadero, la mesa de los
 	# cortantes, el congelador de muestras y el cubo rojo
 	"autopsias-morgue": {"colocados": {
@@ -1405,7 +1405,7 @@ const SALAS := {
 			["mormesa", 11.4, "libre", 11.6], ["morlampara", 7.55, "libre", 12.1, "espejo"]]}},
 	# la sala del incinerador (18 × 10): el incinerador en la pared de arriba, las bolsas a su lado, esperando, y dos cubos rojos
 	"incinerador-morgue": {"colocados": {
-		"abajo": [["morincinerador", 13.2], ["morbolsas", 16.8], ["morbolsas", 4.0], ["labrcubo", 1.0], ["morcamilla", 12.5, "libre", 7.5]],
+		"abajo": [["morincinerador", 13.2], ["morbolsas", 16.8], ["morbolsas", 4.0], ["labrcubo", 1.0]],
 		"arriba": [["morincinerador", 9.0], ["morbolsas", 12.8], ["morbolsas", 15.2], ["labrcubo", 1.0]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
