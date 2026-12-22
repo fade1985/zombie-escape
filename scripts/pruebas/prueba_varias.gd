@@ -3904,7 +3904,7 @@ func probar_morir() -> void:
 # un crío, con un logro, una skin, una página, un enemigo y un objeto nuevos y su mejor marca (captura-derrota.png);
 # sus dos botones, «Jugar otra vez» (marcado) y «Menú principal», no hacen caso el primer medio segundo y luego sí (la R,
 # nada). Y el cartel otra vez: por el fuego y sin nada
-# nuevo (captura-derrota-fuego.png), por un jefe grande (captura-derrota-jefe.png) y ganando (captura-derrota-gana.png,
+# nuevo (captura-derrota-fuego.png), por un científico (captura-derrota-durmiente_cientifico.png), por un jefe grande (captura-derrota-jefe.png) y ganando (captura-derrota-gana.png,
 # solo con «Menú principal»: L43)
 func probar_derrota() -> void:
 	await get_tree().create_timer(0.5).timeout
@@ -3982,7 +3982,7 @@ func probar_derrota() -> void:
 	await get_tree().create_timer(0.1).timeout
 	print("Pasado medio segundo, «Jugar otra vez»: %d veces y «Menú principal»: %d (esperado: 1 y 1)" % [otra_vez[0], al_menu[0]])
 	# 4) por el fuego y sin nada nuevo; por un jefe grande (con todo lo nuevo); y ganando (con todo lo nuevo)
-	for caso in [["fuego", false, false], ["gloton", true, false], ["", true, true]]:
+	for caso in [["fuego", false, false], ["durmiente_cientifico", false, false], ["gloton", true, false], ["", true, true]]:
 		terminada = false
 		al_empezar = empezo.duplicate(true) if caso[1] else {}
 		johnny.golpe_de = caso[0]

@@ -45,6 +45,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | los Apartamentos · el Centro comercial | Жилой дом · Торговый центр (жилой дом, торговый центр en frase) | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
 | Durmientes de la torre: oficinista · escolta de Velaria · ¡TOC! | Офисный работник · Телохранитель Velaria · ТУК! | |
+| Durmiente de la torre: el científico | Учёный | |
 | La rata topo · la reina de las ratas topo | Землекоп · Королева землекопов | |
 | La planta madre | Материнское растение | |
 | VD-7 · Marta Ruiz · Elena · Canal 8 | VD-7 · Марта Руис · Елена · Канал 8 | |

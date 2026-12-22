@@ -434,6 +434,14 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "Il arrive quand une caméra te repère. Son gilet arrête la moitié d'une balle de face et son taser te paralyse : contourne-le."
 
 #: scripts/datos/bestiario.gd
+msgid "El científico"
+msgstr "Le scientifique"
+
+#: scripts/datos/bestiario.gd
+msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen."
+msgstr "Il travaillait sur le somnifère de Velaria et a fini par goûter à son propre remède. Il ne fait que griffer, mais il ne vient jamais seul : ne te laisse pas encercler."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Le rat-taupe"
 

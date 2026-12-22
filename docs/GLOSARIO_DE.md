@@ -39,6 +39,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Polizist · Soldat · Ärztin · Handwerker · Apothekerin · Techniker | |
 | Velaria Corp. · Torre Velaria · Velaria Noche · Turno infinito | Velaria Corp. · Velaria-Turm · Velaria Nacht · Endlosschicht | |
 | Durmientes de la torre: oficinista · escolta de Velaria · ¡TOC! | Büroangestellter · Velaria-Leibwächter · TOCK! | |
+| Durmiente de la torre: el científico | Wissenschaftler | |
 | La rata topo · la reina de las ratas topo | Der Nacktmull · Die Nacktmull-Königin | |
 | La planta madre | Die Mutterpflanze | |
 | Canal 8 · CANAL8.TV | Kanal 8 · KANAL8.TV | |

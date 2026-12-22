@@ -434,6 +434,14 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "He shows up when a camera spots you. His vest stops half a bullet from the front and his taser freezes you stiff: get around him."
 
 #: scripts/datos/bestiario.gd
+msgid "El científico"
+msgstr "The Scientist"
+
+#: scripts/datos/bestiario.gd
+msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen."
+msgstr "He worked on Velaria's sleeping pill and ended up with a taste of his own medicine. All he does is claw, but he never comes alone: don't let them surround you."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "The Mole-Rat"
 

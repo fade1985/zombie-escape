@@ -44,6 +44,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Canal 8 | Canal 8 | |
 | Torre Velaria · Turno infinito · Dirección · Velaria Noche | Torre Velaria · Turno Infinito · Diretoria · Velaria Noite | |
 | Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | o funcionário · o guarda-costas da Velaria · TOC! | |
+| Durmiente de la torre: el científico | o cientista | |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
 | La planta madre | A planta-mãe | |
 | durmiente · noctámbulo | adormecido · noctâmbulo | |

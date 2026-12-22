@@ -40,6 +40,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | los Apartamentos · el Centro comercial | les Appartements · le Centre commercial | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
 | Durmientes de la torre: el oficinista · el escolta de Velaria · ¡TOC! | l'employé de bureau · le garde du corps de Velaria · TOC ! | |
+| Durmiente de la torre: el científico | le scientifique | |
 | La rata topo · la reina de las ratas topo | Le rat-taupe · La reine des rats-taupes | |
 | La planta madre | La plante mère | |
 | Canal 8 · CANAL8.TV | Canal 8 · CANAL8.TV | |

@@ -435,6 +435,14 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "Приходит, когда тебя замечает камера. Бронежилет спереди держит полпули, а электрошокер парализует: обходи его."
 
 #: scripts/datos/bestiario.gd
+msgid "El científico"
+msgstr "Учёный"
+
+#: scripts/datos/bestiario.gd
+msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen."
+msgstr "Он работал над снотворным Velaria и в итоге сам отведал своего лекарства. Он только царапается, но никогда не приходит один: не дай себя окружить."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Землекоп"
 

@@ -85,6 +85,11 @@ const LISTA := {
 		"frase": "Llega cuando una cámara te ve. El chaleco le para media bala de frente y su táser te deja tieso: rodéalo.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-escolta.tres",
 		"recorte": Rect2i(36, 33, 23, 46), "retrato": "quieto_s", "escala": 2, "jefe": false},
+	# el científico (22 dic): en la horda de la llegada a la torre y, él solo, en el invernadero
+	"durmiente_cientifico": {"nombre": "El científico",
+		"frase": "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-cientifico.tres",
+		"recorte": Rect2i(36, 29, 24, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# las ratas topo del animalario (20 dic): la obrera y la reina, ya mutada
 	"rata": {"nombre": "La rata topo",
 		"frase": "Una obrera de la colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea.",

@@ -433,6 +433,14 @@ msgid "Llega cuando una cámara te ve. El chaleco le para media bala de frente y
 msgstr "被摄像头发现时他就会赶来。防弹背心能从正面挡掉一半子弹，电击枪会让你动弹不得：绕到他身后。"
 
 #: scripts/datos/bestiario.gd
+msgid "El científico"
+msgstr "科学家"
+
+#: scripts/datos/bestiario.gd
+msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen."
+msgstr "他曾参与研发Velaria安眠药，最后自食其果。他只会用爪子抓，但从不单独行动：别被他们包围。"
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "裸鼹鼠"
 
