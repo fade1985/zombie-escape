@@ -4512,6 +4512,17 @@ func probar_volver_torre() -> void:
 		var idx := aqui
 		await get_tree().create_timer(1.0).timeout
 		var habia := get_tree().get_nodes_in_group("zombis").size()
+		if tipo == "morgue":   # (su evento: caen los primeros, Johnny entra en el depósito y los nomuertos se queman)
+			for z in get_tree().get_nodes_in_group("zombis"):
+				z.morir()
+			await get_tree().create_timer(0.4).timeout
+			var dep: Dictionary = planta.sitios[idx].apt.salas.filter(func(x): return x.uso == "tienda")[0]
+			johnny.position = mapa.suelo_cerca(dep.centro)
+			await get_tree().create_timer(4.0).timeout
+			for z in get_tree().get_nodes_in_group("nomuertos"):
+				z.quemar_del_todo()
+			var vistos: Array = Guardado.cargar().bestiario
+			print("Morgue en la partida: forense y nomuerto en el bestiario %s (esperado: true)" % ("durmiente_forense" in vistos and "nomuerto" in vistos))
 		for intento in 40:   # (hasta que no quede nadie: la reina, sin sus placas, y el científico, sin su inmunidad)
 			for z in get_tree().get_nodes_in_group("zombis"):
 				if z.get("placas"):

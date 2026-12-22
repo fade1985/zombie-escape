@@ -7039,7 +7039,7 @@ func probar_salas_torre() -> void:
 				for sala in s.apt.salas:
 					if Rect2(sala.c0 * 32, sala.f0 * 32, sala.ancho * 32, sala.fondo * 32).has_point(p.cientifico.pos):
 						paginas[s.tienda + "/" + sala.uso] = paginas.get(s.tienda + "/" + sala.uso, 0) + 1
-		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda ni invernadero/tienda); el animalario, en una puerta de arriba, %d" % [
+		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda, invernadero/tienda ni morgue/tienda); el animalario, en una puerta de arriba, %d" % [
 			num, Time.get_ticks_msec() - t0, veces, puertas, paginas, arriba])
 	# la puerta del animalario en la pared de arriba, con su cartel, y entrar por ella
 	for i in 60:

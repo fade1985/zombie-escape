@@ -108,7 +108,7 @@ const LISTA := {
 		"frase": "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-gigante.tres",
 		"recorte": Rect2i(14, 18, 72, 68), "retrato": "reposo_s", "escala": 2, "jefe": false},
-	# los dos de la morgue (23 dic; AUN_NO, abajo)
+	# los dos de la morgue (23 dic)
 	"durmiente_forense": {"nombre": "El forense",
 		"frase": "Abría a los muertos para saber qué les había pasado. Ahora se lo podrías preguntar a él, pero solo contesta con zarpazos.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-forense.tres",
@@ -231,16 +231,6 @@ static func de(nodo) -> String:
 const SOLO_LLEGADA := ["durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 
 
-# Los que ya tienen ficha pero aún no salen en ninguna partida: los de la morgue de la torre, que de momento solo se juega en F9. Ni se
-# apuntan, ni se ven en Colecciones, ni cuentan para su logro. Al meter la morgue en Planta.SALAS_TORRE, vaciar esta lista
-const AUN_NO := ["durmiente_forense", "nomuerto"]
-
-
-# Los que se pueden llegar a ver
-static func salen() -> Array:
-	return LISTA.keys().filter(func(id): return not id in AUN_NO)
-
-
 # Las familias de Colecciones (una pestaña cada una): los "durmientes" (los zombis de siempre) y los "sonambulos"
 # (los jefes: los de planta y los finales)
 static func familias() -> Array:
@@ -254,7 +244,7 @@ static func familia(id: String) -> String:
 # Los de una familia, ordenados por dónde salen: primero los de todos los edificios y luego los de cada edificio, en
 # el orden de Edificios.LISTA (y entre ellos, en el de LISTA)
 static func de_familia(fam: String) -> Array:
-	var suyos := salen().filter(func(id): return familia(id) == fam)
+	var suyos := LISTA.keys().filter(func(id): return familia(id) == fam)
 	var lista := suyos.filter(func(id): return LISTA[id].edificios.size() >= Edificios.LISTA.size())
 	for ed in Edificios.LISTA:
 		lista += suyos.filter(func(id): return not id in lista and LISTA[id].edificios[0] == ed)
@@ -297,7 +287,7 @@ static var apuntados_en := -1     # con cuántas escrituras llevaba el guardado 
 
 
 static func apuntar(id: String) -> void:
-	if not id in LISTA or id in AUN_NO:
+	if not id in LISTA:
 		return
 	if apuntados_de != Guardado.archivo or apuntados_en != Guardado.escrituras:
 		apuntados = {}

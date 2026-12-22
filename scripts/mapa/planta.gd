@@ -83,8 +83,8 @@ static var rescate_planta := 0
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
 # Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar; el animalario, desde el 20 dic, y el invernadero,
-# desde el 22, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
-const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero"]
+# desde el 22, y la morgue, desde el 23, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
+const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero", "morgue"]
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
 const SOLO_PUERTA_ARRIBA := ["invernadero"]
@@ -239,7 +239,7 @@ static func aviso_de(salida: Dictionary) -> String:
 
 
 # Las salas de la torre de una planta con "caben" puertas normales: todas o, si no caben, las que digan los dados de esta planta (de las
-# cuatro, dos en la 14 y tres en las demás: 22 dic). Con su propia tirada, para no mover las demás
+# cinco, dos en la 14 y tres en las demás). Con su propia tirada, para no mover las demás
 static func salas_de_torre(caben: int) -> Array:
 	var salas: Array = SALAS_TORRE.duplicate()
 	var tirada := absi(hash([rng.seed, "salas"]))   # no-tr
@@ -691,7 +691,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if otros.is_empty():
 		otros = sin_evento
 	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd; ni en el
-	# laboratorio, con su personal: 19 dic, el dueño. En la torre, solo en el animalario y el invernadero, y fuera de su sala grande: ahí están la reina, terrario_reina.gd, y la planta madre)
+	# laboratorio, con su personal: 19 dic, el dueño. En la torre, solo en el animalario, el invernadero y la morgue, y fuera de su sala grande: ahí están la reina,
+	# terrario_reina.gd, la planta madre y los nomuertos)
 	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
@@ -699,7 +700,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			# (ni en la cámara acorazada de la joyería, que está cerrada)
 			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
 				or s.id != planta.superviviente.sala) and s.uso != "acorazada"
-				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero"])))
+				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero", "morgue"])))
 		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
 		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
 		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)

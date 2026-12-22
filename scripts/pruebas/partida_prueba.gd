@@ -593,7 +593,7 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
-#   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (de las cuatro, dos en la 14 y tres en las demás, a sorteo), su
+#   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (de las cinco, dos en la 14 y tres en las demás, a sorteo), su
 #                       puerta con el cartel de la huella, entrar por ella como en la partida, y las fichas de las ratas topo [prueba_varias.gd]
 #   --entrar-invernadero (con --edificio torre) el invernadero en la partida (22 dic): su puerta con su cartel, entrar por ella,
 #                       matar a todos y a la planta madre cerrando sus válvulas, que se abra la salida, y su ficha [prueba_varias.gd]
