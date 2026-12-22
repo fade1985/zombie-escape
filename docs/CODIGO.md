@@ -501,7 +501,8 @@ en una línea.
   inmune (la primera vez Johnny grita «¡¡¡ALGO ANDA MAL!!!» y «¡¡¡DEBERÍA REVISAR LAS VÁLVULAS!!!»): `peligros/valvula_riego.gd`, una
   pegada a la izquierda de la pared de arriba de cada estancia pequeña (a su derecha, los dos muebles de esa pared con la puerta a la
   nave en medio), envuelta en raíces, abierta (chorreando, sin «!» encima: el dueño) o cerrada (tres dibujos de GPT
-  encajados, `tools/muebles_gpt.py` `valvula_*`). Johnny la cierra plantándose delante, como la del gas: la planta deja de ser inmune
+  encajados, `tools/muebles_gpt.py` `valvula_*`). Johnny la cierra usándola como un mueble
+  (`zona_usar.gd`: contorno amarillo y la E, B o el botón «Cerrar»; 22 dic, el dueño), no solo con acercarse: la planta deja de ser inmune
   y se marchita un estado más. Muerta, la sala cuenta como limpia (`datos.hecho`) y sigue muerta al volver. Como no
   nace por `meter_zombi`, ella misma se apunta en el bestiario (al entrar Johnny en la nave) y se cuenta al morir (`contar`: 20 de mutágeno y un premio).
   Prueba de la sala entera, desde su puerta: `--captura --edificio torre --entrar-invernadero`; de ella:

@@ -4224,9 +4224,10 @@ func foto_valvulas_mapa(p: Node) -> void:
 	camara.reset_smoothing()
 
 
-# (21 dic) Johnny va a la válvula de riego que está abierta (valvula_riego.gd) y se planta delante: se cierra. Con "fotos", una
-# de una envuelta, otra de la abierta (desde un poco más abajo, sin cerrarla) y otra de la cerrada: captura-planta-
-# madre-valvula-envuelta.png, -valvula-abierta.png y -valvula-cerrada.png
+# (21 dic) Johnny va a la válvula de riego que está abierta (valvula_riego.gd) y la usa con la E: se cierra (y no
+# solo por ponerse delante; 22 dic). Con "fotos", una
+# de una envuelta, otra de la abierta (desde un poco más abajo, sin cerrarla) , otra con Johnny delante (el contorno) y otra de la
+# cerrada: captura-planta-madre-valvula-envuelta.png, -valvula-abierta.png, -valvula-delante.png y -valvula-cerrada.png
 func cerrar_valvula_abierta(p: Node, fotos := false) -> void:
 	var abiertas: Array = p.valvulas.filter(func(v): return v.datos.estado == "abierta")
 	if abiertas.size() != 1:
@@ -4247,8 +4248,21 @@ func cerrar_valvula_abierta(p: Node, fotos := false) -> void:
 	johnny.position = Vector2(v.datos.x, v.datos.y + 40.0)
 	johnny.get_node("Camara").reset_smoothing()
 	await get_tree().create_timer(0.3).timeout
-	print("Planta madre: Johnny delante de la válvula de %s, %s (esperado: cerrada)" % [mapa.sitio.apt.salas[v.datos.sala].uso,
-		v.datos.estado])
+	print("Planta madre: Johnny delante de la válvula de %s sin usarla, %s, contorno %s (esperado: abierta, true)" % [
+		mapa.sitio.apt.salas[v.datos.sala].uso, v.datos.estado, v.zona.resaltado()])
+	if v.datos.estado != "abierta" or not v.zona.resaltado():
+		Captura.fallar("planta madre: la válvula se cierra sola o no se puede usar")
+		return
+	if fotos:
+		Captura.foto("captura-planta-madre-valvula-delante.png")
+	pulsar_accion("usar", true)
+	await get_tree().create_timer(0.1).timeout
+	pulsar_accion("usar", false)
+	await get_tree().create_timer(0.1).timeout
+	print("Planta madre: usada con la E, %s, contorno %s (esperado: cerrada, false)" % [v.datos.estado, v.zona.resaltado()])
+	if v.datos.estado != "cerrada":
+		Captura.fallar("planta madre: la válvula no se cierra con la E")
+		return
 	if fotos:
 		await get_tree().create_timer(0.3).timeout
 		Captura.foto("captura-planta-madre-valvula-cerrada.png")
