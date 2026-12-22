@@ -3904,7 +3904,7 @@ func probar_morir() -> void:
 # un crío, con un logro, una skin, una página, un enemigo y un objeto nuevos y su mejor marca (captura-derrota.png);
 # sus dos botones, «Jugar otra vez» (marcado) y «Menú principal», no hacen caso el primer medio segundo y luego sí (la R,
 # nada). Y el cartel otra vez: por el fuego y sin nada
-# nuevo (captura-derrota-fuego.png), por un científico (captura-derrota-durmiente_cientifico.png), por un jefe grande (captura-derrota-jefe.png) y ganando (captura-derrota-gana.png,
+# nuevo (captura-derrota-fuego.png), por cada uno de los durmientes de la torre (captura-derrota-durmiente_cientifico.png...), por un jefe grande (captura-derrota-jefe.png) y ganando (captura-derrota-gana.png,
 # solo con «Menú principal»: L43)
 func probar_derrota() -> void:
 	await get_tree().create_timer(0.5).timeout
@@ -3982,7 +3982,9 @@ func probar_derrota() -> void:
 	await get_tree().create_timer(0.1).timeout
 	print("Pasado medio segundo, «Jugar otra vez»: %d veces y «Menú principal»: %d (esperado: 1 y 1)" % [otra_vez[0], al_menu[0]])
 	# 4) por el fuego y sin nada nuevo; por un jefe grande (con todo lo nuevo); y ganando (con todo lo nuevo)
-	for caso in [["fuego", false, false], ["durmiente_cientifico", false, false], ["gloton", true, false], ["", true, true]]:
+	for caso in [["fuego", false, false], ["durmiente_cientifico", false, false],
+			["durmiente_sujeto", false, false], ["durmiente_secretaria", false, false], ["durmiente_directivo", false, false], ["durmiente_fuego", false, false], ["engendro", false, false], ["gigante", false, false],
+			["gloton", true, false], ["", true, true]]:
 		terminada = false
 		al_empezar = empezo.duplicate(true) if caso[1] else {}
 		johnny.golpe_de = caso[0]
@@ -5902,7 +5904,7 @@ func probar_durmiente_fuego() -> void:
 	await get_tree().create_timer(0.3).timeout
 	var fila: Array = []
 	for i in 3:
-		var z: Node2D = meter_zombi(["normal", "vecina", "fuego"][i], johnny.position + Vector2(70 + i * 75, 0))
+		var z: Node2D = meter_zombi(["normal", "vecina", "durmiente_fuego"][i], johnny.position + Vector2(70 + i * 75, 0))
 		z.process_mode = Node.PROCESS_MODE_DISABLED
 		fila.append(z)
 	await get_tree().create_timer(0.3).timeout
@@ -5921,7 +5923,7 @@ func probar_durmiente_fuego() -> void:
 			johnny.vida = 100
 			johnny.invulnerable = 0.0
 			johnny.estados.clear()
-			var z: Node2D = meter_zombi("fuego", johnny.position - lado * {"pegado": 40.0, "lejos": 440.0}.get(modo, 190.0))
+			var z: Node2D = meter_zombi("durmiente_fuego", johnny.position - lado * {"pegado": 40.0, "lejos": 440.0}.get(modo, 190.0))
 			z.dormido = false
 			z.espera = 0.0
 			var antes: int = johnny.vida
@@ -5960,7 +5962,7 @@ func probar_durmiente_fuego() -> void:
 	var pared: Vector2 = get_world_2d().direct_space_state.intersect_ray(rayo).get("position", centro)
 	johnny.global_position = pared - Vector2(230, 0)
 	for lejos in [90.0, 24.0]:
-		var z2: Node2D = meter_zombi("fuego", pared - Vector2(lejos, 0))
+		var z2: Node2D = meter_zombi("durmiente_fuego", pared - Vector2(lejos, 0))
 		z2.process_mode = Node.PROCESS_MODE_DISABLED
 		z2.direccion = "e"
 		z2.angulo = 0.0
@@ -5985,7 +5987,7 @@ func probar_durmiente_fuego() -> void:
 		await get_tree().create_timer(0.5).timeout
 	# ── el fuego no le hace nada, y cae ──
 	johnny.global_position = centro
-	var z3: Node2D = meter_zombi("fuego", centro + Vector2(110, -20))
+	var z3: Node2D = meter_zombi("durmiente_fuego", centro + Vector2(110, -20))
 	z3.dormido = false
 	z3.espera = 9.0
 	z3.prender()
@@ -6008,7 +6010,7 @@ func probar_durmiente_fuego() -> void:
 		johnny.global_position = mapa.suelo_cerca(medio)
 		johnny.get_node("Camara").reset_smoothing()
 		for v in [Vector2(150, 90), Vector2(0, -110)]:
-			var z: Node2D = meter_zombi("fuego", johnny.global_position + v)
+			var z: Node2D = meter_zombi("durmiente_fuego", johnny.global_position + v)
 			z.dormido = false
 		for k in 56:   # (a 10 por segundo, para un GIF: lanzarla con --fixed-fps 60 delante del --)
 			if k == 46:

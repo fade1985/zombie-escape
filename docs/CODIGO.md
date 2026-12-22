@@ -165,7 +165,7 @@ en una línea.
   salas de la torre (`planta.gd`, `horda`: `OFICINISTAS`; los escoltas, desde la planta 12 hacia abajo; los `ESCOLTAS_SEGURIDAD` fijos de
   una sala `"seguridad"`, dormidos desde el 9 dic hasta que se rehaga Seguridad corporativa). Pruebas: `--captura --edificio
   torre --oficinista` y `--escolta` (en la Sala de especímenes ya hecha, `ir_a_peleas`).
-  `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; sale en la fuga): a tiro, coge aire (`AVISO`) y
+  `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; tipo `"durmiente_fuego"`; sale en la fuga): a tiro, coge aire (`AVISO`) y
   escupe por la máscara una bola de fuego que va recta (20 dic, el dueño; antes, una llamarada): `bola_mascara.gd`, que hereda de la del
   bombero (`bola_fuego.gd`) con su dibujo de PixelLab girado a píxeles por su shader, y revienta al dar en Johnny, en paredes o en muebles; `lumbre.gdshader` hace brillar a oscuras las llamas de su dibujo. Prueba: `--captura --durmiente-fuego`.
   `zombi_unas.gd`, el de las uñas (23 nov; su dibujo, en `docs/ZOMBIS_112.md`): copiado del oficinista, guarda las
@@ -719,7 +719,8 @@ en una línea.
   textos se ven con `--historia`, y los relatos con `--relato`; los de Torre Velaria, solos, con `--historia-torre`. En la
   torre las páginas dicen su planta como «planta 14» o «planta 13» (`donde(p, edificio)`) y la última la suelta el Sujeto 1
   en el «laboratorio») y `bestiario.gd` (sus fichas;
-  `recorte` lo calcula `tools/recortes_bestiario.py`). Un enemigo visto por primera vez va a `sujetos_nuevos` del
+  `recorte` lo calcula `tools/recortes_bestiario.py`; `SOLO_LLEGADA`, los que solo salen en la llegada a la torre: quien ya la
+  ha superado los tiene por vistos, `guardado.gd`). Un enemigo visto por primera vez va a `sujetos_nuevos` del
   guardado: su casilla, su pestaña y el icono de Sujetos llevan el «!» hasta que se hace clic en él (`es_nuevo`,
   `mirado`; 15 nov). Prueba: `--sujetos-nuevos`.
 - `tutoriales.gd`: los tutoriales (`LISTA`: grupo, título, icono, cuándo sale y sus líneas, con las teclas entre

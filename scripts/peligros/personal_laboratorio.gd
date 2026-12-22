@@ -127,7 +127,7 @@ func ya_mutados() -> void:
 	for s in apt.salas:
 		for lugar in sitios.get(s.uso, []):
 			var pies := Vector2(s.c0 + lugar[0], s.f0 + lugar[1]) * CASILLA
-			durmientes.append({"tipo": "fuego", "pos": pies.round() - Vector2(0, Trabajador.PIES)})
+			durmientes.append({"tipo": "durmiente_fuego", "pos": pies.round() - Vector2(0, Trabajador.PIES)})
 	mapa.sitio.zombis = durmientes
 	mapa.sitio.fuga = false
 	mapa.sitio.limpio = false
@@ -334,7 +334,7 @@ func las_que_revientan() -> Array:
 # Se prende del todo y, en su sitio, queda el durmiente de fuego
 func mutar(quien: Trabajador, dormido: bool) -> Node2D:
 	var partida := get_tree().current_scene
-	var z: Node2D = partida.meter_zombi("fuego", quien.position)
+	var z: Node2D = partida.meter_zombi("durmiente_fuego", quien.position)
 	z.zona = quien.zona
 	z.dormido = dormido
 	if not dormido:

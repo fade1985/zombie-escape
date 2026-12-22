@@ -183,6 +183,14 @@ static func cargar_archivo(de := archivo) -> Dictionary:
 			baul[id] = int(s.baul[id])
 	s.baul = baul
 	s.encontrados = s.encontrados.filter(func(id): return Objetos.NOMBRES.has(id))
+	# superada la llegada a la torre, los que solo salen en ella cuentan como vistos (22 dic: antes no tenían ficha, y ya no
+	# se pueden volver a ver)
+	if s.llegada_torre:
+		for id in Bestiario.SOLO_LLEGADA:
+			if not id in s.bestiario:
+				s.bestiario.append(id)
+				if not id in s.sujetos_nuevos:
+					s.sujetos_nuevos.append(id)
 	# el equipo del baúl: solo armas y arrojables que existen, con su calidad (y los arrojables, cuántos) en enteros
 	var equipo := []
 	for e in s.baul_equipo:

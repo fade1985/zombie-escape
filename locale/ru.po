@@ -443,6 +443,54 @@ msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicin
 msgstr "Он работал над снотворным Velaria и в итоге сам отведал своего лекарства. Он только царапается, но никогда не приходит один: не дай себя окружить."
 
 #: scripts/datos/bestiario.gd
+msgid "El sujeto de pruebas"
+msgstr "Подопытный"
+
+#: scripts/datos/bestiario.gd
+msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos."
+msgstr "Он записался на испытания Velaria и получил оранжевый комбинезон. Никто не сказал ему, что всё закончилось: он до сих пор царапается."
+
+#: scripts/datos/bestiario.gd
+msgid "La secretaria"
+msgstr "Секретарша"
+
+#: scripts/datos/bestiario.gd
+msgid "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale."
+msgstr "«Velaria, слушаю вас!» Гарнитура всё ещё на ней, но звонки она больше не соединяет: она царапается. Не дай загнать себя в угол."
+
+#: scripts/datos/bestiario.gd
+msgid "El directivo"
+msgstr "Топ-менеджер"
+
+#: scripts/datos/bestiario.gd
+msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro, pero los zarpazos son de lo más corriente."
+msgstr "Раньше он посылал за тобой других, теперь пришёл лично. Костюм дорогой, а когти самые обычные."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente de fuego"
+msgstr "Огненный спящий"
+
+#: scripts/datos/bestiario.gd
+msgid "Arde por dentro de su traje. Si coge aire, viene una bola de fuego: ruedas y no te toca. Con fuego no le harás nada."
+msgstr "Он горит внутри своего костюма. Если набирает воздух, жди огненный шар: перекатись, и он тебя не заденет. Огонь ему нипочём."
+
+#: scripts/datos/bestiario.gd
+msgid "El engendro"
+msgstr "Отродье"
+
+#: scripts/datos/bestiario.gd
+msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambre: túmbalo antes de que se junte con los demás."
+msgstr "Velaria так и не доделала его. Оно вылезает из резервуара недоделанным и голодным: свали его, пока оно не примкнуло к остальным."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente grande"
+msgstr "Большой спящий"
+
+#: scripts/datos/bestiario.gd
+msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto."
+msgstr "Поднял кулаки — отойди, присел — сейчас прыгнет. А каждый твой удар обрызгивает тебя кислотой: не стой на месте."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Землекоп"
 

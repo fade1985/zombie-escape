@@ -442,6 +442,54 @@ msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicin
 msgstr "He worked on Velaria's sleeping pill and ended up with a taste of his own medicine. All he does is claw, but he never comes alone: don't let them surround you."
 
 #: scripts/datos/bestiario.gd
+msgid "El sujeto de pruebas"
+msgstr "The Test Subject"
+
+#: scripts/datos/bestiario.gd
+msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos."
+msgstr "He signed up for a Velaria trial and got an orange jumpsuit. Nobody told him it's over: he's still clawing away."
+
+#: scripts/datos/bestiario.gd
+msgid "La secretaria"
+msgstr "The Secretary"
+
+#: scripts/datos/bestiario.gd
+msgid "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale."
+msgstr "\"Velaria, how may I help you?\" Her headset is still on, but she doesn't put calls through anymore: she claws. Don't let her corner you."
+
+#: scripts/datos/bestiario.gd
+msgid "El directivo"
+msgstr "The Executive"
+
+#: scripts/datos/bestiario.gd
+msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro, pero los zarpazos son de lo más corriente."
+msgstr "He used to send others after you; now he comes in person. The suit is expensive, but the claws are nothing special."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente de fuego"
+msgstr "The Fire Sleeper"
+
+#: scripts/datos/bestiario.gd
+msgid "Arde por dentro de su traje. Si coge aire, viene una bola de fuego: ruedas y no te toca. Con fuego no le harás nada."
+msgstr "He's burning inside his suit. If he takes a breath, a fireball is coming: roll and it won't touch you. Fire does nothing to him."
+
+#: scripts/datos/bestiario.gd
+msgid "El engendro"
+msgstr "The Spawn"
+
+#: scripts/datos/bestiario.gd
+msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambre: túmbalo antes de que se junte con los demás."
+msgstr "Velaria never finished it. It comes out of the tank half-made and hungry: drop it before it joins the others."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente grande"
+msgstr "The Big Sleeper"
+
+#: scripts/datos/bestiario.gd
+msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto."
+msgstr "If he raises his fists, step aside; if he crouches, he's about to jump. And every hit you land splashes you with acid: don't stand still."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "The Mole-Rat"
 

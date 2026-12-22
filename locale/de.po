@@ -442,6 +442,54 @@ msgid "Trabajaba en el somnífero de Velaria y acabó probando su propia medicin
 msgstr "Er arbeitete an Velarias Schlafmittel und bekam am Ende seine eigene Medizin zu schmecken. Er kratzt nur, kommt aber nie allein: Lass dich nicht umzingeln."
 
 #: scripts/datos/bestiario.gd
+msgid "El sujeto de pruebas"
+msgstr "Der Proband"
+
+#: scripts/datos/bestiario.gd
+msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos."
+msgstr "Er meldete sich für eine Velaria-Studie und bekam einen orangen Overall. Keiner hat ihm gesagt, dass sie vorbei ist: Er kratzt weiter."
+
+#: scripts/datos/bestiario.gd
+msgid "La secretaria"
+msgstr "Die Sekretärin"
+
+#: scripts/datos/bestiario.gd
+msgid "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale."
+msgstr "\"Velaria, was kann ich für Sie tun?\" Das Headset sitzt noch, aber sie stellt keine Anrufe mehr durch: Sie kratzt. Lass dich nicht in die Ecke drängen."
+
+#: scripts/datos/bestiario.gd
+msgid "El directivo"
+msgstr "Der Manager"
+
+#: scripts/datos/bestiario.gd
+msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro, pero los zarpazos son de lo más corriente."
+msgstr "Früher schickte er andere auf dich los, jetzt kommt er persönlich. Der Anzug ist teuer, aber seine Krallen sind nichts Besonderes."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente de fuego"
+msgstr "Der Feuerschläfer"
+
+#: scripts/datos/bestiario.gd
+msgid "Arde por dentro de su traje. Si coge aire, viene una bola de fuego: ruedas y no te toca. Con fuego no le harás nada."
+msgstr "Er brennt in seinem Anzug. Holt er Luft, kommt ein Feuerball: Roll dich ab, dann trifft er dich nicht. Feuer macht ihm nichts aus."
+
+#: scripts/datos/bestiario.gd
+msgid "El engendro"
+msgstr "Das Scheusal"
+
+#: scripts/datos/bestiario.gd
+msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambre: túmbalo antes de que se junte con los demás."
+msgstr "Velaria hat es nie fertiggestellt. Halb fertig und hungrig kommt es aus dem Tank: Leg es um, bevor es sich den anderen anschließt."
+
+#: scripts/datos/bestiario.gd
+msgid "El durmiente grande"
+msgstr "Der große Schläfer"
+
+#: scripts/datos/bestiario.gd
+msgid "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto."
+msgstr "Hebt er die Fäuste, weich aus; duckt er sich, springt er gleich. Und jeder Treffer bespritzt dich mit Säure: Bleib nicht stehen."
+
+#: scripts/datos/bestiario.gd
 msgid "La rata topo"
 msgstr "Der Nacktmull"
 

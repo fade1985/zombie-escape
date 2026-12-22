@@ -90,6 +90,32 @@ const LISTA := {
 		"frase": "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-cientifico.tres",
 		"recorte": Rect2i(36, 29, 24, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# los otros de la llegada a la torre (SOLO_LLEGADA, abajo) y los del laboratorio y la Sala de especímenes (22 dic)
+	"durmiente_sujeto": {"nombre": "El sujeto de pruebas",
+		"frase": "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-sujeto.tres",
+		"recorte": Rect2i(35, 29, 27, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	"durmiente_secretaria": {"nombre": "La secretaria",
+		"frase": "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-secretaria.tres",
+		"recorte": Rect2i(37, 29, 22, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	"durmiente_directivo": {"nombre": "El directivo",
+		"frase": "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro, pero los zarpazos son de lo más corriente.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-directivo.tres",
+		"recorte": Rect2i(34, 29, 28, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# (su clave, "durmiente_fuego" y no "fuego", que en el cartel de derrota es el fuego del suelo: menus.gd, PELIGROS)
+	"durmiente_fuego": {"nombre": "El durmiente de fuego",
+		"frase": "Arde por dentro de su traje. Si coge aire, viene una bola de fuego: ruedas y no te toca. Con fuego no le harás nada.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-fuego.tres",
+		"recorte": Rect2i(33, 30, 31, 55), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	"engendro": {"nombre": "El engendro",
+		"frase": "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambre: túmbalo antes de que se junte con los demás.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-engendro.tres",
+		"recorte": Rect2i(20, 9, 24, 47), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	"gigante": {"nombre": "El durmiente grande",
+		"frase": "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-gigante.tres",
+		"recorte": Rect2i(14, 18, 72, 68), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# las ratas topo del animalario (20 dic): la obrera y la reina, ya mutada
 	"rata": {"nombre": "La rata topo",
 		"frase": "Una obrera de la colonia, ciega y con hambre. Cuando la tierra venga hacia ti, apártate, y dale mientras olisquea.",
@@ -196,6 +222,11 @@ static func de(nodo) -> String:
 	if not is_instance_valid(nodo) or not nodo is Node:
 		return ""
 	return nodo.get_meta("tipo", "")
+
+
+# Los que solo salen en la llegada a la torre (llegada_torre.gd), que se juega una vez. Quien ya la haya superado los tiene
+# por vistos (guardado.gd, cargar_archivo): si no, no podría completar nunca el bestiario ni su logro
+const SOLO_LLEGADA := ["durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 
 
 # Las familias de Colecciones (una pestaña cada una): los "durmientes" (los zombis de siempre) y los "sonambulos"
