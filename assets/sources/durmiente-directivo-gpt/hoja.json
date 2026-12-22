@@ -3,7 +3,7 @@
   "lienzo": {"casilla": 220, "pose": 160},
   "reposo": {"cintura": 83, "baja": 3},
   "reducir": {"casilla": 96, "pies": [48, 78], "borde": "#050202", "k": 0.31, "ensanche": 1.15},
-  "luz": {"gamma": 0.7, "sat_max": 0.2, "tinte": [60, 74, 112], "cuanto": 0.35},
+  "luz": {"gamma": 0.56, "sat_max": 0.2, "tinte": [60, 74, 112], "cuanto": 0.25},
   "piel_verde": {"tono": [52, 125], "viveza": [0.13, 1], "claridad": [0.14, 0.9], "mancha": 3, "luz": [1.35, 0.09]},
   "animaciones": {
     "walk": {"de": "andar", "fps": 10},
