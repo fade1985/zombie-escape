@@ -8,7 +8,8 @@ extends RefCounted
 const SHADER := preload("res://escenas/armas/recorte.gdshader")
 const SHADER_SUMA := preload("res://escenas/armas/recorte_suma.gdshader")   # (las capas de brillo que se suman)
 const SHADER_VUELA := preload("res://escenas/armas/recorte_vuela.gdshader")   # (lo que vuela con su altura: los cachos)
-const MODOS := {"suelo": 0, "aire": 1, "punto": 2, "vuela": 2}
+const SHADER_BRILLA := preload("res://escenas/armas/recorte_brilla.gdshader")   # (lo que brilla a oscuras)
+const MODOS := {"suelo": 0, "brilla": 0, "aire": 1, "punto": 2, "vuela": 2}
 const CARA := 96.0   # lo que sube la cara de un muro desde su pie (cara_pared.gd, ALTO): lo que tapa y hasta dónde se ve
 
 static var materiales := {}
@@ -27,7 +28,7 @@ static func material(modo: String, suma := false) -> ShaderMaterial:
 	var clave := modo + ("+" if suma else "")
 	if not materiales.has(clave):
 		var m := ShaderMaterial.new()
-		m.shader = SHADER_VUELA if modo == "vuela" else SHADER_SUMA if suma else SHADER
+		m.shader = SHADER_VUELA if modo == "vuela" else SHADER_BRILLA if modo == "brilla" else SHADER_SUMA if suma else SHADER
 		m.set_shader_parameter("modo", MODOS[modo])
 		poner(m)
 		materiales[clave] = m

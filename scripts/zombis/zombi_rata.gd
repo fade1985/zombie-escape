@@ -3,7 +3,7 @@
 #   "meterse"    cava y se hunde. Hasta que tiene medio cuerpo dentro se le puede pegar, y un golpe se lo corta
 #   "bajo"       va por debajo del suelo hacia los pies de Johnny, algo más despacio de lo que él corre: se ve la tierra
 #                levantada. No se le puede hacer nada. Pasa por debajo de los muebles, de los tabiques y de las puertas cerradas
-#   "temblor"    ha llegado: se para y el suelo tiembla, con el círculo de aviso. Es el momento de apartarse
+#   "temblor"    ha llegado: se para y el suelo tiembla y se agrieta (efectos/grietas_topo.gd). Es el momento de apartarse
 #   "salir"      sale mordiendo
 #   "olisquear"  fuera, oliendo el aire un par de segundos: es cuando hay que darle
 # Nunca atacan más de "turnos" a la vez: las demás corretean alrededor de Johnny esperando. La tierra: efectos/tierra_topo.gd.
@@ -27,6 +27,7 @@ var dentro := 0.55         # en qué punto de meterse ya no se le puede dar
 var fuera := 0.22          # y en cuál de salir muerde (su hoja: "impacto")
 var surco := 24.0          # cada cuánto deja un trozo de surco
 var grande := 1.0          # su agujero y su tierra (la reina, el doble)
+var agrieta := true        # avisa agrietando el suelo (la reina, de momento, con el círculo de los jefes)
 # Dónde queda el suelo en sus dibujos de meterse y salir, según hacia dónde mira (en píxeles, desde el 0 del dibujo)
 var suelo_dibujo := {"s": 3, "se": 4, "so": 4, "e": 0, "o": 0, "ne": -1, "no": -1, "n": -4}
 const ESPABILA := [0.4, 2.2]   # lo que tarda en ponerse en marcha al despertar (no salen todas a la vez)
@@ -49,6 +50,7 @@ var desvio := Vector2.ZERO # no van todas al mismo punto
 var avanzado := 0.0
 var agujero: TierraTopo = null
 var delante: Node2D        # el borde de delante del agujero, que le tapa los pies
+var grietas: GrietasTopo = null
 var bulto: Node2D          # la tierra levantada mientras va por debajo
 
 
@@ -131,10 +133,15 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 			ir_por_debajo(delta, johnny)
 		"temblor":
 			bulto.visible = true
-			bulto.position = Vector2(randi_range(-1, 1), sprite.position.y / 2.0 + randi_range(-1, 1)) * 2.0
+			var k := clampf(t / aviso, 0.0, 1.0)
+			var tiembla := 2 if agrieta and k > 0.5 else 1   # (sube y tiembla cada vez más)
+			bulto.position = Vector2(randi_range(-tiembla, tiembla), sprite.position.y / 2.0 + randi_range(-1, 1) - (roundi(k * 3.0) if agrieta else 0)) * 2.0
 			bulto.queue_redraw()
-			escarbar(delta, 34.0)
-			Aviso.abanico(self, Vector2(0, 6) * grande, 0.0, PI, mordisco, clampf(t / aviso, 0.0, 1.0), tiempo)
+			escarbar(delta, 34.0 + (60.0 * k if agrieta else 0.0))
+			if agrieta and not is_instance_valid(grietas) and se_nota():
+				grietas = GrietasTopo.poner(get_parent(), position + Vector2(0, 6) * grande, mordisco, aviso - t)
+			# (el círculo, sin pintar, sigue ahí para el bot: es como ve los avisos)
+			Aviso.abanico(self, Vector2(0, 6) * grande, 0.0, PI, mordisco, k, tiempo).oculto = agrieta
 			if t >= aviso:
 				asomar(johnny)
 		"salir":
@@ -249,6 +256,7 @@ func asomar(johnny: Node2D) -> void:
 		mirar_hacia(johnny.global_position - global_position)
 	empezar("salir")
 	mordido = false
+	grietas = null   # (se quedan un momento y se van solas)
 	abrir_agujero()
 	agujero.t = TierraTopo.ABRE * 0.5   # (se abre de golpe)
 	salir_a_la_luz()
