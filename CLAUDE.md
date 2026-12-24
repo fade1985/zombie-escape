@@ -17,6 +17,7 @@ Aquí va **solo lo que hace falta siempre**. El detalle está en `docs/` y se le
 | `docs/TRAILER.md` | El trailer: cómo se graba (`py tools/trailer.py`) y su guion de escenas y textos |
 | `docs/ZOMBIS_112.md` | Cómo se hace un zombi de 112 px (el dibujo detallado, como la dependienta): PixelLab, ficha, `py tools/hoja_112.py` y prueba |
 | `docs/BOT.md` | El jugador automático (bot) que prueba la dificultad: cómo se lanza (`py tools/bot.py`), cómo juega y sus resultados |
+| `poc/combate/LEEME.md` | La prueba de un combate nuevo (parry, esquiva, contraataques): proyecto de Godot aparte, el juego no lo usa ni lo ve |
 | `PENDIENTES.md` (raíz) | Lista del dueño de fallos, mejoras y cosas por limar: solo se toca un punto cuando él lo pide |
 | `docs/PIXEL_ART.md`, `PIXELLAB.md`, `ZOMBIS.md`, `FONDOS.md`, `MAPA.md` | Del juego JS: ideas y números |
 

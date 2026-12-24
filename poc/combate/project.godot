@@ -1,0 +1,43 @@
+; Prueba de combate de Johnny Rush: proyecto aparte, no comparte nada con el juego (ver LEEME.md)
+config_version=5
+
+[application]
+
+config/name="Johnny Rush - Prueba de combate"
+run/main_scene="res://escenas/arena.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Johnny Rush - Prueba de combate"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+Ajustes="*res://scripts/ajustes.gd"
+Tiempo="*res://scripts/tiempo.gd"
+Sonido="*res://scripts/sonido.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[importer_defaults]
+
+texture={
+"process/fix_alpha_border": false
+}
+
+[physics]
+
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=12
+2d/default_gravity=0.0
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.05, 0.05, 0.06, 1)
