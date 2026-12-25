@@ -497,8 +497,8 @@ en una línea.
   (`dorinodoro`) y el puesto de vigilancia (`dorpuesto`); lo que luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue y los
   vestuarios. Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
   Velaria)». Pruebas: `--captura --edificio torre --dormitorios`; su puerta, `--entrar-dormitorios`.
-  **Quirófano** (25 dic, tipo `quirofano` de `Tienda.TIPOS`; se está haciendo: aún **sin salir en la partida**, que saca las de
-  `Planta.SALAS_TORRE`): una sala normal, sin evento (el dueño), con una horda de forenses, que hacen de cirujanos, y sujetos de pruebas
+  **Quirófano** (25 dic, tipo `quirofano` de `Tienda.TIPOS`; en la partida desde el 26 dic, `Planta.SALAS_TORRE`; en su
+  puerta, el cartel de la mesa con su lámpara, `tools/cartel_quirofano.py`): una sala normal, sin evento (el dueño), con una horda de forenses, que hacen de cirujanos, y sujetos de pruebas
   (`Planta.SOLO_DE`). Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `quirofano`, letras `p l b n`): el
   **Preoperatorio** (`preoperatorio`, se entra por él), la **Sala de operaciones** (la grande, en medio, uso `tienda`), el **Lavado de cirujanos**
   (`lavado_cirujanos`), el **Almacén de gases** (`gases`) y la **Reanimación** (`reanimacion`).
@@ -506,7 +506,7 @@ en una línea.
   la máquina de anestesia (`quianestesia`, con sus líneas corriendo), el robot cirujano (`quirobot`, justo detrás de la mesa, con los brazos encima),
   la mesa del instrumental (`quiinstrumental`), el fregadero (`quifregadero`) y las jaulas de bombonas (`quibombonas`, de adorno: no explotan); lo que
   luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F9 → «Ir a» → «Quirófano (Torre
-  Velaria)». Prueba: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios).
+  Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
@@ -1116,7 +1116,7 @@ en una línea.
   Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
   para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del
   jefe (tipo `"oficina"`, «Oficina destrozada», `"solo_jefe"`: no sale en el sorteo, `Tienda.de_edificio`) y las de
-  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las seis (Sala de especímenes, laboratorio, animalario, invernadero, morgue y dormitorios de ensayo), dos en la 14 y tres en las demás, a
+  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las siete (Sala de especímenes, laboratorio, animalario, invernadero, morgue, dormitorios de ensayo y quirófano), dos en la 14 y tres en las demás, a
   sorteo, y el animalario, en cualquiera de sus puertas (20 dic; prueba: `--salas-torre`). Como ya las llenan, la página del científico muerto
   vuelve a salir: en el animalario, fuera de las colonias. Si sobrara alguna puerta, iría **cerrada**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
   `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD

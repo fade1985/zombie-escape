@@ -7094,7 +7094,7 @@ func probar_salas_torre() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --entrar-morgue" (23 dic) o "--entrar-dormitorios" (25 dic): la puerta de esa sala en el pasillo, con su cartel, y
+# Con "-- --captura --edificio torre --entrar-morgue" (23 dic), "--entrar-dormitorios" (25 dic) o "--entrar-quirofano" (26 dic): la puerta de esa sala en el pasillo, con su cartel, y
 # entrar por ella. Foto: captura-entrar-<sala>-puerta.png
 func probar_entrar_sala(tipo: String) -> void:
 	for i in 60:

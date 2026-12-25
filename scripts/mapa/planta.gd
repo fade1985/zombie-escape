@@ -83,8 +83,8 @@ static var rescate_planta := 0
 # ninguna). Va en la segunda puerta normal de su planta, nunca en la del jefe ni en la del superviviente
 static var joyeria_planta := 0
 # Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar; el animalario, desde el 20 dic, y el invernadero,
-# desde el 22, la morgue, desde el 23, y los dormitorios de ensayo, desde el 25, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
-const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios"]
+# desde el 22, la morgue, desde el 23, los dormitorios de ensayo, desde el 25, y el quirófano, desde el 26, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
+const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios", "quirofano"]
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
 const SOLO_PUERTA_ARRIBA := ["invernadero"]
@@ -241,16 +241,16 @@ static func aviso_de(salida: Dictionary) -> String:
 
 
 # Las salas de la torre de una planta con "caben" puertas normales: todas o, si no caben, las que digan los dados de esta planta (de las
-# seis, dos en la 14 y tres en las demás). Con su propia tirada, para no mover las demás
+# siete, dos en la 14 y tres en las demás). Con su propia tirada, para no mover las demás
 static func salas_de_torre(caben: int) -> Array:
 	var salas: Array = SALAS_TORRE.duplicate()
 	var tirada := absi(hash([rng.seed, "salas"]))   # no-tr
 	while salas.size() > maxi(caben, 1):
 		salas.remove_at(tirada % salas.size())
 		tirada /= 7
-	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario y los dormitorios entre ellas donde caigan: si no, siempre
+	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario, los dormitorios y el quirófano entre ellas donde caigan: si no, siempre
 	# les tocaría una de las puertas de abajo, las que no llevan cartel)
-	for sala in ["animalario", "dormitorios"]:
+	for sala in ["animalario", "dormitorios", "quirofano"]:
 		if sala in salas:
 			salas.erase(sala)
 			salas.insert(tirada % (salas.size() + 1), sala)

@@ -89,7 +89,8 @@ const CARTELES_SALA := {"especimenes": preload("res://assets/sprites/cartel-biop
 	"animalario": preload("res://assets/sprites/cartel-huella.png"),   # (una huella: 20 dic, tools/cartel_huella.py)
 	"invernadero": preload("res://assets/sprites/cartel-invernadero.png"),   # (una flor: 22 dic, tools/cartel_invernadero.py)
 	"morgue": preload("res://assets/sprites/cartel-morgue.png"),   # (cuatro nichos: 23 dic, tools/cartel_morgue.py)
-	"dormitorios": preload("res://assets/sprites/cartel-dormitorios.png")}   # (una cama: 25 dic, tools/cartel_dormitorios.py)
+	"dormitorios": preload("res://assets/sprites/cartel-dormitorios.png"),   # (una cama: 25 dic, tools/cartel_dormitorios.py)
+	"quirofano": preload("res://assets/sprites/cartel-quirofano.png")}   # (la mesa y su lámpara: 26 dic, tools/cartel_quirofano.py)
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
 # Las placas del pasillo, como en un edificio de verdad: la letra de cada piso junto a su puerta, de latón y rota, torcida en
 # su sitio en la pared de arriba y arrancada y tirada en el suelo en la de abajo (tools/placas_rotas.py: A, B, C y D, una al lado de
