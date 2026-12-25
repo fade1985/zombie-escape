@@ -2692,6 +2692,18 @@ msgid "Depósito de cadáveres"
 msgstr "Хранилище тел"
 
 #: scripts/mapa/tienda.gd
+msgid "Dormitorios de ensayo"
+msgstr "Спальни для испытаний"
+
+#: scripts/mapa/tienda.gd
+msgid "DORMITORIOS"
+msgstr "СПАЛЬНИ"
+
+#: scripts/mapa/tienda.gd
+msgid "Dormitorio común"
+msgstr "Общая спальня"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2782,6 +2794,22 @@ msgstr "Прозекторская"
 #: scripts/mapa/tienda.gd
 msgid "Sala del incinerador"
 msgstr "Крематорий"
+
+#: scripts/mapa/tienda.gd
+msgid "Ingreso de sujetos"
+msgstr "Приём подопытных"
+
+#: scripts/mapa/tienda.gd
+msgid "Aseos y duchas"
+msgstr "Туалеты и душевые"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de observación"
+msgstr "Комната наблюдения"
+
+#: scripts/mapa/tienda.gd
+msgid "Habitación 0"
+msgstr "Палата 0"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

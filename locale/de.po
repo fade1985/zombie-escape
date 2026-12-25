@@ -2688,6 +2688,18 @@ msgid "Depósito de cadáveres"
 msgstr "Leichenlager"
 
 #: scripts/mapa/tienda.gd
+msgid "Dormitorios de ensayo"
+msgstr "Versuchsschlafsäle"
+
+#: scripts/mapa/tienda.gd
+msgid "DORMITORIOS"
+msgstr "SCHLAFSÄLE"
+
+#: scripts/mapa/tienda.gd
+msgid "Dormitorio común"
+msgstr "Gemeinschaftsschlafsaal"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Lager"
 
@@ -2778,6 +2790,22 @@ msgstr "Obduktionsraum"
 #: scripts/mapa/tienda.gd
 msgid "Sala del incinerador"
 msgstr "Verbrennungsraum"
+
+#: scripts/mapa/tienda.gd
+msgid "Ingreso de sujetos"
+msgstr "Probandenaufnahme"
+
+#: scripts/mapa/tienda.gd
+msgid "Aseos y duchas"
+msgstr "Toiletten und Duschen"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de observación"
+msgstr "Beobachtungsraum"
+
+#: scripts/mapa/tienda.gd
+msgid "Habitación 0"
+msgstr "Zimmer 0"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

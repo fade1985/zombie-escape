@@ -4080,6 +4080,54 @@ func probar_invernadero() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --dormitorios" (25 dic): los dormitorios de ensayo, entrando como desde F9 («Ir a»), con la puerta
+# abajo y arriba. Cuántos hay en cada estancia, todos sujetos de pruebas (Planta.SOLO_DE). Fotos: captura-dormitorios-<lado>-<estancia>.png
+# y, con la cámara alejada, captura-dormitorios-<lado>-entera.png
+func probar_dormitorios() -> void:
+	for lado in ["abajo", "arriba"]:
+		for intento in 60:
+			Planta.semilla = 3500 + intento
+			await ir_a_sala_de_torre("dormitorios")
+			if planta.sitios[aqui].get("tienda", "") == "dormitorios" and planta.sitios[aqui].apt.entrada.lado == lado:
+				break
+		Planta.semilla = 0
+		var sitio: Dictionary = planta.sitios[aqui]
+		if sitio.get("tienda", "") != "dormitorios" or sitio.apt.entrada.lado != lado:
+			Captura.fallar("no se entra en los dormitorios de ensayo con la puerta %s" % lado)
+			return
+		johnny.invencible = true
+		johnny.modo = "quieto"
+		await get_tree().create_timer(0.6).timeout
+		var por_sala := {}
+		for z in get_tree().get_nodes_in_group("zombis"):
+			if z.get_meta("tipo", "") != "durmiente_sujeto":
+				Captura.fallar("dormitorios: hay un «%s» (solo sujetos de pruebas)" % z.get_meta("tipo", ""))
+				return
+			var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
+			por_sala[uso] = por_sala.get(uso, 0) + 1
+			z.queue_free()
+		print("Dormitorios (puerta %s): sitio «%s» (esperado: Dormitorios de ensayo), %d estancias (esperado: 5), sujetos %s" % [lado,
+			sitio.nombre, sitio.apt.salas.size(), por_sala])
+		var camara: Camera2D = johnny.get_node("Camara")
+		for s in sitio.apt.salas:
+			johnny.position = Vector2(s.c0 + s.ancho / 2.0, s.f0 + s.fondo / 2.0) * 32.0
+			camara.reset_smoothing()
+			await get_tree().create_timer(0.5).timeout
+			Captura.foto("captura-dormitorios-%s-%s.png" % [lado, s.uso])
+		# todo de una vez: sin límites y alejada (dentro solo se ven las estancias por las que ya ha pasado)
+		camara.limit_left = -10000
+		camara.limit_right = 10000
+		camara.limit_top = -10000
+		camara.limit_bottom = 10000
+		camara.zoom = Vector2(0.55, 0.55)
+		johnny.position = Vector2(sitio.apt.cols, sitio.apt.filas) * 16.0
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		Captura.foto("captura-dormitorios-%s-entera.png" % lado)
+		camara.zoom = Vector2.ONE
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --morgue" (22 dic): la morgue, entrando como desde F9 («Ir a»), con la puerta abajo y arriba.
 # Cuántos hay en cada estancia, todos sujetos de pruebas (Planta.SOLO_DE). Fotos: captura-morgue-<lado>-<estancia>.png y, con la
 # cámara alejada, captura-morgue-<lado>-entera.png

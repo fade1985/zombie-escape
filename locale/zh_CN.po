@@ -2684,6 +2684,18 @@ msgid "Depósito de cadáveres"
 msgstr "遗体冷藏室"
 
 #: scripts/mapa/tienda.gd
+msgid "Dormitorios de ensayo"
+msgstr "试验宿舍"
+
+#: scripts/mapa/tienda.gd
+msgid "DORMITORIOS"
+msgstr "宿舍"
+
+#: scripts/mapa/tienda.gd
+msgid "Dormitorio común"
+msgstr "集体宿舍"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2774,6 +2786,22 @@ msgstr "验尸室"
 #: scripts/mapa/tienda.gd
 msgid "Sala del incinerador"
 msgstr "焚化室"
+
+#: scripts/mapa/tienda.gd
+msgid "Ingreso de sujetos"
+msgstr "实验对象登记处"
+
+#: scripts/mapa/tienda.gd
+msgid "Aseos y duchas"
+msgstr "卫生间和淋浴间"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de observación"
+msgstr "观察室"
+
+#: scripts/mapa/tienda.gd
+msgid "Habitación 0"
+msgstr "0号房"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

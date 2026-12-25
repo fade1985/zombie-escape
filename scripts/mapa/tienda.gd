@@ -107,6 +107,11 @@ const TIPOS := {
 	# la partida desde el 23 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo morgue
 	"morgue": {"nombre": "Morgue", "neon": "MORGUE", "salas": ["recepcion", "autopsias", "incinerador"], "venta": "Depósito de cadáveres",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
+	# (25 dic, el dueño) los dormitorios de ensayo, donde dormían los sujetos de pruebas: del mismo tamaño, en cinco estancias (su plano,
+	# PLANOS "dormitorios"); la sala grande es el dormitorio común ("venta"). Una sala normal, sin evento (lo decidió él). De momento
+	# sin muebles y sin salir en la partida (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo dormitorios
+	"dormitorios": {"nombre": "Dormitorios de ensayo", "neon": "DORMITORIOS", "salas": ["ingreso", "duchas", "observacion", "habitacion_0"], "venta": "Dormitorio común",   # [traducir]
+		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -124,7 +129,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	# (20 dic, el dueño) y las del invernadero
 	"trasplantes": "Vestíbulo de trasplantes", "germinacion": "Germinación", "secadero": "Secadero y extracción",
 	# (22 dic, el dueño) y las de la morgue
-	"recepcion": "Recepción de cuerpos", "autopsias": "Sala de autopsias", "incinerador": "Sala del incinerador"}
+	"recepcion": "Recepción de cuerpos", "autopsias": "Sala de autopsias", "incinerador": "Sala del incinerador",
+	# (25 dic, el dueño) y las de los dormitorios de ensayo
+	"ingreso": "Ingreso de sujetos", "duchas": "Aseos y duchas", "observacion": "Sala de observación", "habitacion_0": "Habitación 0"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -142,6 +149,8 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   y las del invernadero (20 dic):  M  vestíbulo de trasplantes   I  germinación   S  secadero y extracción   (la nave de cultivo, la V)
 #   y las de la morgue (22 dic; en minúscula, que ya no quedan mayúsculas):  r  recepción de cuerpos   a  sala de autopsias
 #   i  sala del incinerador   (el depósito de cadáveres, la V)
+#   y las de los dormitorios de ensayo (25 dic):  g  ingreso de sujetos   d  aseos y duchas   o  sala de observación
+#   c  habitación 0   (el dormitorio común, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -159,7 +168,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	# (20 dic) y las del invernadero
 	"M": {"uso": "trasplantes"}, "I": {"uso": "germinacion"}, "S": {"uso": "secadero"},
 	# (22 dic) y las de la morgue
-	"r": {"uso": "recepcion"}, "a": {"uso": "autopsias"}, "i": {"uso": "incinerador"}}
+	"r": {"uso": "recepcion"}, "a": {"uso": "autopsias"}, "i": {"uso": "incinerador"},
+	# (25 dic) y las de los dormitorios de ensayo
+	"g": {"uso": "ingreso"}, "d": {"uso": "duchas"}, "o": {"uso": "observacion"}, "c": {"uso": "habitacion_0"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -375,6 +386,43 @@ const PLANOS := {
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
 		"##rrrrrrrrrrrrrrrrrrrrrrrrrrr#iiiiiiiiiiiiiiiiii##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (25 dic, el dueño) los dormitorios de ensayo de la torre, 50 × 31, en cinco estancias. Arriba, la sala de observación (o, 16 × 15) y el
+	# dormitorio común (V, 29 × 15: la grande); abajo, la habitación 0 (c, 9 × 11: la única sin otra salida, se abre a observación), el
+	# ingreso (g, 18 × 11: se entra por él, en línea con la puerta del dormitorio) y los aseos y duchas (d, 17 × 11). Se da la vuelta por
+	# los dos lados del dormitorio: por observación y por los aseos
+	"dormitorios": [
+		"##################################################",
+		"##################################################",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",   # no-tr
+		"##oooooooooooooooo VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",   # no-tr
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"##oooooooooooooooo#VVVVVVVVVVVVVVVVVVVVVVVVVVVVV##",
+		"#####  #######  ########  ############  ##########",   # no-tr
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg ddddddddddddddddd##",   # no-tr
+		"##ccccccccc#gggggggggggggggggg ddddddddddddddddd##",   # no-tr
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
+		"##ccccccccc#gggggggggggggggggg#ddddddddddddddddd##",
 		"########################EE########################",
 		"########################EE########################",
 	],

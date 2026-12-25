@@ -2688,6 +2688,18 @@ msgid "Depósito de cadáveres"
 msgstr "Body Storage"
 
 #: scripts/mapa/tienda.gd
+msgid "Dormitorios de ensayo"
+msgstr "Trial Dormitories"
+
+#: scripts/mapa/tienda.gd
+msgid "DORMITORIOS"
+msgstr "DORMITORIES"
+
+#: scripts/mapa/tienda.gd
+msgid "Dormitorio común"
+msgstr "Shared Dormitory"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2778,6 +2790,22 @@ msgstr "Autopsy Room"
 #: scripts/mapa/tienda.gd
 msgid "Sala del incinerador"
 msgstr "Incinerator Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Ingreso de sujetos"
+msgstr "Subject Intake"
+
+#: scripts/mapa/tienda.gd
+msgid "Aseos y duchas"
+msgstr "Restrooms and Showers"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de observación"
+msgstr "Observation Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Habitación 0"
+msgstr "Room 0"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

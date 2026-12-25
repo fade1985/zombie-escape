@@ -387,6 +387,7 @@
 #                       los nomuertos, que se levantan, las pistas y el suelo que los quema [prueba_sitios.gd]
 #   --morgue            (con --edificio torre) la morgue, entrando como desde F9, con la puerta abajo y arriba: quién hay en cada
 #                       estancia (solo secretarias y forenses), con una foto de cada una y la planta entera [prueba_sitios.gd]
+#   --dormitorios       (con --edificio torre) lo mismo, en los dormitorios de ensayo (solo sujetos de pruebas) [prueba_sitios.gd]
 #   --planta-madre      (con --edificio torre) la planta madre del invernadero y cómo se marchita, con fotos; y que el
 #                       invernadero nunca sale del revés; y su pelea: balas, fuego, inmune, ácido y muerte [prueba_sitios.gd]
 #   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
@@ -1428,6 +1429,9 @@ func empezar_prueba() -> void:
 	elif "--morgue" in args or "--morgue-evento" in args:
 		set_process(false)   # sin la prueba larga
 		probar_morgue()
+	elif "--dormitorios" in args:
+		set_process(false)   # sin la prueba larga
+		probar_dormitorios()
 	elif "--volver-torre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_volver_torre()
