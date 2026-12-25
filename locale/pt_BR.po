@@ -2804,8 +2804,8 @@ msgid "Sala de observación"
 msgstr "Sala de observação"
 
 #: scripts/mapa/tienda.gd
-msgid "Habitación 0"
-msgstr "Quarto 0"
+msgid "Habitación de aislamiento"
+msgstr "Quarto de isolamento"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

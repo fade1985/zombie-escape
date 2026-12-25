@@ -156,7 +156,7 @@ const ESTILO_TIENDA := {
 	# (25 dic, el dueño) y los dormitorios de ensayo
 	"tienda-dormitorios": [["especimenes"], "especimenes"], "ingreso-dormitorios": [["especimenes"], "especimenes"],
 	"duchas-dormitorios": [["especimenes"], "especimenes"], "observacion-dormitorios": [["especimenes"], "especimenes"],
-	"habitacion_0-dormitorios": [["especimenes"], "especimenes"]}
+	"aislamiento-dormitorios": [["especimenes"], "especimenes"]}
 # Los suelos y paredes destrozados que se mezclan a trozos en las salas destrozadas de una tienda (19 nov, el dueño: «se ven
 # demasiado bien», y «se quedarán fijos»): cada trozo de suelo de 128 píxeles y cada tramo de pared del ancho de su dibujo sale
 # de uno de ellos, siempre el mismo en el mismo sitio (CARA.elegir), con su peso (cuántas veces sale más que los otros).

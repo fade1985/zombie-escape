@@ -2808,8 +2808,8 @@ msgid "Sala de observación"
 msgstr "Комната наблюдения"
 
 #: scripts/mapa/tienda.gd
-msgid "Habitación 0"
-msgstr "Палата 0"
+msgid "Habitación de aislamiento"
+msgstr "Изолятор"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

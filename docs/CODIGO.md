@@ -491,7 +491,7 @@ en una línea.
   las de `Planta.SALAS_TORRE`): una sala normal, sin evento (el dueño), con una horda solo de sujetos de pruebas (`Planta.SOLO_DE`). Suelo, pared,
   puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `dormitorios`, letras `g d o c`): el **Ingreso de sujetos** (`ingreso`, se
   entra por él), el **Dormitorio común** (la grande, uso `tienda`), los **Aseos y duchas** (`duchas`), la **Sala de observación** (`observacion`) y
-  la **Habitación 0** (`habitacion_0`, la única sin otra salida, se abre a observación). Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
+  la **Habitación de aislamiento** (`aislamiento`, la única sin otra salida, se abre a observación). Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
   Velaria)». Prueba: `--captura --edificio torre --dormitorios`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,

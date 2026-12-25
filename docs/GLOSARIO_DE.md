@@ -145,7 +145,7 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Animalario de la torre (20 dic): Animalario · Sala de colonias · Sala de ensayos · Sala de necropsias · Cuarentena | Tierversuchslabor · Kolonieraum · Versuchsraum · Sektionsraum · Quarantäne |
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Gewächshaus · Anbauhalle · Umtopfraum · Keimraum · Trocknung und Extraktion |
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Leichenhalle · Leichenlager · Leichenannahme · Obduktionsraum · Verbrennungsraum |
-| Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación 0 | Versuchsschlafsäle · Gemeinschaftsschlafsaal · Probandenaufnahme · Toiletten und Duschen · Beobachtungsraum · Zimmer 0 |
+| Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Versuchsschlafsäle · Gemeinschaftsschlafsaal · Probandenaufnahme · Toiletten und Duschen · Beobachtungsraum · Isolierzimmer |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | der Gerichtsmediziner · der Untote |
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |

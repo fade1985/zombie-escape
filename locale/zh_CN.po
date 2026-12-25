@@ -2800,8 +2800,8 @@ msgid "Sala de observación"
 msgstr "观察室"
 
 #: scripts/mapa/tienda.gd
-msgid "Habitación 0"
-msgstr "0号房"
+msgid "Habitación de aislamiento"
+msgstr "隔离室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
