@@ -584,6 +584,14 @@ MUEBLES = {
     "dortaquillas": ("assets/sources/dormitorios-gpt/taquillas-gpt.webp", "assets/sprites/mueble-dortaquillas.png", 61, 62, True, (), "negro"),
     "dorinodoro": ("assets/sources/dormitorios-gpt/inodoro-gpt.webp", "assets/sprites/mueble-dorinodoro.png", 19, 44, True, (), "negro"),
     "dorpuesto": ("assets/sources/dormitorios-gpt/puesto-gpt.webp", "assets/sprites/mueble-dorpuesto.png", 100, 63, True, (), "negro"),
+    # Los del quirófano de la torre (26 dic, el dueño; de sus fotos): la mesa de operaciones, la máquina de anestesia, el robot cirujano, la
+    # mesa del instrumental, el fregadero de los cirujanos y la jaula de las bombonas
+    "quimesa": ("assets/sources/quirofano-gpt/mesa-gpt.webp", "assets/sprites/mueble-quimesa.png", 92, 48, True, (), "negro"),
+    "quianestesia": ("assets/sources/quirofano-gpt/anestesia-gpt.webp", "assets/sprites/mueble-quianestesia.png", 46, 63, True, (), "negro"),
+    "quirobot": ("assets/sources/quirofano-gpt/robot-gpt.webp", "assets/sprites/mueble-quirobot.png", 66, 92, True, (), "negro"),
+    "quiinstrumental": ("assets/sources/quirofano-gpt/instrumental-gpt.webp", "assets/sprites/mueble-quiinstrumental.png", 56, 43, True, ((14, 36), (15, 36), (34, 36), (36, 36)), "negro"),
+    "quifregadero": ("assets/sources/quirofano-gpt/fregadero-gpt.webp", "assets/sprites/mueble-quifregadero.png", 92, 47, True, tuple((91, y) for y in range(47)), "negro"),
+    "quibombonas": ("assets/sources/quirofano-gpt/bombonas-gpt.webp", "assets/sprites/mueble-quibombonas.png", 62, 62, True, (), "negro"),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en

@@ -113,7 +113,7 @@ const TIPOS := {
 	"dormitorios": {"nombre": "Dormitorios de ensayo", "neon": "DORMITORIOS", "salas": ["ingreso", "duchas", "observacion", "aislamiento"], "venta": "Dormitorio común",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (25 dic, el dueño) el quirófano, donde Velaria operaba a los sujetos de pruebas: del mismo tamaño, en cinco estancias (su plano, PLANOS
-	# "quirofano"); la sala grande es el quirófano ("venta"). Una sala normal, sin evento (lo decidió él). De momento sin muebles y sin
+	# "quirofano"); la sala grande es el quirófano ("venta"). Una sala normal, sin evento (lo decidió él). De momento, sin
 	# salir en la partida (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo quirofano
 	"quirofano": {"nombre": "Quirófano", "neon": "QUIROFANO", "salas": ["preoperatorio", "lavado_cirujanos", "gases", "reanimacion"], "venta": "Sala de operaciones",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
@@ -458,7 +458,7 @@ const PLANOS := {
 		"##lllllllll#VVVVVVVVVVVVVVVVVVVVVVVV#nnnnnnnnnnn##",
 		"##lllllllll#VVVVVVVVVVVVVVVVVVVVVVVV#nnnnnnnnnnn##",
 		"##lllllllll#VVVVVVVVVVVVVVVVVVVVVVVV#nnnnnnnnnnn##",
-		"#####  #################  ################  ######",   # no-tr
+		"########  ##############  ################  ######",   # no-tr
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",

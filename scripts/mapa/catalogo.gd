@@ -189,6 +189,16 @@ const MUEBLES := {
 	"dortaquillas": {"len": 122, "dep": 32, "paredes": "", "archivo": "taquillas-gpt"},
 	"dorinodoro": {"len": 38, "dep": 44, "paredes": "", "archivo": "inodoro-gpt"},
 	"dorpuesto": {"len": 200, "dep": 44, "paredes": "", "archivo": "puesto-gpt", "luz": Color("#6fb4e8")},
+	# Los del quirófano de la torre (26 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "qui*"): la mesa de operaciones, la máquina de
+	# anestesia, el robot cirujano, la mesa del instrumental, el fregadero de los cirujanos y la jaula de las bombonas (de adorno); y la camilla
+	# de la morgue sin nadie (tools/camilla_vacia.py)
+	"quimesa": {"len": 184, "dep": 44, "paredes": "", "archivo": "mesa-gpt"},
+	"quianestesia": {"len": 88, "dep": 36, "paredes": "", "archivo": "anestesia-gpt"},
+	"quirobot": {"len": 88, "dep": 44, "paredes": "", "archivo": "robot-gpt"},
+	"quiinstrumental": {"len": 108, "dep": 36, "paredes": "", "archivo": "instrumental-gpt"},
+	"quifregadero": {"len": 182, "dep": 40, "paredes": "", "archivo": "fregadero-gpt"},
+	"quibombonas": {"len": 124, "dep": 36, "paredes": "", "archivo": "bombonas-gpt"},
+	"morcamilla_vacia": {"len": 140, "dep": 32, "paredes": "", "archivo": "camilla-gpt"},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
 	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
@@ -1449,6 +1459,37 @@ const SALAS := {
 	"aislamiento-dormitorios": {"colocados": {
 		"abajo": [["dorcama_deshecha", 4.5, "libre", 6.4], ["dormonitor", 6.6, "libre", 5.3]],
 		"arriba": [["dorcama_deshecha", 4.5, "libre", 3.7], ["dormonitor", 6.6, "libre", 2.6]]}},
+	# (25 dic, el dueño) el quirófano, en cinco estancias (Tienda.PLANOS "quirofano"). La sala de operaciones (24 × 15): suelta en medio, que se
+	# pueda rodear, la mesa con el robot cirujano detrás, la lámpara a un lado y la máquina de anestesia y el monitor al otro; delante, la mesa
+	# del instrumental. En la pared de arriba, la estantería, la nevera, el esterilizador y los cubos
+	"tienda-quirofano": {"colocados": {
+		"abajo": [["quirobot", 12.0, "libre", 5.4], ["quimesa", 12.0, "libre", 7.1], ["morlampara", 7.3, "libre", 7.4, "espejo"],
+			["quianestesia", 16.8, "libre", 6.8], ["dormonitor", 19.2, "libre", 6.8], ["quiinstrumental", 8.0, "libre", 10.4],
+			["labestanteria", 2.0], ["lablautoclave", 5.6], ["labfnevera", 18.6], ["labrmesa", 21.2], ["labrcubo", 23.2]],
+		"arriba": [["quirobot", 12.0, "libre", 7.4], ["quimesa", 12.0, "libre", 9.1], ["morlampara", 7.3, "libre", 9.4, "espejo"],
+			["quianestesia", 16.8, "libre", 8.8], ["dormonitor", 19.2, "libre", 8.8], ["quiinstrumental", 8.0, "libre", 12.2],
+			["labestanteria", 2.0], ["lablautoclave", 5.6], ["labfnevera", 18.6], ["labrmesa", 21.2], ["labrcubo", 23.2]]}},
+	# el preoperatorio (29 × 11; se entra por él): el mostrador, las taquillas y el armario de batas en la pared de arriba, un banco y dos camillas
+	"preoperatorio-quirofano": {"colocados": {
+		"abajo": [["mormostrador", 12.0, "libre", 4.0], ["dortaquillas", 17.1], ["dortaquillas", 21.0], ["labvarmario", 27.2], ["labvbanco", 12.0, "libre", 8.0],
+			["morcamilla_vacia", 18.2, "libre", 6.2], ["morcamilla_vacia", 26.4, "libre", 7.4], ["labvbanco", 2.4]],
+		"arriba": [["mormostrador", 12.0, "libre", 4.0], ["dortaquillas", 17.3], ["dortaquillas", 21.2], ["labvarmario", 25.0], ["labvbanco", 12.0, "libre", 6.8],
+			["morcamilla_vacia", 18.6, "libre", 5.6], ["morcamilla_vacia", 25.6, "libre", 5.6], ["labvbanco", 2.4]]}},
+	# el lavado de cirujanos (9 × 15): el fregadero de los tres grifos y el armario de batas en la pared de arriba (con la puerta arriba, el
+	# armario no cabe), y un banco
+	"lavado_cirujanos-quirofano": {"colocados": {
+		"abajo": [["quifregadero", 3.1], ["labvarmario", 7.5], ["labvbanco", 4.0, "libre", 7.0]],
+		"arriba": [["quifregadero", 3.0], ["labvbanco", 4.0, "libre", 7.6]]}},
+	# el almacén de gases (16 × 11): las jaulas de las bombonas en la pared de arriba (de adorno: no explotan) y, sueltos, un palé y un carro
+	"gases-quirofano": {"colocados": {
+		"abajo": [["quibombonas", 2.2], ["quibombonas", 10.4], ["quibombonas", 14.0], ["labfpale", 3.4, "libre", 6.6], ["lablcarro", 5.3]],
+		"arriba": [["quibombonas", 2.2], ["quibombonas", 6.2], ["quibombonas", 10.2], ["labfcajas", 14.0], ["labfpale", 3.4, "libre", 5.6], ["lablcarro", 9.0, "libre", 5.6]]}},
+	# la reanimación (11 × 15): las camas de los recién operados, con sus monitores
+	"reanimacion-quirofano": {"colocados": {
+		"abajo": [["dorcama", 1.6], ["dorcama_deshecha", 5.5], ["dorcama", 9.4], ["dormonitor", 3.55, "libre", 0.7], ["dormonitor", 7.45, "libre", 0.7],
+			["dorcama_deshecha", 9.4, "libre", 8.8], ["dormonitor", 7.45, "libre", 7.7]],
+		"arriba": [["dorcama", 1.6], ["dorcama_deshecha", 9.9], ["dormonitor", 3.55, "libre", 0.7], ["dormonitor", 7.85, "libre", 0.7],
+			["dorcama_deshecha", 5.5, "libre", 10.6], ["dorcama", 9.4, "libre", 10.6], ["dormonitor", 7.45, "libre", 9.5]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
 	# cultivo con flores y la última con brotes (dos cámaras con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista).
