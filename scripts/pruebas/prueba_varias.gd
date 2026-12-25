@@ -7094,12 +7094,13 @@ func probar_salas_torre() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --entrar-morgue" (23 dic): la puerta de la morgue en el pasillo, con su cartel, y entrar por ella
-func probar_entrar_morgue() -> void:
+# Con "-- --captura --edificio torre --entrar-morgue" (23 dic) o "--entrar-dormitorios" (25 dic): la puerta de esa sala en el pasillo, con su cartel, y
+# entrar por ella. Foto: captura-entrar-<sala>-puerta.png
+func probar_entrar_sala(tipo: String) -> void:
 	for i in 60:
 		Planta.semilla = 7000 + i
 		var p: Dictionary = Planta.generar(2, edificio, jefe_de(2))
-		if p.sitios.any(func(s): return s.get("tienda", "") == "morgue" and s.apt.entrada.lado == "abajo"):
+		if p.sitios.any(func(s): return s.get("tienda", "") == tipo and s.apt.entrada.lado == "abajo"):
 			break
 	nueva_planta(2)
 	Planta.semilla = 0
@@ -7109,17 +7110,17 @@ func probar_entrar_morgue() -> void:
 	johnny.invencible = true
 	for puerta in mapa.puertas:
 		var salida: Dictionary = planta.sitios[0].salidas[puerta.indice]
-		if salida.get("a", 0) > 0 and planta.sitios[salida.a].get("tienda", "") == "morgue":
+		if salida.get("a", 0) > 0 and planta.sitios[salida.a].get("tienda", "") == tipo:
 			johnny.position = puerta.position + Vector2(0, 60)
 			johnny.get_node("Camara").reset_smoothing()
 			await get_tree().create_timer(0.4).timeout
-			Captura.foto("captura-entrar-morgue-puerta.png")
+			Captura.foto("captura-entrar-%s-puerta.png" % tipo)
 			cruzar(puerta.indice)
 			break
 	await get_tree().create_timer(2.0).timeout
-	print("Morgue: por su puerta se llega a «%s», cerrada %s (esperado: morgue, true)" % [planta.sitios[aqui].get("tienda", ""), cerrada])
-	if planta.sitios[aqui].get("tienda", "") != "morgue":
-		Captura.fallar("morgue: su puerta no lleva a ella")
+	print("%s: por su puerta se llega a «%s», cerrada %s (esperado: %s, true)" % [tipo.capitalize(), planta.sitios[aqui].get("tienda", ""), cerrada, tipo])
+	if planta.sitios[aqui].get("tienda", "") != tipo:
+		Captura.fallar("%s: su puerta no lleva a ella" % tipo)
 		return
 	get_tree().quit()
 

@@ -108,8 +108,8 @@ const TIPOS := {
 	"morgue": {"nombre": "Morgue", "neon": "MORGUE", "salas": ["recepcion", "autopsias", "incinerador"], "venta": "Depósito de cadáveres",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (25 dic, el dueño) los dormitorios de ensayo, donde dormían los sujetos de pruebas: del mismo tamaño, en cinco estancias (su plano,
-	# PLANOS "dormitorios"); la sala grande es el dormitorio común ("venta"). Una sala normal, sin evento (lo decidió él). De momento,
-	# sin salir en la partida (Planta.SALAS_TORRE): se juega en F9 («Ir a») y se mira con --departamentos --tipo dormitorios
+	# PLANOS "dormitorios"); la sala grande es el dormitorio común ("venta"). Una sala normal, sin evento (lo decidió él). Sale en
+	# la partida desde el 25 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo dormitorios
 	"dormitorios": {"nombre": "Dormitorios de ensayo", "neon": "DORMITORIOS", "salas": ["ingreso", "duchas", "observacion", "aislamiento"], "venta": "Dormitorio común",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
