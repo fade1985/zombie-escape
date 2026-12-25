@@ -576,6 +576,14 @@ MUEBLES = {
     "mormostrador": ("assets/sources/morgue-gpt/mostrador-gpt.webp", "assets/sprites/mueble-mormostrador.png", 100, 41, True, (), "negro"),
     "morincinerador": ("assets/sources/morgue-gpt/incinerador-gpt.webp", "assets/sprites/mueble-morincinerador.png", 80, 77, True, (), "negro"),
     "morbolsas": ("assets/sources/morgue-gpt/bolsas-gpt.webp", "assets/sprites/mueble-morbolsas.png", 34, 35, True, (), "negro"),
+    # Los de los dormitorios de ensayo de la torre (25 dic, el dueño; de sus fotos): la cama de hospital, hecha y deshecha, el monitor con su
+    # gotero, las taquillas, el inodoro de acero y el puesto de vigilancia con sus seis pantallas
+    "dorcama": ("assets/sources/dormitorios-gpt/cama-gpt.webp", "assets/sprites/mueble-dorcama.png", 34, 72, True, (), "negro"),
+    "dorcama_deshecha": ("assets/sources/dormitorios-gpt/cama-deshecha-gpt.webp", "assets/sprites/mueble-dorcama_deshecha.png", 35, 72, True, (), "negro"),
+    "dormonitor": ("assets/sources/dormitorios-gpt/monitor-gpt.webp", "assets/sprites/mueble-dormonitor.png", 26, 60, True, (), "negro"),
+    "dortaquillas": ("assets/sources/dormitorios-gpt/taquillas-gpt.webp", "assets/sprites/mueble-dortaquillas.png", 61, 62, True, (), "negro"),
+    "dorinodoro": ("assets/sources/dormitorios-gpt/inodoro-gpt.webp", "assets/sprites/mueble-dorinodoro.png", 19, 44, True, (), "negro"),
+    "dorpuesto": ("assets/sources/dormitorios-gpt/puesto-gpt.webp", "assets/sprites/mueble-dorpuesto.png", 100, 63, True, (), "negro"),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en

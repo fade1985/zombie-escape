@@ -181,6 +181,14 @@ const MUEBLES := {
 	"mormostrador": {"len": 200, "dep": 40, "paredes": "", "archivo": "mostrador-gpt"},
 	"morincinerador": {"len": 160, "dep": 60, "paredes": "", "archivo": "incinerador-gpt", "luz": Color("#ff9a4a")},
 	"morbolsas": {"len": 68, "dep": 30, "paredes": "", "archivo": "bolsas-gpt"},
+	# Los de los dormitorios de ensayo de la torre (25 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "dor*"): la cama de hospital,
+	# hecha y deshecha, vista desde los pies; el monitor con su gotero; las taquillas; el inodoro de acero y el puesto de vigilancia
+	"dorcama": {"len": 66, "dep": 116, "paredes": "", "archivo": "cama-gpt"},
+	"dorcama_deshecha": {"len": 66, "dep": 116, "paredes": "", "archivo": "cama-deshecha-gpt"},
+	"dormonitor": {"len": 36, "dep": 20, "paredes": "", "archivo": "monitor-gpt"},
+	"dortaquillas": {"len": 122, "dep": 32, "paredes": "", "archivo": "taquillas-gpt"},
+	"dorinodoro": {"len": 38, "dep": 44, "paredes": "", "archivo": "inodoro-gpt"},
+	"dorpuesto": {"len": 200, "dep": 44, "paredes": "", "archivo": "puesto-gpt", "luz": Color("#6fb4e8")},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
 	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
@@ -1407,6 +1415,40 @@ const SALAS := {
 	"incinerador-morgue": {"colocados": {
 		"abajo": [["morincinerador", 13.2], ["morbolsas", 16.8], ["morbolsas", 4.0], ["labrcubo", 1.0]],
 		"arriba": [["morincinerador", 9.0], ["morbolsas", 12.8], ["morbolsas", 15.2], ["labrcubo", 1.0]]}},
+	# (25 dic, el dueño) los dormitorios de ensayo, en cinco estancias (Tienda.PLANOS "dormitorios"). El dormitorio común (29 × 15): dos filas
+	# de camas, unas hechas y otras deshechas, con monitores entre ellas y un pasillo en medio; sin cama delante de ninguna puerta (las dos de
+	# la pared larga, en 6 y 20, y la de observación, a la izquierda: por eso la segunda fila tiene una menos)
+	"tienda-dormitorios": {"colocados": {
+		"abajo": [["dorcama_deshecha", 2.2], ["dorcama", 9.2], ["dorcama_deshecha", 13.0], ["dorcama", 16.8], ["dorcama", 23.4], ["dorcama_deshecha", 27.2],
+			["dormonitor", 4.2, "libre", 0.7], ["dormonitor", 11.1, "libre", 0.7], ["dormonitor", 25.3, "libre", 0.7],
+			["dorcama", 9.2, "libre", 8.8], ["dorcama_deshecha", 13.0, "libre", 8.8], ["dorcama_deshecha", 16.8, "libre", 8.8],
+			["dorcama_deshecha", 23.4, "libre", 8.8], ["dorcama", 27.2, "libre", 8.8],
+			["dormonitor", 14.9, "libre", 7.7], ["dormonitor", 25.3, "libre", 7.7], ["lablcarro", 20.1, "libre", 0.6]],
+		"arriba": [["dorcama_deshecha", 2.2], ["dorcama", 9.2], ["dorcama_deshecha", 13.0], ["dorcama", 16.8], ["dorcama", 23.4], ["dorcama_deshecha", 27.2],
+			["dormonitor", 11.1, "libre", 0.7], ["dormonitor", 25.3, "libre", 0.7],
+			["dorcama", 9.2, "libre", 10.6], ["dorcama_deshecha", 13.0, "libre", 10.6], ["dorcama_deshecha", 16.8, "libre", 10.6],
+			["dorcama_deshecha", 23.4, "libre", 10.6], ["dorcama", 27.2, "libre", 10.6],
+			["dormonitor", 14.9, "libre", 9.5], ["dormonitor", 25.3, "libre", 9.5], ["lablcarro", 20.1, "libre", 10.6]]}},
+	# el ingreso (18 × 11; se entra por él): las taquillas y el armario de la ropa limpia en la pared de arriba, el mostrador y un banco
+	"ingreso-dormitorios": {"colocados": {
+		"abajo": [["dortaquillas", 6.1], ["dortaquillas", 9.9], ["labvarmario", 16.2], ["mormostrador", 7.2, "libre", 5.2], ["labvbanco", 4.0, "libre", 9.2]],
+		"arriba": [["dortaquillas", 2.4], ["dortaquillas", 6.2], ["labvarmario", 16.2], ["mormostrador", 7.2, "libre", 4.0], ["labvbanco", 8.2, "libre", 6.8]]}},
+	# los aseos y duchas (17 × 11): en la pared de arriba, tres duchas a la izquierda de la puerta y tres inodoros y un lavamanos a la derecha; y un banco
+	"duchas-dormitorios": {"colocados": {
+		"abajo": [["showertray", 1.2], ["showertray", 3.45], ["showertray", 5.7], ["dorinodoro", 10.4], ["dorinodoro", 12.0], ["dorinodoro", 13.6],
+			["labvlavamanos", 15.6], ["labvbanco", 12.0, "libre", 6.5]],
+		"arriba": [["showertray", 1.2], ["showertray", 3.45], ["showertray", 5.7], ["dorinodoro", 10.4], ["dorinodoro", 12.0], ["dorinodoro", 13.6],
+			["labvlavamanos", 15.6], ["labvbanco", 12.0, "libre", 5.0]]}},
+	# la sala de observación (16 × 15): los puestos de vigilancia en la pared de arriba, con sus sillas (dos con la puerta abajo; con la puerta
+	# arriba, esa pared tiene dos puertas y solo cabe uno), la nevera de los medicamentos y, suelta en medio, la mesa de las muestras
+	"observacion-dormitorios": {"colocados": {
+		"abajo": [["dorpuesto", 3.4], ["dorpuesto", 9.8], ["labfnevera", 14.6], ["labsilla_detras", 3.4, "libre", 2.4], ["labsilla_detras", 9.8, "libre", 2.4],
+			["labtubos", 8.0, "libre", 7.6]],
+		"arriba": [["dorpuesto", 8.5], ["labfnevera", 1.3], ["labsilla_detras", 8.5, "libre", 2.4], ["labtubos", 8.5, "libre", 8.6]]}},
+	# la habitación de aislamiento (9 × 11): una sola cama, suelta en medio, que se pueda rodear, y su monitor
+	"aislamiento-dormitorios": {"colocados": {
+		"abajo": [["dorcama_deshecha", 4.5, "libre", 6.4], ["dormonitor", 6.6, "libre", 5.3]],
+		"arriba": [["dorcama_deshecha", 4.5, "libre", 3.7], ["dormonitor", 6.6, "libre", 2.6]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
 	# cultivo con flores y la última con brotes (dos cámaras con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista).

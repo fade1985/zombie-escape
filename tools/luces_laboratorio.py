@@ -40,12 +40,16 @@ LUCES = {
     "morcajones": [(49, 7, 51, 9, A_RATOS, "#4ef03a")],
     "morcajones_abierto": [(49, 7, 51, 9, A_RATOS, "#4ef03a")],
     "morlampara": [(22, 1, 27, 5, FIJA)],
+    # los de los dormitorios de ensayo (25 dic): la pantalla del monitor (sus latidos corren: ONDAS) y las seis del puesto, con el piloto del micrófono
+    "dormonitor": [(10, 3, 23, 12, FIJA)],
+    "dorpuesto": [(5, 1, 34, 15, FIJA), (36, 1, 64, 15, FIJA), (67, 1, 95, 15, A_RATOS), (5, 17, 34, 31, FIJA), (36, 17, 64, 31, FIJA), (67, 17, 95, 31, FIJA),
+                  (75, 41, 76, 42, LENTO, "#ff4a40")],
     # y las de las otras estancias del animalario: la pantalla del filtro de aire de las jaulas y la de la báscula, con sus tres botones
     "animfiltro": [(49, 18, 55, 22, FIJA, "#ff6a70")],
     "animbascula": [(2, 2, 9, 5, FIJA, "#35c858"), (3, 6, 4, 7, A_RATOS, "#ff4a40"), (5, 6, 6, 7, LENTO, "#ffc040"), (7, 6, 8, 7, FIJA, "#40f050")],
 }
 # la gráfica que corre hacia la izquierda: su zona, que da una vuelta entera en los ocho cuadros (sus dos puntas casan)
-ONDAS = {"animpuesto": (30, 2, 51, 17)}
+ONDAS = {"animpuesto": (30, 2, 51, 17), "dormonitor": (10, 3, 23, 12)}
 # la luna morada de la placa de Velaria, también por su color: todo lo morado vivo de esta zona
 LUNAS = {"animterrario": (55, 69, 64, 78), "animterrario_rota": (55, 69, 64, 78)}
 # lo que se ve tras un cristal con su luz dentro (el terrario entero: para que se vea a la reina a oscuras): su zona y cuánto luce (0-255)

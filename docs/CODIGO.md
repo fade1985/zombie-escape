@@ -487,11 +487,15 @@ en una línea.
   cajones; se levantan una y otra vez hasta que los pilla el suelo del incinerador (`FogonesDamero.quemar_zombis` → `quemar_del_todo`), y solo
   entonces cuentan y dan premio. Con dos levantados sin quemar a ninguno, una pista; con otros dos, la segunda.
   Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Pruebas: `--captura --edificio torre --morgue` y `--morgue-evento`; su puerta, `--entrar-morgue`.
-  **Dormitorios de ensayo** (25 dic, tipo `dormitorios` de `Tienda.TIPOS`; se están haciendo: sin muebles, y **sin salir en la partida**, que saca
+  **Dormitorios de ensayo** (25 dic, tipo `dormitorios` de `Tienda.TIPOS`; se están haciendo: con sus muebles, y **sin salir en la partida**, que saca
   las de `Planta.SALAS_TORRE`): una sala normal, sin evento (el dueño), con una horda solo de sujetos de pruebas (`Planta.SOLO_DE`). Suelo, pared,
   puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `dormitorios`, letras `g d o c`): el **Ingreso de sujetos** (`ingreso`, se
   entra por él), el **Dormitorio común** (la grande, uso `tienda`), los **Aseos y duchas** (`duchas`), la **Sala de observación** (`observacion`) y
-  la **Habitación de aislamiento** (`aislamiento`, la única sin otra salida, se abre a observación). Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
+  la **Habitación de aislamiento** (`aislamiento`, la única sin otra salida, se abre a observación).
+  Muebles (`dor*`, de fotos del dueño y GPT, `tools/muebles_gpt.py`; textos en `assets/sources/dormitorios-gpt/`): la cama de hospital, hecha y
+  deshecha (`dorcama`, `dorcama_deshecha`), el monitor con su gotero (`dormonitor`, con los latidos corriendo), las taquillas (`dortaquillas`), el inodoro
+  (`dorinodoro`) y el puesto de vigilancia (`dorpuesto`); lo que luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue y los
+  vestuarios. Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
   Velaria)». Prueba: `--captura --edificio torre --dormitorios`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
