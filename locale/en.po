@@ -2700,6 +2700,18 @@ msgid "Dormitorio común"
 msgstr "Shared Dormitory"
 
 #: scripts/mapa/tienda.gd
+msgid "Quirófano"
+msgstr "Surgery Ward"
+
+#: scripts/mapa/tienda.gd
+msgid "QUIROFANO"
+msgstr "SURGERY"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de operaciones"
+msgstr "Operating Room"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2806,6 +2818,22 @@ msgstr "Observation Room"
 #: scripts/mapa/tienda.gd
 msgid "Habitación de aislamiento"
 msgstr "Isolation Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Preoperatorio"
+msgstr "Pre-op"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado de cirujanos"
+msgstr "Scrub Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Almacén de gases"
+msgstr "Gas Storage"
+
+#: scripts/mapa/tienda.gd
+msgid "Reanimación"
+msgstr "Recovery Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

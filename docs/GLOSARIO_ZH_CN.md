@@ -199,6 +199,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | 温室 · 栽培大厅 · 移栽室 · 育苗室 · 干燥与提取室 |
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | 停尸房 · 遗体冷藏室 · 遗体接收处 · 验尸室 · 焚化室 |
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | 试验宿舍 · 集体宿舍 · 实验对象登记处 · 卫生间和淋浴间 · 观察室 · 隔离室 |
+| Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | 手术区 · 手术室 · 术前准备室 · 外科洗手间 · 气体储藏室 · 术后恢复室 |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | 法医 · 不死者 |
 | Logros: Reestructuración · Horas extra | 企业重组 · 加班 |
 | Tutoriales: Peligros de la torre | 大厦里的危险 |

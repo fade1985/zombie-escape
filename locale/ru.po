@@ -2704,6 +2704,18 @@ msgid "Dormitorio común"
 msgstr "Общая спальня"
 
 #: scripts/mapa/tienda.gd
+msgid "Quirófano"
+msgstr "Операционный блок"
+
+#: scripts/mapa/tienda.gd
+msgid "QUIROFANO"
+msgstr "ОПЕРБЛОК"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de operaciones"
+msgstr "Операционная"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2810,6 +2822,22 @@ msgstr "Комната наблюдения"
 #: scripts/mapa/tienda.gd
 msgid "Habitación de aislamiento"
 msgstr "Изолятор"
+
+#: scripts/mapa/tienda.gd
+msgid "Preoperatorio"
+msgstr "Предоперационная"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado de cirujanos"
+msgstr "Комната мытья рук хирургов"
+
+#: scripts/mapa/tienda.gd
+msgid "Almacén de gases"
+msgstr "Склад газов"
+
+#: scripts/mapa/tienda.gd
+msgid "Reanimación"
+msgstr "Палата пробуждения"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

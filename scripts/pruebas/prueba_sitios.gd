@@ -4080,40 +4080,43 @@ func probar_invernadero() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --dormitorios" (25 dic): los dormitorios de ensayo, entrando como desde F9 («Ir a»), con la puerta
-# abajo y arriba. Cuántos hay en cada estancia, todos sujetos de pruebas (Planta.SOLO_DE). Fotos: captura-dormitorios-<lado>-<estancia>.png
-# y, con la cámara alejada, captura-dormitorios-<lado>-entera.png
-func probar_dormitorios() -> void:
+# Con "-- --captura --edificio torre --dormitorios" o "--quirofano" (25 dic): esa sala de la torre (las que no llevan evento), entrando como
+# desde F9 («Ir a»), con la puerta abajo y arriba. Cuántos hay en cada estancia, todos de los suyos (Planta.SOLO_DE). Fotos:
+# captura-<tienda>-<lado>-<estancia>.png y, con la cámara alejada, captura-<tienda>-<lado>-entera.png
+func probar_sala_normal(tienda: String, estancias: int) -> void:
 	for lado in ["abajo", "arriba"]:
 		for intento in 60:
 			Planta.semilla = 3500 + intento
-			await ir_a_sala_de_torre("dormitorios")
-			if planta.sitios[aqui].get("tienda", "") == "dormitorios" and planta.sitios[aqui].apt.entrada.lado == lado:
+			await ir_a_sala_de_torre(tienda)
+			if planta.sitios[aqui].get("tienda", "") == tienda and planta.sitios[aqui].apt.entrada.lado == lado:
 				break
 		Planta.semilla = 0
 		var sitio: Dictionary = planta.sitios[aqui]
-		if sitio.get("tienda", "") != "dormitorios" or sitio.apt.entrada.lado != lado:
-			Captura.fallar("no se entra en los dormitorios de ensayo con la puerta %s" % lado)
+		if sitio.get("tienda", "") != tienda or sitio.apt.entrada.lado != lado:
+			Captura.fallar("no se entra en %s con la puerta %s" % [tienda, lado])
 			return
 		johnny.invencible = true
 		johnny.modo = "quieto"
 		await get_tree().create_timer(0.6).timeout
 		var por_sala := {}
 		for z in get_tree().get_nodes_in_group("zombis"):
-			if z.get_meta("tipo", "") != "durmiente_sujeto":
-				Captura.fallar("dormitorios: hay un «%s» (solo sujetos de pruebas)" % z.get_meta("tipo", ""))
+			if not z.get_meta("tipo", "") in Planta.SOLO_DE[tienda]:
+				Captura.fallar("%s: hay un «%s» (solo %s)" % [tienda, z.get_meta("tipo", ""), Planta.SOLO_DE[tienda]])
 				return
 			var uso: String = sitio.apt.salas[mapa.zona_en(z.position)].uso
 			por_sala[uso] = por_sala.get(uso, 0) + 1
 			z.queue_free()
-		print("Dormitorios (puerta %s): sitio «%s» (esperado: Dormitorios de ensayo), %d estancias (esperado: 5), sujetos %s" % [lado,
-			sitio.nombre, sitio.apt.salas.size(), por_sala])
+		print("%s (puerta %s): sitio «%s», %d estancias (esperado: %d), durmientes %s" % [tienda, lado, sitio.nombre,
+			sitio.apt.salas.size(), estancias, por_sala])
+		if sitio.apt.salas.size() != estancias:
+			Captura.fallar("%s: %d estancias en vez de %d" % [tienda, sitio.apt.salas.size(), estancias])
+			return
 		var camara: Camera2D = johnny.get_node("Camara")
 		for s in sitio.apt.salas:
 			johnny.position = Vector2(s.c0 + s.ancho / 2.0, s.f0 + s.fondo / 2.0) * 32.0
 			camara.reset_smoothing()
 			await get_tree().create_timer(0.5).timeout
-			Captura.foto("captura-dormitorios-%s-%s.png" % [lado, s.uso])
+			Captura.foto("captura-%s-%s-%s.png" % [tienda, lado, s.uso])
 		# todo de una vez: sin límites y alejada (dentro solo se ven las estancias por las que ya ha pasado)
 		camara.limit_left = -10000
 		camara.limit_right = 10000
@@ -4123,7 +4126,7 @@ func probar_dormitorios() -> void:
 		johnny.position = Vector2(sitio.apt.cols, sitio.apt.filas) * 16.0
 		camara.reset_smoothing()
 		await get_tree().create_timer(0.5).timeout
-		Captura.foto("captura-dormitorios-%s-entera.png" % lado)
+		Captura.foto("captura-%s-%s-entera.png" % [tienda, lado])
 		camara.zoom = Vector2.ONE
 	get_tree().quit()
 

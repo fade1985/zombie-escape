@@ -110,9 +110,9 @@ const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "vene
 	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_forense": 1.0}
 # Las salas donde solo salen unos durmientes concretos (22 y 23 dic, el dueño: en el invernadero, los científicos; en la morgue, las
 # secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd;
-# y en los dormitorios de ensayo, los sujetos de pruebas, 25 dic)
+# en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
-	"dormitorios": ["durmiente_sujeto"]}
+	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"]}
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
 const BASE := 5.0

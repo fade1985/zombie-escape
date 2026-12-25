@@ -208,6 +208,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Invernadero de la torre (20 dic): Invernadero · Nave de cultivo · Vestíbulo de trasplantes · Germinación · Secadero y extracción | Estufa · Área de cultivo · Sala de transplantes · Sala de germinação · Secagem e extração |
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Necrotério · Depósito de cadáveres · Recepção de corpos · Sala de autópsia · Sala do incinerador |
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Dormitórios de teste · Dormitório coletivo · Admissão de cobaias · Banheiros e chuveiros · Sala de observação · Quarto de isolamento |
+| Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Centro cirúrgico · Sala de cirurgia · Pré-operatório · Lavabo cirúrgico · Depósito de gases · Sala de recuperação |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | o legista · o não morto |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |

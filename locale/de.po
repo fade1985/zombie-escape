@@ -2700,6 +2700,18 @@ msgid "Dormitorio común"
 msgstr "Gemeinschaftsschlafsaal"
 
 #: scripts/mapa/tienda.gd
+msgid "Quirófano"
+msgstr "OP-Bereich"
+
+#: scripts/mapa/tienda.gd
+msgid "QUIROFANO"
+msgstr "OP-BEREICH"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de operaciones"
+msgstr "Operationssaal"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Lager"
 
@@ -2806,6 +2818,22 @@ msgstr "Beobachtungsraum"
 #: scripts/mapa/tienda.gd
 msgid "Habitación de aislamiento"
 msgstr "Isolierzimmer"
+
+#: scripts/mapa/tienda.gd
+msgid "Preoperatorio"
+msgstr "OP-Vorbereitung"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado de cirujanos"
+msgstr "Waschraum der Chirurgen"
+
+#: scripts/mapa/tienda.gd
+msgid "Almacén de gases"
+msgstr "Gaslager"
+
+#: scripts/mapa/tienda.gd
+msgid "Reanimación"
+msgstr "Aufwachraum"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

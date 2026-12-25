@@ -2696,6 +2696,18 @@ msgid "Dormitorio común"
 msgstr "集体宿舍"
 
 #: scripts/mapa/tienda.gd
+msgid "Quirófano"
+msgstr "手术区"
+
+#: scripts/mapa/tienda.gd
+msgid "QUIROFANO"
+msgstr "手术区"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de operaciones"
+msgstr "手术室"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2802,6 +2814,22 @@ msgstr "观察室"
 #: scripts/mapa/tienda.gd
 msgid "Habitación de aislamiento"
 msgstr "隔离室"
+
+#: scripts/mapa/tienda.gd
+msgid "Preoperatorio"
+msgstr "术前准备室"
+
+#: scripts/mapa/tienda.gd
+msgid "Lavado de cirujanos"
+msgstr "外科洗手间"
+
+#: scripts/mapa/tienda.gd
+msgid "Almacén de gases"
+msgstr "气体储藏室"
+
+#: scripts/mapa/tienda.gd
+msgid "Reanimación"
+msgstr "术后恢复室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
