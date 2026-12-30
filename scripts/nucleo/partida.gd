@@ -742,8 +742,6 @@ func montar(idx: int, por: int, fundir := true) -> void:
 		tutorial("trasteros")   # (cómo van los supervivientes: el «!» de su puerta en la sala de mantenimiento)
 	if sitio.get("peligros", []).any(func(p): return p.tipo in ["frio", "fuego", "agua"]):
 		tutorial("peligros")   # (la cámara frigorífica, la cocina o el agua de las tiendas del centro comercial)
-	elif sitio.get("peligros", []).any(func(p): return p.tipo in ["viento", "camaras", "gas"]):
-		tutorial("peligros_torre")   # (el ventanal de Marketing, las cámaras de Seguridad o el gas de Recursos Humanos)
 	if fundir:
 		await create_tween().set_ignore_time_scale().tween_property(negro, "modulate:a", 0.0, FUNDIDO).finished
 	cambiando = false
@@ -2429,11 +2427,11 @@ func sangre(tipo: String, zombi: Node2D) -> void:
 # Red de seguridad (10 nov): un zombi (o un jefe) con el centro dentro de un muro o fuera del mapa no se puede matar, y
 # mientras quede uno la puerta no se abre y el combate no se termina. Si lleva ahí medio segundo seguido (lo normal es que
 # no pase nunca: los empujones van con move_and_slide y paran en la pared), vuelve al suelo libre más cercano y, si no
-# hay ninguno, se quita sin contarlo. Los que salen volando por el ventanal roto (meta "ventana") ya están muertos
+# hay ninguno, se quita sin contarlo.
 const ATASCADO := 0.5
 func rescatar_atascados(delta: float) -> void:
 	for z in get_tree().get_nodes_in_group("zombis"):
-		if z.has_meta("ventana") or z.get("estado") == "muerto" or z.get("bajo_tierra"):   # (la rata topo pasa por debajo de los tabiques)
+		if z.get("estado") == "muerto" or z.get("bajo_tierra"):   # (la rata topo pasa por debajo de los tabiques)
 			continue
 		if mapa.zona_en(z.position) >= 0:
 			if z.has_meta("atascado"):
@@ -2483,16 +2481,12 @@ func meter_zombi(tipo: String, donde: Vector2) -> Node2D:
 		zombi.prendido.connect(logros.zombi_prendido)
 	zombi.murio.connect(func():
 		if de_mentira:
-			if not zombi.has_meta("ventana"):
-				sangre(tipo, zombi)
+			sangre(tipo, zombi)
 			return
 		muertos += 1
 		contar_matado(Bestiario.de(zombi))   # el de ahora: el gerente o el doctor, ya mutados, cuentan como lo que son
 		var ardia: bool = zombi.get("arder_t") != null and zombi.arder_t > 0.0
 		logros.zombi_muerto(johnny.huecos[johnny.mano], ardia)
-		# tirado por el ventanal roto de la torre (peligros/viento.gd): cuenta, pero ni sangre ni suelta nada
-		if zombi.has_meta("ventana"):
-			return
 		if Garaje.activo:   # en el garaje, solo su sangre y a veces munición (garaje.gd)
 			garaje.al_caer(zombi, tipo)
 			return

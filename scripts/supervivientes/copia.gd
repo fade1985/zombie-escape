@@ -2,10 +2,8 @@
 # que hacía las prácticas con el becario). Está encerrado en la sala de servidores de Informática. Al unirse no se
 # quiere ir sin llevarse los archivos de Velaria: se pone delante de los armarios de servidores, de espaldas, a
 # copiarlos (aliado.gd: "forzando", como el que fuerza la cerradura), la puerta del departamento se cierra y van
-# entrando zombis por las habitaciones, cada vez más. Hay que protegerle DURA segundos. Y cada ALARMA segundos el
-# programa de copia hace saltar una de las cámaras de seguridad de la sala grande (peligros/camaras.gd): se despiertan
-# todos y, la primera vez que llama esa cámara, llegan refuerzos por la puerta. Las cámaras rotas de un disparo ya no
-# saltan: romperlas antes ahorra sustos. Si lo tumban, como en la horda (no avanza hasta que Johnny lo levanta).
+# entrando zombis por las habitaciones, cada vez más. Hay que protegerle DURA segundos.
+# Si lo tumban, como en la horda (no avanza hasta que Johnny lo levanta).
 #
 # Lo monta supervivientes.gd: empezar() al unirse él al equipo y dibujar() en su capa de la pantalla. partida.gd
 # pregunta no_cruzar() antes de cruzar una puerta. Los números son provisionales.
@@ -16,7 +14,6 @@ const DURA := 60.0          # segundos de copia (no cuentan caído ni yendo a su
 const TOPE := 50            # zombis a la vez, como mucho
 const CADA := [3.2, 1.6]    # segundos entre grupo y grupo, al principio y al final
 const GRUPO := [3, 8]       # zombis por grupo, igual
-const ALARMA := 15.0        # cada cuánto hace saltar una cámara
 const TIPOS := [["lento", "normal", "normal", "durmiente_secretaria"],
 	["normal", "rapido", "durmiente_secretaria", "durmiente_directivo", "explosivo"]]   # la primera mitad y la segunda
 # Lo que dice (en español; sale con Idioma.t)
@@ -24,7 +21,6 @@ const TIPOS := [["lento", "normal", "normal", "durmiente_secretaria"],
 const FRASES := [
 	[0.02, "Me llevo los archivos de Velaria. ¡Cúbreme mientras se copian!"],
 	[0.15, "Cuatro mil carpetas… ¿quién guarda tanto?"],
-	[0.3, "¡Ay! El programa de copia ha hecho saltar las cámaras"],
 	[0.5, "¡Toma, esto estaba en el armario de los cables!"],
 	[0.65, "«Proyecto Sujeto 1»… esto no pinta bien"],
 	[0.8, "Copiando lo último…"],
@@ -37,7 +33,6 @@ var sup: Supervivientes
 var el: Aliado = null       # el informático mientras dura su rescate (null: no hay)
 var hecho := 0.0            # lo que lleva copiado (segundos)
 var grupo_t := 0.0
-var alarma_t := 0.0
 var frase_i := 0
 var levantando := 0.0
 var cuenta := false         # ya ha sonado el aviso de los últimos 10 segundos
@@ -58,7 +53,6 @@ func empezar(a: Aliado) -> void:
 	levantando = 0.0
 	cuenta = false
 	grupo_t = 3.0
-	alarma_t = ALARMA * 0.3
 	a.sitio_forzar = partida.planta.superviviente.pos
 	a.mira_forzar = Vector2.UP
 	a.forzando = true
@@ -112,11 +106,6 @@ func _physics_process(delta: float) -> void:
 	if not a.caido and DURA - hecho <= 10.0 and not cuenta:
 		cuenta = true
 		Sonido.tocar("jefe")
-	# las cámaras: cada ALARMA segundos salta una de las que sigan enteras
-	alarma_t -= delta
-	if alarma_t <= 0.0 and DURA - hecho > 5.0:
-		alarma_t = ALARMA
-		saltar_camara()
 	# los grupos de zombis, por las habitaciones del departamento
 	grupo_t -= delta
 	if grupo_t <= 0.0 and DURA - hecho > 3.0:
@@ -126,25 +115,6 @@ func _physics_process(delta: float) -> void:
 			sup.grupo(n, TIPOS[0 if hecho < DURA / 2.0 else 1], TOPE)
 	if hecho >= DURA:
 		acabar()
-
-
-# Las cámaras del departamento (su nodo), o null si no hay
-func camaras() -> Node2D:
-	for p in sup.partida.mapa.peligros:
-		if p.datos.tipo == "camaras":
-			return p
-	return null
-
-
-# Salta una de las cámaras enteras (si no queda ninguna, nada)
-func saltar_camara() -> void:
-	var c := camaras()
-	if c == null or c.alarma > 0.0:
-		return
-	var enteras: Array = range(c.datos.camaras.size()).filter(func(i): return not c.datos.camaras[i].rota)
-	if enteras.is_empty():
-		return
-	c.saltar(enteras.pick_random())
 
 
 # Copiado: se abre la puerta y él sigue en el equipo como los demás
@@ -207,9 +177,8 @@ func dibujar(capa: Control) -> void:
 
 # (Dormido desde el 9 dic, con su prueba quitada: el informático no sale hasta que se rehaga su sala.)
 # Con --captura --edificio torre --programador (prueba_supervivientes.gd): el informático en su sala de servidores; al
-# unirse, la copia con su barra (captura-programador-copia.png) y que no deja salir; una cámara que salta
-# (captura-programador-alarma.png); tumbarlo y levantarlo; acabar (captura-programador-fin.png). Luego lo suyo: la
-# tienda del ordenador un 15 % más barata, que con él cerca las cámaras no ven a Johnny y que abre el teclado del jefe
+# unirse, la copia con su barra (captura-programador-copia.png) y que no deja salir; tumbarlo y levantarlo; acabar (captura-programador-fin.png). Luego lo suyo: la
+# tienda del ordenador un 15 % más barata, que abre el teclado del jefe
 # sin el código; y su habitación en las viviendas (captura-programador-sala.png). Se deja el equipo y el guardado
 # como estaban
 func probar() -> void:
@@ -243,16 +212,6 @@ func probar() -> void:
 	johnny.get_node("Camara").reset_smoothing()
 	await get_tree().create_timer(0.3, false).timeout
 	Captura.foto("captura-programador-copia.png")
-	# una cámara salta (adelantando su cuenta)
-	alarma_t = 0.0
-	await get_tree().create_timer(0.3, false).timeout
-	var c := camaras()
-	print("Informático: cámaras %s · alarma %s" % [c != null, c.alarma > 0.0 if c else false])
-	if c:
-		johnny.position = c.ojo(0) + Vector2(80, 200)
-		johnny.get_node("Camara").reset_smoothing()
-		await get_tree().create_timer(0.3, false).timeout
-		Captura.foto("captura-programador-alarma.png")
 	# tumbarlo y levantarlo
 	for z in get_tree().get_nodes_in_group("zombis"):
 		z.queue_free()
@@ -280,7 +239,7 @@ func probar() -> void:
 	dejar(antes)
 
 
-# Lo suyo, ya rescatado: el precio de empleado; con él en el equipo, las cámaras no ven a Johnny y el teclado de la
+# Lo suyo, ya rescatado: el precio de empleado; con él en el equipo, el teclado de la
 # sala del jefe se abre sin código; y su habitación en las viviendas
 func probar_mejora(a: Aliado) -> void:
 	var partida: Node = sup.partida
@@ -292,25 +251,6 @@ func probar_mejora(a: Aliado) -> void:
 	Guardado.cambiar(func(x): x.rescatados = ["programador"])
 	print("Informático: precio de empleado, $1000 → $%d sin él y $%d con él (esperado: 1000, 850)" % [sin,
 		Supervivientes.precio(1000)])
-	var c := camaras()
-	if c:
-		# un sitio donde la cámara ve a Johnny (con el informático lejos), y luego con él al lado
-		a.position = Vector2(-5000, -5000)
-		var visto := -1
-		c.alarma = 0.0
-		for i in c.datos.camaras.size():
-			for d in range(60, 400, 20):
-				johnny.position = c.ojo(i) + Vector2.from_angle(c.angulo(i)) * d
-				if c.ve(i, johnny.global_position, johnny):
-					visto = i
-					break
-			if visto >= 0:
-				break
-		print("Informático: rotas %s · una cámara ve a Johnny sin él: la %d (esperado: una)" % [
-			c.datos.camaras.map(func(x): return x.rota), visto])
-		if visto >= 0:
-			a.position = johnny.position + Vector2(30, 0)
-			print("Informático: y con él al lado %s (esperado: false)" % [c.ve(visto, johnny.global_position, johnny)])
 	print("Informático: abre el código del jefe %s (esperado: true)" % [sup.abre_codigo()])
 	# su habitación en las viviendas, con él dentro
 	for x in sup.equipo:

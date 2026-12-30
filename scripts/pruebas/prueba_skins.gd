@@ -726,7 +726,7 @@ func foto_caras(skin: String) -> void:
 #     suelta la suya (de_jefe)
 #   - la taquilla: se elige cada una, Johnny cambia de hoja y su carta se ve entera (captura-skins-taquilla-<id>.png)
 #   - la cara de cada una en las 8 direcciones y con las otras armas (captura-skins-caras-<id>.png)
-#   - la directora («Despido»): un zombi dormido muere del primer golpe, también uno dormido por el gas
+#   - la directora («Despido»): un zombi dormido muere del primer golpe
 #     (captura-skins-torre-despido.png); sin la skin, o despierto, no
 #   - el informático: la linterna llega un 50 % más lejos (las cámaras que no le ven: dormidas desde el 9 dic)
 #   - el presentador: una caja de munición da un 30 % más, de verdad
@@ -796,14 +796,12 @@ func probar_skins_torre() -> void:
 
 	# ── La directora: «Despido» ──
 	var despidos := []
-	for caso in [["", "dormido"], ["directora", "despierto"], ["directora", "gas"], ["directora", "dormido"]]:
+	for caso in [["", "dormido"], ["directora", "despierto"], ["directora", "dormido"]]:
 		johnny.skin = caso[0]
 		var z: Node2D = meter_zombi("normal", johnny.position + Vector2(90, 0))
 		await get_tree().process_frame
 		z.vida = 500
 		z.dormido = caso[1] == "dormido"
-		if caso[1] == "gas":
-			z.gaseado = Peligros.GAS.duerme + 5.0
 		z.recibir_golpe(10, Vector2.ZERO)
 		await get_tree().create_timer(0.25).timeout
 		despidos.append("%s, %s: %s" % [Skins.nombre(caso[0]), caso[1],
@@ -813,7 +811,7 @@ func probar_skins_torre() -> void:
 		if z.estado != "muerto":
 			z.queue_free()
 	# (los jefes no duermen nunca: no tienen "dormido"; y si lo tuvieran, recibir_golpe() se los salta)
-	print("Despido: %s (esperado: Conserje dormido, vida 490; despierto, vida 490; gas y dormido, muerto)" % " · ".join(despidos))
+	print("Despido: %s (esperado: Conserje dormido, vida 490; despierto, vida 490; dormido, muerto)" % " · ".join(despidos))
 
 	# ── El informático: la linterna ──
 	var alcances := []

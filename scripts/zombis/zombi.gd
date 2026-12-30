@@ -95,7 +95,7 @@ var helor := 0.0           # lo que le ha enfriado el lanza hielo (0..1; enfriar
 var helor_espera := 0.0    # y cuánto hace que no le da el chorro (al rato, se le va pasando)
 var bloque: EfectoSuelo = null   # el bloque de hielo que le envuelve mientras está congelado (congelar)
 var en_anicos := false     # ha muerto congelado y ha reventado en añicos (reventar_hielo): ni cuerpo ni sangre
-var gaseado := 0.0         # dormido por el gas de las rejillas de Recursos Humanos (peligros/gas.gd): quieto...
+var gaseado := 0.0         # dormido por el gas del laboratorio (peligros/laboratorio.gd): quieto...
 var frenesi := 0.0         # ...y, al despertar, frenético (más rápido) este rato
 var electrico := 0.0       # le ha dado un rayo hace poco (ArmasCreadas.aturdir): para Mezcla explosiva
 var lio_angulo := 0.0
@@ -527,12 +527,10 @@ func dar_zarpazo(johnny: Node2D) -> void:
 func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 	if estado == "muerto":
 		return
-	# la skin de la directora (skins.gd, «Despido»): el primer golpe a un zombi dormido (o dormido por el gas) lo mata.
+	# la skin de la directora (skins.gd, «Despido»): el primer golpe a un zombi dormido lo mata.
 	# A los jefes (los que se pueden morder), no
-	var despedido := (dormido or gaseado > Peligros.GAS.duerme) and not has_method("morder") \
+	var despedido := dormido and not has_method("morder") \
 		and Skins.despido(Skins.puesta_en(get_tree()))
-	if gaseado > Peligros.GAS.duerme:
-		espabilar_gas()   # (el sueño largo de la planta de la limpiadora: con un golpe, se despierta frenético)
 	if dormido:
 		despertar()
 		espabilando = 0.0   # con un golpe no hay tiempo de pensárselo
@@ -849,7 +847,7 @@ func deshelar() -> void:
 	EfectoSuelo.soltar(get_parent(), "deshielo", global_position)
 
 
-# El gas de las rejillas (peligros/gas.gd) le duerme: se queda quieto "dormir" segundos y despierta frenético
+# El gas del laboratorio (peligros/laboratorio.gd) le duerme: se queda quieto "dormir" segundos y despierta frenético
 # (gas_y_frenesi). Mientras le dura una cosa u otra, el gas ya no le hace nada
 func gasear(dormir: float) -> void:
 	if gaseado > 0.0 or frenesi > 0.0 or estado == "muerto":
@@ -857,14 +855,6 @@ func gasear(dormir: float) -> void:
 	gaseado = dormir
 	aturdido = maxf(aturdido, dormir)
 	Zombi.texto_flotante(get_parent(), global_position + Vector2(-8, -altura), "z", Color("#c77dff"), 18)   # no-tr
-
-
-# Que se despierte ya del gas (frenético): lo usan las válvulas de la planta de la limpiadora de noche (valvulas.gd),
-# que duermen a todo el departamento hasta que se cierra una válvula cerca, y un golpe
-func espabilar_gas() -> void:
-	if gaseado > 0.0:
-		gaseado = 0.05
-		aturdido = minf(aturdido, 0.05)
 
 
 func gas_y_frenesi(delta: float) -> void:

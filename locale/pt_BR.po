@@ -1104,14 +1104,6 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Resgate os 3 sobreviventes do Shopping."
 
 #: scripts/datos/logros.gd
-msgid "Horas extra"
-msgstr "Hora extra"
-
-#: scripts/datos/logros.gd
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Resgate os 3 sobreviventes da Torre Velaria."
-
-#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Boa companhia"
 
@@ -1516,8 +1508,8 @@ msgid "Mata a la directora de Recursos Humanos por primera vez."
 msgstr "Mate a diretora de RH pela primeira vez."
 
 #: scripts/datos/skins.gd
-msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
-msgstr "As câmeras de segurança não te veem e a lanterna ilumina 50 % mais longe."
+msgid "La linterna alumbra un 50 % más lejos."
+msgstr "A lanterna ilumina 50 % mais longe."
 
 #: scripts/datos/skins.gd
 msgid "Mata al informático por primera vez."
@@ -2407,7 +2399,7 @@ msgstr[1] "Aguente: o cofre abre em %d segundos"
 msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
 msgstr "Clac! Você acertou a combinação: o cofre se abriu"
 
-#: scripts/mapa/joyeria.gd scripts/peligros/camaras.gd
+#: scripts/mapa/joyeria.gd
 msgid "¡ALARMA!"
 msgstr "ALARME!"
 
@@ -4562,26 +4554,6 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "Ele não sai sem copiar os arquivos da Velaria: a porta se fecha e entram adormecidos. Proteja-o até ele terminar."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
-msgstr "Enquanto ele copia, as câmeras da sala disparam: quebre-as com um tiro antes e você evita reforços."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "La limpiadora de noche"
-msgstr "A faxineira da noite"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "Ao encontrar a faxineira da noite"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
-msgstr "Ela está presa no quartinho da limpeza, cheio de gás. Para abrir, feche as três válvulas do departamento: fique na frente de cada uma."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
-msgstr "Cada válvula apita ao fechar e deixa frenéticos os adormecidos que estão por perto."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "A recepcionista"
 
@@ -4986,26 +4958,6 @@ msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el labo
 msgstr "A torre se desce de cima para baixo: do Andar 14 até o Andar 10, o laboratório do Sujeito 1."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Peligros de la torre"
-msgstr "Perigos da torre"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "En el primer departamento con peligro"
-msgstr "No primeiro departamento com perigo"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
-msgstr "As janelas quebradas te puxam para fora: atravesse colado nas mesas. Os adormecidos que chegam à borda saem voando."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
-msgstr "Se uma câmera te vê, o alarme dispara e chegam reforços: quebre-a com um tiro antes."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
-msgstr "O gás faz os adormecidos dormirem, mas eles acordam frenéticos. Em você ele não faz nada; uma válvula o corta."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La llegada a la torre"
 msgstr "A chegada à torre"
 
@@ -5129,14 +5081,6 @@ msgstr "ESTÁ EMPERRADA!!!"
 msgid "Empujar"
 msgstr "Empurrar"
 
-#: scripts/peligros/camaras.gd
-msgid "¡Una cámara! Si me ve, saltará la alarma"
-msgstr "Uma câmera! Se ela me vir, o alarme dispara"
-
-#: scripts/peligros/camaras.gd
-msgid "¡Me han visto! Ya vienen..."
-msgstr "Me viram! Lá vêm eles..."
-
 #: scripts/peligros/cerco.gd
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "O cômodo está em chamas! Longe das paredes"
@@ -5169,15 +5113,7 @@ msgstr "Brrr! Que frio nessa câmara"
 msgid "¡La cocina está ardiendo!"
 msgstr "A cozinha está pegando fogo!"
 
-#: scripts/peligros/gas.gd
-msgid "Gas cortado"
-msgstr "Gás fechado"
-
-#: scripts/peligros/gas.gd
-msgid "Gas abierto otra vez"
-msgstr "Gás aberto de novo"
-
-#: scripts/peligros/gas.gd scripts/peligros/laboratorio.gd
+#: scripts/peligros/laboratorio.gd
 msgid "Huele raro... pero a mí no me hace nada"
 msgstr "Cheiro estranho... mas em mim não faz nada"
 
@@ -5252,14 +5188,6 @@ msgstr "Cuidado com os halteres no chão: se eu pisar num, me estabaco"
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Cuidado com os baldes no chão: se eu tropeçar num, me estabaco"
-
-#: scripts/peligros/viento.gd
-msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
-msgstr "Que ventania! Se eu chegar perto da janela, ela me leva"
-
-#: scripts/peligros/viento.gd
-msgid "¡Uf! Casi me caigo por la ventana"
-msgstr "Ufa! Quase caio pela janela"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -5480,10 +5408,6 @@ msgstr "Vou levar os arquivos da Velaria. Me cubra enquanto copiam!"
 #: scripts/supervivientes/copia.gd
 msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
 msgstr "Quatro mil pastas… quem guarda tanta coisa?"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
-msgstr "Ai! O programa de cópia disparou as câmeras"
 
 #: scripts/supervivientes/copia.gd
 msgid "¡Toma, esto estaba en el armario de los cables!"
@@ -5772,8 +5696,8 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "Valeu! Mas não saio sem os arquivos da Velaria"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
-msgstr "A cada 4 s, invade o cérebro do adormecido mais próximo e o deixa parado 1 s; as câmeras não o veem"
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "A cada 4 s, invade o cérebro do adormecido mais próximo e o deixa parado 1 s"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5788,24 +5712,8 @@ msgid "Limpiadora de noche"
 msgstr "Faxineira da noite"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Cerrad el gas!"
-msgstr "Fechem o gás!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Las válvulas!"
-msgstr "As válvulas!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aquí dentro! *cof, cof*"
-msgstr "Aqui dentro! *cof, cof*"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo respirar!"
-msgstr "Não consigo respirar!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
-msgstr "Ar! Valeu, garoto. Eu também limpo este prédio à noite"
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Valeu, garoto! Eu também limpo este prédio à noite"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
@@ -6014,38 +5922,6 @@ msgstr "Toma, isto estava nos achados e perdidos!"
 #: scripts/supervivientes/tornos.gd
 msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
 msgstr "\"Acesso restrito: andar 10\"… o que tem lá?"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Válvula cerrada: %d de %d"
-msgstr "Válvula fechada: %d de %d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
-msgstr "Gás fechado! O quartinho da limpeza se abre"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Cierra las válvulas del gas · %d/%d"
-msgstr "Feche as válvulas do gás · %d/%d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Una menos! Quedan dos"
-msgstr "Menos uma! Faltam duas"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Ya casi! Solo queda una"
-msgstr "Quase lá! Só falta uma"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "*cof, cof*"
-msgstr "*cof, cof*"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡No respiro!"
-msgstr "Não tô respirando!"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Date prisa, chico!"
-msgstr "Anda logo, garoto!"
 
 #: scripts/ui/arbol_talentos.gd scripts/ui/ordenador.gd
 msgid "Resetear mutaciones"
@@ -7171,14 +7047,6 @@ msgid "Cuando parpadee la línea roja, apártate o esquiva a través: el rayo sa
 msgstr "Quando a linha vermelha piscar, saia da frente ou esquive através dela: o raio sai logo em seguida."
 
 #: scripts/ui/menus.gd
-msgid "El viento"
-msgstr "O vento"
-
-#: scripts/ui/menus.gd
-msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
-msgstr "Atravesse a sala colado às mesas: atrás delas, o vento não te arrasta até a janela."
-
-#: scripts/ui/menus.gd
 msgid "El cable pelado"
 msgstr "O fio desencapado"
 
@@ -8165,3 +8033,147 @@ msgstr "Vão aparecer de novo desde o começo"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
+
+#, sin-usar
+msgid "Horas extra"
+msgstr "Hora extra"
+
+#, sin-usar
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Resgate os 3 sobreviventes da Torre Velaria."
+
+#, sin-usar
+msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
+msgstr "As câmeras de segurança não te veem e a lanterna ilumina 50 % mais longe."
+
+#, sin-usar
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "Enquanto ele copia, as câmeras da sala disparam: quebre-as com um tiro antes e você evita reforços."
+
+#, sin-usar
+msgid "La limpiadora de noche"
+msgstr "A faxineira da noite"
+
+#, sin-usar
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "Ao encontrar a faxineira da noite"
+
+#, sin-usar
+msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
+msgstr "Ela está presa no quartinho da limpeza, cheio de gás. Para abrir, feche as três válvulas do departamento: fique na frente de cada uma."
+
+#, sin-usar
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgstr "Cada válvula apita ao fechar e deixa frenéticos os adormecidos que estão por perto."
+
+#, sin-usar
+msgid "Peligros de la torre"
+msgstr "Perigos da torre"
+
+#, sin-usar
+msgid "En el primer departamento con peligro"
+msgstr "No primeiro departamento com perigo"
+
+#, sin-usar
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgstr "As janelas quebradas te puxam para fora: atravesse colado nas mesas. Os adormecidos que chegam à borda saem voando."
+
+#, sin-usar
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "Se uma câmera te vê, o alarme dispara e chegam reforços: quebre-a com um tiro antes."
+
+#, sin-usar
+msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgstr "O gás faz os adormecidos dormirem, mas eles acordam frenéticos. Em você ele não faz nada; uma válvula o corta."
+
+#, sin-usar
+msgid "¡Una cámara! Si me ve, saltará la alarma"
+msgstr "Uma câmera! Se ela me vir, o alarme dispara"
+
+#, sin-usar
+msgid "¡Me han visto! Ya vienen..."
+msgstr "Me viram! Lá vêm eles..."
+
+#, sin-usar
+msgid "Gas cortado"
+msgstr "Gás fechado"
+
+#, sin-usar
+msgid "Gas abierto otra vez"
+msgstr "Gás aberto de novo"
+
+#, sin-usar
+msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
+msgstr "Que ventania! Se eu chegar perto da janela, ela me leva"
+
+#, sin-usar
+msgid "¡Uf! Casi me caigo por la ventana"
+msgstr "Ufa! Quase caio pela janela"
+
+#, sin-usar
+msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
+msgstr "Ai! O programa de cópia disparou as câmeras"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgstr "A cada 4 s, invade o cérebro do adormecido mais próximo e o deixa parado 1 s; as câmeras não o veem"
+
+#, sin-usar
+msgid "¡Cerrad el gas!"
+msgstr "Fechem o gás!"
+
+#, sin-usar
+msgid "¡Las válvulas!"
+msgstr "As válvulas!"
+
+#, sin-usar
+msgid "¡Aquí dentro! *cof, cof*"
+msgstr "Aqui dentro! *cof, cof*"
+
+#, sin-usar
+msgid "¡No puedo respirar!"
+msgstr "Não consigo respirar!"
+
+#, sin-usar
+msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
+msgstr "Ar! Valeu, garoto. Eu também limpo este prédio à noite"
+
+#, sin-usar
+msgid "Válvula cerrada: %d de %d"
+msgstr "Válvula fechada: %d de %d"
+
+#, sin-usar
+msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
+msgstr "Gás fechado! O quartinho da limpeza se abre"
+
+#, sin-usar
+msgid "Cierra las válvulas del gas · %d/%d"
+msgstr "Feche as válvulas do gás · %d/%d"
+
+#, sin-usar
+msgid "¡Una menos! Quedan dos"
+msgstr "Menos uma! Faltam duas"
+
+#, sin-usar
+msgid "¡Ya casi! Solo queda una"
+msgstr "Quase lá! Só falta uma"
+
+#, sin-usar
+msgid "*cof, cof*"
+msgstr "*cof, cof*"
+
+#, sin-usar
+msgid "¡No respiro!"
+msgstr "Não tô respirando!"
+
+#, sin-usar
+msgid "¡Date prisa, chico!"
+msgstr "Anda logo, garoto!"
+
+#, sin-usar
+msgid "El viento"
+msgstr "O vento"
+
+#, sin-usar
+msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
+msgstr "Atravesse a sala colado às mesas: atrás delas, o vento não te arrasta até a janela."

@@ -167,8 +167,7 @@ const EFECTOS := {
 	"palanca": {"notas": [[220, 0.04, "cuadrada", 0.06, -120], [95, 0.1, "triangulo", 0.07, -30, 0.04]]},
 	"apagon": {"notas": [[180, 0.7, "sierra", 0.03, -150, 0.05]]},                      # se va la corriente
 	"encendido": {"notas": [[60, 0.45, "sierra", 0.03, 180, 0.05], [1400, 0.05, "cuadrada", 0.012, 0, 0.4]]},
-	# los peligros de Torre Velaria: el viento del ventanal roto, el pitido de la cámara que te ve y el siseo de la válvula
-	"viento": {"hueco": 700, "notas": [[500, 1.2, "ruido", 0.012, 300, 0.0], [300, 0.9, "ruido", 0.008, -150, 0.25]]},
+	# el pitido de la tableta de la presidenta (laboratorio.gd) y un escape (las válvulas de riego, el laboratorio, las nubes de gas)
 	"camara": {"hueco": 250, "notas": [[1900, 0.05, "cuadrada", 0.008, 0]]},
 	"siseo": {"hueco": 300, "notas": [[5000, 0.5, "ruido", 0.012, -2000]]},
 	# el presentador (minijefe de Torre Velaria): el acople del micrófono con su grito, el clac del foco al encenderse y

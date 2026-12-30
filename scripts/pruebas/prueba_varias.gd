@@ -1559,7 +1559,7 @@ func probar_logros_nuevos(limpiar: Callable) -> void:
 	for l in Logros.LISTA:
 		if l.has("mira"):
 			metas[l.id] = Logros.meta(l)
-	print("Logros nuevos · %d en total · metas %s (esperado: 84, 42 y los 42 de las armas; comunidad 3, plantilla 3, horas_extra 3, reestructuracion 1, vestuario 4, naturalista 22, investigador 10, chatarrero 8, especialista 36, conserje_total 108, arsenal 9, todas_reglas 7, cazajefes 25, empleado_mes 10, liquidacion 1, cambio_look 1)" % [
+	print("Logros nuevos · %d en total · metas %s (esperado: 83, 41 y los 42 de las armas; comunidad 3, plantilla 3, reestructuracion 1, vestuario 4, naturalista 22, investigador 10, chatarrero 8, especialista 36, conserje_total 108, arsenal 9, todas_reglas 7, cazajefes 25, empleado_mes 10, liquidacion 1, cambio_look 1)" % [
 		Logros.LISTA.size(), metas])
 	# 2) el repaso: con todo eso en el guardado, conseguidos de golpe y en un solo aviso
 	Guardado.cambiar(func(g):
@@ -7017,13 +7017,13 @@ func probar_terrario() -> void:
 # (Planta.salas_de_torre). Cuántas veces sale cada una, dónde cae la página del científico muerto, entrar en el animalario por su puerta,
 # matar a todos y volver a salir, y las fichas de la rata y la reina en el ordenador. Fotos: captura-salas-torre-<puerta, ficha-X>.png
 func probar_salas_torre() -> void:
-	for num in [1, 2]:   # (pocas: generar una planta tarda más de medio segundo)
+	for num in [1, 2, 3, 4]:   # (pocas: generar una planta tarda más de medio segundo)
 		var t0 := Time.get_ticks_msec()
 		var veces := {}
 		var puertas := {}
 		var paginas := {}
 		var arriba := 0
-		for i in (24 if num == 1 else 10):
+		for i in (24 if num == 1 else 14):
 			Planta.semilla = 5000 + i * 7
 			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
 			var tipos: Array = p.sitios.filter(func(s): return s.tipo == "apartamento").map(func(s): return s.tienda)
@@ -7034,11 +7034,17 @@ func probar_salas_torre() -> void:
 			for t in tipos:
 				veces[t] = veces.get(t, 0) + 1
 			puertas[tipos.size()] = puertas.get(tipos.size(), 0) + 1
+			for t in tipos:
+				if tipos.count(t) > 1:
+					Captura.fallar("salas de la torre: %s, repetida en la planta %d" % [t, num])
 			if not p.get("cientifico", {}).is_empty():
 				var s: Dictionary = p.sitios[p.cientifico.sitio]
 				for sala in s.apt.salas:
 					if Rect2(sala.c0 * 32, sala.f0 * 32, sala.ancho * 32, sala.fondo * 32).has_point(p.cientifico.pos):
 						paginas[s.tienda + "/" + sala.uso] = paginas.get(s.tienda + "/" + sala.uso, 0) + 1
+		for t in Planta.SALAS_TORRE:   # (cualquiera puede tocar en cualquier planta)
+			if not veces.has(t):
+				Captura.fallar("salas de la torre: %s no sale nunca en la planta %d" % [t, num])
 		print("Salas de la planta %d (%d ms): %s; salas por planta %s (esperado: 2 en la 1 y 3 en las demás); páginas %s (esperado: nunca en animalario/tienda, invernadero/tienda ni morgue/tienda); el animalario, en una puerta de arriba, %d" % [
 			num, Time.get_ticks_msec() - t0, veces, puertas, paginas, arriba])
 	# la puerta del animalario en la pared de arriba, con su cartel, y entrar por ella

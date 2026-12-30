@@ -424,12 +424,8 @@ en una línea.
   contra la pared. De un solo uso. Contra la burbuja del giro del bombero no le hacen nada. Dibujos `bidon-<fuego|acido>[-tumbado].png`,
   de `tools/bidones.py`: de GPT si está `assets/sources/bidon-…-gpt.webp`, si no, provisionales. Prueba:
   `--captura --jefe gloton --bidon` o `--jefe bombero --bidon`).
-  De los antiguos departamentos de Torre Velaria, **dormidos** desde el 9 dic (el dueño quitó los seis departamentos para
-  rehacer las salas una a una; el código sigue, pero ninguna sala los pone, y sus pruebas se quitaron): `viento.gd` (un
-  ventanal roto: arrastra a Johnny y tira a los zombis por la ventana, que cuentan sin cuerpo ni botín: `partida.gd`, meta
-  `"ventana"`), `camaras.gd` (la alarma y los refuerzos, una secretaria y un directivo; se rompen de un tiro desde `bala.gd`,
-  `romper_en`), `gas.gd` y `valvula.gd` (duerme a los zombis y los despierta frenéticos, `zombi.gd` `gasear`; a Johnny no le
-  hace nada). Están a la espera de las salas nuevas: para volver a usarlos, `Peligros.de_tienda` con el tipo de la sala nueva.
+  El viento del ventanal roto, las cámaras de seguridad y el gas de las rejillas de los antiguos departamentos de Torre
+  Velaria se **borraron** el 31 dic (el dueño: no se van a usar); si hicieran falta, están en git antes de ese día.
   **Sala de especímenes** (6 dic, `peligros/especimenes.gd`; tipo `especimenes` de `Tienda.TIPOS`, sala diáfana de 50×30 con suelo/pared/techo de GPT, `tools/especimenes_gpt.py`): 8 tanques de mutágeno (muebles `tanque`/`tanque_roto`, `tools/tanques_especimenes.py`; los cristales que saltan al reventar, `assets/sprites/cachos-cristal.png`, los recorta `py -I tools/cristales_especimenes.py` de la hoja de GPT) con un engendro cada uno (`zombi_engendro.tscn`; 7 dic, el dueño: solo engendros) y el panel de mandos; el científico vivo (`cientifico_vivo.gd`, un Zombi por dentro como las élites, grupo "primero") se gira y dice «¿¿¿TÚ QUIÉN ERES???», vuelve al panel («¡¡¡NO SÉ QUÉ ESTÁ PASANDO!!!», una pausa y «¡¡¡NO PUEDO CONTENERLOS!!!»: 19 dic, el dueño, `FRASES`), revientan los tanques y se encoge pidiendo ayuda (`AYUDA`); Johnny sigue sin poder moverse, con la cámara en él, hasta que los durmientes le matan (20 dic, el dueño; como mucho `ESPERA_MAX`); si le matan, cae con la animación `morir`. En la pared de arriba, cuatro luces de alarma (`ALARMAS`, donde había un armario de datos) con la sirena: fuerte hasta que empieza la pelea y después floja, como en el pasillo. Su suelo, sus muros y la cara de la pared van a trozos de 12 casillas (`mapa.gd`, `partir` y `poner_caras`): Godot alumbra cada dibujo con 16 luces como mucho. Detrás del panel, el tanque ancho (`tanque_ancho`) revienta a la vez y suelta al durmiente grande (`zombi_gigante.gd`). En la pared lucen, sin oscuridad (capas `-luz`, `tools/luces_especimenes.py`), las lucecitas verdes y rojas de los armarios de bases de datos (`armariodatos`) y las mirillas de mutágeno de las tuberías de los lados (`tubosala`) y la rayita morada de los conectores de las mangueras (`anclaje`); el panel de mandos (de frente y por detrás) tiene lucecitas que parpadean y una pantalla con una gráfica: su capa `-luz` trae 8 cuadros uno al lado del otro y `luz_mueble.gd` los turna (vale para cualquier mueble: si la capa mide varias veces el ancho del dibujo, `mueble.gd` le pone esos cuadros). La cinemática sale una sola vez (20 dic, el dueño; "cinematicas" en el guardado): en las demás salas se empieza justo después (`ya_reventados`), sin parar a Johnny. Prueba: `--captura --edificio torre --especimenes` (y `--arriba`), y la sala vacía con `--departamentos --tipo especimenes`.
   **Laboratorio** (9 dic, tipo `laboratorio` de `Tienda.TIPOS`; no confundir con el de la planta 10, `laboratorio.gd`): del
   tamaño de la Sala de especímenes (50×30) y con su mismo suelo y pared en todo él (`Mapa.ESTILO_TIENDA` `<estancia>-laboratorio`).
@@ -785,13 +781,12 @@ en una línea.
   acompaña; sus hojas, en `HOJAS`; sus disparos despiertan a los zombis dormidos, como los de Johnny, M43, `--oido-aliados`; en la horda, delante de la puerta, trastea en la cerradura: echado hacia ella, a empujones, con chispitas que lucen a oscuras y un clic, `trastear`, M63). Los rescates propios: `escolta.gd` (farmacéutica), `averia.gd` (técnico),
   `barricada.gd` (ferretero) y, **dormidos** desde el 9 dic (`"dormido"` en `Supervivientes.DATOS`: no salen hasta que se
   rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `copia.gd` (el informático joven de la
-  torre, id `programador`: protegerle 60 s mientras copia los archivos, con las cámaras saltando; su precio de empleado,
-  `Supervivientes.precio`, y lo de acompañar: `abre_codigo` y `informatico_cerca`, que ciega las cámaras) y `valvulas.gd` (la
+  torre, id `programador`: protegerle 60 s mientras copia los archivos; su precio de empleado,
+  `Supervivientes.precio`, y lo de acompañar: `abre_codigo`), la
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza, `Planta.cuarto_limpieza` con
-  `Catalogo.SALAS["limpieza-limpiadora"]`, con el gas dentro; hay que cerrar las tres válvulas, una por rejilla
-  y para siempre (`Peligros.gas` con `tres`), con los zombis dormidos por el gas que despiertan frenéticos al cerrar una cerca
-  o con un golpe, `Zombi.espabilar_gas`; ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
-  acompañando, friega los charcos de `Charco.FREGABLES` con su gesto, `Aliado.fregar`) y
+  `Catalogo.SALAS["limpieza-limpiadora"]`; su rescate, cerrar el gas, se borró el 31 dic: se le hará otro;
+  ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
+  acompañando, friega los charcos de `Charco.FREGABLES` con su gesto, `Aliado.fregar`, y
   `tornos.gd` (la recepcionista, id `recepcionista`: siempre en el vestíbulo, la planta 1, detrás del mostrador con la
   persiana bajada, `Planta.mostrador`, `Planta.mostrador_fijo` y `Tornos.Persiana`; sube al llegar Johnny; al unirse, abre
   los tornos con su tarjeta 60 s mientras entran zombis por las puertas del vestíbulo, y los tornos los frenan a 0,45,

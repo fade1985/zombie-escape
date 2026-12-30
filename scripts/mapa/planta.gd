@@ -616,7 +616,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	if not banos.is_empty():
 		var bano: Dictionary = banos[rng.randi() % banos.size()]
 		if fija.get("cuarto", "") == "limpieza" and not de_su_tienda.is_empty():
-			cuarto_limpieza(planta.sitios[de_superv], bano, rng)
+			cuarto_limpieza(planta.sitios[de_superv], bano)
 		var en := sitio_libre(planta.sitios[de_superv], bano, Vector2.INF, [], 18.0)
 		var puertas: Array = bano.puertas.filter(func(p): return p.a == 0 or p.b == 0) if not de_su_tienda.is_empty() else bano.puertas
 		if puertas.is_empty():
@@ -1147,19 +1147,15 @@ static func mostrador(pasillo: Dictionary) -> Dictionary:
 
 # Torre Velaria: la limpiadora de noche se ha encerrado en el aseo de su sala, que en su planta es el cuarto de la limpieza
 # (supervivientes.gd: "cuarto"): sin váter ni lavabo, con el carro de limpieza y un cubo de basura (Catalogo.SALAS,
-# "limpieza-limpiadora") y fregonas y cubos colgados de la pared (mapa.gd, colgados). Y el gas de la sala, con tres válvulas
-# en vez de una (Peligros.gas): hay que cerrarlas todas para sacarla (valvulas.gd). (9 dic, el dueño: dormido, como ella,
+# "limpieza-limpiadora") y fregonas y cubos colgados de la pared (mapa.gd, colgados). (9 dic, el dueño: dormido, como ella,
 # desde que se quitó Recursos Humanos, donde estaba, con los demás departamentos de la torre)
-static func cuarto_limpieza(sitio: Dictionary, sala: Dictionary, rng: RandomNumberGenerator) -> void:
+static func cuarto_limpieza(sitio: Dictionary, sala: Dictionary) -> void:
 	sala.nombre = "Cuarto de la limpieza"   # [traducir]
 	sitio.cuarto_limpieza = sala.id
 	var lado: String = sitio.apt.entrada.lado
 	sitio.muebles = sitio.muebles.filter(func(m): return m.zona != sala.id) + Muebles.colocados(
 		Catalogo.SALAS["limpieza-limpiadora"].colocados[lado], sala)
 	Muebles.repasar(sitio)
-	var otros: Array = sitio.peligros.filter(func(p): return p.tipo != "gas")
-	var gas := Peligros.gas(sitio, rng, true)
-	sitio.peligros = otros + ([gas] if not gas.is_empty() else [])
 
 
 # M91: la tele de la planta que enseña las noticias (mapa/tele_salon.gd): un mueble "tv" de un salón de un apartamento normal

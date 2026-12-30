@@ -1104,14 +1104,6 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Rescue the 3 survivors in the Shopping Mall."
 
 #: scripts/datos/logros.gd
-msgid "Horas extra"
-msgstr "Overtime"
-
-#: scripts/datos/logros.gd
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Rescue the 3 survivors in Velaria Tower."
-
-#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Good Company"
 
@@ -1516,8 +1508,8 @@ msgid "Mata a la directora de Recursos Humanos por primera vez."
 msgstr "Kill the HR director for the first time."
 
 #: scripts/datos/skins.gd
-msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
-msgstr "Security cameras can't see you and your flashlight reaches 50 % farther."
+msgid "La linterna alumbra un 50 % más lejos."
+msgstr "Your flashlight reaches 50 % farther."
 
 #: scripts/datos/skins.gd
 msgid "Mata al informático por primera vez."
@@ -2407,7 +2399,7 @@ msgstr[1] "Hold out: the vault opens in %d seconds"
 msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
 msgstr "Clack! You cracked the combination: the vault is open"
 
-#: scripts/mapa/joyeria.gd scripts/peligros/camaras.gd
+#: scripts/mapa/joyeria.gd
 msgid "¡ALARMA!"
 msgstr "ALARM!"
 
@@ -4562,26 +4554,6 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "He won't leave without copying Velaria's files: the door locks and sleepers come in. Protect him until he's done."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
-msgstr "While he copies, the cameras in the room go off: shoot them out before they see you and you'll save yourself some reinforcements."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "La limpiadora de noche"
-msgstr "The Night Cleaner"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "On finding the Night Cleaner"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
-msgstr "She's locked in the janitor's closet, full of gas. To open it, shut the department's three valves: stand in front of each one."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
-msgstr "Each valve hisses as it closes and wakes up nearby sleepers in a frenzy."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "The Receptionist"
 
@@ -4986,26 +4958,6 @@ msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el labo
 msgstr "You go down the tower from top to bottom: from Floor 14 to Floor 10, Subject 1's lab."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Peligros de la torre"
-msgstr "Tower hazards"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "En el primer departamento con peligro"
-msgstr "In the first department with a hazard"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
-msgstr "The broken windows pull you outward: cross them hugging the desks. Sleepers that reach the edge go flying."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
-msgstr "If a camera sees you, the alarm goes off and reinforcements arrive: shoot it out first."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
-msgstr "The gas puts sleepers to sleep, but they wake up in a frenzy. It does nothing to you; a valve shuts it off."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La llegada a la torre"
 msgstr "Arriving at the tower"
 
@@ -5129,14 +5081,6 @@ msgstr "IT'S STUCK!!!"
 msgid "Empujar"
 msgstr "Push"
 
-#: scripts/peligros/camaras.gd
-msgid "¡Una cámara! Si me ve, saltará la alarma"
-msgstr "A camera! If it sees me, the alarm goes off"
-
-#: scripts/peligros/camaras.gd
-msgid "¡Me han visto! Ya vienen..."
-msgstr "They spotted me! Here they come..."
-
 #: scripts/peligros/cerco.gd
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "The room is on fire! Stay away from the walls"
@@ -5169,15 +5113,7 @@ msgstr "Brrr! It's freezing in here"
 msgid "¡La cocina está ardiendo!"
 msgstr "The kitchen's on fire!"
 
-#: scripts/peligros/gas.gd
-msgid "Gas cortado"
-msgstr "Gas shut off"
-
-#: scripts/peligros/gas.gd
-msgid "Gas abierto otra vez"
-msgstr "Gas back on"
-
-#: scripts/peligros/gas.gd scripts/peligros/laboratorio.gd
+#: scripts/peligros/laboratorio.gd
 msgid "Huele raro... pero a mí no me hace nada"
 msgstr "Smells funny... but it does nothing to me"
 
@@ -5252,14 +5188,6 @@ msgstr "Careful with the dumbbells on the floor: if I step on one, I'm going dow
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Careful with the buckets on the floor: if I trip on one, I'm going down"
-
-#: scripts/peligros/viento.gd
-msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
-msgstr "What a draft! If I get close to the window, it'll pull me out"
-
-#: scripts/peligros/viento.gd
-msgid "¡Uf! Casi me caigo por la ventana"
-msgstr "Whoa! I almost fell out the window"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -5480,10 +5408,6 @@ msgstr "I'm taking Velaria's files. Cover me while they copy!"
 #: scripts/supervivientes/copia.gd
 msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
 msgstr "Four thousand folders… who keeps all this?"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
-msgstr "Oops! The copy program set off the cameras"
 
 #: scripts/supervivientes/copia.gd
 msgid "¡Toma, esto estaba en el armario de los cables!"
@@ -5772,8 +5696,8 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "Thanks! But I'm not leaving without Velaria's files"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
-msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s; cameras can't see him"
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5788,24 +5712,8 @@ msgid "Limpiadora de noche"
 msgstr "Night Cleaner"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Cerrad el gas!"
-msgstr "Shut off the gas!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Las válvulas!"
-msgstr "The valves!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aquí dentro! *cof, cof*"
-msgstr "In here! *cough, cough*"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo respirar!"
-msgstr "I can't breathe!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
-msgstr "Air! Thanks, kid. I clean this building at night too"
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Thanks, kid! I clean this building at night too"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
@@ -6014,38 +5922,6 @@ msgstr "Here, this was in lost and found!"
 #: scripts/supervivientes/tornos.gd
 msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
 msgstr "\"Restricted access: floor 10\"… what's there?"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Válvula cerrada: %d de %d"
-msgstr "Valve closed: %d of %d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
-msgstr "Gas shut off! The janitor's closet opens"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Cierra las válvulas del gas · %d/%d"
-msgstr "Close the gas valves · %d/%d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Una menos! Quedan dos"
-msgstr "One down! Two to go"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Ya casi! Solo queda una"
-msgstr "Almost there! Just one left"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "*cof, cof*"
-msgstr "*cough, cough*"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡No respiro!"
-msgstr "I can't breathe!"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Date prisa, chico!"
-msgstr "Hurry up, kid!"
 
 #: scripts/ui/arbol_talentos.gd scripts/ui/ordenador.gd
 msgid "Resetear mutaciones"
@@ -7171,14 +7047,6 @@ msgid "Cuando parpadee la línea roja, apártate o esquiva a través: el rayo sa
 msgstr "When the red line flickers, step aside or dodge through it: the beam fires right after."
 
 #: scripts/ui/menus.gd
-msgid "El viento"
-msgstr "The wind"
-
-#: scripts/ui/menus.gd
-msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
-msgstr "Cross the room hugging the desks: behind them, the wind can't drag you to the window."
-
-#: scripts/ui/menus.gd
 msgid "El cable pelado"
 msgstr "The bare wire"
 
@@ -8165,3 +8033,147 @@ msgstr "They will show again from the start"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
+
+#, sin-usar
+msgid "Horas extra"
+msgstr "Overtime"
+
+#, sin-usar
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Rescue the 3 survivors in Velaria Tower."
+
+#, sin-usar
+msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
+msgstr "Security cameras can't see you and your flashlight reaches 50 % farther."
+
+#, sin-usar
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "While he copies, the cameras in the room go off: shoot them out before they see you and you'll save yourself some reinforcements."
+
+#, sin-usar
+msgid "La limpiadora de noche"
+msgstr "The Night Cleaner"
+
+#, sin-usar
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "On finding the Night Cleaner"
+
+#, sin-usar
+msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
+msgstr "She's locked in the janitor's closet, full of gas. To open it, shut the department's three valves: stand in front of each one."
+
+#, sin-usar
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgstr "Each valve hisses as it closes and wakes up nearby sleepers in a frenzy."
+
+#, sin-usar
+msgid "Peligros de la torre"
+msgstr "Tower hazards"
+
+#, sin-usar
+msgid "En el primer departamento con peligro"
+msgstr "In the first department with a hazard"
+
+#, sin-usar
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgstr "The broken windows pull you outward: cross them hugging the desks. Sleepers that reach the edge go flying."
+
+#, sin-usar
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "If a camera sees you, the alarm goes off and reinforcements arrive: shoot it out first."
+
+#, sin-usar
+msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgstr "The gas puts sleepers to sleep, but they wake up in a frenzy. It does nothing to you; a valve shuts it off."
+
+#, sin-usar
+msgid "¡Una cámara! Si me ve, saltará la alarma"
+msgstr "A camera! If it sees me, the alarm goes off"
+
+#, sin-usar
+msgid "¡Me han visto! Ya vienen..."
+msgstr "They spotted me! Here they come..."
+
+#, sin-usar
+msgid "Gas cortado"
+msgstr "Gas shut off"
+
+#, sin-usar
+msgid "Gas abierto otra vez"
+msgstr "Gas back on"
+
+#, sin-usar
+msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
+msgstr "What a draft! If I get close to the window, it'll pull me out"
+
+#, sin-usar
+msgid "¡Uf! Casi me caigo por la ventana"
+msgstr "Whoa! I almost fell out the window"
+
+#, sin-usar
+msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
+msgstr "Oops! The copy program set off the cameras"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s; cameras can't see him"
+
+#, sin-usar
+msgid "¡Cerrad el gas!"
+msgstr "Shut off the gas!"
+
+#, sin-usar
+msgid "¡Las válvulas!"
+msgstr "The valves!"
+
+#, sin-usar
+msgid "¡Aquí dentro! *cof, cof*"
+msgstr "In here! *cough, cough*"
+
+#, sin-usar
+msgid "¡No puedo respirar!"
+msgstr "I can't breathe!"
+
+#, sin-usar
+msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
+msgstr "Air! Thanks, kid. I clean this building at night too"
+
+#, sin-usar
+msgid "Válvula cerrada: %d de %d"
+msgstr "Valve closed: %d of %d"
+
+#, sin-usar
+msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
+msgstr "Gas shut off! The janitor's closet opens"
+
+#, sin-usar
+msgid "Cierra las válvulas del gas · %d/%d"
+msgstr "Close the gas valves · %d/%d"
+
+#, sin-usar
+msgid "¡Una menos! Quedan dos"
+msgstr "One down! Two to go"
+
+#, sin-usar
+msgid "¡Ya casi! Solo queda una"
+msgstr "Almost there! Just one left"
+
+#, sin-usar
+msgid "*cof, cof*"
+msgstr "*cough, cough*"
+
+#, sin-usar
+msgid "¡No respiro!"
+msgstr "I can't breathe!"
+
+#, sin-usar
+msgid "¡Date prisa, chico!"
+msgstr "Hurry up, kid!"
+
+#, sin-usar
+msgid "El viento"
+msgstr "The wind"
+
+#, sin-usar
+msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
+msgstr "Cross the room hugging the desks: behind them, the wind can't drag you to the window."

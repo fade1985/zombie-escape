@@ -53,17 +53,9 @@ func _physics_process(delta: float) -> void:
 		# la tarta de la mascota (tarta.gd): se le caen las velas
 		if is_instance_valid(pared.collider) and pared.collider.has_method("tocada_bala"):
 			pared.collider.tocada_bala(velocidad)
-		# junto a una cámara de seguridad de Torre Velaria (peligros/camaras.gd), la rompe
-		for camaras in get_tree().get_nodes_in_group("camaras"):
-			camaras.romper_en(pared.position)
 		chocar(true)
 		return
 	global_position = despues
-	# ¿Ha dado a una cámara de seguridad de la torre? (pasando junto a ella, pegada a la pared)
-	for camaras in get_tree().get_nodes_in_group("camaras"):
-		if camaras.romper_en(global_position):
-			chocar(true)
-			return
 	# ¿Ha dado a una pelota de goma del antidisturbios (pelota_goma.gd)? La rompe
 	for pelota in get_tree().get_nodes_in_group("pelotas_goma"):
 		if pelota.romper_en(global_position):

@@ -1102,14 +1102,6 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "救出购物中心的全部3名幸存者。"
 
 #: scripts/datos/logros.gd
-msgid "Horas extra"
-msgstr "加班"
-
-#: scripts/datos/logros.gd
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "救出Velaria大厦的全部3名幸存者。"
-
-#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "结伴同行"
 
@@ -1514,8 +1506,8 @@ msgid "Mata a la directora de Recursos Humanos por primera vez."
 msgstr "首次杀死人事总监。"
 
 #: scripts/datos/skins.gd
-msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
-msgstr "监控摄像头看不见你，手电筒照得远50%。"
+msgid "La linterna alumbra un 50 % más lejos."
+msgstr "手电筒照得远50%。"
 
 #: scripts/datos/skins.gd
 msgid "Mata al informático por primera vez."
@@ -2403,7 +2395,7 @@ msgstr[0] "撑住：金库将在 %d 秒后打开"
 msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
 msgstr "咔哒！你破解了密码：金库打开了"
 
-#: scripts/mapa/joyeria.gd scripts/peligros/camaras.gd
+#: scripts/mapa/joyeria.gd
 msgid "¡ALARMA!"
 msgstr "警报！"
 
@@ -4554,26 +4546,6 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "他要复制完Velaria的文件才肯走：门会关上，沉睡者涌入。保护他直到完成。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
-msgstr "复制时，房间里的摄像头会触发：趁早一枪打掉，就能少来些增援。"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "La limpiadora de noche"
-msgstr "夜班保洁员"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "找到夜班保洁员时"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
-msgstr "她被关在充满毒气的保洁间里。要打开它，得关上部门里的三个阀门：站到每个阀门前。"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
-msgstr "每个阀门关上时都会发出哨声，让附近的沉睡者狂暴地醒来。"
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "前台接待"
 
@@ -4978,26 +4950,6 @@ msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el labo
 msgstr "这座塔要从上往下走：从14楼一直到10楼，也就是1号受试者的实验室。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Peligros de la torre"
-msgstr "大厦里的危险"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "En el primer departamento con peligro"
-msgstr "第一次进入有危险的部门时"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
-msgstr "破碎的落地窗会把你往外拽：贴着桌子穿过。到达边缘的沉睡者会被甩出去。"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
-msgstr "如果摄像头发现你，警报响起，增援赶来：先一枪把它打掉。"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
-msgstr "毒气会让沉睡者睡着，但它们醒来会狂暴。对你没有效果；关上阀门就能切断。"
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La llegada a la torre"
 msgstr "抵达大楼"
 
@@ -5121,14 +5073,6 @@ msgstr "门卡死了！！！"
 msgid "Empujar"
 msgstr "推"
 
-#: scripts/peligros/camaras.gd
-msgid "¡Una cámara! Si me ve, saltará la alarma"
-msgstr "有摄像头！要是被它看到，警报就会响"
-
-#: scripts/peligros/camaras.gd
-msgid "¡Me han visto! Ya vienen..."
-msgstr "被发现了！它们来了……"
-
 #: scripts/peligros/cerco.gd
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "房间着火了！离墙远点"
@@ -5161,15 +5105,7 @@ msgstr "嘶——！这冷库冻死人了"
 msgid "¡La cocina está ardiendo!"
 msgstr "厨房着火了！"
 
-#: scripts/peligros/gas.gd
-msgid "Gas cortado"
-msgstr "煤气已关闭"
-
-#: scripts/peligros/gas.gd
-msgid "Gas abierto otra vez"
-msgstr "煤气又打开了"
-
-#: scripts/peligros/gas.gd scripts/peligros/laboratorio.gd
+#: scripts/peligros/laboratorio.gd
 msgid "Huele raro... pero a mí no me hace nada"
 msgstr "味道怪怪的……不过对我没用"
 
@@ -5244,14 +5180,6 @@ msgstr "小心地上的哑铃：踩到一个我就得摔个狗啃泥"
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "小心地上的水桶：绊到一个我就得摔个狗啃泥"
-
-#: scripts/peligros/viento.gd
-msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
-msgstr "好大的风！靠近窗户就会被卷出去"
-
-#: scripts/peligros/viento.gd
-msgid "¡Uf! Casi me caigo por la ventana"
-msgstr "呼！差点从窗户掉下去"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -5472,10 +5400,6 @@ msgstr "我要带走维拉里亚的文件。复制的时候掩护我！"
 #: scripts/supervivientes/copia.gd
 msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
 msgstr "四千个文件夹……谁会存这么多？"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
-msgstr "哎呀！复制程序触发了摄像头"
 
 #: scripts/supervivientes/copia.gd
 msgid "¡Toma, esto estaba en el armario de los cables!"
@@ -5764,8 +5688,8 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "谢谢！不过不带走维拉里亚的文件我不走"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
-msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒；摄像头看不见他"
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5780,24 +5704,8 @@ msgid "Limpiadora de noche"
 msgstr "夜班保洁员"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Cerrad el gas!"
-msgstr "快关掉煤气！"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Las válvulas!"
-msgstr "阀门！"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aquí dentro! *cof, cof*"
-msgstr "我在这儿！*咳咳*"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo respirar!"
-msgstr "我喘不过气了！"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
-msgstr "终于有空气了！谢了，小伙子。我也是这栋楼上夜班的保洁"
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "谢了，小伙子！我也是这栋楼上夜班的保洁"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
@@ -6006,38 +5914,6 @@ msgstr "给，这是失物招领处的！"
 #: scripts/supervivientes/tornos.gd
 msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
 msgstr "「限制进入：10楼」……那里有什么？"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Válvula cerrada: %d de %d"
-msgstr "阀门已关：%d / %d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
-msgstr "煤气已切断！保洁间的门开了"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Cierra las válvulas del gas · %d/%d"
-msgstr "关掉煤气阀门 · %d/%d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Una menos! Quedan dos"
-msgstr "关掉一个！还剩两个"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Ya casi! Solo queda una"
-msgstr "快好了！只剩一个"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "*cof, cof*"
-msgstr "*咳咳*"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡No respiro!"
-msgstr "我快窒息了！"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Date prisa, chico!"
-msgstr "快点，小伙子！"
 
 #: scripts/ui/arbol_talentos.gd scripts/ui/ordenador.gd
 msgid "Resetear mutaciones"
@@ -7150,14 +7026,6 @@ msgid "Cuando parpadee la línea roja, apártate o esquiva a través: el rayo sa
 msgstr "红线闪烁时，赶紧躲开或闪避穿过：光束马上就会射出。"
 
 #: scripts/ui/menus.gd
-msgid "El viento"
-msgstr "大风"
-
-#: scripts/ui/menus.gd
-msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
-msgstr "贴着办公桌穿过房间：躲在桌子后面，风就不会把你拖向窗户。"
-
-#: scripts/ui/menus.gd
 msgid "El cable pelado"
 msgstr "裸露的电线"
 
@@ -8144,3 +8012,147 @@ msgstr "会从头重新显示"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "吼！！！"
+
+#, sin-usar
+msgid "Horas extra"
+msgstr "加班"
+
+#, sin-usar
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "救出Velaria大厦的全部3名幸存者。"
+
+#, sin-usar
+msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
+msgstr "监控摄像头看不见你，手电筒照得远50%。"
+
+#, sin-usar
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "复制时，房间里的摄像头会触发：趁早一枪打掉，就能少来些增援。"
+
+#, sin-usar
+msgid "La limpiadora de noche"
+msgstr "夜班保洁员"
+
+#, sin-usar
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "找到夜班保洁员时"
+
+#, sin-usar
+msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
+msgstr "她被关在充满毒气的保洁间里。要打开它，得关上部门里的三个阀门：站到每个阀门前。"
+
+#, sin-usar
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgstr "每个阀门关上时都会发出哨声，让附近的沉睡者狂暴地醒来。"
+
+#, sin-usar
+msgid "Peligros de la torre"
+msgstr "大厦里的危险"
+
+#, sin-usar
+msgid "En el primer departamento con peligro"
+msgstr "第一次进入有危险的部门时"
+
+#, sin-usar
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgstr "破碎的落地窗会把你往外拽：贴着桌子穿过。到达边缘的沉睡者会被甩出去。"
+
+#, sin-usar
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "如果摄像头发现你，警报响起，增援赶来：先一枪把它打掉。"
+
+#, sin-usar
+msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgstr "毒气会让沉睡者睡着，但它们醒来会狂暴。对你没有效果；关上阀门就能切断。"
+
+#, sin-usar
+msgid "¡Una cámara! Si me ve, saltará la alarma"
+msgstr "有摄像头！要是被它看到，警报就会响"
+
+#, sin-usar
+msgid "¡Me han visto! Ya vienen..."
+msgstr "被发现了！它们来了……"
+
+#, sin-usar
+msgid "Gas cortado"
+msgstr "煤气已关闭"
+
+#, sin-usar
+msgid "Gas abierto otra vez"
+msgstr "煤气又打开了"
+
+#, sin-usar
+msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
+msgstr "好大的风！靠近窗户就会被卷出去"
+
+#, sin-usar
+msgid "¡Uf! Casi me caigo por la ventana"
+msgstr "呼！差点从窗户掉下去"
+
+#, sin-usar
+msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
+msgstr "哎呀！复制程序触发了摄像头"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒；摄像头看不见他"
+
+#, sin-usar
+msgid "¡Cerrad el gas!"
+msgstr "快关掉煤气！"
+
+#, sin-usar
+msgid "¡Las válvulas!"
+msgstr "阀门！"
+
+#, sin-usar
+msgid "¡Aquí dentro! *cof, cof*"
+msgstr "我在这儿！*咳咳*"
+
+#, sin-usar
+msgid "¡No puedo respirar!"
+msgstr "我喘不过气了！"
+
+#, sin-usar
+msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
+msgstr "终于有空气了！谢了，小伙子。我也是这栋楼上夜班的保洁"
+
+#, sin-usar
+msgid "Válvula cerrada: %d de %d"
+msgstr "阀门已关：%d / %d"
+
+#, sin-usar
+msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
+msgstr "煤气已切断！保洁间的门开了"
+
+#, sin-usar
+msgid "Cierra las válvulas del gas · %d/%d"
+msgstr "关掉煤气阀门 · %d/%d"
+
+#, sin-usar
+msgid "¡Una menos! Quedan dos"
+msgstr "关掉一个！还剩两个"
+
+#, sin-usar
+msgid "¡Ya casi! Solo queda una"
+msgstr "快好了！只剩一个"
+
+#, sin-usar
+msgid "*cof, cof*"
+msgstr "*咳咳*"
+
+#, sin-usar
+msgid "¡No respiro!"
+msgstr "我快窒息了！"
+
+#, sin-usar
+msgid "¡Date prisa, chico!"
+msgstr "快点，小伙子！"
+
+#, sin-usar
+msgid "El viento"
+msgstr "大风"
+
+#, sin-usar
+msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
+msgstr "贴着办公桌穿过房间：躲在桌子后面，风就不会把你拖向窗户。"

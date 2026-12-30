@@ -1106,14 +1106,6 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Спаси всех 3 выживших в торговом центре."
 
 #: scripts/datos/logros.gd
-msgid "Horas extra"
-msgstr "Сверхурочные"
-
-#: scripts/datos/logros.gd
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Спаси всех 3 выживших в Башне Velaria."
-
-#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Хорошая компания"
 
@@ -1518,8 +1510,8 @@ msgid "Mata a la directora de Recursos Humanos por primera vez."
 msgstr "Убей директора по персоналу в первый раз."
 
 #: scripts/datos/skins.gd
-msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
-msgstr "Камеры наблюдения тебя не видят, а фонарик светит на 50 % дальше."
+msgid "La linterna alumbra un 50 % más lejos."
+msgstr "Фонарик светит на 50 % дальше."
 
 #: scripts/datos/skins.gd
 msgid "Mata al informático por primera vez."
@@ -2411,7 +2403,7 @@ msgstr[2] "Держись: хранилище откроется через %d �
 msgid "¡Clac! Has dado con la combinación: la cámara acorazada se ha abierto"
 msgstr "Щёлк! Ты подобрал комбинацию: хранилище открыто"
 
-#: scripts/mapa/joyeria.gd scripts/peligros/camaras.gd
+#: scripts/mapa/joyeria.gd
 msgid "¡ALARMA!"
 msgstr "ТРЕВОГА!"
 
@@ -4570,26 +4562,6 @@ msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran
 msgstr "Он не уйдет, пока не скопирует файлы Velaria: дверь закрывается, и входят спящие. Защищай его, пока он не закончит."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
-msgstr "Пока он копирует, в комнате срабатывают камеры: разбей их выстрелом заранее — и подкрепления будет меньше."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "La limpiadora de noche"
-msgstr "Ночная уборщица"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "Когда находишь Ночную уборщицу"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
-msgstr "Она заперта в подсобке, полной газа. Чтобы открыть её, закрой три вентиля отдела: встань перед каждым."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
-msgstr "Каждый вентиль при закрытии свистит и будит поблизости спящих, которые приходят в неистовство."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "Администратор"
 
@@ -4994,26 +4966,6 @@ msgid "La torre se baja de arriba abajo: de la Planta 14 a la Planta 10, el labo
 msgstr "Башню проходят сверху вниз: с Этажа 14 до Этажа 10, лаборатории Объекта 1."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Peligros de la torre"
-msgstr "Опасности башни"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "En el primer departamento con peligro"
-msgstr "В первом опасном отделе"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
-msgstr "Разбитые окна затягивают тебя наружу: проходи вплотную к столам. Спящие, дошедшие до края, вылетают вниз."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
-msgstr "Если тебя заметит камера, сработает сигнализация и придёт подкрепление: разбей её выстрелом заранее."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
-msgstr "Газ усыпляет спящих, но они просыпаются в ярости. Тебе он не вредит; вентиль его перекрывает."
-
-#: scripts/nucleo/tutoriales.gd
 msgid "La llegada a la torre"
 msgstr "Прибытие в башню"
 
@@ -5137,14 +5089,6 @@ msgstr "ЕЁ ЗАКЛИНИЛО!!!"
 msgid "Empujar"
 msgstr "Толкнуть"
 
-#: scripts/peligros/camaras.gd
-msgid "¡Una cámara! Si me ve, saltará la alarma"
-msgstr "Камера! Если она меня увидит, сработает тревога"
-
-#: scripts/peligros/camaras.gd
-msgid "¡Me han visto! Ya vienen..."
-msgstr "Меня заметили! Идут..."
-
 #: scripts/peligros/cerco.gd
 msgid "¡La habitación está en llamas! Lejos de las paredes"
 msgstr "Комната в огне! Держись подальше от стен"
@@ -5177,15 +5121,7 @@ msgstr "Бррр! Ну и холодина в этой камере"
 msgid "¡La cocina está ardiendo!"
 msgstr "Кухня горит!"
 
-#: scripts/peligros/gas.gd
-msgid "Gas cortado"
-msgstr "Газ перекрыт"
-
-#: scripts/peligros/gas.gd
-msgid "Gas abierto otra vez"
-msgstr "Газ снова открыт"
-
-#: scripts/peligros/gas.gd scripts/peligros/laboratorio.gd
+#: scripts/peligros/laboratorio.gd
 msgid "Huele raro... pero a mí no me hace nada"
 msgstr "Странный запах... но мне он ничего не делает"
 
@@ -5260,14 +5196,6 @@ msgstr "Осторожно, гантели на полу: наступлю — �
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Осторожно, ведра на полу: споткнусь — и растянусь"
-
-#: scripts/peligros/viento.gd
-msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
-msgstr "Ну и сквозняк! Подойду к окну — меня вынесет"
-
-#: scripts/peligros/viento.gd
-msgid "¡Uf! Casi me caigo por la ventana"
-msgstr "Уф! Чуть не выпал в окно"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -5488,10 +5416,6 @@ msgstr "Забираю файлы «Велария». Прикрой меня, �
 #: scripts/supervivientes/copia.gd
 msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
 msgstr "Четыре тысячи папок… кто столько хранит?"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
-msgstr "Ой! Программа копирования включила камеры"
 
 #: scripts/supervivientes/copia.gd
 msgid "¡Toma, esto estaba en el armario de los cables!"
@@ -5780,8 +5704,8 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "Спасибо! Но без файлов «Велария» я не уйду"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
-msgstr "Каждые 4 с взламывает мозг ближайшего спящего и замораживает его на 1 с; камеры его не видят"
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "Каждые 4 с взламывает мозг ближайшего спящего и замораживает его на 1 с"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5796,24 +5720,8 @@ msgid "Limpiadora de noche"
 msgstr "Ночная уборщица"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Cerrad el gas!"
-msgstr "Перекройте газ!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Las válvulas!"
-msgstr "Вентили!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aquí dentro! *cof, cof*"
-msgstr "Я здесь! *кхе-кхе*"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo respirar!"
-msgstr "Мне нечем дышать!"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
-msgstr "Воздух! Спасибо, парень. Я тоже убираю это здание по ночам"
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Спасибо, парень! Я тоже убираю это здание по ночам"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
@@ -6022,38 +5930,6 @@ msgstr "Держи, это было в бюро находок!"
 #: scripts/supervivientes/tornos.gd
 msgid "«Acceso restringido: planta 10»… ¿qué hay ahí?"
 msgstr "«Доступ ограничен: этаж 10»… что там?"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Válvula cerrada: %d de %d"
-msgstr "Вентиль закрыт: %d из %d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
-msgstr "Газ перекрыт! Подсобка открывается"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "Cierra las válvulas del gas · %d/%d"
-msgstr "Закрой газовые вентили · %d/%d"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Una menos! Quedan dos"
-msgstr "Один есть! Осталось два"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Ya casi! Solo queda una"
-msgstr "Почти! Остался один"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "*cof, cof*"
-msgstr "*кхе-кхе*"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡No respiro!"
-msgstr "Задыхаюсь!"
-
-#: scripts/supervivientes/valvulas.gd
-msgid "¡Date prisa, chico!"
-msgstr "Поторопись, парень!"
 
 #: scripts/ui/arbol_talentos.gd scripts/ui/ordenador.gd
 msgid "Resetear mutaciones"
@@ -7192,14 +7068,6 @@ msgid "Cuando parpadee la línea roja, apártate o esquiva a través: el rayo sa
 msgstr "Когда мигает красная линия, отойди или проскочи сквозь неё уклонением: луч бьёт сразу."
 
 #: scripts/ui/menus.gd
-msgid "El viento"
-msgstr "Ветер"
-
-#: scripts/ui/menus.gd
-msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
-msgstr "Пересекай зал вдоль столов: за ними ветер не тянет тебя к окну."
-
-#: scripts/ui/menus.gd
 msgid "El cable pelado"
 msgstr "Оголенный провод"
 
@@ -8186,3 +8054,147 @@ msgstr "Снова будут появляться с самого начала"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "ГРРР!!!"
+
+#, sin-usar
+msgid "Horas extra"
+msgstr "Сверхурочные"
+
+#, sin-usar
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Спаси всех 3 выживших в Башне Velaria."
+
+#, sin-usar
+msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
+msgstr "Камеры наблюдения тебя не видят, а фонарик светит на 50 % дальше."
+
+#, sin-usar
+msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
+msgstr "Пока он копирует, в комнате срабатывают камеры: разбей их выстрелом заранее — и подкрепления будет меньше."
+
+#, sin-usar
+msgid "La limpiadora de noche"
+msgstr "Ночная уборщица"
+
+#, sin-usar
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "Когда находишь Ночную уборщицу"
+
+#, sin-usar
+msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."
+msgstr "Она заперта в подсобке, полной газа. Чтобы открыть её, закрой три вентиля отдела: встань перед каждым."
+
+#, sin-usar
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgstr "Каждый вентиль при закрытии свистит и будит поблизости спящих, которые приходят в неистовство."
+
+#, sin-usar
+msgid "Peligros de la torre"
+msgstr "Опасности башни"
+
+#, sin-usar
+msgid "En el primer departamento con peligro"
+msgstr "В первом опасном отделе"
+
+#, sin-usar
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgstr "Разбитые окна затягивают тебя наружу: проходи вплотную к столам. Спящие, дошедшие до края, вылетают вниз."
+
+#, sin-usar
+msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un tiro antes."
+msgstr "Если тебя заметит камера, сработает сигнализация и придёт подкрепление: разбей её выстрелом заранее."
+
+#, sin-usar
+msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgstr "Газ усыпляет спящих, но они просыпаются в ярости. Тебе он не вредит; вентиль его перекрывает."
+
+#, sin-usar
+msgid "¡Una cámara! Si me ve, saltará la alarma"
+msgstr "Камера! Если она меня увидит, сработает тревога"
+
+#, sin-usar
+msgid "¡Me han visto! Ya vienen..."
+msgstr "Меня заметили! Идут..."
+
+#, sin-usar
+msgid "Gas cortado"
+msgstr "Газ перекрыт"
+
+#, sin-usar
+msgid "Gas abierto otra vez"
+msgstr "Газ снова открыт"
+
+#, sin-usar
+msgid "¡Qué corriente! Si me acerco al ventanal, me lleva"
+msgstr "Ну и сквозняк! Подойду к окну — меня вынесет"
+
+#, sin-usar
+msgid "¡Uf! Casi me caigo por la ventana"
+msgstr "Уф! Чуть не выпал в окно"
+
+#, sin-usar
+msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
+msgstr "Ой! Программа копирования включила камеры"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgstr "Каждые 4 с взламывает мозг ближайшего спящего и замораживает его на 1 с; камеры его не видят"
+
+#, sin-usar
+msgid "¡Cerrad el gas!"
+msgstr "Перекройте газ!"
+
+#, sin-usar
+msgid "¡Las válvulas!"
+msgstr "Вентили!"
+
+#, sin-usar
+msgid "¡Aquí dentro! *cof, cof*"
+msgstr "Я здесь! *кхе-кхе*"
+
+#, sin-usar
+msgid "¡No puedo respirar!"
+msgstr "Мне нечем дышать!"
+
+#, sin-usar
+msgid "¡Aire! Gracias, chico. Yo también limpio este edificio de noche"
+msgstr "Воздух! Спасибо, парень. Я тоже убираю это здание по ночам"
+
+#, sin-usar
+msgid "Válvula cerrada: %d de %d"
+msgstr "Вентиль закрыт: %d из %d"
+
+#, sin-usar
+msgid "¡Gas cortado! Se abre el cuarto de la limpieza"
+msgstr "Газ перекрыт! Подсобка открывается"
+
+#, sin-usar
+msgid "Cierra las válvulas del gas · %d/%d"
+msgstr "Закрой газовые вентили · %d/%d"
+
+#, sin-usar
+msgid "¡Una menos! Quedan dos"
+msgstr "Один есть! Осталось два"
+
+#, sin-usar
+msgid "¡Ya casi! Solo queda una"
+msgstr "Почти! Остался один"
+
+#, sin-usar
+msgid "*cof, cof*"
+msgstr "*кхе-кхе*"
+
+#, sin-usar
+msgid "¡No respiro!"
+msgstr "Задыхаюсь!"
+
+#, sin-usar
+msgid "¡Date prisa, chico!"
+msgstr "Поторопись, парень!"
+
+#, sin-usar
+msgid "El viento"
+msgstr "Ветер"
+
+#, sin-usar
+msgid "Cruza la sala pegado a las mesas: detrás de ellas, el viento no te arrastra al ventanal."
+msgstr "Пересекай зал вдоль столов: за ними ветер не тянет тебя к окну."

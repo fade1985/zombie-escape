@@ -65,9 +65,9 @@
 # Las cinco de Torre Velaria (parte 9 de docs/historial/PLAN_TERCER_EDIFICIO.md), una por jefe de la torre, la primera vez que cae:
 #   - la directora (la directora de Recursos Humanos): el pelo gris recogido en un moño tirante y gafas de pasta negras,
 #     con su barba. «Despido» ("despido"; zombi.gd, recibir_golpe()): el primer golpe (o disparo, o lo que sea) a un
-#     zombi dormido, también al dormido por el gas, lo mata con un «¡DESPEDIDO!». A los jefes, no
-#   - el informático: cascos de diadema con micrófono y gafas, sin pañuelo. Las cámaras de seguridad no le ven
-#     ("invisible"; peligros/camaras.gd, ve()) y la linterna llega un 50 % más lejos ("linterna"; luz/luz.gd, de 330 a 495)
+#     zombi dormido lo mata con un «¡DESPEDIDO!». A los jefes, no
+#   - el informático: cascos de diadema con micrófono y gafas, sin pañuelo. La linterna llega
+#     un 50 % más lejos ("linterna"; luz/luz.gd, de 330 a 495)
 #   - el presentador: un tupé engominado, con su barba. Las cajas de munición dan un 30 % más ("municion"; johnny.gd,
 #     sumar_municion(), redondeando hacia arriba). La que tira él y vuelve a coger, igual
 #   - el becario: una gorra roja del revés. «Copia de seguridad» ("copia"; johnny.gd, recibir_dano()): una vez por
@@ -108,8 +108,8 @@ const LISTA := {
 		"efecto": "«Despido»: el primer golpe a un durmiente que sigue dormido lo mata (a los jefes, no).",
 		"como": "Mata a la directora de Recursos Humanos por primera vez.", "jefe": "directora", "despido": true},
 	"informatico": {"nombre": "El informático",
-		"efecto": "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos.",
-		"como": "Mata al informático por primera vez.", "jefe": "informatico", "invisible": true, "linterna": 1.5},
+		"efecto": "La linterna alumbra un 50 % más lejos.",
+		"como": "Mata al informático por primera vez.", "jefe": "informatico", "linterna": 1.5},
 	"presentador": {"nombre": "El presentador", "efecto": "Las cajas de munición te dan un 30 % más.",
 		"como": "Mata al presentador por primera vez.", "jefe": "presentador", "municion": 1.3},
 	"becario": {"nombre": "El becario",
@@ -261,11 +261,6 @@ static func comision(id: String) -> float:
 # Si con esa skin el primer golpe a un zombi dormido lo mata (la directora: «Despido»)
 static func despido(id: String) -> bool:
 	return LISTA[id].get("despido", false) if id in LISTA else false
-
-
-# Si con esa skin las cámaras de seguridad no ven a Johnny (el informático)
-static func invisible(id: String) -> bool:
-	return LISTA[id].get("invisible", false) if id in LISTA else false
 
 
 # Por cuánto se multiplica lo lejos que alumbra la linterna con esa skin (el informático, 1,5)

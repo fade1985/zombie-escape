@@ -103,7 +103,7 @@ const DATOS := {
 	# los de Torre Velaria (parte 7 del plan; viven al final del pasillo de las viviendas: Viviendas.TORRE). El
 	# informático joven (id "programador": "informatico" es el minijefe del centro de datos), el que hacía las prácticas
 	# con el becario: en la sala de servidores de Informática, protegerle mientras copia los archivos (copia.gd). Con él
-	# cerca, las cámaras no ven a Johnny (camaras.gd) y el teclado de la sala del jefe se abre sin código (partida.gd);
+	# cerca, el teclado de la sala del jefe se abre sin código (partida.gd);
 	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio).
 	# "dormido" (9 dic, el dueño): no sale mientras no haya una sala de la torre donde esconderse (su sala de servidores era
 	# de Informática, que se quitó con los demás departamentos); si ya estaba rescatado, sigue igual
@@ -115,11 +115,11 @@ const DATOS := {
 		"nombre": "Informático joven",   # [traducir]
 		"gritos": ["¡Socorro!", "¡Estoy en la sala de servidores!", "¡Aquí dentro!", "¡No me dejéis aquí!", "¡Que alguien me oiga!"],   # [traducir]
 		"rescate": "copia", "al_abrir": "¡Gracias! Pero no me voy sin los archivos de Velaria",   # [traducir]
-		"desc": "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven",   # [traducir]
+		"desc": "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s",   # [traducir]
 		"habilidad": {"tipo": "aturdir", "cada": 4.0, "segundos": 1.0, "alcance": 220.0},
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
-	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala, lleno de gas; hay que
-	# cerrar las tres válvulas de la sala para que pueda salir (valvulas.gd). Ya rescatada, le arregla la fregona a Johnny
+	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala. Su
+	# rescate (cerrar el gas) se borró el 31 dic con el gas de las rejillas (el dueño): se le hará otro. Ya rescatada, le arregla la fregona a Johnny
 	# (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca. "dormido" (9 dic, el dueño), como el
 	# informático joven: su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
 	"limpiadora": {"id": "limpiadora", "comida": "cafe", "edificio": "torre", "color": Color("#7fb8ff"), "arma": "",
@@ -128,8 +128,8 @@ const DATOS := {
 			"shoes": Color("#22222a"), "peinado": "moño"},   # no-tr (un id: el peinado, persona.gd)
 		"soy": "¡SOY LIMPIADORA!",   # [traducir]
 		"nombre": "Limpiadora de noche",   # [traducir]
-		"gritos": ["¡Socorro!", "¡Cerrad el gas!", "¡Las válvulas!", "¡Aquí dentro! *cof, cof*", "¡No puedo respirar!"],   # [traducir]
-		"rescate": "valvulas", "al_abrir": "¡Aire! Gracias, chico. Yo también limpio este edificio de noche",   # [traducir]
+		"gritos": ["¡Socorro!", "¡Aquí dentro!", "¡No me dejéis aquí!", "¡Que alguien me oiga!"],   # [traducir]
+		"al_abrir": "¡Gracias, chico! Yo también limpio este edificio de noche",   # [traducir]
 		"desc": "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan",   # [traducir]
 		"habilidad": {"tipo": "fregar", "cada": 1.2, "alcance": 110.0},
 		"mejora": "Te arregla la fregona: el fregonazo barre más ancho"},   # [traducir]
@@ -268,7 +268,6 @@ var capa: Control          # la flecha del borde y la barra de la horda (en la p
 var escolta := Escolta.new()   # el rescate de la farmacéutica
 var averia := Averia.new()     # el del técnico
 var copia := Copia.new()       # el del informático joven
-var valvulas := Valvulas.new()   # el de la limpiadora de noche
 var tornos := Tornos.new()       # el de la recepcionista
 
 
@@ -291,8 +290,6 @@ func preparar(p: Node) -> void:
 	add_child(averia)
 	copia.sup = self
 	add_child(copia)
-	valvulas.sup = self
-	add_child(valvulas)
 	tornos.sup = self
 	add_child(tornos)
 
@@ -385,7 +382,6 @@ func recoger() -> void:
 		a.accion_zombi = null
 		if a.get_parent():
 			a.get_parent().remove_child(a)
-	valvulas.soltar()
 	tornos.soltar()
 	if is_instance_valid(npc):
 		npc.queue_free()
@@ -431,8 +427,6 @@ func al_montar(idx: int, sitio: Dictionary) -> void:
 		npc.position = sup.pos
 		mapa.cosas.add_child(npc)
 		sala_socorro = -1
-		if Valvulas.es_suyo(rescate.def) and sup.puerta.cerrada:
-			valvulas.montar()   # la limpiadora: su cuarto lleno de gas y las tres válvulas (valvulas.gd)
 		# su ventana: qué hay que hacer para sacarlo (16 nov: antes lo decían los avisos de abajo, que ya no se ven)
 		partida.tutorial("rescate_" + rescate.def.get("rescate", "horda"))
 	if sitio.tipo == "viviendas":
@@ -565,8 +559,8 @@ func piso_limpio(idx: int) -> void:
 		a.al_limpiar()
 	if not encerrado() or idx != partida.planta.superviviente.sitio:
 		return
-	if not rescate.def.get("rescate", "") in ["barricada", "valvulas", "tornos"] and not sup_puerta_atascada():
-		abrir_escondite(idx)   # (la del técnico, si sigue atascada por el cortocircuito, no: se abre al cortar la luz, atasco.gd)   # (la limpiadora, con las válvulas: valvulas.gd)
+	if not rescate.def.get("rescate", "") in ["barricada", "tornos"] and not sup_puerta_atascada():
+		abrir_escondite(idx)   # (la del técnico, si sigue atascada por el cortocircuito, no: se abre al cortar la luz, atasco.gd)
 
 
 func sup_puerta_atascada() -> bool:
@@ -669,7 +663,7 @@ func actualizar_horda(delta: float) -> void:
 	var r := rescate
 	if r.is_empty() or not r.rescatado or not r.amigo in equipo or partida.aqui != r.sitio:
 		return
-	if r.def.get("rescate", "") in ["escolta", "copia", "valvulas", "tornos"] or averia.activa():
+	if r.def.get("rescate", "") in ["escolta", "copia", "tornos"] or averia.activa():
 		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (copia.gd)
 	var a: Aliado = r.amigo
 	if horda.is_empty():
@@ -918,14 +912,6 @@ func abre_codigo() -> bool:
 	return equipo.any(func(a): return is_instance_valid(a) and a.def.id == "programador" and not a.caido)
 
 
-# ¿Hay un informático joven a menos de "radio" de "p"? (las cámaras no ven a Johnny con él cerca: camaras.gd)
-static func informatico_cerca(arbol: SceneTree, p: Vector2, radio: float) -> bool:
-	for a in arbol.get_nodes_in_group("aliados"):
-		if a.def.id == "programador" and a.modo == "equipo" and a.global_position.distance_to(p) < radio:
-			return true
-	return false
-
-
 # ═════════════ El botiquín de la farmacéutica ═════════════
 
 # Al empezar la partida, con la farmacéutica rescatada (en los dos edificios): un botiquín en la mochila. Se usa
@@ -956,7 +942,6 @@ func dibujar_capa() -> void:
 	escolta.dibujar(capa)
 	averia.dibujar(capa)
 	copia.dibujar(capa)
-	valvulas.dibujar(capa)
 	tornos.dibujar(capa)
 	if horda.is_empty():
 		return
@@ -1037,7 +1022,7 @@ func probar() -> void:
 	partida.menus.visible = false   # por si ha salido el recuadro de una mutación (tapa las fotos)
 	await probar_aqui(false)
 	for i in 2:
-		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "copia", "valvulas"]:
+		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "copia"]:
 			await probar_aqui(false)   # la horda, con otro (la escolta y la avería se prueban en escolta.gd y averia.gd)
 	# la horda de siempre (en el centro comercial ya no la tiene ninguno: cada uno tiene su rescate)
 	if rescate.def.get("rescate", "") == "":

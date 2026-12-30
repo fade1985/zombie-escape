@@ -468,8 +468,6 @@ func probar_fotocopias() -> void:
 	for al in get_tree().get_nodes_in_group("aliados"):   # (ni el superviviente que acompaña a Johnny: dispara a las copias)
 		al.process_mode = Node.PROCESS_MODE_DISABLED
 		al.visible = false
-	for cam in get_tree().get_nodes_in_group("camaras"):   # (sin alarmas que traigan refuerzos)
-		cam.queue_free()
 	johnny.set_physics_process(false)   # (quieto y sin pegar: que no rompa las copias antes de la foto)
 	print("Fotocopias: sala «%s», %d fotocopiadoras (esperado: Sala de fotocopias, 3)" % [planta.sitios[aqui].nombre,
 		jefa.copiadoras().size()])

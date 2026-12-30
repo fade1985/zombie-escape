@@ -261,10 +261,6 @@ const PELIGROS := {"frio": preload("res://scripts/peligros/frio.gd"), "fuego": p
 	"cerco": preload("res://scripts/peligros/cerco.gd"),   # (el borde en llamas de la habitación del jefe de bomberos)
 	"bidones": preload("res://scripts/peligros/bidones.gd"),   # (los bidones de fuego del Glotón y de ácido del bombero, M16)
 	"luz_jefe": preload("res://scripts/peligros/luz_jefe.gd"),   # (no es un peligro: la luz fija de las habitaciones de los jefes de los Apartamentos)
-	# los de las salas de Torre Velaria: el ventanal roto, las cámaras de seguridad y el gas de las rejillas (9 dic: dormidos
-	# desde que se quitaron los departamentos que los tenían, Peligros.de_tienda)
-	"viento": preload("res://scripts/peligros/viento.gd"), "camaras": preload("res://scripts/peligros/camaras.gd"),
-	"gas": preload("res://scripts/peligros/gas.gd"),
 	"especimenes": preload("res://scripts/peligros/especimenes.gd"),   # (la escena del científico y los tanques de mutágeno)
 	"terrario": preload("res://scripts/peligros/terrario_reina.gd"),   # (la reina de las ratas topo del animalario)
 	"personal": preload("res://scripts/peligros/personal_laboratorio.gd"),   # (los trabajadores del laboratorio de la torre)
