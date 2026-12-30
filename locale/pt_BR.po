@@ -4782,8 +4782,8 @@ msgid "Al abrir Vídeos"
 msgstr "Ao abrir Vídeos"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
-msgstr "Ao pegar a página do dossiê de um andar, em algum apartamento uma TV se acende com as notícias do Canal 8: fique na frente e aperte {usar}."
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}."
+msgstr "Ao pegar a página do dossiê de um andar, em algum apartamento uma TV se acende com as notícias do Canal 8 (na Torre Velaria, um computador): fique na frente e aperte {usar}."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Si la ves entera, se guarda aquí. Ver todos los de un edificio también cuenta para abrir el siguiente."
@@ -7747,6 +7747,10 @@ msgid "Vídeo %d: aún no lo has visto. Cuando limpies un piso, una tele del sal
 msgstr "Vídeo %d: você ainda não assistiu. Quando você limpar um apartamento, uma TV da sala vai mostrá-lo."
 
 #: scripts/ui/ordenador.gd
+msgid "Vídeo %d: aún no lo has visto. Cuando limpies una sala, un ordenador lo enseñará."
+msgstr "Vídeo %d: você ainda não assistiu. Quando você limpar uma sala, um computador vai mostrá-lo."
+
+#: scripts/ui/ordenador.gd
 msgid "Vídeo %d: «%s». Pulsa para verlo."
 msgstr "Vídeo %d: «%s». Aperte para assistir."
 
@@ -7757,6 +7761,10 @@ msgstr "%s, com %s. Escolha um vídeo para assistir."
 #: scripts/ui/ordenador.gd
 msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies un piso, una tele del salón se encenderá."
 msgstr "Você ainda não assistiu a nenhuma notícia deste prédio: quando você limpar um apartamento, uma TV da sala vai ligar."
+
+#: scripts/ui/ordenador.gd
+msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies una sala, un ordenador se encenderá."
+msgstr "Você ainda não assistiu a nenhuma notícia deste prédio: quando você limpar uma sala, um computador vai ligar."
 
 #: scripts/ui/ordenador.gd
 msgid "Vistos"
@@ -8033,6 +8041,10 @@ msgstr "Vão aparecer de novo desde o começo"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
+
+#, sin-usar
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
+msgstr "Ao pegar a página do dossiê de um andar, em algum apartamento uma TV se acende com as notícias do Canal 8: fique na frente e aperte {usar}."
 
 #, sin-usar
 msgid "Horas extra"

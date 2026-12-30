@@ -21,8 +21,19 @@ const PANTALLAS := {
 	"tv": [Rect2(-16, -64, 32, 22), 4.0, 84.0],
 	"tvshelf": [Rect2(-10, -68, 16, 8), 1.0, 118.0],
 	"telespared3": [Rect2(12, -82, 32, 18), 1.0, 136.0],
+	# los ordenadores de Torre Velaria (31 dic, el dueño: los que ya estaban dibujados)
+	"panelmandos": [Rect2(-10, -86, 10, 12), 0.0, 98.0],
+	"labmicroscopio": [Rect2(-32, -86, 36, 22), 0.0, 94.0],
+	"animpuesto": [Rect2(-54, -128, 50, 30), 0.0, 132.0],
+	"dorpuesto": [Rect2(-28, -122, 56, 26), 0.0, 126.0],
+	"panelmandos_detras": [Rect2(-20, -90, 40, 30), 0.0, 98.0],
+	"mormostrador": [Rect2(-72, -80, 44, 22), 0.0, 82.0],
 }
 
+# Los que se ven por detrás: no se les ve la pantalla, solo el resplandor
+const DE_ESPALDAS := ["panelmandos_detras", "mormostrador"]
+
+var de_espaldas := false
 var datos: Dictionary          # sitio.tele: {"estado"}
 var pantalla: Node2D
 var brillo: PointLight2D
@@ -38,6 +49,7 @@ func montar(d: Dictionary, mueble: Node2D, ancho: float) -> void:
 	name = "TeleSalon"   # no-tr
 	var luz := CanvasItemMaterial.new()
 	luz.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	de_espaldas = mueble.datos.tipo in DE_ESPALDAS
 	var cual: Array = PANTALLAS.get(mueble.datos.tipo, PANTALLAS.tv)
 	var r: Rect2 = cual[0]
 	var e: float = cual[1]
@@ -107,7 +119,7 @@ func apagar() -> void:
 
 func refrescar() -> void:
 	var encendida: bool = datos.estado == "encendida"
-	pantalla.visible = encendida
+	pantalla.visible = encendida and not de_espaldas
 	brillo.visible = encendida
 
 

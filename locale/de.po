@@ -4782,8 +4782,8 @@ msgid "Al abrir Vídeos"
 msgstr "Beim Öffnen der Videos"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
-msgstr "Wenn du die Aktenseite eines Stocks aufhebst, geht in irgendeiner Wohnung ein Fernseher mit den Nachrichten von Kanal 8 an: Stell dich davor und drück {usar}."
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}."
+msgstr "Wenn du die Aktenseite eines Stocks aufhebst, geht in irgendeiner Wohnung ein Fernseher mit den Nachrichten von Kanal 8 an (im Velaria-Turm ein Computer): Stell dich davor und drück {usar}."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Si la ves entera, se guarda aquí. Ver todos los de un edificio también cuenta para abrir el siguiente."
@@ -7747,6 +7747,10 @@ msgid "Vídeo %d: aún no lo has visto. Cuando limpies un piso, una tele del sal
 msgstr "Video %d: Du hast es noch nicht gesehen. Wenn du eine Wohnung geräumt hast, zeigt es ein Fernseher im Wohnzimmer."
 
 #: scripts/ui/ordenador.gd
+msgid "Vídeo %d: aún no lo has visto. Cuando limpies una sala, un ordenador lo enseñará."
+msgstr "Video %d: Du hast es noch nicht gesehen. Wenn du einen Raum geräumt hast, zeigt es ein Computer."
+
+#: scripts/ui/ordenador.gd
 msgid "Vídeo %d: «%s». Pulsa para verlo."
 msgstr "Video %d: «%s». Drücken, um es anzusehen."
 
@@ -7757,6 +7761,10 @@ msgstr "%s, mit %s. Wähle ein Video, um es anzusehen."
 #: scripts/ui/ordenador.gd
 msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies un piso, una tele del salón se encenderá."
 msgstr "Du hast noch keine Nachrichten aus diesem Gebäude gesehen: Wenn du eine Wohnung geräumt hast, schaltet sich ein Fernseher im Wohnzimmer ein."
+
+#: scripts/ui/ordenador.gd
+msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies una sala, un ordenador se encenderá."
+msgstr "Du hast noch keine Nachrichten aus diesem Gebäude gesehen: Wenn du einen Raum geräumt hast, schaltet sich ein Computer ein."
 
 #: scripts/ui/ordenador.gd
 msgid "Vistos"
@@ -8033,6 +8041,10 @@ msgstr "Sie erscheinen wieder von vorn"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
+
+#, sin-usar
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
+msgstr "Wenn du die Aktenseite eines Stocks aufhebst, geht in irgendeiner Wohnung ein Fernseher mit den Nachrichten von Kanal 8 an: Stell dich davor und drück {usar}."
 
 #, sin-usar
 msgid "Horas extra"

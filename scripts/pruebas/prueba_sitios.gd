@@ -4551,6 +4551,85 @@ func probar_raices_suelo(p: Node) -> void:
 	print("Planta madre: al rato, raíces que quedan %d (esperado: 0)" % get_tree().get_nodes_in_group("raices_suelo").size())
 
 
+# Con "-- --captura --edificio torre --noticias-torre" (31 dic): las noticias en los ordenadores de las salas de la torre
+# (Planta.TELE_EN). Ninguna planta sin el suyo y, en cada sala y con cada puerta: al limpiar se enciende, Johnny llega a él, se abre
+# la noticia y, vista, se apaga. Fotos: captura-noticias-torre-<sala>-<puerta>.png
+func probar_noticias_torre() -> void:
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	var casos := {}   # "sala-puerta" -> [planta, semilla]
+	var miradas := 0
+	for i in 18:
+		for num in [1, 2, 3, 4]:
+			Planta.semilla = 7000 + i * 13
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			var con: Array = p.sitios.filter(func(s): return s.has("tele"))
+			miradas += 1
+			if con.size() != 1:
+				Captura.fallar("noticias de la torre: %d ordenadores en la planta %d (semilla %d)" % [con.size(), num, Planta.semilla])
+				return
+			var clave := "%s-%s" % [con[0].tienda, con[0].apt.entrada.lado]
+			if not casos.has(clave):
+				casos[clave] = [num, Planta.semilla]
+	print("Noticias torre · %d plantas, todas con un ordenador; salas y puertas: %s" % [miradas, casos.keys()])
+	var salas: Dictionary = Planta.TELE_EN.torre.salas
+	for sala in salas:
+		if not casos.keys().any(func(k): return k.begins_with(sala + "-")):
+			Captura.fallar("noticias de la torre: %s no lleva nunca el ordenador" % sala)
+			return
+	var pagina: String = Historia.dosier(edificio).paginas[0].id
+	for clave in casos:
+		Guardado.cambiar(func(g):
+			g.cinematicas = ["fuga", "especimenes", "reina"]
+			g.videos_vistos = []
+			g.paginas = [pagina])
+		Planta.semilla = casos[clave][1]
+		nueva_planta(casos[clave][0])
+		var donde := -1
+		for j in planta.sitios.size():
+			if planta.sitios[j].has("tele"):
+				donde = j
+		var sitio: Dictionary = planta.sitios[donde]
+		sitio.zombis = []
+		sitio.peligros = []   # (sin sus eventos: aquí solo el ordenador)
+		sitio.fuga = false
+		sitio.limpio = true
+		planta.cientifico.cogida = true
+		await montar(donde, 0, false)
+		var tele: Node2D = mapa.tele_salon
+		var mueble: Node2D = tele.get_parent()
+		encender_tele()
+		await get_tree().create_timer(0.3).timeout   # (que la navegación del mapa esté lista: suelo_cerca)
+		johnny.con_raton = false
+		var llega := []
+		for lado in {"delante": Vector2(0, 24), "izquierda": Vector2(-mueble.datos.w / 2.0 - 8, -10), "derecha": Vector2(mueble.datos.w / 2.0 + 8, -10),
+				"detras": Vector2(0, -mueble.datos.h - 22)}.values():
+			johnny.position = mapa.suelo_cerca(mueble.position + lado)
+			for k in 3:
+				await get_tree().physics_frame
+			if johnny.ante_mueble == tele.zona and tele.zona.activa():
+				llega.append(johnny.position)
+		if llega.is_empty():
+			Captura.fallar("noticias de la torre: a Johnny no le deja usar el ordenador de %s" % clave)
+			return
+		johnny.position = llega[0]
+		johnny.get_node("Camara").reset_smoothing()
+		await get_tree().create_timer(0.4).timeout
+		Captura.foto("captura-noticias-torre-%s.png" % clave)
+		var estado: String = sitio.tele.estado
+		tele.zona.abrir()
+		await get_tree().create_timer(0.4).timeout
+		var abierta: bool = menus.abierto == "noticia"
+		menus.noticia_vista(true)
+		await get_tree().create_timer(0.3).timeout
+		var bien: bool = estado == "encendida" and abierta and sitio.tele.estado == "vista" and Guardado.cargar().videos_vistos.size() == 1 and not get_tree().paused
+		print("Noticias torre · %s: %s, abierta %s, luego %s, lados desde donde se usa %d" % [clave, estado, abierta, sitio.tele.estado, llega.size()])
+		if not bien:
+			Captura.fallar("noticias de la torre: el ordenador de %s" % clave)
+			return
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --volver-torre" (21 dic): cada sala de Torre Velaria, limpia, se deja como estaba al salir al
 # pasillo y volver, con los mapas guardados como en el juego (las demás pruebas rehacen el mapa en cada entrada). Sin cinemáticas
 func probar_volver_torre() -> void:

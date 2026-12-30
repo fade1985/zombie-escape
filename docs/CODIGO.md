@@ -974,6 +974,9 @@ en una línea.
   si se cierra antes (Apagar o Esc), sigue encendida con las que falten. Cada ranura de guardado lleva sus vistas. **VIDEOS.EXE**
   (`programa_videos`, en el ordenador): pestañas por edificio como el Dosier y «Vídeo 1, 2…» (los no vistos, apagados), y el vídeo en
   un reproductor multimedia de los 90 (`reproductor.gd`: pausa, parar, anterior, siguiente y contador; barra y volumen de adorno). Se prueba con `--noticias`.
+  **En la torre** no hay teles: las noticias salen en uno de los ordenadores ya dibujados de sus salas (31 dic, el dueño), uno por planta
+  (`Planta.TELE_EN`, "salas"; el invernadero no tiene). El mismo `tele_salon.gd`, con la pantalla de cada mueble en `PANTALLAS` y, los que se
+  ven por detrás (`DE_ESPALDAS`), solo el resplandor y el «!». Se prueba con `--edificio torre --noticias-torre`.
   **Ligado al dosier:** ya no suelta páginas ningún jefe. Cada planta tiene su muerto con una página (`planta.cientifico`) y
   lleva la **primera que te falte** del edificio (`Historia.pendiente`; si no la coges, la lleva el de la planta siguiente),
   pero cada página tiene su planta mínima (`Historia.pagina_de_planta`, `partida.pagina_aqui`): la 1 en cualquiera, la 2 desde la

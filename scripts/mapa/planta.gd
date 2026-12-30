@@ -96,12 +96,20 @@ static var departamento_forzado := ""
 # comercial, la tele grande de la pared de teles del medio (telespared3) de la sala de venta de Electrónica (10 dic: hasta
 # entonces buscaba la estantería de teles de antes, tvshelf, que ya no sale desde que se rehízo Electrónica el 26 nov, y
 # las plantas se quedaban sin noticias). Esa tienda sale siempre en todas las plantas
-# (generar) para que ninguna se quede sin tele. En la torre, de momento ninguna (9 dic, el dueño: estaba en el Office de
-# Atención al cliente, que se quitó con los demás departamentos; vuelve cuando se rehaga una sala con tele)
+# (generar) para que ninguna se quede sin tele. En la torre no hay teles (31 dic, el dueño): las noticias
+# salen en uno de los ordenadores ya dibujados de sus salas ("salas": en qué muebles y en qué habitación de cada una). El
+# invernadero no tiene ninguno; como en cada planta hay dos salas o más y no se repiten, siempre hay alguna con ordenador
 const TELE_EN := {
 	"apartamentos": {"tienda": "", "mueble": "tv", "sala": "salon"},
 	"centro": {"tienda": "electronica", "mueble": "telespared3", "sala": "tienda"},
-	"torre": {"tienda": "-", "mueble": "", "sala": ""},   # (ninguna: "-" no es el tipo de ninguna sala)
+	"torre": {"salas": {
+		"especimenes": {"muebles": ["panelmandos", "panelmandos_detras"], "sala": "tienda"},
+		"laboratorio": {"muebles": ["labmicroscopio"], "sala": "calidad"},
+		"animalario": {"muebles": ["animpuesto"], "sala": "tienda"},
+		"morgue": {"muebles": ["mormostrador"], "sala": "recepcion"},
+		"dormitorios": {"muebles": ["dorpuesto"], "sala": "observacion"},
+		"quirofano": {"muebles": ["mormostrador"], "sala": "preoperatorio"},
+	}},
 }
 
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
@@ -1159,17 +1167,24 @@ static func cuarto_limpieza(sitio: Dictionary, sala: Dictionary) -> void:
 
 
 # M91: la tele de la planta que enseña las noticias (mapa/tele_salon.gd): un mueble "tv" de un salón de un apartamento normal
-# (en el centro y la torre, el de su tienda: TELE_EN, M92), elegido al azar: el mueble lleva "tele": true y su sitio,
+# (en el centro, el de su tienda, M92; en la torre, un ordenador de una de sus salas: TELE_EN), elegido al azar: el mueble lleva "tele": true y su sitio,
 # sitio.tele = {"estado": "apagada"} (hasta limpiar ese apartamento). Devuelve el sitio de la tele, o -1 si no hay ninguna
 static func tele_de_la_planta(planta: Dictionary, normales: Array, rng: RandomNumberGenerator) -> int:
 	var donde: Dictionary = TELE_EN.get(planta.edificio, TELE_EN.apartamentos)
 	var teles := []   # [sitio, mueble]
 	for i in normales:
 		var sitio: Dictionary = planta.sitios[i]
-		if sitio.get("tienda", "") != donde.tienda:
+		var tienda: String = sitio.get("tienda", "")
+		var aqui: Dictionary = donde
+		if donde.has("salas"):   # (la torre: cada sala, su ordenador)
+			aqui = donde.salas.get(tienda, {})
+		elif tienda != donde.tienda:
 			continue
+		if aqui.is_empty():
+			continue
+		var valen: Array = aqui.get("muebles", [aqui.get("mueble", "")])
 		for m in sitio.muebles:
-			if m.tipo == donde.mueble and sitio.apt.salas.any(func(s): return s.id == m.zona and s.uso == donde.sala):
+			if m.tipo in valen and sitio.apt.salas.any(func(s): return s.id == m.zona and s.uso == aqui.sala):
 				teles.append([i, m])
 	if teles.is_empty():
 		return -1

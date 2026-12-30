@@ -1081,7 +1081,10 @@ func programa_videos(c: VBoxContainer, foco: String) -> String:
 		botones[n.id] = b
 		if not visto:
 			b.modulate = Color(1, 1, 1, 0.55)
-			enlazar(b, Idioma.t("Vídeo %d: aún no lo has visto. Cuando limpies un piso, una tele del salón lo enseñará.") % (i + 1), Sonido.tocar.bind("no"))
+			var falta := Idioma.t("Vídeo %d: aún no lo has visto. Cuando limpies un piso, una tele del salón lo enseñará.")
+			if videos_edificio == "torre":   # (en la torre, en un ordenador de una sala: Planta.TELE_EN)
+				falta = Idioma.t("Vídeo %d: aún no lo has visto. Cuando limpies una sala, un ordenador lo enseñará.")
+			enlazar(b, falta % (i + 1), Sonido.tocar.bind("no"))
 			continue
 		vistos.append(n)
 		enlazar(b, Idioma.t("Vídeo %d: «%s». Pulsa para verlo.") % [i + 1, Historia.titular_de(n)], func(): reproductor.poner(n))
@@ -1098,6 +1101,8 @@ func programa_videos(c: VBoxContainer, foco: String) -> String:
 		return foco
 	if vistos.is_empty():
 		info.text = Idioma.t("Aún no has visto ninguna noticia de este edificio: cuando limpies un piso, una tele del salón se encenderá.")
+		if videos_edificio == "torre":
+			info.text = Idioma.t("Aún no has visto ninguna noticia de este edificio: cuando limpies una sala, un ordenador se encenderá.")
 		return "b_edificio_" + videos_edificio
 	reproductor.poner.call_deferred(vistos[0])   # (el primero, ya puesto)
 	return "b_" + vistos[0].id

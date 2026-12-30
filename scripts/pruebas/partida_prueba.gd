@@ -450,6 +450,8 @@
 #   --volver            salir de un sitio y volver lo deja como estaba: un piso a medias, ya limpio, el pasillo, el jefe,
 #                       el superviviente, los eventos, la sala de pruebas y lo que ocupa una planta entera; con
 #                       --edificio centro --joyeria, también el guardia y la joyería         [prueba_sitios.gd]
+#   --noticias-torre    (con --edificio torre) las noticias en los ordenadores de la torre (31 dic): cada planta tiene uno y, en cada sala
+#                       y con la puerta arriba y abajo, se enciende, se usa y se abre la noticia, con fotos   [prueba_sitios.gd]
 #   --volver-torre      (con --edificio torre) lo mismo con cada sala de Torre Velaria, ya limpia, y con el invernadero: sus muebles,
 #                       charcos, luces y la planta madre siguen como estaban (21 dic)          [prueba_sitios.gd]
 #   --puertas           las puertas de dentro de los pisos (con --edificio centro, de las tiendas) y de la sala de
@@ -1438,6 +1440,9 @@ func empezar_prueba() -> void:
 	elif "--quirofano" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_normal("quirofano", 5)
+	elif "--noticias-torre" in args:
+		set_process(false)   # sin la prueba larga
+		probar_noticias_torre()
 	elif "--volver-torre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_volver_torre()

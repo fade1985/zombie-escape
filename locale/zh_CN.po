@@ -4774,8 +4774,8 @@ msgid "Al abrir Vídeos"
 msgstr "打开视频时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
-msgstr "捡到一层的档案页后，某间公寓里会亮起一台电视，播放8频道的新闻：站到前面，按{usar}。"
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}."
+msgstr "捡到一层的档案页后，某间公寓里会亮起一台电视，播放8频道的新闻（在Velaria大厦则是一台电脑）：站到前面，按{usar}。"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Si la ves entera, se guarda aquí. Ver todos los de un edificio también cuenta para abrir el siguiente."
@@ -7726,6 +7726,10 @@ msgid "Vídeo %d: aún no lo has visto. Cuando limpies un piso, una tele del sal
 msgstr "视频 %d：你还没看过。清理完一套公寓后，客厅里的电视会播放它。"
 
 #: scripts/ui/ordenador.gd
+msgid "Vídeo %d: aún no lo has visto. Cuando limpies una sala, un ordenador lo enseñará."
+msgstr "视频 %d：你还没看过。清理完一个房间后，一台电脑会播放它。"
+
+#: scripts/ui/ordenador.gd
 msgid "Vídeo %d: «%s». Pulsa para verlo."
 msgstr "视频 %d：「%s」。按一下观看。"
 
@@ -7736,6 +7740,10 @@ msgstr "%s，主播是%s。选一个视频观看。"
 #: scripts/ui/ordenador.gd
 msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies un piso, una tele del salón se encenderá."
 msgstr "你还没看过这栋楼的任何新闻：清理完一套公寓后，客厅里的一台电视会亮起。"
+
+#: scripts/ui/ordenador.gd
+msgid "Aún no has visto ninguna noticia de este edificio: cuando limpies una sala, un ordenador se encenderá."
+msgstr "你还没看过这栋楼的任何新闻：清理完一个房间后，一台电脑会亮起。"
 
 #: scripts/ui/ordenador.gd
 msgid "Vistos"
@@ -8012,6 +8020,10 @@ msgstr "会从头重新显示"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "吼！！！"
+
+#, sin-usar
+msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
+msgstr "捡到一层的档案页后，某间公寓里会亮起一台电视，播放8频道的新闻：站到前面，按{usar}。"
 
 #, sin-usar
 msgid "Horas extra"

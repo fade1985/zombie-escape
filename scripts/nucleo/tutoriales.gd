@@ -219,7 +219,7 @@ const LISTA := {
 		"lineas": ["Aquí se apuntan los durmientes y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."]},
 	"videos": {"grupo": "Sala de mantenimiento", "titulo": "Vídeos", "icono": "escritorio-videos",
 		"cuando": "Al abrir Vídeos",
-		"lineas": ["Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}.",
+		"lineas": ["Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}.",
 			"Si la ves entera, se guarda aquí. Ver todos los de un edificio también cuenta para abrir el siguiente."]},
 	"trasteros": {"grupo": "Sala de mantenimiento", "titulo": "Los trasteros", "icono": "medico",
 		"cuando": "Al entrar en los trasteros",
