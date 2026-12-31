@@ -136,9 +136,16 @@ static func quedan_de(e: Dictionary) -> int:
 
 # Lo que le pasa a una casilla del baúl al sacarla: si aún no ha salido en esta partida, gasta una y queda "usada".
 # Devuelve las partidas que le quedan después de esta (las que lleva Johnny)
+# Con la secretaria en el equipo no gasta ninguna ("sin_gasto"). Las que sí la han gastado en esta partida se apuntan en "gastadas"
+# ({id, calidad, n: si son arrojables}), por si ella llega después: entonces se les devuelve (partida.devolver_partidas)
+static var sin_gasto := false
+static var gastadas: Array = []
+
 static func estrenar(e: Dictionary) -> int:
 	if not e.get("usada", false):
-		e.quedan = maxi(quedan_de(e) - 1, 0)
+		if not sin_gasto:
+			e.quedan = maxi(quedan_de(e) - 1, 0)
+			gastadas.append({"id": e.id, "calidad": int(e.get("calidad", 0)), "n": e.has("n")})
 		e.usada = true
 	return quedan_de(e)
 

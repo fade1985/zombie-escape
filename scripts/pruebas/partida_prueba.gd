@@ -414,10 +414,6 @@
 #   --sujeto            (con --edificio torre --jefe sujeto_1) el Sujeto 1, el jefe final de la torre (parte 6): el
 #                       fregonazo, los cubos de agua, rodar, partirse en dos, una mitad enfadada y la puerta del
 #                       helipuerto al caer las dos, con fotos                              [prueba_jefes.gd]
-#   --recepcionista     (con --edificio torre) la recepcionista, superviviente de la torre (parte 7): la persiana
-#                       bajada del mostrador del vestíbulo, subirla, abrir los tornos 60 s (la barra, los tornos que
-#                       frenan, tumbarla y levantarla), el aviso de la planta, el «¡Detrás!» y su habitación, con fotos
-#                                                                                         [prueba_sitios.gd]
 #   --sujetos-nuevos    el «!» de un enemigo nuevo en Sujetos (icono, pestaña y casilla): no se quita al abrir, sí al
 #                       hacer clic en él                                                    [prueba_varias.gd]
 #   --pasillo-sos       el superviviente encerrado: en el pasillo, solo el «!» de su puerta y el del minimapa; y en el
@@ -602,7 +598,8 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
-#   --rrhh              (con --edificio torre) Recursos Humanos, estancia a estancia (de momento, vacía) [prueba_sitios.gd]
+#   --rrhh              (con --edificio torre) la secretaria (supervivientes/huida.gd): la cristalera, perseguirla por las cuatro plantas,
+#                       perderla, y las armas que no gastan durabilidad con ella (--persecucion o --lo-demas: solo esa mitad) [prueba_sitios.gd]
 #   --vertedero-partida (con --edificio torre) la Zona de residuos en la partida (31 dic): en la planta de la limpiadora de noche y solo ahí,
 #                       con su escena; ya rescatada, a sorteo y con la masa en la nave (--en-su-planta o --suelta: solo esa mitad) [prueba_sitios.gd]
 #   --servidores-partida (con --edificio torre) la Sala de servidores en la partida (31 dic): en la planta del informático joven y solo ahí, con
@@ -1322,9 +1319,6 @@ func empezar_prueba() -> void:
 		set_process(false)   # sin la prueba larga
 		await supervivientes.escolta.probar()
 		get_tree().quit()
-	elif "--recepcionista" in args:
-		set_process(false)   # sin la prueba larga
-		probar_recepcionista()
 	elif "--viviendas" in args:
 		set_process(false)   # sin la prueba larga
 		probar_viviendas()
@@ -1456,7 +1450,7 @@ func empezar_prueba() -> void:
 		probar_vertedero()
 	elif "--rrhh" in args:
 		set_process(false)   # sin la prueba larga
-		probar_sala_normal("rrhh", 6)
+		probar_huida()
 	elif "--vertedero-partida" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vertedero_partida()

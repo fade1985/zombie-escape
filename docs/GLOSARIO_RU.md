@@ -186,7 +186,7 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 |---|---|
 | Minijefes: La directora de Recursos Humanos · El informático · El presentador · El becario | Директор по персоналу · Айтишник · Ведущий · Стажёр |
 | Jefe final: El Sujeto 1 | Субъект 1 |
-| Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | Юный айтишник · Ночная уборщица · Администратор |
+| Supervivientes: Informático joven · Limpiadora de noche · Secretaria | Юный айтишник · Ночная уборщица · Секретарша |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | ИТ-отдел · Отдел кадров · Маркетинг · Служба безопасности |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Серверная · Архив · Дата-центр · Копировальная · Лаборатория |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Чистый цех · Раздевалка и шлюз · Контроль качества · Исследовательская лаборатория · Холодильная камера и склад · Мойка и стерилизация · Комната для отходов |

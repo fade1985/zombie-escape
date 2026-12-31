@@ -191,7 +191,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 |---|---|
 | Minijefes: La directora de Recursos Humanos · El informático · El presentador · El becario | La DRH · L'informaticien · Le présentateur · Le stagiaire |
 | Jefe final: El Sujeto 1 | Le Sujet 1 |
-| Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | Jeune informaticien · Femme de ménage de nuit · Réceptionniste |
+| Supervivientes: Informático joven · Limpiadora de noche · Secretaria | Jeune informaticien · Femme de ménage de nuit · Secrétaire |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | Informatique · Ressources humaines · Marketing · Sécurité |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Salle des serveurs · Archives · Centre de données · Salle de photocopie · Laboratoire |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Salle blanche de production · Vestiaire et sas · Contrôle qualité · Laboratoire de recherche · Chambre froide et réserve · Lavage et stérilisation · Local à déchets |

@@ -449,7 +449,7 @@ msgstr "The Mutagen Mass"
 msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
 msgstr "Everything Velaria threw in the trash, all in one hungry lump. Hurt it and it splits in two: smaller and faster. When it grits its teeth, get away from its tongue."
 
-#: scripts/datos/bestiario.gd
+#: scripts/datos/bestiario.gd scripts/nucleo/tutoriales.gd
 msgid "La secretaria"
 msgstr "The Secretary"
 
@@ -4674,20 +4674,16 @@ msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más r
 msgstr "Every time the mass loses a quarter of its health it splits in two, faster but weaker. Destroy them all and the door will open."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La recepcionista"
-msgstr "The Receptionist"
+msgid "Al encontrar a la secretaria"
+msgstr "On finding the Secretary"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la recepcionista"
-msgstr "On finding the Receptionist"
+msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgstr "She's scared to death: take out the sleepers in the room and her door will open, but she'll run off as soon as you get close."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
-msgstr "She wants to open the lobby turnstiles with her card: meanwhile, sleepers come in through the lobby doors."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
-msgstr "Protect her until she's done. If she's knocked down, stand next to her to pick her up."
+msgid "Se esconde en una sala de cada planta, de la 14 a la 11. Encuéntrala en las cuatro y se irá contigo: si te saltas una, le pierdes el rastro."
+msgstr "She hides in one room on each floor, from 14 down to 11. Find her on all four and she'll go with you: skip one and you lose her trail."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "En el primer apagón"
@@ -5349,10 +5345,6 @@ msgstr "Time to disinfect!"
 msgid "¡A por el dron!"
 msgstr "Get the drone!"
 
-#: scripts/supervivientes/aliado.gd scripts/supervivientes/tornos.gd
-msgid "¡Detrás!"
-msgstr "Behind you!"
-
 #: scripts/supervivientes/aliado.gd
 msgid "Quédate a su lado para levantarlo"
 msgstr "Stay close to help them up"
@@ -5649,6 +5641,50 @@ msgstr "I CAN'T BREATHE!!!"
 msgid "¡Todos tuyos, fregona!"
 msgstr "They're all yours, mop guy!"
 
+#: scripts/supervivientes/huida.gd
+msgid "¡Que rompen el cristal!"
+msgstr "They're breaking the glass!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡EH, LOS DE LA CORBATA!!!"
+msgstr "HEY, YOU IN THE TIES!!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡DEJADLA EN PAZ!!!"
+msgstr "LEAVE HER ALONE!!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡No me hagas daño!"
+msgstr "Don't hurt me!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¿Otra vez tú?!"
+msgstr "You again?!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¿Por qué me sigues?"
+msgstr "Why are you following me?"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡ESPERA, QUE SOY EL CONSERJE!!!"
+msgstr "WAIT, I'M THE JANITOR!!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡QUE VENGO A AYUDARTE!!!"
+msgstr "I'M HERE TO HELP!!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡SI SOLO LLEVO UNA FREGONA!!!"
+msgstr "I'VE ONLY GOT A MOP!!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "La secretaria se ha escapado a la planta %d: búscala allí o le perderás el rastro"
+msgstr "The Secretary has fled to floor %d: find her there or you'll lose her trail"
+
+#: scripts/supervivientes/huida.gd
+msgid "Has perdido el rastro de la secretaria: ya no podrás rescatarla en esta partida"
+msgstr "You've lost the Secretary's trail: you can't rescue her in this run anymore"
+
 #: scripts/supervivientes/masa_residuos.gd
 msgid "¡¡¡QUÉ ES ESA COSA!!!"
 msgstr "WHAT IS THAT THING!!!"
@@ -5663,20 +5699,20 @@ msgid "Militar"
 msgstr "Soldier"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave está en el suelo de %s"
-msgstr "The receptionist: the key is on the floor of %s"
+msgid "La secretaria: la llave está en el suelo de %s"
+msgstr "The secretary: the key is on the floor of %s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
-msgstr "The receptionist: a sleeper in %s has the key"
+msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgstr "The secretary: a sleeper in %s has the key"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
-msgstr "The receptionist: the security guard has the master key, he's patrolling the hallway"
+msgid "La secretaria: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "The secretary: the security guard has the master key, he's patrolling the hallway"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: las cifras del código están en %s"
-msgstr "The receptionist: the code digits are in %s"
+msgid "La secretaria: las cifras del código están en %s"
+msgstr "The secretary: the code digits are in %s"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡%s se une al equipo! %s"
@@ -5900,32 +5936,32 @@ msgid "Te arregla la fregona: el fregonazo barre más ancho"
 msgstr "Fixes your mop: mop swings sweep wider"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡SOY RECEPCIONISTA!"
-msgstr "I'M THE RECEPTIONIST!"
+msgid "¡SOY SECRETARIA!"
+msgstr "I'M A SECRETARY!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Recepcionista"
-msgstr "Receptionist"
+msgid "Secretaria"
+msgstr "Secretary"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Estoy en recepción!"
-msgstr "I'm at reception!"
+msgid "¡Que alguien me ayude!"
+msgstr "Somebody help me!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Detrás del mostrador!"
-msgstr "Behind the desk!"
+msgid "¡Dejadme en paz!"
+msgstr "Leave me alone!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo subir la persiana!"
-msgstr "I can't raise the shutter!"
+msgid "¡No me comáis!"
+msgstr "Don't eat me!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
-msgstr "Finally, someone alive! I'll open the turnstiles and we're out"
+msgid "Has limpiado cuatro pisos por mí… Me voy contigo"
+msgstr "You cleaned four floors for me… I'm coming with you"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
-msgstr "Shouts \"Behind you!\" when a sleeper is about to hit you from behind"
+msgid "Lleva el inventario al día: tus armas no gastan durabilidad en esta partida"
+msgstr "Keeps the inventory up to date: your weapons don't lose durability in this run"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"
@@ -5968,8 +6004,8 @@ msgid "Llevo quince años limpiando esta torre de noche. Mi *termo de café* es 
 msgstr "I've been cleaning this tower at night for fifteen years. My *coffee flask* is the only thing that's never let me down on a shift. You're a cleaner too, kid: you know how long the nights get."
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
-msgstr "Eight hours smiling behind the front desk and twenty minutes to sneak my *salad*. My boss said reception should smell of perfume, not vinaigrette."
+msgid "Ocho horas sonriendo detrás de la ventanilla y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que Recursos Humanos tenía que oler a perfume, no a vinagreta."
+msgstr "Eight hours smiling behind the counter window and twenty minutes to sneak my *salad*. My boss said Human Resources should smell of perfume, not vinaigrette."
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Estoy en el baño!"
@@ -6078,6 +6114,10 @@ msgstr "The %s opens the turnstiles · %d:%02d"
 #: scripts/supervivientes/tornos.gd
 msgid "¡La %s ha caído!"
 msgstr "The %s is down!"
+
+#: scripts/supervivientes/tornos.gd
+msgid "¡Detrás!"
+msgstr "Behind you!"
 
 #: scripts/supervivientes/tornos.gd
 msgid "Los tornos se han bloqueado. ¡Cúbreme mientras los abro!"
@@ -8217,6 +8257,70 @@ msgstr "They will show again from the start"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
+
+#, sin-usar
+msgid "La recepcionista"
+msgstr "The Receptionist"
+
+#, sin-usar
+msgid "Al encontrar a la recepcionista"
+msgstr "On finding the Receptionist"
+
+#, sin-usar
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgstr "She wants to open the lobby turnstiles with her card: meanwhile, sleepers come in through the lobby doors."
+
+#, sin-usar
+msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
+msgstr "Protect her until she's done. If she's knocked down, stand next to her to pick her up."
+
+#, sin-usar
+msgid "La recepcionista: la llave está en el suelo de %s"
+msgstr "The receptionist: the key is on the floor of %s"
+
+#, sin-usar
+msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgstr "The receptionist: a sleeper in %s has the key"
+
+#, sin-usar
+msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "The receptionist: the security guard has the master key, he's patrolling the hallway"
+
+#, sin-usar
+msgid "La recepcionista: las cifras del código están en %s"
+msgstr "The receptionist: the code digits are in %s"
+
+#, sin-usar
+msgid "¡SOY RECEPCIONISTA!"
+msgstr "I'M THE RECEPTIONIST!"
+
+#, sin-usar
+msgid "Recepcionista"
+msgstr "Receptionist"
+
+#, sin-usar
+msgid "¡Estoy en recepción!"
+msgstr "I'm at reception!"
+
+#, sin-usar
+msgid "¡Detrás del mostrador!"
+msgstr "Behind the desk!"
+
+#, sin-usar
+msgid "¡No puedo subir la persiana!"
+msgstr "I can't raise the shutter!"
+
+#, sin-usar
+msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
+msgstr "Finally, someone alive! I'll open the turnstiles and we're out"
+
+#, sin-usar
+msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgstr "Shouts \"Behind you!\" when a sleeper is about to hit you from behind"
+
+#, sin-usar
+msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
+msgstr "Eight hours smiling behind the front desk and twenty minutes to sneak my *salad*. My boss said reception should smell of perfume, not vinaigrette."
 
 #, sin-usar
 msgid "¡No me dejéis aquí!"

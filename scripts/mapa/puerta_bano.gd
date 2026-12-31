@@ -359,6 +359,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var atrancado := false   # uno de los suyos, pegado a la puerta por el lado contrario al de Johnny: no puede llegar a él
 	for a in get_tree().get_nodes_in_group("aliados"):
+		if a.modo == "huye" and arrimo.has_point(a.global_position):   # (la secretaria, escapándose: huida.gd)
+			abrir_empujando()
+			return
 		if a.modo == "equipo" and arrimo.has_point(a.global_position):
 			amigo = true
 			if johnny != null and lado_de(a.global_position) * lado_de(johnny.global_position) < 0.0:

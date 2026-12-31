@@ -526,10 +526,11 @@ en una línea.
   × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
   (`utiles`, una sola puerta, a la nave). Sus muebles, `Catalogo.SALAS` `<uso>-vertedero` (en la nave, solo contra la pared: ahí se pelea). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
-  **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; vacía y **sin salir en la partida**): donde empezará el rescate de la secretaria (id `recepcionista`), detrás de una
-  cristalera. En **seis estancias** (`Tienda.PLANOS` `rrhh`, letras `q f y j s`): la **Oficina general** (30 × 18, uso `tienda`, se entra por ella), la **Ventanilla** (la de ella, con una sola
-  puerta), el **Despacho de dirección**, el **Archivo de personal**, la **Sala de reuniones** y la **Sala de descanso**. Siempre con la entrada abajo (`Planta.SOLO_PUERTA_ARRIBA`). Se juega en F9 → «Ir a»
-  → «Recursos Humanos (Torre Velaria)». Prueba: `--captura --edificio torre --rrhh`.
+  **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; sin muebles y **sin salir en la partida**): donde empieza el rescate de la secretaria (id `recepcionista`, idea del
+  dueño; `supervivientes/huida.gd`), detrás de una cristalera (`cristalera.gd`, dibujada con código, provisional). En **seis estancias** (`Tienda.PLANOS` `rrhh`, letras `q f y j s`): la
+  **Oficina general** (30 × 18, uso `tienda`, se entra por ella), la **Ventanilla** (la de ella, con una sola puerta), el **Despacho de dirección**, el **Archivo de personal**, la
+  **Sala de reuniones** y la **Sala de descanso**. Siempre con la entrada abajo (`Planta.SOLO_PUERTA_ARRIBA`). Diez secretarias y directivos aporrean el cristal (con la física
+  parada) hasta que Johnny los llama. Se juega en F9 → «Ir a» → «Recursos Humanos (Torre Velaria)». Prueba: `--captura --edificio torre --rrhh`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
@@ -813,12 +814,14 @@ en una línea.
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza de la Zona de residuos, con la masa de mutágeno en la puerta (`masa_residuos.gd`, 31 dic);
   ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
   acompañando, tira lejía, `lejia.gd`, y
-  `tornos.gd` (la recepcionista, id `recepcionista`: siempre en el vestíbulo, la planta 1, detrás del mostrador con la
-  persiana bajada, `Planta.mostrador`, `Planta.mostrador_fijo` y `Tornos.Persiana`; sube al llegar Johnny; al unirse, abre
-  los tornos con su tarjeta 60 s mientras entran zombis por las puertas del vestíbulo, y los tornos los frenan a 0,45,
-  `Tornos.freno` desde `Zombi.ir_hacia`, con la zona amarilla en el suelo; ya rescatada, al llegar a cada planta dice dónde
-  está lo que abre la sala del jefe, `Supervivientes.pista` y `avisar_pista`; acompañando, grita «¡Detrás!» si un zombi va
-  a pegar a Johnny por la espalda en medio segundo, `Aliado.avisar`; `--edificio torre --recepcionista`).
+  `huida.gd` (la secretaria, id `recepcionista`; 31 dic, idea del dueño; `dormido` en `DATOS`: aún no sale en la partida): se la persigue por las
+  cuatro plantas, primero en Recursos Humanos y luego en una habitación pequeña de otra sala (`Huida.ESCONDITES`: Cuarentena del animalario,
+  Habitación de aislamiento de los dormitorios y Almacén de gases del quirófano, a sorteo). Cerrada hasta limpiar la sala; al acercarse Johnny se
+  escapa (`Aliado` en modo `huye`) y pasa a la planta siguiente (`Supervivientes.mover_rescate`); en la última se une. Si en una planta no se la
+  encuentra, se pierde. El evento de la sala no pone a nadie en su habitación (`sitio.escondite`). Ya rescatada, al llegar a cada planta dice dónde
+  está lo que abre la sala del jefe, `Supervivientes.pista` y `avisar_pista`; acompañando, las armas que salen del baúl no gastan partida
+  (`Armas.sin_gasto`) y las que ya la habían gastado la recuperan (`Armas.gastadas`, `partida.devolver_partidas`); `--edificio torre --rrhh`.
+  `tornos.gd` es su rescate de antes, detrás del mostrador del vestíbulo (`Planta.mostrador`): sin usar.
 - **Interpolación de física** (`project.godot`): para que en pantallas de 120 o 144 Hz no vaya a saltitos, Godot dibuja en
   sitios intermedios entre paso y paso de física. `pantalla.gd` la apaga para todo el juego y solo la lleva Johnny
   (`johnny.tscn`, con todo lo que le cuelga y su cámara, que va al ritmo de la física): lo que se mueve en cada fotograma en
@@ -1153,7 +1156,7 @@ en una línea.
   `cartel_centro`, que pone `mapa.poner_neon_torre`; el de biopeligro en la Sala de
   especímenes y el del matraz para el laboratorio; `tools/muebles_gpt.py` `cartel_*`, 9 dic): delante de una puerta,
   el cartel del HUD dice qué departamento hay detrás (`partida.departamento_cerca`). El vestíbulo de mármol
-  (`"vestibulo"`) y el mostrador de la recepcionista quedan sin usar (la recepcionista no sale: `Supervivientes.elegir`). Se
+  (`"vestibulo"`) y el mostrador de la recepcionista quedan sin usar (ahora es la secretaria: `huida.gd`). Se
   miran con `--edificio torre --torre` y `--edificio torre --departamentos` (`--tipo X`);
   `viviendas.gd`, el pasillo de los rescatados (nueve habitaciones: las de la torre, `TORRE`, la cuarta de arriba, la
   cuarta de abajo y la del fondo, con su puerta de lado; las de quien aún no está en `Supervivientes.DATOS`, cerradas). Se ve como una casa por dentro desde arriba ("cajas" en el sitio): cada

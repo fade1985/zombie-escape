@@ -448,7 +448,7 @@ msgstr "诱变剂聚合体"
 msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
 msgstr "Velaria扔掉的所有垃圾聚成了一团，而且饿了。打伤它，它就会一分为二：更小，也更快。它咬紧牙关时，快躲开它的舌头。"
 
-#: scripts/datos/bestiario.gd
+#: scripts/datos/bestiario.gd scripts/nucleo/tutoriales.gd
 msgid "La secretaria"
 msgstr "女秘书"
 
@@ -4666,20 +4666,16 @@ msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más r
 msgstr "这团东西每失去四分之一生命就会一分为二，更快但更弱。全部消灭后，门就会打开。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La recepcionista"
-msgstr "前台接待"
+msgid "Al encontrar a la secretaria"
+msgstr "找到女秘书时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la recepcionista"
-msgstr "找到前台接待时"
+msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgstr "她吓坏了：消灭房间里的沉睡者，她的门就会打开，但你一靠近她就会逃跑。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
-msgstr "她想用门卡打开入口的闸机：这期间，沉睡者会从大厅的门涌进来。"
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
-msgstr "保护她直到完成。如果她被打倒，站到她身边把她扶起来。"
+msgid "Se esconde en una sala de cada planta, de la 14 a la 11. Encuéntrala en las cuatro y se irá contigo: si te saltas una, le pierdes el rastro."
+msgstr "从14楼到11楼，她每层都躲在一个房间里。四层都找到她，她就会跟你走：漏掉一层，就会失去她的踪迹。"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "En el primer apagón"
@@ -5341,10 +5337,6 @@ msgstr "该消毒了！"
 msgid "¡A por el dron!"
 msgstr "去追无人机吧！"
 
-#: scripts/supervivientes/aliado.gd scripts/supervivientes/tornos.gd
-msgid "¡Detrás!"
-msgstr "身后！"
-
 #: scripts/supervivientes/aliado.gd
 msgid "Quédate a su lado para levantarlo"
 msgstr "待在旁边把人扶起来"
@@ -5641,6 +5633,50 @@ msgstr "我喘不过气！！！"
 msgid "¡Todos tuyos, fregona!"
 msgstr "全交给你了，拖把哥！"
 
+#: scripts/supervivientes/huida.gd
+msgid "¡Que rompen el cristal!"
+msgstr "他们要把玻璃砸碎了！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡EH, LOS DE LA CORBATA!!!"
+msgstr "喂，打领带的！！！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡DEJADLA EN PAZ!!!"
+msgstr "放过她！！！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡No me hagas daño!"
+msgstr "别伤害我！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¿Otra vez tú?!"
+msgstr "怎么又是你？！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¿Por qué me sigues?"
+msgstr "你为什么跟着我？"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡ESPERA, QUE SOY EL CONSERJE!!!"
+msgstr "等等，我是管理员！！！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡QUE VENGO A AYUDARTE!!!"
+msgstr "我是来帮你的！！！"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡SI SOLO LLEVO UNA FREGONA!!!"
+msgstr "我只拿着拖把啊！！！"
+
+#: scripts/supervivientes/huida.gd
+msgid "La secretaria se ha escapado a la planta %d: búscala allí o le perderás el rastro"
+msgstr "女秘书逃到了%d楼：去那里找她，否则会失去她的踪迹"
+
+#: scripts/supervivientes/huida.gd
+msgid "Has perdido el rastro de la secretaria: ya no podrás rescatarla en esta partida"
+msgstr "你失去了女秘书的踪迹：这一局无法再救她了"
+
 #: scripts/supervivientes/masa_residuos.gd
 msgid "¡¡¡QUÉ ES ESA COSA!!!"
 msgstr "那是什么东西！！！"
@@ -5655,20 +5691,20 @@ msgid "Militar"
 msgstr "士兵"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave está en el suelo de %s"
-msgstr "前台接待：钥匙掉在%s的地上"
+msgid "La secretaria: la llave está en el suelo de %s"
+msgstr "女秘书：钥匙掉在%s的地上"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
-msgstr "前台接待：钥匙在%s的某个沉睡者身上"
+msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgstr "女秘书：钥匙在%s的某个沉睡者身上"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
-msgstr "前台接待：万能钥匙在保安身上，他在走廊里巡逻"
+msgid "La secretaria: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "女秘书：万能钥匙在保安身上，他在走廊里巡逻"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: las cifras del código están en %s"
-msgstr "前台接待：密码的数字在%s"
+msgid "La secretaria: las cifras del código están en %s"
+msgstr "女秘书：密码的数字在%s"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡%s se une al equipo! %s"
@@ -5892,32 +5928,32 @@ msgid "Te arregla la fregona: el fregonazo barre más ancho"
 msgstr "帮你修好拖把：拖把横扫范围更大"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡SOY RECEPCIONISTA!"
-msgstr "我是前台！"
+msgid "¡SOY SECRETARIA!"
+msgstr "我是秘书！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Recepcionista"
-msgstr "前台接待"
+msgid "Secretaria"
+msgstr "女秘书"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Estoy en recepción!"
-msgstr "我在前台！"
+msgid "¡Que alguien me ayude!"
+msgstr "谁来救救我！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Detrás del mostrador!"
-msgstr "在柜台后面！"
+msgid "¡Dejadme en paz!"
+msgstr "放过我吧！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo subir la persiana!"
-msgstr "卷帘门拉不起来！"
+msgid "¡No me comáis!"
+msgstr "别吃我！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
-msgstr "终于见到活人了！我去开闸机，咱们走"
+msgid "Has limpiado cuatro pisos por mí… Me voy contigo"
+msgstr "你为我清理了四层楼……我跟你走"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
-msgstr "沉睡者要从背后偷袭你时，她会喊「身后！」"
+msgid "Lleva el inventario al día: tus armas no gastan durabilidad en esta partida"
+msgstr "她把库存管理得井井有条：这一局你的武器不消耗耐久"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"
@@ -5960,8 +5996,8 @@ msgid "Llevo quince años limpiando esta torre de noche. Mi *termo de café* es 
 msgstr "我在这座大楼做夜班保洁已经十五年了。我的*保温壶咖啡*是唯一一个从没让我失望过的伙伴。你也是干保洁的，小伙子：你知道夜有多长。"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
-msgstr "在前台后面笑八个小时，只有二十分钟偷偷吃我的*沙拉*。我老板说前台应该是香水味，不是油醋汁的味道。"
+msgid "Ocho horas sonriendo detrás de la ventanilla y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que Recursos Humanos tenía que oler a perfume, no a vinagreta."
+msgstr "在窗口后面笑八个小时，只有二十分钟偷偷吃我的*沙拉*。我老板说人力资源部应该是香水味，不是油醋汁的味道。"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Estoy en el baño!"
@@ -6070,6 +6106,10 @@ msgstr "%s正在开闸机 · %d:%02d"
 #: scripts/supervivientes/tornos.gd
 msgid "¡La %s ha caído!"
 msgstr "%s倒下了！"
+
+#: scripts/supervivientes/tornos.gd
+msgid "¡Detrás!"
+msgstr "身后！"
 
 #: scripts/supervivientes/tornos.gd
 msgid "Los tornos se han bloqueado. ¡Cúbreme mientras los abro!"
@@ -8196,6 +8236,70 @@ msgstr "会从头重新显示"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "吼！！！"
+
+#, sin-usar
+msgid "La recepcionista"
+msgstr "前台接待"
+
+#, sin-usar
+msgid "Al encontrar a la recepcionista"
+msgstr "找到前台接待时"
+
+#, sin-usar
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgstr "她想用门卡打开入口的闸机：这期间，沉睡者会从大厅的门涌进来。"
+
+#, sin-usar
+msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
+msgstr "保护她直到完成。如果她被打倒，站到她身边把她扶起来。"
+
+#, sin-usar
+msgid "La recepcionista: la llave está en el suelo de %s"
+msgstr "前台接待：钥匙掉在%s的地上"
+
+#, sin-usar
+msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgstr "前台接待：钥匙在%s的某个沉睡者身上"
+
+#, sin-usar
+msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "前台接待：万能钥匙在保安身上，他在走廊里巡逻"
+
+#, sin-usar
+msgid "La recepcionista: las cifras del código están en %s"
+msgstr "前台接待：密码的数字在%s"
+
+#, sin-usar
+msgid "¡SOY RECEPCIONISTA!"
+msgstr "我是前台！"
+
+#, sin-usar
+msgid "Recepcionista"
+msgstr "前台接待"
+
+#, sin-usar
+msgid "¡Estoy en recepción!"
+msgstr "我在前台！"
+
+#, sin-usar
+msgid "¡Detrás del mostrador!"
+msgstr "在柜台后面！"
+
+#, sin-usar
+msgid "¡No puedo subir la persiana!"
+msgstr "卷帘门拉不起来！"
+
+#, sin-usar
+msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
+msgstr "终于见到活人了！我去开闸机，咱们走"
+
+#, sin-usar
+msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgstr "沉睡者要从背后偷袭你时，她会喊「身后！」"
+
+#, sin-usar
+msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
+msgstr "在前台后面笑八个小时，只有二十分钟偷偷吃我的*沙拉*。我老板说前台应该是香水味，不是油醋汁的味道。"
 
 #, sin-usar
 msgid "¡No me dejéis aquí!"

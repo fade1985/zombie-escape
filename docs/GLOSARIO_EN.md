@@ -161,7 +161,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 |---|---|
 | Minijefes: La directora de Recursos Humanos · El informático · El presentador · El becario | The HR Director · The IT guy · The Presenter · The Intern |
 | Jefe final: El Sujeto 1 | Subject 1 |
-| Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | IT Kid · Night Cleaner · Receptionist |
+| Supervivientes: Informático joven · Limpiadora de noche · Secretaria | IT Kid · Night Cleaner · Secretary |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | IT · Human Resources · Marketing · Corporate Security |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Server Room · Archive · Data Center · Copy Room · Laboratory |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Production Clean Room · Changing Room and Airlock · Quality Control · Research Lab · Cold Room and Storeroom · Washing and Sterilization · Waste Room |

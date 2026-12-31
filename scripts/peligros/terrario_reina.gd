@@ -79,6 +79,8 @@ var alarma := false
 static func obreras(sitio: Dictionary) -> Array:
 	var lista := []
 	for s in sitio.apt.salas:
+		if s.id == sitio.get("escondite", -1):
+			continue   # (la secretaria, encerrada aquí: supervivientes/huida.gd)
 		lista += SITIOS[sitio.apt.entrada.lado].get(s.uso, []).map(func(p): return {"tipo": "rata",
 			"pos": (Vector2(s.c0 + p[0], s.f0 + p[1]) * 32.0).round()})
 	return lista

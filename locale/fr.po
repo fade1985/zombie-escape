@@ -449,7 +449,7 @@ msgstr "La masse de mutagène"
 msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
 msgstr "Tout ce que Velaria a jeté à la poubelle, réuni et affamé. Si tu la blesses, elle se divise en deux : plus petites et plus rapides. Quand elle serre les dents, écarte-toi de sa langue."
 
-#: scripts/datos/bestiario.gd
+#: scripts/datos/bestiario.gd scripts/nucleo/tutoriales.gd
 msgid "La secretaria"
 msgstr "La secrétaire"
 
@@ -4674,20 +4674,16 @@ msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más r
 msgstr "Chaque fois que la masse perd un quart de sa vie, elle se divise en deux, plus rapides mais plus faibles. Élimine-les toutes et la porte s'ouvrira."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La recepcionista"
-msgstr "La réceptionniste"
+msgid "Al encontrar a la secretaria"
+msgstr "En trouvant la secrétaire"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al encontrar a la recepcionista"
-msgstr "En trouvant la réceptionniste"
+msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgstr "Elle est morte de peur : élimine les dormeurs de la salle et sa porte s'ouvrira, mais dès que tu t'approcheras, elle s'enfuira."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
-msgstr "Elle veut ouvrir les tourniquets de l'entrée avec son badge : pendant ce temps, des dormeurs entrent par les portes du hall."
-
-#: scripts/nucleo/tutoriales.gd
-msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
-msgstr "Protège-la jusqu'à ce qu'elle ait fini. Si elle est mise à terre, place-toi à côté d'elle pour la relever."
+msgid "Se esconde en una sala de cada planta, de la 14 a la 11. Encuéntrala en las cuatro y se irá contigo: si te saltas una, le pierdes el rastro."
+msgstr "Elle se cache dans une salle à chaque étage, du 14 au 11. Trouve-la aux quatre et elle partira avec toi : si tu en sautes un, tu perds sa trace."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "En el primer apagón"
@@ -5349,10 +5345,6 @@ msgstr "On désinfecte !"
 msgid "¡A por el dron!"
 msgstr "Attrapez le drone !"
 
-#: scripts/supervivientes/aliado.gd scripts/supervivientes/tornos.gd
-msgid "¡Detrás!"
-msgstr "Derrière toi !"
-
 #: scripts/supervivientes/aliado.gd
 msgid "Quédate a su lado para levantarlo"
 msgstr "Reste près de lui pour le relever"
@@ -5649,6 +5641,50 @@ msgstr "JE NE PEUX PLUS RESPIRER !!!"
 msgid "¡Todos tuyos, fregona!"
 msgstr "Ils sont tout à toi, le balai !"
 
+#: scripts/supervivientes/huida.gd
+msgid "¡Que rompen el cristal!"
+msgstr "Ils vont casser la vitre !"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡EH, LOS DE LA CORBATA!!!"
+msgstr "HÉ, LES CRAVATEUX !!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡DEJADLA EN PAZ!!!"
+msgstr "LAISSEZ-LA TRANQUILLE !!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡No me hagas daño!"
+msgstr "Ne me fais pas de mal !"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¿Otra vez tú?!"
+msgstr "Encore toi ?!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¿Por qué me sigues?"
+msgstr "Pourquoi tu me suis ?"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡ESPERA, QUE SOY EL CONSERJE!!!"
+msgstr "ATTENDS, JE SUIS LE CONCIERGE !!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡QUE VENGO A AYUDARTE!!!"
+msgstr "JE VIENS T'AIDER !!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "¡¡¡SI SOLO LLEVO UNA FREGONA!!!"
+msgstr "J'AI JUSTE UN BALAI !!!"
+
+#: scripts/supervivientes/huida.gd
+msgid "La secretaria se ha escapado a la planta %d: búscala allí o le perderás el rastro"
+msgstr "La secrétaire s'est enfuie à l'étage %d : cherche-la là-bas ou tu perdras sa trace"
+
+#: scripts/supervivientes/huida.gd
+msgid "Has perdido el rastro de la secretaria: ya no podrás rescatarla en esta partida"
+msgstr "Tu as perdu la trace de la secrétaire : tu ne pourras plus la sauver dans cette partie"
+
 #: scripts/supervivientes/masa_residuos.gd
 msgid "¡¡¡QUÉ ES ESA COSA!!!"
 msgstr "C'EST QUOI CE TRUC !!!"
@@ -5663,20 +5699,20 @@ msgid "Militar"
 msgstr "Soldat"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave está en el suelo de %s"
-msgstr "La réceptionniste : la clé est par terre dans %s"
+msgid "La secretaria: la llave está en el suelo de %s"
+msgstr "La secrétaire : la clé est par terre dans %s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
-msgstr "La réceptionniste : un dormeur de %s a la clé"
+msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgstr "La secrétaire : un dormeur de %s a la clé"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
-msgstr "La réceptionniste : c'est le garde de la sécurité qui a le passe-partout, il fait sa ronde dans le couloir"
+msgid "La secretaria: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "La secrétaire : c'est le garde de la sécurité qui a le passe-partout, il fait sa ronde dans le couloir"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La recepcionista: las cifras del código están en %s"
-msgstr "La réceptionniste : les chiffres du code sont dans %s"
+msgid "La secretaria: las cifras del código están en %s"
+msgstr "La secrétaire : les chiffres du code sont dans %s"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡%s se une al equipo! %s"
@@ -5900,32 +5936,32 @@ msgid "Te arregla la fregona: el fregonazo barre más ancho"
 msgstr "Répare ta serpillière : ses coups balaient plus large"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡SOY RECEPCIONISTA!"
-msgstr "JE SUIS RÉCEPTIONNISTE !"
+msgid "¡SOY SECRETARIA!"
+msgstr "JE SUIS SECRÉTAIRE !"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Recepcionista"
-msgstr "Réceptionniste"
+msgid "Secretaria"
+msgstr "Secrétaire"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Estoy en recepción!"
-msgstr "Je suis à l'accueil !"
+msgid "¡Que alguien me ayude!"
+msgstr "Que quelqu'un m'aide !"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Detrás del mostrador!"
-msgstr "Derrière le comptoir !"
+msgid "¡Dejadme en paz!"
+msgstr "Laissez-moi tranquille !"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No puedo subir la persiana!"
-msgstr "Je n'arrive pas à lever le rideau de fer !"
+msgid "¡No me comáis!"
+msgstr "Ne me mangez pas !"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
-msgstr "Enfin quelqu'un de vivant ! J'ouvre les tourniquets et on s'en va"
+msgid "Has limpiado cuatro pisos por mí… Me voy contigo"
+msgstr "Tu as nettoyé quatre étages pour moi… Je viens avec toi"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
-msgstr "Crie « Derrière toi ! » quand un dormeur va te frapper dans le dos"
+msgid "Lleva el inventario al día: tus armas no gastan durabilidad en esta partida"
+msgstr "Tient l'inventaire à jour : tes armes ne perdent pas de durabilité dans cette partie"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"
@@ -5968,8 +6004,8 @@ msgid "Llevo quince años limpiando esta torre de noche. Mi *termo de café* es 
 msgstr "Ça fait quinze ans que je nettoie cette tour la nuit. Mon *thermos de café* est la seule chose qui ne m'a jamais lâchée pendant un service. Toi aussi, tu fais le ménage, petit : tu sais à quel point les nuits sont longues."
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
-msgstr "Huit heures à sourire derrière le comptoir et vingt minutes pour manger ma *salade* en cachette. Mon chef disait que l'accueil devait sentir le parfum, pas la vinaigrette."
+msgid "Ocho horas sonriendo detrás de la ventanilla y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que Recursos Humanos tenía que oler a perfume, no a vinagreta."
+msgstr "Huit heures à sourire derrière le guichet et vingt minutes pour manger ma *salade* en cachette. Mon chef disait que les Ressources humaines devaient sentir le parfum, pas la vinaigrette."
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Estoy en el baño!"
@@ -6078,6 +6114,10 @@ msgstr "La %s ouvre les tourniquets · %d:%02d"
 #: scripts/supervivientes/tornos.gd
 msgid "¡La %s ha caído!"
 msgstr "La %s est à terre !"
+
+#: scripts/supervivientes/tornos.gd
+msgid "¡Detrás!"
+msgstr "Derrière toi !"
 
 #: scripts/supervivientes/tornos.gd
 msgid "Los tornos se han bloqueado. ¡Cúbreme mientras los abro!"
@@ -8217,6 +8257,70 @@ msgstr "Ils réapparaîtront depuis le début"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR !!!"
+
+#, sin-usar
+msgid "La recepcionista"
+msgstr "La réceptionniste"
+
+#, sin-usar
+msgid "Al encontrar a la recepcionista"
+msgstr "En trouvant la réceptionniste"
+
+#, sin-usar
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgstr "Elle veut ouvrir les tourniquets de l'entrée avec son badge : pendant ce temps, des dormeurs entrent par les portes du hall."
+
+#, sin-usar
+msgid "Protégela hasta que acabe. Si la tumban, ponte a su lado para levantarla."
+msgstr "Protège-la jusqu'à ce qu'elle ait fini. Si elle est mise à terre, place-toi à côté d'elle pour la relever."
+
+#, sin-usar
+msgid "La recepcionista: la llave está en el suelo de %s"
+msgstr "La réceptionniste : la clé est par terre dans %s"
+
+#, sin-usar
+msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgstr "La réceptionniste : un dormeur de %s a la clé"
+
+#, sin-usar
+msgid "La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo"
+msgstr "La réceptionniste : c'est le garde de la sécurité qui a le passe-partout, il fait sa ronde dans le couloir"
+
+#, sin-usar
+msgid "La recepcionista: las cifras del código están en %s"
+msgstr "La réceptionniste : les chiffres du code sont dans %s"
+
+#, sin-usar
+msgid "¡SOY RECEPCIONISTA!"
+msgstr "JE SUIS RÉCEPTIONNISTE !"
+
+#, sin-usar
+msgid "Recepcionista"
+msgstr "Réceptionniste"
+
+#, sin-usar
+msgid "¡Estoy en recepción!"
+msgstr "Je suis à l'accueil !"
+
+#, sin-usar
+msgid "¡Detrás del mostrador!"
+msgstr "Derrière le comptoir !"
+
+#, sin-usar
+msgid "¡No puedo subir la persiana!"
+msgstr "Je n'arrive pas à lever le rideau de fer !"
+
+#, sin-usar
+msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
+msgstr "Enfin quelqu'un de vivant ! J'ouvre les tourniquets et on s'en va"
+
+#, sin-usar
+msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgstr "Crie « Derrière toi ! » quand un dormeur va te frapper dans le dos"
+
+#, sin-usar
+msgid "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta."
+msgstr "Huit heures à sourire derrière le comptoir et vingt minutes pour manger ma *salade* en cachette. Mon chef disait que l'accueil devait sentir le parfum, pas la vinaigrette."
 
 #, sin-usar
 msgid "¡No me dejéis aquí!"

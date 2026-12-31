@@ -123,14 +123,14 @@ const TELE_EN := {
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
 	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
-	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_forense": 1.0, "durmiente_elite": 2.5}
+	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_directivo": 1.0, "durmiente_forense": 1.0, "durmiente_elite": 2.5}
 # Las salas donde solo salen unos durmientes concretos (22 y 23 dic, el dueño: en el invernadero, los científicos; en la morgue, las
 # secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd;
 # en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
 	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
 	"vertedero": [],   # (31 dic: sin durmientes, está la masa de mutágeno: horda y, en el rescate, masa_residuos.gd)
-	"rrhh": [],   # (31 dic: de momento, vacía)
+	"rrhh": ["durmiente_secretaria", "durmiente_directivo"],   # (31 dic, el dueño; en el rescate, los de la oficina, con el cristal: huida.gd)
 	"servidores": ["durmiente_elite"]}   # (31 dic: la élite electrocutada; en el rescate, ninguno, la guarda la tropa: hackeo.gd)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
@@ -272,11 +272,18 @@ static func salas_de_torre(caben: int, fija := "") -> Array:
 	while salas.size() > maxi(caben, 1):
 		salas.remove_at(tirada % salas.size())
 		tirada /= 7
-	# (sin ningún ordenador no habría noticias: en vez de la Zona de residuos, otra)
-	if fija == "" and not salas.any(func(t): return t in TELE_EN.torre.salas):
-		salas.erase("vertedero")
-		var con_ordenador: Array = SALAS_TORRE.filter(func(t): return t in TELE_EN.torre.salas)
+	# (sin ningún ordenador no habría noticias: en vez de la Zona de residuos, Recursos Humanos o el invernadero, otra)
+	if not fija in TELE_EN.torre.salas and not salas.any(func(t): return t in TELE_EN.torre.salas):
+		for t in ["vertedero", "rrhh", "invernadero"]:
+			if t in salas:
+				salas.erase(t)
+				break
+		var con_ordenador: Array = SALAS_TORRE.filter(func(t): return t in TELE_EN.torre.salas and t != fija)
 		salas.append(con_ordenador[tirada % con_ordenador.size()])
+	# (con solo el laboratorio y la Sala de especímenes, la página del dosier no tendría dónde ir: una se cambia por otra)
+	if fija == "" and salas.all(func(t): return t in ["especimenes", "laboratorio"]):
+		var otras: Array = SALAS_TORRE.filter(func(t): return not t in ["especimenes", "laboratorio"])
+		salas[tirada % salas.size()] = otras[tirada / 7 % otras.size()]
 	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario, los dormitorios y el quirófano entre ellas donde caigan: si no, siempre
 	# les tocaría una de las puertas de abajo, las que no llevan cartel)
 	if fija != "":
@@ -677,6 +684,15 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		if sitio.get("tienda", "") in ["servidores", "vertedero"] and rescate_planta == num and normales[orden] == de_superv:
 			sitio.zombis = []
 			sitio.fuga = true
+		# (31 dic, el dueño) la secretaria se esconde aquí: el evento de la sala no pone a nadie en su habitación (terrario_reina.gd). Y
+		# en Recursos Humanos, los de la oficina los pone huida.gd, aporreando la cristalera
+		if tienda_fija.get("planta", -1) == num and rescate_planta == num and normales[orden] == de_superv and not planta.superviviente.is_empty():
+			sitio.escondite = planta.superviviente.sala
+			if sitio.tienda == "rrhh":
+				var oficina: Dictionary = sitio.apt.salas.filter(func(s): return s.uso == "tienda")[0]
+				var suelo := Rect2(oficina.c0, oficina.f0, oficina.ancho, oficina.fondo)
+				sitio.zombis = sitio.zombis.filter(func(z): return not suelo.has_point(z.pos / CASILLA))
+				sitio.fuga = true
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En
@@ -724,6 +740,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# si se puede, que no sea el de la llave. Si sale o no, lo decide la partida: solo si su página falta por encontrar.
 	# La tele solo enseña la noticia después de coger su página (partida.gd: tele_con_pagina)
 	var sin_evento: Array = normales.filter(func(i): return i != de_sos and i != de_tele)
+	if sin_evento.is_empty() and de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "rrhh":
+		sin_evento = [de_sos]   # (el piso 14 solo tiene dos salas: la página, en Recursos Humanos, y las noticias, en la otra)
 	if sin_evento.is_empty():
 		# (no cabe: el dosier va antes que la noticia, así que esta planta se queda sin tele)
 		quitar_tele(planta, de_tele)
@@ -738,16 +756,19 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# laboratorio, con su personal: 19 dic, el dueño. En la torre, solo en el animalario, el invernadero y la morgue, y fuera de su sala grande: ahí están la reina,
 	# terrario_reina.gd, la planta madre y los nomuertos)
 	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
-	# (si no queda ninguna, en la Zona de residuos, aunque esté la limpiadora por rescatar: 31 dic; sin la página no hay noticia)
-	if otros.is_empty() and de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "vertedero":
+	# (si no queda ninguna, en la del rescate, fuera de donde está escondido, como la Zona de residuos con la limpiadora: 31 dic; sin la página no hay noticia)
+	if otros.is_empty() and de_sos >= 0 and not planta.sitios[de_sos].get("tienda", "") in ["especimenes", "laboratorio"]:
 		otros = [de_sos]
+	# (o en la misma de las noticias, si las demás son esas dos: 31 dic; antes, la planta se quedaba sin página)
+	if otros.is_empty():
+		otros = normales.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
 		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
 			# (ni en la cámara acorazada de la joyería, que está cerrada)
 			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
 				or s.id != planta.superviviente.sala) and s.uso != "acorazada"
-				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero", "morgue", "vertedero"])))
+				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero", "morgue", "vertedero", "rrhh"])))
 		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
 		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
 		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)

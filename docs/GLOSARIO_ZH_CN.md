@@ -193,7 +193,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 |---|---|
 | Minijefes: La directora de Recursos Humanos · El informático · El presentador · El becario | 人事总监 · 网管 · 主持人 · 实习生 |
 | Jefe final: El Sujeto 1 | 1号实验体 |
-| Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | 年轻网管 · 夜班保洁员 · 前台接待 |
+| Supervivientes: Informático joven · Limpiadora de noche · Secretaria | 年轻网管 · 夜班保洁员 · 女秘书 |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | 信息部 · 人力资源部 · 市场部 · 企业安保部 |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | 机房 · 档案室 · 数据中心 · 复印室 · 实验室 |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | 生产洁净室 · 更衣室和缓冲间 · 质检室 · 研发实验室 · 冷库和仓库 · 清洗灭菌间 · 废物间 |

@@ -2259,13 +2259,6 @@ func sala_mas_lejana(sala: int, hueco: Dictionary, desde: Vector2) -> Vector2:
 # acompañar y volver, y desde la 1ª planta por el ascensor (supervivientes.gd: probar_viviendas); luego los seis a la
 # vez. Cada línea de la terminal dice lo esperado. Deja el guardado
 # como estaba y se cierra
-# Con "--captura --edificio torre --recepcionista": la recepcionista (tornos.gd)
-func probar_recepcionista() -> void:
-	await get_tree().create_timer(0.3).timeout
-	await supervivientes.tornos.probar()
-	get_tree().quit()
-
-
 func probar_viviendas() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await supervivientes.probar_viviendas()
@@ -6321,3 +6314,188 @@ func probar_dependientas() -> void:
 		break
 	print("Dependientas: TODO BIEN")
 	get_tree().quit()
+
+
+# Con "--captura --edificio torre --rrhh": la secretaria (supervivientes/huida.gd). Con --persecucion, las cuatro plantas: la cristalera, los
+# que la aporrean y van a por Johnny, su puerta, cómo se escapa, sus tres escondites (sin nadie dentro y cerrados hasta limpiar) y que al
+# final se una. Con --lo-demas, perderla si no se la encuentra, 80 plantas (--desde N: otras) con sus noticias y su página, y la durabilidad
+func probar_huida() -> void:
+	Guardado.cambiar(func(g):
+		g.tutoriales = Tutoriales.LISTA.keys()
+		g.cinematicas = [])
+	var args := OS.get_cmdline_user_args()
+	johnny.invencible = true
+	if not "--lo-demas" in args:
+		if not await probar_persecucion():
+			return
+	if not "--persecucion" in args:
+		if not await probar_huida_lo_demas():
+			return
+	print("Secretaria: TODO BIEN")
+	get_tree().quit()
+
+
+func matar_a_todos() -> void:
+	for vuelta in 12:
+		var quedan := get_tree().get_nodes_in_group("zombis").filter(func(z): return z.estado != "muerto")
+		if quedan.is_empty():
+			break
+		for z in quedan:
+			z.recibir_golpe(9999, Vector2(0, 60))
+		await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(1.3).timeout
+
+
+func probar_persecucion() -> bool:
+	var h: Huida = supervivientes.huida
+	var camara: Camera2D = johnny.get_node("Camara")
+	await ir_con_la_secretaria()   # (como el botón del panel de pruebas)
+	planta.cientifico = {}
+	var sitio: Dictionary = planta.sitios[aqui]
+	var visitadas := []
+	# la cristalera
+	await get_tree().create_timer(0.5).timeout
+	var bien: bool = h.aporrean.size() == Huida.PUESTOS.size() and cerrada and supervivientes.encerrado() and not sitio.limpio
+	await get_tree().create_timer(2.0).timeout
+	Captura.foto("captura-huida-1-cristal.png")
+	var vio: bool = h.cristal.ella and not h.aporrean.is_empty()
+	await get_tree().create_timer(2.4).timeout
+	Captura.foto("captura-huida-1-llama.png")
+	await get_tree().create_timer(1.6).timeout
+	Captura.foto("captura-huida-1-van.png")
+	print("Cristalera: aporrean %d y se la ve %s · grietas %d · luego van a por él %s · hay %d durmientes" % [Huida.PUESTOS.size(), vio, h.cristal.grietas.size(),
+		h.aporrean.is_empty(), get_tree().get_nodes_in_group("zombis").size()])
+	bien = bien and vio and h.aporrean.is_empty() and not johnny.escena and supervivientes.encerrado()
+	for num in [1, 2, 3, 4]:
+		if num > 1:
+			await ir_con_la_secretaria()
+			if planta.num != num:
+				Captura.fallar("el botón de la secretaria no lleva a su planta")
+				return false
+			sitio = planta.sitios[aqui]
+			await get_tree().create_timer(0.6).timeout
+		planta.cientifico = {}
+		visitadas.append(sitio.tienda)
+		var sup: Dictionary = planta.superviviente
+		var suya: int = sup.sala
+		var hojas: Array = mapa.hojas.filter(func(x): return suya in [x.hueco.a, x.hueco.b])
+		var dentro := get_tree().get_nodes_in_group("zombis").filter(func(z): return mapa.zona_en(z.position) == suya).size()
+		var sup_bien: bool = sup.activo and supervivientes.encerrado() and dentro == 0 and hojas.all(func(x): return x.bloqueada) \
+			and mapa.zona_en(supervivientes.npc.position) == suya and sitio.apt.salas[suya].uso != "tienda"
+		print("Planta %d: en «%s», %s · encerrada %s · otras puertas bloqueadas %d · durmientes con ella %d" % [Planta.numero_torre(num), sitio.nombre,
+			sitio.apt.salas[suya].nombre, supervivientes.encerrado(), hojas.size(), dentro])
+		if sitio.get("fuga", false):   # (el animalario, hasta su cinemática: aquí, sus ratas como si ya hubiera pasado)
+			sitio.fuga = false
+			for r in preload("res://scripts/peligros/terrario_reina.gd").obreras(sitio):
+				sup_bien = sup_bien and mapa.zona_en(r.pos) != suya
+				meter_zombi(r.tipo, r.pos)
+		johnny.position = mapa.puertas[0].llegada()
+		await matar_a_todos()
+		for i in 60:
+			if sitio.limpio and not supervivientes.encerrado():
+				break
+			await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.8).timeout
+		sup_bien = sup_bien and sitio.limpio and not supervivientes.encerrado() and hojas.all(func(x): return not x.bloqueada)
+		# arrimarse
+		var ella: Aliado = supervivientes.npc
+		johnny.position = mapa.suelo_cerca(ella.position + Vector2(50, 20))
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.45).timeout
+		Captura.foto("captura-huida-%d-encuentro.png" % num)
+		if num < 4:
+			sup_bien = sup_bien and h.ella == ella and not supervivientes.hay_sos() and supervivientes.rescate.planta == num + 1
+			await get_tree().create_timer(1.0).timeout
+			Captura.foto("captura-huida-%d-corre.png" % num)
+			var tarda := 0.0
+			while h.ella != null and tarda < 16.0:
+				await get_tree().physics_frame
+				tarda += get_physics_process_delta_time()
+			sup_bien = sup_bien and h.ella == null and h.corre_t < Huida.TOPE and not supervivientes.rescate.rescatado
+			print("Planta %d: se escapa en %.1f s · sigue en la %d · bien %s" % [Planta.numero_torre(num), h.corre_t, Planta.numero_torre(supervivientes.rescate.planta), sup_bien])
+		else:
+			johnny.position = ella.position + Vector2(30, 0)
+			await get_tree().create_timer(0.8).timeout
+			sup_bien = sup_bien and supervivientes.rescate.rescatado and ella in supervivientes.equipo and Armas.sin_gasto
+			Captura.foto("captura-huida-4-se-une.png")
+			print("Planta %d: se une %s · las armas no gastan %s" % [Planta.numero_torre(num), ella in supervivientes.equipo, Armas.sin_gasto])
+		bien = bien and sup_bien
+	print("Persecución: %s" % [visitadas])
+	if not bien or visitadas[0] != "rrhh" or visitadas.any(func(v): return visitadas.count(v) > 1):
+		Captura.fallar("la persecución de la secretaria no va como debe")
+		return false
+	return true
+
+
+func probar_huida_lo_demas() -> bool:
+	# perderla: en la 14 sin encontrarla, en la 13 no está
+	supervivientes.equipo = []
+	supervivientes.poner_rescate(Supervivientes.DATOS.recepcionista, 1)
+	nueva_planta(1)
+	var esta: bool = supervivientes.hay_sos()
+	nueva_planta(2)
+	var perdida: bool = not supervivientes.hay_sos()
+	nueva_planta(3)
+	perdida = perdida and not supervivientes.hay_sos()
+	print("Perderla: en la 14 está %s · sin encontrarla, en la 13 y la 12 ya no %s" % [esta, perdida])
+	if not esta or not perdida:
+		Captura.fallar("la secretaria no se pierde al saltarse una planta")
+		return false
+	# plantas al azar, con ella por rescatar y ya rescatada (Recursos Humanos a sorteo): siempre su sala, noticias y página
+	var malas := []
+	var args := OS.get_cmdline_user_args()   # (--desde N: otras diez semillas)
+	var desde: int = args[args.find("--desde") + 1].to_int() if "--desde" in args else 0
+	for vuelta in 10:
+		Planta.semilla = 7000 + desde + vuelta
+		supervivientes.poner_rescate(Supervivientes.DATOS.recepcionista, 1)
+		for num in [1, 2, 3, 4]:
+			for suelta in [false, true]:
+				Planta.sueltas = ["servidores", "vertedero", "rrhh"] if suelta else []
+				if suelta:
+					Planta.tienda_fija = {}
+					Planta.rescate_planta = 0
+				else:
+					supervivientes.mover_rescate(num)
+				var p := Planta.generar(num, "torre", jefe_de(num))
+				var tiendas: Array = p.sitios.filter(func(s): return s.tipo == "apartamento").map(func(s): return s.get("tienda", ""))
+				var hay_tele: bool = p.sitios.any(func(s): return s.has("tele"))
+				var sos: Dictionary = p.superviviente
+				var ok: bool = hay_tele and not p.get("cientifico", {}).is_empty()
+				if ok and not suelta:
+					ok = p.sitios[sos.sitio].tienda == Planta.tienda_fija.tienda and p.sitios[sos.sitio].apt.salas[sos.sala].uso == Planta.tienda_fija.sala
+					ok = ok and not (p.cientifico.sitio == sos.sitio and Rect2(p.sitios[sos.sitio].apt.salas[sos.sala].c0, p.sitios[sos.sitio].apt.salas[sos.sala].f0,
+						p.sitios[sos.sitio].apt.salas[sos.sala].ancho, p.sitios[sos.sitio].apt.salas[sos.sala].fondo).has_point(p.cientifico.pos / 32.0))
+				if not ok:
+					malas.append([num, suelta, tiendas, hay_tele, p.get("cientifico", {})])
+	Planta.semilla = 0
+	Planta.sueltas = []
+	print("80 plantas: %d mal %s" % [malas.size(), malas.slice(0, 4)])
+	if not malas.is_empty():
+		Captura.fallar("hay plantas sin noticias, sin página o sin la secretaria")
+		return false
+	# la durabilidad: sacadas antes de que venga, la recuperan; con ella, no gastan
+	Armas.sin_gasto = false
+	Armas.gastadas = []
+	var bate := {"id": "bate", "calidad": 1}
+	var escopeta := {"id": "escopeta", "calidad": 0}
+	var normal := Armas.estrenar(bate)
+	llevar_arma("bate", 1, true, false, normal)
+	Guardado.cambiar(func(g): g.baul_equipo = [{"id": "escopeta", "calidad": 2, "quedan": 2, "usada": true}])
+	Armas.gastadas.append({"id": "escopeta", "calidad": 2, "n": false})
+	var ella: Aliado = supervivientes.crear(Supervivientes.DATOS.recepcionista, "equipo")
+	supervivientes.equipo = [ella]
+	supervivientes.mirar_durabilidad()
+	supervivientes.mirar_durabilidad()   # (dos veces: no devuelve de más)
+	var con_ella := Armas.estrenar(escopeta)
+	var otra := Armas.estrenar(escopeta)
+	var en_baul: int = Guardado.cargar().baul_equipo[0].quedan
+	print("Durabilidad: el bate, sacado antes, %d -> %d (esperado: 1 -> 2) · la del baúl %d (3) · una Normal con ella %d y %d (1 y 1)" % [normal,
+		johnny.quedan_de("bate"), en_baul, con_ella, otra])
+	supervivientes.equipo = []
+	supervivientes.mirar_durabilidad()
+	var sin_ella := Armas.estrenar({"id": "escopeta", "calidad": 0})
+	ella.free()
+	if normal != 1 or johnny.quedan_de("bate") != 2 or en_baul != 3 or con_ella != 1 or otra != 1 or sin_ella != 0:
+		Captura.fallar("la durabilidad con la secretaria no va como debe")
+		return false
+	return true

@@ -100,7 +100,8 @@ static func apuntar(p: Node, num: int) -> void:
 	var rescate := {}
 	if not sup.rescate.is_empty():
 		rescate = {"id": Supervivientes.DATOS.find_key(sup.rescate.def), "planta": sup.rescate.planta,
-			"rescatado": sup.rescate.rescatado, "horda_hecha": sup.rescate.horda_hecha}
+			"rescatado": sup.rescate.rescatado, "horda_hecha": sup.rescate.horda_hecha,
+			"escondites": sup.rescate.get("escondites", [])}
 	var equipo := []
 	for a in sup.equipo:
 		if a.vivo:
@@ -114,7 +115,7 @@ static func apuntar(p: Node, num: int) -> void:
 		# solo ellas con esto, sin generar otra vez la planta baja entera (tardaba casi medio segundo: partida.gd)
 		"baja": [int(p.sala_mantenimiento.get("surtido", -1)), int(p.sala_viviendas.get("surtido", -1))],
 		"orden_jefes": p.orden_jefes, "joyeria": Planta.joyeria_planta,
-		"rescate": rescate, "equipo": equipo,
+		"rescate": rescate, "equipo": equipo, "gastadas": Armas.gastadas,
 		"mutaciones": p.mutaciones.tengo, "eventos": p.eventos.usados,
 		"logros": {"con_ayudas": p.logros.con_ayudas, "fregonazos": p.logros.fregonazos, "curado": p.logros.curado,
 			"racha": p.logros.racha, "mejor_racha": p.logros.mejor_racha},
@@ -208,7 +209,7 @@ static func poner(p: Node, foto: Dictionary) -> void:
 	Planta.rescate_planta = 0
 	Planta.sueltas = Supervivientes.salas_sueltas(Guardado.cargar().rescatados)
 	if not foto.rescate.is_empty() and Supervivientes.DATOS.has(foto.rescate.id):
-		sup.poner_rescate(Supervivientes.DATOS[foto.rescate.id], foto.rescate.planta)
+		sup.poner_rescate(Supervivientes.DATOS[foto.rescate.id], foto.rescate.planta, foto.rescate.get("escondites", []))
 		sup.rescate.rescatado = foto.rescate.rescatado
 		sup.rescate.horda_hecha = foto.rescate.horda_hecha
 	for e in foto.equipo:
@@ -223,6 +224,8 @@ static func poner(p: Node, foto: Dictionary) -> void:
 		if e.rescatado and not sup.rescate.is_empty():
 			sup.rescate.amigo = a
 		sup.equipo.append(a)
+	Armas.gastadas = foto.get("gastadas", []).duplicate(true)
+	sup.mirar_durabilidad()
 
 
 # Las fotos de antes del 13 nov llevan montones de repuesto (hasta 8 antes del M67, luego 4) y ahora caben

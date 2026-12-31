@@ -132,19 +132,20 @@ const DATOS := {
 		"desc": "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren",   # [traducir]
 		"habilidad": {"tipo": "lejia", "cada": 12.0, "alcance": 260.0, "cuantos": 3},
 		"mejora": "Te arregla la fregona: el fregonazo barre más ancho"},   # [traducir]
-	# la recepcionista: escondida detrás del mostrador del vestíbulo (planta 1) con la persiana bajada; al unirse, abre
-	# los tornos con su tarjeta mientras llegan zombis, que los tornos frenan (tornos.gd). Ya rescatada, al llegar a cada
-	# planta dice dónde está lo que abre la sala del jefe (pista); si te acompaña, grita «¡Detrás!» (aliado.gd, avisar)
+	# la secretaria (id "recepcionista", que es lo que era hasta el 31 dic: detrás del mostrador del vestíbulo, tornos.gd, ya sin usar): muerta de
+	# miedo, se esconde en una sala distinta de cada piso y hay que perseguirla por los cuatro (huida.gd; idea del dueño). Si te acompaña,
+	# las armas no gastan durabilidad en esa partida (Armas.sin_gasto). Ya rescatada, al llegar a cada planta dice dónde está lo que
+	# abre la sala del jefe (pista). "dormido": aún no sale en la partida (falta amueblar Recursos Humanos)
 	"recepcionista": {"id": "recepcionista", "comida": "ensalada", "edificio": "torre", "color": Color("#ff8ac8"), "arma": "",
-		"mostrador": true,
+		"tienda": "rrhh", "sala": "ventanilla", "rescate": "huida", "dormido": true,
 		"look": {"skin": Color("#f1c9a5"), "hair": Color("#1a1a1a"), "shirt": Color("#24305e"), "pants": Color("#24305e"),
 			"shoes": Color("#1d1b2c"), "tarjeta": true},
-		"soy": "¡SOY RECEPCIONISTA!",   # [traducir]
-		"nombre": "Recepcionista",   # [traducir]
-		"gritos": ["¡Socorro!", "¡Estoy en recepción!", "¡Detrás del mostrador!", "¡No puedo subir la persiana!", "¡Que alguien me oiga!"],   # [traducir]
-		"rescate": "tornos", "al_abrir": "¡Por fin alguien vivo! Abro los tornos y nos vamos",   # [traducir]
-		"desc": "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda",   # [traducir]
-		"habilidad": {"tipo": "avisar", "cada": 4.0, "antes": 0.5},
+		"soy": "¡SOY SECRETARIA!",   # [traducir]
+		"nombre": "Secretaria",   # [traducir]
+		"gritos": ["¡Socorro!", "¡Que alguien me ayude!", "¡Dejadme en paz!", "¡No me comáis!"],   # [traducir]
+		"al_abrir": "Has limpiado cuatro pisos por mí… Me voy contigo",   # [traducir]
+		"desc": "Lleva el inventario al día: tus armas no gastan durabilidad en esta partida",   # [traducir]
+		"habilidad": {"tipo": "durabilidad", "cada": 1.0},
 		"mejora": "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"},   # [traducir]
 }
 const DESCUENTO := 0.85   # el precio de empleado del informático joven
@@ -167,7 +168,7 @@ const VIDAS := {
 	"tecnico": "En la tienda de electrónica hacía turnos de doce horas arreglando móviles. Sin una *bebida energética* no soy persona: se me cruzan los cables, y no precisamente los del trabajo.",
 	"programador": "Hacía las prácticas en Velaria con el becario. Las noches de entrega pedíamos pizza y nos la repartíamos encima del teclado. Él siempre me dejaba la mejor *porción de pizza*, la del medio.",
 	"limpiadora": "Llevo quince años limpiando esta torre de noche. Mi *termo de café* es lo único que no me ha fallado en ningún turno. Tú también eres de la limpieza, chico: ya sabes lo largas que se hacen las noches.",
-	"recepcionista": "Ocho horas sonriendo detrás del mostrador y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que la recepción tenía que oler a perfume, no a vinagreta.",
+	"recepcionista": "Ocho horas sonriendo detrás de la ventanilla y veinte minutos para comerme la *ensalada* a escondidas. Mi jefe decía que Recursos Humanos tenía que oler a perfume, no a vinagreta.",
 }
 # [/traducir]
 const ZONA_USAR := preload("res://scripts/mapa/zona_usar.gd")
@@ -268,7 +269,8 @@ var escolta := Escolta.new()   # el rescate de la farmacéutica
 var averia := Averia.new()     # el del técnico
 var hackeo := Hackeo.new()       # el del informático joven
 var masa := MasaResiduos.new()   # el de la limpiadora de noche
-var tornos := Tornos.new()       # el de la recepcionista
+var tornos := Tornos.new()       # el que tenía la recepcionista (sin usar desde el 31 dic)
+var huida := Huida.new()         # y el de ahora, ya secretaria
 
 
 func preparar(p: Node) -> void:
@@ -294,6 +296,8 @@ func preparar(p: Node) -> void:
 	add_child(masa)
 	tornos.sup = self
 	add_child(tornos)
+	huida.sup = self
+	add_child(huida)
 
 
 # Al empezar la partida: quién sale y en qué planta (elegirSuperviviente), de los de este edificio. Los que ya
@@ -314,17 +318,27 @@ func elegir() -> void:
 		var def: Dictionary = DATOS[quedan[randi() % quedan.size()]]
 		# (la recepcionista, siempre en el vestíbulo: la planta 1; los demás, nunca en la planta baja, que solo tiene dos
 		# apartamentos: en ella van el científico muerto y la tele de las noticias)
-		poner_rescate(def, 1 if def.has("mostrador") else randi_range(2, Planta.PLANTAS - 1))
+		# (la secretaria empieza en la primera, en Recursos Humanos: huida.gd)
+		poner_rescate(def, 1 if def.has("mostrador") or def.get("rescate", "") == "huida" else randi_range(2, Planta.PLANTAS - 1))
 	if s.acompanante in s.rescatados and DATOS.has(s.acompanante):
 		var a := crear(DATOS[s.acompanante], "equipo")
 		a.es_vecino = true
 		a.casa = Viviendas.casa(s.acompanante)
 		equipo.append(a)
+	mirar_durabilidad()
+
+
+# Lo de la secretaria (31 dic, el dueño): con ella en el equipo, las armas que salen del baúl no gastan partida, y las que ya la habían
+# gastado en esta la recuperan (las que se sacaron antes de que viniera)
+func mirar_durabilidad() -> void:
+	Armas.sin_gasto = equipo.any(func(a): return a.def.habilidad.tipo == "durabilidad")
+	if Armas.sin_gasto:
+		partida.devolver_partidas()
 
 
 # Las salas de la torre que solo salían en su rescate y que, con ese superviviente ya en los trasteros, entran en el sorteo
 static func salas_sueltas(rescatados: Array) -> Array:
-	return DATOS.values().filter(func(d): return d.edificio == "torre" and d.has("tienda") and d.id in rescatados).map(func(d): return d.tienda)
+	return DATOS.values().filter(func(d): return d.edificio == "torre" and d.has("tienda") and d.id in rescatados and not d.get("dormido", false)).map(func(d): return d.tienda)
 
 
 # Los que salen en el edificio "ed" (en el orden de DATOS)
@@ -333,18 +347,33 @@ func de_edificio(ed: String) -> Array:
 
 
 # A quién hay que salvar en esta partida y en qué planta (y, si tiene tienda, que salga en esa planta)
-func poner_rescate(def: Dictionary, num: int) -> void:
+# "escondites": los de la secretaria (huida.gd), al continuar una partida; si no, a sorteo
+func poner_rescate(def: Dictionary, num: int, escondites := []) -> void:
 	rescate = {"def": def, "planta": num, "rescatado": false, "amigo": null, "sitio": -1, "horda_hecha": false}
 	Planta.tienda_fija = {"planta": num, "tienda": def.tienda, "sala": def.sala, "cuarto": def.get("cuarto", "")} \
 		if def.has("tienda") else {}
 	Planta.mostrador_fijo = num if def.has("mostrador") else 0
 	Planta.rescate_planta = num
+	if def.get("rescate", "") == "huida":
+		if escondites.is_empty():
+			escondites = Huida.ESCONDITES.duplicate()
+			escondites.shuffle()
+		rescate.escondites = escondites
+		mover_rescate(num)
+
+
+# La secretaria pasa a esconderse en la planta "num" (huida.gd)
+func mover_rescate(num: int) -> void:
+	rescate.planta = num
+	Planta.rescate_planta = num
+	Planta.tienda_fija = Huida.en(num, rescate.escondites)
 
 
 # Al generar cada planta: si le toca a esta, se cierra la puerta de su baño (el baño ya lo ha guardado planta.gd)
 func nueva_planta() -> void:
 	var planta: Dictionary = partida.planta
 	var sup: Dictionary = planta.superviviente
+	huida.nueva_planta()
 	if sup.is_empty():
 		return
 	sup.activo = not rescate.is_empty() and rescate.planta == planta.num
@@ -391,6 +420,7 @@ func recoger() -> void:
 		if a.get_parent():
 			a.get_parent().remove_child(a)
 	tornos.soltar()
+	huida.recoger()
 	if is_instance_valid(npc):
 		npc.queue_free()
 	if is_instance_valid(puerta) and puerta.abierta == 0.0 and not puerta.abriendo:
@@ -441,6 +471,7 @@ func al_montar(idx: int, sitio: Dictionary) -> void:
 		hackeo.montar()
 	elif masa.es_aqui():
 		masa.montar()
+	huida.montar()   # (la cristalera de Recursos Humanos, aunque no esté ella)
 	if sitio.tipo == "viviendas":
 		colocar_vecinos()
 	# en el pasillo, un «!» encima de la puerta de su apartamento (sin gritos ni ruidos): invita a entrar. Uno solo: el
@@ -475,7 +506,7 @@ func _physics_process(delta: float) -> void:
 				and partida.mapa.zona_en(johnny.position) == partida.planta.superviviente.sala:
 			npc.pidio = true   # Johnny entra en su baño, ya abierto: se lo pide (encima de su cabeza)
 			npc.decir(Idioma.t(NO_ME_DEJES))
-		if not encerrado() and johnny.vivo and johnny.position.distance_to(npc.position) < 60.0:
+		if not encerrado() and johnny.vivo and johnny.position.distance_to(npc.position) < 60.0 and (not huida.es_el_suyo() or huida.ultimo()):
 			unir(npc)
 	actualizar_horda(delta)
 
@@ -487,6 +518,8 @@ func _physics_process(delta: float) -> void:
 func actualizar_socorro(delta: float) -> void:
 	if not encerrado() or barricada.activa():
 		return   # (el ferretero, quitando la barricada, dice otras cosas: barricada.gd)
+	if huida.en_escena:
+		return   # (la cristalera: ahí ya grita lo suyo)
 	if rescate.def.get("rescate", "") == "hackeo":
 		return   # (el informático no grita: habla por el comunicador, hackeo.gd)
 	var sup: Dictionary = partida.planta.superviviente
@@ -542,14 +575,14 @@ func texto_flotante(donde: Vector2, texto: String, color: Color, tamano := 18, v
 
 # Lo que dice desde dentro de su escondite, encima de la mitad de la puerta: como los avisos de Johnny (el de la llave),
 # amarillo y en mayúsculas, que sube y se apaga
-func frase(donde: Vector2, texto: String, vida := 1.8) -> void:
+func frase(donde: Vector2, texto: String, vida := 1.8, color := Tema.AMARILLO) -> void:
 	texto = texto.to_upper()
 	var etiqueta := Label.new()
 	etiqueta.text = texto
 	etiqueta.theme = Tema.crear()
 	var grande := texto.length() <= 30
 	etiqueta.add_theme_font_size_override("font_size", 32 if grande else 16)   # nítida solo a 16 o 32
-	etiqueta.add_theme_color_override("font_color", Tema.AMARILLO)
+	etiqueta.add_theme_color_override("font_color", color)
 	etiqueta.add_theme_constant_override("outline_size", 8 if grande else 4)
 	etiqueta.add_theme_color_override("font_outline_color", Color(0.11, 0.1, 0.17))
 	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -594,11 +627,13 @@ func abrir_escondite(idx: int) -> void:
 		await get_tree().create_timer(0.1, false).timeout
 		if partida.mapa and partida.aqui == idx:
 			partida.mapa.rehornear()
+	if huida.es_el_suyo():
+		huida.abierta()
 	await get_tree().create_timer(0.4, false).timeout
 	if npc and partida.aqui == idx:
-		var dice: String = rescate.def.get("al_abrir", "")
+		var dice: String = huida.al_abrir() if huida.es_el_suyo() else Idioma.t(rescate.def.get("al_abrir", ""))
 		if dice != "":
-			npc.decir(Idioma.t(dice))
+			npc.decir(dice)
 
 
 # La recepcionista ya rescatada: al llegar a una planta, al rato ("espera" segundos), dice dónde está lo que abre la sala
@@ -624,13 +659,13 @@ func pista() -> String:
 	match partida.ed.cerrojo:
 		"llave":
 			if planta.llave.sitio >= 0:
-				return Idioma.t("La recepcionista: la llave está en el suelo de %s") % Planta.nombre_de_sitio(planta.sitios[planta.llave.sitio])
+				return Idioma.t("La secretaria: la llave está en el suelo de %s") % Planta.nombre_de_sitio(planta.sitios[planta.llave.sitio])
 			for sitio in planta.sitios:
 				if sitio.get("zombis", []).any(func(z): return z.get("llave", false)):
-					return Idioma.t("La recepcionista: la llave la lleva un durmiente de %s") % Planta.nombre_de_sitio(sitio)
+					return Idioma.t("La secretaria: la llave la lleva un durmiente de %s") % Planta.nombre_de_sitio(sitio)
 		"maestra":
 			if planta.get("guardia", {}).get("vivo", false):
-				return Idioma.t("La recepcionista: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo")
+				return Idioma.t("La secretaria: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo")
 		"codigo":
 			var donde := []
 			for t in planta.get("codigo", {}).get("terminales", []):
@@ -638,7 +673,7 @@ func pista() -> String:
 				if not t.leido and not nombre in donde:
 					donde.append(nombre)
 			if not donde.is_empty():
-				return Idioma.t("La recepcionista: las cifras del código están en %s") % ", ".join(donde)
+				return Idioma.t("La secretaria: las cifras del código están en %s") % ", ".join(donde)
 	return ""
 
 
@@ -653,6 +688,7 @@ func unir(a: Aliado) -> void:
 	rescate.amigo = a
 	rescate.sitio = partida.aqui
 	npc = null
+	mirar_durabilidad()
 	partida.decir(Idioma.t("¡%s se une al equipo! %s") % [nombre_de(a.def), desc_de(a.def)], 3.5)
 	# (las ventanas, al llegar a su planta y al entrar donde está: al_montar)
 	a.callar()   # (se quita el «¡NO ME DEJES AQUÍ!») y, al segundo, dice lo que es
@@ -665,7 +701,7 @@ func unir(a: Aliado) -> void:
 		escolta.empezar(a)
 	elif a.def.get("rescate", "") == "averia":
 		averia.empezar(a)   # si su tienda no tuviera el agua con corriente, la horda de siempre
-	elif a.def.get("rescate", "") in ["hackeo", "masa"]:
+	elif a.def.get("rescate", "") in ["hackeo", "masa", "huida"]:
 		rescate.horda_hecha = true   # (lo suyo ha sido antes de abrirle: hackeo.gd y masa_residuos.gd)
 		partida.logros.cumplir("buen_vecino")
 	elif a.def.get("rescate", "") == "tornos":
@@ -678,7 +714,7 @@ func actualizar_horda(delta: float) -> void:
 	var r := rescate
 	if r.is_empty() or not r.rescatado or not r.amigo in equipo or partida.aqui != r.sitio:
 		return
-	if r.def.get("rescate", "") in ["escolta", "hackeo", "masa", "tornos"] or averia.activa():
+	if r.def.get("rescate", "") in ["escolta", "hackeo", "masa", "tornos", "huida"] or averia.activa():
 		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (hackeo.gd), ni la limpiadora (masa_residuos.gd)
 	var a: Aliado = r.amigo
 	if horda.is_empty():
@@ -906,6 +942,7 @@ func llevar_vecino(v: Aliado, avisar := true) -> void:
 	for i in equipo.size():
 		equipo[i].idx = i
 	Guardado.cambiar(func(g): g.acompanante = v.def.id)
+	mirar_durabilidad()
 	if avisar:
 		partida.decir(Idioma.t("%s te acompaña · %s") % [nombre_de(v.def), desc_de(v.def)], 3.0)
 	Sonido.tocar("limpio")

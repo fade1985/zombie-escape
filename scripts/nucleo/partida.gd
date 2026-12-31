@@ -377,6 +377,8 @@ func _ready() -> void:
 	aplicar_talentos(s.talentos)
 	johnny.vida = johnny.stats.vida_max
 	lanzables.reiniciar(johnny.stats)
+	Armas.sin_gasto = false
+	Armas.gastadas = []
 	dar_fregona()
 	if Garaje.activo:   # el garaje del reto del día (garaje.gd): ni sala de mantenimiento, ni plantas
 		empezar_garaje()
@@ -1958,6 +1960,41 @@ func poner_quedan(id: String, quedan: int) -> void:
 		johnny.quedan[id] = quedan
 
 
+# La secretaria se une al equipo (supervivientes.mirar_durabilidad): lo que ha salido del baúl en esta partida recupera la partida que
+# había gastado (Armas.gastadas), lo lleve Johnny o lo haya vuelto a guardar
+func devolver_partidas() -> void:
+	if Armas.gastadas.is_empty():
+		return
+	var lleva: Array = johnny.huecos.values() + armas_guardadas
+	var pendientes := []   # lo que no lleva encima (o de lo que quede algo en el baúl)
+	for g in Armas.gastadas:
+		if g.n:
+			var k := Lanzables.clave(g.id, g.calidad)
+			if lanzables.total_clave(k) > 0:
+				lanzables.quedan[k] = lanzables.quedan_de(k) + 1
+			pendientes.append(g)
+		elif g.id in lleva and johnny.calidad(g.id) >= g.calidad:   # (o la ha mejorado en el banco)
+			lleva.erase(g.id)
+			poner_quedan(g.id, johnny.quedan_de(g.id) + 1)
+			if g.id == Armas.SIEMPRE.cuerpo:
+				pendientes.append(g)   # (y la fregona apartada, por si se la deja en el suelo)
+		else:
+			pendientes.append(g)
+	Guardado.cambiar(func(s):
+		var hechas := []
+		for g in pendientes:
+			if g.id == Armas.SIEMPRE.cuerpo and s.fregona.get("usada", false):
+				s.fregona.quedan = Armas.quedan_de(s.fregona) + 1
+				continue
+			for i in s.baul_equipo.size():
+				var e: Dictionary = s.baul_equipo[i]
+				if not i in hechas and e.id == g.id and int(e.get("calidad", 0)) >= g.calidad and e.has("n") == g.n and e.get("usada", false):
+					e.quedan = Armas.quedan_de(e) + 1
+					hechas.append(i)
+					break)
+	Armas.gastadas = []
+
+
 # Lo que lleva encima que vuelve al baúl al acabar la partida (Armas.al_baul), como en el guardado ("baul_equipo"): sus
 # armas y todos sus montones de arrojables, cada uno con las partidas que le quedan ("quedan": la durabilidad,
 # Armas.nuevas; los que no tienen ninguna se destruyen: Objetos.cerrar_baul) y los arrojables, con cuántos hay en "n"
@@ -2782,6 +2819,8 @@ func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 	Planta.departamento_forzado = tipo
 	if tipo == "servidores":
 		supervivientes.poner_rescate(Supervivientes.DATOS.programador, 1)   # (el informático joven, que está ahí: hackeo.gd)
+	elif tipo == "rrhh":
+		supervivientes.poner_rescate(Supervivientes.DATOS.recepcionista, 1)   # (la secretaria, en su primer piso: huida.gd)
 	elif tipo == "vertedero":
 		supervivientes.poner_rescate(Supervivientes.DATOS.limpiadora, 1)   # (la limpiadora de noche: masa_residuos.gd)
 	nueva_planta(1)
@@ -2792,6 +2831,17 @@ func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 				p.prueba = de_prueba
 			await montar(i, 0)
 			return
+
+
+# El panel de pruebas: a la sala donde se esconde ahora la secretaria (huida.gd), sin jugar las plantas enteras. La primera vez, y después
+# de rescatarla o perderla, a Recursos Humanos
+func ir_con_la_secretaria() -> void:
+	if edificio != "torre" or en_pruebas() or not supervivientes.huida.es_el_suyo() or supervivientes.rescate.planta < planta.num:
+		await ir_a_sala_de_torre("rrhh")
+		return
+	if supervivientes.rescate.planta != planta.num:
+		nueva_planta(supervivientes.rescate.planta)
+	await montar(planta.superviviente.sitio, 0)
 
 
 # El panel de pruebas: mete en el baúl de verdad 10 piezas de cada familia (Objetos.PIEZAS) y unas armas y paquetes de

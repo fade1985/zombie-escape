@@ -121,6 +121,8 @@ var programando := false   # el informático joven, encerrado delante de su mesa
 var mirada := Vector2.DOWN # hacia dónde mira (y apunta)
 var presa: Node2D = null   # la caza (cazar): el zombi al que va, si ha dejado la fila por él
 var cazando := false       # ha dejado la fila: sigue con los zombis que vea hasta que no quede ninguno a la vista
+var corre_a := Vector2.ZERO  # la secretaria, escapándose (huida.gd): adónde y a qué velocidad
+var corre := 0.0
 var volviendo := false     # ha dejado la caza por quedarse lejos de Johnny: hasta estar en su puesto, no vuelve a salir
 var agente: NavigationAgent2D   # le busca el camino rodeando paredes y muebles (como a los zombis)
 var encima: Node2D         # la vida, el bocadillo y su nombre, por encima de todo
@@ -206,6 +208,9 @@ func _physics_process(delta: float) -> void:
 				animar("reposo", Vector2.DOWN)
 			else:
 				animar("reposo", johnny.global_position - global_position)
+		"huye":
+			ir_a(corre_a, corre)
+			animar("andar", velocity)
 		"vecino":
 			animar("reposo", johnny.global_position - global_position)
 		"equipo":
@@ -224,7 +229,7 @@ func _physics_process(delta: float) -> void:
 				if johnny.vivo:
 					habilidad(delta)
 	# andar: el paso avanza con lo rápido que va
-	var rapidez := velocity.length() if modo == "equipo" and not caido else 0.0
+	var rapidez := velocity.length() if modo in ["equipo", "huye"] and not caido else 0.0
 	if persona:
 		persona.blanco = golpe_t > 0.0
 		persona.paso += delta * (4.0 + rapidez / 22.0 if rapidez > 20.0 else 0.0)
@@ -405,13 +410,10 @@ func habilidad(delta: float) -> void:
 			else:
 				curar(h.cura)
 		return
-	if h.tipo == "charcos":
+	if h.tipo in ["charcos", "durabilidad"]:
 		return   # lo suyo no se usa: se nota en los charcos (johnny.gd)
 	if h.tipo == "lejia":
 		tirar_lejia(h)
-		return
-	if h.tipo == "avisar":
-		avisar(h)
 		return
 	if h.tipo == "dron":
 		soltar_dron(h)
@@ -684,38 +686,6 @@ func soltar_dron(h: Dictionary) -> void:
 	var choca := get_world_2d().direct_space_state.intersect_ray(rayo)
 	dron.position = rayo.to if choca.is_empty() else choca.position - hacia.normalized() * 24.0
 	get_parent().add_child(dron)
-
-
-# La recepcionista: si un zombi va a pegar a Johnny por la espalda (le falta "antes" segundos o menos para el zarpazo, o
-# ya lo está echando) grita «¡Detrás!» y le sale una marca encima; luego descansa "cada" segundos
-func avisar(h: Dictionary) -> void:
-	if hab_t > 0.0:
-		return
-	var z := por_detras(h.antes)
-	if z == null:
-		return
-	hab_t = h.cada
-	decir(Idioma.t("¡Detrás!"))
-	Sonido.tocar("pitido")
-	partida.supervivientes.texto_flotante(z.global_position + Vector2(0, -70), "!", Tema.TINTA, 18, 0.8)   # (como el de los avisos de la línea de abajo («¡Ese zombi lleva la llave...!»): la letra del juego a 16, hueso (Tema.TINTA) con el contorno oscuro de 4; antes, rojo y grande)
-
-
-# El zombi que va a pegar a Johnny por la espalda dentro de "antes" segundos (o null). La espalda: más de 110° entre
-# hacia donde mira Johnny y donde está el zombi
-func por_detras(antes: float) -> Node2D:
-	var mira: Vector2 = Vector2.from_angle(RUMBOS.find(johnny.direccion) * TAU / 8.0) if johnny.direccion in RUMBOS 		else Vector2.DOWN
-	for z in get_tree().get_nodes_in_group("zombis"):
-		if z.get("estado") == "muerto" or z.get("dormido") or z.get("dano") == 0:
-			continue
-		var hacia: Vector2 = z.global_position - johnny.global_position
-		if absf(mira.angle_to(hacia)) < deg_to_rad(110.0):
-			continue
-		var falta: float = hacia.length() - z.radio - johnny.RADIO - z.alcance
-		if z.estado == "zarpazo" and not z.zarpazo_dado:
-			return z
-		if z.estado == "andar" and falta / maxf(z.velocidad, 1.0) <= antes:
-			return z
-	return null
 
 
 # ¿Va con Johnny alguien que deja a medias los charcos (la farmacéutica)? Lo pregunta johnny.gd al pisar uno

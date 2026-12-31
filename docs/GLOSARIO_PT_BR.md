@@ -202,7 +202,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 |---|---|
 | Minijefes: La directora de Recursos Humanos · El informático · El presentador · El becario | A diretora de RH · O cara da TI · O apresentador · O estagiário |
 | Jefe final: El Sujeto 1 | O Sujeito 1 |
-| Supervivientes: Informático joven · Limpiadora de noche · Recepcionista | Garoto da TI · Faxineira da noite · Recepcionista |
+| Supervivientes: Informático joven · Limpiadora de noche · Secretaria | Garoto da TI · Faxineira da noite · Secretária |
 | Departamentos: Informática · Recursos Humanos · Marketing · Seguridad corporativa | TI · Recursos Humanos · Marketing · Segurança corporativa |
 | Salas: Sala de servidores · Archivo · Centro de datos · Sala de fotocopias · Laboratorio | Sala dos servidores · Arquivo · Data center · Sala de cópias · Laboratório |
 | Estancias del laboratorio de la torre (9 dic): Sala limpia de producción · Vestuario y esclusa · Control de calidad · Laboratorio de I+D · Cámara fría y almacén · Lavado y esterilización · Sala de residuos | Sala limpa de produção · Vestiário e antecâmara · Controle de qualidade · Laboratório de pesquisa · Câmara fria e estoque · Lavagem e esterilização · Sala de resíduos |
