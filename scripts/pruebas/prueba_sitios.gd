@@ -6537,7 +6537,9 @@ func probar_persecucion() -> bool:
 		sup_bien = sup_bien and sitio.limpio and not supervivientes.encerrado() and hojas.all(func(x): return not x.bloqueada)
 		# arrimarse
 		var ella: Aliado = supervivientes.npc
-		johnny.position = mapa.suelo_cerca(ella.position + Vector2(50, 20))
+		# (hacia el medio de su habitación: pegada a la pared, Johnny caía en la de al lado y ella no se asustaba)
+		var medio: float = (sitio.apt.salas[suya].c0 + sitio.apt.salas[suya].ancho / 2.0) * 32.0
+		johnny.position = mapa.suelo_cerca(ella.position + Vector2(50 if ella.position.x < medio else -50, 20))
 		camara.reset_smoothing()
 		await get_tree().create_timer(0.45).timeout
 		Captura.foto("captura-huida-%d-encuentro.png" % num)
