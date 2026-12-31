@@ -38,6 +38,9 @@ const ZOMBIS := {
 	"normal": preload("res://escenas/personajes/zombi_normal.tscn"),
 	# la vecina: dibujada entera con GPT (tools/zombi_gpt.py, 8 nov), igual que el vecino; sale en los apartamentos
 	"vecina": preload("res://escenas/personajes/zombi_vecina.tscn"),
+	# el policía y el militar (31 dic, el dueño): dos durmientes normales más, de zarpazos, de los apartamentos (tools/durmiente_uniforme.py)
+	"durmiente_policia": preload("res://escenas/personajes/zombi_policia.tscn"),
+	"durmiente_militar": preload("res://escenas/personajes/zombi_militar.tscn"),
 	"lento": preload("res://escenas/personajes/zombi_lento.tscn"),
 	"rapido": preload("res://escenas/personajes/zombi_rapido.tscn"),
 	"explosivo": preload("res://escenas/personajes/zombi_explosivo.tscn"),
@@ -126,7 +129,7 @@ const BILLETE_ZOMBI := 0.8         # lo que suelta cada durmiente además del mu
 const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido": Color("#9ed36d"),
 	"explosivo": Color("#c3d96b"), "tentaculos": Color("#86b8aa"), "venenoso": Color("#b5e655"), "portera": Color("#cbb994"),
 	"vigilante": Color("#a6d655"), "dependienta": Color("#93c46a"), "guardia": Color("#a6d655"),
-	"unas": Color("#768650"), "engendro": Color("#8fc46a"), "durmiente_cientifico": Color("#8fc46a"), "durmiente_sujeto": Color("#8fc46a"), "durmiente_elite": Color("#8fa055"), "durmiente_secretaria": Color("#8fc46a"), "durmiente_directivo": Color("#8fc46a"), "durmiente_forense": Color("#8fc46a"), "nomuerto": Color("#8fc46a"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "durmiente_fuego": Color("#d8d4cc"),
+	"unas": Color("#768650"), "engendro": Color("#8fc46a"), "durmiente_cientifico": Color("#8fc46a"), "durmiente_sujeto": Color("#8fc46a"), "durmiente_elite": Color("#8fa055"), "durmiente_secretaria": Color("#8fc46a"), "durmiente_directivo": Color("#8fc46a"), "durmiente_policia": Color("#8fc46a"), "durmiente_militar": Color("#8fc46a"), "durmiente_forense": Color("#8fc46a"), "nomuerto": Color("#8fc46a"), "rata": Color("#8fc46a"), "reina": Color("#8fc46a"), "durmiente_fuego": Color("#d8d4cc"),
 	"antidisturbios": Color("#3b4252"), "cocinero": Color("#8a9a6a"), "modista": Color("#93b07a"),
 	"mascota": Color("#c9a13b"), "gerente": Color("#8f9f80"), "gloton": Color("#b9a06e"), "gymbro": Color("#c2b48a"),
 	"bombero": Color("#6b6158"), "cientifico_jefe": Color("#d9d6c8"), "directora": Color("#9aa88a"),
@@ -141,7 +144,7 @@ const BILLETES_JEFA := 10          # lo único que suelta cada jefe al caer, tam
 								   # munición, dos objetos y, fuera de los Apartamentos, cuatro materiales; hasta el 27 oct, 3)
 # El mutágeno ya no cae al suelo (19 nov, lo pidió el dueño): cada zombi que matas llena una barra, encima de la de vida
 # (hud.gd), y cada vez que llega al 100 % da un mutágeno y vuelve a empezar (llenar_mutageno). Lo que llena cada uno, en
-# puntos de la barra (el que no está, como el vecino: dependienta, vigilante, maniquí...). Los jefes
+# puntos de la barra (el que no está, como el vecino: el policía, el militar, dependienta, vigilante, maniquí...). Los jefes
 # y los zombis que llama un jefe, nada
 const MUTAGENO_ZOMBI := {"lento": 1, "normal": 2, "vecina": 2, "rapido": 3, "venenoso": 4, "tentaculos": 5,
 	"explosivo": 5, "guardia": 5, "unas": 4, "durmiente_fuego": 5, "planta_madre": 20}

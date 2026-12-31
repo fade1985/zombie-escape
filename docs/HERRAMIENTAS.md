@@ -56,6 +56,10 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-secretaria-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_secretaria.py`
   (deja el golpe de espaldas a medio camino, `REPETIR`); `hoja_112.py durmiente-secretaria-gpt` → `assets/sprites/zombi-secretaria`
   (la ficha del sujeto, menos ancha: `ensanche` 1,15).
+- **Los durmientes de uniforme** (31 dic; el policía y el militar de los Apartamentos): la misma receta que el directivo, los dos con
+  `durmiente_uniforme.py <policia|militar>` (`borde`, `animaciones`), sobre sus carpetas (`assets/sources/durmiente-policia-gpt/` y
+  `durmiente-militar-gpt/`, con sus textos): quita el hueco negro de entre las botas del militar, le aclara la venda (y al policía, el azul), que al reducirla
+  se apagaba. `hoja_112.py durmiente-policia-gpt` → `assets/sprites/zombi-policia` (y lo mismo con `militar`). 98 generaciones los dos.
 - **El durmiente directivo** (22 dic; de traje y pelo blanco): la misma receta que la secretaria, sobre su carpeta
   (`assets/sources/durmiente-directivo-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_directivo.py`;
   `hoja_112.py durmiente-directivo-gpt` → `assets/sprites/zombi-directivo` (la ficha de la secretaria, con más `luz` y un

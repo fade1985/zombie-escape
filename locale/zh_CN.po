@@ -337,6 +337,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "她整天趴在猫眼上。现在她穿着睡袍、戴着卷发筒下楼，看看是什么声音——而那个声音就是你。"
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "警察"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "邻居们投诉噪音，他就来了。现在他不再向任何人宣读权利，直接上爪子。"
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "士兵"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "他奉命来封锁这栋楼，结果自己困在了里面。头上的绷带也没帮上什么忙。"
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "爬行者"
 

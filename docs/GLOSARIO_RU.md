@@ -44,6 +44,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Пост охраны · Главная кухня · Ателье · Магазин игрушек | |
 | los Apartamentos · el Centro comercial | Жилой дом · Торговый центр (жилой дом, торговый центр en frase) | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
+| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Полицейский · Военный | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Учёный · Подопытный · Секретарша · Топ-менеджер · Огненный спящий · Отродье · Большой спящий | |
 | La élite electrocutada (Sala de servidores) | Наэлектризованный элитник |
 | La masa de mutágeno (Zona de residuos) | Мутагенная масса |

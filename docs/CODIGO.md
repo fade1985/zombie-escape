@@ -184,6 +184,10 @@ en una línea.
   `zombi_directivo.tscn`, el durmiente directivo de la torre (22 dic; tipo `"durmiente_directivo"` de `partida.gd`): un directivo
   de Velaria de traje, camisa blanca, corbata rosa y pelo blanco. Igual que el científico: un durmiente normal de zarpazos;
   sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en F9. Prueba: `--captura --durmiente-directivo`.
+  `zombi_policia.tscn` y `zombi_militar.tscn`, los de uniforme de los Apartamentos (31 dic, el dueño; tipos `"durmiente_policia"` y
+  `"durmiente_militar"` de `partida.gd`): durmientes normales de zarpazos, como el vecino (no disparan). Entran en el sorteo de los
+  apartamentos (`Planta.UNIFORMADOS`, en `horda`) y de su garaje como el vecino y la vecina, sin límite y desde la planta baja; con su
+  ficha en el bestiario y en F9. Pruebas: `--captura --durmiente-policia` y `--durmiente-militar` (cuentan también cuántos salen).
   `zombi_forense.tscn` y `zombi_nomuerto.tscn`, los dos de la morgue de la torre (23 dic; tipos `"durmiente_forense"` y `"nomuerto"` de
   `partida.gd`): el forense, con delantal verde, mascarilla y guantes azules, y el nomuerto, un muerto de los nichos, calvo y con la cabeza cosida, con bata y
   etiqueta en el pie. De zarpazos los dos; el nomuerto (`zombi_nomuerto.gd`), en el evento de la morgue

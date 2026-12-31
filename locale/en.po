@@ -338,6 +338,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "She spent all day glued to the peephole. Now she comes down in her robe and curlers to see what that noise is, and the noise is you."
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "The Police Officer"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "He came because the neighbors complained about the noise. He no longer reads anyone their rights: he goes straight for the claws."
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "The Soldier"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "They sent him to cordon off the building and he got stuck inside. The bandage on his head didn't help much."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "The Crawler"
 

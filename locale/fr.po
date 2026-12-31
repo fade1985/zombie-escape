@@ -338,6 +338,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "Elle passait ses journées collée au judas. Maintenant, elle descend en peignoir et bigoudis voir d'où vient ce bruit, et le bruit, c'est toi."
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "Le policier"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "Il est venu parce que les voisins se plaignaient du bruit. Il ne lit plus ses droits à personne : il passe directement aux griffes."
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "Le soldat"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "On l'a envoyé boucler l'immeuble et il est resté dedans. Son bandage à la tête ne lui a pas servi à grand-chose."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "Le rampant"
 

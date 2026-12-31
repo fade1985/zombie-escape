@@ -125,6 +125,7 @@ const TELE_EN := {
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
 	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
+	"durmiente_policia": 1.0, "durmiente_militar": 1.0,
 	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_directivo": 1.0, "durmiente_forense": 1.0, "durmiente_elite": 2.5}
 # Las salas donde solo salen unos durmientes concretos (22 y 23 dic, el dueño: en el invernadero, los científicos; en la morgue, las
 # secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd;
@@ -143,6 +144,9 @@ const POR_NIVEL := 1.1
 const EXTRA_POR_SALA := 2
 # Los empleados de Torre Velaria ya convertidos: el público del presentador y los que llegan cuando te ve una cámara
 const EMPLEADOS := ["durmiente_secretaria", "durmiente_directivo"]
+# Los de uniforme de los Apartamentos (31 dic, el dueño): entran en el sorteo como el vecino y la vecina, sin límite y desde la
+# planta baja; también en su garaje (garaje.gd)
+const UNIFORMADOS := ["durmiente_policia", "durmiente_militar"]
 # Y los de zarpazos de siempre de la torre: la base de la horda del pasillo (eventos.gd) y del garaje (garaje.gd)
 const GENTE_TORRE := ["durmiente_cientifico", "durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 # Y en las tiendas del centro comercial (M84: con el presupuesto solo salían unos 9 por tienda; así, unos 27, como un
@@ -1108,6 +1112,7 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 	var tipos := ["lento", "normal"]
 	if sitio.get("tienda", "") == "":   # en los apartamentos, además, la vecina (como el vecino; de GPT, 8 nov)
 		tipos.append("vecina")
+		tipos += UNIFORMADOS
 	if nivel >= 2:
 		tipos += ["rapido", "venenoso"]
 	if nivel >= 3:

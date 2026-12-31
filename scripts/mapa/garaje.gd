@@ -334,6 +334,7 @@ func tipos(n: int) -> Array:
 	var lista := ["lento", "normal", "normal"]
 	if partida.ed.generador == "apartamento":
 		lista.append("vecina")
+		lista += Planta.UNIFORMADOS
 	if n >= 3:
 		lista += ["rapido", "rapido"]
 	if n >= 7:

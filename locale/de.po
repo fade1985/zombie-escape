@@ -338,6 +338,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "Sie klebte den ganzen Tag am Türspion. Jetzt kommt sie in Bademantel und Lockenwicklern runter, um nachzusehen, was der Lärm ist – und der Lärm bist du."
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "Der Polizist"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "Er kam, weil sich die Nachbarn über den Lärm beschwert hatten. Rechte liest er niemandem mehr vor: Er schlägt gleich mit den Krallen zu."
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "Der Soldat"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "Er sollte das Gebäude abriegeln und blieb drinnen. Der Verband am Kopf hat ihm nicht viel genützt."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "Der Kriecher"
 

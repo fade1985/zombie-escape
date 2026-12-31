@@ -38,6 +38,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | durmiente · noctámbulo · Sujeto 0 | Schläfer · Nachtschwärmer · Proband 0 | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Polizist · Soldat · Ärztin · Handwerker · Apothekerin · Techniker | |
 | Velaria Corp. · Torre Velaria · Velaria Noche · Turno infinito | Velaria Corp. · Velaria-Turm · Velaria Nacht · Endlosschicht | |
+| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Der Polizist · Der Soldat | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Wissenschaftler · Der Proband · Die Sekretärin · Der Manager · Der Feuerschläfer · Das Scheusal · Der große Schläfer | |
 | La élite electrocutada (Sala de servidores) | Der Elektro-Elitesoldat |
 | La masa de mutágeno (Zona de residuos) | Die Mutagen-Masse |

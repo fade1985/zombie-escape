@@ -338,6 +338,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "Passava o dia grudada no olho mágico. Agora desce de roupão e bobes para ver que barulho é esse, e o barulho é você."
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "O policial"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "Veio porque os vizinhos reclamavam do barulho. Já não lê os direitos de ninguém: vai direto para as garras."
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "O soldado"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "Mandaram ele isolar o prédio e ele ficou lá dentro. A faixa na cabeça não adiantou muito."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "O rastejante"
 

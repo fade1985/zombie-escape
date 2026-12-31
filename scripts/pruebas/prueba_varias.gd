@@ -5882,8 +5882,32 @@ func probar_engendro(tipo := "engendro") -> void:
 		Captura.foto("captura-%s-muriendo-%d.png" % [tipo, k])
 	await get_tree().create_timer(2.0).timeout
 	Captura.foto("captura-%s-muertos.png" % tipo)
+	if tipo in Planta.UNIFORMADOS and not await probar_uniformado(tipo):
+		return
 	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()
+
+
+# Los de uniforme (31 dic; lo llama probar_engendro): cuántos salen de cada tipo en 40 plantas bajas de los Apartamentos, que en los
+# otros edificios no sale ninguno, y su ficha del bestiario
+func probar_uniformado(tipo: String) -> bool:
+	for edificio in ["apartamentos", "centro", "torre"]:
+		var cuenta := {}
+		for k in 40:
+			for sitio in Planta.generar(1, edificio).sitios:
+				for z in sitio.get("zombis", []):
+					cuenta[z.tipo] = cuenta.get(z.tipo, 0) + 1
+		print("En 40 plantas de %s: %s" % [edificio, cuenta])
+		if (cuenta.get(tipo, 0) > 0) != (edificio == "apartamentos"):
+			Captura.fallar("%s en %s: %d" % [tipo, edificio, cuenta.get(tipo, 0)])
+			return false
+	Guardado.cambiar(func(g): g.bestiario = [tipo])
+	abrir_ordenador()
+	await get_tree().create_timer(0.5, true).timeout
+	ordenador.abrir("colecciones", "z_" + tipo)
+	await get_tree().create_timer(0.5, true).timeout
+	Captura.foto("captura-bestiario-%s.png" % tipo)
+	return true
 
 
 # Con "-- --captura --durmiente-fuego": el durmiente de fuego del laboratorio (19 dic; zombi_fuego.tscn), en la sala de pruebas:

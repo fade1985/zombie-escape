@@ -339,6 +339,22 @@ msgid "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver q
 msgstr "Целыми днями не отходила от глазка. Теперь спускается в халате и бигуди посмотреть, что за шум, а шум — это ты."
 
 #: scripts/datos/bestiario.gd
+msgid "El policía"
+msgstr "Полицейский"
+
+#: scripts/datos/bestiario.gd
+msgid "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo."
+msgstr "Приехал, потому что соседи жаловались на шум. Права он больше никому не зачитывает: сразу пускает в ход когти."
+
+#: scripts/datos/bestiario.gd
+msgid "El militar"
+msgstr "Военный"
+
+#: scripts/datos/bestiario.gd
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
+msgstr "Его отправили оцепить здание, а он остался внутри. Повязка на голове не очень-то помогла."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "Ползун"
 

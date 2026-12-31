@@ -1,0 +1,16 @@
+TEXTOS PARA PIXELLAB: EL DURMIENTE POLICÍA (160 px, 31 dic)
+La receta del directivo (assets/sources/durmiente-directivo-gpt/textos-pixellab.txt), con «the zombie police officer» y sin nombrar
+los efectos («the air around him stays empty and dark»). Referencias: py tools/durmiente_uniforme.py (la receta, en su cabecera).
+OJO, EL COSTE: PixelLab cobra ahora 2 generaciones por dirección en pixminimax de 8 fotogramas (lienzo de 220); el 22 dic era 1.
+
+Personaje: «Durmiente policia 160», id 08e80c5e-e770-4e14-9c35-9658c55b1915 (4 generaciones).
+subject_description: zombie police officer with green skin, short brown hair, a greying beard, a navy blue uniform and a black duty belt
+  andar    ceba28c5-9417-40a5-8250-2eb64136025b (sureste, este y noreste) · «andar abierto» 0bc22c08-0eb3-4269-8445-2cd7f455aefa
+           (sur y norte). 15 generaciones, bien a la primera.
+  zarpazo  7183a9aa-95d8-4f33-a399-41acfd7b25d5: 10 generaciones, valen las cinco; una estela verde en el este (fotograma 4) y en
+           el sur (fotograma 5), que se quita con REPETIR.
+  golpe    1d1114e8-c61d-4a01-ba1b-f2972e550f19 («is shoved ... the floor around his feet stays clean and empty»; el norte, el del
+           directivo): 10 generaciones, bien a la primera; el de espaldas, a medio camino con REPETIR.
+  muerte   e9305830-6184-44f7-b67e-5aa3006843c4 (los textos del directivo, con «the floor stays clean and empty» en vez de «no blood»):
+           12 fotogramas, 10 generaciones, bien a la primera.
+TOTAL: 49 generaciones, sin repetir nada.

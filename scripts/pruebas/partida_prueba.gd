@@ -590,6 +590,8 @@
 #   --durmiente-cientifico  lo mismo que --engendro, con el durmiente científico de la torre (20 dic) [prueba_varias.gd]
 #   --durmiente-sujeto  lo mismo, con el durmiente sujeto de pruebas de la torre (22 dic, mono naranja) [prueba_varias.gd]
 #   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
+#   --durmiente-policia y --durmiente-militar  lo mismo, con los de uniforme de los apartamentos (31 dic); y cuántos salen en ellos y sus
+#             fichas del bestiario (captura-bestiario-durmiente_policia.png y _militar) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
 #   --durmiente-forense, --nomuerto  lo mismo, con los dos de la morgue de la torre (23 dic) [prueba_varias.gd]
 #   --durmiente-elite    lo mismo, con la élite electrocutada de la Sala de servidores (31 dic) [prueba_varias.gd]
@@ -1680,6 +1682,12 @@ func empezar_prueba() -> void:
 	elif "--durmiente-secretaria" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_secretaria")
+	elif "--durmiente-policia" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("durmiente_policia")
+	elif "--durmiente-militar" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("durmiente_militar")
 	elif "--durmiente-directivo" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_directivo")

@@ -39,6 +39,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Poste de sécurité · Cuisine centrale · Atelier de couture · Magasin de jouets | |
 | los Apartamentos · el Centro comercial | les Appartements · le Centre commercial | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
+| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Le policier · Le soldat | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | le scientifique · Le cobaye · La secrétaire · Le cadre dirigeant · Le dormeur de feu · L'avorton · Le grand dormeur | |
 | La élite electrocutada (Sala de servidores) | Le soldat d'élite électrocuté |
 | La masa de mutágeno (Zona de residuos) | La masse de mutagène |
