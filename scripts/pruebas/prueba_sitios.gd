@@ -4157,6 +4157,17 @@ func probar_servidores() -> void:
 			and de_nave.size() >= 2 and de_nave.all(func(x): return x.bloqueada) and supervivientes.encerrado()
 		print("Servidores (puerta %s): élites %d · salida cerrada %s · puertas de la nave bloqueadas %d · él encerrado %s" % [lado, h.elites.size(),
 			cerrada, de_nave.filter(func(x): return x.bloqueada).size(), supervivientes.encerrado()])
+		# por debajo del arco se pasa, y contra su columna se choca
+		var arcos: Array = get_tree().get_nodes_in_group("muebles").filter(func(m): return "serarco" in m.get_node("Sprite").texture.resource_path)
+		var bajo: Vector2 = (arcos[0].global_position + arcos[1].global_position) / 2.0 + Vector2(0, 50)
+		var pasa: bool = not johnny.test_move(Transform2D(0.0, bajo), Vector2(0, -90))
+		var choca: bool = johnny.test_move(Transform2D(0.0, arcos[0].global_position + Vector2(0, 50)), Vector2(0, -90))
+		bien = bien and pasa and choca
+		print("Servidores (puerta %s): por el arco se pasa %s · su columna choca %s" % [lado, pasa, choca])
+		johnny.position = supervivientes.npc.position + Vector2(90, 60)
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		Captura.foto("captura-servidores-%s-informatico.png" % lado)
 		johnny.position = h.comunicador.position + Vector2(0, 30)
 		camara.reset_smoothing()
 		await get_tree().create_timer(0.4).timeout
@@ -4180,7 +4191,7 @@ func probar_servidores() -> void:
 			and not johnny.escena and de_nave.all(func(x): return not x.bloqueada) and not sitio.limpio
 		print("Servidores (puerta %s): escena de %.0f s · mutados %d · puertas bloqueadas %d · Johnny suelto %s" % [lado, t, mutados.size(),
 			de_nave.filter(func(x): return x.bloqueada).size(), not johnny.escena])
-		johnny.position = h.centro_nave() + Vector2(0, 60)
+		johnny.position = h.centro_nave() + Vector2(0, 140)
 		camara.reset_smoothing()
 		await get_tree().create_timer(1.5).timeout
 		Captura.foto("captura-servidores-%s-pelea.png" % lado)
@@ -4202,7 +4213,7 @@ func probar_servidores() -> void:
 			return
 		if lado == "abajo":
 			# su dron: atrae a los de alrededor, que lo rompen, y tarda en sacar otro
-			johnny.position = h.centro_nave() + Vector2(-60, 60)
+			johnny.position = h.centro_nave() + Vector2(-60, 160)
 			var el: Node2D = supervivientes.equipo.back()
 			el.position = johnny.position + Vector2(-40, 0)
 			camara.reset_smoothing()

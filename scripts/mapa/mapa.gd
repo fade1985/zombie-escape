@@ -969,7 +969,12 @@ func poner_muros() -> void:
 # (mueble-camaraevaporador.png, de tools/muebles_supermercado_gpt.py), en el hueco entre las dos estanterías de en medio en la
 # normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura (y
 # con un número después, esos píxeles de la cara más abajo)
-const PANELES_TIENDA := {"camara-supermercado": {
+const PANELES_TIENDA := {"servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
+	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
+	"arriba": [["mueble-serrejilla", 11.5, "alto", 8]],
+}, "climatizacion-servidores": {
+	"abajo": [["mueble-serrejilla", 9.35, "alto", 8]],
+}, "camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
 }, "camara-restaurante": {   # (28 nov, el dueño) la del restaurante, igual que la del súper; como su puerta ya no da al comedor

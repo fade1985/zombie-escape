@@ -503,11 +503,14 @@ en una línea.
   la mesa del instrumental (`quiinstrumental`), el fregadero (`quifregadero`) y las jaulas de bombonas (`quibombonas`, de adorno: no explotan); lo que
   luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F9 → «Ir a» → «Quirófano (Torre
   Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
-  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; se está haciendo: sin muebles y **sin salir en la
+  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; ya con sus muebles, pero **sin salir en la
   partida**; con el evento de `hackeo.gd`): donde se rescatará al informático joven. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
   `servidores`, letras `k t v h`): el **Control de accesos** (`accesos`, se entra por él), la **Nave de servidores** (la grande, uso `tienda`), el
   **Cuarto eléctrico** (`electrico`), la **Climatización** (`climatizacion`) y la **Sala de programación** (`programacion`, la del informático, con una
-  sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`.
+  sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`. Los muebles (`ser*`, de las fotos del
+  dueño: `tools/muebles_gpt.py` y `tools/servidores.py`) están en `Catalogo.SALAS` (`tienda-servidores`, `accesos-servidores`…) y las
+  rejillas, en `PANELES_TIENDA` (`mapa.gd`): del centro de la de la nave (`Hackeo.REJILLA`) sale el gas. El arco de seguridad son dos
+  muebles, uno por columna, para pasar por debajo; los puestos de la élite (`Hackeo.PUESTOS`) van en los pasillos entre armarios.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el

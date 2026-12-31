@@ -592,6 +592,18 @@ MUEBLES = {
     "quiinstrumental": ("assets/sources/quirofano-gpt/instrumental-gpt.webp", "assets/sprites/mueble-quiinstrumental.png", 56, 43, True, ((14, 36), (15, 36), (34, 36), (36, 36)), "negro"),
     "quifregadero": ("assets/sources/quirofano-gpt/fregadero-gpt.webp", "assets/sprites/mueble-quifregadero.png", 92, 47, True, tuple((91, y) for y in range(47)), "negro"),
     "quibombonas": ("assets/sources/quirofano-gpt/bombonas-gpt.webp", "assets/sprites/mueble-quibombonas.png", 62, 62, True, (), "negro"),
+    # Los de la sala de servidores de la torre (31 dic, el dueño; de sus fotos): los armarios de servidores, cerrados y abiertos con sus cables,
+    # la máquina de aire, el cuadro eléctrico, las baterías, el arco de seguridad (con las columnas acortadas: ACORTAR) y la mesa del
+    # informático; la rejilla y el comunicador, colgados en la pared, a escala 1 (el doble: se pintan a la mitad)
+    "serarmario": ("assets/sources/servidores-gpt/armario-gpt.webp", "assets/sprites/mueble-serarmario.png", 76, 60, True, (), ()),
+    "serarmario_abierto": ("assets/sources/servidores-gpt/armario-abierto-gpt.webp", "assets/sprites/mueble-serarmario_abierto.png", 76, 60, True, (), ()),
+    "seraire": ("assets/sources/servidores-gpt/aire-gpt.webp", "assets/sprites/mueble-seraire.png", 38, 63, True, (), ()),
+    "sercuadro": ("assets/sources/servidores-gpt/cuadro-gpt.webp", "assets/sprites/mueble-sercuadro.png", 35, 62, True, (), ()),
+    "serbaterias": ("assets/sources/servidores-gpt/baterias-gpt.webp", "assets/sprites/mueble-serbaterias.png", 18, 62, True, (), ()),
+    "serarco": ("assets/sources/servidores-gpt/arco-gpt.webp", "assets/sprites/mueble-serarco.png", 50, 66, True, (), ()),
+    "sermesa": ("assets/sources/servidores-gpt/mesa-gpt.webp", "assets/sprites/mueble-sermesa.png", 88, 51, True, (), "negro"),
+    "serrejilla": ("assets/sources/servidores-gpt/rejilla-gpt.webp", "assets/sprites/mueble-serrejilla.png", 90, 44, False, (), ()),
+    "sercomunicador": ("assets/sources/servidores-gpt/comunicador-gpt.webp", "assets/sprites/mueble-sercomunicador.png", 34, 56, False, (), ()),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en
@@ -632,6 +644,10 @@ RECORTE.update({f"assets/sources/planta-madre-gpt/raices-suelo{n}-gpt.webp": (96
 RECORTE.update({f"assets/sources/planta-madre-gpt/valvula-{n}-gpt.webp": (135, 100, 607, 1110) for n in ("cerrada", "abierta", "envuelta")})
 
 
+# Dibujos demasiado altos: de qué fila a qué fila se les quita (una franja lisa, que no se nota)
+ACORTAR = {"assets/sources/servidores-gpt/arco-gpt.webp": (650, 950)}
+
+
 def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):
     im = Image.open(origen).convert("RGBA")
     W, H = im.size
@@ -651,6 +667,12 @@ def pasar(origen, sprite, ancho, alto, con_json, quitar=(), semillas=()):
         for x in range(W):
             if fondo[y * W + x]:
                 px[x, y] = (0, 0, 0, 0)
+    if origen in ACORTAR:   # se le quita una franja lisa y se juntan los dos trozos
+        a, b = ACORTAR[origen]
+        corto = Image.new("RGBA", (W, H - (b - a)), (0, 0, 0, 0))
+        corto.paste(im.crop((0, 0, W, a)), (0, 0))
+        corto.paste(im.crop((0, b, W, H)), (0, a))
+        im = corto
     im = im.crop(RECORTE.get(origen, im.getbbox()))
     # mezclando colores (premultiplicado: el fondo transparente no tiñe los bordes), y el borde, sin medias tintas
     salida = im.convert("RGBa").resize((ancho, alto), Image.LANCZOS).convert("RGBA")

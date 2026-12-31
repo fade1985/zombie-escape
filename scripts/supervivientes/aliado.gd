@@ -114,6 +114,7 @@ var sprite: AnimatedSprite2D = null   # la hoja de PixelLab (HOJAS)
 var accion_t := -1.0       # con hoja: lo que lleva lo suyo (disparo, ráfaga, cura, martillazo o descarga); -1, nada
 var accion_cura := 0       # con hoja: lo que curará la médica cuando llegue el pinchazo (0: nada pendiente)
 var accion_zombi: Node2D = null   # con hoja: a quién le llegará el martillazo o la descarga (null: a nadie)
+var programando := false   # el informático joven, encerrado delante de su mesa (hackeo.gd)
 var mirada := Vector2.DOWN # hacia dónde mira (y apunta)
 var presa: Node2D = null   # la caza (cazar): el zombi al que va, si ha dejado la fila por él
 var cazando := false       # ha dejado la fila: sigue con los zombis que vea hasta que no quede ninguno a la vista
@@ -195,7 +196,9 @@ func _physics_process(delta: float) -> void:
 	match modo:
 		"encerrado":
 			# tiembla de miedo mientras quedan zombis; luego mira a Johnny
-			if asustado:
+			if asustado and programando:   # (el informático joven, de espaldas, en su ordenador)
+				animar("reposo", Vector2.UP)
+			elif asustado:
 				cuerpo.position.x = sin(tiempo * 40.0) * 1.2
 				animar("reposo", Vector2.DOWN)
 			else:

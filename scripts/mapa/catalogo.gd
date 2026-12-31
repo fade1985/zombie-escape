@@ -198,6 +198,17 @@ const MUEBLES := {
 	"quiinstrumental": {"len": 108, "dep": 36, "paredes": "", "archivo": "instrumental-gpt"},
 	"quifregadero": {"len": 182, "dep": 40, "paredes": "", "archivo": "fregadero-gpt"},
 	"quibombonas": {"len": 124, "dep": 36, "paredes": "", "archivo": "bombonas-gpt"},
+	# Los de la sala de servidores de la torre (31 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "ser*" y tools/servidores.py): los
+	# armarios de servidores, cerrados y abiertos, la máquina de aire, el cuadro eléctrico, las baterías, la mesa del informático joven y el
+	# arco de seguridad, en dos mitades (cada una solo choca en su columna: se pasa por debajo)
+	"serarmario": {"len": 152, "dep": 32, "paredes": "", "archivo": "armario-gpt"},
+	"serarmario_abierto": {"len": 152, "dep": 32, "paredes": "", "archivo": "armario-abierto-gpt"},
+	"seraire": {"len": 76, "dep": 32, "paredes": "", "archivo": "aire-gpt"},
+	"sercuadro": {"len": 70, "dep": 32, "paredes": "", "archivo": "cuadro-gpt"},
+	"serbaterias": {"len": 36, "dep": 32, "paredes": "", "archivo": "baterias-gpt"},
+	"serarco_izq": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
+	"serarco_der": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
+	"sermesa": {"len": 176, "dep": 44, "paredes": "", "archivo": "mesa-gpt", "luz": Color("#5fd8e8")},
 	"morcamilla_vacia": {"len": 140, "dep": 32, "paredes": "", "archivo": "camilla-gpt"},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1490,6 +1501,33 @@ const SALAS := {
 			["dorcama_deshecha", 9.4, "libre", 8.8], ["dormonitor", 7.45, "libre", 7.7]],
 		"arriba": [["dorcama", 1.6], ["dorcama_deshecha", 9.9], ["dormonitor", 3.55, "libre", 0.7], ["dormonitor", 7.85, "libre", 0.7],
 			["dorcama_deshecha", 5.5, "libre", 10.6], ["dorcama", 9.4, "libre", 10.6], ["dormonitor", 7.45, "libre", 9.5]]}},
+	# (31 dic, el dueño) la sala de servidores, en cinco estancias (Tienda.PLANOS "servidores"). La nave (23 × 15): armarios en la pared de
+	# arriba, con las rejillas del gas entre ellos (mapa.gd, PANELES_TIENDA), y una fila suelta en medio, que hace dos pasillos: en ellos
+	# espera la tropa de élite (hackeo.gd, PUESTOS: que ninguno caiga en un armario ni detrás)
+	"tienda-servidores": {"colocados": {
+		"abajo": [["serarmario", 2.6], ["serarmario_abierto", 7.4], ["serarmario", 15.6], ["serarmario", 20.4],
+			["serarmario", 4.5, "libre", 8.2], ["serarmario_abierto", 11.5, "libre", 8.2], ["serarmario", 18.5, "libre", 8.2]],
+		"arriba": [["serarmario", 2.6], ["serarmario_abierto", 7.4], ["serbaterias", 21.0], ["serbaterias", 22.2],
+			["serarmario", 4.5, "libre", 8.2], ["serarmario_abierto", 11.5, "libre", 8.2], ["serarmario", 18.5, "libre", 8.2]]}},
+	# el control de accesos (31 × 11; se entra por él): el arco de seguridad delante de la entrada, el mostrador, las taquillas y un banco
+	"accesos-servidores": {"colocados": {
+		"abajo": [["serarco_izq", 6.6875, "libre", 6.6], ["serarco_der", 9.3125, "libre", 6.6], ["mormostrador", 21.5, "libre", 4.6],
+			["dortaquillas", 19.6], ["dortaquillas", 23.5], ["labvbanco", 28.0], ["labvbanco", 28.0, "libre", 7.6]],
+		"arriba": [["serarco_izq", 6.6875, "libre", 4.6], ["serarco_der", 9.3125, "libre", 4.6], ["mormostrador", 21.5, "libre", 4.6],
+			["dortaquillas", 19.6], ["dortaquillas", 23.5], ["labvbanco", 28.0], ["labvbanco", 28.0, "libre", 7.0]]}},
+	# la climatización (11 × 15): las máquinas de aire, en la pared de arriba y dos sueltas
+	"climatizacion-servidores": {"colocados": {
+		"abajo": [["seraire", 1.4], ["seraire", 3.9], ["seraire", 6.4], ["seraire", 2.6, "libre", 7.6], ["seraire", 5.1, "libre", 7.6]],
+		"arriba": [["seraire", 1.4], ["seraire", 9.4], ["seraire", 2.6, "libre", 9.4], ["seraire", 5.1, "libre", 9.4]]}},
+	# el cuarto eléctrico (14 × 11): los cuadros y las baterías de emergencia en la pared de arriba y, sueltas, unas cajas
+	"electrico-servidores": {"colocados": {
+		"abajo": [["sercuadro", 1.3], ["serbaterias", 3.2], ["serbaterias", 9.0], ["serbaterias", 10.2], ["sercuadro", 12.4], ["labfpale", 2.2, "libre", 8.0]],
+		"arriba": [["sercuadro", 1.3], ["sercuadro", 3.7], ["sercuadro", 6.1], ["serbaterias", 8.6], ["serbaterias", 9.8], ["serbaterias", 11.0],
+			["labfpale", 2.2, "libre", 7.0]]}},
+	# la sala de programación (10 × 15): la mesa del informático joven, que está de pie delante (hackeo.gd, SU_SITIO), y sus armarios
+	"programacion-servidores": {"colocados": {
+		"abajo": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 11.4]],
+		"arriba": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 12.4]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
 	# cultivo con flores y la última con brotes (dos cámaras con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista).

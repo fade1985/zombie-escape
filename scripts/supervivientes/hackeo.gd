@@ -18,9 +18,12 @@ const COMUNICADOR := preload("res://scripts/supervivientes/comunicador.gd")
 const FUGA := preload("res://scripts/peligros/fuga_mutageno.gd")
 const ELITE := preload("res://escenas/personajes/tropa_elite.tscn")
 const MUTA_EN := "durmiente_sujeto"   # (provisional: hasta tener el dibujo de la élite mutada)
-const COLUMNAS := [0.14, 0.38, 0.62, 0.86]   # dónde está cada élite, en partes del ancho y del fondo de la nave
-const FILAS := [0.3, 0.5, 0.7]
+# Dónde está cada élite, en partes del ancho y del fondo de la nave: cuatro en el pasillo de arriba y ocho en el de abajo, al tresbolillo,
+# que no se tapen (los armarios de "tienda-servidores", en catalogo.gd, quedan en medio)
+const PUESTOS := [[0.29, [0.14, 0.38, 0.62, 0.86]], [0.68, [0.2, 0.44, 0.68, 0.92]], [0.79, [0.08, 0.32, 0.56, 0.8]]]
 const COMUNICA := 28.5       # la columna del comunicador, en casillas
+const REJILLA := 11.5        # la columna de la nave donde está la rejilla por la que entra el gas (mapa.gd, PANELES_TIENDA)
+const SU_SITIO := Vector2(4.5, 2.5)   # dónde está él en la sala de programación, en casillas: de pie, delante de su mesa
 const CAMARA := 0.8          # lo que tarda la cámara en ir y volver
 const LLENA := 2.2           # lo que tarda el gas en llenar la nave antes de que muten
 const MUTA := 0.16           # entre uno y otro
@@ -93,6 +96,9 @@ func montar() -> void:
 			nave = s
 		elif s.uso == "accesos":
 			accesos = s
+		elif s.uso == "programacion" and is_instance_valid(sup.npc) and sup.npc.modo == "encerrado":
+			sup.npc.position = (Vector2(s.c0, s.f0) + SU_SITIO) * COLUMNA_X
+			sup.npc.programando = true
 	if not is_instance_valid(comunicador) or comunicador.get_parent() != mapa.cosas:
 		comunicador = COMUNICADOR.new()
 		comunicador.position = Vector2(COMUNICA * COLUMNA_X, accesos.f0 * COLUMNA_X + 1)
@@ -102,10 +108,10 @@ func montar() -> void:
 	if hecho:
 		return
 	cerrar_nave(true)
-	for f in FILAS:
-		for c in COLUMNAS:
+	for fila in PUESTOS:
+		for c in fila[1]:
 			var e: Node2D = ELITE.instantiate()
-			e.position = Vector2(nave.c0 + nave.ancho * c, nave.f0 + nave.fondo * f) * COLUMNA_X
+			e.position = Vector2(nave.c0 + nave.ancho * c, nave.f0 + nave.fondo * fila[0]) * COLUMNA_X
 			e.mira = [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][elites.size() % 3]
 			mapa.cosas.add_child(e)
 			e.sprite.modulate = SE_VEN   # (solo el dibujo: lo que dicen sigue en rojo)
@@ -191,7 +197,7 @@ func gasear() -> void:
 	humo = FUGA.new()
 	humo.montar(mapa)
 	mapa.add_child(humo)
-	humo.soltar(Vector2(nave.c0 * COLUMNA_X, (nave.f0 + nave.fondo / 2.0) * COLUMNA_X), elites.map(func(e): return e.position), nave.id)
+	humo.soltar(Vector2(nave.c0 + REJILLA, nave.f0) * COLUMNA_X, elites.map(func(e): return e.position), nave.id)
 	humo.bocanadas = humo.bocanadas.filter(func(b): return b.sala == nave.id)   # (solo en la nave)
 	elites[5].decir(Idioma.t(GRITOS[0]), 1.4)
 	await esperar(LLENA / 2.0)
