@@ -76,6 +76,8 @@ R = LIENZO.get('pose', 112)     # lienzo de las poses de pie
 PIES = (C // 2, (C - R) // 2 + R - 2)   # los pies dentro de la casilla (76, 130 con los de la dependienta)
 DIRS = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west']
 ESPEJO = {'north-west': 'north-east', 'west': 'east', 'south-west': 'south-east'}
+if FICHA.get('oeste_propio'):   # (el vecino: su camisa no es igual por los dos lados, así que las tres del oeste vienen dibujadas)
+    ESPEJO = {}
 PROPIAS = [d for d in DIRS if d not in ESPEJO]
 AIRE_Y, AIRE_X = 10, 2     # aire alrededor de cada fotograma (lo que mira el shader por encima y por debajo)
 ANCHO_HOJA = 2048

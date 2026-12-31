@@ -1,0 +1,16 @@
+EL VECINO A 48 PX (31 dic; el dueño: al estilo de Johnny y del militar)
+1. De frente: create_image_pro_from_style, 25 candidatos (tanda1/) y otros 25 a partir del 1 (tanda2/). Elegido el 6 (elegido-6.png, sin la línea negra del pelo).
+2. Las 8 vistas (final/): create_character v3 y retoques. Los perfiles, repetidos (el hocico: no marcar la nariz a mano); el suroeste, con rotate_image.
+   Las del oeste, dibujadas aparte (en espejo, el pico de la camisa cambiaba de cadera); solo el noroeste es el noreste en espejo.
+3. Personaje para animar: "Durmiente vecino 48 final", 20673ba0-e3ca-4d03-b4cc-d51d5b3602d6. Todo con pixminimax (1 o 2 por dirección), con los textos
+   del directivo (durmiente-directivo-gpt/textos-pixellab.txt) y "the zombie neighbour":
+   andar 0a3a0656 (12), zarpazo 4086bba9 (8; de espaldas, zarpazo2 8daa45bb), golpe 200848f9 (8; de frente, golpefrente1 804e2482; de espaldas, golpe3 5c91b37d),
+   muerte 455e7d26 (12). Qué fotogramas valen, en tools/durmiente_vecino_48.py.
+4. La muerte de frente (caida-atras/): recto hacia atrás. El cuerpo final tiene que ser BAJITO (27 px de alto, no 45: si no, parece de pie): uno visto desde los
+   pies aplastado a esa altura y redibujado con edit_image, y luego la caída hasta él (end_frame), toma atras3 f920464b:
+   "facing the viewer, the zombie goes limp: his knees bend, he drops down onto his backside behind his feet, his legs slide forward along the floor, then his
+   upper body falls back flat on the floor with his arms loose at his sides and his head tipped back; the shoes always touch the floor at the bottom of the
+   picture; he stays centred, never leans to one side; then he lies still; the floor stays clean and empty". Sus fotogramas 1 a 5 (la sangre, repasada a mano).
+   El militar lleva los mismos, vestidos con transfer_outfit (durmiente-militar-48/pixellab-casco/caida-atras/).
+5. La muerte de espaldas (muerte-militar/): los fotogramas del militar vestidos de vecino con transfer_outfit.
+Descartado: caer de lado, en diagonal, o tumbado a lo ancho.

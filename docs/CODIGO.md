@@ -184,6 +184,7 @@ en una línea.
   `zombi_directivo.tscn`, el durmiente directivo de la torre (22 dic; tipo `"durmiente_directivo"` de `partida.gd`): un directivo
   de Velaria de traje, camisa blanca, corbata rosa y pelo blanco. Igual que el científico: un durmiente normal de zarpazos;
   sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en F9. Prueba: `--captura --durmiente-directivo`.
+  `zombi_normal.tscn`, el vecino, desde el 31 dic con dibujo de 48 px como Johnny (`zombi-vecino`, casilla de 112, los pies en 56,78). Es la escena de la que heredan casi todos los durmientes: los que llevan hoja de casilla 96 ponen su propio `offset` (-48, -78). Prueba: `--captura --durmiente-vecino`.
   `zombi_policia.tscn` y `zombi_militar.tscn`, los de uniforme de los Apartamentos (31 dic, el dueño; tipos `"durmiente_policia"` y
   `"durmiente_militar"` de `partida.gd`): durmientes normales de zarpazos, como el vecino (no disparan); el militar, con dibujo de 48 px como Johnny (casilla de 112, los pies en 56,78; `zombi_militar.gd` le pone los ojos morados que lucen a oscuras como el mutágeno de los tanques, `ojos_mutageno.gdshader`). Entran en el sorteo de los
   apartamentos (`Planta.UNIFORMADOS`, en `horda`) y de su garaje como el vecino y la vecina, sin límite y desde la planta baja; con su

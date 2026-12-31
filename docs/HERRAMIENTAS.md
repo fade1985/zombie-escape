@@ -65,6 +65,11 @@ ya no usa nadie están en `tools/viejos/`.
   repasada a mano; girado con `create_character` v3, con casco de camuflaje por `create_character_state` y animado con PixMiniMax. Todo en `assets/sources/durmiente-militar-48/`
   (con `textos-pixellab.txt`). `py tools/durmiente_militar_48.py` (elige y corrige los fotogramas) y `py tools/hoja_112.py durmiente-militar-48`
   → `assets/sprites/zombi-militar`. El de antes, si hiciera falta: `hoja_112.py durmiente-militar-gpt` → `zombi-militar-gpt`.
+- **El vecino, a 48 px** (31 dic; sustituye en el juego al de GPT): la misma receta que el militar a 48. Todo en `assets/sources/durmiente-vecino-48/`
+  (con `textos-pixellab.txt`). `py tools/durmiente_vecino_48.py` y `py tools/hoja_112.py durmiente-vecino-48` → `assets/sprites/zombi-vecino`. Las
+  tres direcciones del oeste son suyas, no el espejo (`"oeste_propio"` en `hoja.json`): el pico de la camisa cuelga siempre de la misma cadera.
+  **Para que otro durmiente se mueva igual que uno ya aprobado:** `transfer_outfit` de PixelLab con los fotogramas del aprobado (a 64 px, hasta 15
+  por 10 generaciones) y el nuevo de pie como referencia; las posturas salen idénticas. Así son las muertes de frente y de espaldas del vecino y del militar.
 - **El durmiente directivo** (22 dic; de traje y pelo blanco): la misma receta que la secretaria, sobre su carpeta
   (`assets/sources/durmiente-directivo-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_directivo.py`;
   `hoja_112.py durmiente-directivo-gpt` → `assets/sprites/zombi-directivo` (la ficha de la secretaria, con más `luz` y un
@@ -720,7 +725,7 @@ ya no usa nadie están en `tools/viejos/`.
   `--zombi normal` → `assets/sources/zombi-normal-gpt-48` → `zombi.py zombi-normal-gpt-48 zombi-normal-gpt` (anda a 7
   fotogramas por segundo: `"fps_andar"` en su `zombi.json`). Los textos que se le pidieron a GPT, enteros, en
   `assets/sources/zombi-normal-gpt/textos-gpt.md` (con lo aprendido: el paso descrito fotograma a fotograma, los pies
-  clavados al atacar y en el golpe, y en qué rodilla va el roto). Desde el 8 nov es **el vecino del juego**
+  clavados al atacar y en el golpe, y en qué rodilla va el roto). Del 8 nov al 31 dic fue **el vecino del juego**
   (`zombi_normal.tscn`, y su ficha de Sujetos), con una sola ropa, la camisa azul: las 6 de colores del de PixelLab
   (`zombi-normal-rojo`, `-bata`…) ya no se usan. `--captura --vecino-gpt` lo pone junto al de PixelLab para comparar.
 - **El jefe de seguridad con GPT (17 nov):** el guardia de la llave maestra (`zombi_guardia.tscn`) deja el dibujo del

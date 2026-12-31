@@ -590,6 +590,7 @@
 #   --durmiente-cientifico  lo mismo que --engendro, con el durmiente científico de la torre (20 dic) [prueba_varias.gd]
 #   --durmiente-sujeto  lo mismo, con el durmiente sujeto de pruebas de la torre (22 dic, mono naranja) [prueba_varias.gd]
 #   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
+#   --durmiente-vecino  lo mismo, con el vecino a 48 px (31 dic; captura-normal-...) [prueba_varias.gd]
 #   --durmiente-policia y --durmiente-militar  lo mismo, con los de uniforme de los apartamentos (31 dic); y cuántos salen en ellos y sus
 #             fichas del bestiario (captura-bestiario-durmiente_policia.png y _militar) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
@@ -1620,13 +1621,13 @@ func empezar_prueba() -> void:
 		probar_acido_zombis()
 	elif "--lento-gpt" in args:
 		set_process(false)   # sin la prueba larga
-		probar_vecino_gpt("lento", "lento", ["zombi-normal-gpt", "zombi-lento-gpt"])   # (junto al vecino, para ver su tamaño)
+		probar_vecino_gpt("lento", "lento", ["zombi-vecino", "zombi-lento-gpt"])   # (junto al vecino, para ver su tamaño)
 	elif "--gordo-real" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vecino_gpt("venenoso", "gordo", ["zombi-venenoso"])
 	elif "--tres-zombis" in args:
 		set_process(false)   # sin la prueba larga
-		probar_vecino_gpt("normal", "tres", ["zombi-vecina", "zombi-normal-gpt", "zombi-rapido-gpt"])
+		probar_vecino_gpt("normal", "tres", ["zombi-vecina", "zombi-vecino", "zombi-rapido-gpt"])
 	elif "--durmientes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_durmientes()
@@ -1682,6 +1683,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-secretaria" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_secretaria")
+	elif "--durmiente-vecino" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("normal")
 	elif "--durmiente-policia" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_policia")

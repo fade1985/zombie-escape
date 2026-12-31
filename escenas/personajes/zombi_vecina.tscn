@@ -8,3 +8,4 @@ ropas = Array[SpriteFrames]([ExtResource("ropa")])
 
 [node name="Sprite" parent="." index="2"]
 sprite_frames = ExtResource("ropa")
+offset = Vector2(-48, -78)

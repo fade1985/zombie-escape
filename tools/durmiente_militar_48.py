@@ -51,14 +51,18 @@ VIVO = (190, 110, 255, 255)     # el brillo del mutágeno en los tanques (mueble
 IRIS = (122, 40, 205, 255)      # y su parte más honda
 
 
-def ojos(f, d):
+CAIDA = [1, 2, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5]   # la muerte de frente: recto hacia atrás, la misma del vecino (transfer_outfit de PixelLab)
+
+
+def ojos(f, d, de_pie=None):
     """Cada ojo es un píxel claro con otro oscuro (la pupila o el iris) entre él y la piel de la nariz: el claro, del morado vivo, y el otro, del hondo.
     Solo en la cabeza: arriba del dibujo si está de pie, a la izquierda si está tumbado (cae siempre hacia ahí)."""
     if d.startswith('north'):   # (de espaldas no se le ven)
         return f
     p = f.load()
     x0, y0, x1, y1 = f.getbbox()
-    de_pie = y1 - y0 > 34
+    if de_pie is None:
+        de_pie = y1 - y0 > 34
     ve = lambda x, y: p[x, y] if 0 <= x < f.width and 0 <= y < f.height else (0, 0, 0, 0)
     piel = lambda c: c[3] and c[1] >= 90 and c[1] > c[0] + 15 and c[1] > c[2] + 15
     oscuro = lambda c, tope: c[3] and max(c[:3]) <= tope   # (a los lados, también el iris verde de los perfiles)
@@ -93,6 +97,11 @@ for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
     for d in DIRS:
         os.makedirs(f'{SALIDA}/{anim}/{d}')
         for k, n in enumerate(ANDAR[d] if anim == 'andar' else range(1, 13 if anim == 'muerte' else 9)):
+            if (anim, d) == ('muerte', 'south'):
+                f = Image.new('RGBA', (68, 68))
+                f.paste(Image.open(f'{RAIZ}/pixellab-casco/caida-atras/south/frame_{CAIDA[k]:03d}.png').convert('RGBA'), (2, 2))
+                ojos(solo_cuerpo(f, f'{anim}/{d}/{n}'), d, True).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
+                continue
             f = Image.open(f'{RAIZ}/pixellab-casco/{anim}/{d}/frame_{n:03d}.png').convert('RGBA')
             if (anim, d, n) == ('zarpazo', 'south', 4):   # la estela verde roza la mano: se borra a mano
                 for caja in ((49, 0, 68, 38), (55, 38, 68, 50), (48, 50, 68, 68)):

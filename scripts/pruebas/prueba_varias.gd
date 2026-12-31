@@ -2699,6 +2699,7 @@ func probar_vecino_gpt(tipo := "normal", nombre := "vecino", otras: Array = []) 
 				if hijo is CanvasItem and hijo != z.sprite:
 					hijo.visible = false
 			z.sprite.sprite_frames = hojas[fila]
+			z.sprite.offset.x = -56.0 if hojas[fila].resource_path.ends_with("zombi-vecino.tres") else -48.0   # (el medio de su casilla)
 			z.sprite.set_meta("dir", direcciones[d])
 			todos.append(z)
 	for anim in ["andar", "ataque", "golpe", "muerte"]:
