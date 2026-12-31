@@ -105,10 +105,9 @@ const DATOS := {
 	# con el becario: encerrado en la Sala de servidores, con la tropa de élite de Velaria delante; la hace mutar con el
 	# mutágeno del laboratorio y hay que acabar con ella (hackeo.gd; 31 dic, el dueño). Con él cerca, el teclado de la sala del jefe se abre sin código (partida.gd);
 	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio).
-	# "dormido" (9 dic, el dueño): no sale mientras no haya una sala de la torre donde esconderse (la nueva
-	# Sala de servidores aún no sale en la partida: se juega en F9); si ya estaba rescatado, sigue igual
+	# (en la partida desde el 31 dic, el dueño: su sala sale en su planta; ya rescatado, a sorteo con las demás, Planta.servidores_suelta)
 	"programador": {"id": "programador", "comida": "pizza", "edificio": "torre", "color": Color("#b48cff"), "arma": "",
-		"dormido": true, "tienda": "servidores", "sala": "programacion",
+		"tienda": "servidores", "sala": "programacion",
 		"look": {"skin": Color("#e0b48a"), "hair": Color("#3a2618"), "shirt": Color("#8a8f99"), "pants": Color("#33405c"),
 			"shoes": Color("#e8e8e8"), "tarjeta": true},
 		"soy": "¡SOY INFORMÁTICO!",   # [traducir]
@@ -120,8 +119,8 @@ const DATOS := {
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
 	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala. Su
 	# rescate (cerrar el gas) se borró el 31 dic con el gas de las rejillas (el dueño): se le hará otro. Ya rescatada, le arregla la fregona a Johnny
-	# (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca. "dormido" (9 dic, el dueño), como el
-	# informático joven: su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
+	# (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca. "dormido" (9 dic, el dueño): no sale
+	# mientras no tenga dónde esconderse; si ya estaba rescatada, sigue igual. Su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
 	"limpiadora": {"id": "limpiadora", "comida": "cafe", "edificio": "torre", "color": Color("#7fb8ff"), "arma": "",
 		"dormido": true,
 		"look": {"skin": Color("#c99a72"), "hair": Color("#2b211c"), "shirt": Color("#8fb8e0"), "pants": Color("#5a5f6a"),
@@ -300,9 +299,10 @@ func preparar(p: Node) -> void:
 # empieza ya en el equipo
 func elegir() -> void:
 	var s := Guardado.cargar()
+	Planta.servidores_suelta = "programador" in s.rescatados   # no-tr
 	# (la recepcionista no sale desde el 6 dic, el dueño: su mostrador era el del vestíbulo, que ya no está; vuelve cuando se
 	# decida dónde va con las plantas nuevas de la torre, que se recorren de arriba abajo. Si ya estaba rescatada, sigue igual)
-	# (ni los "dormido", que no tienen dónde esconderse: el informático joven y la limpiadora de la torre, 9 dic)
+	# (ni los "dormido", que no tienen dónde esconderse: la limpiadora de la torre, 9 dic)
 	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados and not DATOS[id].has("mostrador") and not DATOS[id].get("dormido", false))
 	Planta.tienda_fija = {}
 	Planta.mostrador_fijo = 0

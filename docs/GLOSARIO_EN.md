@@ -128,6 +128,7 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | Torre Velaria · Turno infinito · Dirección · SOLO DIRECCIÓN · Velaria Noche | Velaria Tower · Endless Shift · Head Office · DIRECTOR ONLY · Velaria Night |
 | Torre: Planta 10 (la del laboratorio; del 14 se baja al 10) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Floor 10 · keycard · Level 1 |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | the Scientist · The Test Subject · The Secretary · The Executive · The Fire Sleeper · The Spawn · The Big Sleeper |
+| La élite electrocutada (Sala de servidores) | The Electrocuted Elite |
 | La rata topo · la reina de las ratas topo | The Mole-Rat · The Mole-Rat Queen |
 | La planta madre | The Mother Plant |
 | Canal 8 | Channel 8 |

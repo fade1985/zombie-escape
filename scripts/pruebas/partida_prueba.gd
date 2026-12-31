@@ -600,6 +600,8 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
+#   --servidores-partida (con --edificio torre) la Sala de servidores en la partida (31 dic): en la planta del informático joven y solo ahí, con
+#                       su escena; ya rescatado, a sorteo y guardada por la élite electrocutada [prueba_sitios.gd]
 #   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (de las siete, dos en la 14 y tres en las demás, a sorteo), su
 #                       puerta con el cartel de la huella, entrar por ella como en la partida, y las fichas de las ratas topo [prueba_varias.gd]
 #   --entrar-morgue     (con --edificio torre) la puerta de la morgue en el pasillo, con su cartel, y entrar por ella [prueba_varias.gd]
@@ -1443,6 +1445,9 @@ func empezar_prueba() -> void:
 	elif "--quirofano" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_normal("quirofano", 5)
+	elif "--servidores-partida" in args:
+		set_process(false)   # sin la prueba larga
+		probar_servidores_partida()
 	elif "--servidores" in args:
 		set_process(false)   # sin la prueba larga
 		probar_servidores()

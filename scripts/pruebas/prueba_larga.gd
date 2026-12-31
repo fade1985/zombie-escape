@@ -366,7 +366,7 @@ func probar_historia() -> void:
 # parte de los enemigos vistos y unos cuantos matados, y hace las fotos: el escritorio con el aviso de "¡NUEVO!"
 # (captura-escritorio-nuevo.png), la pestaña de los durmientes con el vecino (captura-colecciones.png), la de los
 # sonámbulos con el gerente sin ver (la interrogación) (captura-bestiario-falta.png), los durmientes con la secretaria
-# (captura-bestiario-torre.png), los sonámbulos con la criatura, el más grande (captura-bestiario-grande.png), y su
+# (captura-bestiario-torre.png) y la élite electrocutada (captura-bestiario-elite.png), los sonámbulos con la criatura, el más grande (captura-bestiario-grande.png), y su
 # segunda página con el Sujeto 1 (captura-bestiario-pagina.png). Luego cuenta en la terminal lo visto de cada familia,
 # comprueba los totales, las flechas de las páginas y que matar uno lo apunta
 func probar_colecciones() -> void:
@@ -374,7 +374,7 @@ func probar_colecciones() -> void:
 	print("Bestiario apuntado por la prueba hasta aquí: %s" % [Guardado.cargar().get("bestiario", [])])
 	var vistos: Array = ["normal", "lento", "rapido", "explosivo", "venenoso", "portera", "criatura", "dependienta",
 		"tentaculos", "guardia", "antidisturbios", "maniqui", "gerente_mutado", "durmiente_cientifico",
-		"durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo", "durmiente_fuego", "engendro", "gigante"]
+		"durmiente_sujeto", "durmiente_secretaria", "durmiente_elite", "durmiente_directivo", "durmiente_fuego", "engendro", "gigante"]
 	Guardado.cambiar(func(g):
 		g.bestiario = vistos
 		g.matados = {"normal": 128, "lento": 41, "rapido": 37, "portera": 3, "dependienta": 12}
@@ -414,6 +414,9 @@ func probar_colecciones() -> void:
 	ordenador.abrir("colecciones", "z_durmiente_secretaria")
 	await get_tree().create_timer(0.4).timeout
 	Captura.foto("captura-bestiario-torre.png")
+	ordenador.abrir("colecciones", "z_durmiente_elite")
+	await get_tree().create_timer(0.4).timeout
+	Captura.foto("captura-bestiario-elite.png")
 	ordenador.abrir("colecciones", "z_criatura")
 	await get_tree().create_timer(0.4).timeout
 	Captura.foto("captura-bestiario-grande.png")
@@ -483,8 +486,8 @@ func probar_colecciones() -> void:
 		var suyos: Array = Bestiario.de_familia(fam)
 		suman += suyos.size()
 		print("Familia %s: %d/%d vistos" % [fam, suyos.filter(func(id): return id in g.bestiario).size(), suyos.size()])
-	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 41:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, y los dos de la morgue, 23)
-		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 41 y 41)" % [suman, Bestiario.LISTA.size()])
+	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 42:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, y los dos de la morgue, 23)
+		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 42 y 42)" % [suman, Bestiario.LISTA.size()])
 	# ningún enemigo se llama como un peligro: el cartel de derrota no sabría cuál de los dos ha sido (menus.gd)
 	var repetidos := Bestiario.LISTA.keys().filter(func(id): return id in menus.PELIGROS)
 	if not repetidos.is_empty():

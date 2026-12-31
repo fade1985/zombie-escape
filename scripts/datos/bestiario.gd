@@ -87,6 +87,11 @@ const LISTA := {
 		"frase": "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-sujeto.tres",
 		"recorte": Rect2i(35, 29, 27, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# la élite electrocutada de la Sala de servidores (31 dic, idea del dueño; hackeo.gd y zombi_elite.gd)
+	"durmiente_elite": {"nombre": "La élite electrocutada",
+		"frase": "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-elite.tres",
+		"recorte": Rect2i(33, 27, 31, 51), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	"durmiente_secretaria": {"nombre": "La secretaria",
 		"frase": "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-secretaria.tres",

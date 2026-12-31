@@ -45,6 +45,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | los Apartamentos · el Centro comercial | Жилой дом · Торговый центр (жилой дом, торговый центр en frase) | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Учёный · Подопытный · Секретарша · Топ-менеджер · Огненный спящий · Отродье · Большой спящий | |
+| La élite electrocutada (Sala de servidores) | Наэлектризованный элитник |
 | La rata topo · la reina de las ratas topo | Землекоп · Королева землекопов | |
 | La planta madre | Материнское растение | |
 | VD-7 · Marta Ruiz · Elena · Canal 8 | VD-7 · Марта Руис · Елена · Канал 8 | |

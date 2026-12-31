@@ -10,7 +10,7 @@
 #      (supervivientes.piso_limpio), y se une al arrimarse, sin horda.
 # Con la escena ya vista (Guardado "cinematicas", "hackeo"), la siguiente vez va derecha al gas. La E pasa cada frase.
 #
-# Lo monta supervivientes.gd (al_montar). De momento no sale en la partida (DATOS "dormido"): se juega en F9 → «Ir a» → «Sala de
+# Lo monta supervivientes.gd (al_montar). En la partida desde el 31 dic (planta.gd, tienda_fija); también se juega en F9 → «Ir a» → «Sala de
 # servidores». Prueba: --captura --edificio torre --servidores
 class_name Hackeo
 extends Node
@@ -79,6 +79,7 @@ var hecho := false           # ya han mutado (en este mapa)
 # ¿Es este el rescate de ahora, y está Johnny en su sala?
 func es_aqui() -> bool:
 	return not sup.rescate.is_empty() and sup.rescate.def.get("rescate", "") == "hackeo" \
+		and sup.partida.planta.get("superviviente", {}).get("activo", false) and sup.partida.mapa.sitio.get("tienda", "") == "servidores" \
 		and sup.partida.aqui == sup.partida.planta.get("superviviente", {}).get("sitio", -1)
 
 

@@ -44,6 +44,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Canal 8 | Canal 8 | |
 | Torre Velaria · Turno infinito · Dirección · Velaria Noche | Torre Velaria · Turno Infinito · Diretoria · Velaria Noite | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | o cientista · A cobaia · A secretária · O diretor · O adormecido de fogo · A aberração · O adormecido grande | |
+| La élite electrocutada (Sala de servidores) | A elite eletrocutada |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
 | La planta madre | A planta-mãe | |
 | durmiente · noctámbulo | adormecido · noctâmbulo | |

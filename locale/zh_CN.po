@@ -433,6 +433,14 @@ msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le h
 msgstr "他报名参加了Velaria的试验，领到一身橙色连体服。没人告诉他试验已经结束：他还在挥爪抓人。"
 
 #: scripts/datos/bestiario.gd
+msgid "La élite electrocutada"
+msgstr "触电精英"
+
+#: scripts/datos/bestiario.gd
+msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo."
+msgstr "他们收走了他的步枪，把他接上了服务器。他双手合拢时会射出一道电流，能反弹两次：就算没打中你，也别大意。"
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "女秘书"
 

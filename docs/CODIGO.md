@@ -161,8 +161,7 @@ en una línea.
   `zombi_dependienta.gd` (grita «¡¡¡AAAHHH!!!» una sola vez al despertar y enfurece a todos los demás zombis que hay (a ella no, `se_enfurece`), hasta que muere; luego pelea como un durmiente más; los jefes y el jefe de seguridad no se enfurecen, `se_enfurece`; `--captura --edificio centro --grito`; su dibujo, desde el 18 nov, el de 112 px de PixelLab; desde el 19 nov (lo pidió el dueño), reducido a la altura de Johnny y con su borde negro (`"reducir"` en su ficha: casilla de 64 con los pies en 32,55, a escala 2 como los zombis de 48), que monta `tools/hoja_112.py` (receta en `docs/ZOMBIS_112.md`) con su animación `grito` en las 8 direcciones, siempre de cara; sale en las tiendas del centro comercial a suertes, una como mucho, y en la de ropa siempre una: si no le toca, `Planta.horda` cambia por ella uno de los de siempre, 19 nov; `--captura --edificio centro --dependientas` lo mira en 200 plantas; `--captura --dependienta` la pone al lado de Johnny y de otros zombis y saca fotos de seis andando hacia él) y `zombi_guardia.gd` (el guardia de la llave maestra, el jefe de seguridad: hasta que ruge no le hace daño nada, `inmune()`, y encima sale «¡INMUNE!» en gris, `zombi.avisar_inmune`; hace la ronda y, al ver a Johnny, ruge una sola vez, siempre de frente a la pantalla, con «¡¡¡GRRR!!!» en rojo encima y su animación `grito` (solo `grito_s`); mientras ruge, Johnny se queda petrificado (`johnny.sin_mandos`, lo mismo que tras un relato: ni anda ni ataca) y dice encima «¡¡¡QUÉ SUSTO!!!» (`partida._al_rugir`, con `gran_aviso`); suena el gruñido del botón JUGAR (`Sonido.grunir`); y va a por él con sus guardias; 17 nov: antes pitaba, huía y se cansaba). Los guardias que trae su rugido (`partida._al_rugir`: `guardias_del_rugido()`, 4 en la planta baja y 2 más por planta) llevan la marca `llamado`, como los vecinos que llama un jefe: al caer no sueltan nada (ni dólares, ni mutágeno, ni munición); solo suelta él, además de la llave maestra (y, en la planta de la Joyería, la llave dorada), un dólar y un mutágeno por cada guardia que llama y uno más (5 y 5 en la planta baja, 7 y 7 en la primera...; `--captura --edificio centro --guardia`). El rugido de GPT (`rugir-<vista>.webp`) lo pasa `zombi_gpt.py` devolviéndole el verde a la piel (`PIEL_GRIS`: GPT se la dio gris) y `zombi.py` lo monta si hay carpeta `rugir/` (solo la vista `south`: solo hace falta `rugir-s.webp`).
   `zombi_elite.gd`, la élite electrocutada de la Sala de servidores (31 dic, idea del dueño; tipo `"durmiente_elite"`; en lo que muta la tropa de élite con
   `hackeo.gd`): junta las manos (`AVISO`) y lanza una descarga, `descarga_rebota.gd`, que rebota dos veces en paredes y muebles, cada vez más floja; entre todos,
-  nunca más de `A_LA_VEZ`. Le recorren rayos por la silueta (`efectos/rayos_cuerpo.gd`) y luce a oscuras (`lumbre_elite.gdshader`). No está aún en el bestiario
-  (la sala no sale en la partida: si no, no se podría completar). Prueba: `--durmiente-elite` y `--edificio torre --servidores`;
+  nunca más de `A_LA_VEZ`. Le recorren rayos por la silueta (`efectos/rayos_cuerpo.gd`) y luce a oscuras (`lumbre_elite.gdshader`). Prueba: `--durmiente-elite` y `--edificio torre --servidores`;
   `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; tipo `"durmiente_fuego"`; sale en la fuga): a tiro, coge aire (`AVISO`) y
   escupe por la máscara una bola de fuego que va recta (20 dic, el dueño; antes, una llamarada): `bola_mascara.gd`, que hereda de la del
   bombero (`bola_fuego.gd`) con su dibujo de PixelLab girado a píxeles por su shader, y revienta al dar en Johnny, en paredes o en muebles; `lumbre.gdshader` hace brillar a oscuras las llamas de su dibujo. Prueba: `--captura --durmiente-fuego`.
@@ -507,8 +506,9 @@ en una línea.
   la mesa del instrumental (`quiinstrumental`), el fregadero (`quifregadero`) y las jaulas de bombonas (`quibombonas`, de adorno: no explotan); lo que
   luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F9 → «Ir a» → «Quirófano (Torre
   Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
-  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; ya con sus muebles, pero **sin salir en la
-  partida**; con el evento de `hackeo.gd`): donde se rescatará al informático joven. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
+  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; en la partida desde ese día; con el evento de `hackeo.gd`): donde se
+  rescata al informático joven. Con él por rescatar sale **solo en su planta** (`Planta.tienda_fija`), con la tropa de élite y la escena; desde que vive en los trasteros entra en el
+  sorteo con las demás (`Planta.servidores_suelta`) y la guardan 16 élites electrocutadas (`Planta.ELITES`), sin escena. Prueba: `--servidores-partida`. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
   `servidores`, letras `k t v h`): el **Control de accesos** (`accesos`, se entra por él), la **Nave de servidores** (la grande, uso `tienda`), el
   **Cuarto eléctrico** (`electrico`), la **Climatización** (`climatizacion`) y la **Sala de programación** (`programacion`, la del informático, con una
   sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`. Los muebles (`ser*`, de las fotos del
@@ -794,8 +794,7 @@ en una línea.
   `barricada.gd` (ferretero) y, **dormidos** desde el 9 dic (`"dormido"` en `Supervivientes.DATOS`: no salen hasta que se
   rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `hackeo.gd` (el informático joven de la
   torre, id `programador`; 31 dic, el dueño: en la Sala de servidores, habla por `comunicador.gd`, suelta el mutágeno por los conductos y la
-  tropa de élite muta; acompañando, `dron.gd`, un señuelo del grupo `senuelos` al que van los durmientes hasta romperlo; aún con dibujos
-  provisionales; su precio de empleado,
+  tropa de élite muta; acompañando, `dron.gd`, un señuelo del grupo `senuelos` al que van los durmientes hasta romperlo; su precio de empleado,
   `Supervivientes.precio`, y lo de acompañar: `abre_codigo`), la
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza, `Planta.cuarto_limpieza` con
   `Catalogo.SALAS["limpieza-limpiadora"]`; su rescate, cerrar el gas, se borró el 31 dic: se le hará otro;
@@ -1128,7 +1127,7 @@ en una línea.
   Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
   para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del
   jefe (tipo `"oficina"`, «Oficina destrozada», `"solo_jefe"`: no sale en el sorteo, `Tienda.de_edificio`) y las de
-  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las siete (Sala de especímenes, laboratorio, animalario, invernadero, morgue, dormitorios de ensayo y quirófano), dos en la 14 y tres en las demás, a
+  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las siete (Sala de especímenes, laboratorio, animalario, invernadero, morgue, dormitorios de ensayo y quirófano; y la de servidores, con el informático joven ya rescatado), dos en la 14 y tres en las demás, a
   sorteo, y el animalario, en cualquiera de sus puertas (20 dic; prueba: `--salas-torre`). Como ya las llenan, la página del científico muerto
   vuelve a salir: en el animalario, fuera de las colonias. Si sobrara alguna puerta, iría **cerrada**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
   `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD

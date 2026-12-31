@@ -434,6 +434,14 @@ msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le h
 msgstr "He signed up for a Velaria trial and got an orange jumpsuit. Nobody told him it's over: he's still clawing away."
 
 #: scripts/datos/bestiario.gd
+msgid "La élite electrocutada"
+msgstr "The Electrocuted Elite"
+
+#: scripts/datos/bestiario.gd
+msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo."
+msgstr "They took his rifle and plugged him into a server. When he brings his hands together, he fires a bolt that bounces twice: don't relax just because it missed."
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "The Secretary"
 

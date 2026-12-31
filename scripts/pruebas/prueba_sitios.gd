@@ -4132,6 +4132,115 @@ func probar_sala_normal(tienda: String, estancias: int) -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --servidores-partida" (31 dic): la Sala de servidores en la partida, sin forzarla. Con el informático
+# joven por rescatar, sale en su planta y en ninguna otra; ya rescatado, a sorteo (Planta.servidores_suelta), con la élite electrocutada
+# dentro y sin escena. Foto: captura-servidores-suelta.png
+func probar_servidores_partida() -> void:
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "servidores" and s.tipo == "apartamento")
+	# quién sale: siempre él, hasta que vive en los trasteros
+	for rescatados in [[], ["programador"]]:
+		Guardado.cambiar(func(g):
+			g.rescatados = rescatados
+			g.acompanante = "")
+		supervivientes.rescate = {}
+		supervivientes.elegir()
+		var toca: String = supervivientes.rescate.get("def", {}).get("id", "")
+		print("Servidores en la partida: rescatados %s · toca «%s» en la planta %s · suelta %s" % [rescatados, toca, supervivientes.rescate.get("planta", 0), Planta.servidores_suelta])
+		if (toca == "programador") != rescatados.is_empty() or Planta.servidores_suelta == rescatados.is_empty():
+			Captura.fallar("servidores en la partida: a quién le toca")
+			return
+	# por rescatar: solo en su planta, una vez y con la tropa (sin durmientes)
+	Planta.servidores_suelta = false
+	var paginas := 0
+	var veces := 0
+	for num in [2, 3, 4]:
+		supervivientes.poner_rescate(Supervivientes.DATOS.programador, num)
+		for i in 7:
+			Planta.semilla = 7100 + i * 13
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			var suyas: Array = hay.call(p)
+			veces += 1
+			paginas += 0 if p.get("cientifico", {}).is_empty() else 1
+			if suyas.size() != 1 or not suyas[0].zombis.is_empty() or not suyas[0].get("fuga", false) or p.sitios[p.superviviente.sitio] != suyas[0] \
+					or not p.sitios.any(func(s): return s.has("tele")):
+				Captura.fallar("servidores en la partida: su sala en la planta %d (semilla %d)" % [num, Planta.semilla])
+				return
+		Planta.semilla = 7100
+		if not hay.call(Planta.generar(num - 1, edificio, jefe_de(num - 1))).is_empty():
+			Captura.fallar("servidores en la partida: sale en otra planta")
+			return
+	print("Servidores en la partida: en su planta %d de %d · con página del dosier %d" % [veces, veces, paginas])
+	# en otra planta con aseos no salta su escena; en la suya, sí
+	supervivientes.poner_rescate(Supervivientes.DATOS.programador, 3)
+	for num in [2, 3]:
+		Planta.semilla = 7100
+		nueva_planta(num)
+		planta.cientifico = {}
+		await montar(planta.superviviente.get("sitio", 1), 0, false)
+		await get_tree().create_timer(0.4).timeout
+		var tropa := get_tree().get_nodes_in_group("elites").size()
+		print("Servidores en la partida: planta %d, en «%s», élites %d · escena %s" % [num, planta.sitios[aqui].tienda, tropa, supervivientes.hackeo.es_aqui()])
+		if supervivientes.hackeo.es_aqui() != (num == 3) or (num == 3 and tropa != 12):
+			Captura.fallar("servidores en la partida: la escena, en la planta que no es")
+			return
+	# ya rescatado: a sorteo, con los mutados
+	supervivientes.rescate = {}
+	Planta.tienda_fija = {}
+	Planta.rescate_planta = 0
+	Planta.servidores_suelta = true
+	var con := {}
+	var de := {}
+	var cuantos := []
+	var buena := []
+	for num in [1, 2, 3, 4]:
+		for i in 12:
+			Planta.semilla = 7300 + i * 13
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			de[num] = de.get(num, 0) + 1
+			for s in hay.call(p):
+				con[num] = con.get(num, 0) + 1
+				cuantos.append(s.zombis.size())
+				buena = [num, Planta.semilla]
+				if s.get("fuga", false) or not s.zombis.all(func(z): return z.tipo == "durmiente_elite"):
+					Captura.fallar("servidores en la partida: quién la guarda")
+					return
+			if not p.sitios.any(func(s): return s.has("tele")):
+				Captura.fallar("servidores en la partida: planta %d sin noticias (semilla %d)" % [num, Planta.semilla])
+				return
+	print("Servidores en la partida, suelta: sale %s de %s · élites %s" % [con, de, cuantos])
+	if con.is_empty() or cuantos.min() < 12 or cuantos.max() > 20:
+		Captura.fallar("servidores en la partida: a sorteo")
+		return
+	Planta.semilla = buena[1]
+	nueva_planta(buena[0])
+	Planta.semilla = 0
+	planta.cientifico = {}
+	for i in planta.sitios.size():
+		if planta.sitios[i].get("tienda", "") == "servidores":
+			await montar(i, 0, false)
+			break
+	await get_tree().create_timer(0.5).timeout
+	var nave: Dictionary = planta.sitios[aqui].apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	johnny.position = mapa.suelo_cerca(nave.centro + Vector2(0, 150))
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(2.5).timeout
+	Captura.foto("captura-servidores-suelta.png")
+	var bloqueadas: int = mapa.hojas.filter(func(x): return x.bloqueada).size()
+	var habia := get_tree().get_nodes_in_group("zombis").size()
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.morir()
+	await get_tree().create_timer(1.0).timeout
+	print("Servidores en la partida, suelta: %d dentro · puertas bloqueadas %d · limpia %s · en el bestiario %s" % [habia, bloqueadas,
+		planta.sitios[aqui].limpio, "durmiente_elite" in Guardado.cargar().bestiario])
+	if habia < 12 or bloqueadas > 0 or not planta.sitios[aqui].limpio or not "durmiente_elite" in Guardado.cargar().bestiario:
+		Captura.fallar("servidores en la partida: no se limpia")
+		return
+	print("Servidores en la partida: TODO BIEN")
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --servidores" (31 dic): el rescate del informático joven (hackeo.gd), entrando como desde F9, con
 # la puerta abajo (con toda la charla) y arriba (ya vista: derecho al gas). Fotos: captura-servidores-<lado>-<momento>.png
 func probar_servidores() -> void:
@@ -4752,7 +4861,7 @@ func probar_noticias_torre() -> void:
 		sitio.peligros = []   # (sin sus eventos: aquí solo el ordenador)
 		sitio.fuga = false
 		sitio.limpio = true
-		planta.cientifico.cogida = true
+		planta.cientifico = {}
 		await montar(donde, 0, false)
 		var tele: Node2D = mapa.tele_salon
 		var mueble: Node2D = tele.get_parent()

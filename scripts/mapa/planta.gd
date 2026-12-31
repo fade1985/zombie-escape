@@ -85,6 +85,11 @@ static var joyeria_planta := 0
 # Las salas de Torre Velaria que salen en la partida, por orden de puerta (generar; el animalario, desde el 20 dic, y el invernadero,
 # desde el 22, la morgue, desde el 23, los dormitorios de ensayo, desde el 25, y el quirófano, desde el 26, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
 const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios", "quirofano"]
+# La Sala de servidores (31 dic, el dueño), aparte: con el informático joven por rescatar, sale solo en la planta donde está él (tienda_fija),
+# con la tropa de élite y su escena (hackeo.gd); desde que vive en los trasteros, entra en el sorteo con las demás (servidores_suelta, que
+# pone supervivientes.gd) y la guardan los que ya han mutado (ELITES)
+static var servidores_suelta := false
+const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nave, los de la escena, y en cada una de las demás
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
 const SOLO_PUERTA_ARRIBA := ["invernadero"]
@@ -109,19 +114,20 @@ const TELE_EN := {
 		"morgue": {"muebles": ["mormostrador"], "sala": "recepcion"},
 		"dormitorios": {"muebles": ["dorpuesto"], "sala": "observacion"},
 		"quirofano": {"muebles": ["mormostrador"], "sala": "preoperatorio"},
+		"servidores": {"muebles": ["sermesa"], "sala": "programacion"},   # (la mesa del informático)
 	}},
 }
 
 # Coste de cada zombi para "comprar" los de un apartamento con un presupuesto. Los lentos son baratos: van en grupo.
 const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "venenoso": 2.0, "explosivo": 2.0, "tentaculos": 3.0,
 	"vigilante": 1.5, "dependienta": 1.5, "unas": 1.5,
-	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_forense": 1.0}
+	"durmiente_cientifico": 1.0, "durmiente_sujeto": 1.0, "durmiente_secretaria": 1.0, "durmiente_forense": 1.0, "durmiente_elite": 2.5}
 # Las salas donde solo salen unos durmientes concretos (22 y 23 dic, el dueño: en el invernadero, los científicos; en la morgue, las
 # secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd;
 # en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
 	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
-	"servidores": []}   # (31 dic: sin durmientes, la guarda la tropa de élite: hackeo.gd)
+	"servidores": ["durmiente_elite"]}   # (31 dic: la élite electrocutada; en el rescate, ninguno, la guarda la tropa: hackeo.gd)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
 const BASE := 5.0
@@ -251,15 +257,23 @@ static func aviso_de(salida: Dictionary) -> String:
 
 # Las salas de la torre de una planta con "caben" puertas normales: todas o, si no caben, las que digan los dados de esta planta (de las
 # siete, dos en la 14 y tres en las demás). Con su propia tirada, para no mover las demás
-static func salas_de_torre(caben: int) -> Array:
+# "fija": la que tiene que salir (la del rescate), que ocupa una de las puertas
+static func salas_de_torre(caben: int, fija := "") -> Array:
 	var salas: Array = SALAS_TORRE.duplicate()
+	if fija != "":
+		salas.erase(fija)
+		caben -= 1
+	elif servidores_suelta:
+		salas.append("servidores")
 	var tirada := absi(hash([rng.seed, "salas"]))   # no-tr
 	while salas.size() > maxi(caben, 1):
 		salas.remove_at(tirada % salas.size())
 		tirada /= 7
 	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario, los dormitorios y el quirófano entre ellas donde caigan: si no, siempre
 	# les tocaría una de las puertas de abajo, las que no llevan cartel)
-	for sala in ["animalario", "dormitorios", "quirofano"]:
+	if fija != "":
+		salas.append(fija)
+	for sala in ["animalario", "dormitorios", "quirofano", "servidores"]:
 		if sala in salas:
 			salas.erase(sala)
 			salas.insert(tirada % (salas.size() + 1), sala)
@@ -350,7 +364,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		# "oficina": el local destrozado de Tienda.generar), una Sala de especímenes (o, en las pruebas, departamento_forzado)
 		# y, en otra puerta normal, el laboratorio (9 dic, el dueño) y el animalario (20 dic, el dueño; salas_de_torre),
 		# y las demás, si quedan, cerradas con su cartel de «CERRADO» (puerta.gd)
-		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else salas_de_torre(libres.size() - 1)
+		var salas_torre: Array = [departamento_forzado] if departamento_forzado != "" else salas_de_torre(libres.size() - 1, fija.get("tienda", ""))
 		# (las de SOLO_PUERTA_ARRIBA, las primeras: se reparten por el orden de los huecos, y los de arriba van delante; y la oficina,
 		# si no, abajo, para que no les quite el único hueco de arriba que haya)
 		var solo_arriba: Array = salas_torre.filter(func(t): return t in SOLO_PUERTA_ARRIBA)
@@ -652,6 +666,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 				sitio.fuga = true
 		# (31 dic, el dueño) ni en la Sala de servidores: la guarda la tropa de élite, que muta en su escena (supervivientes/hackeo.gd)
 		if sitio.get("tienda", "") == "servidores" and rescate_planta == num and normales[orden] == de_superv:
+			sitio.zombis = []
 			sitio.fuga = true
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
@@ -659,7 +674,11 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# las tiendas, la tele puede estar en la del superviviente (él, escondido al fondo; la tele, en la sala de venta o
 	# en su sala, TELE_EN): la tele solo va en su tienda, y así esa planta no se queda sin ella
 	var de_sos: int = planta.superviviente.sitio if rescate_planta == num and not planta.superviviente.is_empty() else -1
-	var de_tele := tele_de_la_planta(planta, normales.filter(func(i): return i != de_sos or tiendas), rng)
+	# (en la torre, siempre en la suya, la mesa del informático: así quedan las otras dos salas para la página del dosier, que
+	# no puede ir en todas y sin la que no hay noticia)
+	var con_tele: Array = [de_sos] if de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "servidores" \
+		else normales.filter(func(i): return i != de_sos or tiendas)
+	var de_tele := tele_de_la_planta(planta, con_tele, rng)
 
 	# Con llave maestra, no hay llave en el suelo: la lleva el guardia de seguridad, que ronda el pasillo
 	if ed.cerrojo == "tarjeta":
@@ -1088,7 +1107,7 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 		var parte: float = presupuesto * peso.call(s) / total
 		var queda := floorf(parte * 2.0) / 2.0 + (0.5 if rng.randf() < fmod(parte * 2.0, 1.0) else 0.0)
 		var sale := salida_de(sitio, s)   # (por dónde se sale de la habitación: una vez para todos sus zombis)
-		while queda > 0.0:
+		while queda > 0.0 and sitio.get("tienda", "") != "servidores":
 			var caben := tipos.filter(func(t): return COSTE[t] <= queda)
 			if caben.is_empty():
 				break
@@ -1105,7 +1124,9 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 		var extra := EXTRA_POR_SALA
 		if sitio.get("tienda", "") != "":
 			extra = EXTRA_TIENDA.get(s.uso, EXTRA_TIENDA.otra)
-		var baratos := tipos.filter(func(t): return COSTE[t] <= 1.0)
+		if sitio.get("tienda", "") == "servidores":
+			extra = ELITES.get(s.uso, ELITES.otra)   # (solo estos, sin presupuesto: disparan)
+		var baratos := tipos.filter(func(t): return COSTE[t] <= 1.0 or t == "durmiente_elite")
 		for _i in extra:
 			var pos := sitio_libre(sitio, s, puerta, zombis, 26.0, sale)
 			if pos == Vector2.INF:

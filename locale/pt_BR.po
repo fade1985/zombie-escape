@@ -434,6 +434,14 @@ msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le h
 msgstr "Se inscreveu num teste da Velaria e ganhou um macacão laranja. Ninguém avisou que já acabou: continua dando arranhões."
 
 #: scripts/datos/bestiario.gd
+msgid "La élite electrocutada"
+msgstr "A elite eletrocutada"
+
+#: scripts/datos/bestiario.gd
+msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo."
+msgstr "Tiraram o fuzil dele e o ligaram a um servidor. Quando junta as mãos, lança uma descarga que ricocheteia duas vezes: não baixe a guarda se ela passar direto."
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "A secretária"
 

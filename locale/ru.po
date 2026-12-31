@@ -435,6 +435,14 @@ msgid "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le h
 msgstr "Он записался на испытания Velaria и получил оранжевый комбинезон. Никто не сказал ему, что всё закончилось: он до сих пор царапается."
 
 #: scripts/datos/bestiario.gd
+msgid "La élite electrocutada"
+msgstr "Наэлектризованный элитник"
+
+#: scripts/datos/bestiario.gd
+msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo."
+msgstr "У него забрали винтовку и подключили его к серверу. Сложив руки, он выпускает разряд, который отскакивает дважды: не расслабляйся, если он пролетел мимо."
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "Секретарша"
 
