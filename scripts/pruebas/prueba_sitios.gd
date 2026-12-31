@@ -4138,7 +4138,8 @@ func probar_servidores() -> void:
 	Guardado.cambiar(func(g):
 		g.cinematicas = []
 		g.tutoriales = Tutoriales.LISTA.keys())
-	for lado in ["abajo", "arriba"]:
+	var args := OS.get_cmdline_user_args()   # (--lado abajo o arriba: solo esa mitad)
+	for lado in ([args[args.find("--lado") + 1]] if "--lado" in args else ["abajo", "arriba"]):
 		for intento in 60:
 			Planta.semilla = 3500 + intento
 			await ir_a_sala_de_torre("servidores")
@@ -4146,7 +4147,7 @@ func probar_servidores() -> void:
 				break
 		Planta.semilla = 0
 		var sitio: Dictionary = planta.sitios[aqui]
-		planta.cientifico.cogida = true   # (que la página del dosier no se abra)
+		planta.cientifico = {}   # (sin la página del dosier, que se abriría)
 		johnny.invencible = true
 		johnny.modo = "quieto"
 		var h: Hackeo = supervivientes.hackeo
@@ -4212,6 +4213,23 @@ func probar_servidores() -> void:
 			Captura.fallar("servidores (puerta %s)" % lado)
 			return
 		if lado == "abajo":
+			# su cartel, en su puerta del pasillo (la de la pared de arriba)
+			var sala: int = aqui
+			await montar(0, 0, false)
+			for p in mapa.puertas:
+				var salida: Dictionary = planta.sitios[0].salidas[p.indice]
+				if salida.get("a", 0) == sala:
+					johnny.position = p.position + Vector2(40, 70)
+					camara = johnny.get_node("Camara")
+					camara.reset_smoothing()
+					await get_tree().create_timer(0.5).timeout
+					print("Servidores: en el pasillo, puerta %s con el cartel de «%s»" % [salida.dir, salida.get("neon", "")])
+					if salida.get("neon", "") != "servidores" or not p.CARTELES_SALA.has("servidores"):
+						Captura.fallar("servidores: la puerta del pasillo, sin su cartel")
+						return
+					Captura.foto("captura-servidores-cartel.png")
+			await montar(sala, 0, false)
+			camara = johnny.get_node("Camara")
 			# su dron: atrae a los de alrededor, que lo rompen, y tarda en sacar otro
 			johnny.position = h.centro_nave() + Vector2(-60, 160)
 			var el: Node2D = supervivientes.equipo.back()
