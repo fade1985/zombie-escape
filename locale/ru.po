@@ -351,8 +351,8 @@ msgid "El militar"
 msgstr "Военный"
 
 #: scripts/datos/bestiario.gd
-msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
-msgstr "Его отправили оцепить здание, а он остался внутри. Повязка на голове не очень-то помогла."
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos."
+msgstr "Его отправили оцепить здание, а он остался внутри. Он по-прежнему никого не выпускает, только теперь когтями."
 
 #: scripts/datos/bestiario.gd
 msgid "El arrastrado"

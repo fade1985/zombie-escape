@@ -350,8 +350,8 @@ msgid "El militar"
 msgstr "The Soldier"
 
 #: scripts/datos/bestiario.gd
-msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
-msgstr "They sent him to cordon off the building and he got stuck inside. The bandage on his head didn't help much."
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos."
+msgstr "They sent him to cordon off the building and he got stuck inside. He still won't let anyone out, only now he uses his claws."
 
 #: scripts/datos/bestiario.gd
 msgid "El arrastrado"

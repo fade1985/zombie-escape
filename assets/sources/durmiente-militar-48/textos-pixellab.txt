@@ -1,0 +1,15 @@
+EL DURMIENTE MILITAR A 48 PX (31 dic). Sustituye al de durmiente-militar-gpt, que al lado de Johnny se veia borroso.
+
+1. DE FRENTE: create_image_pro_from_style (25 candidatos, 10 generaciones), con el sur de Johnny (4e6c78c6) como estilo y SIN max_colors
+   (con 22 colores perdia definicion). Cinco tandas hasta dar con el uniforme. La cabeza, a mano sobre la forma de la de Johnny: cabeza-D.png.
+2. LAS 8 VISTAS: create_character v3 con cabeza-D.png de referencia (0d1c1370-afed-48d8-83a5-d4ab2f54070b, 1 generacion) -> rotaciones2/.
+   Corregidas, importadas como personaje «Durmiente militar 48 final»: 78459e42-dd9b-4532-8746-e818143dec04 (0,25). Sobre ese van las animaciones.
+3. ANIMACIONES (pixminimax, 1 generacion por direccion; las tres del oeste, en espejo):
+   andar          86bf370a-a5b6-49a5-b412-2a0736a74c5b (12 fotogramas; valen sureste, este y noreste)
+   pasos largos   e856293e-8235-40f8-9456-bbadf5ba69ae (sur y norte: «lifts one knee high ... stamps that boot down far in front»)
+   zarpazo        4090a8e9-2153-415e-bcf7-49272b48fdf0 (8) · golpe 934a82ae-52b4-4f75-a812-56e2b9f6dd9a (8)
+   muerte         272fbea1-0b90-4c13-a4eb-84e1ee7b1b1a (12)
+   Los textos, los del directivo (durmiente-directivo-gpt/textos-pixellab.txt) con «the zombie soldier». Bien a la primera, sin sangre ni estelas.
+4. EL PERFIL, REHECHO (31 dic, el dueno: la frente hacia fuera y la nuca metida). Cabeza a mano (perfil-nuevo.png), importado como
+   9cc2568f-9e87-42ec-99cb-821bd9581591 (0,25) y las cuatro animaciones de «east» otra vez con los mismos textos y «a rounded skull»
+   (4 generaciones): andar b35c4f61, zarpazo fa445ac2, golpe 4dc8fafb, muerte f4153328. Las demas direcciones, las de antes.

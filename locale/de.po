@@ -350,8 +350,8 @@ msgid "El militar"
 msgstr "Der Soldat"
 
 #: scripts/datos/bestiario.gd
-msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
-msgstr "Er sollte das Gebäude abriegeln und blieb drinnen. Der Verband am Kopf hat ihm nicht viel genützt."
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos."
+msgstr "Er sollte das Gebäude abriegeln und blieb drinnen. Er lässt immer noch niemanden raus, nur jetzt mit den Krallen."
 
 #: scripts/datos/bestiario.gd
 msgid "El arrastrado"

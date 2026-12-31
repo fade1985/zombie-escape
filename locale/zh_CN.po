@@ -349,8 +349,8 @@ msgid "El militar"
 msgstr "士兵"
 
 #: scripts/datos/bestiario.gd
-msgid "Lo mandaron a acordonar el edificio y se quedó dentro. La venda de la cabeza no le sirvió de mucho."
-msgstr "他奉命来封锁这栋楼，结果自己困在了里面。头上的绷带也没帮上什么忙。"
+msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos."
+msgstr "他奉命来封锁这栋楼，结果自己困在了里面。他还是不放任何人出去，只不过现在用的是爪子。"
 
 #: scripts/datos/bestiario.gd
 msgid "El arrastrado"
