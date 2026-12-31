@@ -45,8 +45,8 @@ func montar() -> void:
 		return
 	var puerta: Node2D = sup.puerta
 	var lado := signf((nave.c0 + nave.ancho / 2.0) * 32.0 - puerta.position.x)
-	var medio: float = ZombiMasa.TAMANOS[0].medio * 2.0
-	var masa: ZombiMasa = sup.partida.meter_zombi(TIPO, puerta.position + Vector2(lado * medio * 0.8, 0))
+	var lejos: float = ZombiMasa.PUNTAS[0][0 if lado < 0.0 else 4] * 2.0 - 12.0   # (que la punta de la lengua le dé a la puerta)
+	var masa: ZombiMasa = sup.partida.meter_zombi(TIPO, puerta.position + Vector2(lado * lejos, 0))
 	masa.aporrea = puerta
 	masa.dividida.connect(al_dividirse, CONNECT_ONE_SHOT)
 	sitio.fuga = false   # (desde ahora cuenta como cualquier sala: limpia al matarlas a todas)

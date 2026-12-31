@@ -4304,7 +4304,7 @@ func probar_vertedero() -> void:
 		johnny.invencible = true
 		johnny.vida = 100
 		bien = bien and masa.aporrea == null and golpe and quita > 0
-		print("Vertedero (puerta %s): deja la puerta %s · da un latigazo %s · le quita %d" % [lado, masa.aporrea == null, golpe, quita])
+		print("Vertedero (puerta %s): deja la puerta %s · da un lengüetazo %s · le quita %d" % [lado, masa.aporrea == null, golpe, quita])
 		# por la puerta, detrás de él hasta la recogida
 		johnny.position = centro.call("recogida")
 		var tarda := 0.0
@@ -4330,9 +4330,13 @@ func probar_vertedero() -> void:
 		grande.queue_free()
 		camara.reset_smoothing()
 		masa.recibir_golpe(99, Vector2.ZERO)
-		var una: int = masas.call().size()
+		await get_tree().create_timer(0.1).timeout
+		var una: int = masas.call().size() if masa.estado != "partir" else -1
 		masa.recibir_golpe(1, Vector2.ZERO)
-		masa.recibir_golpe(5000, Vector2.ZERO)   # (recién dividida: no le entra)
+		masa.recibir_golpe(5000, Vector2.ZERO)   # (dividiéndose: no le entra)
+		await get_tree().create_timer(0.32).timeout
+		Captura.foto("captura-vertedero-%s-parte.png" % lado)
+		await get_tree().create_timer(0.33).timeout
 		var pasos := [una, masas.call().size()]
 		var antes: int = muertos
 		for vuelta in 2:
@@ -4340,6 +4344,7 @@ func probar_vertedero() -> void:
 			Captura.foto("captura-vertedero-%s-son-%d.png" % [lado, masas.call().size()])
 			for z in masas.call():
 				z.recibir_golpe(5000, Vector2(0, 60))
+			await get_tree().create_timer(0.7).timeout
 			pasos.append(masas.call().size())
 		await get_tree().create_timer(0.6).timeout
 		Captura.foto("captura-vertedero-%s-son-8.png" % lado)
