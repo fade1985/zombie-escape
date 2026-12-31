@@ -978,6 +978,9 @@ const PANELES_TIENDA := {"servidores": {   # (31 dic, el dueño) las rejillas de
 	"arriba": [["mueble-serrejilla", 11.5, "alto", 8]],
 }, "climatizacion-servidores": {
 	"abajo": [["mueble-serrejilla", 9.35, "alto", 8]],
+}, "recogida-vertedero": {   # (31 dic, el dueño) la trampilla de la basura
+	"abajo": [["mueble-restrampilla", 8.8, "alto", 10]],
+	"arriba": [["mueble-restrampilla", 4.1, "alto", 10]],
 }, "camara-supermercado": {
 	"abajo": [["mueble-camaraevaporador", 10.0, "alto"]],
 	"arriba": [["mueble-camaraevaporador", 12.33, "alto"]],
@@ -1116,7 +1119,8 @@ func poner_caras() -> void:
 				cara.adornos += paneles_de_pared(cara, sala)
 				cara.adornos += rejillas_laboratorio(cara, sala)
 			# (y en el cuarto de la limpieza de Recursos Humanos, donde se encierra la limpiadora de noche: planta.gd)
-			if sitio.get("apt", {}).get("tipo", "") == "portera" or sala == sitio.get("cuarto_limpieza", -1):
+			if sitio.get("apt", {}).get("tipo", "") == "portera" or sala == sitio.get("cuarto_limpieza", -1) \
+					or (sitio.get("tienda", "") == "vertedero" and sitio.apt.salas.any(func(s): return s.id == sala and s.uso == "utiles")):   # no-tr
 				cara.adornos += colgados(cara)
 			# M96: las toallas y la balda de los baños de los pisos (planta.gd, colgados_bano), con su sombra suave
 			for cb in sitio.get("colgados_bano", []):

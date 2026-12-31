@@ -604,6 +604,15 @@ MUEBLES = {
     "sermesa": ("assets/sources/servidores-gpt/mesa-gpt.webp", "assets/sprites/mueble-sermesa.png", 88, 51, True, (), "negro"),
     "serrejilla": ("assets/sources/servidores-gpt/rejilla-gpt.webp", "assets/sprites/mueble-serrejilla.png", 90, 44, False, (), ()),
     "sercomunicador": ("assets/sources/servidores-gpt/comunicador-gpt.webp", "assets/sprites/mueble-sercomunicador.png", 34, 56, False, (), ()),
+    # Los de la zona de residuos de la torre (31 dic, el dueño; de sus fotos): el contenedor, el roto (el mismo ancho: solo es más alto), los
+    # bidones, el tanque de mutágeno, la compactadora y el cubo; la trampilla, colgada en la pared, al doble. Lo que luce, tools/residuos.py
+    "rescontenedor": ("assets/sources/residuos-gpt/contenedor-gpt.webp", "assets/sprites/mueble-rescontenedor.png", 64, 43, True, (), ()),
+    "rescontenedor_roto": ("assets/sources/residuos-gpt/contenedor-roto-gpt.webp", "assets/sprites/mueble-rescontenedor_roto.png", 64, 60, True, (), ()),
+    "resbidones": ("assets/sources/residuos-gpt/bidones-gpt.webp", "assets/sprites/mueble-resbidones.png", 36, 61, True, (), ()),
+    "restanque": ("assets/sources/residuos-gpt/tanque-gpt.webp", "assets/sprites/mueble-restanque.png", 92, 45, True, (), "negro"),
+    "rescompactadora": ("assets/sources/residuos-gpt/compactadora-gpt.webp", "assets/sprites/mueble-rescompactadora.png", 90, 56, True, (), ()),
+    "rescubo": ("assets/sources/residuos-gpt/cubo-gpt.webp", "assets/sprites/mueble-rescubo.png", 22, 33, True, (), ()),
+    "restrampilla": ("assets/sources/residuos-gpt/trampilla-gpt.webp", "assets/sprites/mueble-restrampilla.png", 80, 52, False, (), ()),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en

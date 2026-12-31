@@ -194,6 +194,13 @@ const MUEBLES := {
 	"serarco_izq": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
 	"serarco_der": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
 	"sermesa": {"len": 176, "dep": 44, "paredes": "", "archivo": "mesa-gpt", "luz": Color("#5fd8e8")},
+	# Los de la zona de residuos de la torre (31 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "res*" y tools/residuos.py)
+	"rescontenedor": {"len": 124, "dep": 36, "paredes": "", "archivo": "contenedor-gpt"},
+	"rescontenedor_roto": {"len": 124, "dep": 36, "paredes": "", "archivo": "contenedor-roto-gpt"},
+	"resbidones": {"len": 72, "dep": 36, "paredes": "", "archivo": "bidones-gpt"},
+	"restanque": {"len": 180, "dep": 40, "paredes": "", "archivo": "tanque-gpt", "luz": Color("#9a4dff")},
+	"rescompactadora": {"len": 180, "dep": 44, "paredes": "", "archivo": "compactadora-gpt"},
+	"rescubo": {"len": 40, "dep": 26, "paredes": "", "archivo": "cubo-gpt"},
 	"morcamilla_vacia": {"len": 140, "dep": 32, "paredes": "", "archivo": "camilla-gpt"},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
 	# y la silla de laboratorio, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
@@ -1432,6 +1439,31 @@ const SALAS := {
 	"programacion-servidores": {"colocados": {
 		"abajo": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 11.4]],
 		"arriba": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 12.4]]}},
+	# (31 dic, el dueño) la zona de residuos, en cinco estancias (Tienda.PLANOS "vertedero"). La nave (33 × 15): todo contra la pared de
+	# arriba, con el contenedor del que salió la masa en medio, y el resto libre: ahí se pelea con sus ocho trozos. Con la puerta arriba,
+	# esa pared tiene tres puertas (de 4 a 6, de 15 a 17 y de 30 a 32)
+	"tienda-vertedero": {"colocados": {
+		"abajo": [["rescontenedor", 2.6], ["rescontenedor", 7.0], ["resbidones", 10.6], ["rescontenedor_roto", 14.4], ["resbidones", 18.2],
+			["rescontenedor", 21.8], ["rescontenedor", 26.2]],
+		"arriba": [["resbidones", 1.5], ["rescontenedor", 8.6], ["rescontenedor_roto", 12.8], ["rescontenedor", 19.4], ["resbidones", 23.0],
+			["rescontenedor", 26.6]]}},
+	# la recogida (16 × 11; se entra por ella): la trampilla de la basura en la pared (mapa.gd, PANELES_TIENDA), con cubos al lado, y un
+	# contenedor suelto a medio llevar
+	"recogida-vertedero": {"colocados": {
+		"abajo": [["rescubo", 6.0], ["rescubo", 11.6], ["rescubo", 13.1], ["rescubo", 14.6], ["rescontenedor", 3.6, "libre", 8.4]],
+		"arriba": [["rescubo", 1.0], ["rescubo", 7.2], ["rescubo", 8.7], ["rescubo", 14.6], ["rescontenedor", 9.4, "libre", 7.4]]}},
+	# el depósito de mutágeno (11 × 11): el tanque y los bidones
+	"mutageno-vertedero": {"colocados": {
+		"abajo": [["resbidones", 1.4], ["resbidones", 7.6], ["resbidones", 9.9], ["restanque", 3.6, "libre", 8.2]],
+		"arriba": [["restanque", 3.6], ["resbidones", 8.0], ["resbidones", 8.8, "libre", 7.4]]}},
+	# la sala de la compactadora (17 × 11)
+	"compactado-vertedero": {"colocados": {
+		"abajo": [["rescompactadora", 7.6], ["rescontenedor", 13.4], ["labfpale", 11.0, "libre", 7.4]],
+		"arriba": [["rescompactadora", 7.6], ["rescontenedor", 13.4], ["resbidones", 2.0], ["labfpale", 11.0, "libre", 6.8]]}},
+	# el cuarto de la limpieza (12 × 15), donde se encierra la limpiadora: lo de siempre, y las fregonas colgadas (mapa.gd, colgados)
+	"utiles-vertedero": {"colocados": {
+		"abajo": [["storageshelf", 1.8], ["storageshelf", 10.2], ["janitorcart", 4.0, "derecha"], ["trashcan", 11.0, "derecha"]],
+		"arriba": [["storageshelf", 1.8], ["storageshelf", 10.2], ["janitorcart", 4.0, "derecha"], ["trashcan", 11.0, "derecha"]]}},
 	# (20 dic, el dueño) el invernadero, en cuatro estancias (Tienda.PLANOS "invernadero"). La nave de cultivo (46 × 15), como un laboratorio
 	# (el dueño): a cada lado, desde la pared, tres columnas iguales, una junto a otra: arriba, un depósito de riego, y debajo, las cámaras de
 	# cultivo con flores y la última con brotes (dos cámaras con la puerta abajo; tres con la puerta arriba, que tiene la nave más a la vista).
