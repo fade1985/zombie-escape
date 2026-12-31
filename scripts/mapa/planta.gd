@@ -120,7 +120,8 @@ const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "vene
 # secretarias y los forenses, y luego, en su evento, los nomuertos: peligros/morgue.gd;
 # en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
-	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"]}
+	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
+	"servidores": []}   # (31 dic: sin durmientes, la guardará la tropa de élite; de momento, vacía)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
 const BASE := 5.0
@@ -1060,6 +1061,8 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 			tipos += ["vigilante", "vigilante"]
 	if SOLO_DE.has(sitio.get("tienda", "")):
 		tipos = SOLO_DE[sitio.tienda].duplicate()
+		if tipos.is_empty():
+			return []
 	var area := 0
 	for s in apt.salas:
 		area += s.casillas

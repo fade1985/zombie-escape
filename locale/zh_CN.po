@@ -2700,6 +2700,18 @@ msgid "Sala de operaciones"
 msgstr "手术室"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de servidores"
+msgstr "服务器室"
+
+#: scripts/mapa/tienda.gd
+msgid "SERVIDORES"
+msgstr "服务器"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de servidores"
+msgstr "服务器大厅"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2822,6 +2834,22 @@ msgstr "气体储藏室"
 #: scripts/mapa/tienda.gd
 msgid "Reanimación"
 msgstr "术后恢复室"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de accesos"
+msgstr "门禁处"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarto eléctrico"
+msgstr "配电室"
+
+#: scripts/mapa/tienda.gd
+msgid "Climatización"
+msgstr "空调机房"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de programación"
+msgstr "编程室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

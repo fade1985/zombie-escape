@@ -2708,6 +2708,18 @@ msgid "Sala de operaciones"
 msgstr "Операционная"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de servidores"
+msgstr "Серверная"
+
+#: scripts/mapa/tienda.gd
+msgid "SERVIDORES"
+msgstr "СЕРВЕРНАЯ"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de servidores"
+msgstr "Зал серверов"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2830,6 +2842,22 @@ msgstr "Склад газов"
 #: scripts/mapa/tienda.gd
 msgid "Reanimación"
 msgstr "Палата пробуждения"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de accesos"
+msgstr "Контроль доступа"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarto eléctrico"
+msgstr "Электрощитовая"
+
+#: scripts/mapa/tienda.gd
+msgid "Climatización"
+msgstr "Климат-контроль"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de programación"
+msgstr "Комната программистов"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

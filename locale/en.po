@@ -2704,6 +2704,18 @@ msgid "Sala de operaciones"
 msgstr "Operating Room"
 
 #: scripts/mapa/tienda.gd
+msgid "Sala de servidores"
+msgstr "Server Room"
+
+#: scripts/mapa/tienda.gd
+msgid "SERVIDORES"
+msgstr "SERVERS"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de servidores"
+msgstr "Server Hall"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2826,6 +2838,22 @@ msgstr "Gas Storage"
 #: scripts/mapa/tienda.gd
 msgid "Reanimación"
 msgstr "Recovery Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Control de accesos"
+msgstr "Access Control"
+
+#: scripts/mapa/tienda.gd
+msgid "Cuarto eléctrico"
+msgstr "Electrical Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Climatización"
+msgstr "Climate Control"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de programación"
+msgstr "Programming Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

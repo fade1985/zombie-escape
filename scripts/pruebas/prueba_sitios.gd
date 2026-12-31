@@ -4097,6 +4097,7 @@ func probar_sala_normal(tienda: String, estancias: int) -> void:
 			return
 		johnny.invencible = true
 		johnny.modo = "quieto"
+		planta.cientifico.cogida = true   # (que la página del dosier no se abra encima de las fotos)
 		await get_tree().create_timer(0.6).timeout
 		var por_sala := {}
 		for z in get_tree().get_nodes_in_group("zombis"):

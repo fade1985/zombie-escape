@@ -168,6 +168,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Morgue · Body Storage · Body Intake · Autopsy Room · Incinerator Room |
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Trial Dormitories · Shared Dormitory · Subject Intake · Restrooms and Showers · Observation Room · Isolation Room |
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Surgery Ward · Operating Room · Pre-op · Scrub Room · Gas Storage · Recovery Room |
+| Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Server Room · Server Hall · Access Control · Electrical Room · Climate Control · Programming Room |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | the Coroner · the Undead |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |

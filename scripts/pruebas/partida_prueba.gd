@@ -389,6 +389,7 @@
 #                       estancia (solo secretarias y forenses), con una foto de cada una y la planta entera [prueba_sitios.gd]
 #   --dormitorios       (con --edificio torre) lo mismo, en los dormitorios de ensayo (solo sujetos de pruebas) [prueba_sitios.gd]
 #   --quirofano         (con --edificio torre) lo mismo, en el quirófano (forenses y sujetos de pruebas) [prueba_sitios.gd]
+#   --servidores        (con --edificio torre) lo mismo, en la sala de servidores (de momento, vacía) [prueba_sitios.gd]
 #   --planta-madre      (con --edificio torre) la planta madre del invernadero y cómo se marchita, con fotos; y que el
 #                       invernadero nunca sale del revés; y su pelea: balas, fuego, inmune, ácido y muerte [prueba_sitios.gd]
 #   --ducha             (con --edificio torre) la ducha de aire del laboratorio, con la puerta abajo y arriba: Johnny la cruza,
@@ -1440,6 +1441,9 @@ func empezar_prueba() -> void:
 	elif "--quirofano" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_normal("quirofano", 5)
+	elif "--servidores" in args:
+		set_process(false)   # sin la prueba larga
+		probar_sala_normal("servidores", 5)
 	elif "--noticias-torre" in args:
 		set_process(false)   # sin la prueba larga
 		probar_noticias_torre()

@@ -147,6 +147,7 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Morgue de la torre (22 dic): Morgue · Depósito de cadáveres · Recepción de cuerpos · Sala de autopsias · Sala del incinerador | Leichenhalle · Leichenlager · Leichenannahme · Obduktionsraum · Verbrennungsraum |
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Versuchsschlafsäle · Gemeinschaftsschlafsaal · Probandenaufnahme · Toiletten und Duschen · Beobachtungsraum · Isolierzimmer |
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | OP-Bereich · Operationssaal · OP-Vorbereitung · Waschraum der Chirurgen · Gaslager · Aufwachraum |
+| Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Serverraum · Serverhalle · Zugangskontrolle · Elektroraum · Klimatechnik · Programmierraum |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | der Gerichtsmediziner · der Untote |
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |

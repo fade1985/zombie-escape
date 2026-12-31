@@ -117,6 +117,11 @@ const TIPOS := {
 	# partida desde el 26 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo quirofano
 	"quirofano": {"nombre": "Quirófano", "neon": "QUIROFANO", "salas": ["preoperatorio", "lavado_cirujanos", "gases", "reanimacion"], "venta": "Sala de operaciones",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
+	# (31 dic, el dueño) la sala de servidores, donde se rescatará al informático joven: la guarda la tropa de élite de Velaria. Del mismo
+	# tamaño, en cinco estancias (su plano, PLANOS "servidores"); la sala grande es la de los armarios de servidores ("venta"). De momento
+	# vacía: sin muebles, sin nadie y sin salir en la partida (Planta.SALAS_TORRE). Se juega en F9 («Ir a»)
+	"servidores": {"nombre": "Sala de servidores", "neon": "SERVIDORES", "salas": ["accesos", "electrico", "climatizacion", "programacion"], "venta": "Nave de servidores",   # [traducir]
+		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -138,7 +143,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	# (25 dic, el dueño) y las de los dormitorios de ensayo
 	"ingreso": "Ingreso de sujetos", "duchas": "Aseos y duchas", "observacion": "Sala de observación", "aislamiento": "Habitación de aislamiento",
 	# (25 dic, el dueño) y las del quirófano
-	"preoperatorio": "Preoperatorio", "lavado_cirujanos": "Lavado de cirujanos", "gases": "Almacén de gases", "reanimacion": "Reanimación"}
+	"preoperatorio": "Preoperatorio", "lavado_cirujanos": "Lavado de cirujanos", "gases": "Almacén de gases", "reanimacion": "Reanimación",
+	# (31 dic, el dueño) y las de la sala de servidores
+	"accesos": "Control de accesos", "electrico": "Cuarto eléctrico", "climatizacion": "Climatización", "programacion": "Sala de programación"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -160,6 +167,8 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   c  habitación de aislamiento   (el dormitorio común, la V)
 #   y las del quirófano (25 dic):  p  preoperatorio   l  lavado de cirujanos   b  almacén de gases   n  reanimación
 #   (la sala de operaciones, la V)
+#   y las de la sala de servidores (31 dic):  k  control de accesos   t  cuarto eléctrico   v  climatización   h  sala de programación
+#   (la nave de servidores, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -181,7 +190,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	# (25 dic) y las de los dormitorios de ensayo
 	"g": {"uso": "ingreso"}, "d": {"uso": "duchas"}, "o": {"uso": "observacion"}, "c": {"uso": "aislamiento"},
 	# (25 dic) y las del quirófano
-	"p": {"uso": "preoperatorio"}, "l": {"uso": "lavado_cirujanos"}, "b": {"uso": "gases"}, "n": {"uso": "reanimacion"}}
+	"p": {"uso": "preoperatorio"}, "l": {"uso": "lavado_cirujanos"}, "b": {"uso": "gases"}, "n": {"uso": "reanimacion"},
+	# (31 dic) y las de la sala de servidores
+	"k": {"uso": "accesos"}, "t": {"uso": "electrico"}, "v": {"uso": "climatizacion"}, "h": {"uso": "programacion"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -470,6 +481,44 @@ const PLANOS := {
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",
 		"##bbbbbbbbbbbbbbbb#ppppppppppppppppppppppppppppp##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (31 dic, el dueño) la sala de servidores de la torre, 50 × 31, en cinco estancias. Arriba, la climatización (v, 11 × 15: de aquí salen
+	# los conductos por los que irá el mutágeno), la nave de servidores (V, 23 × 15: la grande, en medio) y la sala de programación (h,
+	# 10 × 15), donde estará encerrado el informático: una sola puerta, a la nave, para que cerrada no corte ningún paso; abajo, el cuarto
+	# eléctrico (t, 14 × 11) y el control de accesos (k, 31 × 11: se entra por él, y la puerta de la nave no está en línea con la de
+	# entrada, para que la tropa no dispare a Johnny nada más entrar). Se da la vuelta por la izquierda
+	"servidores": [
+		"##################################################",
+		"##################################################",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv VVVVVVVVVVVVVVVVVVVVVVV hhhhhhhhhh##",   # no-tr
+		"##vvvvvvvvvvv VVVVVVVVVVVVVVVVVVVVVVV hhhhhhhhhh##",   # no-tr
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"##vvvvvvvvvvv#VVVVVVVVVVVVVVVVVVVVVVV#hhhhhhhhhh##",
+		"#######  ######################  #################",   # no-tr
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",   # no-tr
+		"##tttttttttttttt kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",   # no-tr
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
+		"##tttttttttttttt#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk##",
 		"########################EE########################",
 		"########################EE########################",
 	],
