@@ -5833,6 +5833,30 @@ func probar_engendro(tipo := "engendro") -> void:
 	for z in fila:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
+	# ── a oscuras, los ojos del militar, que lucen como el mutágeno (captura-durmiente_militar-oscuras-N.png) ──
+	if tipo == "durmiente_militar":
+		var antes := Luz.apagada
+		Luz.apagada = false
+		Luz.evento = 0.85
+		var tres: Array = []
+		for v in [Vector2(90, -120), Vector2(200, -30), Vector2(-190, 40)]:
+			var z: Node2D = meter_zombi(tipo, johnny.position + v)
+			z.dormido = false
+			z.velocidad = 20.0
+			tres.append(z)
+		await get_tree().create_timer(1.2).timeout
+		for k in 3:
+			await get_tree().create_timer(0.25).timeout
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-%s-oscuras-%d.png" % [tipo, k])
+		if tres.any(func(z): return not z.has_node("Sprite/Ojos") or not z.get_node("Sprite/Ojos").visible):
+			Captura.fallar("a algún militar no le lucen los ojos")
+			return
+		for z in tres:
+			z.queue_free()
+		Luz.evento = 0.0
+		Luz.apagada = antes
+		await get_tree().create_timer(1.0).timeout
 	# ── andando hacia Johnny desde seis lados, y luego dándole zarpazos ──
 	var lados := [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1), Vector2(-1, 0)]
 	var ellos: Array = []

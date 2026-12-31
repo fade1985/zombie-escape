@@ -5,7 +5,8 @@ pixellab-casco/<animación>/) y deja en animaciones/ los fotogramas elegidos:
   - andar: el tramo que encadena de cada dirección;
   - zarpazo, golpe y muerte: sin el fotograma 0 (la pose de pie);
   - de cada dibujo, solo el cuerpo: lo suelto (la estela verde del zarpazo de frente) se quita.
-  - los ojos, blancos del todo, sin pupila ni iris (lo pidió el dueño).
+  - los ojos, enteros del morado del mutágeno líquido de los tanques, con el iris más oscuro (lo pidió el dueño). En el
+    juego lucen a oscuras: los pinta también scripts/zombis/zombi_militar.gd, que los reconoce por el color.
 La versión sin casco (rotaciones2/ y pixellab/), con su receta, está en el commit 5eac72fd4.
 
 Uso (desde la carpeta del proyecto):
@@ -46,12 +47,15 @@ def solo_cuerpo(f, donde):
     return f
 
 
-BLANCO = (240, 246, 232, 255)
+VIVO = (190, 110, 255, 255)     # el brillo del mutágeno en los tanques (mueble-tanque*-luz.png)
+IRIS = (122, 40, 205, 255)      # y su parte más honda
 
 
-def ojos_blancos(f):
-    """Cada ojo es un píxel claro con otro oscuro (la pupila o el iris) entre él y la piel de la nariz: los dos, blancos.
+def ojos(f, d):
+    """Cada ojo es un píxel claro con otro oscuro (la pupila o el iris) entre él y la piel de la nariz: el claro, del morado vivo, y el otro, del hondo.
     Solo en la cabeza: arriba del dibujo si está de pie, a la izquierda si está tumbado (cae siempre hacia ahí)."""
+    if d.startswith('north'):   # (de espaldas no se le ven)
+        return f
     p = f.load()
     x0, y0, x1, y1 = f.getbbox()
     de_pie = y1 - y0 > 34
@@ -61,27 +65,30 @@ def ojos_blancos(f):
     claro = lambda c: c[3] and min(c[:3]) >= 125 and c[1] >= 195 and c[1] >= c[0]
     blancos = [(x, y) for y in range(y0, y1) for x in range(x0, x1) if claro(p[x, y]) and (y <= y0 + 14 if de_pie else x <= x0 + 18)
                and sum(bool(piel(ve(x + a, y + b))) for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2)) >= 4]
-    nuevos = set(blancos)
-    for x, y in blancos:
+    blancos, morados = set(blancos), set()
+    for x, y in sorted(blancos):
         for dx, dy, tope in ((1, 0, 125), (-1, 0, 125), (0, 1, 90), (0, -1, 90)):
             if oscuro(ve(x + dx, y + dy), tope) and piel(ve(x + 2 * dx, y + 2 * dy)):
-                nuevos.add((x + dx, y + dy))
+                morados.add((x + dx, y + dy))
                 break
     # el segundo ojo de la diagonal, que salió amarillo como el casco: piel, pupila negra y él, a la derecha del primero
-    for x, y in list(nuevos):
-        for sx in range(x + 3, x + 7):
+    for x, y in sorted(blancos):
+        for sx in range(x + 4, x + 7):
             for sy in (y, y - 1):
                 if ve(sx, sy)[:3] in ((239, 220, 167), (206, 220, 137)) and oscuro(ve(sx - 1, sy), 20) and piel(ve(sx - 2, sy)):
-                    nuevos |= {(sx, sy), (sx - 1, sy)}
-    for q in nuevos:
-        p[q] = BLANCO
+                    blancos.add((sx, sy))
+                    morados.add((sx - 1, sy))
+    for q in blancos:
+        p[q] = VIVO
+    for q in morados - blancos:
+        p[q] = IRIS
     return f
 
 
 shutil.rmtree(SALIDA, ignore_errors=True)
 os.makedirs(f'{SALIDA}/rotaciones')
 for d in DIRS:
-    ojos_blancos(Image.open(f'{RAIZ}/casco-camuflaje/{d}.png').convert('RGBA')).save(f'{SALIDA}/rotaciones/{d}.png')
+    ojos(Image.open(f'{RAIZ}/casco-camuflaje/{d}.png').convert('RGBA'), d).save(f'{SALIDA}/rotaciones/{d}.png')
 for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
     for d in DIRS:
         os.makedirs(f'{SALIDA}/{anim}/{d}')
@@ -90,5 +97,5 @@ for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
             if (anim, d, n) == ('zarpazo', 'south', 4):   # la estela verde roza la mano: se borra a mano
                 for caja in ((49, 0, 68, 38), (55, 38, 68, 50), (48, 50, 68, 68)):
                     f.paste((0, 0, 0, 0), caja)
-            ojos_blancos(solo_cuerpo(f, f'{anim}/{d}/{n}')).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
+            ojos(solo_cuerpo(f, f'{anim}/{d}/{n}'), d).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
 print('hecho:', SALIDA)
