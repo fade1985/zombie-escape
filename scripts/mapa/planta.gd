@@ -86,9 +86,10 @@ static var joyeria_planta := 0
 # desde el 22, la morgue, desde el 23, los dormitorios de ensayo, desde el 25, y el quirófano, desde el 26, el dueño). En la planta 14 caben dos y en las demás, tres: se sortean (salas_de_torre)
 const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios", "quirofano"]
 # La Sala de servidores (31 dic, el dueño), aparte: con el informático joven por rescatar, sale solo en la planta donde está él (tienda_fija),
-# con la tropa de élite y su escena (hackeo.gd); desde que vive en los trasteros, entra en el sorteo con las demás (servidores_suelta, que
-# pone supervivientes.gd) y la guardan los que ya han mutado (ELITES)
-static var servidores_suelta := false
+# con la tropa de élite y su escena (hackeo.gd); desde que vive en los trasteros, entra en el sorteo con las demás (sueltas, que
+# pone supervivientes.gd) y la guardan los que ya han mutado (ELITES). Lo mismo la Zona de residuos con la limpiadora de noche (31 dic,
+# el dueño): ya rescatada, queda la masa de mutágeno, en medio de la nave
+static var sueltas: Array = []
 const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nave, los de la escena, y en cada una de las demás
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
@@ -103,7 +104,7 @@ static var departamento_forzado := ""
 # las plantas se quedaban sin noticias). Esa tienda sale siempre en todas las plantas
 # (generar) para que ninguna se quede sin tele. En la torre no hay teles (31 dic, el dueño): las noticias
 # salen en uno de los ordenadores ya dibujados de sus salas ("salas": en qué muebles y en qué habitación de cada una). El
-# invernadero no tiene ninguno; como en cada planta hay dos salas o más y no se repiten, siempre hay alguna con ordenador
+# invernadero y la Zona de residuos no tienen ninguno: por eso, donde solo caben dos salas, no salen juntas (salas_de_torre)
 const TELE_EN := {
 	"apartamentos": {"tienda": "", "mueble": "tv", "sala": "salon"},
 	"centro": {"tienda": "electronica", "mueble": "telespared3", "sala": "tienda"},
@@ -127,7 +128,7 @@ const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "vene
 # en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
 	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
-	"vertedero": [],   # (31 dic: sin durmientes, está la masa de mutágeno: masa_residuos.gd)
+	"vertedero": [],   # (31 dic: sin durmientes, está la masa de mutágeno: horda y, en el rescate, masa_residuos.gd)
 	"servidores": ["durmiente_elite"]}   # (31 dic: la élite electrocutada; en el rescate, ninguno, la guarda la tropa: hackeo.gd)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
@@ -264,17 +265,21 @@ static func salas_de_torre(caben: int, fija := "") -> Array:
 	if fija != "":
 		salas.erase(fija)
 		caben -= 1
-	elif servidores_suelta:
-		salas.append("servidores")
+	salas += sueltas.filter(func(t): return t != fija)
 	var tirada := absi(hash([rng.seed, "salas"]))   # no-tr
 	while salas.size() > maxi(caben, 1):
 		salas.remove_at(tirada % salas.size())
 		tirada /= 7
+	# (sin ningún ordenador no habría noticias: en vez de la Zona de residuos, otra)
+	if fija == "" and not salas.any(func(t): return t in TELE_EN.torre.salas):
+		salas.erase("vertedero")
+		var con_ordenador: Array = SALAS_TORRE.filter(func(t): return t in TELE_EN.torre.salas)
+		salas.append(con_ordenador[tirada % con_ordenador.size()])
 	# (la Sala de especímenes va delante del laboratorio, como siempre, y el animalario, los dormitorios y el quirófano entre ellas donde caigan: si no, siempre
 	# les tocaría una de las puertas de abajo, las que no llevan cartel)
 	if fija != "":
 		salas.append(fija)
-	for sala in ["animalario", "dormitorios", "quirofano", "servidores"]:
+	for sala in ["animalario", "dormitorios", "quirofano", "servidores", "vertedero"]:
 		if sala in salas:
 			salas.erase(sala)
 			salas.insert(tirada % (salas.size() + 1), sala)
@@ -731,13 +736,16 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# laboratorio, con su personal: 19 dic, el dueño. En la torre, solo en el animalario, el invernadero y la morgue, y fuera de su sala grande: ahí están la reina,
 	# terrario_reina.gd, la planta madre y los nomuertos)
 	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
+	# (si no queda ninguna, en la Zona de residuos, aunque esté la limpiadora por rescatar: 31 dic; sin la página no hay noticia)
+	if otros.is_empty() and de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "vertedero":
+		otros = [de_sos]
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
 		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
 			# (ni en la cámara acorazada de la joyería, que está cerrada)
 			return ((planta.superviviente.is_empty() or de_cientifico != planta.superviviente.sitio
 				or s.id != planta.superviviente.sala) and s.uso != "acorazada"
-				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero", "morgue"])))
+				and not (s.uso == "tienda" and planta.sitios[de_cientifico].get("tienda", "") in ["animalario", "invernadero", "morgue", "vertedero"])))
 		var cuarto: Dictionary = cuartos[rng.randi() % cuartos.size()]
 		# en medio de la habitación (17 nov, lo pidió el dueño) o, si allí hay un mueble, en lo más cerca libre
 		var en := sitio_centrado(planta.sitios[de_cientifico], cuarto, 40.0)
@@ -1083,6 +1091,10 @@ static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 			tipos.append("vigilante")
 		if sitio.tienda == "joyeria":   # la joyería tiene más seguridad: más vigilantes
 			tipos += ["vigilante", "vigilante"]
+	if sitio.get("tienda", "") == "vertedero":   # la masa de mutágeno, una, en medio de la nave
+		var nave: Dictionary = apt.salas.filter(func(s): return s.uso == "tienda")[0]
+		var medio := sitio_centrado(sitio, nave, 60.0)
+		return [{"tipo": "masa", "pos": nave.centro if medio == Vector2.INF else medio}]
 	if SOLO_DE.has(sitio.get("tienda", "")):
 		tipos = SOLO_DE[sitio.tienda].duplicate()
 		if tipos.is_empty():

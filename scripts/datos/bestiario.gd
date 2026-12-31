@@ -91,7 +91,12 @@ const LISTA := {
 	"durmiente_elite": {"nombre": "La élite electrocutada",
 		"frase": "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las manos, lanza una descarga que rebota dos veces: no te fíes si pasa de largo.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-elite.tres",
-		"recorte": Rect2i(33, 27, 31, 51), "retrato": "reposo_s", "escala": 2, "jefe": false},
+		"recorte": Rect2i(33, 27, 31, 52), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# la masa de mutágeno de la Zona de residuos (31 dic, idea del dueño; masa_residuos.gd y zombi_masa.gd)
+	"masa": {"nombre": "La masa de mutágeno",
+		"frase": "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua.",
+		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-masa.tres",
+		"recorte": Rect2i(39, 28, 114, 82), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	"durmiente_secretaria": {"nombre": "La secretaria",
 		"frase": "«Velaria, ¿dígame?» Sigue con los cascos puestos, pero ya no pasa llamadas: da zarpazos. Que no te acorrale.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-secretaria.tres",

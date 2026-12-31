@@ -602,10 +602,13 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
+#   --vertedero-partida (con --edificio torre) la Zona de residuos en la partida (31 dic): en la planta de la limpiadora de noche y solo ahí,
+#                       con su escena; ya rescatada, a sorteo y con la masa en la nave (--en-su-planta o --suelta: solo esa mitad) [prueba_sitios.gd]
 #   --servidores-partida (con --edificio torre) la Sala de servidores en la partida (31 dic): en la planta del informático joven y solo ahí, con
 #                       su escena; ya rescatado, a sorteo y guardada por la élite electrocutada [prueba_sitios.gd]
 #   --salas-torre       (con --edificio torre) qué salas tocan en cada planta (de las siete, dos en la 14 y tres en las demás, a sorteo), su
 #                       puerta con el cartel de la huella, entrar por ella como en la partida, y las fichas de las ratas topo [prueba_varias.gd]
+#   --entrar-vertedero  (con --edificio torre) lo mismo, la Zona de residuos con la limpiadora ya rescatada [prueba_varias.gd]
 #   --entrar-morgue     (con --edificio torre) la puerta de la morgue en el pasillo, con su cartel, y entrar por ella [prueba_varias.gd]
 #   --entrar-dormitorios  lo mismo, con la de los dormitorios de ensayo [prueba_varias.gd]
 #   --entrar-quirofano  lo mismo, con la del quirófano [prueba_varias.gd]
@@ -1450,6 +1453,9 @@ func empezar_prueba() -> void:
 	elif "--vertedero" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vertedero()
+	elif "--vertedero-partida" in args:
+		set_process(false)   # sin la prueba larga
+		probar_vertedero_partida()
 	elif "--servidores-partida" in args:
 		set_process(false)   # sin la prueba larga
 		probar_servidores_partida()
@@ -1637,6 +1643,10 @@ func empezar_prueba() -> void:
 	elif "--entrar-dormitorios" in args:
 		set_process(false)   # sin la prueba larga
 		probar_entrar_sala("dormitorios")
+	elif "--entrar-vertedero" in args:
+		set_process(false)   # sin la prueba larga
+		Planta.sueltas = ["vertedero"]   # (como con la limpiadora ya rescatada)
+		probar_entrar_sala("vertedero")
 	elif "--entrar-quirofano" in args:
 		set_process(false)   # sin la prueba larga
 		probar_entrar_sala("quirofano")

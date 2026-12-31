@@ -442,6 +442,14 @@ msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las mano
 msgstr "On lui a pris son fusil et on l'a branché à un serveur. Quand il joint les mains, il lance une décharge qui rebondit deux fois : méfie-toi, même si elle te rate."
 
 #: scripts/datos/bestiario.gd
+msgid "La masa de mutágeno"
+msgstr "La masse de mutagène"
+
+#: scripts/datos/bestiario.gd
+msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
+msgstr "Tout ce que Velaria a jeté à la poubelle, réuni et affamé. Si tu la blesses, elle se divise en deux : plus petites et plus rapides. Quand elle serre les dents, écarte-toi de sa langue."
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "La secrétaire"
 

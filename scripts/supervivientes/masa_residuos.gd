@@ -6,7 +6,8 @@
 #   3. Cada cuarto de vida que pierde un trozo, se divide en dos: 1, 2, 4 y 8.
 #   4. Con todas muertas la sala queda limpia, se abre su puerta (supervivientes.piso_limpio) y se une al arrimarse, sin horda.
 #
-# Lo monta supervivientes.gd (al_montar). Aún no sale en la partida (DATOS "dormido"): se juega en F9 → «Ir a» → «Zona de residuos».
+# Lo monta supervivientes.gd (al_montar). En la partida desde el 31 dic (planta.gd, tienda_fija; ya rescatada, la masa
+# sigue saliendo en la nave, sin escena: Planta.horda); también se juega en F9 → «Ir a» → «Zona de residuos».
 # Prueba: --captura --edificio torre --vertedero
 class_name MasaResiduos
 extends Node

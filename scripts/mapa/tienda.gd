@@ -119,13 +119,13 @@ const TIPOS := {
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (31 dic, el dueño) la sala de servidores, donde se rescatará al informático joven: la guarda la tropa de élite de Velaria. Del mismo
 	# tamaño, en cinco estancias (su plano, PLANOS "servidores"); la sala grande es la de los armarios de servidores ("venta"). En la
-	# partida desde el 31 dic (Planta.servidores_suelta); también se juega en F9 («Ir a»)
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
 	"servidores": {"nombre": "Sala de servidores", "neon": "SERVIDORES", "salas": ["accesos", "electrico", "climatizacion", "programacion"], "venta": "Nave de servidores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
-	# (31 dic, el dueño) la zona de residuos, donde va a parar todo lo que tira la farmacéutica: aquí se rescatará a la limpiadora, encerrada
+	# (31 dic, el dueño) la zona de residuos, donde va a parar todo lo que tira la farmacéutica: aquí se rescata a la limpiadora, encerrada
 	# en el cuarto de la limpieza mientras una masa de mutágeno, escapada de los contenedores, intenta echar abajo su puerta. Del mismo
-	# tamaño, en cinco estancias (su plano, PLANOS "vertedero"); la sala grande es la de los contenedores ("venta"). De momento vacía: sin
-	# muebles, sin la masa y sin salir en la partida (Planta.SALAS_TORRE). Se juega en F9 («Ir a»)
+	# tamaño, en cinco estancias (su plano, PLANOS "vertedero"); la sala grande es la de los contenedores ("venta"). En la
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
 	"vertedero": {"nombre": "Zona de residuos", "neon": "RESIDUOS", "salas": ["recogida", "mutageno", "compactado", "utiles"], "venta": "Nave de contenedores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así

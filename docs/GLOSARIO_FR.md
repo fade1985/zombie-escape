@@ -41,6 +41,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | le scientifique · Le cobaye · La secrétaire · Le cadre dirigeant · Le dormeur de feu · L'avorton · Le grand dormeur | |
 | La élite electrocutada (Sala de servidores) | Le soldat d'élite électrocuté |
+| La masa de mutágeno (Zona de residuos) | La masse de mutagène |
 | La rata topo · la reina de las ratas topo | Le rat-taupe · La reine des rats-taupes | |
 | La planta madre | La plante mère | |
 | Canal 8 · CANAL8.TV | Canal 8 · CANAL8.TV | |

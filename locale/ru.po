@@ -443,6 +443,14 @@ msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las mano
 msgstr "У него забрали винтовку и подключили его к серверу. Сложив руки, он выпускает разряд, который отскакивает дважды: не расслабляйся, если он пролетел мимо."
 
 #: scripts/datos/bestiario.gd
+msgid "La masa de mutágeno"
+msgstr "Мутагенная масса"
+
+#: scripts/datos/bestiario.gd
+msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
+msgstr "Всё, что Velaria выбросила на помойку, слиплось и проголодалось. Ранишь её — разделится надвое: части меньше и быстрее. Стиснула зубы — берегись языка."
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "Секретарша"
 

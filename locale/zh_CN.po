@@ -441,6 +441,14 @@ msgid "Le quitaron el fusil y le enchufaron a un servidor. Cuando junta las mano
 msgstr "他们收走了他的步枪，把他接上了服务器。他双手合拢时会射出一道电流，能反弹两次：就算没打中你，也别大意。"
 
 #: scripts/datos/bestiario.gd
+msgid "La masa de mutágeno"
+msgstr "诱变剂聚合体"
+
+#: scripts/datos/bestiario.gd
+msgid "Todo lo que Velaria tiró a la basura, junto y con hambre. Si la hieres, se parte en dos: más pequeñas y más rápidas. Cuando apriete los dientes, apártate de su lengua."
+msgstr "Velaria扔掉的所有垃圾聚成了一团，而且饿了。打伤它，它就会一分为二：更小，也更快。它咬紧牙关时，快躲开它的舌头。"
+
+#: scripts/datos/bestiario.gd
 msgid "La secretaria"
 msgstr "女秘书"
 

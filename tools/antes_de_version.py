@@ -53,6 +53,7 @@ PRUEBAS = [
     ("salas-torre", ["--edificio", "torre", "--salas-torre"], 200),   # (el animalario en la partida: ratas, reina, puerta y fichas)
     ("entrar-invernadero", ["--edificio", "torre", "--entrar-invernadero"], 200),   # (el invernadero en la partida: la planta madre, sus válvulas y su ficha)
     ("servidores", ["--edificio", "torre", "--servidores"], 200),   # (el rescate del informático joven)
+    ("vertedero-partida", ["--edificio", "torre", "--vertedero-partida"], 200),
     ("servidores-partida", ["--edificio", "torre", "--servidores-partida"], 200),   # (su sala: en su planta y, ya rescatado, a sorteo)
     ("vertedero", ["--edificio", "torre", "--vertedero"], 200),   # (el rescate de la limpiadora de noche: la masa que se divide y su lejía)
     ("noticias-torre", ["--edificio", "torre", "--noticias-torre"], 200),   # (las noticias, en los ordenadores de las salas)

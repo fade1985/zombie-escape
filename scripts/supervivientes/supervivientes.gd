@@ -105,7 +105,7 @@ const DATOS := {
 	# con el becario: encerrado en la Sala de servidores, con la tropa de élite de Velaria delante; la hace mutar con el
 	# mutágeno del laboratorio y hay que acabar con ella (hackeo.gd; 31 dic, el dueño). Con él cerca, el teclado de la sala del jefe se abre sin código (partida.gd);
 	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio).
-	# (en la partida desde el 31 dic, el dueño: su sala sale en su planta; ya rescatado, a sorteo con las demás, Planta.servidores_suelta)
+	# (en la partida desde el 31 dic, el dueño: su sala sale en su planta; ya rescatado, a sorteo con las demás, Planta.sueltas)
 	"programador": {"id": "programador", "comida": "pizza", "edificio": "torre", "color": Color("#b48cff"), "arma": "",
 		"tienda": "servidores", "sala": "programacion",
 		"look": {"skin": Color("#e0b48a"), "hair": Color("#3a2618"), "shirt": Color("#8a8f99"), "pants": Color("#33405c"),
@@ -119,10 +119,10 @@ const DATOS := {
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
 	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala. Su
 	# rescate, desde el 31 dic (idea del dueño), en la Zona de residuos: acabar con la masa de mutágeno que aporrea su puerta (masa_residuos.gd). Ya rescatada, le arregla la fregona a Johnny
-	# (barre más ancho: FREGONA_ANCHA); si te acompaña, tira lejía a los durmientes (lejia.gd). "dormido" (9 dic, el dueño): no sale
-	# mientras su sala no salga en la partida; si ya estaba rescatada, sigue igual. Su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
+	# (barre más ancho: FREGONA_ANCHA); si te acompaña, tira lejía a los durmientes (lejia.gd). En la partida desde
+	# el 31 dic (el dueño): su sala sale en su planta; ya rescatada, a sorteo con las demás (Planta.sueltas). Su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
 	"limpiadora": {"id": "limpiadora", "comida": "cafe", "edificio": "torre", "color": Color("#7fb8ff"), "arma": "",
-		"dormido": true, "tienda": "vertedero", "sala": "utiles", "rescate": "masa",   # (masa_residuos.gd)
+		"tienda": "vertedero", "sala": "utiles", "rescate": "masa",   # (masa_residuos.gd)
 		"look": {"skin": Color("#c99a72"), "hair": Color("#2b211c"), "shirt": Color("#8fb8e0"), "pants": Color("#5a5f6a"),
 			"shoes": Color("#22222a"), "peinado": "moño"},   # no-tr (un id: el peinado, persona.gd)
 		"soy": "¡SOY LIMPIADORA!",   # [traducir]
@@ -302,10 +302,10 @@ func preparar(p: Node) -> void:
 # empieza ya en el equipo
 func elegir() -> void:
 	var s := Guardado.cargar()
-	Planta.servidores_suelta = "programador" in s.rescatados   # no-tr
+	Planta.sueltas = salas_sueltas(s.rescatados)
 	# (la recepcionista no sale desde el 6 dic, el dueño: su mostrador era el del vestíbulo, que ya no está; vuelve cuando se
 	# decida dónde va con las plantas nuevas de la torre, que se recorren de arriba abajo. Si ya estaba rescatada, sigue igual)
-	# (ni los "dormido", que no tienen dónde esconderse: la limpiadora de la torre, 9 dic)
+	# (ni los "dormido", que no tienen dónde esconderse: ahora, ninguno)
 	var quedan := de_edificio(partida.edificio).filter(func(id): return not id in s.rescatados and not DATOS[id].has("mostrador") and not DATOS[id].get("dormido", false))
 	Planta.tienda_fija = {}
 	Planta.mostrador_fijo = 0
@@ -320,6 +320,11 @@ func elegir() -> void:
 		a.es_vecino = true
 		a.casa = Viviendas.casa(s.acompanante)
 		equipo.append(a)
+
+
+# Las salas de la torre que solo salían en su rescate y que, con ese superviviente ya en los trasteros, entran en el sorteo
+static func salas_sueltas(rescatados: Array) -> Array:
+	return DATOS.values().filter(func(d): return d.edificio == "torre" and d.has("tienda") and d.id in rescatados).map(func(d): return d.tienda)
 
 
 # Los que salen en el edificio "ed" (en el orden de DATOS)

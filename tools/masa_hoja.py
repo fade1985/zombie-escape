@@ -64,3 +64,15 @@ for t, (lado, pie) in enumerate(LADO):
             hoja.paste(i.crop((lado // 2 - medio, arriba, lado // 2 + medio, abajo)), (x * w, y * h))
     hoja.save(f"assets/sprites/masa-{t}.png", optimize=True)
     print(f"masa-{t}: casilla Vector2({w}, {h}), pisa en {pie - arriba}, hoja {hoja.size}, filas {len(filas)}, llega {llega}")
+
+# el reposo de la grande, para su ficha del bestiario (scripts/datos/bestiario.gd); después, py tools/recortes_bestiario.py
+def ficha(w, h, n=8):
+    t = '[gd_resource type="SpriteFrames" load_steps=%d format=3]\n\n[ext_resource type="Texture2D" path="res://assets/sprites/masa-0.png" id="hoja"]\n' % (n + 2)
+    for i in range(n):
+        t += '\n[sub_resource type="AtlasTexture" id="t%d"]\natlas = ExtResource("hoja")\nregion = Rect2(%d, 0, %d, %d)\n' % (i, i * w, w, h)
+    fotos = ", ".join('{"duration": 1.0, "texture": SubResource("t%d")}' % i for i in range(n))
+    t += '\n[resource]\nanimations = [{"frames": [%s], "loop": true, "name": &"reposo_s", "speed": 8.0}]\n' % fotos
+    open("assets/sprites/zombi-masa.tres", "w", encoding="utf-8", newline="\n").write(t)
+
+
+ficha(192, 145)

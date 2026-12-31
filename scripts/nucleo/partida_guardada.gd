@@ -206,7 +206,7 @@ static func poner(p: Node, foto: Dictionary) -> void:
 	var sup: Supervivientes = p.supervivientes
 	Planta.tienda_fija = {}
 	Planta.rescate_planta = 0
-	Planta.servidores_suelta = "programador" in Guardado.cargar().rescatados   # no-tr
+	Planta.sueltas = Supervivientes.salas_sueltas(Guardado.cargar().rescatados)
 	if not foto.rescate.is_empty() and Supervivientes.DATOS.has(foto.rescate.id):
 		sup.poner_rescate(Supervivientes.DATOS[foto.rescate.id], foto.rescate.planta)
 		sup.rescate.rescatado = foto.rescate.rescatado

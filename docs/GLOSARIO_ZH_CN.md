@@ -31,6 +31,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Velaria · Velaria Corp. · Torre Velaria | Velaria · Velaria公司 · Velaria大厦 | latinas |
 | Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | 科学家 · 实验对象 · 女秘书 · 高管 · 火焰沉睡者 · 畸形体 · 大块头沉睡者 | |
 | La élite electrocutada (Sala de servidores) | 触电精英 |
+| La masa de mutágeno (Zona de residuos) | 诱变剂聚合体 |
 | La rata topo · la reina de las ratas topo | 裸鼹鼠 · 裸鼹鼠女王 | |
 | La planta madre | 母株 | |
 | VD-7 | VD-7 | |

@@ -508,15 +508,16 @@ en una línea.
   Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
   **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; en la partida desde ese día; con el evento de `hackeo.gd`): donde se
   rescata al informático joven. Con él por rescatar sale **solo en su planta** (`Planta.tienda_fija`), con la tropa de élite y la escena; desde que vive en los trasteros entra en el
-  sorteo con las demás (`Planta.servidores_suelta`) y la guardan 16 élites electrocutadas (`Planta.ELITES`), sin escena. Prueba: `--servidores-partida`. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
+  sorteo con las demás (`Planta.sueltas`) y la guardan 16 élites electrocutadas (`Planta.ELITES`), sin escena. Prueba: `--servidores-partida`. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
   `servidores`, letras `k t v h`): el **Control de accesos** (`accesos`, se entra por él), la **Nave de servidores** (la grande, uso `tienda`), el
   **Cuarto eléctrico** (`electrico`), la **Climatización** (`climatizacion`) y la **Sala de programación** (`programacion`, la del informático, con una
   sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`. Los muebles (`ser*`, de las fotos del
   dueño: `tools/muebles_gpt.py` y `tools/servidores.py`) están en `Catalogo.SALAS` (`tienda-servidores`, `accesos-servidores`…) y las
   rejillas, en `PANELES_TIENDA` (`mapa.gd`): del centro de la de la nave (`Hackeo.REJILLA`) sale el gas. El arco de seguridad son dos
   muebles, uno por columna, para pasar por debajo; los puestos de la élite (`Hackeo.PUESTOS`) van en los pasillos entre armarios.
-  **Zona de residuos** (31 dic, tipo `vertedero` de `Tienda.TIPOS`; sin muebles y **sin salir en la partida**): donde se rescata a la limpiadora de noche (idea del dueño; `supervivientes/masa_residuos.gd`,
-  id `limpiadora`, aún "dormido"). `zombis/zombi_masa.gd` (tipo `"masa"` de `partida.gd`) aporrea su puerta, que aguanta siempre, hasta que Johnny le pega o se le arrima; cada cuarto de vida que
+  **Zona de residuos** (31 dic, tipo `vertedero` de `Tienda.TIPOS`; en la partida desde ese día): donde se rescata a la limpiadora de noche (idea del dueño; `supervivientes/masa_residuos.gd`,
+  id `limpiadora`). Como la de servidores: con ella por rescatar, solo en su planta; después, a sorteo (`Planta.sueltas`), con la masa en medio de la nave y sin escena (`Planta.horda`). No tiene ordenador: `salas_de_torre`
+  no deja una planta sin ninguno, y si la página del dosier no cabe en otra sala, va en esta (nunca en la nave ni con ella). Prueba: `--vertedero-partida`. `zombis/zombi_masa.gd` (tipo `"masa"` de `partida.gd`) aporrea su puerta, que aguanta siempre, hasta que Johnny le pega o se le arrima; cada cuarto de vida que
   pierde se divide en dos (1, 2, 4 y 8: `TAMANOS`, con su vida, velocidad, daño y ritmo) y ataca con un lengüetazo que avisa. Su dibujo, de GPT, en cuatro tamaños (`tools/masa_gpt.py`); la primera, algo más alta que el durmiente grande. Todas sus animaciones,
   de PixelLab (`assets/sources/masa-gpt/`; `tools/masa_hoja.py` monta `masa-0.png` a `masa-3.png`): reposo, andar, dividirse, morir y el lengüetazo en ocho direcciones, que llega hasta donde se ve la punta (`PUNTAS`).
   `masa.gdshader` solo enseña su casilla y la estrecha en las puertas y junto a las paredes. La que se divide no muere: pasa a ser una de las dos, y solo cuentan las ocho
@@ -801,15 +802,13 @@ en una línea.
   ventana de los tercios sí sale con la guía, al perder el primero (M35; `--guiado --tercios`).
 - `supervivientes.gd` (el encerrado en su baño, la horda, los vecinos; la horda dura 1 minuto de cerradura con unos 150 zombis en grupos cada vez más seguidos y por tramos de 20 s, `HORDA` y `TIPOS`, M40) y `aliado.gd` (cada superviviente que te
   acompaña; sus hojas, en `HOJAS`; sus disparos despiertan a los zombis dormidos, como los de Johnny, M43, `--oido-aliados`; en la horda, delante de la puerta, trastea en la cerradura: echado hacia ella, a empujones, con chispitas que lucen a oscuras y un clic, `trastear`, M63). Los rescates propios: `escolta.gd` (farmacéutica), `averia.gd` (técnico),
-  `barricada.gd` (ferretero) y, **dormidos** desde el 9 dic (`"dormido"` en `Supervivientes.DATOS`: no salen hasta que se
-  rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `hackeo.gd` (el informático joven de la
+  `barricada.gd` (ferretero) y, en la torre, cada uno en su sala nueva desde el 31 dic, `hackeo.gd` (el informático joven de la
   torre, id `programador`; 31 dic, el dueño: en la Sala de servidores, habla por `comunicador.gd`, suelta el mutágeno por los conductos y la
   tropa de élite muta; acompañando, `dron.gd`, un señuelo del grupo `senuelos` al que van los durmientes hasta romperlo; su precio de empleado,
   `Supervivientes.precio`, y lo de acompañar: `abre_codigo`), la
-  limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza, `Planta.cuarto_limpieza` con
-  `Catalogo.SALAS["limpieza-limpiadora"]`; su rescate, cerrar el gas, se borró el 31 dic: se le hará otro;
+  limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza de la Zona de residuos, con la masa de mutágeno en la puerta (`masa_residuos.gd`, 31 dic);
   ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
-  acompañando, friega los charcos de `Charco.FREGABLES` con su gesto, `Aliado.fregar`, y
+  acompañando, tira lejía, `lejia.gd`, y
   `tornos.gd` (la recepcionista, id `recepcionista`: siempre en el vestíbulo, la planta 1, detrás del mostrador con la
   persiana bajada, `Planta.mostrador`, `Planta.mostrador_fijo` y `Tornos.Persiana`; sube al llegar Johnny; al unirse, abre
   los tornos con su tarjeta 60 s mientras entran zombis por las puertas del vestíbulo, y los tornos los frenan a 0,45,
@@ -1137,7 +1136,7 @@ en una línea.
   Marketing, Seguridad corporativa y Dirección), con sus planos prestados del centro, sus muebles y sus suelos, se quitaron
   para rehacerlos uno a uno como ella. En cada planta (`Planta.generar`, `ed.generador == "departamento"`): la puerta del
   jefe (tipo `"oficina"`, «Oficina destrozada», `"solo_jefe"`: no sale en el sorteo, `Tienda.de_edificio`) y las de
-  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las siete (Sala de especímenes, laboratorio, animalario, invernadero, morgue, dormitorios de ensayo y quirófano; y la de servidores, con el informático joven ya rescatado), dos en la 14 y tres en las demás, a
+  `Planta.salas_de_torre` (o `Planta.departamento_forzado`): de las siete (Sala de especímenes, laboratorio, animalario, invernadero, morgue, dormitorios de ensayo y quirófano; y la de servidores y la Zona de residuos, con su superviviente ya rescatado), dos en la 14 y tres en las demás, a
   sorteo, y el animalario, en cualquiera de sus puertas (20 dic; prueba: `--salas-torre`). Como ya las llenan, la página del científico muerto
   vuelve a salir: en el animalario, fuera de las colonias. Si sobrara alguna puerta, iría **cerrada**: puerta sin sala (`"a": -1`, `"cerrojo": "nunca"`,
   `"cerrada_sala": true`) con su cartel «CERRADO» (`puerta.gd`, `cartel_cerrado`), «Cerrado» en el del HUD

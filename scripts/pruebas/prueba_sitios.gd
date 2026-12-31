@@ -4135,26 +4135,26 @@ func probar_sala_normal(tienda: String, estancias: int) -> void:
 
 
 # Con "-- --captura --edificio torre --servidores-partida" (31 dic): la Sala de servidores en la partida, sin forzarla. Con el informático
-# joven por rescatar, sale en su planta y en ninguna otra; ya rescatado, a sorteo (Planta.servidores_suelta), con la élite electrocutada
+# joven por rescatar, sale en su planta y en ninguna otra; ya rescatado, a sorteo (Planta.sueltas), con la élite electrocutada
 # dentro y sin escena. Foto: captura-servidores-suelta.png
 func probar_servidores_partida() -> void:
 	johnny.invencible = true
 	johnny.modo = "quieto"
 	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "servidores" and s.tipo == "apartamento")
 	# quién sale: siempre él, hasta que vive en los trasteros
-	for rescatados in [[], ["programador"]]:
+	for rescatados in [["limpiadora"], ["limpiadora", "programador"]]:   # (con la limpiadora ya en casa, solo puede tocar él)
 		Guardado.cambiar(func(g):
 			g.rescatados = rescatados
 			g.acompanante = "")
 		supervivientes.rescate = {}
 		supervivientes.elegir()
 		var toca: String = supervivientes.rescate.get("def", {}).get("id", "")
-		print("Servidores en la partida: rescatados %s · toca «%s» en la planta %s · suelta %s" % [rescatados, toca, supervivientes.rescate.get("planta", 0), Planta.servidores_suelta])
-		if (toca == "programador") != rescatados.is_empty() or Planta.servidores_suelta == rescatados.is_empty():
+		print("Servidores en la partida: rescatados %s · toca «%s» en la planta %s · suelta %s" % [rescatados, toca, supervivientes.rescate.get("planta", 0), Planta.sueltas])
+		if (toca == "programador") != (rescatados.size() == 1) or ("servidores" in Planta.sueltas) != (rescatados.size() == 2):
 			Captura.fallar("servidores en la partida: a quién le toca")
 			return
 	# por rescatar: solo en su planta, una vez y con la tropa (sin durmientes)
-	Planta.servidores_suelta = false
+	Planta.sueltas = []
 	var paginas := 0
 	var veces := 0
 	for num in [2, 3, 4]:
@@ -4191,7 +4191,7 @@ func probar_servidores_partida() -> void:
 	supervivientes.rescate = {}
 	Planta.tienda_fija = {}
 	Planta.rescate_planta = 0
-	Planta.servidores_suelta = true
+	Planta.sueltas = ["servidores"]
 	var con := {}
 	var de := {}
 	var cuantos := []
@@ -4241,6 +4241,140 @@ func probar_servidores_partida() -> void:
 		return
 	print("Servidores en la partida: TODO BIEN")
 	get_tree().quit()
+
+
+# Con "-- --captura --edificio torre --vertedero-partida" (31 dic): la Zona de residuos en la partida. Con la limpiadora de noche por
+# rescatar, sale en su planta y en ninguna otra; ya rescatada, a sorteo (Planta.sueltas), con la masa en la nave y sin escena. Siempre
+# con noticias y con la página del dosier (genera unas 170 plantas: con --en-su-planta o --suelta, solo esa mitad). Foto: captura-vertedero-suelta.png
+func probar_vertedero_partida() -> void:
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	var args := OS.get_cmdline_user_args()
+	if (not "--suelta" in args and not await residuos_en_su_planta()) or (not "--en-su-planta" in args and not await residuos_suelta()):
+		return
+	print("Residuos en la partida: TODO BIEN")
+	get_tree().quit()
+
+
+# Con la limpiadora por rescatar. Devuelve si va bien
+func residuos_en_su_planta() -> bool:
+	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "vertedero" and s.tipo == "apartamento")
+	for rescatados in [["programador"], ["programador", "limpiadora"]]:
+		Guardado.cambiar(func(g):
+			g.rescatados = rescatados
+			g.acompanante = "")
+		supervivientes.rescate = {}
+		supervivientes.elegir()
+		var toca: String = supervivientes.rescate.get("def", {}).get("id", "")
+		print("Residuos en la partida: rescatados %s · toca «%s» · sueltas %s" % [rescatados, toca, Planta.sueltas])
+		if (toca == "limpiadora") != (rescatados.size() == 1) or ("vertedero" in Planta.sueltas) != (rescatados.size() == 2):
+			Captura.fallar("residuos en la partida: a quién le toca")
+			return false
+	# por rescatar: solo en su planta, una vez, sin nadie más (la masa la pone su escena)
+	for sueltas in [[], ["servidores"]]:
+		Planta.sueltas = sueltas
+		var veces := 0
+		var paginas := 0
+		var teles := 0
+		for num in [2, 3, 4]:
+			supervivientes.poner_rescate(Supervivientes.DATOS.limpiadora, num)
+			for i in 12:
+				Planta.semilla = 8100 + i * 13
+				var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+				var suyas: Array = hay.call(p)
+				veces += 1
+				paginas += 0 if p.get("cientifico", {}).is_empty() else 1
+				teles += 1 if p.sitios.any(func(s): return s.has("tele")) else 0
+				if suyas.size() != 1 or not suyas[0].zombis.is_empty() or not suyas[0].get("fuga", false) or p.sitios[p.superviviente.sitio] != suyas[0]:
+					Captura.fallar("residuos en la partida: su sala en la planta %d (semilla %d)" % [num, Planta.semilla])
+					return false
+				if not p.cientifico.is_empty() and p.sitios[p.cientifico.sitio] == suyas[0]:
+					var s: Dictionary = suyas[0].apt.salas.filter(func(x): return Rect2(x.c0 * 32, x.f0 * 32, x.ancho * 32, x.fondo * 32).has_point(p.cientifico.pos))[0]
+					if s.uso in ["tienda", "utiles"]:
+						Captura.fallar("residuos en la partida: la página, en %s" % s.uso)
+						return false
+			Planta.semilla = 8100
+			if not hay.call(Planta.generar(num - 1, edificio, jefe_de(num - 1))).is_empty():
+				Captura.fallar("residuos en la partida: sale en otra planta")
+				return false
+		print("Residuos en la partida, sueltas %s: en su planta %d · con página del dosier %d · con noticias %d" % [sueltas, veces, paginas, teles])
+		if paginas != veces or teles != veces:
+			Captura.fallar("residuos en la partida: plantas sin página o sin noticias")
+			return false
+	# entrando en la partida: la masa, en su puerta
+	supervivientes.poner_rescate(Supervivientes.DATOS.limpiadora, 3)
+	Planta.semilla = 8100
+	nueva_planta(3)
+	planta.cientifico = {}
+	await montar(planta.superviviente.sitio, 0, false)
+	await get_tree().create_timer(0.5).timeout
+	var masas: Array = get_tree().get_nodes_in_group("zombis")
+	print("Residuos en la partida: en «%s», escena %s, masas %d, aporrea %s" % [planta.sitios[aqui].tienda, supervivientes.masa.es_aqui(), masas.size(), masas.size() == 1 and masas[0].aporrea != null])
+	if not supervivientes.masa.es_aqui() or masas.size() != 1 or masas[0].aporrea == null:
+		Captura.fallar("residuos en la partida: la escena")
+		return false
+	return true
+
+
+# Ya rescatada: a sorteo, con la masa. Devuelve si va bien
+func residuos_suelta() -> bool:
+	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "vertedero" and s.tipo == "apartamento")
+	supervivientes.rescate = {}
+	Planta.tienda_fija = {}
+	Planta.rescate_planta = 0
+	Planta.sueltas = ["servidores", "vertedero"]
+	var con := {}
+	var buena := []
+	for num in [1, 2, 3, 4]:
+		for i in 24:
+			Planta.semilla = 8300 + i * 13
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			var salas: Array = p.sitios.filter(func(s): return s.tipo == "apartamento" and s.get("tienda", "") != "").map(func(s): return s.tienda)
+			for s in hay.call(p):
+				con[num] = con.get(num, 0) + 1
+				buena = [num, Planta.semilla]
+				if s.get("fuga", false) or s.zombis.size() != 1 or s.zombis[0].tipo != "masa":
+					Captura.fallar("residuos en la partida: quién la guarda")
+					return false
+			if not p.sitios.any(func(s): return s.has("tele")):
+				Captura.fallar("residuos en la partida: planta %d sin noticias, %s (semilla %d)" % [num, salas, Planta.semilla])
+				return false
+	print("Residuos en la partida, suelta: sale %s, de 24 en cada una" % [con])
+	if con.size() != 4:
+		Captura.fallar("residuos en la partida: a sorteo")
+		return false
+	Planta.semilla = buena[1]
+	nueva_planta(buena[0])
+	Planta.semilla = 0
+	planta.cientifico = {}
+	for i in planta.sitios.size():
+		if planta.sitios[i].get("tienda", "") == "vertedero":
+			await montar(i, 0, false)
+			break
+	await get_tree().create_timer(0.5).timeout
+	var nave: Dictionary = planta.sitios[aqui].apt.salas.filter(func(s): return s.uso == "tienda")[0]
+	johnny.position = mapa.suelo_cerca(nave.centro + Vector2(-240, 60))
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(1.5).timeout
+	Captura.foto("captura-vertedero-suelta.png")
+	var masas: Array = get_tree().get_nodes_in_group("zombis")
+	var sigue: bool = masas.size() == 1 and masas[0].aporrea == null and masas[0].estado != "dormido"
+	var cerrada_ya := cerrada
+	var muertas := 0
+	for paso in 400:
+		for z in get_tree().get_nodes_in_group("zombis"):
+			if not z.inmune() and z.estado != "muerto":
+				muertas += 1 if z.nivel == 3 else 0
+				z.morir()
+		if planta.sitios[aqui].limpio:
+			break
+		await get_tree().physics_frame
+	print("Residuos en la partida, suelta: va a por él %s · salida cerrada %s · muertas %d · limpia %s · en el bestiario %s" % [sigue, cerrada_ya, muertas,
+		planta.sitios[aqui].limpio, "masa" in Guardado.cargar().bestiario])
+	if not sigue or not cerrada_ya or muertas != 8 or not planta.sitios[aqui].limpio or not "masa" in Guardado.cargar().bestiario:
+		Captura.fallar("residuos en la partida: la masa suelta")
+		return false
+	return true
 
 
 # Con "-- --captura --edificio torre --vertedero" (31 dic): el rescate de la limpiadora de noche (masa_residuos.gd), entrando como desde
