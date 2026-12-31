@@ -59,10 +59,10 @@ const PIEZA_PARA := {
 # planta en los tres (unos 15-16 de media). Cada uno se abre una vez y, PIEZA_MUEBLE de las veces, suelta un material
 # (cada familia, un 25 %); si no, está vacío
 const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
-	"checkout", "clothesrack", "tvshelf", "lockers", "pharmacycounter",
+	"checkout", "clothesrack", "lockers",
 	"filecabinet", "execdesk", "bookcase", "serverrack",
 	# (19 nov, el dueño) la tienda de ropa: todos los de la sala de venta menos los maniquíes, la taquilla del aseo y las estanterías y cajas del almacén
-	"ropamodulo", "ropabarra", "ropazapatos", "ropavitrina", "ropaoval", "ropaperchero1", "ropaperchero2", "roparuedas",
+	"ropamodulo", "ropabarra", "ropazapatos", "ropaoval", "ropaperchero1", "ropaperchero2", "roparuedas",
 	"ropamesa", "ropatarimas", "ropamostrador",
 	"taquillaropa", "ropashelf", "ropashelf2", "ropashelf3", "ropashelf4", "cajasropa",
 	"cajasropa2", "cajasropa3", "cajasropa4", "cajasropa5",
@@ -79,8 +79,6 @@ const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
 	# (27 nov) los puestos de la sala de juegos de la electrónica
 	"juegospuesto1", "juegospuesto2", "juegospuesto3",
 	# y los de su sala de venta
-	"retroestante1", "retroestante2", "retroestante3", "retrocasetes", "retrotorres", "retromesa",
-	"musicacds", "retroteles", "retrocamaras", "musicaexpositor", "retrovitrina", "retropale",
 	"telespared1", "telespared2", "telespared3", "telespared4", "telespared5", "hifipared1", "hifipared2", "hifipared3", "hifipared4",
 	"gondolawalkman", "gondoladiscman", "gondolapcs", "gondolamoviles", "electrocaja", "electrocajadentro",
 	# y los de su almacén

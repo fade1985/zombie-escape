@@ -3,7 +3,7 @@
 # vida y lo deja tieso un momento (el estado "calambre", estados.gd), y a los zombis despiertos los hiere y los
 # aturde, así que se quedan dentro y les vuelve a dar.
 #
-# La corriente es la de toda la tienda: con ella, las estanterías de teles dan luz y la tienda está más clara que
+# La corriente es la de toda la tienda: con ella, la tienda está más clara que
 # un piso; en el cuadro eléctrico (cuadro.gd) se baja la palanca y el agua deja de hacer daño, pero la tienda se
 # queda a oscuras (solo se ve con la linterna). Se puede volver a subir: atraes a la horda al agua y das la luz.
 # Si el técnico la arregla (su rescate, averia.gd), el cable queda empalmado con cinta aislante y el agua ya no da
@@ -27,7 +27,6 @@ const LAMPARA := preload("res://escenas/luces/lampara.tscn")
 const RAYO := Color("#9fe8ff")
 const CABLE := Color("#16171b")
 const COBRE := Color("#d9873f")
-const TELE := Color(0.55, 0.75, 1.0)
 const SHADER := preload("res://escenas/armas/agua_corriente.gdshader")
 const CHARCO := preload("res://escenas/armas/charco.tscn")
 const NEON_PARED := preload("res://scripts/mapa/neon_pared.gd")
@@ -44,7 +43,6 @@ var dibujo: Sprite2D         # el agua: la pinta el shader (agua_corriente.gdsha
 var chispas: Node2D          # lo eléctrico: luce por sí mismo
 var cuadro: Node2D
 var pared: Node2D            # el cable que baja por la pared
-var teles: Array = []        # las luces de las estanterías de teles
 var puestos: Array = []      # lo que luce de los puestos de la sala de juegos (luz_mueble.gd): se apaga sin corriente
 var luces_puestos: Array = []   # y la luz de color que echan (mapa.poner_luz_de_color)
 var neones: Array = []       # las tiras de neón de las paredes (neon_pared.gd): se apagan sin corriente
@@ -65,7 +63,7 @@ func montar(d: Dictionary, m: Node) -> void:
 	mapa = m
 	name = "Agua"   # no-tr (nombre de nodo)
 	z_index = -1
-	light_mask = Luz.CAPA_SUELO   # lo alumbran las luces del suelo (la linterna, las teles)
+	light_mask = Luz.CAPA_SUELO   # lo alumbran las luces del suelo (la linterna)
 	for c in d.casillas:
 		mojado[c] = true
 	punta = Peligros.centro(d.cable) + Vector2(-6, 2)
@@ -102,7 +100,6 @@ func montar(d: Dictionary, m: Node) -> void:
 	luz_cable.range_item_cull_mask = Luz.CAPA_SUELO | Luz.CAPA_COSAS | Luz.capa_sala(0)
 	luz_cable.position = punta
 	add_child(luz_cable)
-	poner_teles()
 	poner_puestos()
 	# la lluvia de los aspersores (28 nov, el dueño: en toda la tienda, no solo en la sala de venta): lo que ocupan todas sus habitaciones
 	var caja := Rect2(Vector2(d.casillas[0]) * CASILLA, Vector2.ONE * CASILLA)
@@ -178,30 +175,6 @@ func _exit_tree() -> void:
 	Luz.extra = 0.0
 
 
-# Las estanterías de teles de la sala de venta (unas pocas, repartidas) dan una luz azulada que parpadea
-func poner_teles() -> void:
-	var lista: Array = mapa.muebles.filter(func(mueble): return mueble.datos.tipo == "tvshelf" and mueble.zona == 0)
-	lista.sort_custom(func(a, b): return a.position.x < b.position.x)
-	var n := mini(Peligros.AGUA.teles, lista.size())
-	for i in n:
-		var mueble: Node2D = lista[int((i + 0.5) * lista.size() / n)]
-		var luz := LAMPARA.instantiate()
-		luz.parpadea = true
-		luz.semilla = fposmod(mueble.position.x * 0.0137, 1.0)
-		luz.radio = 170.0
-		luz.alto = 40.0
-		luz.suelo = Vector2(0, 26)   # delante de la estantería (dentro de su hueco, su sombra lo taparía)
-		luz.mapa = mapa
-		luz.zona = 0
-		luz.get_node("Bombilla").visible = false
-		for nombre in ["LuzSuelo", "LuzCosas"]:   # no-tr (nombres de nodo)
-			luz.get_node(nombre).color = TELE
-		luz.get_node("LuzCosas").range_item_cull_mask = Luz.CAPA_COSAS | Luz.capa_sala(0)
-		mueble.add_child(luz)
-		luz.get_node("Polvo").visible = false
-		teles.append(luz)
-
-
 # (28 nov, el dueño) los puestos de la sala de juegos: sus pantallas y torres de luces, y la luz que echan, se apagan al cortar la luz
 func poner_puestos() -> void:
 	for mueble in mapa.muebles:
@@ -214,11 +187,9 @@ func poner_puestos() -> void:
 				luces_puestos.append([hijo, hijo.fuerza])
 
 
-# Con corriente o sin ella: el agua, las teles, los puestos de juegos, los neones de las paredes, la luz del cable y lo oscura que está la tienda
+# Con corriente o sin ella: el agua, los puestos de juegos, los neones de las paredes, la luz del cable y lo oscura que está la tienda
 func encender(si: bool, avisar := true) -> void:
 	datos.corriente = si
-	for luz in teles:
-		luz.fuerza = 0.8 if si else 0.0
 	for luz in puestos:
 		luz.visible = si
 	for n in neones:

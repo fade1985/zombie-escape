@@ -25,11 +25,9 @@ class_name Catalogo
 #   choque_lado  (opcional) en las paredes de los lados, lo alto de su choque si es menos que "len" (lo que mide su dibujo
 #            de lado), pegado a su pie: así no queda un muro invisible por encima del dibujo (mueble.gd)
 const MUEBLES := {
-	"sofa":       {"len": 132, "dep": 60,  "paredes": "lados", "archivo": "salon/sofa"},
 	# el sofá visto por detrás (girado 180° por PixelLab a partir del de frente), para ponerlo de cara a la tele, en medio del salón
 	"sofaback":   {"len": 132, "dep": 60,  "paredes": "",      "archivo": "salon/sofa-espalda"},
 	"tv":         {"len": 64,  "dep": 40,  "paredes": "",      "archivo": "salon/tele"},
-	"armchair":   {"len": 90,  "dep": 60,  "paredes": "lados", "archivo": "salon/sillon"},
 	"bookshelf":  {"len": 42,  "dep": 34,  "paredes": "",      "archivo": "salon/estanteria"},
 	"lamp":       {"len": 30,  "dep": 30,  "paredes": "todas", "archivo": "comun/lampara"},
 	"counter":    {"len": 158, "dep": 50,  "paredes": "",      "archivo": "cocina/encimera"},
@@ -74,13 +72,6 @@ const MUEBLES := {
 	"wardrobe":   {"len": 78,  "dep": 44,  "paredes": "",      "archivo": "dormitorio/armario"},
 	"nightstand": {"len": 34,  "dep": 36,  "paredes": "lados", "archivo": "dormitorio/mesilla"},
 	"desk":       {"len": 92,  "dep": 50,  "paredes": "",      "archivo": "dormitorio/escritorio"},
-	"shoerack":   {"len": 74,  "dep": 34,  "paredes": "",      "archivo": "pasillo/zapatero"},
-	"coatstand":  {"len": 36,  "dep": 30,  "paredes": "todas", "archivo": "pasillo/perchero"},
-	"console":    {"len": 68,  "dep": 34,  "paredes": "",      "archivo": "pasillo/consola"},
-	"bathtub":    {"len": 116, "dep": 60,  "paredes": "lados", "archivo": "bano/banera"},
-	"toilet":     {"len": 52,  "dep": 58,  "paredes": "lados", "archivo": "bano/vater"},
-	"sink":       {"len": 64,  "dep": 46,  "paredes": "",      "archivo": "bano/lavabo"},
-	"washer":     {"len": 46,  "dep": 50,  "paredes": "",      "archivo": "bano/lavadora"},
 	"plant":      {"len": 40,  "dep": 36,  "paredes": "todas", "archivo": "comun/planta"},
 	# la del pasillo de los Apartamentos, de GPT (tools/muebles_gpt.py): un ficus mustio en su maceta de barro
 	"plantapasillo": {"len": 48, "dep": 36, "paredes": "todas", "archivo": "planta-pasillo-gpt"},
@@ -88,8 +79,6 @@ const MUEBLES := {
 	"palmera":    {"len": 84,  "dep": 36,  "paredes": "todas", "archivo": "palmera-gpt"},
 	# la del pasillo de Torre Velaria, de GPT (tools/muebles_gpt.py; 6 dic, el dueño): una kentia en su maceta de metal labrado
 	"kentia":     {"len": 80,  "dep": 36,  "paredes": "todas", "archivo": "planta-kentia-gpt"},
-	# y su fuente de agua (6 dic, el dueño; GPT, tools/muebles_gpt.py): gris y blanca, con la garrafa azul
-	"fuentetorre": {"len": 28,  "dep": 24,  "paredes": "todas", "archivo": "fuente-agua-gpt"},
 	# los tanques de mutágeno de la Sala de especímenes de Torre Velaria, cerrado y roto (6 dic, el dueño; GPT, tools/muebles_gpt.py
 	# y tools/tanques_especimenes.py): redondos, se ven igual desde cualquier lado
 	# (con su luz morada en el suelo; y lo que luce, aparte y sin oscuridad: mueble-<tipo>-luz.png)
@@ -143,15 +132,11 @@ const MUEBLES := {
 	"animoperaciones": {"len": 144, "dep": 36, "paredes": "", "archivo": "mesa-operaciones-gpt", "luz": Color("#ffe6c0")},
 	"animbascula": {"len": 112, "dep": 32, "paredes": "", "archivo": "bascula-gpt"},
 	"animfregadero": {"len": 116, "dep": 30, "paredes": "", "archivo": "fregadero-gpt"},   # (el "lablfregadero", a tamaño de persona)
-	# Los de la nave de cultivo del invernadero de la torre (20 dic, el dueño; GPT, tools/muebles_gpt.py "inv*"): la flor del VD-7 en maceta
-	# (el modelo de la planta trampa), la mesa de cultivo con flores (dos dibujos), la de rejilla con brotes y el depósito de riego, con su bomba
-	"invmaceta": {"len": 44, "dep": 28, "paredes": "", "archivo": "planta-maceta-gpt"},
-	"invflores": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-flores-gpt"},
-	"invflores2": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-flores-2-gpt"},
-	"invbrotes": {"len": 208, "dep": 44, "paredes": "", "archivo": "mesa-brotes-gpt"},
+	# Los de la nave de cultivo del invernadero de la torre (20 dic, el dueño; GPT, tools/muebles_gpt.py "inv*"): el depósito
+	# de riego, con su bomba
 	"invdeposito": {"len": 184, "dep": 44, "paredes": "", "archivo": "deposito-riego-gpt"},
 	# (20 dic, el dueño: «parece el jardín de una persona normal, no de un poderoso laboratorio») y las cámaras de cultivo de cristal, con
-	# las flores y con brotes, que sustituyen en la nave a las mesas abiertas y las macetas (estas se quedan en el catálogo)
+	# las flores y con brotes, que sustituyen en la nave a las mesas abiertas y las macetas (quitadas del juego el 31 dic: en git)
 	"invcamara": {"len": 208, "dep": 44, "paredes": "", "archivo": "camara-flores-gpt"},
 	"invcamarabrotes": {"len": 208, "dep": 44, "paredes": "", "archivo": "camara-brotes-gpt"},
 	# y los de la sala de germinación (20 dic, el dueño; de sus fotos): la incubadora de semillas, la estantería de cultivo con luces y la
@@ -211,8 +196,7 @@ const MUEBLES := {
 	"sermesa": {"len": 176, "dep": 44, "paredes": "", "archivo": "mesa-gpt", "luz": Color("#5fd8e8")},
 	"morcamilla_vacia": {"len": 140, "dep": 32, "paredes": "", "archivo": "camilla-gpt"},
 	"labguantes": {"len": 112, "dep": 40, "paredes": "", "archivo": "cabina-guantes-gpt"},
-	# y la silla de laboratorio, de frente, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
-	"labsilla": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-frente-gpt"},
+	# y la silla de laboratorio, de lado (mirando a la izquierda; con "espejo", a la derecha) y por detrás
 	"labsilla_lado": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-lado-gpt"},
 	"labsilla_detras": {"len": 28, "dep": 20, "paredes": "", "archivo": "silla-detras-gpt"},
 	# (9 dic, el dueño) y los del vestuario y esclusa, de su foto: el lavamanos de acero con sus dispensadores de jabón y el armario de
@@ -231,7 +215,6 @@ const MUEBLES := {
 	# cortantes, el cubo rojo de pedal, el bidón azul (redondo: igual desde cualquier pared) y el carro jaula (tools/muebles_gpt.py "labr*")
 	"labrcompactadora": {"len": 40, "dep": 30, "paredes": "", "archivo": "compactadora-gpt"},
 	"labrestanteria": {"len": 64, "dep": 22, "paredes": "", "archivo": "estanteria-residuos-gpt"},
-	"labrcortantes": {"len": 20, "dep": 16, "paredes": "", "archivo": "cortantes-gpt"},
 	"labrmesa": {"len": 70, "dep": 28, "paredes": "", "archivo": "mesa-cortantes-gpt"},   # (16 dic, el dueño: la mesa de acero con los cortantes encima)
 	"labrcubo": {"len": 30, "dep": 26, "paredes": "todas", "archivo": "cubo-rojo-gpt"},
 	"labrbidon": {"len": 34, "dep": 30, "paredes": "todas", "archivo": "bidon-gpt"},
@@ -267,7 +250,6 @@ const MUEBLES := {
 	"ropamodulo": {"len": 155, "dep": 32, "paredes": "", "archivo": "ropa/venta-p1-destrozado-gpt", "escala": 1.0},
 	"ropabarra": {"len": 190, "dep": 28, "paredes": "", "archivo": "ropa/venta-p2-destrozado-gpt", "escala": 1.0},
 	"ropazapatos": {"len": 103, "dep": 32, "paredes": "", "archivo": "ropa/venta-p3-destrozado-gpt", "escala": 1.0},
-	"ropavitrina": {"len": 73, "dep": 32, "paredes": "", "archivo": "ropa/venta-p4-destrozado-gpt", "escala": 1.0},
 	"ropaoval": {"len": 42, "dep": 32, "paredes": "", "archivo": "ropa/venta-p5-destrozado-gpt", "escala": 1.0},
 	"ropaperchero1": {"len": 126, "dep": 40, "paredes": "", "archivo": "ropa/venta-s1-destrozado-gpt", "escala": 1.0},
 	"ropaperchero2": {"len": 137, "dep": 40, "paredes": "", "archivo": "ropa/venta-s2-destrozado-gpt", "escala": 1.0},
@@ -363,10 +345,9 @@ const MUEBLES := {
 	"farmarobot3": {"len": 150, "dep": 48, "paredes": "", "archivo": "centro/robot-farmacia3-gpt", "escala": 1.0},
 	"farmarobot4": {"len": 150, "dep": 48, "paredes": "", "archivo": "centro/robot-farmacia4-gpt", "escala": 1.0},
 	# (24 nov, el dueño) lo demás del laboratorio: las dos mesas en isla con su estante alto (la de los microscopios y la del baño
-	# maría), el taburete, la mesa de acero con cajones, el carro de acero y el cubo de residuos
+	# maría), la mesa de acero con cajones, el carro de acero y el cubo de residuos
 	"farmaisla1": {"len": 160, "dep": 44, "paredes": "", "archivo": "centro/mesa-laboratorio-gpt", "escala": 1.0},
 	"farmaisla2": {"len": 160, "dep": 44, "paredes": "", "archivo": "centro/mesa-laboratorio2-gpt", "escala": 1.0},
-	"farmataburete": {"len": 30, "dep": 20, "paredes": "", "archivo": "centro/taburete-laboratorio-gpt", "escala": 1.0},
 	"farmaacero": {"len": 136, "dep": 40, "paredes": "", "archivo": "centro/mesa-acero-gpt", "escala": 1.0},
 	"farmacarro": {"len": 56, "dep": 28, "paredes": "", "archivo": "centro/carro-acero-gpt", "escala": 1.0},
 	"farmaresiduos": {"len": 48, "dep": 28, "paredes": "", "archivo": "centro/contenedor-residuos-gpt", "escala": 1.0},
@@ -440,7 +421,6 @@ const MUEBLES := {
 	"comedormesa2": {"len": 72, "dep": 64, "paredes": "", "archivo": "centro/restaurante-mesa-dos-gpt", "escala": 1.0},
 	"comedormesa2rota": {"len": 80, "dep": 64, "paredes": "", "archivo": "centro/restaurante-mesa-dos-rota-gpt", "escala": 1.0},
 	"comedormesa4": {"len": 136, "dep": 72, "paredes": "", "archivo": "centro/restaurante-mesa-cuatro-gpt", "escala": 1.0},
-	"comedorbanco": {"len": 176, "dep": 36, "paredes": "", "archivo": "centro/restaurante-banco-gpt", "escala": 1.0},
 	"comedorbarra": {"len": 256, "dep": 32, "paredes": "", "archivo": "centro/restaurante-barra-gpt", "escala": 1.0},
 	"comedorbarradentro": {"len": 256, "dep": 32, "paredes": "", "archivo": "centro/restaurante-barra-dentro-gpt", "escala": 1.0},
 	"comedorbotellero": {"len": 84, "dep": 36, "paredes": "", "archivo": "centro/restaurante-botellero-gpt", "escala": 1.0},
@@ -466,7 +446,6 @@ const MUEBLES := {
 	"joyatorre2": {"len": 44, "dep": 32, "paredes": "", "archivo": "centro/joyeria-torre-relojes-2-gpt", "escala": 1.0},
 	"joyatorre3": {"len": 44, "dep": 32, "paredes": "", "archivo": "centro/joyeria-torre-relojes-3-gpt", "escala": 1.0},
 	"joyatorre4": {"len": 44, "dep": 32, "paredes": "", "archivo": "centro/joyeria-torre-relojes-4-gpt", "escala": 1.0},
-	"joyavitrinabaja": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-gpt", "escala": 1.0},
 	# (1 dic, el dueño) doce iguales pero distintas, una para cada sitio de la sala de venta (de GPT: joyeria-vitrina-baja-<n>-gpt)
 	"joyavitrinabaja1": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-1-gpt", "escala": 1.0},
 	"joyavitrinabaja2": {"len": 96, "dep": 44, "paredes": "", "archivo": "centro/joyeria-vitrina-baja-2-gpt", "escala": 1.0},
@@ -492,7 +471,6 @@ const MUEBLES := {
 	"joyalingotes4": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-4-gpt", "escala": 1.0},
 	"joyalingotes5": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-5-gpt", "escala": 1.0},
 	"joyalingotes6": {"len": 96, "dep": 32, "paredes": "", "archivo": "centro/joyeria-estanteria-lingotes-6-gpt", "escala": 1.0},
-	"joyapale": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-gpt", "escala": 1.0},
 	# (1 dic, el dueño) el palé, igual pero distinto: uno en cada esquina de la cámara
 	"joyapale1": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-1-gpt", "escala": 1.0},
 	"joyapale2": {"len": 60, "dep": 36, "paredes": "", "archivo": "centro/joyeria-pale-lingotes-2-gpt", "escala": 1.0},
@@ -520,44 +498,18 @@ const MUEBLES := {
 	"joyacajas2": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-cajas-almacen-2-gpt", "escala": 1.0},
 	"joyacajas3": {"len": 64, "dep": 36, "paredes": "", "archivo": "centro/joyeria-cajas-almacen-3-gpt", "escala": 1.0},
 	"joyacarretilla": {"len": 40, "dep": 28, "paredes": "", "archivo": "centro/joyeria-carretilla-almacen-gpt", "escala": 1.0},
-	"joyacaja": {"len": 44, "dep": 16, "paredes": "", "archivo": "centro/joyeria-caja-suelo-gpt", "escala": 1.0},
 	# (27 nov, el dueño) la sala de juegos en red de la electrónica, de GPT (tools/muebles_electronica_gpt.py): el puesto de dos jugadores
 	# (la mesa con sus monitores y sus torres de luces, y sus dos sillas gamer delante: lo hondo, la mesa y las sillas) con tres destrozos
-	# (abandonado, destrozado y saqueado), y la silla gamer suelta (de espaldas, rajada y volcada). (27 nov) Con "luz", echan una luz de ese
+	# (abandonado, destrozado y saqueado). (27 nov) Con "luz", echan una luz de ese
 	# color en el suelo de delante, como los neones (mapa.gd, poner_luz_de_color; lo que luce del dibujo, mueble.gd)
 	"juegospuesto1": {"len": 128, "dep": 64, "paredes": "", "archivo": "centro/puesto-juegos1-gpt", "escala": 1.0, "luz": Color("#8a86ff")},
 	"juegospuesto2": {"len": 128, "dep": 64, "paredes": "", "archivo": "centro/puesto-juegos2-gpt", "escala": 1.0, "luz": Color("#8a86ff")},
 	"juegospuesto3": {"len": 128, "dep": 64, "paredes": "", "archivo": "centro/puesto-juegos3-gpt", "escala": 1.0, "luz": Color("#8a86ff")},
-	"juegossilla1": {"len": 36, "dep": 24, "paredes": "", "archivo": "centro/silla-juegos1-gpt", "escala": 1.0},
-	"juegossilla2": {"len": 36, "dep": 24, "paredes": "", "archivo": "centro/silla-juegos2-gpt", "escala": 1.0},
-	"juegossilla3": {"len": 48, "dep": 30, "paredes": "", "archivo": "centro/silla-juegos3-gpt", "escala": 1.0},
-	# (27 nov, el dueño) y su sala de venta, una tienda de electrónica retro de segunda mano, de GPT (tools/muebles_electronica_gpt.py): las
-	# estanterías de pared (radios antiguas, equipos de música y ordenadores beige; con el tope de alto, más estrechas), el casetero, el
-	# expositor de vinilos y el montón de torres viejas, de pared; el cajón de discos, el carro de rejilla y la mesa de ordenadores, sueltos; y
-	# el mostrador de la caja (quitado el 28 nov: el de ahora, electrocaja)
-	"retroestante1": {"len": 107, "dep": 36, "paredes": "", "archivo": "centro/estante-retro1-gpt", "escala": 1.0},
-	"retroestante2": {"len": 104, "dep": 36, "paredes": "", "archivo": "centro/estante-retro2-gpt", "escala": 1.0},
-	"retroestante3": {"len": 106, "dep": 36, "paredes": "", "archivo": "centro/estante-retro3-gpt", "escala": 1.0},
-	"retrocasetes": {"len": 88, "dep": 36, "paredes": "", "archivo": "centro/casetero-retro-gpt", "escala": 1.0},
-	"retrotorres": {"len": 96, "dep": 40, "paredes": "", "archivo": "centro/torres-retro-gpt", "escala": 1.0},
-	"retrodiscos": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/cajon-discos-gpt", "escala": 1.0},
-	"retrocarro": {"len": 88, "dep": 40, "paredes": "", "archivo": "centro/carro-discos-gpt", "escala": 1.0},
-	"retromesa": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/mesa-pcs-gpt", "escala": 1.0},
+	# (los muebles retro y de música de su primera sala de venta, del 27 nov, se quitaron del juego el 31 dic: ya no salían; en git)
 	# (28 nov, el dueño) la caja nueva, en lugar de la vieja (llevaba la portada de un disco de verdad): el mostrador blanco con su vitrina
 	# rota de walkmans, discmans y móviles, desde el cliente (en la normal) y desde dentro (en la inversa)
 	"electrocaja": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-electronica-gpt", "escala": 1.0},
 	"electrocajadentro": {"len": 192, "dep": 40, "paredes": "", "archivo": "centro/caja-electronica-dentro-gpt", "escala": 1.0},
-	# (27 nov, el dueño: la sala de venta en dos zonas, música y discos a la izquierda y electrónica a la derecha) de pared y bajos (las
-	# paredes del laberinto, Tienda.LABERINTOS)
-	"musicacds": {"len": 83, "dep": 36, "paredes": "", "archivo": "centro/cds-musica-gpt", "escala": 1.0},
-	"musicaguitarras": {"len": 80, "dep": 36, "paredes": "", "archivo": "centro/guitarras-musica-gpt", "escala": 1.0},
-	"retroteles": {"len": 87, "dep": 36, "paredes": "", "archivo": "centro/teles-retro-gpt", "escala": 1.0},
-	"retrocamaras": {"len": 87, "dep": 36, "paredes": "", "archivo": "centro/camaras-retro-gpt", "escala": 1.0},
-	"musicaexpositor": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/expositor-cds-gpt", "escala": 1.0},
-	"musicaescucha": {"len": 144, "dep": 48, "paredes": "", "archivo": "centro/escucha-musica-gpt", "escala": 1.0},
-	"musicaamplis": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/amplis-musica-gpt", "escala": 1.0},
-	"retrovitrina": {"len": 160, "dep": 48, "paredes": "", "archivo": "centro/vitrina-retro-gpt", "escala": 1.0},
-	"retropale": {"len": 144, "dep": 48, "paredes": "", "archivo": "centro/pale-retro-gpt", "escala": 1.0},
 	# (28 nov, el dueño, desde una foto suya) la pared de teles planas: cinco módulos que encajan pegados (`tools/muebles_electronica_gpt.py`)
 	"telespared1": {"len": 104, "dep": 36, "paredes": "", "archivo": "centro/teles-pared1-gpt", "escala": 1.0},
 	"telespared2": {"len": 103, "dep": 36, "paredes": "", "archivo": "centro/teles-pared2-gpt", "escala": 1.0},
@@ -589,39 +541,21 @@ const MUEBLES := {
 	# taquillas, neveras) solo en la pared del fondo: de lado, vistos desde arriba, no se entienden
 	"gondola":         {"len": 124, "dep": 44, "paredes": "",      "archivo": "centro/gondola"},
 	"checkout":        {"len": 96,  "dep": 48, "paredes": "lados", "archivo": "centro/caja"},
-	"drinkfridge":     {"len": 56,  "dep": 48, "paredes": "",      "archivo": "centro/nevera-bebidas"},
 	"clothesrack":     {"len": 88,  "dep": 36, "paredes": "lados", "archivo": "centro/perchero-ropa"},
 	"mannequin":       {"len": 32,  "dep": 28, "paredes": "todas", "archivo": "centro/maniqui"},
 	"tallmannequin":   {"len": 60,  "dep": 28, "paredes": "todas", "archivo": "centro/maniqui-alto"},
-	"tvshelf":         {"len": 116, "dep": 40, "paredes": "",      "archivo": "centro/estanteria-teles"},
-	"pharmacycounter": {"len": 100, "dep": 48, "paredes": "",      "archivo": "centro/mostrador-farmacia"},
 	"metalshelf":      {"len": 80,  "dep": 40, "paredes": "",      "archivo": "centro/estanteria-metal"},
 	"pallet":          {"len": 68,  "dep": 56, "paredes": "todas", "archivo": "centro/pale"},
 	"lockers":         {"len": 100, "dep": 40, "paredes": "",      "archivo": "centro/taquillas"},
 	# la olla gigante del cocinero, en medio de su cocina (cocinero.gd: la remueve y se come el guiso)
 	"bigpot":          {"len": 156, "dep": 84, "paredes": "todas", "archivo": "centro/olla-gigante"},
-	"workbench":       {"len": 100, "dep": 48, "paredes": "lados", "archivo": "centro/banco-trabajo"},
-	"freezershelf":    {"len": 84,  "dep": 44, "paredes": "",      "archivo": "centro/estanteria-camara"},
 	"industrialstove": {"len": 84,  "dep": 54, "paredes": "lados", "archivo": "centro/fogon-industrial"},
 	"steeltable":      {"len": 88,  "dep": 48, "paredes": "",      "archivo": "centro/mesa-acero"},
 	"fryer":           {"len": 48,  "dep": 48, "paredes": "",      "archivo": "centro/freidora"},
-	"diningtable":     {"len": 96,  "dep": 64, "paredes": "",      "archivo": "centro/mesa-restaurante"},
-	"bench":           {"len": 92,  "dep": 36, "paredes": "lados", "archivo": "centro/banco-galeria"},
-	# los de la joyería (parte 9): la vitrina baja (mostrador de cristal con joyas), la vitrina alta y la caja fuerte
-	"jewelcase":       {"len": 96,  "dep": 44, "paredes": "lados", "archivo": "centro/vitrina-joyeria"},
-	"jewelcabinet":    {"len": 64,  "dep": 36, "paredes": "",      "archivo": "centro/vitrina-alta"},
-	"safe":            {"len": 56,  "dep": 48, "paredes": "",      "archivo": "centro/caja-fuerte"},
 	# Los aparatos de la azotea (planta.gd, AZOTEA_APARATOS): el aire acondicionado ("acunit") y la torre de antena
-	# ("antennas"), de GPT desde el 11 nov (tools/muebles_gpt.py); los demás, de PixelLab (con las guías de
-	# tools/guias_azotea.py), ya no salen
+	# ("antennas"), de GPT desde el 11 nov (tools/muebles_gpt.py)
 	"acunit":          {"len": 128, "dep": 72, "paredes": "todas", "archivo": "centro/aire-acondicionado"},
-	"airhandler":      {"len": 184, "dep": 60, "paredes": "todas", "archivo": "centro/climatizadora"},
-	"chimney":         {"len": 48,  "dep": 48, "paredes": "todas", "archivo": "centro/chimenea"},   # (ya no sale en la azotea)
-	"vent":            {"len": 44,  "dep": 44, "paredes": "todas", "archivo": "centro/extractor"},
-	# y los de la azotea de los Apartamentos (con el extractor): depósito de agua, antenas y (ya no sale) tendedero
-	"watertank":       {"len": 96,  "dep": 64, "paredes": "todas", "archivo": "azotea/deposito-agua"},
 	"antennas":        {"len": 72,  "dep": 40, "paredes": "todas", "archivo": "azotea/antenas"},
-	"clothesline":     {"len": 160, "dep": 24, "paredes": "todas", "archivo": "azotea/tendedero"},   # (ya no sale en la azotea)
 	# el garaje del reto del día (planta.gd, GARAJE_COLUMNAS y GARAJE_COCHES; de GPT, tools/garaje_gpt.py, 16 nov): la
 	# columna de hormigón con su chevron amarillo y negro, y tres coches aparcados, todos de frente
 	"garagecolumn":    {"len": 64,  "dep": 40, "paredes": "todas", "archivo": "garaje/columna"},
@@ -666,12 +600,9 @@ const MUEBLES := {
 	"serverrack":      {"len": 56,  "dep": 44, "paredes": "",      "archivo": "torre/rack-servidores"},
 	"watercooler":     {"len": 32,  "dep": 28, "paredes": "todas", "archivo": "torre/fuente-agua"},
 	"lobbysofa":       {"len": 96,  "dep": 40, "paredes": "lados", "archivo": "torre/sofa-vestibulo"},
-	"reception":       {"len": 124, "dep": 52, "paredes": ""     , "archivo": "torre/recepcion"},
-	"turnstile":       {"len": 48,  "dep": 40, "paredes": "",      "archivo": "torre/torno"},
 	"filecabinet":     {"len": 64,  "dep": 36, "paredes": "",      "archivo": "torre/archivador"},
 	"execdesk":        {"len": 100, "dep": 56, "paredes": "lados", "archivo": "torre/mesa-direccion"},
 	"bookcase":        {"len": 80,  "dep": 36, "paredes": "",      "archivo": "torre/libreria"},
-	"towermodel":      {"len": 64,  "dep": 64, "paredes": "",      "archivo": "torre/maqueta-torre"},
 	# el Plató de presentaciones del presentador (minijefe): las filas de butacas (vistas de espaldas: miran al escenario),
 	# el atril, los focos de pie y la pantalla gigante de la pared del fondo
 	"theaterseats":    {"len": 128, "dep": 36, "paredes": "",      "archivo": "torre/butacas"},
@@ -707,18 +638,6 @@ const MUEBLES := {
 #               a punta: {pared: [tipos de izquierda a derecha o de arriba abajo]} (el gimnasio)
 const SALAS := {
 	"salon": {
-		"muebles": ["sofa", "tv", "armchair", "bookshelf", "lamp", "plant"],
-		"cuantos": [4, 7],
-		# el sofá es obligatorio; en los salones estrechos se caen primero la planta y la lámpara
-		"plantillas": [
-			["bookshelf?", "sofa", "tv", "plant?"],
-			["plant?", "sofa", "lamp?", "bookshelf?"],
-			["armchair?", "tv", "sofa", "lamp?"],
-			["bookshelf?", "tv?", "sofa", "armchair?"],
-			["lamp?", "sofa", "bookshelf?", "armchair?"],
-			["plant?", "armchair?", "sofa", "tv?"],
-		],
-		"quitar": ["plant", "lamp", "armchair", "bookshelf", "tv"],
 		# puestos a mano en los pisos (idea del dueño), igual en el normal y en el volteado, en la pared de arriba: la tele sobre
 		# las casillas 3 a 5, una lámpara de pie en la 1 y otra en la 18, la planta en la 9 y la estantería sobre la 16 y la 17;
 		# el sofá, visto por detrás, de cara a la tele, en las filas 3 y 4; y la mesa de la cocina cerca de la esquina de abajo a
@@ -732,7 +651,7 @@ const SALAS := {
 	},
 	# el apartamento destrozado de la jefa: los muebles del salón, menos y sin plantillas
 	"jefe": {
-		"muebles": ["sofa", "tv", "armchair", "bookshelf", "lamp", "plant"],
+		"muebles": ["tv", "bookshelf", "lamp", "plant"],
 		"cuantos": [2, 3],
 	},
 	# la habitación del Glotón (planta.gd pone apt.tipo = "gloton"): sin muebles (el dueño, 23 oct: tampoco lámparas);
@@ -863,19 +782,8 @@ const SALAS := {
 		],
 		"quitar": ["lamp", "desk", "wardrobe", "nightstand"],
 	},
-	"bano": {
-		"muebles": ["bathtub", "toilet", "sink", "washer"],
-		"cuantos": [1, 3],
-		"plantillas": [
-			["bathtub?", "toilet", "sink?"],
-			["sink?", "toilet", "bathtub?"],
-			["toilet", "sink?", "washer?"],
-			["washer?", "sink?", "toilet"],
-			["sink?", "toilet", "washer?"],
-			["bathtub?", "sink?", "toilet"],
-		],
-		"quitar": ["bathtub", "washer", "sink"],
-	},
+	# el de respaldo, para un baño sin tipo: vacío (los de los pisos, abajo)
+	"bano": {"muebles": [], "cuantos": [0, 0]},
 	# los dos baños de los pisos, con los muebles del vestuario de la sala de mantenimiento, puestos a mano (idea del dueño;
 	# cada baño, 7 casillas de ancho): el de la derecha, el de matrimonio, con la ducha en la esquina de arriba a la izquierda
 	# (la de la pared de la puerta, que queda más abajo), como en el vestuario de mantenimiento, pero metida unas unidades en
@@ -896,15 +804,11 @@ const SALAS := {
 		},
 	},
 	# el pasillo de cada planta de los Apartamentos: de momento, sin muebles (si vuelven, solo poco hondos: el pasillo es
-	# estrecho, "fondo_max": 46; los de antes: shoerack, coatstand, console, plant y bookshelf, de 5 a 8)
+	# estrecho, "fondo_max": 46; los de antes, quitados del juego)
 	# el pasillo de los Apartamentos: sin muebles al azar (sus plantas van puestas a mano: planta.gd)
 	"pasillo": {"muebles": [], "cuantos": [0, 0]},
-	# el pasillo de dentro de un piso (apartamento.gd: PLANO_PASILLO), con su recibidor: pocos muebles
-	"pasillo-piso": {
-		"muebles": ["shoerack", "coatstand", "console", "plant"],
-		"cuantos": [2, 4],
-		"fondo_max": 46,
-	},
+	# el pasillo de dentro de un piso (apartamento.gd: PLANO_PASILLO), con su recibidor: sin muebles
+	"pasillo-piso": {"muebles": [], "cuantos": [0, 0]},
 	# Las salas de las tiendas del centro comercial (tienda.gd), fijas desde la M77: "<uso>-<tipo de tienda>" ("tienda-
 	# supermercado", "cocina-restaurante", "bano-farmacia"...), cada una solo con sus "colocados" (Muebles.de_tienda)
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, Tienda.PLANOS). La sala de venta, sin muebles de momento: se irán
@@ -1699,7 +1603,7 @@ const SALAS := {
 	},
 	"vestibulo": {
 		"colocados": {"abajo": [
-			["plant", 1.0], ["lobbysofa", 5.0], ["reception", 18.5], ["towermodel", 31.5], ["turnstile", 35.0], ["turnstile", 36.9],
+			["plant", 1.0], ["lobbysofa", 5.0],
 			["lobbysofa", 47.5], ["plant", 51.0],
 			["plant", 1.0, "abajo"], ["watercooler", 19.0, "abajo"], ["plant", 26.0, "abajo"], ["watercooler", 33.0, "abajo"],
 			["plant", 51.0, "abajo"],

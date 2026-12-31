@@ -70,7 +70,6 @@ const AGUA := {
 	"lejos_entrada": 5,  # casillas libres alrededor de la puerta de la tienda
 	"oscuro_con": -0.12, # con corriente, la tienda está más clara que un piso (las teles encendidas)...
 	"oscuro_sin": 0.1,   # ...y sin ella, más oscura (solo se ve con la linterna)
-	"teles": 4,          # cuántas estanterías de teles dan luz, como mucho
 }
 # La porquería del Glotón (su habitación, sin muebles): montones de mierda y charcos de diarrea con
 # ácido por el suelo (y salpicada por las paredes), que queman a Johnny al pisarla; a los zombis no, que es suya
