@@ -1055,7 +1055,7 @@ func probar_equilibrio() -> void:
 	await get_tree().process_frame
 	johnny.esquiva_espera = 0.0
 	johnny.esquivar(Vector2.RIGHT)
-	await get_tree().create_timer(0.3, false).timeout
+	await pasos(24)   # (pasos del juego y no segundos: tras la foto de arriba el reloj se adelanta y la esquiva no había acabado)
 	print("Ninja al zombi de la llave de 180: le deja %d (esperado: 135)" % (guardia_n.vida if is_instance_valid(guardia_n) else -1))
 	if is_instance_valid(guardia_n):
 		guardia_n.queue_free()
@@ -4667,7 +4667,7 @@ func probar_mando() -> void:
 	await get_tree().create_timer(1.0).timeout
 	# lo que hay en las dos acciones (también tras «Restablecer controles» de Opciones) y que A siga esquivando
 	Controles.restablecer()
-	print("Mando · botones de ui_accept %s, de ui_cancel %s y de esquivar %s, tras restablecer (esperado: [0], [1], [0, 9])" % [
+	print("Mando · botones de ui_accept %s, de ui_cancel %s y de esquivar %s, tras restablecer (esperado: [0], [1], [0])" % [
 		botones.call("ui_accept"), botones.call("ui_cancel"), botones.call("esquivar")])
 	Input.parse_input_event(PruebaMando.boton(JOY_BUTTON_A))
 	await get_tree().process_frame
@@ -7357,3 +7357,235 @@ func foto_dev(cual: String) -> void:
 func dev_viaja(vista: Dictionary, sitio: int) -> void:
 	await dev.viajar(vista, sitio)
 	await get_tree().physics_frame
+
+
+# Con "--captura --combate": el combate nuevo (personajes/combate.gd), pulsando los botones de verdad en la sala de pruebas. La
+# cadena de golpes a un zombi normal con cada arma (cuántos y cuánto tarda, a mano y solo), el golpe cargado, la esquiva
+# que corta un golpe, las dos esquivas seguidas, la embestida, el parry a un zarpazo (a tiempo, sin él y tarde) y a una
+# bala, y los controles. Fotos captura-combate-*.png
+var combate_mal := 0
+
+func probar_combate() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	if not SalaArmas.escondido:
+		await pulsar_y_esperar(KEY_MINUS)
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.queue_free()
+	johnny.invencible = false
+	johnny.modo = "libre"
+	johnny.con_raton = false
+	Controles.con_mando = true   # (con el stick suelto, ataca hacia donde mira)
+	var medio: Vector2 = johnny.global_position
+	var listo := func(dir := "e") -> void:
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.remove_from_group("zombis")
+			z.queue_free()
+		johnny.global_position = medio
+		johnny.velocity = Vector2.ZERO
+		johnny.direccion = dir
+		johnny.vida = johnny.stats.vida_max
+		johnny.invulnerable = 0.0
+		johnny.esquiva_espera = 0.0
+		johnny.esquiva_deuda = 0.0
+		johnny.combate.cortar()
+		johnny.combate.parry_espera = 0.0
+		johnny.espera = 0.0
+		await pasos(40)
+
+	# los controles de serie
+	Controles.restablecer()
+	var de := func(accion: String) -> Array:
+		return InputMap.action_get_events(accion).map(func(e): return Opciones.nombre_evento(e))
+	print("Combate · parry %s · lanzar %s · esquivar %s" % [de.call("parry"), de.call("lanzar"), de.call("esquivar")])
+
+	# la cadena, a mano (un toque cada 5 pasos) y sola (como el asistido), con cada arma
+	for arma_id in ["fregona", "bate", "cuchillo", "katana", "motosierra"]:
+		johnny.huecos.cuerpo = arma_id
+		johnny.sostener("cuerpo")
+		for a_mano in [true, false]:
+			await listo.call()
+			var z: Node2D = meter_zombi("normal", medio + Vector2(70, 0))
+			z.dano = 0
+			var golpes := [0]
+			z.herido.connect(func(_c, _g): golpes[0] += 1)
+			var n := 0
+			while z.estado != "muerto" and n < 400:
+				if a_mano:
+					tecla_accion("atacar", n % 5 < 2)
+				else:
+					johnny.intentar_atacar((z.global_position - johnny.global_position).angle())
+				await get_tree().physics_frame
+				n += 1
+				if arma_id == "fregona" and a_mano and n in [6, 17, 30, 42]:
+					Captura.foto("captura-combate-cadena-%d.png" % n)
+			tecla_accion("atacar", false)
+			print("Combate · %s %s: cae en %d golpes y %.2f s" % [arma_id, "a mano" if a_mano else "solo", golpes[0], n / 60.0])
+			comprobar(n < 180, "%s tarda demasiado en tumbar a un zombi normal" % arma_id)
+	johnny.huecos.cuerpo = "fregona"
+	johnny.sostener("cuerpo")
+
+	# el golpe cargado: se mantiene hasta que se llena y se suelta
+	await listo.call()
+	var zc: Node2D = meter_zombi("normal", medio + Vector2(120, 0))
+	zc.dano = 0
+	zc.vida = 500
+	zc.vida_max = 500
+	var quitados := []
+	zc.herido.connect(func(c, _g): quitados.append(c))
+	tecla_accion("atacar", true)
+	var espera_carga := 0
+	while johnny.combate.lleno_t < 0.0 and espera_carga < 120:
+		await get_tree().physics_frame
+		espera_carga += 1
+	await pasos(2)
+	Captura.foto("captura-combate-cargado.png")
+	var vida_antes: int = zc.vida
+	tecla_accion("atacar", false)
+	await pasos(6)
+	Captura.foto("captura-combate-cargado-suelta.png")
+	await pasos(24)
+	print("Combate · cargado: lleno a los %.2f s, quita %s (el toque y el cargado; el arma hace %.1f)" % [espera_carga / 60.0, quitados, johnny.arma().dano])
+	comprobar(vida_antes - zc.vida >= 30 and quitados.size() == 2, "el golpe cargado no pega, o pega de más")
+
+	# el cuarto de la cadena, en redondo: pilla también a los de detrás
+	await listo.call()
+	var rodeado := []
+	for lado in [Vector2(60, 0), Vector2(-60, 0), Vector2(0, 60)]:
+		var zr: Node2D = meter_zombi("normal", medio + lado)
+		zr.dano = 0
+		zr.velocidad = 0.0
+		zr.vida = 500
+		zr.vida_max = 500
+		rodeado.append(zr)
+	johnny.combate.combo = 3
+	johnny.combate.combo_t = 1.0
+	await tocar_accion("atacar")
+	while johnny.golpe_pendiente:
+		await get_tree().physics_frame
+	await pasos(3)
+	Captura.foto("captura-combate-redondo.png")
+	var pillados := rodeado.filter(func(zr): return zr.vida < 500).size()
+	print("Combate · en redondo: pilla a %d de 3" % pillados)
+	comprobar(pillados == 3, "el golpe en redondo no pilla a los tres")
+
+	# la esquiva corta un golpe a medias, y se pueden dar dos seguidas pero no tres
+	await listo.call()
+	tecla_accion("atacar", true)
+	await pasos(3)
+	tecla_accion("atacar", false)
+	var golpeando: bool = johnny.ataque_t >= 0.0
+	var donde: Vector2 = johnny.global_position
+	await tocar_accion("esquivar")
+	var cortado: bool = johnny.esquiva_t > 0.0 and johnny.ataque_t < 0.0
+	await pasos(4)
+	Captura.foto("captura-combate-esquiva.png")
+	await pasos(9)
+	var una: float = donde.distance_to(johnny.global_position)
+	var esquivas := 1
+	for i in 3:
+		await tocar_accion("esquivar")
+		if johnny.esquiva_t > 0.0:
+			esquivas += 1
+		await pasos(13)
+	print("Combate · esquivar corta el golpe: %s y %s · llega a %d unidades · seguidas: %d (esperado: true, true, unas 140, 2)" % [
+		golpeando, cortado, roundi(una), esquivas])
+	comprobar(golpeando and cortado, "la esquiva no corta el golpe")
+	comprobar(esquivas == 2, "no son dos esquivas seguidas")
+
+	# la embestida: esquivar y atacar enseguida
+	await listo.call()
+	var ze: Node2D = meter_zombi("normal", medio + Vector2(260, 0))
+	ze.dano = 0
+	ze.velocidad = 0.0
+	vida_antes = ze.vida
+	await tocar_accion("esquivar")
+	await pasos(3)
+	await tocar_accion("atacar")
+	await pasos(6)
+	Captura.foto("captura-combate-embestida.png")
+	await pasos(12)
+	print("Combate · embestida: quita %d" % [vida_antes - ze.vida])
+	comprobar(ze.vida < vida_antes, "la embestida no llega")
+
+	# el parry a un zarpazo: a tiempo, sin pulsar y demasiado pronto
+	for cual in ["a tiempo", "sin pulsar", "pronto"]:
+		await listo.call()
+		var z: Node2D = meter_zombi("normal", medio + Vector2(46, 0))
+		var n := 0
+		while z.estado != "zarpazo" and n < 200:
+			await get_tree().physics_frame
+			n += 1
+		var aviso := 0
+		var pulsado := false
+		var foto := false
+		while not z.zarpazo_dado and aviso < 200 and z.estado == "zarpazo":
+			var falta: float = z.momento_zarpazo - z.avance_animacion()
+			if not pulsado and ((cual == "a tiempo" and falta < 0.12) or (cual == "pronto" and aviso == 0)):
+				pulsado = true
+				tecla_accion("parry", true)
+			await get_tree().physics_frame
+			aviso += 1
+			if pulsado and not foto and johnny.combate.parry_t > 0.0:
+				foto = true
+				Captura.foto("captura-combate-parry-abierto.png")
+		await get_tree().physics_frame
+		tecla_accion("parry", false)
+		var estado_z: String = z.estado
+		Captura.foto("captura-combate-parry-%s.png" % cual.replace(" ", "-"))
+		await pasos(8)
+		var perdida: int = johnny.stats.vida_max - johnny.vida
+		print("Combate · parry %s: el zarpazo avisa %.2f s, quita %d, el zombi queda «%s»" % [cual, aviso / 60.0, perdida, estado_z])
+		comprobar((perdida == 0) == (cual == "a tiempo"), "parry %s: quita %d" % [cual, perdida])
+		if cual == "a tiempo":
+			comprobar(estado_z == "golpe", "el zombi parado no se tambalea")
+
+	# el parry con el arma de fuego en la mano, y a lo que da un peligro (no se para)
+	await listo.call()
+	var quien: Node2D = meter_zombi("normal", medio + Vector2(200, 0))
+	quien.process_mode = Node.PROCESS_MODE_DISABLED
+	johnny.sostener("fuego")
+	await tocar_accion("parry")
+	johnny.recibir_dano(10, quien)
+	comprobar(johnny.vida == johnny.stats.vida_max, "el parry no vale con el arma de fuego")
+	await pasos(30)
+	await tocar_accion("parry")
+	johnny.recibir_dano(10, null, "agua")
+	comprobar(johnny.vida < johnny.stats.vida_max, "el parry para el agua")
+	print("Combate · con la pistola para un golpe, y el agua no la para: %d de vida" % johnny.vida)
+	johnny.sostener("cuerpo")
+
+	print("Combate · %s" % ("TODO BIEN" if combate_mal == 0 else "%d fallos" % combate_mal))
+	if combate_mal > 0:
+		Captura.fallar("combate: %d fallos" % combate_mal, 1)
+	get_tree().quit()
+
+
+func comprobar(bien: bool, que: String) -> void:
+	if not bien:
+		combate_mal += 1
+		print("Combate · MAL: " + que)
+
+
+func pasos(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func tecla_accion(accion: String, abajo: bool) -> void:
+	if Input.is_action_pressed(accion) == abajo:
+		return
+	var e := InputEventAction.new()
+	e.action = accion
+	e.pressed = abajo
+	Input.parse_input_event(e)
+
+
+# Un toque: abajo dos pasos y arriba
+func tocar_accion(accion: String) -> void:
+	tecla_accion(accion, true)
+	await pasos(2)
+	tecla_accion(accion, false)

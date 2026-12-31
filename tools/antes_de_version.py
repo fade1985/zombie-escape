@@ -46,6 +46,7 @@ PRUEBAS = [
     ("reto", ["--reto", "si"], 200),
     ("idioma", ["--idioma"], 200),
     ("mando", ["--mando"], 200),
+    ("combate", ["--combate"], 200),   # (el combate nuevo: cadena, cargado, esquivas, embestida y parry)
     ("rodear-muebles", ["--edificio", "centro", "--rodear-muebles"], 200),   # (los muebles sueltos de la tienda de ropa se rodean)
     ("dependientas", ["--edificio", "centro", "--dependientas"], 200),   # (cada tienda de ropa, con su dependienta)
     ("abandonar", ["--edificio", "torre", "--llegada", "--abandonar"], 200),   # (abandonar a media cinemática no para el juego en negro)

@@ -12,7 +12,7 @@
 class_name Controles
 
 # Las acciones que se pueden cambiar (las de probar, como 1-6, no)
-const ACCIONES := ["arriba", "izquierda", "abajo", "derecha", "atacar", "esquivar", "cambiar_arma", "recargar",
+const ACCIONES := ["arriba", "izquierda", "abajo", "derecha", "atacar", "esquivar", "parry", "cambiar_arma", "recargar",
 	"lanzar", "usar", "cambiar_lanzable", "usar_vendas", "usar_botiquin", "inventario", "pausa"]
 
 
@@ -89,6 +89,23 @@ static func aplicar() -> void:
 			var ev := de_texto(d)
 			if ev:
 				InputMap.action_add_event(accion, ev)
+	if not teclas.has("parry"):
+		hacer_sitio("parry")
+
+
+# Una acción nueva (el parry, del combate nuevo) trae de serie botones que otra puede tener en un guardado de antes con
+# sus controles cambiados: se los queda la nueva, salvo que a la otra no le quede ningún otro en ese aparato
+static func hacer_sitio(nueva: String) -> void:
+	for ev in InputMap.action_get_events(nueva):
+		for otra in ACCIONES:
+			if otra == nueva:
+				continue
+			for suyo in eventos(otra, es_mando(ev)):
+				if iguales(suyo, ev):
+					if eventos(otra, es_mando(ev)).size() > 1:
+						InputMap.action_erase_event(otra, suyo)
+					else:
+						InputMap.action_erase_event(nueva, ev)
 
 
 # Pone "evento" a una acción en lugar de lo que tenía en ese aparato (teclado y ratón, o mando)

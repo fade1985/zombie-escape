@@ -205,6 +205,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | 服务器室 · 服务器大厅 · 门禁处 · 配电室 · 空调机房 · 编程室 |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | 废物处理区 · 废物 · 废料箱大厅 · 废物回收处 · 诱变剂仓库 · 压缩机房 |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | 法医 · 不死者 |
+| Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | 格挡 · 格挡！ · 完美！ |
 | Logros: Reestructuración · Horas extra | 企业重组 · 加班 |
 | Tutoriales: Peligros de la torre | 大厦里的危险 |
 | control de productividad · refuerzos | 效率检查 · 增援 |

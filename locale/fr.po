@@ -4158,6 +4158,10 @@ msgid "{atacar_modo}"
 msgstr "{atacar_modo}"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "Para un golpe con {parry} justo antes de que te llegue: no te hace nada y el durmiente se tambalea."
+msgstr "Pare un coup avec {parry} juste avant qu'il ne t'atteigne : il ne te fait rien et le dormeur chancelle."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "Abre y cierra muebles y puertas con {usar}, cuando estés delante y se marquen en amarillo."
 msgstr "Ouvre et ferme meubles et portes avec {usar}, quand tu es devant et qu'ils sont surlignés en jaune."
 
@@ -5114,6 +5118,10 @@ msgid "el botón de esquivar"
 msgstr "le bouton d'esquive"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "el botón del escudo"
+msgstr "le bouton du bouclier"
+
+#: scripts/nucleo/tutoriales.gd
 msgid "el botón de la otra arma"
 msgstr "le bouton de l'autre arme"
 
@@ -5276,6 +5284,14 @@ msgstr "Attention aux haltères par terre : si je marche sur un, je me ramasse"
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Attention aux seaux par terre : si je trébuche sur un, je me ramasse"
+
+#: scripts/personajes/combate.gd
+msgid "¡JUSTO!"
+msgstr "PARFAIT !"
+
+#: scripts/personajes/combate.gd
+msgid "¡PARRY!"
+msgstr "PARADE !"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -7435,6 +7451,10 @@ msgid "Esquivar"
 msgstr "Esquiver"
 
 #: scripts/ui/opciones.gd
+msgid "Parry (parar el golpe)"
+msgstr "Parade (parer le coup)"
+
+#: scripts/ui/opciones.gd
 msgid "Recargar"
 msgstr "Recharger"
 
@@ -7477,6 +7497,14 @@ msgstr "Le joystick en bas à droite (absent avec « Tir assisté »)"
 #: scripts/ui/opciones.gd
 msgid "En asistido, el de la esquina de abajo a la derecha; si no, el del arco"
 msgstr "En mode assisté, celui du coin en bas à droite ; sinon, celui de l'arc"
+
+#: scripts/ui/opciones.gd
+msgid "Parry"
+msgstr "Parade"
+
+#: scripts/ui/opciones.gd
+msgid "El botón del escudo: para el golpe si lo tocas justo antes de que llegue"
+msgstr "Le bouton du bouclier : pare le coup si tu le touches juste avant l'impact"
 
 #: scripts/ui/opciones.gd
 msgid "Toca la otra arma para sacarla; toca la de a distancia en la mano para recargar"

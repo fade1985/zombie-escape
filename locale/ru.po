@@ -4166,6 +4166,10 @@ msgid "{atacar_modo}"
 msgstr "{atacar_modo}"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "Para un golpe con {parry} justo antes de que te llegue: no te hace nada y el durmiente se tambalea."
+msgstr "Парирование: {parry} — прямо перед самым ударом. Урона не будет, а спящий пошатнётся."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "Abre y cierra muebles y puertas con {usar}, cuando estés delante y se marquen en amarillo."
 msgstr "Открывай и закрывай мебель и двери ({usar}), когда стоишь перед ними и они подсвечены желтым."
 
@@ -5122,6 +5126,10 @@ msgid "el botón de esquivar"
 msgstr "кнопка уклонения"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "el botón del escudo"
+msgstr "кнопка щита"
+
+#: scripts/nucleo/tutoriales.gd
 msgid "el botón de la otra arma"
 msgstr "кнопка другого оружия"
 
@@ -5284,6 +5292,14 @@ msgstr "Осторожно, гантели на полу: наступлю — �
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Осторожно, ведра на полу: споткнусь — и растянусь"
+
+#: scripts/personajes/combate.gd
+msgid "¡JUSTO!"
+msgstr "ТОЧНО!"
+
+#: scripts/personajes/combate.gd
+msgid "¡PARRY!"
+msgstr "ПАРИРОВАНО!"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -7456,6 +7472,10 @@ msgid "Esquivar"
 msgstr "Уклонение"
 
 #: scripts/ui/opciones.gd
+msgid "Parry (parar el golpe)"
+msgstr "Парирование (отбить удар)"
+
+#: scripts/ui/opciones.gd
 msgid "Recargar"
 msgstr "Перезарядка"
 
@@ -7498,6 +7518,14 @@ msgstr "Джойстик внизу справа (его нет со «Стре�
 #: scripts/ui/opciones.gd
 msgid "En asistido, el de la esquina de abajo a la derecha; si no, el del arco"
 msgstr "С автоприцелом — тот, что в правом нижнем углу; иначе — тот, что на дуге"
+
+#: scripts/ui/opciones.gd
+msgid "Parry"
+msgstr "Парирование"
+
+#: scripts/ui/opciones.gd
+msgid "El botón del escudo: para el golpe si lo tocas justo antes de que llegue"
+msgstr "Кнопка щита: отбивает удар, если нажать прямо перед ним"
 
 #: scripts/ui/opciones.gd
 msgid "Toca la otra arma para sacarla; toca la de a distancia en la mano para recargar"

@@ -173,6 +173,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Server Room · Server Hall · Access Control · Electrical Room · Climate Control · Programming Room |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Waste Zone · WASTE · Container Hall · Waste Intake · Mutagen Storage · Compactor Room |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | the Coroner · the Undead |
+| Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | Parry · PARRY! · PERFECT! |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
 | control de productividad · refuerzos | productivity check · reinforcements |

@@ -1,6 +1,6 @@
 # El ratón durante la partida (lo pone partida.gd):
 #   - Jugando en el modo asistido no hace falta (Johnny apunta solo): se esconde, para que no tape lo que pasa. Solo
-#     sale (la mirilla) mientras se apunta un lanzable con el ratón (manteniendo E o el clic derecho: lanzables.gd).
+#     sale (la mirilla) mientras se apunta un lanzable con el ratón (manteniendo la Q: lanzables.gd).
 #   - Jugando en el modo de apuntar libre se apunta con él: en vez de la flecha, una mirilla de pixel art.
 #   - Con un menú abierto (la pausa, el inventario, el ordenador, la tienda...: todos paran el juego) o al acabar la
 #     partida, la flecha de siempre, y al cerrarlo vuelve lo de antes.

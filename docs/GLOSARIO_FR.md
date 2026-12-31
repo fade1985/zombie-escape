@@ -203,6 +203,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Salle des serveurs · Hall des serveurs · Contrôle d'accès · Local électrique · Climatisation · Salle de programmation |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zone des déchets · DÉCHETS · Hall des conteneurs · Collecte des déchets · Dépôt de mutagène · Salle du compacteur |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | le légiste · le non-mort |
+| Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | Parade · PARADE ! · PARFAIT ! |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |
 | control de productividad · refuerzos | contrôle de productivité · renforts |

@@ -1,4 +1,4 @@
-# Lo que Johnny lanza con el botón de lanzar (clic derecho, E o el gatillo LT): el cóctel molotov y la granada
+# Lo que Johnny lanza con el botón de lanzar (la Q o el gatillo LT): el cóctel molotov y la granada
 # (src/molotov.js y src/granada.js del JS), la atraedora y la congeladora. Son aparte de sus armas y no gastan
 # munición: se cuentan por unidades, en montones (MONTON).
 #   - Se MANTIENE el botón para apuntar: en el suelo se ven el alcance (la elipse de puntos alrededor de

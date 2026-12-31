@@ -4158,6 +4158,10 @@ msgid "{atacar_modo}"
 msgstr "{atacar_modo}"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "Para un golpe con {parry} justo antes de que te llegue: no te hace nada y el durmiente se tambalea."
+msgstr "Pariere einen Schlag mit {parry}, kurz bevor er trifft: Dir passiert nichts und der Schläfer taumelt."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "Abre y cierra muebles y puertas con {usar}, cuando estés delante y se marquen en amarillo."
 msgstr "Öffne und schließe Möbel und Türen mit {usar}, wenn du davorstehst und sie gelb markiert sind."
 
@@ -5114,6 +5118,10 @@ msgid "el botón de esquivar"
 msgstr "dem Ausweich-Knopf"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "el botón del escudo"
+msgstr "dem Schild-Knopf"
+
+#: scripts/nucleo/tutoriales.gd
 msgid "el botón de la otra arma"
 msgstr "dem Knopf der anderen Waffe"
 
@@ -5276,6 +5284,14 @@ msgstr "Vorsicht mit den Hanteln am Boden: Wenn ich auf eine trete, leg ich mich
 #: scripts/peligros/tropiezos.gd
 msgid "Cuidado con los cubos del suelo: si tropiezo con uno, me la pego"
 msgstr "Vorsicht mit den Eimern am Boden: Wenn ich über einen stolpere, leg ich mich lang"
+
+#: scripts/personajes/combate.gd
+msgid "¡JUSTO!"
+msgstr "PERFEKT!"
+
+#: scripts/personajes/combate.gd
+msgid "¡PARRY!"
+msgstr "PARIERT!"
 
 #: scripts/personajes/johnny.gd
 msgid "¡Adrenalina!"
@@ -7435,6 +7451,10 @@ msgid "Esquivar"
 msgstr "Ausweichen"
 
 #: scripts/ui/opciones.gd
+msgid "Parry (parar el golpe)"
+msgstr "Parieren (Schlag abwehren)"
+
+#: scripts/ui/opciones.gd
 msgid "Recargar"
 msgstr "Nachladen"
 
@@ -7477,6 +7497,14 @@ msgstr "Der Joystick unten rechts (nicht mit \"Assistiertes Schießen\")"
 #: scripts/ui/opciones.gd
 msgid "En asistido, el de la esquina de abajo a la derecha; si no, el del arco"
 msgstr "Im Assistiert-Modus der in der Ecke unten rechts; sonst der am Bogen"
+
+#: scripts/ui/opciones.gd
+msgid "Parry"
+msgstr "Parieren"
+
+#: scripts/ui/opciones.gd
+msgid "El botón del escudo: para el golpe si lo tocas justo antes de que llegue"
+msgstr "Der Schild-Knopf: wehrt den Schlag ab, wenn du ihn kurz vor dem Treffer antippst"
 
 #: scripts/ui/opciones.gd
 msgid "Toca la otra arma para sacarla; toca la de a distancia en la mano para recargar"

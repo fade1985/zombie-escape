@@ -29,6 +29,7 @@ const LISTA := {
 	"jugar": {"grupo": "Lo básico", "titulo": "Cómo se juega", "icono": "skin-conserje", "cuando": "Al empezar la primera partida",
 		"lineas": ["Muévete con {moverse} y esquiva con {esquivar}: mientras esquivas, no te hacen daño.",
 			"{atacar_modo}",
+			"Para un golpe con {parry} justo antes de que te llegue: no te hace nada y el durmiente se tambalea.",
 			"Abre y cierra muebles y puertas con {usar}, cuando estés delante y se marquen en amarillo.",
 			"Pausa el juego con {pausa}."]},   # (cambiar de arma ya no va aquí: en «Cambiar de arma», al coger la pistola, M97)
 	# (solo en la primera partida, la de la guía, en la primera pelea: guia.gd; en las demás lo cuenta «Cómo se juega»,
@@ -300,7 +301,7 @@ const LISTA := {
 # En el móvil, con qué se hace cada acción (ui/tactil.gd; desde el M114, la mochila, la pausa y las curas, arriba a la derecha)
 # [traducir]
 const TACTIL := {
-	"esquivar": "el botón de esquivar", "cambiar_arma": "el botón de la otra arma",
+	"esquivar": "el botón de esquivar", "parry": "el botón del escudo", "cambiar_arma": "el botón de la otra arma",
 	"recargar": "el botón del arma a distancia, con ella en la mano", "lanzar": "el botón de lanzar",
 	"cambiar_lanzable": "el botoncito de al lado de lanzar", "usar_vendas": "el botón de las vendas, arriba a la derecha",
 	"usar_botiquin": "el botón del botiquín, arriba a la derecha", "inventario": "el botón de la mochila, arriba a la derecha",

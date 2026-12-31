@@ -1,4 +1,4 @@
-# El tajo del golpe de un arma cuerpo a cuerpo mejorada (Armas.AURA; la Normal no deja): un haz de cuadraditos del color de
+# El tajo del golpe de un arma cuerpo a cuerpo (Armas.AURA; la Normal, blanco, desde el combate nuevo): un haz de cuadraditos del color de
 # su calidad (Armas.traza, los mismos tonos que la trazadora de las balas) que sigue el camino del arma en el dibujo del
 # golpe y se apaga. Lo suelta Johnny al golpear (johnny.golpear) con el alcance y el abanico de lo que pega; va de hijo
 # suyo, así que le sigue si anda. La punta va por delante, casi blanca, y la cola detrás, más oscura y más fina. Los
@@ -13,6 +13,8 @@ class_name Tajo
 extends Node2D
 
 const DURA := 0.17    # lo que tarda en barrer y apagarse
+# El de un arma Normal: blanco azulado, de la punta a la cola
+const BLANCO := [Color("#ffffff"), Color("#eef4f7"), Color("#cfdbe2"), Color("#9fb2bd"), Color("#6d808c")]
 const PUNTA := 0.9    # lo lejos que llega, de lo que llega el golpe
 # De cada gesto: "centro", desde dónde gira o sale (unidades desde el centro de Johnny: el pecho en el barrido, la cadera
 # en los golpes de arriba abajo y el pecho en la estocada) y, en los que giran de arriba abajo, de qué altura a cuál va
@@ -32,22 +34,26 @@ var ini := 0.0        # por dónde empieza el haz y por dónde acaba: en el barr
 var fin := 0.0        # la subida, la altura (en radianes); en la estocada, la parte del alcance
 var tonos: Array
 var t := 0.0
+var dura := DURA
 
 
-# El tajo de un golpe de "w" (los datos del arma con su calidad, johnny.arma()) hacia "hacia"
-static func lanzar(johnny: Node2D, hacia: float, w: Dictionary) -> void:
+# El tajo de un golpe de "w" (los datos del arma con su calidad, johnny.arma()) hacia "hacia". "paso": cuál de los de
+# combate.gd es: el de "espejo" va al revés, el de "giro" da la vuelta entera y los fuertes son más gruesos
+static func lanzar(johnny: Node2D, hacia: float, w: Dictionary, paso := {}) -> void:
 	var calidad: int = w.get("calidad", 0)
-	if calidad <= 0:
-		return
 	var tajo := Tajo.new()
 	tajo.angulo = hacia
 	tajo.radio = w.alcance * PUNTA
-	tajo.grueso = Armas.AURA[calidad].tajo
-	tajo.tonos = Armas.traza(calidad)
-	tajo.gesto = w.get("gesto", "barrido")
+	tajo.grueso = Armas.AURA[calidad].get("tajo", 2) + (2 if paso.has("fuerte") else 0)
+	tajo.tonos = Armas.traza(calidad) if calidad > 0 else BLANCO
+	tajo.gesto = "barrido" if paso.has("giro") else w.get("gesto", "barrido")
 	var g: Dictionary = GESTOS[tajo.gesto]
 	tajo.position = g.centro
-	if tajo.gesto == "barrido":
+	if paso.has("giro"):
+		tajo.dura = DURA * 1.6
+		tajo.ini = hacia
+		tajo.fin = hacia - TAU
+	elif tajo.gesto == "barrido":
 		# de su derecha a su izquierda (en la pantalla, la "y" va hacia abajo: su derecha es el ángulo de más)
 		var mitad := deg_to_rad(w.arco) / 2.0
 		tajo.ini = hacia + mitad
@@ -58,6 +64,10 @@ static func lanzar(johnny: Node2D, hacia: float, w: Dictionary) -> void:
 	else:
 		tajo.ini = deg_to_rad(g.de)
 		tajo.fin = deg_to_rad(g.a)
+	if paso.has("espejo") and tajo.gesto != "estocada":
+		var antes := tajo.ini
+		tajo.ini = tajo.fin
+		tajo.fin = antes
 	johnny.add_child(tajo)
 
 
@@ -70,14 +80,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	t += delta
-	if t >= DURA:
+	if t >= dura:
 		queue_free()
 		return
 	queue_redraw()
 
 
 func _draw() -> void:
-	var k := t / DURA
+	var k := t / dura
 	# la punta va rápido al principio (más despacio al llegar) y la cola la sigue y se la come
 	var punta := lerpf(ini, fin, 1.0 - pow(1.0 - minf(k / 0.6, 1.0), 2.0))
 	var cola := lerpf(ini, fin, pow(clampf((k - 0.1) / 0.9, 0.0, 1.0), 2.0))

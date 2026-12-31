@@ -20,8 +20,7 @@ en una línea.
 - `personajes/`: `johnny.tscn`, un `zombi_<tipo>.tscn` por tipo (sus números en el Inspector) y uno por jefe. Los
   shaders: `cintura` (Johnny partido por la cintura al golpear andando, solo para un arma de golpe que no traiga ese
   golpe dibujado entero: las cinco de ahora lo traen, `ataqueandando_<dirección>`, de `tools/golpe_andando.py`, y
-  `johnny.atacar` usa ese; `johnny.acompasar_golpe` cambia entre el de pie y el de andando si se para o echa a andar a
-  mitad. Si no lo trae, qué es pierna lo dice la imagen
+  `combate.gd` (`poner`) usa ese o el de pie según ande o no. Si no lo trae, qué es pierna lo dice la imagen
   `assets/sprites/<hoja>-piernas.png` de cada arma de golpe, que saca `tools/piernas.py` y pone `johnny.poner_mascara_piernas`;
   de ella se pintan las piernas de andar y con ella se le quitan las suyas al golpe; prueba: `--captura --ataque-andando`;
   incluye `quemaduras.gdshaderinc` para arder
@@ -56,6 +55,10 @@ en una línea.
 - `ui/inventario/`: las 8 piezas de abajo de `ui/inventario.gd` (10 dic; ver `inventario.gd`, más abajo).
 
 **Johnny y sus armas**
+- `combate.gd` (rama `combate-nuevo`): hijo de Johnny (`johnny.combate`) con el combate cuerpo a cuerpo: la cadena de cuatro
+  golpes, el cargado, la embestida, el imán hacia el que tiene delante, el parry y el dibujo de todo eso. Los números, arriba
+  del archivo; `johnny.gd` le pregunta en `atacar`, `golpear`, `animar`, `esquivar` y `recibir_dano`. Sale de `poc/combate`.
+  Prueba: `--combate`.
 - `johnny.gd`: moverse (18 nov: si se queda encajado más de 1 s, `desatascar` lo saca al hueco libre más cercano; `--atasco-johnny`), vida, apuntar y atacar (`tiro`, `blanco_en_linea`), recibir daño (`recibir_dano(cantidad,
   quien, peligro)`; quién le ha quitado vida la última vez queda en `golpe_de`: un enemigo, por su meta `"tipo"`, que
   lee `Bestiario.de` y le ponen al nacer `partida.meter_zombi`, la modista a sus maniquíes y los jefes al mutar; o un

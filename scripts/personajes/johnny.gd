@@ -40,7 +40,7 @@ signal murio
 signal arma_cambiada(texto: String)            # el cartel del arma (y sus balas) de la pantalla escucha esta
 signal resucito                                # Desfibrilador: la partida saca el aviso
 
-const ARRANQUE := 14.0     # lo rápido que llega a su velocidad (y frena): igual que en el juego
+const ARRANQUE := 20.0     # lo rápido que llega a su velocidad (y frena); en el juego JS y hasta el combate nuevo, 14
 # Unidades que avanza en un ciclo de andar (dos pasos), según hacia dónde da el paso. Medido en el dibujo: de lado
 # el pie apoyado se va hacia atrás más que de frente o de espaldas. Con 140 (lo del juego viejo) los pies patinaban
 # y parecía que flotaba; pegados del todo serían 62 y 52, pero las piernas irían a toda prisa: esto es el término medio
@@ -54,8 +54,8 @@ const INVULNERABLE := 0.7  # segundos sin recibir daño después de un zarpazo (
 # huye del zombi rápido (165); con dos, ya no. En el JS era 0,25 (aquí serían 210, 158 y 105)
 const LENTO_TERCIO := 0.15
 const SALTO := 64.0         # si se mueve más que esto de una vez, es que le han llevado (otra habitación, un evento)
-const ESQUIVA := 0.16      # lo que dura el acelerón de la esquiva
-const ESQUIVA_RAPIDEZ := 3.3   # x su velocidad durante la esquiva
+const ESQUIVA := 0.17      # lo que dura el acelerón de la esquiva
+const ESQUIVA_RAPIDEZ := 4.0   # x su velocidad durante la esquiva (de media: sale más deprisa de lo que acaba)
 const REGENERA_CADA := 10.0 # Ajolote: segundos entre cura y cura (hasta el 27 oct, 3; hasta el 11 nov, 5: el talento se redujo a la mitad)
 const REGENERA_TOPE := 0.5 # Ajolote: solo cura hasta esta parte de la vida máxima (M15, 28 oct: antes, hasta llenarla)
 const NINJA_ESPERA := 5.0  # Ninja: segundos como poco entre golpe y golpe (las esquivas de en medio no pegan; hasta el 28 oct, 3)
@@ -121,6 +121,8 @@ var despedido_t := 0.0     # sin poder usar el arma de fuego (el sello de la dir
 var esquiva_t := 0.0       # lo que le queda al acelerón de la esquiva (0 = no está esquivando)
 var atascado_t := 0.0      # lo que lleva queriendo andar sin moverse (desatascar)
 var esquiva_espera := 0.0  # lo que falta para poder esquivar otra vez
+var esquiva_deuda := 0.0   # lo que falta para tener las dos esquivas (se pueden dar dos seguidas: esquivar())
+var esquiva_v := Vector2.ZERO   # la velocidad media del acelerón en curso
 var esquiva_dir := Vector2.DOWN
 var estela_t := 0.0        # para soltar las copias transparentes de la estela
 var sola_t := 0.0          # Reflejos: lo que falta para la siguiente esquiva automática
@@ -203,12 +205,16 @@ const ALTO_DIBUJO := 44.0   # lo que mide en píxeles del dibujo, de los pies a 
 # veneno del gordo (su moco y el charco que deja al reventar), el ácido de la fregona de la portera y la porquería del Glotón
 const CORROEN := ["veneno", "acido", "porqueria"]
 
+var combate := Combate.new()   # los golpes, el parry y lo demás del combate cuerpo a cuerpo (combate.gd)
+
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var efectos: AnimatedSprite2D = $Efectos   # fogonazo, humo y casquillo al disparar andando
 @onready var piernas: AnimatedSprite2D = $Sprite/Piernas   # las piernas andando debajo de un golpe (cintura.gdshader)
 
 
 func _ready() -> void:
+	combate.name = "Combate"
+	add_child(combate)
 	mirilla_mando = Sprite2D.new()
 	mirilla_mando.texture = Raton.dibujar(1)
 	mirilla_mando.scale = Vector2(2, 2)   # (cada píxel del dibujo, 2 unidades, como los demás dibujos del juego)
@@ -479,13 +485,14 @@ func _physics_process(delta: float) -> void:
 	espera -= delta
 	invulnerable -= delta
 	esquiva_espera -= delta
+	esquiva_deuda = maxf(esquiva_deuda - delta, 0.0)
 	ninja_t -= delta
 	pararrayos_t -= delta
 	sola_t -= delta
 	levantado_t -= delta
 	despedido_t -= delta
-	# Parpadea mientras es invulnerable (medio transparente a ratos)
-	sprite.modulate.a = 0.45 if invulnerable > 0.0 and int(invulnerable * 18.0) % 2 == 0 else 1.0
+	# Parpadea mientras es invulnerable (medio transparente a ratos; dando un golpe no, que tiene que verse)
+	sprite.modulate.a = 0.45 if invulnerable > 0.0 and not combate.posando and int(invulnerable * 18.0) % 2 == 0 else 1.0
 	# El retroceso de disparar andando: el dibujo entero va un poquito hacia atrás y vuelve enseguida
 	var atras := Vector2.ZERO
 	if patada_t >= 0.0:
@@ -499,6 +506,10 @@ func _physics_process(delta: float) -> void:
 		if giro_t < arranque:
 			var fuerza := 0.5 + giro_t / arranque
 			atras += Vector2(randf_range(-fuerza, fuerza), randf_range(-fuerza, fuerza)).round()
+	combate.contar(delta)
+	atras += combate.temblor()
+	# al esquivar se estira a lo largo; al acabar, vuelve
+	sprite.scale = sprite.scale.lerp(Vector2(2.24, 1.8) if esquiva_t > 0.0 and vivo else Vector2(2, 2), 0.3)
 	sprite.position = Vector2(0, 16) + atras
 	efectos.position = sprite.position
 	if not vivo:
@@ -580,18 +591,20 @@ func _physics_process(delta: float) -> void:
 
 	# Lo que pide el jugador: un vector de largo 0 a 1 (el stick a medias da menos de 1)
 	var pedido := Input.get_vector("izquierda", "derecha", "arriba", "abajo")
-	if Input.is_action_just_pressed("esquivar") and esquiva_espera <= 0.0:
-		esquivar(pedido)
+	combate.mandos(pedido)   # (esquivar y parar)
 	if esquiva_t > 0.0:
 		# Durante la esquiva va lanzado, dejando una estela; al acabar frena (y Ninja pega)
+		if esquiva_v != Vector2.ZERO:
+			velocity = esquiva_v * lerpf(0.7, 1.3, clampf(esquiva_t / ESQUIVA, 0.0, 1.0))
 		esquiva_t -= delta
-		estela_t -= delta
-		if estela_t <= 0.0:
-			estela_t = 0.03
-			soltar_estela()
-		if esquiva_t <= 0.0 and stats.ninja and ninja_t <= 0.0:
-			ninja_t = NINJA_ESPERA
-			golpe_ninja()
+		dejar_estela(delta)
+		if esquiva_t <= 0.0:
+			acabar_esquiva()
+	elif combate.lanzado():
+		# echándose encima del que va a golpear (el imán, combate.gd)
+		velocity = combate.golpe.avance
+		if velocity.length() > 500.0:
+			dejar_estela(delta)
 	else:
 		# Acelera suave hacia la velocidad deseada, como en el juego
 		# (en la lejía cuesta frenar y girar: menos agarre)
@@ -604,6 +617,7 @@ func _physics_process(delta: float) -> void:
 		rapidez *= Skins.rapidez(skin)   # (la mascota, skins.gd: un 15 % más)
 		if girando():
 			rapidez *= arma().get("lenta", 1.0)   # la gatling pesa: mientras dispara, anda más despacio
+		rapidez *= combate.frena()   # (golpeando, cargando o parando)
 		velocity += (pedido * rapidez - velocity) * k
 	# move_and_slide mueve el cuerpo y, si choca con una pared, lo hace resbalar a lo largo de ella
 	move_and_slide()
@@ -621,9 +635,11 @@ func _physics_process(delta: float) -> void:
 	# El golpe cuerpo a cuerpo hace daño cuando el arma llega a su sitio, no al empezar a moverla
 	if ataque_t >= 0.0:
 		ataque_t += delta
-		if golpe_pendiente and ataque_t >= ataque_dur * arma().momento:
+		if golpe_pendiente and ataque_t >= combate.golpe.impacto:
+			if combate.lanzado():
+				velocity *= 0.15   # (llega y se planta)
 			golpe_pendiente = false
-			golpear(golpe_angulo)
+			golpear(golpe_angulo, combate.golpe)
 		if ataque_t >= ataque_dur:
 			ataque_t = -1.0
 
@@ -661,16 +677,38 @@ func poner_sin_armas() -> void:
 	sprite.play("reposo_" + direccion)
 
 
-# La esquiva: sale lanzado hacia donde se mueve (o, quieto, hacia donde mira) y un momento no le hacen daño
+# La esquiva: sale lanzado hacia donde se mueve (o, quieto, hacia donde mira) y un momento no le hacen daño. Corta lo que
+# estuviera haciendo (un golpe, la carga, el parry). Se pueden dar dos seguidas: cada una tarda stats.esquiva_espera en
+# volver, y la segunda no empieza a contar hasta que ha vuelto la primera
 func esquivar(pedido: Vector2) -> void:
+	combate.cortar()
 	esquiva_dir = pedido.normalized() if pedido.length() > 0.1 else Vector2.from_angle(DIRS.find(direccion) * PI / 4)
-	velocity = esquiva_dir * stats.velocidad * ESQUIVA_RAPIDEZ * rapidez_dev
+	esquiva_v = esquiva_dir * stats.velocidad * ESQUIVA_RAPIDEZ * rapidez_dev
+	velocity = esquiva_v
 	esquiva_t = ESQUIVA
-	esquiva_espera = stats.esquiva_espera
+	esquiva_deuda = minf(esquiva_deuda, stats.esquiva_espera) + stats.esquiva_espera
+	esquiva_espera = maxf(ESQUIVA + 0.04, esquiva_deuda - stats.esquiva_espera)
 	invulnerable = maxf(invulnerable, 0.3)
 	estela_t = 0.0
 	Sonido.tocar("esquiva")
 	Tactil.vibracion()
+
+
+# Acaba el acelerón (o lo corta una embestida): Ninja pega
+func acabar_esquiva() -> void:
+	esquiva_t = 0.0
+	esquiva_v = Vector2.ZERO
+	if stats.ninja and ninja_t <= 0.0:
+		ninja_t = NINJA_ESPERA
+		golpe_ninja()
+
+
+# La estela de cuando va lanzado: una copia cada poco
+func dejar_estela(delta: float) -> void:
+	estela_t -= delta
+	if estela_t <= 0.0:
+		estela_t = 0.03
+		soltar_estela()
 
 
 # Una copia de Johnny, azulada y medio transparente, que se queda atrás y se apaga
@@ -679,6 +717,7 @@ func soltar_estela() -> void:
 	copia.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	copia.centered = sprite.centered
 	copia.offset = sprite.offset
+	copia.flip_h = sprite.flip_h
 	copia.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# entera (sin partir por la cintura)
 	var material: ShaderMaterial = sprite.material.duplicate()
@@ -776,7 +815,7 @@ func apuntar_libre() -> void:
 		apunte = get_global_mouse_position() - global_position
 		if apunte.length() < 1.0:
 			apunte = Vector2.ZERO   # con el ratón justo encima de Johnny no hay hacia dónde
-	elif ataca and Controles.con_mando:
+	elif (ataca or combate.atento()) and Controles.con_mando:
 		# RT con el stick suelto (14 nov, lo pidió el dueño): hacia donde mira Johnny (al andar, hacia donde anda; quieto,
 		# hacia donde miró la última vez). Con el stick empujado, hacia la mirilla (arriba)
 		apunte = Vector2.from_angle(DIRS.find(direccion) * PI / 4)
@@ -785,7 +824,11 @@ func apuntar_libre() -> void:
 		return
 	direccion = direccion_de(apunte)   # mira hacia donde apunta aunque ande hacia otro lado
 	# (delante de un mueble o una puerta también se ataca: se usan con E, B en el mando o su botón en el móvil)
-	if ataca:
+	# Con un arma de cuerpo a cuerpo, cada toque es un golpe y mantener carga (combate.gd); el joystick del móvil, que es a
+	# la vez apuntar y atacar, encadena golpes solo
+	if mano == "cuerpo" and not (Tactil.activo and Tactil.con_dedo):
+		combate.boton(ayuda_apunte(apunte.angle()))
+	elif ataca:
 		intentar_atacar(ayuda_apunte(apunte.angle()))
 
 
@@ -809,7 +852,8 @@ func ayuda_apunte(angulo: float) -> float:
 # Ataca hacia ese ángulo si ya puede (ha pasado el hueco entre ataques y, si es de fuego, tiene bala). El lanzallamas,
 # en cada paso en que se ataca con él, echa fuego. En el garaje del reto del día, el arma que hoy no vale no ataca
 # (garaje.gd, la condición del día): solo el aviso
-func intentar_atacar(angulo: float) -> void:
+# "a_mano": lo pide el botón (combate.gd); si no, sale solo (asistido, móvil, bot)
+func intentar_atacar(angulo: float, a_mano := false) -> void:
 	if Garaje.prohibido(huecos[mano]):
 		Garaje.avisar(self)
 		return
@@ -823,7 +867,13 @@ func intentar_atacar(angulo: float) -> void:
 		if giro_t < w.arranque:
 			direccion = direccion_de(Vector2.from_angle(angulo))
 			return
-	if espera > 0.0 or not (w.tipo == "cuerpo" or lista_para_disparar()):
+	if w.tipo == "cuerpo":
+		if combate.puede(a_mano):
+			direccion = direccion_de(Vector2.from_angle(angulo))
+			atacar(angulo)
+			espera = combate.hueco(a_mano)
+		return
+	if espera > 0.0 or combate.parry_t > 0.0 or not lista_para_disparar():
 		return
 	direccion = direccion_de(Vector2.from_angle(angulo))
 	if w.has("deposito"):
@@ -923,25 +973,20 @@ func buscar_objetivo(w: Dictionary) -> Node2D:
 func atacar(angulo: float) -> void:
 	var w := arma()
 	ataque_t = 0.0
-	var nombre := "ataque_" + direccion
-	# Golpea mientras anda: si la hoja del arma trae ese golpe dibujado entero, con las piernas andando
-	# (tools/golpe_andando.py: lo traen las cinco armas de golpe), se usa ese y no hace falta partirlo por la cintura
-	if w.tipo == "cuerpo" and velocity.length() > 20.0 and sprite.sprite_frames.has_animation("ataqueandando_" + direccion):
-		nombre = "ataqueandando_" + direccion
-	var largo_anim := sprite.sprite_frames.get_frame_count(nombre) / sprite.sprite_frames.get_animation_speed(nombre)
 	if w.tipo == "cuerpo":
-		# La animación del golpe dura medio segundo como mucho (la motosierra, su "golpe_dura": se ve subir), y nunca
-		# más que el hueco entre golpes
-		ataque_dur = minf(w.get("golpe_dura", 0.5), 0.95 / w.ritmo)
-		Sonido.tocar("barrido")
+		# cuál de la cadena toca, lo que dura y el dibujo los lleva combate.gd
+		golpe_angulo = combate.empezar(angulo, w)
 		golpe_pendiente = true
-		golpe_angulo = angulo
-	else:
-		disparar(angulo)
-		# La bala ya ha salido: la animación solo acompaña, y nunca dura más que el hueco entre disparos
-		ataque_dur = minf(largo_anim, 0.95 / w.ritmo)
+		ataque_dur = combate.golpe.dura
+		Sonido.tocar("barrido")
+		return
+	var nombre := "ataque_" + direccion
+	var largo_anim := sprite.sprite_frames.get_frame_count(nombre) / sprite.sprite_frames.get_animation_speed(nombre)
+	disparar(angulo)
+	# La bala ya ha salido: la animación solo acompaña, y nunca dura más que el hueco entre disparos
+	ataque_dur = minf(largo_anim, 0.95 / w.ritmo)
 	var ritmo_anim := largo_anim / ataque_dur
-	if w.tipo == "fuego" and velocity.length() > 20.0:
+	if velocity.length() > 20.0:
 		# Disparando mientras anda: sigue andando y los efectos del disparo se pintan encima (si su hoja no los
 		# tiene, sigue andando sin gesto y sin retroceso)
 		ataque_t = -1.0   # las piernas siguen con la animación de andar
@@ -956,10 +1001,6 @@ func atacar(angulo: float) -> void:
 				patada = -Vector2.from_angle(angulo) * PATADA * (1.6 if w.get("perdigones", 1) > 1 else 1.0)
 				patada_t = 0.0
 	else:
-		if sprite.animation.begins_with("andar"):
-			# Si golpea andando, las piernas siguen el paso desde donde iba (animar() las enseña)
-			piernas.play(sprite.animation)
-			piernas.set_frame_and_progress(sprite.frame, sprite.frame_progress)
 		sprite.speed_scale = ritmo_anim
 		sprite.play(nombre)
 		sprite.set_frame_and_progress(0, 0.0)
@@ -967,14 +1008,21 @@ func atacar(angulo: float) -> void:
 
 # Golpe cuerpo a cuerpo: pega a todos los zombis que estén dentro del abanico (meleeHit en el juego). Con una Épica,
 # el golpe de gracia: cada Armas.TRUCO.gracia golpes que dan, ese es crítico seguro para todos los que pilla, con un
-# destello morado
-func golpear(angulo: float) -> void:
+# destello morado. "paso": cuál de los golpes de combate.gd es (lo que quita, lo que empuja, si es en redondo); vacío, uno
+# normal con todo el daño del arma
+func golpear(angulo: float, paso := {}) -> void:
 	var w := arma()
+	if paso.has("giro"):   # (en redondo, llega un poco más)
+		w.arco = 360.0
+		w.alcance *= 1.12
+	elif paso.has("cargado"):
+		w.arco = minf(w.arco + 30.0, 360.0)
+		w.alcance *= 1.2
 	var mitad := deg_to_rad(w.arco) / 2.0
 	var tocados := 0
 	var fuerte := false   # algún golpe crítico o que mata (el parón dura más)
 	var de_gracia: bool = w.calidad >= Armas.EPICA and gracia >= Armas.TRUCO.gracia - 1
-	Tajo.lanzar(self, angulo, w)   # (el golpe de un arma mejorada deja su estela del color de la calidad)
+	Tajo.lanzar(self, angulo, w, paso)   # (la estela del golpe, del color de la calidad del arma)
 	for zombi in get_tree().get_nodes_in_group("zombis"):
 		var hacia: Vector2 = zombi.global_position - global_position
 		var distancia := hacia.length()
@@ -983,9 +1031,10 @@ func golpear(angulo: float) -> void:
 		# angle_difference da lo que hay que girar de un ángulo al otro (de -180° a 180°)
 		var desvio := absf(angle_difference(angulo, hacia.angle()))
 		if desvio <= mitad + 0.2 or distancia < zombi.radio + 12.0:
-			var dano := con_critico(w.dano, de_gracia)
-			Zombi.critico = dano > roundi(w.dano)   # (su número sale en amarillo)
-			zombi.recibir_golpe(dano, hacia.normalized() * EMPUJE * w.empuje)
+			var normal: float = maxf(1.0, w.dano * combate.fuerza(zombi, paso))
+			var dano := con_critico(normal, de_gracia)
+			Zombi.critico = dano > roundi(normal)   # (su número sale en amarillo)
+			zombi.recibir_golpe(dano, hacia.normalized() * EMPUJE * w.empuje * paso.get("empuje", 1.0))
 			var vida = zombi.get("vida")
 			if Zombi.critico or (vida != null and vida <= 0):
 				fuerte = true
@@ -1004,8 +1053,11 @@ func golpear(angulo: float) -> void:
 		Sonido.tocar("porrazo")
 		# el parón del golpe: más largo cuanto más pesa el arma ("parada" en armas.gd), si es crítico o mata, y mucho más
 		# el golpe de gracia; y el temblor (como en el JS): más fuerte cuantos más pilla
-		Temblor.parar(PARADA_GRACIA if de_gracia else w.get("parada", 0.05) + (PARADA_FUERTE if fuerte else 0.0))
-		Temblor.temblar(3.0 + tocados)
+		if de_gracia:
+			Temblor.parar(PARADA_GRACIA)
+			Temblor.temblar(3.0 + tocados)
+		else:
+			combate.impacto(paso, w.get("parada", 0.05), tocados, fuerte)
 
 
 # Pegado a una pared (o a un mueble), la boca del arma queda al otro lado: la bala nacería ya pasada la pared y la
@@ -1416,6 +1468,7 @@ func sostener(hueco: String) -> void:
 	preparar_fogonazo()
 	sin_balas_sola = false
 	recargando = 0.0
+	combate.cortar()
 	ataque_t = -1.0
 	golpe_pendiente = false
 	efectos.hide()
@@ -1455,28 +1508,11 @@ func avisar_arma() -> void:
 
 func animar() -> void:
 	var rapidez := velocity.length()
-	# Mientras dura el ataque se deja su animación (se puso al empezarlo). Si es un golpe y va andando, el
-	# cuerpo da el golpe y las piernas siguen andando debajo, para que no parezca que flota
-	if ataque_t >= 0.0:
-		# (con el golpe dibujado entero andando, no se parte: ver acompasar_golpe)
-		var partir: bool = rapidez > 20.0 and arma().tipo == "cuerpo" and not acompasar_golpe(rapidez)
-		partir_cintura(partir)
-		if partir:
-			var p := paso()
-			var andar: String = "andar_" + p[0]
-			if piernas.animation != andar:
-				var fotograma := piernas.frame
-				piernas.play(andar)
-				piernas.set_frame_and_progress(fotograma % piernas.sprite_frames.get_frame_count(andar), 0.0)
-			piernas.speed_scale = ritmo_andar(piernas, rapidez) * p[1]
+	if combate.pintar(rapidez):   # (golpeando, cargando o parando con un arma de cuerpo a cuerpo)
 		return
-	if piernas.visible:
-		# Acaba un golpe dado andando: sigue con el paso por donde iban las piernas
-		partir_cintura(false)
-		if rapidez > 20.0:
-			var andar := "andar_" + direccion
-			sprite.play(andar)
-			sprite.set_frame_and_progress(piernas.frame % sprite.sprite_frames.get_frame_count(andar), piernas.frame_progress)
+	# Mientras dura el disparo se deja su animación (se puso al empezarlo)
+	if ataque_t >= 0.0:
+		return
 	if rapidez > 20.0:
 		cambiar_animacion("andar_" + direccion)
 		# Entero no puede girar las piernas: si va de espaldas a donde mira, el paso va marcha atrás
@@ -1485,24 +1521,6 @@ func animar() -> void:
 		# quieto echando fuego con el lanzallamas: en la postura de apuntar, sin respirar
 		cambiar_animacion(("quieto_" if llamarada.pedida else "reposo_") + direccion)
 		sprite.speed_scale = 1.0
-
-
-# Mientras golpea con un arma que trae el golpe andando dibujado entero ("ataqueandando_<dirección>"): si echa a andar a
-# mitad del golpe de pie, o se para a mitad del golpe andando, cambia de uno a otro por donde iba, para que no dé el
-# golpe andando con las piernas quietas ni al revés. Dice si la hoja tiene ese golpe (y entonces no se parte por la cintura)
-func acompasar_golpe(rapidez: float) -> bool:
-	var hacia := String(sprite.animation).get_slice("_", 1)
-	var hoja := sprite.sprite_frames
-	if arma().tipo != "cuerpo" or not hoja.has_animation("ataqueandando_" + hacia) or not hoja.has_animation("ataque_" + hacia):
-		return false
-	var toca := ("ataqueandando_" if rapidez > 20.0 else "ataque_") + hacia
-	if sprite.animation != toca:
-		var dibujos := hoja.get_frame_count(toca)
-		var por_donde := clampf(ataque_t / ataque_dur, 0.0, 0.999) * dibujos
-		sprite.play(toca)
-		sprite.speed_scale = dibujos / hoja.get_animation_speed(toca) / ataque_dur
-		sprite.set_frame_and_progress(int(por_donde), por_donde - int(por_donde))
-	return true
 
 
 # El lanza ácido gotea por la boquilla (goteo.gd) mientras lo lleva en la mano de pie, sin echar el chorro y con
@@ -1550,7 +1568,7 @@ func paso() -> Array:
 # sin andar, atacar ni rodar, y luego se levanta. No quita vida (lo malo es lo que pase mientras). Rodando no se
 # tropieza, ni recién levantado. Devuelve si se ha caído
 func caer(segundos: float) -> bool:
-	if not vivo or esquiva_t > 0.0 or caido_t > 0.0 or levantado_t > 0.0 or Skins.firme(skin):   # (el antidisturbios, no)
+	if not vivo or combate.parado_t > 0.0 or esquiva_t > 0.0 or caido_t > 0.0 or levantado_t > 0.0 or Skins.firme(skin):   # (el antidisturbios, no)
 		return false
 	var iba := velocity
 	quedarse_quieto()
@@ -1632,6 +1650,7 @@ func actualizar_estrellas() -> void:
 # Se queda quieto del todo (la presentación del jefe, ui/presentacion.gd): corta el golpe o el disparo que llevara a
 # medias y deja el dibujo en reposo, para que no siga moviendo las piernas mientras está parado
 func quedarse_quieto() -> void:
+	combate.cortar()
 	velocity = Vector2.ZERO
 	ataque_t = -1.0
 	golpe_pendiente = false
@@ -1692,7 +1711,7 @@ func vestir(id: String) -> void:
 # corriente, explosiones). Sin tipo: lo que se lanza puede llegar cuando su dueño ya no está. "peligro": lo que no es
 # de nadie, para el cartel de derrota (Menus.PELIGROS: "agua", "cable", "granada"; la explosión del dinamitero, el suyo)
 func recibir_dano(cantidad: int, quien = null, peligro := "") -> void:
-	if not vivo or invulnerable > 0.0:
+	if not vivo or combate.para(quien, peligro) or invulnerable > 0.0:
 		return
 	# Reflejos: cada pocos segundos, un golpe se esquiva solo
 	if stats.esquiva_sola > 0 and sola_t <= 0.0:
@@ -1756,7 +1775,7 @@ func devolver(quien) -> void:
 # cualquier charco sin que le pase nada. Con la skin del bombero, el fuego tampoco (lo demás del charco, sí); con la del
 # antidisturbios, "tirado" (lo que ponen las cargas y los golpes que tumban) tampoco
 func pisar(estados_charco: Dictionary) -> void:
-	if vivo and esquiva_t <= 0.0:
+	if vivo and esquiva_t <= 0.0 and combate.parado_t <= 0.0:
 		var pisados := estados_charco
 		if ignifugo() and pisados.has("fuego"):
 			pisados = estados_charco.duplicate()
@@ -1785,7 +1804,7 @@ func contar_a_la_vista() -> void:
 
 # Un empujón (el fregonazo de la portera, su grito): se suma a su velocidad y su frenada lo va parando
 func empujar(fuerza: Vector2) -> void:
-	if vivo:
+	if vivo and combate.parado_t <= 0.0:   # (el golpe parado tampoco empuja)
 		velocity += fuerza
 
 

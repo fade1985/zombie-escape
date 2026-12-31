@@ -58,13 +58,14 @@ func temblar(fuerza: float) -> void:
 	cantidad = maxf(cantidad, fuerza * intensidad())
 
 
-func parar(segundos: float) -> void:
+# "seguido": sin el respiro (los golpes de la cadena de Johnny, combate.gd: tienen que pesar todos igual)
+func parar(segundos: float, seguido := false) -> void:
 	var ahora := Time.get_ticks_msec()
 	var escala := intensidad()
 	if get_tree().paused or escala <= 0.0:
 		return
 	if hasta == 0:
-		if segundos <= CORTO and ahora - acabo < RESPIRO:   # (lo corto o largo que es, sin contar el ajuste)
+		if not seguido and segundos <= CORTO and ahora - acabo < RESPIRO:   # (lo corto o largo que es, sin contar el ajuste)
 			return
 		empezo = ahora
 	hasta = maxi(hasta, empezo + roundi(segundos * escala * 1000.0))

@@ -214,6 +214,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Sala de servidores · Salão de servidores · Controle de acesso · Sala elétrica · Climatização · Sala de programação |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zona de resíduos · RESÍDUOS · Galpão de contêineres · Coleta de resíduos · Depósito de mutagênico · Sala da compactadora |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | o legista · o não morto |
+| Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | Aparar · APAROU! · NA HORA! |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
 | control de productividad · refuerzos | controle de produtividade · reforços |

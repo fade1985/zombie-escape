@@ -3,7 +3,7 @@
 #   - Abajo a la derecha, según el modo de atacar: esquivar en el asistido (la ayuda "Disparo asistido": como ataca solo, el botón que más
 #     se usa va donde descansa el pulgar, y lo demás más cerca a su alrededor) y un joystick derecho en el
 #     libre (apunta y dispara).
-#   - Alrededor, en arco: esquivar, las dos armas (tocar la otra la saca; tocar la de fuego que ya está en la
+#   - Alrededor, en arco: el parry (el escudo), esquivar, las dos armas (tocar la otra la saca; tocar la de fuego que ya está en la
 #     mano, recarga) y lanzar (se arrastra desde él para apuntar y se suelta para tirar), con el ⇄ al lado
 #     para cambiar lo que se lanza.
 #   - Arriba a la derecha: el inventario y la pausa; y, a su izquierda, las vendas y el
@@ -166,6 +166,7 @@ func botones() -> Dictionary:
 	var arriba := func(desde_derecha: float) -> Vector2: return Vector2(s.x - desde_derecha * k, 14.0 + 22.0 * k)
 	var b := {
 		"esquivar": [en_arco.call(180.0, 140.0), 44.0 * k],
+		"parry": [en_arco.call(143.0, 148.0), 34.0 * k],
 		"cuerpo": [en_arco.call(218.0, 145.0), 34.0 * k],
 		"fuego": [en_arco.call(252.0, 145.0), 34.0 * k],
 		"lanzar": [en_arco.call(288.0, 145.0), 38.0 * k],
@@ -176,6 +177,7 @@ func botones() -> Dictionary:
 		# Sin botón grande (ataca solo): esquivar, el que más se usa, va a la esquina, donde descansa el
 		# pulgar, más grande; y las armas y lanzar, en arco a su alrededor y más cerca
 		b.esquivar = [c, 54.0 * k]
+		b.parry = [en_arco.call(145.0, 115.0), 34.0 * k]
 		b.cuerpo = [en_arco.call(190.0, 115.0), 34.0 * k]
 		b.fuego = [en_arco.call(235.0, 115.0), 34.0 * k]
 		b.lanzar = [en_arco.call(280.0, 115.0), 38.0 * k]
@@ -282,7 +284,7 @@ func pulsar(nombre: String, abajo: bool) -> void:
 	else:
 		pulsados.erase(nombre)
 	match nombre:
-		"esquivar", "atacar", "cambiar_lanzable":
+		"esquivar", "parry", "atacar", "cambiar_lanzable":
 			accion(nombre, abajo)
 		"lanzar":
 			accion("lanzar", abajo)
@@ -339,7 +341,7 @@ func soltar_todo() -> void:
 	ejes("apuntar", apunte)
 	soltar_apunte = 0
 	# solo las que estén apretadas: soltar una que no lo está cuenta igual como "soltada" (y lanzaba un molotov)
-	for nombre in ["esquivar", "atacar", "lanzar", "cambiar_lanzable", "recargar", "cambiar_arma"]:
+	for nombre in ["esquivar", "parry", "atacar", "lanzar", "cambiar_lanzable", "recargar", "cambiar_arma"]:
 		if Input.is_action_pressed(nombre):
 			Input.action_release(nombre)
 
@@ -394,6 +396,10 @@ func dibujar() -> void:
 			"esquivar":
 				icono(donde, "dash", 52 * esc)
 				if johnny.esquiva_espera > 0.0:
+					Formas.disco(lienzo, donde, r, Color(0, 0, 0, 0.45))
+			"parry":
+				icono(donde, "talento-acero", 40 * esc)
+				if johnny.combate.parry_espera > 0.0 and johnny.combate.parry_t <= 0.0:
 					Formas.disco(lienzo, donde, r, Color(0, 0, 0, 0.45))
 			"cuerpo", "fuego":
 				icono(donde, Objetos.icono(johnny.huecos[nombre]), 40 * esc)

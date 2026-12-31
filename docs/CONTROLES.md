@@ -2,7 +2,7 @@
 
 ## Jugar
 
-El mando sigue lo habitual en juegos de dos sticks: gatillos para atacar (RT) y lanzar (LT), y esquivar también en
+El mando sigue lo habitual en juegos de dos sticks: gatillos para atacar (RT) y lanzar (LT), y el parry en
 LB para no soltar el stick derecho al apuntar. Todo se puede cambiar en Opciones.
 
 Lo que se enseña en pantalla sigue a lo último que ha tocado el jugador (`Controles.con_mando`, M44): un botón o un
@@ -14,17 +14,24 @@ cartel del final hablan igual de botones o de teclas. Se prueba con `-- --captur
 | Acción | Teclado y ratón | Mando |
 |---|---|---|
 | Moverse | WASD o flechas | stick izquierdo |
-| Esquivar | Espacio o Mayús | A o LB |
+| Esquivar (dos seguidas; corta el golpe que esté dando) | Espacio o Mayús | A |
+| Parry (parar el golpe justo antes de que llegue) | clic derecho o K | LB |
 | Atacar | ratón + clic o J; solo, con la ayuda *Disparo asistido* | RT. En el modo libre, con el stick derecho suelto, RT ataca hacia donde mira Johnny (sin mirilla); con el stick empujado (ataque fijado), sale una mirilla delante de Johnny y RT ataca hacia ella (14 nov). En el móvil, su joystick derecho sí ataca |
 | Interactuar: abrir y cerrar puertas de los baños y muebles de la sala de mantenimiento | E (desde el 13 nov; J y el clic solo atacan, también delante de un mueble o una puerta) | B (RT solo ataca) |
 | Cambiar de arma (cuerpo a cuerpo / distancia) | Z o rueda | Y |
 | Recargar | R | X |
-| Lanzar (mantener para apuntar, soltar para lanzar) | Q o clic derecho | LT |
+| Lanzar (mantener para apuntar, soltar para lanzar) | Q | LT |
 | Cambiar lo que se lanza (3 a mano) | F | RB |
 | Usar las vendas (curan 25) | 1 | cruceta izquierda |
 | Usar el botiquín (devuelve un tercio y cura 40) | 2 | cruceta derecha |
 | Inventario | Tab o I | Select |
 | Pausa | Esc | Start |
+
+**El combate cuerpo a cuerpo** (rama `combate-nuevo`, `personajes/combate.gd`; prueba `--combate`): cada toque de atacar es un
+golpe de una cadena de cuatro (el último, en redondo); mantener carga un golpe fuerte que sale al soltar (justo al
+llenarse, «¡JUSTO!», más fuerte); atacar mientras esquiva es una embestida; y el parry para el golpe, o lo que le
+lancen, si llega con la guardia abierta (0,24 s). Con *Disparo asistido* y con el joystick del móvil los golpes salen
+solos y seguidos, sin cargar. Las armas de fuego siguen disparando mientras se mantiene.
 
 El ratón, jugando (`ui/raton.gd`): en el modo asistido se esconde (solo sale mientras se apunta un lanzable con él); en
 el libre es una mirilla de pixel art; con un menú abierto, la flecha de siempre.
@@ -237,7 +244,7 @@ alrededor y se fija con un toque o un clic sin arrastrar (`ui/rueda_caja.gd`; lo
 
 `scripts/ui/tactil.gd`, solo mientras se juega. Joystick izquierdo (mitad izquierda de la pantalla); abajo a la
 derecha, según el modo: joystick derecho (libre, el de siempre) o esquivar grande (con *Disparo asistido*).
-En arco: esquivar, las dos armas (tocar la otra la saca; tocar la de a distancia en la mano recarga) y lanzar (arrastrar y
+En arco: el parry (el escudo), esquivar, las dos armas (tocar la otra la saca; tocar la de a distancia en la mano recarga) y lanzar (arrastrar y
 soltar), con el botoncito de cambiar lanzable; delante de un mueble de la sala de mantenimiento, encima, **Abrir**. Arriba a la derecha: inventario y pausa, y a su izquierda las vendas y el botiquín (solo salen si llevas; tocar uno lo usa). El botón del arma de fuego lleva las balas que le quedan en el cargador.
 El HUD (M114): abajo solo van los botones (las casillas de armas, lanzables y curas no salen: ya están en los botones); la
 vida con sus balas, arriba a la izquierda, con el minimapa debajo, y el nombre del sitio y la barra del jefe en el hueco de

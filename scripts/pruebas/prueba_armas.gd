@@ -3294,7 +3294,7 @@ func probar_sensacion() -> void:
 			await get_tree().process_frame
 			Captura.foto("captura-sensacion.png")
 			johnny.invulnerable = 1000.0
-	print("Parón al acertar: cuchillo, fregona, bate, bate que mata y golpe de gracia %s ms (esperado: [30, 50, 70, 100, 120])" % [duran])
+	print("Parón al acertar: cuchillo, fregona, bate, bate que mata y golpe de gracia %s ms (esperado: [21, 35, 49, 79, 120])" % [duran])
 
 	# 2) uno que no acierta (de espaldas al zombi), dos seguidos, el respiro y la pausa
 	await sin_paron()
@@ -3309,14 +3309,14 @@ func probar_sensacion() -> void:
 	acertar.call()
 	var lento := Engine.time_scale
 	acertar.call()
-	print("Sin acertar: parón %d ms (esperado: 0) · al acertar, el juego va a x%s (esperado: x0.03) · dos golpes seguidos: %d ms (esperado: 50, no se suman)" % [
+	print("Sin acertar: parón %d ms (esperado: 0) · al acertar, el juego va a x%s (esperado: x0.03) · dos golpes seguidos: %d ms (esperado: 35, no se suman)" % [
 		falla, lento, paron.call()])
 	await sin_paron(false)
 	acertar.call()
 	var en_respiro: int = paron.call()
 	await get_tree().create_timer(0.2).timeout
 	acertar.call()
-	print("Justo al acabar el parón, otro golpe: %d ms (esperado: 0, es el respiro) · un rato después: %d ms (esperado: 50)" % [
+	print("Justo al acabar el parón, otro golpe: %d ms (esperado: 35, la cadena no espera al respiro) · un rato después: %d ms (esperado: 35)" % [
 		en_respiro, paron.call()])
 	get_tree().paused = true
 	await get_tree().process_frame

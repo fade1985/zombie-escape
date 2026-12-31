@@ -56,6 +56,12 @@ const EFECTOS := {
 	"compra": {"fijo": true, "notas": [[880, 0.07, "cuadrada", 0.03], [1175, 0.1, "cuadrada", 0.03, 0, 0.07]]},   # buy
 	"no": {"fijo": true, "notas": [[150, 0.15, "cuadrada", 0.04, -40]]},                             # nope
 	"barrido": {"hueco": 40, "notas": [[520, 0.1, "triangulo", 0.035, -380]]},        # swing (cuerpo a cuerpo)
+	# el combate nuevo (combate.gd): levantar la guardia, parar un golpe, el golpe cargado lleno y el golpe fuerte
+	"alzar": {"notas": [[700, 0.07, "triangulo", 0.03, 500]]},
+	"parry": {"notas": [[2093, 0.3, "seno", 0.07, -20], [3136, 0.24, "seno", 0.045, -20], [4186, 0.16, "triangulo", 0.03, 0],
+		[110, 0.16, "seno", 0.12, -50]]},
+	"cargado": {"notas": [[880, 0.12, "seno", 0.045, 440], [1320, 0.16, "triangulo", 0.025, 220]]},
+	"golpazo": {"hueco": 40, "notas": [[110, 0.2, "seno", 0.13, -60], [900, 0.06, "ruido", 0.05, -600]]},
 	"porrazo": {"hueco": 40, "notas": [[150, 0.09, "cuadrada", 0.05, -70], [90, 0.12, "triangulo", 0.06, -30]]},
 	# la pistola suena distinta según dónde dispares (acustica_en, en mapa.gd): un chasquido de ruido, un golpe grave y lo
 	# que rebota. Seca al aire libre o entre muebles blandos; con eco en pasillos y salas grandes; con un rebote

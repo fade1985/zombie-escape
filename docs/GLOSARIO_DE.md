@@ -152,6 +152,7 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Serverraum · Serverhalle · Zugangskontrolle · Elektroraum · Klimatechnik · Programmierraum |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Abfallbereich · ABFALL · Containerhalle · Abfallannahme · Mutagenlager · Pressenraum |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | der Gerichtsmediziner · der Untote |
+| Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | Parieren · PARIERT! · PERFEKT! |
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |
 | control de productividad · refuerzos | Leistungskontrolle · Verstärkung |
