@@ -1,95 +1,94 @@
-"""Prepara el durmiente militar de 48 px (31 dic; sustituye al detallado de durmiente-militar-gpt) para tools/hoja_112.py.
+"""Prepara el durmiente militar de 48 px, con casco de camuflaje (31 dic), para tools/hoja_112.py.
 
-De assets/sources/durmiente-militar-48/ coge lo que dio PixelLab (rotaciones2/ y pixellab/<animación>/) y deja en
-animaciones/ los fotogramas ya elegidos y corregidos:
-  - rotaciones: la diagonal de frente, un píxel más baja; el perfil, con la cabeza dibujada a mano sobre la
-    forma de la de Johnny (perfil-nuevo.png: al de PixelLab le salía la frente y se le metía la nuca). Con esas vistas se
-    hicieron las animaciones: personaje 78459e42 de PixelLab y, las de perfil, 9cc2568f;
-  - andar: el tramo que encadena de cada dirección (el sur y el norte, de la toma de pasos largos);
-  - zarpazo, golpe y muerte: sin el fotograma 0 (la pose de pie) y con los arreglos de ORDEN;
-  - el pelo, que salió verde oscuro, a casi negro.
+De assets/sources/durmiente-militar-48/ coge lo que dio PixelLab (casco-camuflaje/, las vistas de pie, y
+pixellab-casco/<animación>/) y deja en animaciones/ los fotogramas elegidos:
+  - andar: el tramo que encadena de cada dirección;
+  - zarpazo, golpe y muerte: sin el fotograma 0 (la pose de pie);
+  - de cada dibujo, solo el cuerpo: lo suelto (la estela verde del zarpazo de frente) se quita.
+  - los ojos, blancos del todo, sin pupila ni iris (lo pidió el dueño).
+La versión sin casco (rotaciones2/ y pixellab/), con su receta, está en el commit 5eac72fd4.
 
 Uso (desde la carpeta del proyecto):
   py tools/durmiente_militar_48.py
   py tools/hoja_112.py durmiente-militar-48      → assets/sprites/zombi-militar
 """
-import colorsys, os, shutil
-from PIL import Image, ImageOps
+import os, shutil
+from PIL import Image
 
 RAIZ = 'assets/sources/durmiente-militar-48'
 SALIDA = f'{RAIZ}/animaciones'
 DIRS = ['south', 'south-east', 'east', 'north-east', 'north']
-# qué fotogramas de PixelLab se usan, en orden
-ANDAR = {'south': ('andar-largo', range(2, 11)), 'south-east': ('andar', range(2, 12)), 'east': ('andar', range(1, 12)),
-         'north-east': ('andar', range(2, 12)), 'north': ('andar-largo', range(2, 11))}
-ORDEN = {('golpe', 'north'): [1, 2, 2, 2, 2, 1, 7, 8],                         # (se agachaba demasiado: a medio camino)
-         ('muerte', 'south'): [1, 2, 3, 3, 5, 6, 7, 8, 9, 10, 11, 12],         # (en el 4 se quedaba calvo)
-         ('muerte', 'north-east'): [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12]}  # (tardaba en caer)
+ANDAR = {'south': range(2, 11), 'south-east': range(1, 11), 'east': range(1, 12),
+         'north-east': range(1, 12), 'north': range(2, 12)}
 
 
-def hexa(s):
-    return tuple(int(s[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
-
-
-def pelo(f):
-    """El verde muy oscuro y apagado del pelo, a un casi negro cálido con la misma luz."""
+def solo_cuerpo(f, donde):
+    """Deja solo la mancha más grande del dibujo (el cuerpo) y dice cuánto ha quitado."""
     px = f.load()
-    for y in range(f.height):
-        for x in range(f.width):
-            c = px[x, y]
-            if c[3]:
-                h, l, s = colorsys.rgb_to_hls(c[0] / 255, c[1] / 255, c[2] / 255)
-                if 60 <= h * 360 <= 170 and 0.06 <= l <= 0.22 and s < 0.3:
-                    r, g, b = colorsys.hls_to_rgb(25 / 360, l, 0.10)
-                    px[x, y] = (round(r * 255), round(g * 255), round(b * 255), 255)
+    quedan = {(x, y) for y in range(f.height) for x in range(f.width) if px[x, y][3]}
+    grupos = []
+    while quedan:
+        pila = [quedan.pop()]
+        grupo = set(pila)
+        while pila:
+            x, y = pila.pop()
+            for n in ((x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                if n in quedan:
+                    quedan.discard(n)
+                    grupo.add(n)
+                    pila.append(n)
+        grupos.append(grupo)
+    grupos.sort(key=len)
+    for g in grupos[:-1]:
+        print(f'  {donde}: {len(g)} píxeles sueltos, fuera')
+        for q in g:
+            px[q] = (0, 0, 0, 0)
     return f
 
 
-def rotaciones():
-    vista = {d: Image.open(f'{RAIZ}/rotaciones2/{d}.png').convert('RGBA') for d in ('south', 'south-west', 'north-east', 'north')}
-    i = vista.pop('south-west')
-    arriba = i.crop((0, 1, 48, 3))
-    i.paste((0, 0, 0, 0), (0, 1, 48, 2))
-    i.paste(arriba, (0, 2))
-    vista['south-east'] = ImageOps.mirror(i)
-    vista['east'] = Image.open(f'{RAIZ}/perfil-nuevo.png').convert('RGBA')
-    return vista
+BLANCO = (240, 246, 232, 255)
 
 
-def leer(anim, d, n):
-    return Image.open(f'{RAIZ}/pixellab/{anim}/{d}/frame_{n:03d}.png').convert('RGBA')
-
-
-def arreglar(anim, d, n, f):
-    if (anim, d, n) == ('zarpazo', 'north-east', 5):   # unas motas debajo de la mano
-        f.paste((0, 0, 0, 0), (50, 50, 68, 55))
-        f.putpixel((48, 48), (0, 0, 0, 0))
-    if (anim, d, n) == ('andar', 'south-east', 7):     # media cabeza a oscuras: la del fotograma siguiente
-        f = cabeza_de(f, leer(anim, d, 8))
-    return f
-
-
-def cabeza_de(f, otro, alto=13):
-    """Le pone a `f` la cabeza de `otro` (sus `alto` primeras filas), donde mejor encaja con la suya."""
-    y0, y1 = f.getbbox()[1], otro.getbbox()[1]
-    trozo = otro.crop((0, y1, otro.width, y1 + alto))
-    def falla(dx):
-        return sum((f.getpixel((x, y0 + y))[3] > 0) != (0 <= x - dx < f.width and trozo.getpixel((x - dx, y))[3] > 0)
-                   for y in range(alto - 3) for x in range(f.width))
-    dx = min(range(-6, 7), key=falla)
-    f.paste((0, 0, 0, 0), (0, y0, f.width, y0 + alto - 2))
-    f.alpha_composite(trozo.crop((0, 0, trozo.width, alto - 2)), (max(dx, 0), y0), (max(-dx, 0), 0))
+def ojos_blancos(f):
+    """Cada ojo es un píxel claro con otro oscuro (la pupila o el iris) entre él y la piel de la nariz: los dos, blancos.
+    Solo en la cabeza: arriba del dibujo si está de pie, a la izquierda si está tumbado (cae siempre hacia ahí)."""
+    p = f.load()
+    x0, y0, x1, y1 = f.getbbox()
+    de_pie = y1 - y0 > 34
+    ve = lambda x, y: p[x, y] if 0 <= x < f.width and 0 <= y < f.height else (0, 0, 0, 0)
+    piel = lambda c: c[3] and c[1] >= 90 and c[1] > c[0] + 15 and c[1] > c[2] + 15
+    oscuro = lambda c, tope: c[3] and max(c[:3]) <= tope   # (a los lados, también el iris verde de los perfiles)
+    claro = lambda c: c[3] and min(c[:3]) >= 125 and c[1] >= 195 and c[1] >= c[0]
+    blancos = [(x, y) for y in range(y0, y1) for x in range(x0, x1) if claro(p[x, y]) and (y <= y0 + 14 if de_pie else x <= x0 + 18)
+               and sum(bool(piel(ve(x + a, y + b))) for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2)) >= 4]
+    nuevos = set(blancos)
+    for x, y in blancos:
+        for dx, dy, tope in ((1, 0, 125), (-1, 0, 125), (0, 1, 90), (0, -1, 90)):
+            if oscuro(ve(x + dx, y + dy), tope) and piel(ve(x + 2 * dx, y + 2 * dy)):
+                nuevos.add((x + dx, y + dy))
+                break
+    # el segundo ojo de la diagonal, que salió amarillo como el casco: piel, pupila negra y él, a la derecha del primero
+    for x, y in list(nuevos):
+        for sx in range(x + 3, x + 7):
+            for sy in (y, y - 1):
+                if ve(sx, sy)[:3] in ((239, 220, 167), (206, 220, 137)) and oscuro(ve(sx - 1, sy), 20) and piel(ve(sx - 2, sy)):
+                    nuevos |= {(sx, sy), (sx - 1, sy)}
+    for q in nuevos:
+        p[q] = BLANCO
     return f
 
 
 shutil.rmtree(SALIDA, ignore_errors=True)
 os.makedirs(f'{SALIDA}/rotaciones')
-for d, i in rotaciones().items():
-    pelo(i).save(f'{SALIDA}/rotaciones/{d}.png')
+for d in DIRS:
+    ojos_blancos(Image.open(f'{RAIZ}/casco-camuflaje/{d}.png').convert('RGBA')).save(f'{SALIDA}/rotaciones/{d}.png')
 for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
     for d in DIRS:
-        de, cuales = ANDAR[d] if anim == 'andar' else (anim, ORDEN.get((anim, d), range(1, 13 if anim == 'muerte' else 9)))
         os.makedirs(f'{SALIDA}/{anim}/{d}')
-        for k, n in enumerate(cuales):
-            pelo(arreglar(de, d, n, leer(de, d, n))).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
+        for k, n in enumerate(ANDAR[d] if anim == 'andar' else range(1, 13 if anim == 'muerte' else 9)):
+            f = Image.open(f'{RAIZ}/pixellab-casco/{anim}/{d}/frame_{n:03d}.png').convert('RGBA')
+            if (anim, d, n) == ('zarpazo', 'south', 4):   # la estela verde roza la mano: se borra a mano
+                for caja in ((49, 0, 68, 38), (55, 38, 68, 50), (48, 50, 68, 68)):
+                    f.paste((0, 0, 0, 0), caja)
+            ojos_blancos(solo_cuerpo(f, f'{anim}/{d}/{n}')).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
 print('hecho:', SALIDA)

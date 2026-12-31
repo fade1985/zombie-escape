@@ -13,3 +13,9 @@ EL DURMIENTE MILITAR A 48 PX (31 dic). Sustituye al de durmiente-militar-gpt, qu
 4. EL PERFIL, REHECHO (31 dic, el dueno: la frente hacia fuera y la nuca metida). Cabeza a mano (perfil-nuevo.png), importado como
    9cc2568f-9e87-42ec-99cb-821bd9581591 (0,25) y las cuatro animaciones de «east» otra vez con los mismos textos y «a rounded skull»
    (4 generaciones): andar b35c4f61, zarpazo fa445ac2, golpe 4dc8fafb, muerte f4153328. Las demas direcciones, las de antes.
+5. CON CASCO (31 dic, el dueno; sustituye al de sin casco): dos create_character_state del 9cc2568f (10 cada uno): camuflaje
+   (6301c96a-5086-48d4-b90c-0cc42e594fac, el elegido) y verde liso (30fff608-f256-4071-9ceb-6dd3a4c3104a, descartado). Importado como
+   185a2f71-7419-448f-8810-c76fd669d409 (0,25). Animaciones en pixellab-casco/, con los mismos textos y «the helmet stays firmly on his head»:
+   andar 7ffaed78 (sur y norte, con el texto de pasos largos), zarpazo 2a6f9f83, golpe 975703e6, muerte b51cce28 (5 cada una).
+   Repetidas: la muerte de frente (el casco se volvia una capucha; vale 1573ffcd, cayendo en diagonal, y no a79890a3) y el zarpazo
+   de perfil (estela verde; vale 431128c4: «as if scratching, the arm always drawn sharp and solid»).

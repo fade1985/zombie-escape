@@ -62,7 +62,7 @@ ya no usa nadie están en `tools/viejos/`.
   se apagaba. `hoja_112.py durmiente-policia-gpt` → `assets/sprites/zombi-policia` (y lo mismo con `militar`). 98 generaciones los dos.
 - **El durmiente militar, a 48 px** (31 dic; sustituye en el juego al detallado de arriba, que se veía borroso y desproporcionado al lado de
   Johnny): de `create_image_pro_from_style` con el Johnny de frente como estilo (25 candidatos de golpe, sin límite de colores), con la cabeza
-  repasada a mano; girado con `create_character` v3 y animado con PixMiniMax. Todo en `assets/sources/durmiente-militar-48/`
+  repasada a mano; girado con `create_character` v3, con casco de camuflaje por `create_character_state` y animado con PixMiniMax. Todo en `assets/sources/durmiente-militar-48/`
   (con `textos-pixellab.txt`). `py tools/durmiente_militar_48.py` (elige y corrige los fotogramas) y `py tools/hoja_112.py durmiente-militar-48`
   → `assets/sprites/zombi-militar`. El de antes, si hiciera falta: `hoja_112.py durmiente-militar-gpt` → `zombi-militar-gpt`.
 - **El durmiente directivo** (22 dic; de traje y pelo blanco): la misma receta que la secretaria, sobre su carpeta
