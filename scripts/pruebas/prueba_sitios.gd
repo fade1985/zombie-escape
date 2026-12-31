@@ -4285,7 +4285,7 @@ func probar_vertedero() -> void:
 		Captura.foto("captura-vertedero-%s-puerta.png" % lado)
 		bien = bien and masa.aporrea != null and m.vista
 		# se arrima: va a por él y le pega
-		johnny.position = mapa.suelo_cerca(masa.position + Vector2(delante * 110.0, 10))
+		johnny.position = mapa.suelo_cerca(masa.position + Vector2(delante * 135.0, 10))
 		var golpe := false
 		for i in 300:
 			await get_tree().physics_frame
@@ -4308,15 +4308,26 @@ func probar_vertedero() -> void:
 		# por la puerta, detrás de él hasta la recogida
 		johnny.position = centro.call("recogida")
 		var tarda := 0.0
+		var foto_puerta := false
 		while tarda < 25.0 and mapa.zona_en(masa.position) != salas.recogida.id:
 			await get_tree().physics_frame
+			if not foto_puerta and masa.lados.x + masa.lados.y < 1.1:
+				foto_puerta = true
+				Captura.foto("captura-vertedero-%s-pasa.png" % lado)
 			tarda += get_physics_process_delta_time()
 		print("Vertedero (puerta %s): pasa por la puerta en %.1f s" % [lado, tarda])
 		bien = bien and tarda < 25.0
 		await get_tree().create_timer(0.5).timeout
 		# se divide al perder un cuarto, ni antes ni dos veces de golpe
 		johnny.position = centro.call("tienda")
-		masa.position = mapa.suelo_cerca(johnny.position + Vector2(0, -130))
+		masa.position = mapa.suelo_cerca(johnny.position + Vector2(0, -150))
+		var grande: Node2D = meter_zombi("gigante", johnny.position + Vector2(-230, 0))   # (para comparar)
+		grande.set_physics_process(false)
+		await get_tree().create_timer(0.3).timeout
+		Captura.foto("captura-vertedero-%s-tallas.png" % lado)
+		await get_tree().process_frame
+		grande.remove_from_group("zombis")
+		grande.queue_free()
 		camara.reset_smoothing()
 		masa.recibir_golpe(99, Vector2.ZERO)
 		var una: int = masas.call().size()

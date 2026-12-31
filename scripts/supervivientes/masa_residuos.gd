@@ -12,7 +12,6 @@ class_name MasaResiduos
 extends Node
 
 const TIPO := "masa"
-const SEPARADA := 14.0       # de la puerta a su borde
 # Lo que dice Johnny (encima de su cabeza)
 # [traducir]
 const AL_VERLA := "¡¡¡QUÉ ES ESA COSA!!!"
@@ -46,8 +45,8 @@ func montar() -> void:
 		return
 	var puerta: Node2D = sup.puerta
 	var lado := signf((nave.c0 + nave.ancho / 2.0) * 32.0 - puerta.position.x)
-	var radio: float = ZombiMasa.TAMANOS[0].radio
-	var masa: ZombiMasa = sup.partida.meter_zombi(TIPO, puerta.position + Vector2(lado * (radio + SEPARADA), 0))
+	var medio: float = ZombiMasa.TAMANOS[0].medio * 2.0
+	var masa: ZombiMasa = sup.partida.meter_zombi(TIPO, puerta.position + Vector2(lado * medio * 0.8, 0))
 	masa.aporrea = puerta
 	masa.dividida.connect(al_dividirse, CONNECT_ONE_SHOT)
 	sitio.fuga = false   # (desde ahora cuenta como cualquier sala: limpia al matarlas a todas)

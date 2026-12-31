@@ -4,36 +4,45 @@
 #     todo. Cuanto más pequeñas, más deprisa andan y atacan, pero con menos vida y menos daño.
 #   - Un golpe la divide una sola vez, por fuerte que sea, y recién dividida no le entra nada (PROTEGIDA): así un escopetazo no la
 #     parte tres veces de golpe. Congelada o de un golpe mortal, tampoco se muere: se divide.
-#   - Ataca con un latigazo: se encoge y se hincha hacia Johnny (el aviso) y lo suelta en línea recta. Se esquiva apartándose.
-#   - Las grandes pesan: los golpes no las paran. Todas se estrechan para pasar por las puertas.
+#   - Ataca con un lengüetazo: se echa atrás y asoma la lengua hacia Johnny (el aviso) y la suelta en línea recta. Se esquiva apartándose.
+#   - Las grandes pesan: los golpes no las paran. Todas se estrechan para pasar por las puertas y se amoldan a lo que tienen a los lados.
 # Mientras aporrea la puerta (aporrea), no hace caso de Johnny hasta que le pega o se le arrima.
-# El dibujo es provisional, pintado aquí a píxeles de 2 unidades; el de zombi que hereda no se ve.
+# La primera es algo más alta que el durmiente grande de los especímenes (160 unidades contra 150) y bastante más ancha (el dueño).
+# Su dibujo, de GPT (tools/masa_gpt.py): cuatro tamaños de frente (masa.png) y la lengua (masa-lengua.png). El de zombi que hereda no se ve.
 class_name ZombiMasa
 extends Zombi
 
 signal dividida
 
-# vida, velocidad, daño, radio, aviso del latigazo, espera entre uno y otro y lo que alcanza (desde su borde)
+const HOJA := preload("res://assets/sprites/masa.png")
+const LENGUA := preload("res://assets/sprites/masa-lengua.png")
+const CUERPO := preload("res://escenas/personajes/masa.gdshader")
+const LUMBRE := preload("res://escenas/personajes/masa_lumbre.gdshader")
+# vida, velocidad, daño, radio (donde se le da), aviso del lengüetazo, espera entre uno y otro y lo que alcanza (desde su radio); y del
+# dibujo, en píxeles: medio ancho, alto, dónde tiene la boca (desde los pies) y lo que mide la lengua. "pie": lo que bajan sus pies del centro
 const TAMANOS := [
-	{"vida": 400, "velocidad": 48.0, "dano": 24, "radio": 44.0, "aviso": 0.95, "espera": 1.8, "alcanza": 70.0},
-	{"vida": 200, "velocidad": 72.0, "dano": 16, "radio": 32.0, "aviso": 0.75, "espera": 1.4, "alcanza": 58.0},
-	{"vida": 100, "velocidad": 100.0, "dano": 10, "radio": 22.0, "aviso": 0.58, "espera": 1.1, "alcanza": 46.0},
-	{"vida": 50, "velocidad": 130.0, "dano": 6, "radio": 15.0, "aviso": 0.42, "espera": 0.8, "alcanza": 36.0}]
+	{"vida": 400, "velocidad": 48.0, "dano": 24, "radio": 60.0, "aviso": 0.95, "espera": 1.8, "alcanza": 90.0,
+		"medio": 57, "alto": 82, "boca": Vector2(5, -47), "lengua": Vector2(152, 22), "pie": 40.0},
+	{"vida": 200, "velocidad": 72.0, "dano": 16, "radio": 43.0, "aviso": 0.75, "espera": 1.4, "alcanza": 74.0,
+		"medio": 40, "alto": 61, "boca": Vector2(4, -32), "lengua": Vector2(116, 17), "pie": 33.0},
+	{"vida": 100, "velocidad": 100.0, "dano": 10, "radio": 31.0, "aviso": 0.58, "espera": 1.1, "alcanza": 58.0,
+		"medio": 29, "alto": 45, "boca": Vector2(1, -22), "lengua": Vector2(92, 14), "pie": 27.0},
+	{"vida": 50, "velocidad": 130.0, "dano": 6, "radio": 24.0, "aviso": 0.42, "espera": 0.8, "alcanza": 46.0,
+		"medio": 22, "alto": 35, "boca": Vector2(3, -16), "lengua": Vector2(77, 12), "pie": 23.0}]
+const CELDA := Vector2(152, 104)      # la casilla de la hoja (masa.gdshaderinc)
+const CELDA_LENGUA := Vector2(152, 22)
 const PARTE := 0.25          # la parte de su vida que tiene que perder para dividirse
 const PROTEGIDA := 0.35
-const SEPARA := 280.0        # lo fuerte que se apartan al dividirse
 const CHOQUE_MAX := 24.0     # contra las paredes choca como mucho con esto (si no, no cabría por las puertas)
 const APUNTA := 0.6          # la parte del aviso en la que aún le sigue; después, ya no gira
-const LATIGO := 0.26         # lo que dura el latigazo
+const LATIGO := 0.26         # lo que dura el lengüetazo
 const ABRE := 0.42           # lo que abarca a cada lado, en radianes
 const SE_ENTERA := 130.0     # aporreando la puerta: a qué distancia (de su borde) deja de hacerlo
 const EMBISTE := 1.1         # cada cuánto le da a la puerta
-const P := 2.0
-const BORDE := Color("#2a1050")
+const ESTRECHA_MAX := 0.42   # lo menos que se queda de ancha, sobre lo suyo
 const OSCURO := Color("#52267a")
 const MEDIO := Color("#7a3dc8")
 const CLARO := Color("#a35cff")
-const BRILLO := Color("#e6cdff")
 
 var nivel := 0
 var aporrea: Node2D = null   # la puerta que intenta echar abajo
@@ -43,23 +52,31 @@ var espera := 0.6
 var t_ataque := 0.0
 var angulo := 0.0
 var dado := false
-var estrecha := 1.0          # al pasar por una puerta
-var dibujo: Node2D
-var lumbre: Node2D           # lo que luce a oscuras: los brillos y las burbujas
+var lados := Vector2.ONE     # el sitio que tiene a la izquierda y a la derecha, sobre su medio ancho (medir_lados)
+var blanco := 0.0            # el destello de un golpe
+var cae := 0.0               # muriéndose: de 0 a 1, lo que lleva derretida
+var dibujo: Sprite2D
+var lumbre: Sprite2D         # lo que se ve de ella a oscuras
+var lengua: Node2D
 
 
 func _ready() -> void:
 	super()
 	sprite.visible = false
 	$Choque.shape = CircleShape2D.new()   # (la suya: la de la escena la comparten todos)
-	dibujo = Node2D.new()
-	dibujo.draw.connect(pintar)
-	add_child(dibujo)
-	lumbre = Node2D.new()
-	lumbre.material = CanvasItemMaterial.new()
-	lumbre.material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	lumbre.draw.connect(pintar_lumbre)
-	add_child(lumbre)
+	dibujo = Sprite2D.new()
+	lumbre = Sprite2D.new()
+	for s in [dibujo, lumbre]:
+		s.texture = HOJA
+		s.hframes = TAMANOS.size()
+		s.scale = Vector2(2, 2)
+		s.offset = Vector2(0, -CELDA.y / 2.0)
+		s.material = ShaderMaterial.new()
+		s.material.shader = CUERPO if s == dibujo else LUMBRE
+		add_child(s)
+	lengua = Node2D.new()
+	lengua.draw.connect(pintar_lengua)
+	add_child(lengua)
 	poner_nivel(nivel)
 
 
@@ -72,44 +89,60 @@ func poner_nivel(n: int) -> void:
 	dano = d.dano
 	radio = d.radio
 	alcance = d.alcanza
-	altura = d.radio * 1.7 + 14.0
+	altura = d.alto * 2.0 - d.pie
 	empuje = 1.0 if n == TAMANOS.size() - 1 else 0.0
 	agente.max_speed = velocidad
 	agente.radius = radio + 4.0
 	$Choque.shape.radius = minf(radio, CHOQUE_MAX)
-	$Sombra.ancho = radio * 2.2
-	$Sombra.alto = radio * 0.8
-	$Sombra.position.y = pie()
+	$Sombra.ancho = d.medio * 3.6
+	$Sombra.alto = d.medio * 0.8
+	$Sombra.position.y = d.pie - 4.0
 	$Sombra.queue_redraw()
+	for s in [dibujo, lumbre]:
+		s.frame = n
+		s.position.y = d.pie
+		s.material.set_shader_parameter("cual", float(n))
 	for hijo in get_children():
 		if hijo.get_script() == BARRA:
-			hijo.alto = altura - 8.0
+			hijo.alto = altura + 8.0
 			hijo.antes = -1.0
 
 
-# Lo que baja su borde de abajo desde su centro
-func pie() -> float:
-	return minf(27.0, radio * 0.85)
-
-
-func _process(_delta: float) -> void:
-	dibujo.queue_redraw()
-	lumbre.queue_redraw()
+func _process(delta: float) -> void:
+	blanco -= delta
+	poner_forma()
+	lengua.queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
 	protegida -= delta
 	espera -= delta * ritmo
-	estrecha = move_toward(estrecha, 0.6 if radio > CHOQUE_MAX and estado != "muerto" and en_puerta() else 1.0, delta * 3.0)
+	medir_lados(delta)
 	if aporrea != null:
 		aporrear(delta)
 		return
 	super(delta)
 
 
+# Es de baba: no se mete en las paredes, se amolda. Mira cuánto sitio tiene a cada lado, hasta su medio ancho, y se ensancha o se
+# estrecha poco a poco. Así pasa por las puertas, y la puerta que aporrea la toca justo por el borde
+func medir_lados(delta: float) -> void:
+	if estado == "muerto":
+		return
+	var medio: float = TAMANOS[nivel].medio * 2.0
+	var hay := Vector2.ONE
+	for i in 2:
+		var rayo := PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(medio * (i * 2 - 1), 0), 1)
+		var toca := get_world_2d().direct_space_state.intersect_ray(rayo)
+		if not toca.is_empty():
+			hay[i] = maxf(absf(toca.position.x - global_position.x) / medio, ESTRECHA_MAX)
+	lados = lados.move_toward(hay, delta * 3.5)
+
+
 # Dándole a la puerta, sin hacer caso de Johnny
 func aporrear(delta: float) -> void:
 	tiempo += delta
+	medir_lados(delta)
 	sufrir(delta)
 	if estado == "muerto":
 		return
@@ -187,6 +220,8 @@ func avisar_inmune() -> void:
 
 
 func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
+	if not inmune():
+		blanco = 0.07
 	super(cantidad, fuerza)
 	mirar_si_se_divide()
 
@@ -218,7 +253,7 @@ func dividirse() -> void:
 	poner_nivel(nivel + 1)
 	Sonido.tocar("chof")
 	Particulas.reventon(self, global_position, MEDIO, 14, radio, true, OSCURO, get_parent())
-	Mancha.sangre(get_parent(), position + Vector2(0, pie()), radio * 0.8, OSCURO)
+	Mancha.sangre(get_parent(), position + Vector2(0, TAMANOS[nivel].pie), radio * 0.7, OSCURO)
 	var hacia := Vector2.from_angle(randf() * TAU)
 	var johnny := get_tree().get_first_node_in_group("jugador")
 	if johnny:   # a los lados de donde está él, que no le caiga una encima
@@ -238,7 +273,7 @@ func separarse(hacia: Vector2) -> void:
 	espera = randf_range(0.5, 1.1)
 	estado = "golpe"   # (se desliza y frena, como con un golpe; zombi.gd)
 	poner_animacion("reposo")
-	velocity = hacia * SEPARA
+	velocity = hacia * sqrt(2.0 * 900.0 * TAMANOS[nivel].medio * 1.7)   # (para acabar una al lado de la otra: zombi.gd frena a 900)
 
 
 # Un golpe solo para a las más pequeñas
@@ -254,105 +289,71 @@ func caer_muerto() -> void:
 	if arder_t > 0.0 and llamas:
 		llamas.visible = false
 	Particulas.reventon(self, global_position, MEDIO, 10, radio, false, OSCURO, get_parent())
-	var tween := create_tween().set_parallel()
-	for n in [dibujo, lumbre]:
-		tween.tween_property(n, "scale", Vector2(1.5, 0.1), 0.25)
-		tween.tween_property(n, "position:y", pie(), 0.25)
-		tween.tween_property(n, "modulate:a", 0.0, 0.15).set_delay(0.2)
+	create_tween().tween_property(self, "cae", 1.0, 0.45)
 
 
 func reventar_hielo() -> void:
 	super()
-	dibujo.visible = false
-	lumbre.visible = false
+	for n in [dibujo, lumbre, lengua]:
+		n.visible = false
 
 
-# ═════════════ El dibujo provisional ═════════════
+# ═════════════ El dibujo ═════════════
 
-# Lo ancho (x) y alto (y) que es ahora, y dónde tiene el centro
-func forma() -> Array:
-	var ancho := radio * 1.08
-	var alto := radio * 0.86
-	var late := sin(tiempo * (3.0 + nivel)) * 0.05
-	var centro := Vector2(0, pie() - alto)
+# Lo ancho, lo alto y lo ladeada que está en este momento
+func poner_forma() -> void:
+	var late := sin(tiempo * (3.0 + nivel)) * 0.035
+	var ladea := 0.0
 	if estado == "cargar":
 		var k := minf(t_ataque / TAMANOS[nivel].aviso, 1.0)
-		late -= 0.14 * k
-		centro -= Vector2.from_angle(angulo) * radio * 0.22 * k   # (se echa hacia atrás)
+		late -= 0.12 * k                                       # se estira y se echa atrás
+		ladea = -cos(angulo) * 12.0 * k
+	elif estado == "latigo":
+		late += 0.1 * sin(minf(t_ataque / LATIGO, 1.0) * PI)    # y se vuelca hacia delante
+		ladea = cos(angulo) * 10.0 * sin(minf(t_ataque / LATIGO, 1.0) * PI)
 	elif aporrea != null and is_instance_valid(aporrea):
 		# coge impulso y se echa contra la puerta
 		var k := embiste / EMBISTE
-		var empuja := -0.25 * sin(k * TAU) if k < 0.5 else 0.8 * sin((k - 0.5) * TAU)
-		centro += Vector2(signf(aporrea.global_position.x - global_position.x) * radio * 0.4 * empuja, 0)
-	return [ancho * (1.0 + late) * estrecha, alto * (1.0 - late) / lerpf(1.0, estrecha, 0.4), centro]
-
-
-func pintar() -> void:
+		ladea = signf(aporrea.global_position.x - global_position.x) * (-14.0 * sin(k * TAU) if k < 0.5 else 12.0 * sin((k - 0.5) * TAU))
+	var ancho := (lados.x + lados.y) / 2.0
+	var talla := Vector2(ancho * (1.0 + late), (1.0 - late) / lerpf(1.0, ancho, 0.3))
+	if cae > 0.0:
+		talla *= Vector2(1.0 + 0.3 * cae, 1.0 - 0.88 * cae)
 	var tinte := Color.WHITE
 	if congelado > 0.0:
 		tinte = HIELO
+	elif blanco > 0.0 or protegida > PROTEGIDA - 0.08:
+		tinte = Color(2.2, 2.2, 2.2)
 	elif arder_t > 0.0:
 		tinte = Color("#ffb070")
 	elif con_acido():
 		tinte = Color("#b8ff90")
-	if protegida > PROTEGIDA - 0.08:
-		tinte = Color(1.8, 1.8, 1.8)   # (el destello de dividirse)
-	var f := forma()
-	if estado == "latigo" or estado == "cargar":
-		pintar_latigo(f[2], tinte)
-	mancha(f[2], f[0] + P, f[1] + P, BORDE * tinte)
-	mancha(f[2], f[0], f[1], OSCURO * tinte)
-	mancha(f[2] + Vector2(-f[0] * 0.06, -f[1] * 0.1), f[0] * 0.84, f[1] * 0.8, MEDIO * tinte)
-	mancha(f[2] + Vector2(-f[0] * 0.18, -f[1] * 0.32), f[0] * 0.5, f[1] * 0.42, CLARO * tinte)
+	tinte.a = 1.0 - maxf(0.0, cae - 0.6) / 0.4
+	for s in [dibujo, lumbre]:
+		var m: ShaderMaterial = s.material
+		m.set_shader_parameter("talla", talla)
+		m.set_shader_parameter("ladea", Vector2(TAMANOS[nivel].medio * (lados.y - lados.x) / 2.0, ladea))
+		m.set_shader_parameter("fase", 0.0 if congelado > 0.0 else tiempo * 5.0)
+		m.set_shader_parameter("tinte", tinte)
 
 
-# Un óvalo a filas de píxeles, con el borde que ondula
-func mancha(centro: Vector2, ancho: float, alto: float, color: Color, lienzo: Node2D = dibujo) -> void:
-	var filas := int(alto / P)
-	for i in range(-filas, filas + 1):
-		var y := i * P
-		var medio := sqrt(maxf(0.0, 1.0 - (y / alto) * (y / alto))) * ancho
-		var iz := medio * (1.0 + 0.08 * sin(tiempo * 4.0 + i * 0.7))
-		var de := medio * (1.0 + 0.08 * sin(tiempo * 3.3 - i * 0.6 + 2.0))
-		var x0 := roundf((centro.x - iz) / P) * P
-		var x1 := roundf((centro.x + de) / P) * P
-		if x1 > x0:
-			lienzo.draw_rect(Rect2(x0, roundf((centro.y + y) / P) * P, x1 - x0, P), color)
-
-
-# El latigazo: un brazo de la masa hacia donde apunta. En el aviso, solo asoma
-func pintar_latigo(centro: Vector2, tinte: Color) -> void:
+# La lengua, de la boca hacia donde apunta. En el aviso, solo asoma
+func pintar_lengua() -> void:
+	if not estado in ["cargar", "latigo"]:
+		return
+	var d: Dictionary = TAMANOS[nivel]
+	var boca: Vector2 = Vector2(0, d.pie) + d.boca * 2.0 * Vector2((lados.x + lados.y) / 2.0, 1.0)
+	var punta := Vector2.from_angle(angulo) * (radio + alcance)
 	var largo := 0.0
 	if estado == "cargar":
-		largo = 0.22 * minf(t_ataque / TAMANOS[nivel].aviso, 1.0)
+		largo = 0.3 * minf(t_ataque / d.aviso, 1.0) + 0.02 * sin(tiempo * 40.0)
 	else:
-		largo = sin(minf(t_ataque / LATIGO, 1.0) * PI)
-	var hacia := Vector2.from_angle(angulo)
-	var fin := radio + alcance * largo
-	var gordo := maxf(radio * 0.42, 8.0)
-	for capa in [[P, BORDE], [0.0, OSCURO], [-3.0, MEDIO]]:
-		var d := radio * 0.5
-		while d <= fin:
-			var k := d / maxf(fin, 1.0)
-			var r: float = maxf(gordo * (1.0 - 0.45 * k), 5.0) + capa[0]
-			mancha(centro * (1.0 - k) + hacia * d, r, r, capa[1] * tinte)
-			d += maxf(gordo * 0.5, 4.0)
-
-
-# A oscuras se le ven los brillos y las burbujas
-func pintar_lumbre() -> void:
-	if protegida > PROTEGIDA - 0.08:
+		largo = maxf(0.3, sin(minf(t_ataque / LATIGO, 1.0) * PI))
+	var va := (punta - boca) * largo
+	var mide := minf(va.length() / 2.0, d.lengua.x)
+	if mide < 4.0:
 		return
-	var f := forma()
-	mancha(f[2], f[0], f[1], Color(MEDIO, 0.28), lumbre)   # (que se la vea venir en lo oscuro)
-	mancha(f[2] + Vector2(-f[0] * 0.18, -f[1] * 0.32), f[0] * 0.5, f[1] * 0.42, Color(CLARO, 0.35), lumbre)
-	var burbujas := 7 - nivel
-	for i in burbujas:
-		var ciclo := fmod(tiempo * 0.5 + i * 0.37, 1.0)
-		var x: float = sin(i * 2.4 + nivel) * f[0] * 0.6
-		var y: float = lerpf(f[1] * 0.5, -f[1] * 0.6, ciclo)
-		var lado := P * (2.0 if (i + nivel) % 3 == 0 and nivel < 3 else 1.0)
-		var donde: Vector2 = ((f[2] + Vector2(x, y)) / P).round() * P
-		lumbre.draw_rect(Rect2(donde, Vector2(lado, lado) * 1.0), Color(BRILLO, 0.85 * sin(ciclo * PI)))
-	var alto_brillo: Vector2 = ((f[2] + Vector2(-f[0] * 0.38, -f[1] * 0.5)) / P).round() * P
-	lumbre.draw_rect(Rect2(alto_brillo, Vector2(maxf(roundf(f[0] * 0.12), 1.0) * P, P)), Color(BRILLO, 0.7))
+	# (se ve siempre la punta: lo que falta se queda dentro de la boca)
+	lengua.draw_set_transform(boca, va.angle(), Vector2(va.length() / mide, 2.0))
+	lengua.draw_texture_rect_region(LENGUA, Rect2(0, -CELDA_LENGUA.y / 2.0, mide, CELDA_LENGUA.y),
+		Rect2(CELDA_LENGUA.x - mide, CELDA_LENGUA.y * nivel, mide, CELDA_LENGUA.y))
