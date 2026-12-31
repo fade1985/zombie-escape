@@ -2503,7 +2503,7 @@ msgstr "Разгромленный офис"
 msgid "Gimnasio"
 msgstr "Спортзал"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Cuarto de la limpieza"
 msgstr "Подсобка"
 
@@ -2728,6 +2728,18 @@ msgid "Nave de servidores"
 msgstr "Зал серверов"
 
 #: scripts/mapa/tienda.gd
+msgid "Zona de residuos"
+msgstr "Зона отходов"
+
+#: scripts/mapa/tienda.gd
+msgid "RESIDUOS"
+msgstr "ОТХОДЫ"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de contenedores"
+msgstr "Контейнерный зал"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2866,6 +2878,18 @@ msgstr "Климат-контроль"
 #: scripts/mapa/tienda.gd
 msgid "Sala de programación"
 msgstr "Комната программистов"
+
+#: scripts/mapa/tienda.gd
+msgid "Recogida de residuos"
+msgstr "Приём отходов"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de mutágeno"
+msgstr "Хранилище мутагена"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de la compactadora"
+msgstr "Прессовочная"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

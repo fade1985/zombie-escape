@@ -515,6 +515,10 @@ en una línea.
   dueño: `tools/muebles_gpt.py` y `tools/servidores.py`) están en `Catalogo.SALAS` (`tienda-servidores`, `accesos-servidores`…) y las
   rejillas, en `PANELES_TIENDA` (`mapa.gd`): del centro de la de la nave (`Hackeo.REJILLA`) sale el gas. El arco de seguridad son dos
   muebles, uno por columna, para pasar por debajo; los puestos de la élite (`Hackeo.PUESTOS`) van en los pasillos entre armarios.
+  **Zona de residuos** (31 dic, tipo `vertedero` de `Tienda.TIPOS`; vacía y **sin salir en la partida**): donde se rescatará a la limpiadora de una masa de mutágeno
+  que se divide al quitarle vida. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
+  (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
+  (`utiles`, una sola puerta, a la nave). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el

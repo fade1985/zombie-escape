@@ -2499,7 +2499,7 @@ msgstr "Escritório destruído"
 msgid "Gimnasio"
 msgstr "Academia"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Cuarto de la limpieza"
 msgstr "Quartinho da limpeza"
 
@@ -2724,6 +2724,18 @@ msgid "Nave de servidores"
 msgstr "Salão de servidores"
 
 #: scripts/mapa/tienda.gd
+msgid "Zona de residuos"
+msgstr "Zona de resíduos"
+
+#: scripts/mapa/tienda.gd
+msgid "RESIDUOS"
+msgstr "RESÍDUOS"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de contenedores"
+msgstr "Galpão de contêineres"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Estoque"
 
@@ -2862,6 +2874,18 @@ msgstr "Climatização"
 #: scripts/mapa/tienda.gd
 msgid "Sala de programación"
 msgstr "Sala de programação"
+
+#: scripts/mapa/tienda.gd
+msgid "Recogida de residuos"
+msgstr "Coleta de resíduos"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de mutágeno"
+msgstr "Depósito de mutagênico"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de la compactadora"
+msgstr "Sala da compactadora"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

@@ -4084,7 +4084,9 @@ func probar_invernadero() -> void:
 # desde F9 («Ir a»), con la puerta abajo y arriba. Cuántos hay en cada estancia, todos de los suyos (Planta.SOLO_DE). Fotos:
 # captura-<tienda>-<lado>-<estancia>.png y, con la cámara alejada, captura-<tienda>-<lado>-entera.png
 func probar_sala_normal(tienda: String, estancias: int) -> void:
-	for lado in ["abajo", "arriba"]:
+	Guardado.cambiar(func(g): g.tutoriales = Tutoriales.LISTA.keys())   # (que ninguna ventana pare el juego)
+	var args := OS.get_cmdline_user_args()   # (--lado abajo o arriba: solo esa mitad)
+	for lado in ([args[args.find("--lado") + 1]] if "--lado" in args else ["abajo", "arriba"]):
 		for intento in 60:
 			Planta.semilla = 3500 + intento
 			await ir_a_sala_de_torre(tienda)
@@ -4097,7 +4099,7 @@ func probar_sala_normal(tienda: String, estancias: int) -> void:
 			return
 		johnny.invencible = true
 		johnny.modo = "quieto"
-		planta.cientifico.cogida = true   # (que la página del dosier no se abra encima de las fotos)
+		planta.cientifico = {}   # (que la página del dosier no se abra encima de las fotos)
 		await get_tree().create_timer(0.6).timeout
 		var por_sala := {}
 		for z in get_tree().get_nodes_in_group("zombis"):

@@ -200,6 +200,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Dortoirs d'essai · Dortoir commun · Admission des cobayes · Toilettes et douches · Salle d'observation · Chambre d'isolement |
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Bloc opératoire · Salle d'opération · Salle préopératoire · Lavage des chirurgiens · Stockage des gaz · Salle de réveil |
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Salle des serveurs · Hall des serveurs · Contrôle d'accès · Local électrique · Climatisation · Salle de programmation |
+| Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zone des déchets · DÉCHETS · Hall des conteneurs · Collecte des déchets · Dépôt de mutagène · Salle du compacteur |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | le légiste · le non-mort |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |

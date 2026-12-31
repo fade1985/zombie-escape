@@ -389,6 +389,7 @@
 #                       estancia (solo secretarias y forenses), con una foto de cada una y la planta entera [prueba_sitios.gd]
 #   --dormitorios       (con --edificio torre) lo mismo, en los dormitorios de ensayo (solo sujetos de pruebas) [prueba_sitios.gd]
 #   --quirofano         (con --edificio torre) lo mismo, en el quirófano (forenses y sujetos de pruebas) [prueba_sitios.gd]
+#   --vertedero         (con --edificio torre) lo mismo, en la zona de residuos (de momento, vacía) [prueba_sitios.gd]
 #   --servidores        (con --edificio torre; --lado abajo o arriba, solo esa mitad) el rescate del informático joven en la sala de servidores, con la puerta abajo y arriba: la
 #                       tropa, el comunicador, el gas, que mutan, se une y su dron, con fotos (hackeo.gd) [prueba_sitios.gd]
 #   --planta-madre      (con --edificio torre) la planta madre del invernadero y cómo se marchita, con fotos; y que el
@@ -1445,6 +1446,9 @@ func empezar_prueba() -> void:
 	elif "--quirofano" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala_normal("quirofano", 5)
+	elif "--vertedero" in args:
+		set_process(false)   # sin la prueba larga
+		probar_sala_normal("vertedero", 5)
 	elif "--servidores-partida" in args:
 		set_process(false)   # sin la prueba larga
 		probar_servidores_partida()

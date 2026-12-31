@@ -195,6 +195,7 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Dormitorios de ensayo de la torre (25 dic): Dormitorios de ensayo · Dormitorio común · Ingreso de sujetos · Aseos y duchas · Sala de observación · Habitación de aislamiento | Спальни для испытаний · Общая спальня · Приём подопытных · Туалеты и душевые · Комната наблюдения · Изолятор |
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Операционный блок · Операционная · Предоперационная · Комната мытья рук хирургов · Склад газов · Палата пробуждения |
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Серверная · Зал серверов · Контроль доступа · Электрощитовая · Климат-контроль · Комната программистов |
+| Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Зона отходов · ОТХОДЫ · Контейнерный зал · Приём отходов · Хранилище мутагена · Прессовочная |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | Патологоанатом · Неупокоенный |
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |

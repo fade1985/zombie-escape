@@ -2499,7 +2499,7 @@ msgstr "Bureau saccagé"
 msgid "Gimnasio"
 msgstr "Salle de sport"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Cuarto de la limpieza"
 msgstr "Placard à balais"
 
@@ -2724,6 +2724,18 @@ msgid "Nave de servidores"
 msgstr "Hall des serveurs"
 
 #: scripts/mapa/tienda.gd
+msgid "Zona de residuos"
+msgstr "Zone des déchets"
+
+#: scripts/mapa/tienda.gd
+msgid "RESIDUOS"
+msgstr "DÉCHETS"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de contenedores"
+msgstr "Hall des conteneurs"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Réserve"
 
@@ -2862,6 +2874,18 @@ msgstr "Climatisation"
 #: scripts/mapa/tienda.gd
 msgid "Sala de programación"
 msgstr "Salle de programmation"
+
+#: scripts/mapa/tienda.gd
+msgid "Recogida de residuos"
+msgstr "Collecte des déchets"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de mutágeno"
+msgstr "Dépôt de mutagène"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de la compactadora"
+msgstr "Salle du compacteur"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

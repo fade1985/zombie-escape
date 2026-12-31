@@ -2499,7 +2499,7 @@ msgstr "Wrecked Office"
 msgid "Gimnasio"
 msgstr "Gym"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Cuarto de la limpieza"
 msgstr "Janitor's closet"
 
@@ -2724,6 +2724,18 @@ msgid "Nave de servidores"
 msgstr "Server Hall"
 
 #: scripts/mapa/tienda.gd
+msgid "Zona de residuos"
+msgstr "Waste Zone"
+
+#: scripts/mapa/tienda.gd
+msgid "RESIDUOS"
+msgstr "WASTE"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de contenedores"
+msgstr "Container Hall"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Storeroom"
 
@@ -2862,6 +2874,18 @@ msgstr "Climate Control"
 #: scripts/mapa/tienda.gd
 msgid "Sala de programación"
 msgstr "Programming Room"
+
+#: scripts/mapa/tienda.gd
+msgid "Recogida de residuos"
+msgstr "Waste Intake"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de mutágeno"
+msgstr "Mutagen Storage"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de la compactadora"
+msgstr "Compactor Room"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

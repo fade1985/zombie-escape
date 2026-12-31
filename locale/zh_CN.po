@@ -2495,7 +2495,7 @@ msgstr "被毁的办公室"
 msgid "Gimnasio"
 msgstr "健身房"
 
-#: scripts/mapa/planta.gd
+#: scripts/mapa/planta.gd scripts/mapa/tienda.gd
 msgid "Cuarto de la limpieza"
 msgstr "保洁间"
 
@@ -2720,6 +2720,18 @@ msgid "Nave de servidores"
 msgstr "服务器大厅"
 
 #: scripts/mapa/tienda.gd
+msgid "Zona de residuos"
+msgstr "废物处理区"
+
+#: scripts/mapa/tienda.gd
+msgid "RESIDUOS"
+msgstr "废物"
+
+#: scripts/mapa/tienda.gd
+msgid "Nave de contenedores"
+msgstr "废料箱大厅"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2858,6 +2870,18 @@ msgstr "空调机房"
 #: scripts/mapa/tienda.gd
 msgid "Sala de programación"
 msgstr "编程室"
+
+#: scripts/mapa/tienda.gd
+msgid "Recogida de residuos"
+msgstr "废物回收处"
+
+#: scripts/mapa/tienda.gd
+msgid "Depósito de mutágeno"
+msgstr "诱变剂仓库"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de la compactadora"
+msgstr "压缩机房"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"
