@@ -4270,11 +4270,17 @@ func probar_servidores() -> void:
 			await get_tree().create_timer(0.9).timeout
 			Captura.foto("captura-servidores-dron.png")
 			var dura := 1.5
+			var roto := false
 			while is_instance_valid(el.dron) and dura < 12.0:
+				if not roto and el.dron.vivo and el.dron.roto():   # (a media vida, el dibujo roto)
+					roto = true
+					await get_tree().process_frame
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-servidores-dron-roto.png")
 				await get_tree().create_timer(0.1).timeout
 				dura += 0.1
 			print("Servidores: dron %s · van a por él %d de 5 · dura %.1f s · para el siguiente %.1f s" % [hay, a_por_el, dura, el.hab_t])
-			if not hay or a_por_el < 5 or dura > 8.6 or el.hab_t < 15.0:
+			if not hay or not roto or a_por_el < 5 or dura > 8.6 or el.hab_t < 15.0:
 				Captura.fallar("servidores: el dron")
 				return
 		for a in supervivientes.equipo:

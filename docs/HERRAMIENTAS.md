@@ -36,6 +36,8 @@ ya no usa nadie están en `tools/viejos/`.
   `luces_laboratorio.py` del propio dibujo de cada mueble: si se cambia uno, revisar ahí dónde están sus luces y volver a pasarla.
   El líquido que GPT dibuja azul en esos muebles se pasa antes al morado del mutágeno con `liquido_laboratorio.py` (saca los `-morado.png`).
 - **La alarma de Torre Velaria** (19 dic): `alarma_torre.py` ajusta la toma 4 de PixelLab a un toque por segundo, en bucle y al compás de la luz roja (`assets/sonidos/alarma-torre.ogg`).
+- **El dron del informático joven** (31 dic; `assets/sources/dron-gpt/`, con `texto-gpt.txt`): `dron_gpt.py` reduce el entero y el roto a `assets/sprites/dron.png`.
+  Las hélices y la luz que pita las pinta el juego (`supervivientes/dron.gd`): si cambia el tamaño, hay que mover allí `MOTORES` y `PILOTO`.
 - **La élite electrocutada** (31 dic; en lo que muta la tropa de élite en la Sala de servidores; `assets/sources/durmiente-elite-gpt/`, con `texto-gpt.txt` y
   `textos-pixellab.txt`): `superviviente_referencia.py` con su carpeta y 160, `durmiente_elite.py retocar`, PixelLab, `durmiente_elite.py animaciones` (limpia lo
   bajado), `hoja_112.py durmiente-elite-gpt` y **siempre después** `durmiente_elite.py brillo` (las grietas de luz, que al reducirlas se apagan).
