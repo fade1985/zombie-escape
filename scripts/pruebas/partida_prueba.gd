@@ -599,7 +599,7 @@
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
 #   --rrhh              (con --edificio torre) la secretaria (supervivientes/huida.gd): la cristalera, perseguirla por las cuatro plantas,
-#                       perderla, y las armas que no gastan durabilidad con ella (--persecucion o --lo-demas: solo esa mitad) [prueba_sitios.gd]
+#                       perderla, y las armas que no gastan durabilidad con ella (--persecucion o --lo-demas: solo esa mitad; --muebles: las seis estancias; --puestos: las noticias) [prueba_sitios.gd]
 #   --vertedero-partida (con --edificio torre) la Zona de residuos en la partida (31 dic): en la planta de la limpiadora de noche y solo ahí,
 #                       con su escena; ya rescatada, a sorteo y con la masa en la nave (--en-su-planta o --suelta: solo esa mitad) [prueba_sitios.gd]
 #   --servidores-partida (con --edificio torre) la Sala de servidores en la partida (31 dic): en la planta del informático joven y solo ahí, con

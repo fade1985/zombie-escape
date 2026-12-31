@@ -117,6 +117,7 @@ const TELE_EN := {
 		"dormitorios": {"muebles": ["dorpuesto"], "sala": "observacion"},
 		"quirofano": {"muebles": ["mormostrador"], "sala": "preoperatorio"},
 		"servidores": {"muebles": ["sermesa"], "sala": "programacion"},   # (la mesa del informático)
+		"rrhh": {"muebles": ["rhpuesto"], "sala": "tienda"},   # (los puestos de la oficina general)
 	}},
 }
 
@@ -272,6 +273,10 @@ static func salas_de_torre(caben: int, fija := "") -> Array:
 	while salas.size() > maxi(caben, 1):
 		salas.remove_at(tirada % salas.size())
 		tirada /= 7
+	# (Recursos Humanos y el invernadero solo tienen su plano con la puerta de arriba del pasillo, y puede no haber dos: nunca juntas)
+	if "invernadero" in salas and ("rrhh" in salas or fija == "rrhh"):
+		var otra: Array = SALAS_TORRE.filter(func(t): return not t in salas)
+		salas[salas.find("invernadero")] = otra[tirada % otra.size()]
 	# (sin ningún ordenador no habría noticias: en vez de la Zona de residuos, Recursos Humanos o el invernadero, otra)
 	if not fija in TELE_EN.torre.salas and not salas.any(func(t): return t in TELE_EN.torre.salas):
 		for t in ["vertedero", "rrhh", "invernadero"]:
@@ -704,6 +709,9 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	var con_tele: Array = [de_sos] if de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "servidores" \
 		else normales.filter(func(i): return i != de_sos or tiendas)
 	var de_tele := tele_de_la_planta(planta, con_tele, rng)
+	# (y si en las demás no hay ordenador, en los de Recursos Humanos, aunque esté la secretaria por rescatar)
+	if de_tele < 0 and de_sos >= 0 and planta.sitios[de_sos].get("tienda", "") == "rrhh":
+		de_tele = tele_de_la_planta(planta, [de_sos], rng)
 
 	# Con llave maestra, no hay llave en el suelo: la lleva el guardia de seguridad, que ronda el pasillo
 	if ed.cerrojo == "tarjeta":

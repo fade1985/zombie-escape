@@ -1,0 +1,22 @@
+{
+  "cell": [
+    84,
+    59
+  ],
+  "pivot": [
+    42,
+    59
+  ],
+  "scale": 1,
+  "anims": {
+    "idle": {
+      "fps": 1,
+      "dirs": {
+        "south": {
+          "row": 0,
+          "frames": 1
+        }
+      }
+    }
+  }
+}

@@ -1,18 +1,20 @@
 # La cristalera de la ventanilla de Recursos Humanos (31 dic, idea del dueño), en la pared de arriba de la oficina general: detrás se ve
 # a la secretaria, agachada y muerta de miedo, mientras los durmientes la aporrean (huida.gd). Se va agrietando, pero no llega a
-# romperse. De momento, dibujada con código (provisional: faltan los muebles). El nodo va en el pie de la pared, en medio del cristal
+# romperse. El marco y el mostrador, del dueño (GPT, tools/rrhh.py), con los cristales vacíos: el interior, ella, el cristal y las grietas se
+# pintan aquí, detrás. El nodo va en el pie de la pared, en medio del cristal
 class_name Cristalera
 extends Node2D
 
-const ANCHO := 256.0
-const ALTO := 58.0
-const PIE := 20.0            # lo que queda de pared por debajo del mostrador
-const MARCO := Color("#3a4152")
+const DIBUJO := preload("res://assets/sprites/cristalera-rrhh.png")
+const BAJA := 4.0            # el mostrador sobresale de la pared: pisa un poco el suelo
+# Los tres cristales, dentro del dibujo (desde el medio de su pie)
+const ANCHO := 212.0
+const ALTO := 52.0
+const PIE := 24.0            # lo que queda de pared por debajo
 const FONDO := Color("#1b2434")
 const CRISTAL := Color(0.62, 0.85, 1.0, 0.16)
 const BRILLO := Color(1, 1, 1, 0.16)
 const GRIETA := Color(0.92, 0.98, 1.0, 0.85)
-const MOSTRADOR := Color("#59617a")
 const HOJA := preload("res://assets/sprites/superviviente-recepcionista.tres")
 # El trozo de su dibujo que asoma por encima del mostrador (de la cabeza al pecho), en píxeles de su casilla
 const ASOMA := Rect2(30, 26, 36, 24)
@@ -28,6 +30,11 @@ func _ready() -> void:
 	var luce := CanvasItemMaterial.new()   # (que se vea desde la entrada, aunque la oficina esté a oscuras)
 	luce.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	material = luce
+	var marco := Sprite2D.new()   # (a oscuras, como la pared)
+	marco.texture = DIBUJO
+	marco.scale = Vector2(2, 2)
+	marco.position.y = BAJA - DIBUJO.get_height()
+	add_child(marco)
 
 
 func _process(delta: float) -> void:
@@ -55,7 +62,6 @@ func golpear(x: float, agrieta: bool) -> void:
 
 func _draw() -> void:
 	var r := Rect2(-ANCHO / 2.0, -PIE - ALTO, ANCHO, ALTO)
-	draw_rect(r.grow(4), MARCO)
 	draw_rect(r, FONDO)
 	if ella:
 		# agachada: solo asoma de pecho para arriba, y tiembla
@@ -69,7 +75,3 @@ func _draw() -> void:
 			Vector2(x - 4, r.end.y)]), BRILLO)
 	for g in grietas:
 		draw_polyline(Transform2D(0.0, mueve) * g, GRIETA, 2.0)
-	for x in [-ANCHO / 6.0, ANCHO / 6.0]:
-		draw_rect(Rect2(roundf(x) - 2.0, r.position.y, 4, ALTO), MARCO)
-	draw_rect(Rect2(r.position.x - 6, r.end.y, ANCHO + 12, 6), MOSTRADOR.lightened(0.25))
-	draw_rect(Rect2(r.position.x - 2, r.end.y + 6, ANCHO + 4, PIE - 8), MOSTRADOR)

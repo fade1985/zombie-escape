@@ -6318,13 +6318,19 @@ func probar_dependientas() -> void:
 
 # Con "--captura --edificio torre --rrhh": la secretaria (supervivientes/huida.gd). Con --persecucion, las cuatro plantas: la cristalera, los
 # que la aporrean y van a por Johnny, su puerta, cómo se escapa, sus tres escondites (sin nadie dentro y cerrados hasta limpiar) y que al
-# final se una. Con --lo-demas, perderla si no se la encuentra, 80 plantas (--desde N: otras) con sus noticias y su página, y la durabilidad
+# final se una. Con --muebles, solo las fotos de sus seis estancias. Con --lo-demas, perderla si no se la encuentra, 80 plantas (--desde N: otras) con sus noticias y su página, y la durabilidad
 func probar_huida() -> void:
 	Guardado.cambiar(func(g):
 		g.tutoriales = Tutoriales.LISTA.keys()
 		g.cinematicas = [])
 	var args := OS.get_cmdline_user_args()
 	johnny.invencible = true
+	if "--muebles" in args:
+		await probar_sala_normal("rrhh", 6)
+		return
+	if "--puestos" in args:
+		await probar_noticias_rrhh()
+		return
 	if not "--lo-demas" in args:
 		if not await probar_persecucion():
 			return
@@ -6332,6 +6338,37 @@ func probar_huida() -> void:
 		if not await probar_huida_lo_demas():
 			return
 	print("Secretaria: TODO BIEN")
+	get_tree().quit()
+
+
+# Con --rrhh --puestos: las noticias en los puestos de la oficina general: que salgan en uno y una foto suya, encendido
+func probar_noticias_rrhh() -> void:
+	await ir_a_sala_de_torre("rrhh")
+	var sitio: Dictionary = planta.sitios[aqui]
+	for s in planta.sitios:
+		if s.has("tele") and s != sitio:
+			s.erase("tele")
+	if not sitio.has("tele"):
+		Planta.tele_de_la_planta(planta, [aqui], RandomNumberGenerator.new())
+	planta.cientifico = {}
+	supervivientes.huida.soltar()
+	sitio.tele.estado = "encendida"
+	sitio.fuga = false
+	sitio.zombis = []
+	sitio.limpio = true
+	olvidar_mapa(aqui)
+	await montar(aqui, 0, false)
+	for z in get_tree().get_nodes_in_group("zombis"):
+		z.queue_free()
+	var puesto: Array = sitio.muebles.filter(func(m): return m.get("tele", false))
+	print("Noticias: puestos con noticias %d (esperado: 1)" % puesto.size())
+	johnny.position = Vector2(puesto[0].x, puesto[0].y + 90.0)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(1.0).timeout
+	Captura.foto("captura-huida-noticias.png")
+	if puesto.size() != 1:
+		Captura.fallar("los puestos de Recursos Humanos no dan las noticias")
+		return
 	get_tree().quit()
 
 
@@ -6461,6 +6498,8 @@ func probar_huida_lo_demas() -> bool:
 				var hay_tele: bool = p.sitios.any(func(s): return s.has("tele"))
 				var sos: Dictionary = p.superviviente
 				var ok: bool = hay_tele and not p.get("cientifico", {}).is_empty()
+				# (y las que solo tienen un plano, siempre con la puerta que toca: si no, saldrían sin muebles)
+				ok = ok and p.sitios.all(func(s): return not s.get("tienda", "") in Planta.SOLO_PUERTA_ARRIBA or s.apt.entrada.lado == "abajo")
 				if ok and not suelta:
 					ok = p.sitios[sos.sitio].tienda == Planta.tienda_fija.tienda and p.sitios[sos.sitio].apt.salas[sos.sala].uso == Planta.tienda_fija.sala
 					ok = ok and not (p.cientifico.sitio == sos.sitio and Rect2(p.sitios[sos.sitio].apt.salas[sos.sala].c0, p.sitios[sos.sitio].apt.salas[sos.sala].f0,

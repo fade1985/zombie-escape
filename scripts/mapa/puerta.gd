@@ -92,6 +92,7 @@ const CARTELES_SALA := {"especimenes": preload("res://assets/sprites/cartel-biop
 	"dormitorios": preload("res://assets/sprites/cartel-dormitorios.png"),   # (una cama: 25 dic, tools/cartel_dormitorios.py)
 	"quirofano": preload("res://assets/sprites/cartel-quirofano.png"),   # (la mesa y su lámpara: 26 dic, tools/cartel_quirofano.py)
 	"servidores": preload("res://assets/sprites/cartel-servidores.png"),   # (un armario de servidores: 31 dic, tools/cartel_servidores.py)
+	"rrhh": preload("res://assets/sprites/cartel-rrhh.png"),   # (tres personas: 31 dic, tools/cartel_rrhh.py)
 	"vertedero": preload("res://assets/sprites/cartel-residuos.png")}   # (biopeligro en rojo: 31 dic, tools/cartel_residuos.py)
 const CINTA_SOMBRA := Color(0, 0, 0, 0.35)   # la sombrita que deja la cinta pegada, un píxel por debajo
 # Las placas del pasillo, como en un edificio de verdad: la letra de cada piso junto a su puerta, de latón y rota, torcida en
@@ -314,7 +315,7 @@ func _draw() -> void:
 				return
 			# (y la de la Sala de especímenes inversa, la misma del pasillo de la torre: la de cristal de una hoja; 6 dic, el dueño;
 			# y la del laboratorio, 9 dic)
-			if tienda in ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios", "quirofano", "servidores", "vertedero", "rrhh"]:
+			if tienda in ["especimenes", "laboratorio", "animalario", "invernadero", "morgue", "dormitorios", "quirofano", "servidores", "rrhh", "vertedero", "rrhh"]:
 				draw_texture_rect(FERRETERIA_SIN_CARTEL, Rect2(-30, -86, 60, 86), false)
 				# con el lector de tarjetas a su izquierda, a la misma altura y distancia que el del pasillo (a la derecha del marco)
 				draw_texture_rect(LECTOR_VERDE if abierta else LECTOR_ROJO, Rect2(-54, -54, 16, 32), false)

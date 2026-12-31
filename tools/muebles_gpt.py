@@ -613,6 +613,14 @@ MUEBLES = {
     "rescompactadora": ("assets/sources/residuos-gpt/compactadora-gpt.webp", "assets/sprites/mueble-rescompactadora.png", 90, 56, True, (), ()),
     "rescubo": ("assets/sources/residuos-gpt/cubo-gpt.webp", "assets/sprites/mueble-rescubo.png", 22, 33, True, (), ()),
     "restrampilla": ("assets/sources/residuos-gpt/trampilla-gpt.webp", "assets/sprites/mueble-restrampilla.png", 80, 52, False, (), ()),
+    # Los de Recursos Humanos de la torre (31 dic, el dueño; de sus fotos). Lo que luce, la pantalla colgada y la cristalera, tools/rrhh.py
+    "rhpuesto": ("assets/sources/rrhh-gpt/puesto-gpt.webp", "assets/sprites/mueble-rhpuesto.png", 96, 50, True, (), ()),
+    "rhdirectivo": ("assets/sources/rrhh-gpt/mesa-directivo-gpt.webp", "assets/sprites/mueble-rhdirectivo.png", 88, 56, True, (), ()),
+    "rhlibreria": ("assets/sources/rrhh-gpt/mueble-despacho-gpt.webp", "assets/sprites/mueble-rhlibreria.png", 84, 59, True, (), ()),
+    "rharchivadores": ("assets/sources/rrhh-gpt/archivadores-gpt.webp", "assets/sprites/mueble-rharchivadores.png", 66, 60, True, (), ()),
+    "rhreuniones": ("assets/sources/rrhh-gpt/mesa-reuniones-gpt.webp", "assets/sprites/mueble-rhreuniones.png", 116, 51, True, (), ()),
+    "rhpantalla": ("assets/sources/rrhh-gpt/pantalla-gpt.webp", "assets/sprites/mueble-rhpantalla.png", 72, 39, True, (), ()),
+    "rhcocina": ("assets/sources/rrhh-gpt/cocina-gpt.webp", "assets/sprites/mueble-rhcocina.png", 96, 56, True, (), ()),
     # y la ventanilla de paso, un panel colgado en la pared (mapa.gd, PANELES_TIENDA): a escala 1, el doble (se pinta a la mitad)
     "labventanilla": ("assets/sources/laboratorio-gpt/ventanilla-paso-gpt.webp", "assets/sprites/mueble-labventanilla.png", 60, 60, False),
     # la planta madre del invernadero de la torre (21 dic, el dueño; peligros/planta_madre.gd): la flor monstruosa con sus raíces en

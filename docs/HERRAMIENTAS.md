@@ -686,6 +686,9 @@ ya no usa nadie están en `tools/viejos/`.
 - **Los muebles de la sala de servidores (31 dic):** `py tools/muebles_gpt.py serarmario serarmario_abierto seraire sercuadro serbaterias serarco
   sermesa serrejilla sercomunicador` y después **siempre** `py tools/servidores.py`: parte el arco en dos mitades (una por columna) y hace lo que
   luce a oscuras (`-luz.png`; las lucecitas de los armarios parpadean, en tres cuadros). Los textos de GPT, en `assets/sources/servidores-gpt/`.
+- **Los muebles de Recursos Humanos (31 dic):** `py tools/muebles_gpt.py rhpuesto rhdirectivo rhlibreria rharchivadores rhreuniones rhpantalla rhcocina` y después
+  `py tools/rrhh.py` (lo que luce, la pantalla colgada y la cristalera, con los cristales verdes vaciados). Los textos de GPT, en `assets/sources/rrhh-gpt/`. Su
+  cartel, `cartel_rrhh.py`.
 - **Los muebles de la zona de residuos (31 dic):** `py tools/muebles_gpt.py rescontenedor rescontenedor_roto resbidones restanque rescompactadora rescubo
   restrampilla` y después `py tools/residuos.py` (lo que luce a oscuras: el mutágeno y los pilotos). Los textos de GPT, en `assets/sources/residuos-gpt/`. Su cartel,
   `cartel_residuos.py` (el de los especímenes, en rojo).

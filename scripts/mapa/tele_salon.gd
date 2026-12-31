@@ -26,6 +26,7 @@ const PANTALLAS := {
 	"dorpuesto": [Rect2(-28, -122, 56, 26), 0.0, 126.0],
 	"panelmandos_detras": [Rect2(-20, -90, 40, 30), 0.0, 98.0],
 	"sermesa": [Rect2(-26, -98, 52, 30), 0.0, 102.0],   # (la pantalla del medio)
+	"rhpuesto": [Rect2(-58, -94, 36, 20), 0.0, 100.0],   # (la de la izquierda)
 	"mormostrador": [Rect2(-72, -80, 44, 22), 0.0, 82.0],
 }
 

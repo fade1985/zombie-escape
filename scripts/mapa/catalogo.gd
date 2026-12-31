@@ -194,6 +194,14 @@ const MUEBLES := {
 	"serarco_izq": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
 	"serarco_der": {"len": 16, "dep": 14, "paredes": "", "archivo": "arco-gpt"},
 	"sermesa": {"len": 176, "dep": 44, "paredes": "", "archivo": "mesa-gpt", "luz": Color("#5fd8e8")},
+	# Los de Recursos Humanos de la torre (31 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "rh*" y tools/rrhh.py). La pantalla, colgada
+	"rhpuesto": {"len": 184, "dep": 40, "paredes": "", "archivo": "puesto-gpt", "luz": Color("#6fb4e8")},
+	"rhdirectivo": {"len": 172, "dep": 44, "paredes": "", "archivo": "mesa-directivo-gpt"},
+	"rhlibreria": {"len": 164, "dep": 32, "paredes": "", "archivo": "mueble-despacho-gpt"},
+	"rharchivadores": {"len": 130, "dep": 36, "paredes": "", "archivo": "archivadores-gpt"},
+	"rhreuniones": {"len": 224, "dep": 48, "paredes": "", "archivo": "mesa-reuniones-gpt"},
+	"rhpantalla": {"len": 144, "dep": 10, "paredes": "", "archivo": "pantalla-gpt", "luz": Color("#3fd08a")},
+	"rhcocina": {"len": 188, "dep": 40, "paredes": "", "archivo": "cocina-gpt"},
 	# Los de la zona de residuos de la torre (31 dic, el dueño; de sus fotos, GPT, tools/muebles_gpt.py "res*" y tools/residuos.py)
 	"rescontenedor": {"len": 124, "dep": 36, "paredes": "", "archivo": "contenedor-gpt"},
 	"rescontenedor_roto": {"len": 124, "dep": 36, "paredes": "", "archivo": "contenedor-roto-gpt"},
@@ -1439,6 +1447,20 @@ const SALAS := {
 	"programacion-servidores": {"colocados": {
 		"abajo": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 11.4]],
 		"arriba": [["sermesa", 4.5], ["serbaterias", 8.6], ["serarmario_abierto", 6.4, "libre", 12.4]]}},
+	# (31 dic, el dueño) Recursos Humanos, en seis estancias (Tienda.PLANOS "rrhh"; siempre con la entrada abajo). La oficina general (30 × 18):
+	# en la pared de arriba, entre sus dos puertas (de 6 a 8 y de 26 a 28), la cristalera (huida.gd, en 21); los puestos, a la izquierda: delante
+	# del cristal y de la entrada, libre, que ahí se pelea
+	"tienda-rrhh": {"colocados": {"abajo": [["rharchivadores", 2.4], ["plant", 5.3], ["copier", 10.2], ["watercooler", 12.4], ["plant", 14.0],
+		["rhpuesto", 4.6, "libre", 8.2], ["rhpuesto", 12.4, "libre", 8.2], ["rhpuesto", 4.6, "libre", 14.0], ["rhpuesto", 12.4, "libre", 14.0]]}},
+	# la ventanilla (14 × 8), donde se esconde la secretaria
+	"ventanilla-rrhh": {"colocados": {"abajo": [["rharchivadores", 2.4], ["plant", 5.4], ["copier", 11.6], ["wastebasket", 13.4]]}},
+	# el despacho de dirección (15 × 8), el archivo de personal (15 × 8), la sala de reuniones (15 × 9) y la de descanso (15 × 8)
+	"jefatura-rrhh": {"colocados": {"abajo": [["plant", 1.0], ["rhlibreria", 7.5], ["plant", 14.0], ["rhdirectivo", 7.5, "libre", 4.4],
+		["lobbysofa", 5.0, "derecha"]]}},
+	"expedientes-rrhh": {"colocados": {"abajo": [["rharchivadores", 2.4], ["rharchivadores", 6.6], ["rharchivadores", 10.8], ["plant", 14.0],
+		["rharchivadores", 3.0, "libre", 5.4], ["rharchivadores", 12.0, "libre", 5.4]]}},
+	"reuniones-rrhh": {"colocados": {"abajo": [["rhpantalla", 3.4], ["copier", 11.0], ["plant", 13.6], ["rhreuniones", 8.0, "libre", 5.4]]}},
+	"descanso-rrhh": {"colocados": {"abajo": [["rhcocina", 3.4], ["watercooler", 9.8], ["lobbysofa", 12.0], ["plant", 14.2], ["wastebasket", 0.8, "derecha"]]}},
 	# (31 dic, el dueño) la zona de residuos, en cinco estancias (Tienda.PLANOS "vertedero"). La nave (33 × 15): todo contra la pared de
 	# arriba, con el contenedor del que salió la masa en medio, y el resto libre: ahí se pelea con sus ocho trozos. Con la puerta arriba,
 	# esa pared tiene tres puertas (de 4 a 6, de 15 a 17 y de 30 a 32)
