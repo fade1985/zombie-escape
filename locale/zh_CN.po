@@ -2740,6 +2740,18 @@ msgid "Nave de contenedores"
 msgstr "废料箱大厅"
 
 #: scripts/mapa/tienda.gd
+msgid "Recursos Humanos"
+msgstr "人力资源部"
+
+#: scripts/mapa/tienda.gd
+msgid "RECURSOS HUMANOS"
+msgstr "人力资源部"
+
+#: scripts/mapa/tienda.gd
+msgid "Oficina general"
+msgstr "综合办公室"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "仓库"
 
@@ -2890,6 +2902,26 @@ msgstr "诱变剂仓库"
 #: scripts/mapa/tienda.gd
 msgid "Sala de la compactadora"
 msgstr "压缩机房"
+
+#: scripts/mapa/tienda.gd
+msgid "Ventanilla"
+msgstr "接待窗口"
+
+#: scripts/mapa/tienda.gd
+msgid "Despacho de dirección"
+msgstr "主管办公室"
+
+#: scripts/mapa/tienda.gd
+msgid "Archivo de personal"
+msgstr "人事档案室"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de reuniones"
+msgstr "会议室"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de descanso"
+msgstr "休息室"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

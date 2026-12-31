@@ -2744,6 +2744,18 @@ msgid "Nave de contenedores"
 msgstr "Hall des conteneurs"
 
 #: scripts/mapa/tienda.gd
+msgid "Recursos Humanos"
+msgstr "Ressources humaines"
+
+#: scripts/mapa/tienda.gd
+msgid "RECURSOS HUMANOS"
+msgstr "RESSOURCES HUMAINES"
+
+#: scripts/mapa/tienda.gd
+msgid "Oficina general"
+msgstr "Bureau principal"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Réserve"
 
@@ -2894,6 +2906,26 @@ msgstr "Dépôt de mutagène"
 #: scripts/mapa/tienda.gd
 msgid "Sala de la compactadora"
 msgstr "Salle du compacteur"
+
+#: scripts/mapa/tienda.gd
+msgid "Ventanilla"
+msgstr "Guichet"
+
+#: scripts/mapa/tienda.gd
+msgid "Despacho de dirección"
+msgstr "Bureau de la direction"
+
+#: scripts/mapa/tienda.gd
+msgid "Archivo de personal"
+msgstr "Archives du personnel"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de reuniones"
+msgstr "Salle de réunion"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de descanso"
+msgstr "Salle de repos"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

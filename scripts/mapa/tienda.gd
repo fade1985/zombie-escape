@@ -128,6 +128,12 @@ const TIPOS := {
 	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
 	"vertedero": {"nombre": "Zona de residuos", "neon": "RESIDUOS", "salas": ["recogida", "mutageno", "compactado", "utiles"], "venta": "Nave de contenedores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
+	# (31 dic, el dueño) Recursos Humanos: las oficinas de los jefes, con secretarias y directivos. Detrás de una cristalera, en la
+	# ventanilla, se esconderá la secretaria a la que hay que rescatar (id "recepcionista"). En seis estancias (su plano, PLANOS "rrhh"),
+	# siempre con la entrada abajo (Planta.SOLO_PUERTA_ARRIBA: la cristalera va en la pared de arriba de la oficina). De momento vacía: sin
+	# muebles, sin nadie y sin salir en la partida. Se juega en F9 («Ir a»)
+	"rrhh": {"nombre": "Recursos Humanos", "neon": "RECURSOS HUMANOS", "salas": ["ventanilla", "jefatura", "expedientes", "reuniones", "descanso"], "venta": "Oficina general",   # [traducir]
+		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así
 	# mientras no esté su minijefe. Hasta ahora tomaba el tipo de un departamento al azar; "solo_jefe": nunca sale en otra puerta
 	"oficina": {"nombre": "Oficina destrozada", "salas": [],   # [traducir]
@@ -153,7 +159,9 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 	# (31 dic, el dueño) y las de la sala de servidores
 	"accesos": "Control de accesos", "electrico": "Cuarto eléctrico", "climatizacion": "Climatización", "programacion": "Sala de programación",
 	# (31 dic, el dueño) y las de la zona de residuos
-	"recogida": "Recogida de residuos", "mutageno": "Depósito de mutágeno", "compactado": "Sala de la compactadora", "utiles": "Cuarto de la limpieza"}
+	"recogida": "Recogida de residuos", "mutageno": "Depósito de mutágeno", "compactado": "Sala de la compactadora", "utiles": "Cuarto de la limpieza",
+	# (31 dic, el dueño) y las de Recursos Humanos
+	"ventanilla": "Ventanilla", "jefatura": "Despacho de dirección", "expedientes": "Archivo de personal", "reuniones": "Sala de reuniones", "descanso": "Sala de descanso"}
 # [/traducir]
 
 # M77: las tiendas fijas, como el piso de los apartamentos (Apartamento.PLANO_PASILLO). Cada tipo de tienda que tiene
@@ -179,6 +187,8 @@ const NOMBRES := {"almacen": "Almacén", "camara": "Cámara frigorífica", "tall
 #   (la nave de servidores, la V)
 #   y las de la zona de residuos (31 dic):  e  recogida   m  depósito de mutágeno   x  sala de la compactadora   u  cuarto de la limpieza
 #   (la nave de contenedores, la V)
+#   y las de Recursos Humanos (31 dic):  q  ventanilla   f  despacho de dirección   y  archivo de personal   j  sala de reuniones
+#   s  sala de descanso   (la oficina general, la V)
 #   ~  sala de venta con el charco con corriente de la electrónica (Peligros.agua: "agua", sus casillas)
 # Cada trozo seguido de una misma letra es una habitación. Los tabiques de lado a lado tapan las tres últimas filas de
 # lo que queda encima (como en el piso). Todas las filas, igual de largas; la prueba --tiendas-fijas dice si algo ha
@@ -204,7 +214,9 @@ const LETRAS := {"V": {"uso": "tienda"}, "K": {"uso": "camara"}, "A": {"uso": "a
 	# (31 dic) y las de la sala de servidores
 	"k": {"uso": "accesos"}, "t": {"uso": "electrico"}, "v": {"uso": "climatizacion"}, "h": {"uso": "programacion"},
 	# (31 dic) y las de la zona de residuos
-	"e": {"uso": "recogida"}, "m": {"uso": "mutageno"}, "x": {"uso": "compactado"}, "u": {"uso": "utiles"}}
+	"e": {"uso": "recogida"}, "m": {"uso": "mutageno"}, "x": {"uso": "compactado"}, "u": {"uso": "utiles"},
+	# (31 dic) y las de Recursos Humanos
+	"q": {"uso": "ventanilla"}, "f": {"uso": "jefatura"}, "y": {"uso": "expedientes"}, "j": {"uso": "reuniones"}, "s": {"uso": "descanso"}}
 const PLANOS := {
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, 50 × 30): arriba, de izquierda a derecha, el aseo de empleados
 	# (7 × 12), el almacén (17 × 12; el aseo se abre a él) y la cámara frigorífica (20 × 12, con su puerta en medio, en el sitio del
@@ -569,6 +581,43 @@ const PLANOS := {
 		"##mmmmmmmmmmm#eeeeeeeeeeeeeeee#xxxxxxxxxxxxxxxxx##",
 		"##mmmmmmmmmmm#eeeeeeeeeeeeeeee#xxxxxxxxxxxxxxxxx##",
 		"##mmmmmmmmmmm#eeeeeeeeeeeeeeee#xxxxxxxxxxxxxxxxx##",
+		"########################EE########################",
+		"########################EE########################",
+	],
+	# (31 dic, el dueño) Recursos Humanos, en la torre, 50 × 31, en seis estancias. La oficina general (V, 30 × 18), por la que se entra; encima,
+	# el despacho de dirección (f, 15 × 8) y la ventanilla (q, 14 × 8), donde estará la secretaria: entre ella y la oficina irá la cristalera, a la
+	# izquierda de su única puerta; a la derecha, el archivo de personal (y, 15 × 8), la sala de reuniones (j, 15 × 9) y la de descanso (s, 15 × 8),
+	# comunicadas entre sí y con la oficina, para poder dar la vuelta
+	"rrhh": [
+		"##################################################",
+		"##################################################",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"##fffffffffffffff#qqqqqqqqqqqqqq#yyyyyyyyyyyyyyy##",
+		"########  ##################  ##########  ########",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV jjjjjjjjjjjjjjj##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV jjjjjjjjjjjjjjj##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#jjjjjjjjjjjjjjj##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV########  ########",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV sssssssssssssss##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV sssssssssssssss##",   # no-tr
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
+		"##VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#sssssssssssssss##",
 		"########################EE########################",
 		"########################EE########################",
 	],

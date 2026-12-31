@@ -4086,7 +4086,7 @@ func probar_invernadero() -> void:
 func probar_sala_normal(tienda: String, estancias: int) -> void:
 	Guardado.cambiar(func(g): g.tutoriales = Tutoriales.LISTA.keys())   # (que ninguna ventana pare el juego)
 	var args := OS.get_cmdline_user_args()   # (--lado abajo o arriba: solo esa mitad)
-	for lado in ([args[args.find("--lado") + 1]] if "--lado" in args else ["abajo", "arriba"]):
+	for lado in ([args[args.find("--lado") + 1]] if "--lado" in args else ["abajo"] if tienda in Planta.SOLO_PUERTA_ARRIBA else ["abajo", "arriba"]):
 		for intento in 60:
 			Planta.semilla = 3500 + intento
 			await ir_a_sala_de_torre(tienda)

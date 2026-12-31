@@ -181,6 +181,7 @@ func elegir(nombre: String) -> void:
 			boton("Quirófano (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("quirofano")))
 			boton("Sala de servidores (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("servidores")))
 			boton("Zona de residuos (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("vertedero")))
+			boton("Recursos Humanos (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("rrhh")))
 			# el Reto del día (el garaje) de este edificio, con cada condición; la de hoy, marcada. Es de prueba: deja
 			# esta partida (la guardada sigue, al principio de la planta) y no cuenta (garaje.gd, empezar_prueba)
 			var hoy := Garaje.condicion_de(Garaje.hoy())

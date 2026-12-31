@@ -604,6 +604,7 @@
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
 #   --tabiques          (con --edificio torre; con --arriba, la puerta arriba) las ratas topo van a por Johnny por debajo de los
 #                       tabiques (20 dic): tras un tiro, cuándo llegan, mordiscos, y que ninguna sale en una pared [prueba_varias.gd]
+#   --rrhh              (con --edificio torre) Recursos Humanos, estancia a estancia (de momento, vacía) [prueba_sitios.gd]
 #   --vertedero-partida (con --edificio torre) la Zona de residuos en la partida (31 dic): en la planta de la limpiadora de noche y solo ahí,
 #                       con su escena; ya rescatada, a sorteo y con la masa en la nave (--en-su-planta o --suelta: solo esa mitad) [prueba_sitios.gd]
 #   --servidores-partida (con --edificio torre) la Sala de servidores en la partida (31 dic): en la planta del informático joven y solo ahí, con
@@ -1458,6 +1459,9 @@ func empezar_prueba() -> void:
 	elif "--vertedero" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vertedero()
+	elif "--rrhh" in args:
+		set_process(false)   # sin la prueba larga
+		probar_sala_normal("rrhh", 6)
 	elif "--vertedero-partida" in args:
 		set_process(false)   # sin la prueba larga
 		probar_vertedero_partida()

@@ -529,6 +529,10 @@ en una línea.
   × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
   (`utiles`, una sola puerta, a la nave). Sus muebles, `Catalogo.SALAS` `<uso>-vertedero` (en la nave, solo contra la pared: ahí se pelea). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
+  **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; vacía y **sin salir en la partida**): donde empezará el rescate de la secretaria (id `recepcionista`), detrás de una
+  cristalera. En **seis estancias** (`Tienda.PLANOS` `rrhh`, letras `q f y j s`): la **Oficina general** (30 × 18, uso `tienda`, se entra por ella), la **Ventanilla** (la de ella, con una sola
+  puerta), el **Despacho de dirección**, el **Archivo de personal**, la **Sala de reuniones** y la **Sala de descanso**. Siempre con la entrada abajo (`Planta.SOLO_PUERTA_ARRIBA`). Se juega en F9 → «Ir a»
+  → «Recursos Humanos (Torre Velaria)». Prueba: `--captura --edificio torre --rrhh`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el

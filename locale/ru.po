@@ -2748,6 +2748,18 @@ msgid "Nave de contenedores"
 msgstr "Контейнерный зал"
 
 #: scripts/mapa/tienda.gd
+msgid "Recursos Humanos"
+msgstr "Отдел кадров"
+
+#: scripts/mapa/tienda.gd
+msgid "RECURSOS HUMANOS"
+msgstr "ОТДЕЛ КАДРОВ"
+
+#: scripts/mapa/tienda.gd
+msgid "Oficina general"
+msgstr "Общий офис"
+
+#: scripts/mapa/tienda.gd
 msgid "Almacén"
 msgstr "Склад"
 
@@ -2898,6 +2910,26 @@ msgstr "Хранилище мутагена"
 #: scripts/mapa/tienda.gd
 msgid "Sala de la compactadora"
 msgstr "Прессовочная"
+
+#: scripts/mapa/tienda.gd
+msgid "Ventanilla"
+msgstr "Окно приёма"
+
+#: scripts/mapa/tienda.gd
+msgid "Despacho de dirección"
+msgstr "Кабинет дирекции"
+
+#: scripts/mapa/tienda.gd
+msgid "Archivo de personal"
+msgstr "Архив личных дел"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de reuniones"
+msgstr "Переговорная"
+
+#: scripts/mapa/tienda.gd
+msgid "Sala de descanso"
+msgstr "Комната отдыха"
 
 #: scripts/mapa/tienda.gd
 msgid "Tienda destrozada"

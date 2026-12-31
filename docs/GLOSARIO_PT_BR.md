@@ -213,6 +213,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Centro cirúrgico · Sala de cirurgia · Pré-operatório · Lavabo cirúrgico · Depósito de gases · Sala de recuperação |
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Sala de servidores · Salão de servidores · Controle de acesso · Sala elétrica · Climatização · Sala de programação |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zona de resíduos · RESÍDUOS · Galpão de contêineres · Coleta de resíduos · Depósito de mutagênico · Sala da compactadora |
+| Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Recursos Humanos · RECURSOS HUMANOS · Escritório geral · Guichê · Sala da diretoria · Arquivo de pessoal · Sala de reuniões · Sala de descanso |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | o legista · o não morto |
 | Parry (parar el golpe) · ¡PARRY! · ¡JUSTO! (golpe cargado soltado a tiempo) | Aparar · APAROU! · NA HORA! |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
