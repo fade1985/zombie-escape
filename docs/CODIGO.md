@@ -526,12 +526,12 @@ en una línea.
   × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
   (`utiles`, una sola puerta, a la nave). Sus muebles, `Catalogo.SALAS` `<uso>-vertedero` (en la nave, solo contra la pared: ahí se pelea). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
-  **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; amueblada y aún **sin salir en la partida**): donde empieza el rescate de la secretaria (id `recepcionista`, idea del
+  **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; en la partida desde ese día, `Planta.sueltas`): donde empieza el rescate de la secretaria (id `recepcionista`, idea del
   dueño; `supervivientes/huida.gd`), detrás de una cristalera (`cristalera.gd`: el marco, de GPT; ella, el cristal y las grietas, detrás). En **seis estancias** (`Tienda.PLANOS` `rrhh`, letras `q f y j s`): la
   **Oficina general** (30 × 18, uso `tienda`, se entra por ella), la **Ventanilla** (la de ella, con una sola puerta), el **Despacho de dirección**, el **Archivo de personal**, la
   **Sala de reuniones** y la **Sala de descanso**. Siempre con la entrada abajo (`Planta.SOLO_PUERTA_ARRIBA`), y por eso nunca
   en la misma planta que el invernadero. Sus muebles, `Catalogo.SALAS` `<uso>-rrhh`; las noticias, en uno de los puestos (`Planta.TELE_EN`). Diez secretarias y directivos aporrean el cristal (con la física
-  parada) hasta que Johnny los llama. Se juega en F9 → «Ir a» → «Recursos Humanos (Torre Velaria)». Prueba: `--captura --edificio torre --rrhh`.
+  parada) hasta que Johnny los llama. Se juega en F9 → «Ir a» → «Recursos Humanos (Torre Velaria)». Pruebas: `--captura --edificio torre --rrhh` y `--rrhh-partida`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
@@ -815,7 +815,7 @@ en una línea.
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza de la Zona de residuos, con la masa de mutágeno en la puerta (`masa_residuos.gd`, 31 dic);
   ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
   acompañando, tira lejía, `lejia.gd`, y
-  `huida.gd` (la secretaria, id `recepcionista`; 31 dic, idea del dueño; `dormido` en `DATOS`: aún no sale en la partida; su dibujo, de GPT y animado en PixelLab, `assets/sources/superviviente-secretaria-gpt/`, hoja `superviviente-secretaria160`: agachada, `encogido_s`, y huyendo, `correr_<dir>`): se la persigue por las
+  `huida.gd` (la secretaria, id `recepcionista`; 31 dic, idea del dueño; en la partida desde ese día; con los tres de la torre rescatados, el logro «Horas extra»; su dibujo, de GPT y animado en PixelLab, `assets/sources/superviviente-secretaria-gpt/`, hoja `superviviente-secretaria160`: agachada, `encogido_s`, y huyendo, `correr_<dir>`): se la persigue por las
   cuatro plantas, primero en Recursos Humanos y luego en una habitación pequeña de otra sala (`Huida.ESCONDITES`: Cuarentena del animalario,
   Habitación de aislamiento de los dormitorios y Almacén de gases del quirófano, a sorteo). Cerrada hasta limpiar la sala; al acercarse Johnny se
   escapa (`Aliado` en modo `huye`) y pasa a la planta siguiente (`Supervivientes.mover_rescate`); en la última se une. Si en una planta no se la

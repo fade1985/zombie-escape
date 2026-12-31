@@ -56,6 +56,8 @@ PRUEBAS = [
     ("vertedero-partida", ["--edificio", "torre", "--vertedero-partida"], 200),
     ("servidores-partida", ["--edificio", "torre", "--servidores-partida"], 200),   # (su sala: en su planta y, ya rescatado, a sorteo)
     ("vertedero", ["--edificio", "torre", "--vertedero"], 200),   # (el rescate de la limpiadora de noche: la masa que se divide y su lejía)
+    ("rrhh", ["--edificio", "torre", "--rrhh"], 250),   # (el rescate de la secretaria: las cuatro plantas, perderla y la durabilidad)
+    ("rrhh-partida", ["--edificio", "torre", "--rrhh-partida"], 200),   # (su sala en la partida y el logro «Horas extra»)
     ("noticias-torre", ["--edificio", "torre", "--noticias-torre"], 200),   # (las noticias, en los ordenadores de las salas)
     ("volver-torre", ["--edificio", "torre", "--volver-torre"], 200),   # (salir de cada sala de la torre y volver la deja como estaba)
     ("fuga", ["--edificio", "torre", "--fuga"], 250),   # (la cinemática del laboratorio: mutan todos y la sala se cierra y se abre)

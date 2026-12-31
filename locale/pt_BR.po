@@ -1120,6 +1120,14 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Resgate os 3 sobreviventes do Shopping."
 
 #: scripts/datos/logros.gd
+msgid "Horas extra"
+msgstr "Hora extra"
+
+#: scripts/datos/logros.gd
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Resgate os 3 sobreviventes da Torre Velaria."
+
+#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Boa companhia"
 
@@ -8397,14 +8405,6 @@ msgstr "A cada 4 s, invade o cérebro do adormecido mais próximo e o deixa para
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
 msgstr "Ao pegar a página do dossiê de um andar, em algum apartamento uma TV se acende com as notícias do Canal 8: fique na frente e aperte {usar}."
-
-#, sin-usar
-msgid "Horas extra"
-msgstr "Hora extra"
-
-#, sin-usar
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Resgate os 3 sobreviventes da Torre Velaria."
 
 #, sin-usar
 msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."

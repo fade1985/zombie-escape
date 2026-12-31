@@ -135,9 +135,9 @@ const DATOS := {
 	# la secretaria (id "recepcionista", que es lo que era hasta el 31 dic: detrás del mostrador del vestíbulo, tornos.gd, ya sin usar): muerta de
 	# miedo, se esconde en una sala distinta de cada piso y hay que perseguirla por los cuatro (huida.gd; idea del dueño). Si te acompaña,
 	# las armas no gastan durabilidad en esa partida (Armas.sin_gasto). Ya rescatada, al llegar a cada planta dice dónde está lo que
-	# abre la sala del jefe (pista). "dormido": aún no sale en la partida (falta amueblar Recursos Humanos)
+	# abre la sala del jefe (pista). En la partida desde el 31 dic (el dueño); ya rescatada, Recursos Humanos entra en el sorteo (Planta.sueltas)
 	"recepcionista": {"id": "recepcionista", "comida": "ensalada", "edificio": "torre", "color": Color("#ff8ac8"), "arma": "",
-		"tienda": "rrhh", "sala": "ventanilla", "rescate": "huida", "dormido": true,
+		"tienda": "rrhh", "sala": "ventanilla", "rescate": "huida",
 		"look": {"skin": Color("#f1c9a5"), "hair": Color("#1a1a1a"), "shirt": Color("#24305e"), "pants": Color("#24305e"),
 			"shoes": Color("#1d1b2c"), "tarjeta": true},
 		"soy": "¡SOY SECRETARIA!",   # [traducir]

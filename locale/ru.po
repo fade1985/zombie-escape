@@ -1122,6 +1122,14 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Спаси всех 3 выживших в торговом центре."
 
 #: scripts/datos/logros.gd
+msgid "Horas extra"
+msgstr "Сверхурочные"
+
+#: scripts/datos/logros.gd
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Спаси всех 3 выживших в Башне Velaria."
+
+#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Хорошая компания"
 
@@ -8418,14 +8426,6 @@ msgstr "Каждые 4 с взламывает мозг ближайшего с�
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
 msgstr "Когда подбираешь страницу досье этажа, в какой-то квартире включается телевизор с новостями Канала 8: встань перед ним и жми: {usar}."
-
-#, sin-usar
-msgid "Horas extra"
-msgstr "Сверхурочные"
-
-#, sin-usar
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Спаси всех 3 выживших в Башне Velaria."
 
 #, sin-usar
 msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."

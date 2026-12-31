@@ -4135,7 +4135,7 @@ func probar_servidores_partida() -> void:
 	johnny.modo = "quieto"
 	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "servidores" and s.tipo == "apartamento")
 	# quién sale: siempre él, hasta que vive en los trasteros
-	for rescatados in [["limpiadora"], ["limpiadora", "programador"]]:   # (con la limpiadora ya en casa, solo puede tocar él)
+	for rescatados in [["limpiadora", "recepcionista"], ["limpiadora", "recepcionista", "programador"]]:   # (con las otras dos ya en casa, solo puede tocar él)
 		Guardado.cambiar(func(g):
 			g.rescatados = rescatados
 			g.acompanante = "")
@@ -4143,7 +4143,7 @@ func probar_servidores_partida() -> void:
 		supervivientes.elegir()
 		var toca: String = supervivientes.rescate.get("def", {}).get("id", "")
 		print("Servidores en la partida: rescatados %s · toca «%s» en la planta %s · suelta %s" % [rescatados, toca, supervivientes.rescate.get("planta", 0), Planta.sueltas])
-		if (toca == "programador") != (rescatados.size() == 1) or ("servidores" in Planta.sueltas) != (rescatados.size() == 2):
+		if (toca == "programador") != (rescatados.size() == 2) or ("servidores" in Planta.sueltas) != (rescatados.size() == 3):
 			Captura.fallar("servidores en la partida: a quién le toca")
 			return
 	# por rescatar: solo en su planta, una vez y con la tropa (sin durmientes)
@@ -4252,7 +4252,7 @@ func probar_vertedero_partida() -> void:
 # Con la limpiadora por rescatar. Devuelve si va bien
 func residuos_en_su_planta() -> bool:
 	var hay := func(p: Dictionary) -> Array: return p.sitios.filter(func(s): return s.get("tienda", "") == "vertedero" and s.tipo == "apartamento")
-	for rescatados in [["programador"], ["programador", "limpiadora"]]:
+	for rescatados in [["programador", "recepcionista"], ["programador", "recepcionista", "limpiadora"]]:
 		Guardado.cambiar(func(g):
 			g.rescatados = rescatados
 			g.acompanante = "")
@@ -4260,7 +4260,7 @@ func residuos_en_su_planta() -> bool:
 		supervivientes.elegir()
 		var toca: String = supervivientes.rescate.get("def", {}).get("id", "")
 		print("Residuos en la partida: rescatados %s · toca «%s» · sueltas %s" % [rescatados, toca, Planta.sueltas])
-		if (toca == "limpiadora") != (rescatados.size() == 1) or ("vertedero" in Planta.sueltas) != (rescatados.size() == 2):
+		if (toca == "limpiadora") != (rescatados.size() == 2) or ("vertedero" in Planta.sueltas) != (rescatados.size() == 3):
 			Captura.fallar("residuos en la partida: a quién le toca")
 			return false
 	# por rescatar: solo en su planta, una vez, sin nadie más (la masa la pone su escena)
@@ -6313,6 +6313,107 @@ func probar_dependientas() -> void:
 			ella.global_position.x, ella.global_position.y])
 		break
 	print("Dependientas: TODO BIEN")
+	get_tree().quit()
+
+
+# Con "--captura --edificio torre --rrhh-partida" (31 dic): la secretaria y Recursos Humanos en la partida. A quién le toca según los
+# que falten, su planta (la 14, la primera), entrar desde el pasillo por su puerta y que empiece la escena; ya rescatada, la sala a sorteo,
+# con sus durmientes y sin escena; y el logro «Horas extra» al tener a los tres. (Las plantas al azar, en --rrhh --lo-demas)
+func probar_rrhh_partida() -> void:
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	var toca := func(rescatados: Array) -> String:
+		Guardado.cambiar(func(g):
+			g.rescatados = rescatados
+			g.acompanante = ""
+			g.cinematicas = []
+			g.tutoriales = Tutoriales.LISTA.keys())
+		supervivientes.rescate = {}
+		supervivientes.elegir()
+		return supervivientes.rescate.get("def", {}).get("id", "")
+	# con los tres por rescatar, a sorteo
+	var salen := {}
+	for i in 60:
+		var id: String = toca.call([])
+		salen[id] = salen.get(id, 0) + 1
+	print("Recursos Humanos en la partida: con los tres por rescatar salen %s, de 60" % [salen])
+	if salen.size() != 3 or salen.has(""):
+		Captura.fallar("Recursos Humanos en la partida: el sorteo de los tres")
+		return
+	# solo queda ella: en la primera planta
+	var quien: String = toca.call(["programador", "limpiadora"])
+	if quien != "recepcionista" or supervivientes.rescate.planta != 1 or "rrhh" in Planta.sueltas:
+		Captura.fallar("Recursos Humanos en la partida: toca «%s», sueltas %s" % [quien, Planta.sueltas])
+		return
+	nueva_planta(1)
+	planta.cientifico = {}
+	planta.sitios[0].limpio = true
+	await montar(0, 0, false)
+	var suya: Array = mapa.puertas.filter(func(p): return planta.sitios[0].salidas[p.indice].get("a", 0) == planta.superviviente.sitio)
+	if suya.size() != 1:
+		Captura.fallar("Recursos Humanos en la partida: %d puertas suyas en el pasillo" % suya.size())
+		return
+	johnny.position = suya[0].position + Vector2(0, 60)
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.8).timeout
+	Captura.foto("captura-rrhh-puerta.png")
+	cruzar(suya[0].indice)
+	await get_tree().create_timer(2.0).timeout
+	var aporrean: int = supervivientes.huida.aporrean.size()
+	print("Recursos Humanos en la partida: en «%s», es la suya %s, aporrean %d (esperado: rrhh, true, 10)" % [planta.sitios[aqui].tienda,
+		supervivientes.huida.es_aqui(), aporrean])
+	if not supervivientes.huida.es_aqui() or aporrean != 10:
+		Captura.fallar("Recursos Humanos en la partida: la escena")
+		return
+	supervivientes.huida.soltar()
+	johnny.escena = false
+	# ya rescatados los tres: el logro, y su sala en el sorteo con la oficina llena y sin escena
+	quien = toca.call(["programador", "limpiadora", "recepcionista"])
+	var logro: Dictionary = Logros.LISTA.filter(func(l): return l.id == "horas_extra")[0]
+	Guardado.cambiar(func(g):
+		g.logros = {}
+		for a in Logros.AYUDAS:   # (con ellas no hay logros)
+			g.ajustes[a] = false)
+	logros.repasar = true   # (apagado en las pruebas)
+	logros.con_ayudas = false
+	logros.revisar()
+	logros.repasar = false
+	print("Recursos Humanos en la partida: toca «%s», sueltas %s · Horas extra %d de %d, conseguido %s" % [quien, Planta.sueltas,
+		Logros.hecho(logro, Guardado.cargar()), Logros.meta(logro), Guardado.cargar().logros.has("horas_extra")])
+	if quien != "" or not "rrhh" in Planta.sueltas or not Guardado.cargar().logros.has("horas_extra"):
+		Captura.fallar("Recursos Humanos en la partida: con los tres rescatados")
+		return
+	var con := {}
+	var buena := []
+	for num in [1, 2, 3, 4]:
+		for i in 24:
+			Planta.semilla = 8300 + i * 13
+			var p: Dictionary = Planta.generar(num, edificio, jefe_de(num))
+			for k in p.sitios.size():
+				if p.sitios[k].get("tienda", "") == "rrhh":
+					con[num] = con.get(num, 0) + 1
+					buena = [num, Planta.semilla, k]
+					if p.sitios[k].zombis.is_empty() or p.sitios[k].get("fuga", false):
+						Captura.fallar("Recursos Humanos en la partida: suelta y vacía")
+						return
+	print("Recursos Humanos en la partida, suelta: sale %s, de 24 en cada una" % [con])
+	if con.size() != 4:
+		Captura.fallar("Recursos Humanos en la partida: no sale en todas las plantas")
+		return
+	Planta.semilla = buena[1]
+	nueva_planta(buena[0])
+	Planta.semilla = 0
+	planta.cientifico = {}
+	await montar(buena[2], 0, false)
+	await get_tree().create_timer(0.6).timeout
+	var hay: Array = get_tree().get_nodes_in_group("zombis")
+	print("Recursos Humanos en la partida, suelta: %d durmientes, escena %s, ella tras el cristal %s (esperado: varios, false, false)" % [hay.size(),
+		supervivientes.huida.es_aqui(), supervivientes.huida.cristal.ella])
+	Captura.foto("captura-rrhh-suelta.png")
+	if hay.is_empty() or supervivientes.huida.es_aqui() or supervivientes.huida.cristal.ella or not supervivientes.huida.aporrean.is_empty():
+		Captura.fallar("Recursos Humanos en la partida: suelta")
+		return
+	print("Recursos Humanos en la partida: TODO BIEN")
 	get_tree().quit()
 
 

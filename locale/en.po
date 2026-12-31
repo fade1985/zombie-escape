@@ -1120,6 +1120,14 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Rescue the 3 survivors in the Shopping Mall."
 
 #: scripts/datos/logros.gd
+msgid "Horas extra"
+msgstr "Overtime"
+
+#: scripts/datos/logros.gd
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Rescue the 3 survivors in Velaria Tower."
+
+#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Good Company"
 
@@ -8397,14 +8405,6 @@ msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s"
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
 msgstr "When you pick up a floor's dossier page, a TV with Channel 8 news turns on in some apartment: stand in front of it and press {usar}."
-
-#, sin-usar
-msgid "Horas extra"
-msgstr "Overtime"
-
-#, sin-usar
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Rescue the 3 survivors in Velaria Tower."
 
 #, sin-usar
 msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."

@@ -88,7 +88,8 @@ const SALAS_TORRE := ["especimenes", "laboratorio", "animalario", "invernadero",
 # La Sala de servidores (31 dic, el dueño), aparte: con el informático joven por rescatar, sale solo en la planta donde está él (tienda_fija),
 # con la tropa de élite y su escena (hackeo.gd); desde que vive en los trasteros, entra en el sorteo con las demás (sueltas, que
 # pone supervivientes.gd) y la guardan los que ya han mutado (ELITES). Lo mismo la Zona de residuos con la limpiadora de noche (31 dic,
-# el dueño): ya rescatada, queda la masa de mutágeno, en medio de la nave
+# el dueño): ya rescatada, queda la masa de mutágeno, en medio de la nave. Y Recursos Humanos con la secretaria (31 dic, el dueño), que
+# mientras se la persigue sale en la planta 14 (huida.gd)
 static var sueltas: Array = []
 const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nave, los de la escena, y en cada una de las demás
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:

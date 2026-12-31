@@ -129,9 +129,9 @@ const TIPOS := {
 	"vertedero": {"nombre": "Zona de residuos", "neon": "RESIDUOS", "salas": ["recogida", "mutageno", "compactado", "utiles"], "venta": "Nave de contenedores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (31 dic, el dueño) Recursos Humanos: las oficinas de los jefes, con secretarias y directivos. Detrás de una cristalera, en la
-	# ventanilla, se esconderá la secretaria a la que hay que rescatar (id "recepcionista"). En seis estancias (su plano, PLANOS "rrhh"),
-	# siempre con la entrada abajo (Planta.SOLO_PUERTA_ARRIBA: la cristalera va en la pared de arriba de la oficina). Amueblada, pero
-	# aún sin salir en la partida. Se juega en F9 («Ir a»)
+	# ventanilla, se esconde la secretaria a la que hay que rescatar (id "recepcionista"). En seis estancias (su plano, PLANOS "rrhh"),
+	# siempre con la entrada abajo (Planta.SOLO_PUERTA_ARRIBA: la cristalera va en la pared de arriba de la oficina). En la
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
 	"rrhh": {"nombre": "Recursos Humanos", "neon": "RECURSOS HUMANOS", "salas": ["ventanilla", "jefatura", "expedientes", "reuniones", "descanso"], "venta": "Oficina general",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así

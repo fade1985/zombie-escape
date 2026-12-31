@@ -87,9 +87,8 @@ const BASE := [
 		"mira": "rescatados", "edificio": "apartamentos", "desc": "Rescata a los 3 supervivientes de los Apartamentos."},
 	{"id": "plantilla", "tema": "supervivientes", "nombre": "Plantilla completa", "icono": "logro-plantilla", "premio": 10, "cuenta": "",
 		"mira": "rescatados", "edificio": "centro", "desc": "Rescata a los 3 supervivientes del Centro comercial."},
-	# (31 dic, el dueño: en espera hasta que se rehagan los tres supervivientes de la torre, que ahora no salen; quitarle los «#» para que vuelva)
-	#{"id": "horas_extra", "tema": "supervivientes", "nombre": "Horas extra", "icono": "logro-horas_extra", "premio": 10, "cuenta": "",
-	#	"mira": "rescatados", "edificio": "torre", "desc": "Rescata a los 3 supervivientes de Torre Velaria."},
+	{"id": "horas_extra", "tema": "supervivientes", "nombre": "Horas extra", "icono": "logro-horas_extra", "premio": 10, "cuenta": "",
+		"mira": "rescatados", "edificio": "torre", "desc": "Rescata a los 3 supervivientes de Torre Velaria."},
 	{"id": "buena_compania", "tema": "supervivientes", "nombre": "Buena compañía", "icono": "logro-buena_compania", "premio": 5, "meta": 1, "cuenta": "",
 		"desc": "Gana una partida con un superviviente de los trasteros acompañándote."},
 	# ── Sorpresas y retos

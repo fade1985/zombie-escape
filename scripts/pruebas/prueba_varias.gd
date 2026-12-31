@@ -1559,7 +1559,7 @@ func probar_logros_nuevos(limpiar: Callable) -> void:
 	for l in Logros.LISTA:
 		if l.has("mira"):
 			metas[l.id] = Logros.meta(l)
-	print("Logros nuevos · %d en total · metas %s (esperado: 83, 41 y los 42 de las armas; comunidad 3, plantilla 3, reestructuracion 1, vestuario 4, naturalista 22, investigador 10, chatarrero 8, especialista 36, conserje_total 108, arsenal 9, todas_reglas 7, cazajefes 25, empleado_mes 10, liquidacion 1, cambio_look 1)" % [
+	print("Logros nuevos · %d en total · metas %s (esperado: 84, 42 y los 42 de las armas; comunidad 3, plantilla 3, horas_extra 3, reestructuracion 1, vestuario 4, naturalista 22, investigador 10, chatarrero 8, especialista 36, conserje_total 108, arsenal 9, todas_reglas 7, cazajefes 25, empleado_mes 10, liquidacion 1, cambio_look 1)" % [
 		Logros.LISTA.size(), metas])
 	# 2) el repaso: con todo eso en el guardado, conseguidos de golpe y en un solo aviso
 	Guardado.cambiar(func(g):

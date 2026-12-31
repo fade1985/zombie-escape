@@ -1118,6 +1118,14 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "救出购物中心的全部3名幸存者。"
 
 #: scripts/datos/logros.gd
+msgid "Horas extra"
+msgstr "加班"
+
+#: scripts/datos/logros.gd
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "救出Velaria大厦的全部3名幸存者。"
+
+#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "结伴同行"
 
@@ -8376,14 +8384,6 @@ msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒"
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
 msgstr "捡到一层的档案页后，某间公寓里会亮起一台电视，播放8频道的新闻：站到前面，按{usar}。"
-
-#, sin-usar
-msgid "Horas extra"
-msgstr "加班"
-
-#, sin-usar
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "救出Velaria大厦的全部3名幸存者。"
 
 #, sin-usar
 msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."

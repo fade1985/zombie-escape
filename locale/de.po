@@ -1120,6 +1120,14 @@ msgid "Rescata a los 3 supervivientes del Centro comercial."
 msgstr "Rette die 3 Überlebenden im Einkaufszentrum."
 
 #: scripts/datos/logros.gd
+msgid "Horas extra"
+msgstr "Überstunden"
+
+#: scripts/datos/logros.gd
+msgid "Rescata a los 3 supervivientes de Torre Velaria."
+msgstr "Rette die 3 Überlebenden im Velaria-Turm."
+
+#: scripts/datos/logros.gd
 msgid "Buena compañía"
 msgstr "Gut begleitet"
 
@@ -8397,14 +8405,6 @@ msgstr "Alle 4 s hackt er das Hirn des nächsten Schläfers und friert ihn 1 s e
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."
 msgstr "Wenn du die Aktenseite eines Stocks aufhebst, geht in irgendeiner Wohnung ein Fernseher mit den Nachrichten von Kanal 8 an: Stell dich davor und drück {usar}."
-
-#, sin-usar
-msgid "Horas extra"
-msgstr "Überstunden"
-
-#, sin-usar
-msgid "Rescata a los 3 supervivientes de Torre Velaria."
-msgstr "Rette die 3 Überlebenden im Velaria-Turm."
 
 #, sin-usar
 msgid "Las cámaras de seguridad no te ven y la linterna alumbra un 50 % más lejos."
