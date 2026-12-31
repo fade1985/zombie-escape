@@ -7017,6 +7017,10 @@ func probar_terrario() -> void:
 # (Planta.salas_de_torre). Cuántas veces sale cada una, dónde cae la página del científico muerto, entrar en el animalario por su puerta,
 # matar a todos y volver a salir, y las fichas de la rata y la reina en el ordenador. Fotos: captura-salas-torre-<puerta, ficha-X>.png
 func probar_salas_torre() -> void:
+	# (sin nadie por rescatar: con la secretaria, que toca al azar, la planta 14 lleva siempre Recursos Humanos y nunca el invernadero)
+	supervivientes.rescate = {}
+	Planta.tienda_fija = {}
+	Planta.rescate_planta = 0
 	for num in [1, 2, 3, 4]:   # (pocas: generar una planta tarda más de medio segundo)
 		var t0 := Time.get_ticks_msec()
 		var veces := {}
