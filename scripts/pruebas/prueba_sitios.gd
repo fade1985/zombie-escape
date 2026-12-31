@@ -4243,6 +4243,162 @@ func probar_servidores_partida() -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --vertedero" (31 dic): el rescate de la limpiadora de noche (masa_residuos.gd), entrando como desde
+# F9. La masa aporrea la puerta, pega, sigue a Johnny por las puertas y se divide (1, 2, 4 y 8); al acabar con todas se une, y su lejía.
+# Fotos: captura-vertedero-<lado>-<momento>.png
+func probar_vertedero() -> void:
+	Guardado.cambiar(func(g): g.tutoriales = Tutoriales.LISTA.keys())
+	var args := OS.get_cmdline_user_args()
+	for lado in ([args[args.find("--lado") + 1]] if "--lado" in args else ["abajo", "arriba"]):
+		for intento in 60:
+			Planta.semilla = 3500 + intento
+			await ir_a_sala_de_torre("vertedero")
+			if planta.sitios[aqui].apt.entrada.lado == lado:
+				break
+		Planta.semilla = 0
+		var sitio: Dictionary = planta.sitios[aqui]
+		planta.cientifico = {}
+		johnny.modo = "quieto"
+		johnny.invencible = true
+		var m: MasaResiduos = supervivientes.masa
+		var camara: Camera2D = johnny.get_node("Camara")
+		var masas := func() -> Array: return get_tree().get_nodes_in_group("zombis").filter(func(z): return z is ZombiMasa and z.estado != "muerto")
+		var salas := {}
+		for s in sitio.apt.salas:
+			salas[s.uso] = s
+		var centro := func(uso: String) -> Vector2: return Vector2(salas[uso].c0 + salas[uso].ancho / 2.0, salas[uso].f0 + salas[uso].fondo / 2.0) * 32.0
+		# aporreando la puerta, sin hacer caso de Johnny
+		await get_tree().create_timer(1.0).timeout
+		var tiembla := 0
+		for i in 90:
+			await get_tree().physics_frame
+			tiembla += 1 if supervivientes.puerta.golpes > 0.0 else 0
+		var masa: ZombiMasa = masas.call()[0]
+		var bien: bool = salas.size() == 5 and masas.call().size() == 1 and masa.aporrea != null and tiembla > 0 and cerrada and not sitio.limpio \
+			and supervivientes.encerrado() and mapa.zona_en(supervivientes.npc.position) == salas.utiles.id
+		print("Vertedero (puerta %s): masas %d · aporrea %s · la puerta tiembla %s · salida cerrada %s · ella encerrada %s" % [lado, masas.call().size(),
+			masa.aporrea != null, tiembla > 0, cerrada, supervivientes.encerrado()])
+		var delante := signf(centro.call("tienda").x - masa.position.x)
+		johnny.position = mapa.suelo_cerca(masa.position + Vector2(delante * 300.0, 20))
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.7).timeout
+		Captura.foto("captura-vertedero-%s-puerta.png" % lado)
+		bien = bien and masa.aporrea != null and m.vista
+		# se arrima: va a por él y le pega
+		johnny.position = mapa.suelo_cerca(masa.position + Vector2(delante * 110.0, 10))
+		var golpe := false
+		for i in 300:
+			await get_tree().physics_frame
+			if masa.estado == "latigo" and not golpe:
+				golpe = true
+				await get_tree().create_timer(0.1).timeout
+				Captura.foto("captura-vertedero-%s-latigo.png" % lado)
+				break
+		johnny.invencible = false
+		johnny.vida = 100
+		for i in 360:
+			await get_tree().physics_frame
+			if johnny.vida < 100:
+				break
+		var quita: int = 100 - int(johnny.vida)
+		johnny.invencible = true
+		johnny.vida = 100
+		bien = bien and masa.aporrea == null and golpe and quita > 0
+		print("Vertedero (puerta %s): deja la puerta %s · da un latigazo %s · le quita %d" % [lado, masa.aporrea == null, golpe, quita])
+		# por la puerta, detrás de él hasta la recogida
+		johnny.position = centro.call("recogida")
+		var tarda := 0.0
+		while tarda < 25.0 and mapa.zona_en(masa.position) != salas.recogida.id:
+			await get_tree().physics_frame
+			tarda += get_physics_process_delta_time()
+		print("Vertedero (puerta %s): pasa por la puerta en %.1f s" % [lado, tarda])
+		bien = bien and tarda < 25.0
+		await get_tree().create_timer(0.5).timeout
+		# se divide al perder un cuarto, ni antes ni dos veces de golpe
+		johnny.position = centro.call("tienda")
+		masa.position = mapa.suelo_cerca(johnny.position + Vector2(0, -130))
+		camara.reset_smoothing()
+		masa.recibir_golpe(99, Vector2.ZERO)
+		var una: int = masas.call().size()
+		masa.recibir_golpe(1, Vector2.ZERO)
+		masa.recibir_golpe(5000, Vector2.ZERO)   # (recién dividida: no le entra)
+		var pasos := [una, masas.call().size()]
+		var antes: int = muertos
+		for vuelta in 2:
+			await get_tree().create_timer(0.6).timeout
+			Captura.foto("captura-vertedero-%s-son-%d.png" % [lado, masas.call().size()])
+			for z in masas.call():
+				z.recibir_golpe(5000, Vector2(0, 60))
+			pasos.append(masas.call().size())
+		await get_tree().create_timer(0.6).timeout
+		Captura.foto("captura-vertedero-%s-son-8.png" % lado)
+		var muertos_antes: int = muertos - antes
+		var ritmos: Array = ZombiMasa.TAMANOS.map(func(x): return x.velocidad)
+		for z in masas.call():
+			z.recibir_golpe(5000, Vector2(0, 60))
+		await get_tree().create_timer(1.2).timeout
+		bien = bien and pasos == [1, 2, 4, 8] and muertos_antes == 0 and muertos - antes == 8 and sitio.limpio and not cerrada and not supervivientes.encerrado()
+		print("Vertedero (puerta %s): se divide %s · velocidades %s · muertas %d · limpia %s · su puerta abierta %s" % [lado, pasos, ritmos, muertos - antes,
+			sitio.limpio, not supervivientes.encerrado()])
+		if not bien:
+			Captura.fallar("vertedero (puerta %s)" % lado)
+			return
+		johnny.position = supervivientes.npc.position + Vector2(30, 0)
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.6).timeout
+		Captura.foto("captura-vertedero-%s-ella.png" % lado)
+		# su lejía: a tres de cinco, un 50 % más de daño, y ninguna más hasta un rato después de que caiga el último
+		var ella: Array = supervivientes.equipo.filter(func(a): return a.def.id == "limpiadora")
+		if ella.is_empty():
+			Captura.fallar("vertedero: no se une")
+			return
+		var a: Aliado = ella[0]
+		johnny.position = centro.call("tienda")
+		a.position = johnny.position + Vector2(-30, 10)
+		camara.reset_smoothing()
+		var cinco := []
+		for i in 5:
+			var z: Node2D = meter_zombi("durmiente_sujeto", johnny.position + Vector2(-140 + i * 70, 130))
+			z.vida_max = 500
+			z.vida = 500
+			z.velocidad = 0.0
+			cinco.append(z)
+		a.hab_t = 0.0
+		await get_tree().create_timer(0.45).timeout
+		Captura.foto("captura-vertedero-%s-lejia-vuela.png" % lado)
+		await get_tree().create_timer(1.0).timeout
+		Captura.foto("captura-vertedero-%s-lejia.png" % lado)
+		var con: Array = cinco.filter(func(z): return z.lejia)
+		var sin: Array = cinco.filter(func(z): return not z.lejia)
+		var quitan := []
+		for z in [con[0], sin[0]] if con.size() > 0 and sin.size() > 0 else []:
+			var v: int = z.vida
+			z.recibir_golpe(20, Vector2.ZERO)
+			quitan.append(v - z.vida)
+		for z in con.slice(0, 2):
+			z.morir()
+		a.hab_t = 0.0
+		await get_tree().create_timer(1.0).timeout
+		var con_uno: int = cinco.filter(func(z): return is_instance_valid(z) and z.lejia).size()
+		if con.size() > 2:
+			con[2].morir()
+		await get_tree().create_timer(1.0).timeout
+		var falta: float = a.hab_t
+		a.hab_t = 0.05
+		await get_tree().create_timer(1.5).timeout
+		var otra: int = sin.filter(func(z): return is_instance_valid(z) and z.lejia).size()
+		print("Vertedero (puerta %s), lejía: empapados %d de 5 · un golpe de 20 quita %s · con uno vivo no tira más %s · faltan %.1f s · luego, a los otros %d" % [lado,
+			con.size(), quitan, con_uno == con.size(), falta, otra])
+		if con.size() != 3 or quitan != [30, 20] or con_uno != 3 or falta < 9.0 or otra != 2:
+			Captura.fallar("vertedero: la lejía")
+			return
+		for x in get_tree().get_nodes_in_group("zombis") + supervivientes.equipo:
+			x.queue_free()
+		supervivientes.equipo = []
+	print("Vertedero: TODO BIEN")
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --servidores" (31 dic): el rescate del informático joven (hackeo.gd), entrando como desde F9, con
 # la puerta abajo (con toda la charla) y arriba (ya vista: derecho al gas). Fotos: captura-servidores-<lado>-<momento>.png
 func probar_servidores() -> void:

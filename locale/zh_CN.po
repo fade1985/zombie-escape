@@ -4610,6 +4610,22 @@ msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} par
 msgstr "他正通过墙上的对讲机呼叫你：站到前面，按{usar}和他对话。"
 
 #: scripts/nucleo/tutoriales.gd
+msgid "La limpiadora de noche"
+msgstr "夜班保洁员"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "找到夜班保洁员时"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Está encerrada en el cuarto de la limpieza y una masa de mutágeno intenta echar abajo la puerta."
+msgstr "她把自己锁在保洁间里，一团诱变剂正试图撞开房门。"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más rápidas pero más débiles. Acaba con todas y se abrirá la puerta."
+msgstr "这团东西每失去四分之一生命就会一分为二，更快但更弱。全部消灭后，门就会打开。"
+
+#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "前台接待"
 
@@ -5278,6 +5294,10 @@ msgid "Apuntar libre"
 msgstr "自由瞄准"
 
 #: scripts/supervivientes/aliado.gd
+msgid "¡A desinfectar!"
+msgstr "该消毒了！"
+
+#: scripts/supervivientes/aliado.gd
 msgid "¡A por el dron!"
 msgstr "去追无人机吧！"
 
@@ -5581,6 +5601,14 @@ msgstr "我喘不过气！！！"
 msgid "¡Todos tuyos, fregona!"
 msgstr "全交给你了，拖把哥！"
 
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡QUÉ ES ESA COSA!!!"
+msgstr "那是什么东西！！！"
+
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡SE HA PARTIDO EN DOS!!!"
+msgstr "它分成两个了！！！"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5804,16 +5832,20 @@ msgid "Limpiadora de noche"
 msgstr "夜班保洁员"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "别把我丢在这儿！"
+msgid "¡Va a tirar la puerta!"
+msgstr "它要把门撞开了！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
-msgstr "谢了，小伙子！我也是这栋楼上夜班的保洁"
+msgid "¡Yo solo venía a tirar la basura!"
+msgstr "我只是来倒垃圾的！"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
-msgstr "走到哪儿拖到哪儿：清除毒液、酸液和湿滑的水洼"
+msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
+msgstr "真恶心！现在谁来拖干净这一地？"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgstr "向三个沉睡者泼漂白剂：你对他们的伤害提高 50%，直到他们死亡"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Te arregla la fregona: el fregonazo barre más ancho"
@@ -8126,6 +8158,18 @@ msgid "¡¡¡GRRR!!!"
 msgstr "吼！！！"
 
 #, sin-usar
+msgid "¡No me dejéis aquí!"
+msgstr "别把我丢在这儿！"
+
+#, sin-usar
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "谢了，小伙子！我也是这栋楼上夜班的保洁"
+
+#, sin-usar
+msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
+msgstr "走到哪儿拖到哪儿：清除毒液、酸液和湿滑的水洼"
+
+#, sin-usar
 msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
 msgstr "他要复制完Velaria的文件才肯走：门会关上，沉睡者涌入。保护他直到完成。"
 
@@ -8204,14 +8248,6 @@ msgstr "监控摄像头看不见你，手电筒照得远50%。"
 #, sin-usar
 msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
 msgstr "复制时，房间里的摄像头会触发：趁早一枪打掉，就能少来些增援。"
-
-#, sin-usar
-msgid "La limpiadora de noche"
-msgstr "夜班保洁员"
-
-#, sin-usar
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "找到夜班保洁员时"
 
 #, sin-usar
 msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."

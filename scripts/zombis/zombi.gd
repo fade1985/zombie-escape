@@ -84,6 +84,7 @@ var arder_dano := 1.0      # Puntería de quien lo prendió
 var contagio_t := 0.0      # lo que lleva ardiendo desde que lo pasó a los de al lado (contagiar)
 var chamuscado := 0.0      # recién apagado: lo que le queda para poder contagiarse otra vez
 var llamas: Llamas
+var lejia := false          # empapado por la limpiadora de noche (supervivientes/lejia.gd): todo le quita más, hasta que muere
 var acido_t := 0.0         # lo que lleva el ácido royéndole (las manchas crecen)
 var muerte_fuerte := false # si ha caído de un golpe fuerte (MUERTE_FUERTE): revienta en sangre (partida.sangre, M49)
 var talla_restos := "mediano"   # si muere quemado, la talla de su calavera y sus huesos (quemado.gd)
@@ -121,6 +122,7 @@ const DESTELLO := preload("res://escenas/personajes/destello.gdshader")
 const BARRA := preload("res://scripts/personajes/barra_zombi.gd")
 const CHARCO := preload("res://escenas/armas/charco.tscn")
 const BOOM := preload("res://escenas/armas/explosion.tscn")   # la de Mezcla explosiva
+const CON_LEJIA := 1.5       # con la lejía de la limpiadora de noche encima, por cuánto se multiplica el daño que recibe
 const FURIA := 1.25         # la furia: por cuánto se multiplican lo que anda, lo deprisa que ataca y la vida
 const FURIA_FUEGO := 1.0   # lo que arde en rojo (1: las llamas tan altas como las del fuego de verdad)
 
@@ -548,6 +550,8 @@ func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 		avisar_inmune()
 		return
 	cantidad = ArmasCreadas.con_acido(self, cantidad)
+	if lejia:
+		cantidad = roundi(cantidad * CON_LEJIA)
 	var al_hielo := congelado > 0.0 and not diana   # (añicos: congelado, de un golpe muere)
 	if al_hielo:
 		cantidad = maxi(cantidad, vida)
@@ -743,7 +747,7 @@ func herir(cantidad: float, color := Color.WHITE) -> void:
 		despertar()
 	if inmune():   # (inmune: ni el fuego ni los charcos le quitan vida)
 		return
-	var n := ArmasCreadas.con_acido(self, maxi(1, roundi(cantidad)))
+	var n := ArmasCreadas.con_acido(self, maxi(1, roundi(cantidad * (CON_LEJIA if lejia else 1.0))))
 	vida -= n
 	herido.emit(n, false)
 	if diana:

@@ -4618,6 +4618,22 @@ msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} par
 msgstr "He's calling you on the wall intercom: stand in front of it and press {usar} to talk to him."
 
 #: scripts/nucleo/tutoriales.gd
+msgid "La limpiadora de noche"
+msgstr "The Night Cleaner"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "On finding the Night Cleaner"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Está encerrada en el cuarto de la limpieza y una masa de mutágeno intenta echar abajo la puerta."
+msgstr "She's locked in the janitor's closet and a mass of mutagen is trying to break down the door."
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más rápidas pero más débiles. Acaba con todas y se abrirá la puerta."
+msgstr "Every time the mass loses a quarter of its health it splits in two, faster but weaker. Destroy them all and the door will open."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "The Receptionist"
 
@@ -5286,6 +5302,10 @@ msgid "Apuntar libre"
 msgstr "Free aim"
 
 #: scripts/supervivientes/aliado.gd
+msgid "¡A desinfectar!"
+msgstr "Time to disinfect!"
+
+#: scripts/supervivientes/aliado.gd
 msgid "¡A por el dron!"
 msgstr "Get the drone!"
 
@@ -5589,6 +5609,14 @@ msgstr "I CAN'T BREATHE!!!"
 msgid "¡Todos tuyos, fregona!"
 msgstr "They're all yours, mop guy!"
 
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡QUÉ ES ESA COSA!!!"
+msgstr "WHAT IS THAT THING!!!"
+
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡SE HA PARTIDO EN DOS!!!"
+msgstr "IT SPLIT IN TWO!!!"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5812,16 +5840,20 @@ msgid "Limpiadora de noche"
 msgstr "Night Cleaner"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "Don't leave me here!"
+msgid "¡Va a tirar la puerta!"
+msgstr "It's going to break the door down!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
-msgstr "Thanks, kid! I clean this building at night too"
+msgid "¡Yo solo venía a tirar la basura!"
+msgstr "I only came to take out the trash!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
-msgstr "Mops wherever she goes: clears poison, acid and slippery puddles"
+msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
+msgstr "Gross! And who's going to mop all this up now?"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgstr "Throws bleach at three sleepers: you deal 50% more damage to them until they die"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Te arregla la fregona: el fregonazo barre más ancho"
@@ -8147,6 +8179,18 @@ msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
 
 #, sin-usar
+msgid "¡No me dejéis aquí!"
+msgstr "Don't leave me here!"
+
+#, sin-usar
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Thanks, kid! I clean this building at night too"
+
+#, sin-usar
+msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
+msgstr "Mops wherever she goes: clears poison, acid and slippery puddles"
+
+#, sin-usar
 msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
 msgstr "He won't leave without copying Velaria's files: the door locks and sleepers come in. Protect him until he's done."
 
@@ -8225,14 +8269,6 @@ msgstr "Security cameras can't see you and your flashlight reaches 50 % farther.
 #, sin-usar
 msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
 msgstr "While he copies, the cameras in the room go off: shoot them out before they see you and you'll save yourself some reinforcements."
-
-#, sin-usar
-msgid "La limpiadora de noche"
-msgstr "The Night Cleaner"
-
-#, sin-usar
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "On finding the Night Cleaner"
 
 #, sin-usar
 msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."

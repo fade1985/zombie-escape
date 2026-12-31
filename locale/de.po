@@ -4618,6 +4618,22 @@ msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} par
 msgstr "Er ruft dich über die Sprechanlage an der Wand: Stell dich davor und drück {usar}, um mit ihm zu reden."
 
 #: scripts/nucleo/tutoriales.gd
+msgid "La limpiadora de noche"
+msgstr "Die Nachtputzfrau"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "Beim Fund der Nachtputzfrau"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Está encerrada en el cuarto de la limpieza y una masa de mutágeno intenta echar abajo la puerta."
+msgstr "Sie hat sich in der Putzkammer eingeschlossen, und eine Mutagenmasse versucht, die Tür einzuschlagen."
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más rápidas pero más débiles. Acaba con todas y se abrirá la puerta."
+msgstr "Jedes Mal, wenn die Masse ein Viertel ihres Lebens verliert, teilt sie sich in zwei: schneller, aber schwächer. Erledige alle, dann öffnet sich die Tür."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "Die Empfangsdame"
 
@@ -5286,6 +5302,10 @@ msgid "Apuntar libre"
 msgstr "Freies Zielen"
 
 #: scripts/supervivientes/aliado.gd
+msgid "¡A desinfectar!"
+msgstr "Zeit zum Desinfizieren!"
+
+#: scripts/supervivientes/aliado.gd
 msgid "¡A por el dron!"
 msgstr "Schnappt euch die Drohne!"
 
@@ -5589,6 +5609,14 @@ msgstr "ICH KRIEGE KEINE LUFT!!!"
 msgid "¡Todos tuyos, fregona!"
 msgstr "Alle für dich, Mopp!"
 
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡QUÉ ES ESA COSA!!!"
+msgstr "WAS IST DAS FÜR EIN DING!!!"
+
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡SE HA PARTIDO EN DOS!!!"
+msgstr "ES HAT SICH GETEILT!!!"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5812,16 +5840,20 @@ msgid "Limpiadora de noche"
 msgstr "Nachtputzfrau"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "Lasst mich nicht hier!"
+msgid "¡Va a tirar la puerta!"
+msgstr "Es bricht gleich die Tür auf!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
-msgstr "Danke, Junge! Ich putze dieses Gebäude auch nachts"
+msgid "¡Yo solo venía a tirar la basura!"
+msgstr "Ich wollte doch nur den Müll rausbringen!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
-msgstr "Wischt, wo sie langgeht: entfernt Gift-, Säure- und rutschige Pfützen"
+msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
+msgstr "Igitt! Und wer wischt das jetzt alles auf?"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgstr "Bewirft drei Schläfer mit Bleiche: Du fügst ihnen 50 % mehr Schaden zu, bis sie sterben"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Te arregla la fregona: el fregonazo barre más ancho"
@@ -8147,6 +8179,18 @@ msgid "¡¡¡GRRR!!!"
 msgstr "GRRR!!!"
 
 #, sin-usar
+msgid "¡No me dejéis aquí!"
+msgstr "Lasst mich nicht hier!"
+
+#, sin-usar
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Danke, Junge! Ich putze dieses Gebäude auch nachts"
+
+#, sin-usar
+msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
+msgstr "Wischt, wo sie langgeht: entfernt Gift-, Säure- und rutschige Pfützen"
+
+#, sin-usar
 msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
 msgstr "Er geht nicht, ohne die Velaria-Dateien zu kopieren: Die Tür schließt sich, und Schläfer dringen ein. Beschütze ihn, bis er fertig ist."
 
@@ -8225,14 +8269,6 @@ msgstr "Überwachungskameras sehen dich nicht, und deine Taschenlampe leuchtet 5
 #, sin-usar
 msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
 msgstr "Während er kopiert, schlagen die Kameras des Raums an: Zerschieß sie vorher mit einem Schuss, und du ersparst dir Verstärkung."
-
-#, sin-usar
-msgid "La limpiadora de noche"
-msgstr "Die Nachtputzfrau"
-
-#, sin-usar
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "Beim Fund der Nachtputzfrau"
 
 #, sin-usar
 msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."

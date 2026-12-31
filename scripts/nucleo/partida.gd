@@ -67,6 +67,8 @@ const ZOMBIS := {
 	# la élite electrocutada de la Sala de servidores (31 dic): lanza descargas que rebotan (zombis/zombi_elite.gd)
 	"durmiente_elite": preload("res://escenas/personajes/zombi_elite.tscn"),
 	"nomuerto": preload("res://escenas/personajes/zombi_nomuerto.tscn"),
+	# la masa de mutágeno de la Zona de residuos (31 dic): se divide en dos cada cuarto de vida (zombis/zombi_masa.gd)
+	"masa": preload("res://escenas/personajes/zombi_masa.tscn"),
 	# un directivo de Velaria, ya convertido en durmiente (22 dic): de traje, camisa blanca, corbata rosa y pelo blanco; uno
 	# normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en assets/sources/durmiente-directivo-gpt)
 	"durmiente_directivo": preload("res://escenas/personajes/zombi_directivo.tscn"),
@@ -130,7 +132,7 @@ const PIELES := {"normal": Color("#8fc46a"), "lento": Color("#8fc46a"), "rapido"
 	"bombero": Color("#6b6158"), "cientifico_jefe": Color("#d9d6c8"), "directora": Color("#9aa88a"),
 	"informatico": Color("#a3a98c"), "presentador": Color("#a9a56e"), "becario": Color("#9fae86"),
 	"sujeto_1": Color("#d6d2c4")}
-const MANCHAS := {"explosivo": Color("#2b2633"), "venenoso": Color("#8fd13f"), "tentaculos": Color("#7b4fa0")}
+const MANCHAS := {"explosivo": Color("#2b2633"), "venenoso": Color("#8fd13f"), "tentaculos": Color("#7b4fa0"), "masa": Color("#7a3dc8")}
 const SANGRE := Color("#7a1f1a")   # la sangre de los demás: rojo oscuro (antes, verde oliva #5b7d3a)
 const MUNICION_ZOMBI := 0.1        # ...y el 10 %, munición de un arma de fuego que lleve (sin ninguna, el billete; 16 nov: antes
 								   # 0,2; 15 nov: antes 0,06, y solo si no había soltado otra cosa)
@@ -2780,6 +2782,8 @@ func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 	Planta.departamento_forzado = tipo
 	if tipo == "servidores":
 		supervivientes.poner_rescate(Supervivientes.DATOS.programador, 1)   # (el informático joven, que está ahí: hackeo.gd)
+	elif tipo == "vertedero":
+		supervivientes.poner_rescate(Supervivientes.DATOS.limpiadora, 1)   # (la limpiadora de noche: masa_residuos.gd)
 	nueva_planta(1)
 	Planta.departamento_forzado = ""
 	for i in planta.sitios.size():

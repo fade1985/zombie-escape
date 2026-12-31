@@ -98,7 +98,6 @@ const BRASA := 0.3
 const GOTA := 2.0    # los cuadraditos de los charcos que burbujean y del agua: un píxel del dibujo (como Johnny)
 
 var tipo := "veneno"
-var fregado := false       # la limpiadora de noche lo ha fregado: se seca enseguida (fregar)
 var dueno: Node2D = null   # quien lo ha tirado: a él no le hace nada (el cocinero y su aceite hirviendo)
 var escala := 1.0          # el Fabricante hace el fuego más grande...
 var duracion := 1.0        # ...y más largo
@@ -134,19 +133,6 @@ func _ready() -> void:
 		luz.radio = radio() * 3.0
 		luz.vida = vida_max
 		add_child(luz)
-
-
-# La limpiadora de noche (aliado.gd, fregar) se lleva estos: el veneno, el ácido, la lejía y el aceite (los que resbalan)
-const FREGABLES := ["veneno", "reventon", "acido", "sangre_gloton", "lejia", "aceite"]
-
-
-# Fregado: se seca de golpe, a trozos como siempre (el aceite, sin arder: se quita sin más)
-func fregar() -> void:
-	fregado = true
-	if tipo == "aceite":
-		queue_free()
-		return
-	vida = minf(vida, 0.45)
 
 
 func radio() -> float:

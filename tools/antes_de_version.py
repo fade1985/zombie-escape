@@ -54,6 +54,7 @@ PRUEBAS = [
     ("entrar-invernadero", ["--edificio", "torre", "--entrar-invernadero"], 200),   # (el invernadero en la partida: la planta madre, sus válvulas y su ficha)
     ("servidores", ["--edificio", "torre", "--servidores"], 200),   # (el rescate del informático joven)
     ("servidores-partida", ["--edificio", "torre", "--servidores-partida"], 200),   # (su sala: en su planta y, ya rescatado, a sorteo)
+    ("vertedero", ["--edificio", "torre", "--vertedero"], 200),   # (el rescate de la limpiadora de noche: la masa que se divide y su lejía)
     ("noticias-torre", ["--edificio", "torre", "--noticias-torre"], 200),   # (las noticias, en los ordenadores de las salas)
     ("volver-torre", ["--edificio", "torre", "--volver-torre"], 200),   # (salir de cada sala de la torre y volver la deja como estaba)
     ("fuga", ["--edificio", "torre", "--fuga"], 250),   # (la cinemática del laboratorio: mutan todos y la sala se cierra y se abre)

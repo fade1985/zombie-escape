@@ -118,19 +118,19 @@ const DATOS := {
 		"habilidad": {"tipo": "dron", "cada": 20.0, "vida": 60, "dura": 8.0, "atrae": 360.0},
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
 	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala. Su
-	# rescate (cerrar el gas) se borró el 31 dic con el gas de las rejillas (el dueño): se le hará otro. Ya rescatada, le arregla la fregona a Johnny
-	# (barre más ancho: FREGONA_ANCHA); si te acompaña, friega los charcos que tiene cerca. "dormido" (9 dic, el dueño): no sale
-	# mientras no tenga dónde esconderse; si ya estaba rescatada, sigue igual. Su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
+	# rescate, desde el 31 dic (idea del dueño), en la Zona de residuos: acabar con la masa de mutágeno que aporrea su puerta (masa_residuos.gd). Ya rescatada, le arregla la fregona a Johnny
+	# (barre más ancho: FREGONA_ANCHA); si te acompaña, tira lejía a los durmientes (lejia.gd). "dormido" (9 dic, el dueño): no sale
+	# mientras su sala no salga en la partida; si ya estaba rescatada, sigue igual. Su cuarto era el aseo de Recursos Humanos, que se quitó con los demás departamentos
 	"limpiadora": {"id": "limpiadora", "comida": "cafe", "edificio": "torre", "color": Color("#7fb8ff"), "arma": "",
-		"dormido": true,
+		"dormido": true, "tienda": "vertedero", "sala": "utiles", "rescate": "masa",   # (masa_residuos.gd)
 		"look": {"skin": Color("#c99a72"), "hair": Color("#2b211c"), "shirt": Color("#8fb8e0"), "pants": Color("#5a5f6a"),
 			"shoes": Color("#22222a"), "peinado": "moño"},   # no-tr (un id: el peinado, persona.gd)
 		"soy": "¡SOY LIMPIADORA!",   # [traducir]
 		"nombre": "Limpiadora de noche",   # [traducir]
-		"gritos": ["¡Socorro!", "¡Aquí dentro!", "¡No me dejéis aquí!", "¡Que alguien me oiga!"],   # [traducir]
-		"al_abrir": "¡Gracias, chico! Yo también limpio este edificio de noche",   # [traducir]
-		"desc": "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan",   # [traducir]
-		"habilidad": {"tipo": "fregar", "cada": 1.2, "alcance": 110.0},
+		"gritos": ["¡Socorro!", "¡Aquí dentro!", "¡Va a tirar la puerta!", "¡Yo solo venía a tirar la basura!"],   # [traducir]
+		"al_abrir": "¡Qué asco! ¿Y ahora quién friega todo esto?",   # [traducir]
+		"desc": "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren",   # [traducir]
+		"habilidad": {"tipo": "lejia", "cada": 12.0, "alcance": 260.0, "cuantos": 3},
 		"mejora": "Te arregla la fregona: el fregonazo barre más ancho"},   # [traducir]
 	# la recepcionista: escondida detrás del mostrador del vestíbulo (planta 1) con la persiana bajada; al unirse, abre
 	# los tornos con su tarjeta mientras llegan zombis, que los tornos frenan (tornos.gd). Ya rescatada, al llegar a cada
@@ -267,6 +267,7 @@ var capa: Control          # la flecha del borde y la barra de la horda (en la p
 var escolta := Escolta.new()   # el rescate de la farmacéutica
 var averia := Averia.new()     # el del técnico
 var hackeo := Hackeo.new()       # el del informático joven
+var masa := MasaResiduos.new()   # el de la limpiadora de noche
 var tornos := Tornos.new()       # el de la recepcionista
 
 
@@ -289,6 +290,8 @@ func preparar(p: Node) -> void:
 	add_child(averia)
 	hackeo.sup = self
 	add_child(hackeo)
+	masa.sup = self
+	add_child(masa)
 	tornos.sup = self
 	add_child(tornos)
 
@@ -431,6 +434,8 @@ func al_montar(idx: int, sitio: Dictionary) -> void:
 		partida.tutorial("rescate_" + rescate.def.get("rescate", "horda"))
 	if hackeo.es_aqui():
 		hackeo.montar()
+	elif masa.es_aqui():
+		masa.montar()
 	if sitio.tipo == "viviendas":
 		colocar_vecinos()
 	# en el pasillo, un «!» encima de la puerta de su apartamento (sin gritos ni ruidos): invita a entrar. Uno solo: el
@@ -655,8 +660,8 @@ func unir(a: Aliado) -> void:
 		escolta.empezar(a)
 	elif a.def.get("rescate", "") == "averia":
 		averia.empezar(a)   # si su tienda no tuviera el agua con corriente, la horda de siempre
-	elif a.def.get("rescate", "") == "hackeo":
-		rescate.horda_hecha = true   # (lo suyo ha sido antes de abrirle: hackeo.gd)
+	elif a.def.get("rescate", "") in ["hackeo", "masa"]:
+		rescate.horda_hecha = true   # (lo suyo ha sido antes de abrirle: hackeo.gd y masa_residuos.gd)
 		partida.logros.cumplir("buen_vecino")
 	elif a.def.get("rescate", "") == "tornos":
 		tornos.empezar(a)
@@ -668,8 +673,8 @@ func actualizar_horda(delta: float) -> void:
 	var r := rescate
 	if r.is_empty() or not r.rescatado or not r.amigo in equipo or partida.aqui != r.sitio:
 		return
-	if r.def.get("rescate", "") in ["escolta", "hackeo", "tornos"] or averia.activa():
-		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (hackeo.gd)
+	if r.def.get("rescate", "") in ["escolta", "hackeo", "masa", "tornos"] or averia.activa():
+		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (hackeo.gd), ni la limpiadora (masa_residuos.gd)
 	var a: Aliado = r.amigo
 	if horda.is_empty():
 		if r.horda_hecha or not johnny.vivo:
@@ -1023,7 +1028,7 @@ func probar() -> void:
 	partida.menus.visible = false   # por si ha salido el recuadro de una mutación (tapa las fotos)
 	await probar_aqui(false)
 	for i in 2:
-		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "hackeo"]:
+		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "hackeo", "masa"]:
 			await probar_aqui(false)   # la horda, con otro (la escolta y la avería se prueban en escolta.gd y averia.gd)
 	# la horda de siempre (en el centro comercial ya no la tiene ninguno: cada uno tiene su rescate)
 	if rescate.def.get("rescate", "") == "":

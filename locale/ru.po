@@ -4626,6 +4626,22 @@ msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} par
 msgstr "Он вызывает тебя по переговорному устройству на стене: встань перед ним и жми {usar}, чтобы поговорить."
 
 #: scripts/nucleo/tutoriales.gd
+msgid "La limpiadora de noche"
+msgstr "Ночная уборщица"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Al encontrar a la limpiadora de noche"
+msgstr "Когда находишь Ночную уборщицу"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Está encerrada en el cuarto de la limpieza y una masa de mutágeno intenta echar abajo la puerta."
+msgstr "Она заперлась в подсобке, а масса мутагена пытается выломать дверь."
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Cada vez que la masa pierde un cuarto de su vida se divide en dos, más rápidas pero más débiles. Acaba con todas y se abrirá la puerta."
+msgstr "Каждый раз, теряя четверть здоровья, масса делится надвое: части быстрее, но слабее. Уничтожь все, и дверь откроется."
+
+#: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
 msgstr "Администратор"
 
@@ -5294,6 +5310,10 @@ msgid "Apuntar libre"
 msgstr "Ручной прицел"
 
 #: scripts/supervivientes/aliado.gd
+msgid "¡A desinfectar!"
+msgstr "Пора дезинфицировать!"
+
+#: scripts/supervivientes/aliado.gd
 msgid "¡A por el dron!"
 msgstr "Хватайте дрон!"
 
@@ -5597,6 +5617,14 @@ msgstr "НЕ МОГУ ДЫШАТЬ!!!"
 msgid "¡Todos tuyos, fregona!"
 msgstr "Все твои, швабра!"
 
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡QUÉ ES ESA COSA!!!"
+msgstr "ЧТО ЭТО ЗА ТВАРЬ!!!"
+
+#: scripts/supervivientes/masa_residuos.gd
+msgid "¡¡¡SE HA PARTIDO EN DOS!!!"
+msgstr "ОНА РАЗДЕЛИЛАСЬ НАДВОЕ!!!"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5820,16 +5848,20 @@ msgid "Limpiadora de noche"
 msgstr "Ночная уборщица"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "Не бросайте меня тут!"
+msgid "¡Va a tirar la puerta!"
+msgstr "Она сейчас выломает дверь!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
-msgstr "Спасибо, парень! Я тоже убираю это здание по ночам"
+msgid "¡Yo solo venía a tirar la basura!"
+msgstr "Я просто мусор выносила!"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
-msgstr "Моет пол там, где проходит: убирает лужи яда, кислоты и скользкие лужи"
+msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
+msgstr "Какая гадость! И кто теперь будет всё это мыть?"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgstr "Обливает хлоркой трёх спящих: ты наносишь им на 50 % больше урона, пока они не умрут"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Te arregla la fregona: el fregonazo barre más ancho"
@@ -8168,6 +8200,18 @@ msgid "¡¡¡GRRR!!!"
 msgstr "ГРРР!!!"
 
 #, sin-usar
+msgid "¡No me dejéis aquí!"
+msgstr "Не бросайте меня тут!"
+
+#, sin-usar
+msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
+msgstr "Спасибо, парень! Я тоже убираю это здание по ночам"
+
+#, sin-usar
+msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que resbalan"
+msgstr "Моет пол там, где проходит: убирает лужи яда, кислоты и скользкие лужи"
+
+#, sin-usar
 msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
 msgstr "Он не уйдет, пока не скопирует файлы Velaria: дверь закрывается, и входят спящие. Защищай его, пока он не закончит."
 
@@ -8246,14 +8290,6 @@ msgstr "Камеры наблюдения тебя не видят, а фона�
 #, sin-usar
 msgid "Mientras copia, saltan las cámaras de la sala: rómpelas antes de un tiro y te ahorras refuerzos."
 msgstr "Пока он копирует, в комнате срабатывают камеры: разбей их выстрелом заранее — и подкрепления будет меньше."
-
-#, sin-usar
-msgid "La limpiadora de noche"
-msgstr "Ночная уборщица"
-
-#, sin-usar
-msgid "Al encontrar a la limpiadora de noche"
-msgstr "Когда находишь Ночную уборщицу"
 
 #, sin-usar
 msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, cierra las tres válvulas del departamento: ponte delante de cada una."

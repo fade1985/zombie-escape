@@ -515,8 +515,11 @@ en una línea.
   dueño: `tools/muebles_gpt.py` y `tools/servidores.py`) están en `Catalogo.SALAS` (`tienda-servidores`, `accesos-servidores`…) y las
   rejillas, en `PANELES_TIENDA` (`mapa.gd`): del centro de la de la nave (`Hackeo.REJILLA`) sale el gas. El arco de seguridad son dos
   muebles, uno por columna, para pasar por debajo; los puestos de la élite (`Hackeo.PUESTOS`) van en los pasillos entre armarios.
-  **Zona de residuos** (31 dic, tipo `vertedero` de `Tienda.TIPOS`; vacía y **sin salir en la partida**): donde se rescatará a la limpiadora de una masa de mutágeno
-  que se divide al quitarle vida. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
+  **Zona de residuos** (31 dic, tipo `vertedero` de `Tienda.TIPOS`; sin muebles y **sin salir en la partida**): donde se rescata a la limpiadora de noche (idea del dueño; `supervivientes/masa_residuos.gd`,
+  id `limpiadora`, aún "dormido"). `zombis/zombi_masa.gd` (tipo `"masa"` de `partida.gd`) aporrea su puerta, que aguanta siempre, hasta que Johnny le pega o se le arrima; cada cuarto de vida que
+  pierde se divide en dos (1, 2, 4 y 8: `TAMANOS`, con su vida, velocidad, daño y ritmo) y ataca con un latigazo que avisa. La que se divide no muere: pasa a ser una de las dos, y solo cuentan las ocho
+  últimas. Con todas muertas se abre la puerta y se une. Su habilidad, la lejía (`supervivientes/lejia.gd`, `aliado.tirar_lejia`): empapa a los tres durmientes más cercanos (`zombi.lejia`,
+  × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Dibujos provisionales, por código (ella, el suyo viejo). Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
   (`utiles`, una sola puerta, a la nave). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una

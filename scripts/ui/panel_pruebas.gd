@@ -29,6 +29,7 @@ const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "exp
 	"durmiente_forense": "Durmiente forense", "nomuerto": "Nomuerto",   # (y estos dos, de la morgue)
 	"durmiente_fuego": "Durmiente de fuego",   # (y este, del laboratorio)
 	"durmiente_elite": "Élite electrocutada",   # (y este, de la Sala de servidores)
+	"masa": "Masa de mutágeno",   # (y esta, de la Zona de residuos)
 	"rata": "Rata topo", "reina": "Reina rata topo"}   # (y estas dos, del animalario)
 const CUANTOS := [1, 3, 5, 10]
 # Los botones del Reto del día (pestaña «Ir a»): lo que no vale con cada condición (Garaje.CONDICIONES)

@@ -127,7 +127,7 @@ const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "vene
 # en los dormitorios de ensayo, los sujetos de pruebas, y en el quirófano, los forenses, de cirujanos, y los sujetos, 25 dic)
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
 	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
-	"vertedero": [],   # (31 dic: sin durmientes, estará la masa de mutágeno; de momento, vacía)
+	"vertedero": [],   # (31 dic: sin durmientes, está la masa de mutágeno: masa_residuos.gd)
 	"servidores": ["durmiente_elite"]}   # (31 dic: la élite electrocutada; en el rescate, ninguno, la guarda la tropa: hackeo.gd)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.
@@ -666,7 +666,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 				sitio.zombis = []
 				sitio.fuga = true
 		# (31 dic, el dueño) ni en la Sala de servidores: la guarda la tropa de élite, que muta en su escena (supervivientes/hackeo.gd)
-		if sitio.get("tienda", "") == "servidores" and rescate_planta == num and normales[orden] == de_superv:
+		# (ni en la Zona de residuos: está la masa de mutágeno, supervivientes/masa_residuos.gd)
+		if sitio.get("tienda", "") in ["servidores", "vertedero"] and rescate_planta == num and normales[orden] == de_superv:
 			sitio.zombis = []
 			sitio.fuga = true
 		sitio.armaritos = armaritos(sitio)

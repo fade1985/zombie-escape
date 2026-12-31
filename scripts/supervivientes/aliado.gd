@@ -406,8 +406,8 @@ func habilidad(delta: float) -> void:
 		return
 	if h.tipo == "charcos":
 		return   # lo suyo no se usa: se nota en los charcos (johnny.gd)
-	if h.tipo == "fregar":
-		fregar(h)
+	if h.tipo == "lejia":
+		tirar_lejia(h)
 		return
 	if h.tipo == "avisar":
 		avisar(h)
@@ -603,24 +603,50 @@ func descarga(z: Node2D) -> void:
 		Particulas.soltar(z, rayo_a, Vector2.from_angle(randf() * TAU) * randf_range(60.0, 140.0), Color("#bff4ff"), 3.0, 0.25)
 
 
-# La limpiadora de noche: cada poco, friega los charcos que tiene cerca (veneno, ácido y los que resbalan: Charco.FREGABLES),
-# con su gesto de fregar mirando al primero
-func fregar(h: Dictionary) -> void:
+# La limpiadora de noche: tira lejía a los "cuantos" durmientes más cercanos que ve (lejia.gd), que reciben más daño hasta que mueren.
+# No vuelve a tirar hasta "cada" segundos después de que caiga el último de ellos (así nunca hay más de tres). A los jefes, no
+var empapados: Array = []
+
+func tirar_lejia(h: Dictionary) -> void:
+	if empapados.any(func(z): return is_instance_valid(z) and z.estado != "muerto" and z.is_inside_tree()):
+		hab_t = h.cada
+		return
+	empapados = []
 	if hab_t > 0.0:
 		return
-	hab_t = h.cada
-	var cerca := []
-	for c in get_tree().get_nodes_in_group("charcos"):
-		if c.tipo in Charco.FREGABLES and not c.fregado and c.global_position.distance_to(global_position) < h.alcance + c.radio():
-			cerca.append(c)
+	var cerca := zombis_a_la_vista(h.alcance)
 	if cerca.is_empty():
+		hab_t = 0.3   # (vuelve a mirar en un momento)
 		return
+	empapados = cerca.slice(0, h.cuantos)
+	hab_t = h.cada
+	decir(Idioma.t("¡A desinfectar!"))
 	if sprite:
-		animar("reposo", cerca[0].global_position - global_position)
+		animar("reposo", empapados[0].global_position - global_position)
 		empezar_accion()
-	for c in cerca:
-		c.fregar()
+		await get_tree().create_timer(HOJAS[def.id].fogonazo, false).timeout
+		if not is_inside_tree() or caido:
+			empapados = []
+			return
 	Sonido.tocar("barrido")
+	for z in empapados:
+		if is_instance_valid(z) and z.estado != "muerto":
+			var bote := Lejia.new()
+			bote.a = z
+			bote.position = position + Vector2(0, -30)
+			get_parent().add_child(bote)
+
+
+# Los durmientes despiertos (sin jefes) que ve a menos de "lejos", del más cercano al más lejano
+func zombis_a_la_vista(lejos: float) -> Array:
+	var lista := get_tree().get_nodes_in_group("zombis").filter(func(z):
+		if not z is Zombi or z.dormido or z.estado == "muerto" or z.lejia or not z.visible or z.get("bajo_tierra") \
+				or global_position.distance_to(z.global_position) > lejos:
+			return false
+		var rayo := PhysicsRayQueryParameters2D.create(global_position, z.global_position, 1)
+		return get_world_2d().direct_space_state.intersect_ray(rayo).is_empty())
+	lista.sort_custom(func(a, b): return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
+	return lista
 
 
 # El informático joven: lanza su dron (dron.gd) hacia el zombi más cercano que ve. Uno a la vez: hasta "cada" segundos después de que
