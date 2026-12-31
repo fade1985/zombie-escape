@@ -21,7 +21,29 @@ CARPETA = QUIEN if QUIEN.endswith("/") else f"assets/sources/superviviente-{QUIE
 PIES = LADO - 2                    # la fila de los pies
 ALTO = round(LADO * 107 / 112)     # lo que mide de alto la de frente (a 160, 153)
 VISTAS = ["south", "south-east", "east", "north-east", "north"]
-zombi_gpt.FONDO = 2   # (las botas y los guantes negros, como el militar)
+# (el informático joven, 31 dic: su imagen vino comprimida, con puntitos casi negros alrededor de la figura)
+zombi_gpt.FONDO = 9 if QUIEN == "programador" else 2   # (las botas y los guantes negros, como el militar)
+
+
+def quitar_motas(p):
+    """Fuera lo suelto: solo queda la mancha más grande de píxeles que se tocan (también en diagonal)"""
+    H, W = p.shape[:2]
+    quedan = {(x, y) for y in range(H) for x in range(W) if p[y, x, 3]}
+    manchas = []
+    while quedan:
+        cola, una = [quedan.pop()], []
+        while cola:
+            x, y = cola.pop()
+            una.append((x, y))
+            for v in [(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]:
+                if v in quedan:
+                    quedan.remove(v)
+                    cola.append(v)
+        manchas.append(una)
+    for una in sorted(manchas, key=len)[:-1]:
+        for x, y in una:
+            p[y, x] = 0
+
 
 im = zombi_gpt.sin_fondo(Image.open(CARPETA + "personaje.webp"))
 dibujos = zombi_gpt.separar(im)
@@ -32,6 +54,15 @@ for vista, (dibujo, _, _) in zip(VISTAS, dibujos):
     peque = dibujo.convert("RGBa").resize((ancho, alto), Image.LANCZOS).convert("RGBA")
     p = np.array(peque)
     p[..., 3] = np.where(p[..., 3] < 110, 0, 255)   # pixel art: cada píxel o está o no está
+    if QUIEN == "programador":
+        if vista == "south-east":   # (el hueco de entre las piernas, que quedaba encerrado en negro: menos el contorno, de 1 píxel)
+            negro = (p[..., 3] > 0) & (p[..., :3].max(axis=2) < 14)
+            negro[:round(alto * 0.62)] = False
+            dentro = negro.copy()
+            dentro[:, 1:] &= negro[:, :-1]
+            dentro[:, :-1] &= negro[:, 1:]
+            p[dentro] = 0
+        quitar_motas(p)
     lienzo = Image.new("RGBA", (LADO, LADO), (0, 0, 0, 0))
     lienzo.alpha_composite(Image.fromarray(p, "RGBA"), (LADO // 2 - ancho // 2, PIES - alto))
     lienzo.save(CARPETA + f"referencia-{LADO}-{vista}.png")

@@ -1,0 +1,24 @@
+TEXTOS PARA PIXELLAB: EL INFORMÁTICO JOVEN (superviviente de Torre Velaria, piloto de drones, 160 px, 31 dic)
+Como el técnico y la farmacéutica (sus textos-pixellab.txt).
+Personaje: «Informático 160», id e91e4944-20a0-4613-89f4-3940cb5134b8 (57 generaciones en total).
+Referencias: referencia-160-<vista>.png (salen de personaje.webp, de GPT con texto-gpt.txt, con
+py tools/superviviente_referencia.py programador 160, que le quita los puntitos casi negros de alrededor).
+En el juego se reduce al alto de Johnny, un 15 % más ancho y sin quitarle contorno (tamano.json).
+
+1. EL PERSONAJE · create_character v3, la de frente de referencia y las otras cuatro en direction_images · 4
+young computer programmer and drone pilot of about twenty, slim, messy chestnut brown hair, big black drone pilot goggles worn over his eyes with a wide black strap around the head and two short antennas with red tips, smiling, mustard yellow hooded sweatshirt with the hood down and the sleeves pushed up, blue lanyard with a white ID card on the chest, small dark grey backpack with a folded white drone attached to it, dark blue jeans with small dirt stains, white sneakers, holding a black drone remote control with two antennas with both hands in front of his belly, standing relaxed
+
+2. ANDAR (animaciones/andar) · skeleton-v3, plantilla walking-8-frames, {"stride": 1.15, "arm_swing": 0}, las 5 direcciones · 15
+«andar esqueleto», grupo 73026e2b-4157-4308-997a-b2a833d00f3b. arm_swing a 0: así no suelta el mando.
+
+3. LANZAR EL DRON (animaciones/descarga) · v3, 8 fotogramas, las 5 direcciones · 30
+«lanzar dron», grupo 393d5ced-da19-41d8-93d7-ad44a39c26e2. ABAJO (las otras, igual diciendo hacia dónde mira):
+drone pilot facing the viewer launches a drone with his remote control: he lifts the black remote control with both hands up to his chest, leans back a little and pushes the joysticks with his thumbs, tilting the remote control upwards, then lowers it back to his relaxed standing pose in front of his belly; he never lets go of the remote control, both feet stay planted in place without stepping, the goggles stay over his eyes and he keeps facing the viewer the whole time
+
+4. CAÍDA (animaciones/caida, solo abajo) · pixminimax, 8 fotogramas · 2
+«caida», grupo a0941d2a-eb7f-4eaa-9eb0-fb834bdf3e31.
+drone pilot facing the viewer suddenly gives way and collapses: he staggers, his knees buckle, he drops to his knees, then falls over onto his side and ends lying still on the ground; he stays in place and does not walk
+
+5. TECLEAR (animaciones/teclear, solo arriba) · v3, 8 fotogramas · 6
+«teclear», grupo dd419b48-c846-41b9-a251-340585d24895. En bucle, mientras está encerrado en su sala.
+young programmer seen from behind, facing away from the viewer, types quickly on a keyboard in front of him that is hidden by his body: his elbows and shoulders make small, busy movements and his head tilts slightly; both feet stay planted in place without stepping, his face stays hidden, the backpack with the folded white drone stays on his back and he keeps facing away from the viewer the whole time; the last frame matches the first

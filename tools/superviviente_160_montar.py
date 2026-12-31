@@ -40,12 +40,14 @@ ESPEJO = {"south-west": "south-east", "west": "east", "north-west": "north-east"
 # pegado al borde se queda en un 35 %; con 3 ya adelgazaban las piernas y las botas
 PELAR = 2
 OSCURO = 60   # (lo que se toma por contorno: el canal más claro, por debajo de esto)
+if os.path.exists(f"{DE}/../tamano.json"):   # ("pelar" en su tamano.json: el informático joven, 0: su contorno ya es fino y con 2 se le comían las gafas negras)
+    PELAR = json.load(open(f"{DE}/../tamano.json")).get("pelar", PELAR)
 PIES160 = (80, 158 - PELAR)   # los pies en las rotaciones de 160 ya peladas (la fila de debajo de las botas, en medio)
 ENSANCHE = 1
 ALTO = 46             # lo que mide en el juego, con su borde: lo de Johnny y el militar
 if os.path.exists(f"{DE}/../tamano.json"):   # (o lo que diga su tamano.json: el personal del laboratorio, 47)
     TAMANO = json.load(open(f"{DE}/../tamano.json"))
-    ALTO = TAMANO["alto"]
+    ALTO = TAMANO.get("alto", ALTO)
     # ("ensanche": 1.15, un 15 % más ancho: el científico, 20 dic, que al lado de Johnny parecía pequeño; ver docs/ZOMBIS_112.md)
     ENSANCHE = TAMANO.get("ensanche", 1)
 # el lienzo del dibujo quieto y de andar: 48, o más si no cabe (superviviente.py lo saca de lo que mida el dibujo)

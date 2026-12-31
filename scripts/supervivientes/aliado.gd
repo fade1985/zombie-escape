@@ -64,7 +64,9 @@ const HOJAS := {
 	"farmaceutica": {"hoja": preload("res://assets/sprites/superviviente-farmaceutica160.tres")},
 	# (el técnico, desde el 1 dic, el de PixelLab a 160 reducido: tools/superviviente_160_montar.py)
 	"tecnico": {"hoja": preload("res://assets/sprites/superviviente-tecnico160.tres"), "fogonazo": 0.2},
-	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador.tres"), "fogonazo": 0.2},
+	# (el informático joven, desde el 31 dic, el de PixelLab a 160 reducido, piloto de drones: al levantar el mando, en el
+	# 4º fotograma, sale el dron)
+	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador160.tres"), "fogonazo": 0.2},
 	"limpiadora": {"hoja": preload("res://assets/sprites/superviviente-limpiadora.tres"), "fogonazo": 0.3},
 	"recepcionista": {"hoja": preload("res://assets/sprites/superviviente-recepcionista.tres"), "fogonazo": 0.4},
 }
@@ -639,6 +641,13 @@ func soltar_dron(h: Dictionary) -> void:
 	if sprite:
 		animar("reposo", hacia)
 		empezar_accion()
+	hab_t = h.cada
+	decir(Idioma.t("¡A por el dron!"))
+	# sale cuando levanta el mando (si para entonces ha caído, no)
+	if sprite:
+		await get_tree().create_timer(HOJAS[def.id].fogonazo, false).timeout
+		if not is_inside_tree() or caido:
+			return
 	dron = Dron.new()
 	dron.vida = h.vida
 	dron.dura = h.dura
@@ -648,8 +657,6 @@ func soltar_dron(h: Dictionary) -> void:
 	var choca := get_world_2d().direct_space_state.intersect_ray(rayo)
 	dron.position = rayo.to if choca.is_empty() else choca.position - hacia.normalized() * 24.0
 	get_parent().add_child(dron)
-	decir(Idioma.t("¡A por el dron!"))
-	hab_t = h.cada
 
 
 # La recepcionista: si un zombi va a pegar a Johnny por la espalda (le falta "antes" segundos o menos para el zarpazo, o
@@ -841,6 +848,10 @@ func dibujar_hoja(delta: float, rapidez: float) -> void:
 		if sprite.is_playing():
 			return
 		accion_t = -1.0   # ha acabado: vuelve a lo de siempre
+	if modo == "encerrado" and asustado and programando:
+		poner_animacion("teclear_n")   # el informático joven, en su ordenador (en bucle)
+		sprite.speed_scale = 1.0
+		return
 	if forzando and rapidez <= 20.0 and en_su_sitio() and forzar_con_dibujo():
 		poner_animacion("forzar_" + direccion)   # agachada trasteando con la ganzúa (en bucle)
 		sprite.speed_scale = 1.0
