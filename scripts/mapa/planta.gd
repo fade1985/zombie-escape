@@ -93,7 +93,8 @@ static var sueltas: Array = []
 const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nave, los de la escena, y en cada una de las demás
 # Las que solo van detrás de una puerta de la pared de arriba del pasillo, así que siempre con su entrada abajo y nunca del revés:
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
-const SOLO_PUERTA_ARRIBA := ["invernadero"]
+# y Recursos Humanos (31 dic: la cristalera de la secretaria va en la pared de arriba de la oficina)
+const SOLO_PUERTA_ARRIBA := ["invernadero", "rrhh"]
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -129,6 +130,7 @@ const COSTE := {"lento": 0.5, "normal": 1.0, "vecina": 1.0, "rapido": 1.0, "vene
 const SOLO_DE := {"invernadero": ["durmiente_cientifico"], "morgue": ["durmiente_secretaria", "durmiente_forense"],
 	"dormitorios": ["durmiente_sujeto"], "quirofano": ["durmiente_forense", "durmiente_sujeto"],
 	"vertedero": [],   # (31 dic: sin durmientes, está la masa de mutágeno: horda y, en el rescate, masa_residuos.gd)
+	"rrhh": [],   # (31 dic: de momento, vacía)
 	"servidores": ["durmiente_elite"]}   # (31 dic: la élite electrocutada; en el rescate, ninguno, la guarda la tropa: hackeo.gd)
 # Presupuesto de un apartamento: "base" más "por_nivel" por cada nivel (el nivel sube con la planta y con el
 # orden del apartamento dentro de ella). Son los números del juego JS, equilibrados con partidas simuladas.

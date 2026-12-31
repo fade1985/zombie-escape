@@ -172,6 +172,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Quirófano de la torre (25 dic): Quirófano · Sala de operaciones · Preoperatorio · Lavado de cirujanos · Almacén de gases · Reanimación | Surgery Ward · Operating Room · Pre-op · Scrub Room · Gas Storage · Recovery Room |
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Server Room · Server Hall · Access Control · Electrical Room · Climate Control · Programming Room |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Waste Zone · WASTE · Container Hall · Waste Intake · Mutagen Storage · Compactor Room |
+| Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Human Resources · HUMAN RESOURCES · Main Office · Service Window · Director's Office · Personnel Files · Meeting Room · Break Room |
 | Durmientes de la morgue (23 dic): el forense · el nomuerto | the Coroner · the Undead |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
