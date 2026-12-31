@@ -1046,8 +1046,6 @@ func cruzar(i: int) -> void:
 			return
 	var arreglo := supervivientes.averia.no_cruzar()   # el técnico, que no se va sin arreglar el cable
 	if arreglo == "":
-		arreglo = supervivientes.copia.no_cruzar()   # el informático joven, copiando los archivos
-	if arreglo == "":
 		arreglo = supervivientes.tornos.no_cruzar()   # la recepcionista, abriendo los tornos
 	if arreglo != "":
 		decir(arreglo)
@@ -2778,6 +2776,8 @@ func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 		Sonido.edificio = edificio
 		orden_jefes = ed.get("minijefes", []).duplicate()
 	Planta.departamento_forzado = tipo
+	if tipo == "servidores":
+		supervivientes.poner_rescate(Supervivientes.DATOS.programador, 1)   # (el informático joven, que está ahí: hackeo.gd)
 	nueva_planta(1)
 	Planta.departamento_forzado = ""
 	for i in planta.sitios.size():

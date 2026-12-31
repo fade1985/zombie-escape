@@ -4132,6 +4132,103 @@ func probar_sala_normal(tienda: String, estancias: int) -> void:
 	get_tree().quit()
 
 
+# Con "-- --captura --edificio torre --servidores" (31 dic): el rescate del informático joven (hackeo.gd), entrando como desde F9, con
+# la puerta abajo (con toda la charla) y arriba (ya vista: derecho al gas). Fotos: captura-servidores-<lado>-<momento>.png
+func probar_servidores() -> void:
+	Guardado.cambiar(func(g):
+		g.cinematicas = []
+		g.tutoriales = Tutoriales.LISTA.keys())
+	for lado in ["abajo", "arriba"]:
+		for intento in 60:
+			Planta.semilla = 3500 + intento
+			await ir_a_sala_de_torre("servidores")
+			if planta.sitios[aqui].apt.entrada.lado == lado:
+				break
+		Planta.semilla = 0
+		var sitio: Dictionary = planta.sitios[aqui]
+		planta.cientifico.cogida = true   # (que la página del dosier no se abra)
+		johnny.invencible = true
+		johnny.modo = "quieto"
+		var h: Hackeo = supervivientes.hackeo
+		var camara: Camera2D = johnny.get_node("Camara")
+		var de_nave: Array = mapa.hojas.filter(func(x): return h.nave.id in [x.hueco.a, x.hueco.b])
+		await get_tree().create_timer(1.2).timeout
+		var bien: bool = sitio.apt.salas.size() == 5 and h.elites.size() == 12 and cerrada and not sitio.limpio \
+			and de_nave.size() >= 2 and de_nave.all(func(x): return x.bloqueada) and supervivientes.encerrado()
+		print("Servidores (puerta %s): élites %d · salida cerrada %s · puertas de la nave bloqueadas %d · él encerrado %s" % [lado, h.elites.size(),
+			cerrada, de_nave.filter(func(x): return x.bloqueada).size(), supervivientes.encerrado()])
+		johnny.position = h.comunicador.position + Vector2(0, 30)
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.4).timeout
+		bien = bien and johnny.ante_mueble == h.comunicador.zona
+		Captura.foto("captura-servidores-%s-comunicador.png" % lado)
+		h.comunicador.zona.usar.emit()
+		var fotos := {"habla": 1.2, "nave": 11.2} if lado == "abajo" else {}
+		var t := 0.0
+		while h.en_escena and t < 60.0:
+			await get_tree().create_timer(0.1).timeout
+			t += 0.1
+			for f in fotos.keys():
+				if t >= fotos[f]:
+					fotos.erase(f)
+					Captura.foto("captura-servidores-%s-%s.png" % [lado, f])
+			if is_instance_valid(h.humo) and h.humo.t > 1.6 and not fotos.has("x"):
+				fotos["x"] = INF
+				Captura.foto("captura-servidores-%s-gas.png" % lado)
+		var mutados := get_tree().get_nodes_in_group("zombis")
+		bien = bien and mutados.size() == 12 and mutados.all(func(z): return z.get_meta("tipo", "") == Hackeo.MUTA_EN) \
+			and not johnny.escena and de_nave.all(func(x): return not x.bloqueada) and not sitio.limpio
+		print("Servidores (puerta %s): escena de %.0f s · mutados %d · puertas bloqueadas %d · Johnny suelto %s" % [lado, t, mutados.size(),
+			de_nave.filter(func(x): return x.bloqueada).size(), not johnny.escena])
+		johnny.position = h.centro_nave() + Vector2(0, 60)
+		camara.reset_smoothing()
+		await get_tree().create_timer(1.5).timeout
+		Captura.foto("captura-servidores-%s-pelea.png" % lado)
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.queue_free()
+		await get_tree().create_timer(1.2).timeout
+		bien = bien and sitio.limpio and not cerrada and not supervivientes.encerrado() and supervivientes.npc != null
+		if supervivientes.npc == null:
+			Captura.fallar("servidores: no está el informático")
+			return
+		johnny.position = supervivientes.npc.position + Vector2(30, 0)
+		camara.reset_smoothing()
+		await get_tree().create_timer(0.5).timeout
+		bien = bien and supervivientes.equipo.any(func(a): return a.def.id == "programador")
+		print("Servidores (puerta %s): limpia %s · salida abierta %s · se une %s" % [lado, sitio.limpio, not cerrada,
+			supervivientes.equipo.map(func(a): return a.def.id)])
+		if not bien:
+			Captura.fallar("servidores (puerta %s)" % lado)
+			return
+		if lado == "abajo":
+			# su dron: atrae a los de alrededor, que lo rompen, y tarda en sacar otro
+			johnny.position = h.centro_nave() + Vector2(-60, 60)
+			var el: Node2D = supervivientes.equipo.back()
+			el.position = johnny.position + Vector2(-40, 0)
+			camara.reset_smoothing()
+			var van := []
+			for tipo in ["durmiente_sujeto", "normal", "unas", "tentaculos", "venenoso"]:
+				van.append(meter_zombi(tipo, johnny.position + Vector2(230, -80 + 40 * van.size())))
+			el.hab_t = 0.0
+			await get_tree().create_timer(0.6).timeout
+			var hay: bool = is_instance_valid(el.dron)
+			var a_por_el: int = van.filter(func(z): return is_instance_valid(z) and z.objetivo() == el.dron).size() if hay else 0
+			await get_tree().create_timer(0.9).timeout
+			Captura.foto("captura-servidores-dron.png")
+			var dura := 1.5
+			while is_instance_valid(el.dron) and dura < 12.0:
+				await get_tree().create_timer(0.1).timeout
+				dura += 0.1
+			print("Servidores: dron %s · van a por él %d de 5 · dura %.1f s · para el siguiente %.1f s" % [hay, a_por_el, dura, el.hab_t])
+			if not hay or a_por_el < 5 or dura > 8.6 or el.hab_t < 15.0:
+				Captura.fallar("servidores: el dron")
+				return
+		for a in supervivientes.equipo:
+			a.queue_free()
+		supervivientes.equipo = []
+	get_tree().quit()
+
+
 # Con "-- --captura --edificio torre --morgue" (22 dic): la morgue, entrando como desde F9 («Ir a»), con la puerta abajo y arriba.
 # Cuántos hay en cada estancia, todos sujetos de pruebas (Planta.SOLO_DE). Fotos: captura-morgue-<lado>-<estancia>.png y, con la
 # cámara alejada, captura-morgue-<lado>-entera.png

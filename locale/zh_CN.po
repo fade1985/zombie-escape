@@ -4570,8 +4570,12 @@ msgid "Al encontrar al informático joven"
 msgstr "找到年轻网管时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
-msgstr "他要复制完Velaria的文件才肯走：门会关上，沉睡者涌入。保护他直到完成。"
+msgid "Está encerrado en la sala de programación, al otro lado de la nave de servidores, y las puertas de la nave no se abren."
+msgstr "他被关在编程室里，就在服务器大厅的另一边，而大厅的门打不开。"
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} para hablar con él."
+msgstr "他正通过墙上的对讲机呼叫你：站到前面，按{usar}和他对话。"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
@@ -5241,6 +5245,10 @@ msgstr "辅助瞄准"
 msgid "Apuntar libre"
 msgstr "自由瞄准"
 
+#: scripts/supervivientes/aliado.gd
+msgid "¡A por el dron!"
+msgstr "去追无人机吧！"
+
 #: scripts/supervivientes/aliado.gd scripts/supervivientes/tornos.gd
 msgid "¡Detrás!"
 msgstr "身后！"
@@ -5265,7 +5273,7 @@ msgstr "修好了！可以合闸送电了"
 msgid "¡El %s ha arreglado el cable! El agua ya no da calambres"
 msgstr "%s修好了电线！水里不会再电人了"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/escolta.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/escolta.gd scripts/supervivientes/tornos.gd
 msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "帮帮我，我起不来了！"
 
@@ -5273,7 +5281,7 @@ msgstr "帮帮我，我起不来了！"
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "撑住：%s正在修电线"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd
+#: scripts/supervivientes/averia.gd
 msgid "¡El %s ha caído!"
 msgstr "%s倒下了！"
 
@@ -5309,7 +5317,7 @@ msgstr "剥线，接上……行了"
 msgid "Ya solo falta la cinta aislante…"
 msgstr "就差缠绝缘胶带了……"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/tornos.gd
 msgid "¡Un poco más!"
 msgstr "再坚持一下！"
 
@@ -5325,15 +5333,15 @@ msgstr "这样我没法干！快断电！"
 msgid "¡Que me electrocuto! ¡La palanca!"
 msgstr "我要触电了！电闸！"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡Johnny, vuelve!"
 msgstr "Johnny，回来！"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡No me dejes aquí!"
 msgstr "别把我丢在这儿！"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡Que me comen!"
 msgstr "我要被吃掉了！"
 
@@ -5397,49 +5405,9 @@ msgstr "帮我把门口那些赶走！"
 msgid "¡Así no puedo, Johnny!"
 msgstr "Johnny，这样我没法干活！"
 
-#: scripts/supervivientes/copia.gd
-msgid "¡Se ha cerrado la puerta! Protege al %s mientras copia los archivos"
-msgstr "门关上了！%s复制文件的时候，保护好他"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Gracias! Sigo copiando"
-msgstr "谢谢！我接着复制"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Copiado! Vámonos de aquí"
-msgstr "复制完了！快离开这儿"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡El %s ha copiado los archivos de Velaria!"
-msgstr "%s把维拉里亚的文件复制完了！"
-
-#: scripts/supervivientes/copia.gd
-msgid "Aguanta: el %s está copiando los archivos"
-msgstr "撑住：%s正在复制文件"
-
-#: scripts/supervivientes/copia.gd
-msgid "El %s copia los archivos · %d:%02d"
-msgstr "%s正在复制文件 · %d:%02d"
-
-#: scripts/supervivientes/copia.gd
-msgid "Me llevo los archivos de Velaria. ¡Cúbreme mientras se copian!"
-msgstr "我要带走维拉里亚的文件。复制的时候掩护我！"
-
-#: scripts/supervivientes/copia.gd
-msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
-msgstr "四千个文件夹……谁会存这么多？"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Toma, esto estaba en el armario de los cables!"
-msgstr "给，这是在电缆柜里找到的！"
-
-#: scripts/supervivientes/copia.gd
-msgid "«Proyecto Sujeto 1»… esto no pinta bien"
-msgstr "“一号实验体项目”……情况不妙"
-
-#: scripts/supervivientes/copia.gd
-msgid "Copiando lo último…"
-msgstr "复制最后一点……"
+#: scripts/supervivientes/comunicador.gd scripts/supervivientes/supervivientes.gd
+msgid "Hablar"
+msgstr "交谈"
 
 #: scripts/supervivientes/escolta.gd
 msgid "Vámonos. Despacio, por favor"
@@ -5497,6 +5465,90 @@ msgstr "还有多远啊？"
 msgid "Tengo que vendarme esto…"
 msgstr "我得把伤口包一下……"
 
+#: scripts/supervivientes/hackeo.gd
+msgid "¡Eh, el de la fregona! ¿Me oyes?"
+msgstr "喂，拿拖把的！听得见吗？"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿¿¿QUIÉN HABLA???"
+msgstr "谁在说话？？？"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "El informático. Estoy encerrado."
+msgstr "我是网管，被关起来了。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Y mira quién vigila mi puerta…"
+msgstr "看看谁守着我的门……"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "La tropa de élite de Velaria."
+msgstr "Velaria的精英部队。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Con fusiles. Muchos fusiles."
+msgstr "他们有步枪，很多步枪。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡YO TENGO UNA FREGONA!!!"
+msgstr "我有一把拖把！！！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Por eso tengo un plan."
+msgstr "所以我有个计划。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Aún hay mutágeno en el aire."
+msgstr "空气里还有诱变剂。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Lo mando por los conductos y…"
+msgstr "我把它送进通风管，然后……"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿¿¿SE VOLVERÁN MONSTRUOS???"
+msgstr "他们会变成怪物？？？"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Sí, pero monstruos sin fusil."
+msgstr "对，但是没有步枪的怪物。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡UN MAL MENOR!!!"
+msgstr "两害取其轻！！！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Je, je. Eso mismo pensé yo."
+msgstr "嘿嘿，我也是这么想的。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡JE, JE, JE!!!"
+msgstr "嘿嘿嘿！！！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Hackeando… ¡Listo!"
+msgstr "正在入侵……搞定！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿A qué huele?"
+msgstr "什么味道？"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Respirad hondo, chicos."
+msgstr "深呼吸，伙计们。"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡GAS!!!"
+msgstr "毒气！！！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡NO PUEDO RESPIRAR!!!"
+msgstr "我喘不过气！！！"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡Todos tuyos, fregona!"
+msgstr "全交给你了，拖把哥！"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5529,10 +5581,6 @@ msgstr "门关上了！%s撬锁的时候，你要撑住"
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Puerta abierta! Salid de aquí"
 msgstr "门开了！快离开这儿"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "Hablar"
-msgstr "交谈"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "No llevas su comida favorita: sale de las neveras y las encimeras de las cocinas"
@@ -5704,20 +5752,12 @@ msgid "Informático joven"
 msgstr "年轻网管"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Estoy en la sala de servidores!"
-msgstr "我在机房！"
+msgid "¡Qué bien limpias! Me voy contigo"
+msgstr "你打扫得真干净！我跟你走"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "别把我丢在这儿！"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
-msgstr "谢谢！不过不带走维拉里亚的文件我不走"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
-msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒"
+msgid "Lanza un dron que atrae a los durmientes hasta que lo destruyen"
+msgstr "放出无人机吸引沉睡者，直到它被摧毁"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5730,6 +5770,10 @@ msgstr "我是保洁员！"
 #: scripts/supervivientes/supervivientes.gd
 msgid "Limpiadora de noche"
 msgstr "夜班保洁员"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "¡No me dejéis aquí!"
+msgstr "别把我丢在这儿！"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
@@ -8048,6 +8092,66 @@ msgstr "会从头重新显示"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "吼！！！"
+
+#, sin-usar
+msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
+msgstr "他要复制完Velaria的文件才肯走：门会关上，沉睡者涌入。保护他直到完成。"
+
+#, sin-usar
+msgid "¡Se ha cerrado la puerta! Protege al %s mientras copia los archivos"
+msgstr "门关上了！%s复制文件的时候，保护好他"
+
+#, sin-usar
+msgid "¡Gracias! Sigo copiando"
+msgstr "谢谢！我接着复制"
+
+#, sin-usar
+msgid "¡Copiado! Vámonos de aquí"
+msgstr "复制完了！快离开这儿"
+
+#, sin-usar
+msgid "¡El %s ha copiado los archivos de Velaria!"
+msgstr "%s把维拉里亚的文件复制完了！"
+
+#, sin-usar
+msgid "Aguanta: el %s está copiando los archivos"
+msgstr "撑住：%s正在复制文件"
+
+#, sin-usar
+msgid "El %s copia los archivos · %d:%02d"
+msgstr "%s正在复制文件 · %d:%02d"
+
+#, sin-usar
+msgid "Me llevo los archivos de Velaria. ¡Cúbreme mientras se copian!"
+msgstr "我要带走维拉里亚的文件。复制的时候掩护我！"
+
+#, sin-usar
+msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
+msgstr "四千个文件夹……谁会存这么多？"
+
+#, sin-usar
+msgid "¡Toma, esto estaba en el armario de los cables!"
+msgstr "给，这是在电缆柜里找到的！"
+
+#, sin-usar
+msgid "«Proyecto Sujeto 1»… esto no pinta bien"
+msgstr "“一号实验体项目”……情况不妙"
+
+#, sin-usar
+msgid "Copiando lo último…"
+msgstr "复制最后一点……"
+
+#, sin-usar
+msgid "¡Estoy en la sala de servidores!"
+msgstr "我在机房！"
+
+#, sin-usar
+msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
+msgstr "谢谢！不过不带走维拉里亚的文件我不走"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒"
 
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."

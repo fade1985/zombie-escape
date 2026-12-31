@@ -4578,8 +4578,12 @@ msgid "Al encontrar al informático joven"
 msgstr "En trouvant le jeune informaticien"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
-msgstr "Il ne part pas sans copier les fichiers de Velaria : la porte se ferme et des dormeurs entrent. Protège-le jusqu'à ce qu'il ait fini."
+msgid "Está encerrado en la sala de programación, al otro lado de la nave de servidores, y las puertas de la nave no se abren."
+msgstr "Il est enfermé dans la salle de programmation, de l'autre côté du hall des serveurs, et les portes du hall ne s'ouvrent pas."
+
+#: scripts/nucleo/tutoriales.gd
+msgid "Te llama por el comunicador de la pared: ponte delante y pulsa {usar} para hablar con él."
+msgstr "Il t'appelle par l'interphone du mur : place-toi devant et appuie sur {usar} pour lui parler."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "La recepcionista"
@@ -5249,6 +5253,10 @@ msgstr "Assisté"
 msgid "Apuntar libre"
 msgstr "Visée libre"
 
+#: scripts/supervivientes/aliado.gd
+msgid "¡A por el dron!"
+msgstr "Attrapez le drone !"
+
 #: scripts/supervivientes/aliado.gd scripts/supervivientes/tornos.gd
 msgid "¡Detrás!"
 msgstr "Derrière toi !"
@@ -5273,7 +5281,7 @@ msgstr "Réparé ! Tu peux remettre le courant"
 msgid "¡El %s ha arreglado el cable! El agua ya no da calambres"
 msgstr "Le %s a réparé le câble ! L'eau ne donne plus de décharges"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/escolta.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/escolta.gd scripts/supervivientes/tornos.gd
 msgid "¡Ayúdame, no puedo levantarme!"
 msgstr "Aide-moi, je ne peux pas me relever !"
 
@@ -5281,7 +5289,7 @@ msgstr "Aide-moi, je ne peux pas me relever !"
 msgid "Aguanta: el %s está arreglando el cable"
 msgstr "Tiens bon : le %s répare le câble"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd
+#: scripts/supervivientes/averia.gd
 msgid "¡El %s ha caído!"
 msgstr "Le %s est à terre !"
 
@@ -5317,7 +5325,7 @@ msgstr "Je dénude le câble, je raccorde… voilà"
 msgid "Ya solo falta la cinta aislante…"
 msgstr "Plus que le chatterton…"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/tornos.gd
 msgid "¡Un poco más!"
 msgstr "Encore un peu !"
 
@@ -5333,15 +5341,15 @@ msgstr "Je ne peux pas bosser comme ça ! Coupe le courant !"
 msgid "¡Que me electrocuto! ¡La palanca!"
 msgstr "Je vais m'électrocuter ! Le levier !"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡Johnny, vuelve!"
 msgstr "Johnny, reviens !"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡No me dejes aquí!"
 msgstr "Ne me laisse pas là !"
 
-#: scripts/supervivientes/averia.gd scripts/supervivientes/copia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
+#: scripts/supervivientes/averia.gd scripts/supervivientes/supervivientes.gd scripts/supervivientes/tornos.gd
 msgid "¡Que me comen!"
 msgstr "Ils me bouffent !"
 
@@ -5405,49 +5413,9 @@ msgstr "Dégage-les de la porte !"
 msgid "¡Así no puedo, Johnny!"
 msgstr "Impossible comme ça, Johnny !"
 
-#: scripts/supervivientes/copia.gd
-msgid "¡Se ha cerrado la puerta! Protege al %s mientras copia los archivos"
-msgstr "La porte s'est refermée ! Protège le %s pendant qu'il copie les fichiers"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Gracias! Sigo copiando"
-msgstr "Merci ! Je reprends la copie"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Copiado! Vámonos de aquí"
-msgstr "Copié ! On file d'ici"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡El %s ha copiado los archivos de Velaria!"
-msgstr "Le %s a copié les fichiers de Velaria !"
-
-#: scripts/supervivientes/copia.gd
-msgid "Aguanta: el %s está copiando los archivos"
-msgstr "Tiens bon : le %s copie les fichiers"
-
-#: scripts/supervivientes/copia.gd
-msgid "El %s copia los archivos · %d:%02d"
-msgstr "Le %s copie les fichiers · %d:%02d"
-
-#: scripts/supervivientes/copia.gd
-msgid "Me llevo los archivos de Velaria. ¡Cúbreme mientras se copian!"
-msgstr "J'embarque les fichiers de Velaria. Couvre-moi pendant la copie !"
-
-#: scripts/supervivientes/copia.gd
-msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
-msgstr "Quatre mille dossiers… qui garde tout ça ?"
-
-#: scripts/supervivientes/copia.gd
-msgid "¡Toma, esto estaba en el armario de los cables!"
-msgstr "Tiens, c'était dans l'armoire à câbles !"
-
-#: scripts/supervivientes/copia.gd
-msgid "«Proyecto Sujeto 1»… esto no pinta bien"
-msgstr "« Projet Sujet 1 »… ça sent mauvais"
-
-#: scripts/supervivientes/copia.gd
-msgid "Copiando lo último…"
-msgstr "Je copie les derniers fichiers…"
+#: scripts/supervivientes/comunicador.gd scripts/supervivientes/supervivientes.gd
+msgid "Hablar"
+msgstr "Parler"
 
 #: scripts/supervivientes/escolta.gd
 msgid "Vámonos. Despacio, por favor"
@@ -5505,6 +5473,90 @@ msgstr "C'est encore loin ?"
 msgid "Tengo que vendarme esto…"
 msgstr "Il faut que je bande ça…"
 
+#: scripts/supervivientes/hackeo.gd
+msgid "¡Eh, el de la fregona! ¿Me oyes?"
+msgstr "Hé, l'homme au balai ! Tu m'entends ?"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿¿¿QUIÉN HABLA???"
+msgstr "QUI PARLE ???"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "El informático. Estoy encerrado."
+msgstr "L'informaticien. Je suis enfermé."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Y mira quién vigila mi puerta…"
+msgstr "Et regarde qui garde ma porte…"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "La tropa de élite de Velaria."
+msgstr "Les troupes d'élite de Velaria."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Con fusiles. Muchos fusiles."
+msgstr "Avec des fusils. Plein de fusils."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡YO TENGO UNA FREGONA!!!"
+msgstr "MOI, J'AI UN BALAI !!!"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Por eso tengo un plan."
+msgstr "C'est pour ça que j'ai un plan."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Aún hay mutágeno en el aire."
+msgstr "Il reste du mutagène dans l'air."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Lo mando por los conductos y…"
+msgstr "Je l'envoie dans les conduits et…"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿¿¿SE VOLVERÁN MONSTRUOS???"
+msgstr "ILS DEVIENDRONT DES MONSTRES ???"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Sí, pero monstruos sin fusil."
+msgstr "Oui, mais des monstres sans fusil."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡UN MAL MENOR!!!"
+msgstr "UN MOINDRE MAL !!!"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Je, je. Eso mismo pensé yo."
+msgstr "Hé, hé. C'est ce que je me suis dit."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡JE, JE, JE!!!"
+msgstr "HÉ, HÉ, HÉ !!!"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Hackeando… ¡Listo!"
+msgstr "Piratage… C'est fait !"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¿A qué huele?"
+msgstr "C'est quoi, cette odeur ?"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "Respirad hondo, chicos."
+msgstr "Respirez à fond, les gars."
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡GAS!!!"
+msgstr "DU GAZ !!!"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡¡¡NO PUEDO RESPIRAR!!!"
+msgstr "JE NE PEUX PLUS RESPIRER !!!"
+
+#: scripts/supervivientes/hackeo.gd
+msgid "¡Todos tuyos, fregona!"
+msgstr "Ils sont tout à toi, le balai !"
+
 #: scripts/supervivientes/supervivientes.gd
 msgctxt "superviviente"
 msgid "Militar"
@@ -5537,10 +5589,6 @@ msgstr "La porte s'est refermée ! Tiens bon le temps du crochetage (%s)"
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Puerta abierta! Salid de aquí"
 msgstr "Porte ouverte ! Sortez d'ici"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "Hablar"
-msgstr "Parler"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "No llevas su comida favorita: sale de las neveras y las encimeras de las cocinas"
@@ -5712,20 +5760,12 @@ msgid "Informático joven"
 msgstr "Jeune informaticien"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡Estoy en la sala de servidores!"
-msgstr "Je suis dans la salle des serveurs !"
+msgid "¡Qué bien limpias! Me voy contigo"
+msgstr "Tu nettoies bien ! Je viens avec toi"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "¡No me dejéis aquí!"
-msgstr "Ne me laissez pas ici !"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
-msgstr "Merci ! Mais je ne pars pas sans les fichiers de Velaria"
-
-#: scripts/supervivientes/supervivientes.gd
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
-msgstr "Toutes les 4 s, il pirate le cerveau du dormeur le plus proche et le fige 1 s"
+msgid "Lanza un dron que atrae a los durmientes hasta que lo destruyen"
+msgstr "Lance un drone qui attire les dormeurs jusqu'à ce qu'ils le détruisent"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "Precio de empleado: la tienda del ordenador, un 15 % más barata"
@@ -5738,6 +5778,10 @@ msgstr "JE SUIS FEMME DE MÉNAGE !"
 #: scripts/supervivientes/supervivientes.gd
 msgid "Limpiadora de noche"
 msgstr "Femme de ménage de nuit"
+
+#: scripts/supervivientes/supervivientes.gd
+msgid "¡No me dejéis aquí!"
+msgstr "Ne me laissez pas ici !"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡Gracias, chico! Yo también limpio este edificio de noche"
@@ -8069,6 +8113,66 @@ msgstr "Ils réapparaîtront depuis le début"
 #: scripts/zombis/zombi_guardia.gd
 msgid "¡¡¡GRRR!!!"
 msgstr "GRRR !!!"
+
+#, sin-usar
+msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
+msgstr "Il ne part pas sans copier les fichiers de Velaria : la porte se ferme et des dormeurs entrent. Protège-le jusqu'à ce qu'il ait fini."
+
+#, sin-usar
+msgid "¡Se ha cerrado la puerta! Protege al %s mientras copia los archivos"
+msgstr "La porte s'est refermée ! Protège le %s pendant qu'il copie les fichiers"
+
+#, sin-usar
+msgid "¡Gracias! Sigo copiando"
+msgstr "Merci ! Je reprends la copie"
+
+#, sin-usar
+msgid "¡Copiado! Vámonos de aquí"
+msgstr "Copié ! On file d'ici"
+
+#, sin-usar
+msgid "¡El %s ha copiado los archivos de Velaria!"
+msgstr "Le %s a copié les fichiers de Velaria !"
+
+#, sin-usar
+msgid "Aguanta: el %s está copiando los archivos"
+msgstr "Tiens bon : le %s copie les fichiers"
+
+#, sin-usar
+msgid "El %s copia los archivos · %d:%02d"
+msgstr "Le %s copie les fichiers · %d:%02d"
+
+#, sin-usar
+msgid "Me llevo los archivos de Velaria. ¡Cúbreme mientras se copian!"
+msgstr "J'embarque les fichiers de Velaria. Couvre-moi pendant la copie !"
+
+#, sin-usar
+msgid "Cuatro mil carpetas… ¿quién guarda tanto?"
+msgstr "Quatre mille dossiers… qui garde tout ça ?"
+
+#, sin-usar
+msgid "¡Toma, esto estaba en el armario de los cables!"
+msgstr "Tiens, c'était dans l'armoire à câbles !"
+
+#, sin-usar
+msgid "«Proyecto Sujeto 1»… esto no pinta bien"
+msgstr "« Projet Sujet 1 »… ça sent mauvais"
+
+#, sin-usar
+msgid "Copiando lo último…"
+msgstr "Je copie les derniers fichiers…"
+
+#, sin-usar
+msgid "¡Estoy en la sala de servidores!"
+msgstr "Je suis dans la salle des serveurs !"
+
+#, sin-usar
+msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
+msgstr "Merci ! Mais je ne pars pas sans les fichiers de Velaria"
+
+#, sin-usar
+msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgstr "Toutes les 4 s, il pirate le cerveau du dormeur le plus proche et le fige 1 s"
 
 #, sin-usar
 msgid "Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8: ponte delante y pulsa {usar}."

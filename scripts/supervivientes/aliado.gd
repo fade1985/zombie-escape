@@ -407,6 +407,9 @@ func habilidad(delta: float) -> void:
 	if h.tipo == "avisar":
 		avisar(h)
 		return
+	if h.tipo == "dron":
+		soltar_dron(h)
+		return
 	var blanco := zombi_cercano()
 	if h.tipo == "golpear" or h.tipo == "aturdir":
 		if blanco:
@@ -613,6 +616,37 @@ func fregar(h: Dictionary) -> void:
 	for c in cerca:
 		c.fregar()
 	Sonido.tocar("barrido")
+
+
+# El informático joven: lanza su dron (dron.gd) hacia el zombi más cercano que ve. Uno a la vez: hasta "cada" segundos después de que
+# se lo rompan no saca otro
+var dron: Node2D = null
+
+func soltar_dron(h: Dictionary) -> void:
+	if is_instance_valid(dron) and dron.vivo:
+		hab_t = h.cada
+		return
+	if hab_t > 0.0:
+		return
+	var z := zombi_cercano()
+	if z == null:
+		hab_t = 0.3   # (vuelve a mirar en un momento)
+		return
+	var hacia := z.global_position - global_position
+	if sprite:
+		animar("reposo", hacia)
+		empezar_accion()
+	dron = Dron.new()
+	dron.vida = h.vida
+	dron.dura = h.dura
+	dron.atrae = h.atrae
+	# entre los dos, sin meterse en una pared
+	var rayo := PhysicsRayQueryParameters2D.create(global_position, global_position + hacia.normalized() * minf(hacia.length() * 0.6, 150.0), 1)
+	var choca := get_world_2d().direct_space_state.intersect_ray(rayo)
+	dron.position = rayo.to if choca.is_empty() else choca.position - hacia.normalized() * 24.0
+	get_parent().add_child(dron)
+	decir(Idioma.t("¡A por el dron!"))
+	hab_t = h.cada
 
 
 # La recepcionista: si un zombi va a pegar a Johnny por la espalda (le falta "antes" segundos o menos para el zarpazo, o

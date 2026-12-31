@@ -48,7 +48,7 @@ en una línea.
 - `zombis/`: `zombi` y todos los que heredan de él (`zombi_*`, `elite`, `cientifico_vivo`) y `bala_zombi`.
 - `jefes/`: `minijefe`, `portera`, cada jefe y `maniqui_vivo`; `jefes/ataques/`: lo que lanzan o ponen en su sala
   (cuchillos, sartenes, confeti, el helicóptero, los avisos del suelo, el vapor de la rabia…).
-- `supervivientes/`: `supervivientes`, `aliado` y el rescate propio de cada uno (`averia`, `barricada`, `copia`, `escolta`, `tornos`, `valvulas`).
+- `supervivientes/`: `supervivientes`, `aliado` y el rescate propio de cada uno (`averia`, `barricada`, `escolta`, `hackeo`, `tornos`), con `comunicador` y `dron`, los del informático joven.
 - `armas/`: lo que dispara o lanza Johnny (`bala`, `granada`, `granada_40`, `proyectil`, `armas_creadas`, `lanzables`,
   `llamarada`, `goteo`, `fogonazo`, `aura_arma`, `tajo`).
 - `efectos/`: partículas, llamas, charcos, explosiones, rayos y ayudas de dibujo (`formas`, `poligono`, `lienzo_pixelado`, `recorte`).
@@ -503,8 +503,8 @@ en una línea.
   la mesa del instrumental (`quiinstrumental`), el fregadero (`quifregadero`) y las jaulas de bombonas (`quibombonas`, de adorno: no explotan); lo que
   luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F9 → «Ir a» → «Quirófano (Torre
   Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
-  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; se está haciendo: vacía, sin muebles ni enemigos, y **sin salir en la
-  partida**): donde se rescatará al informático joven. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
+  **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; se está haciendo: sin muebles y **sin salir en la
+  partida**; con el evento de `hackeo.gd`): donde se rescatará al informático joven. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
   `servidores`, letras `k t v h`): el **Control de accesos** (`accesos`, se entra por él), la **Nave de servidores** (la grande, uso `tienda`), el
   **Cuarto eléctrico** (`electrico`), la **Climatización** (`climatizacion`) y la **Sala de programación** (`programacion`, la del informático, con una
   sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`.
@@ -785,8 +785,10 @@ en una línea.
 - `supervivientes.gd` (el encerrado en su baño, la horda, los vecinos; la horda dura 1 minuto de cerradura con unos 150 zombis en grupos cada vez más seguidos y por tramos de 20 s, `HORDA` y `TIPOS`, M40) y `aliado.gd` (cada superviviente que te
   acompaña; sus hojas, en `HOJAS`; sus disparos despiertan a los zombis dormidos, como los de Johnny, M43, `--oido-aliados`; en la horda, delante de la puerta, trastea en la cerradura: echado hacia ella, a empujones, con chispitas que lucen a oscuras y un clic, `trastear`, M63). Los rescates propios: `escolta.gd` (farmacéutica), `averia.gd` (técnico),
   `barricada.gd` (ferretero) y, **dormidos** desde el 9 dic (`"dormido"` en `Supervivientes.DATOS`: no salen hasta que se
-  rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `copia.gd` (el informático joven de la
-  torre, id `programador`: protegerle 60 s mientras copia los archivos; su precio de empleado,
+  rehagan sus salas, que eran departamentos de la torre; sus pruebas se quitaron), `hackeo.gd` (el informático joven de la
+  torre, id `programador`; 31 dic, el dueño: en la Sala de servidores, habla por `comunicador.gd`, suelta el mutágeno por los conductos y la
+  tropa de élite muta; acompañando, `dron.gd`, un señuelo del grupo `senuelos` al que van los durmientes hasta romperlo; aún con dibujos
+  provisionales; su precio de empleado,
   `Supervivientes.precio`, y lo de acompañar: `abre_codigo`), la
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza, `Planta.cuarto_limpieza` con
   `Catalogo.SALAS["limpieza-limpiadora"]`; su rescate, cerrar el gas, se borró el 31 dic: se le hará otro;

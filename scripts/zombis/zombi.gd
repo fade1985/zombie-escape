@@ -247,6 +247,11 @@ func _physics_process(delta: float) -> void:
 # Johnny se ha alejado de él (presaDe del JS; ver supervivientes.gd y aliado.gd)
 func objetivo() -> Node2D:
 	var johnny := get_tree().get_first_node_in_group("jugador")
+	# el dron del informático joven (dron.gd): mientras vuela, los que lo tienen cerca van a por él
+	if not dormido and not is_in_group("elites"):
+		for d in get_tree().get_nodes_in_group("senuelos"):
+			if d.vivo and global_position.distance_to(d.global_position) < d.atrae:
+				return d
 	var presa := get_tree().get_first_node_in_group("presa")
 	if presa and johnny and not dormido and presa.presa_de(self, johnny, Supervivientes.HORDA.lejos):
 		return presa

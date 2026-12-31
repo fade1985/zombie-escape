@@ -102,21 +102,21 @@ const DATOS := {
 		"mejora": "Arregla las cámaras de seguridad: el minimapa enseña los durmientes"},   # [traducir]
 	# los de Torre Velaria (parte 7 del plan; viven al final del pasillo de las viviendas: Viviendas.TORRE). El
 	# informático joven (id "programador": "informatico" es el minijefe del centro de datos), el que hacía las prácticas
-	# con el becario: en la sala de servidores de Informática, protegerle mientras copia los archivos (copia.gd). Con él
-	# cerca, el teclado de la sala del jefe se abre sin código (partida.gd);
+	# con el becario: encerrado en la Sala de servidores, con la tropa de élite de Velaria delante; la hace mutar con el
+	# mutágeno del laboratorio y hay que acabar con ella (hackeo.gd; 31 dic, el dueño). Con él cerca, el teclado de la sala del jefe se abre sin código (partida.gd);
 	# ya rescatado, la tienda del ordenador es un 15 % más barata (precio).
-	# "dormido" (9 dic, el dueño): no sale mientras no haya una sala de la torre donde esconderse (su sala de servidores era
-	# de Informática, que se quitó con los demás departamentos); si ya estaba rescatado, sigue igual
+	# "dormido" (9 dic, el dueño): no sale mientras no haya una sala de la torre donde esconderse (la nueva
+	# Sala de servidores aún no sale en la partida: se juega en F9); si ya estaba rescatado, sigue igual
 	"programador": {"id": "programador", "comida": "pizza", "edificio": "torre", "color": Color("#b48cff"), "arma": "",
-		"dormido": true,
+		"dormido": true, "tienda": "servidores", "sala": "programacion",
 		"look": {"skin": Color("#e0b48a"), "hair": Color("#3a2618"), "shirt": Color("#8a8f99"), "pants": Color("#33405c"),
 			"shoes": Color("#e8e8e8"), "tarjeta": true},
 		"soy": "¡SOY INFORMÁTICO!",   # [traducir]
 		"nombre": "Informático joven",   # [traducir]
-		"gritos": ["¡Socorro!", "¡Estoy en la sala de servidores!", "¡Aquí dentro!", "¡No me dejéis aquí!", "¡Que alguien me oiga!"],   # [traducir]
-		"rescate": "copia", "al_abrir": "¡Gracias! Pero no me voy sin los archivos de Velaria",   # [traducir]
-		"desc": "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s",   # [traducir]
-		"habilidad": {"tipo": "aturdir", "cada": 4.0, "segundos": 1.0, "alcance": 220.0},
+		"rescate": "hackeo", "al_abrir": "¡Qué bien limpias! Me voy contigo",   # [traducir]
+		"desc": "Lanza un dron que atrae a los durmientes hasta que lo destruyen",   # [traducir]
+		# (dron.gd; 31 dic, el dueño: antes dejaba quieto a uno 1 s cada 4. "cada": desde que se rompe uno hasta que saca otro)
+		"habilidad": {"tipo": "dron", "cada": 20.0, "vida": 60, "dura": 8.0, "atrae": 360.0},
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
 	# la limpiadora de noche (otra como Johnny): encerrada en el cuarto de la limpieza de su sala. Su
 	# rescate (cerrar el gas) se borró el 31 dic con el gas de las rejillas (el dueño): se le hará otro. Ya rescatada, le arregla la fregona a Johnny
@@ -267,7 +267,7 @@ var tiempo := 0.0
 var capa: Control          # la flecha del borde y la barra de la horda (en la pantalla)
 var escolta := Escolta.new()   # el rescate de la farmacéutica
 var averia := Averia.new()     # el del técnico
-var copia := Copia.new()       # el del informático joven
+var hackeo := Hackeo.new()       # el del informático joven
 var tornos := Tornos.new()       # el de la recepcionista
 
 
@@ -288,8 +288,8 @@ func preparar(p: Node) -> void:
 	add_child(escolta)
 	averia.sup = self
 	add_child(averia)
-	copia.sup = self
-	add_child(copia)
+	hackeo.sup = self
+	add_child(hackeo)
 	tornos.sup = self
 	add_child(tornos)
 
@@ -429,6 +429,8 @@ func al_montar(idx: int, sitio: Dictionary) -> void:
 		sala_socorro = -1
 		# su ventana: qué hay que hacer para sacarlo (16 nov: antes lo decían los avisos de abajo, que ya no se ven)
 		partida.tutorial("rescate_" + rescate.def.get("rescate", "horda"))
+	if hackeo.es_aqui():
+		hackeo.montar()
 	if sitio.tipo == "viviendas":
 		colocar_vecinos()
 	# en el pasillo, un «!» encima de la puerta de su apartamento (sin gritos ni ruidos): invita a entrar. Uno solo: el
@@ -475,6 +477,8 @@ func _physics_process(delta: float) -> void:
 func actualizar_socorro(delta: float) -> void:
 	if not encerrado() or barricada.activa():
 		return   # (el ferretero, quitando la barricada, dice otras cosas: barricada.gd)
+	if rescate.def.get("rescate", "") == "hackeo":
+		return   # (el informático no grita: habla por el comunicador, hackeo.gd)
 	var sup: Dictionary = partida.planta.superviviente
 	# al entrar en un sitio desde donde se le oye, el primer grito llega enseguida
 	if partida.aqui != sala_socorro:
@@ -651,8 +655,9 @@ func unir(a: Aliado) -> void:
 		escolta.empezar(a)
 	elif a.def.get("rescate", "") == "averia":
 		averia.empezar(a)   # si su tienda no tuviera el agua con corriente, la horda de siempre
-	elif a.def.get("rescate", "") == "copia":
-		copia.empezar(a)
+	elif a.def.get("rescate", "") == "hackeo":
+		rescate.horda_hecha = true   # (lo suyo ha sido antes de abrirle: hackeo.gd)
+		partida.logros.cumplir("buen_vecino")
 	elif a.def.get("rescate", "") == "tornos":
 		tornos.empezar(a)
 
@@ -663,8 +668,8 @@ func actualizar_horda(delta: float) -> void:
 	var r := rescate
 	if r.is_empty() or not r.rescatado or not r.amigo in equipo or partida.aqui != r.sitio:
 		return
-	if r.def.get("rescate", "") in ["escolta", "copia", "tornos"] or averia.activa():
-		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (copia.gd)
+	if r.def.get("rescate", "") in ["escolta", "hackeo", "tornos"] or averia.activa():
+		return   # la farmacéutica no tiene horda (su escolta va en escolta.gd), ni el técnico (averia.gd), ni el informático (hackeo.gd)
 	var a: Aliado = r.amigo
 	if horda.is_empty():
 		if r.horda_hecha or not johnny.vivo:
@@ -755,9 +760,6 @@ func al_herir(cae: bool, a: Aliado) -> void:
 		return
 	if averia.el == a:
 		averia.al_herir(cae)
-		return
-	if copia.el == a:
-		copia.al_herir(cae)
 		return
 	if tornos.ella == a:
 		tornos.al_herir(cae)
@@ -941,7 +943,6 @@ func dibujar_capa() -> void:
 			flecha(hacia, rescate.def.color, tiempo - grito_t < 0.7, sube)
 	escolta.dibujar(capa)
 	averia.dibujar(capa)
-	copia.dibujar(capa)
 	tornos.dibujar(capa)
 	if horda.is_empty():
 		return
@@ -1022,7 +1023,7 @@ func probar() -> void:
 	partida.menus.visible = false   # por si ha salido el recuadro de una mutación (tapa las fotos)
 	await probar_aqui(false)
 	for i in 2:
-		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "copia"]:
+		if rescate.def.get("rescate", "") in ["escolta", "averia", "barricada", "hackeo"]:
 			await probar_aqui(false)   # la horda, con otro (la escolta y la avería se prueban en escolta.gd y averia.gd)
 	# la horda de siempre (en el centro comercial ya no la tiene ninguno: cada uno tiene su rescate)
 	if rescate.def.get("rescate", "") == "":

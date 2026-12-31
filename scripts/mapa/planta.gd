@@ -650,6 +650,9 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			elif p.tipo == "terrario":
 				sitio.zombis = []
 				sitio.fuga = true
+		# (31 dic, el dueño) ni en la Sala de servidores: la guarda la tropa de élite, que muta en su escena (supervivientes/hackeo.gd)
+		if sitio.get("tienda", "") == "servidores" and rescate_planta == num and normales[orden] == de_superv:
+			sitio.fuga = true
 		sitio.armaritos = armaritos(sitio)
 		sitio.colgados_bano = colgados_bano(sitio)
 	# Un evento por apartamento como mucho (superviviente, tele o científico): la tele, en uno sin el superviviente. En
