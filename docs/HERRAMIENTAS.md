@@ -69,7 +69,14 @@ ya no usa nadie están en `tools/viejos/`.
   (con `textos-pixellab.txt`). `py tools/durmiente_vecino_48.py` y `py tools/hoja_112.py durmiente-vecino-48` → `assets/sprites/zombi-vecino`. Las
   tres direcciones del oeste son suyas, no el espejo (`"oeste_propio"` en `hoja.json`): el pico de la camisa cuelga siempre de la misma cadera.
   **Para que otro durmiente se mueva igual que uno ya aprobado:** `transfer_outfit` de PixelLab con los fotogramas del aprobado (a 64 px, hasta 15
-  por 10 generaciones) y el nuevo de pie como referencia; las posturas salen idénticas. Así son las muertes de frente y de espaldas del vecino y del militar.
+  por 10 generaciones) y el nuevo de pie como referencia; las posturas salen idénticas.
+- **La vecina, a 48 px** (1 ene; sustituye en el juego a la de GPT, con el mismo nombre de hoja): la receta del vecino, en
+  `assets/sources/durmiente-vecina-48/` (con `textos-pixellab.txt`). `py tools/durmiente_vecina_48_vistas.py` (las 8 vistas),
+  `durmiente_vecina_48_tumbada.py` (el cuerpo caído de espaldas), `durmiente_vecina_48.py` y `hoja_112.py durmiente-vecina-48` →
+  `assets/sprites/zombi-vecina`. **El cuerpo en el suelo, del tamaño de cuando está de pie:** se cuentan los píxeles de los dos. Las flores de la bata salieron
+  granates y parecían sangre: `flores()` las pasa a rosa y deja roja solo la mancha del pecho.
+  Las muertes de frente y de espaldas del vecino y del militar, igual desde el 1 ene (antes encogían): su cuerpo caído, en `cuerpo-a-tamano/` de
+  cada uno (`py tools/durmientes_48_tumbados.py` repasa el de espaldas), y la caída generada hasta él. Los tres juntos: `--captura --tres-zombis`.
 - **El durmiente directivo** (22 dic; de traje y pelo blanco): la misma receta que la secretaria, sobre su carpeta
   (`assets/sources/durmiente-directivo-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_directivo.py`;
   `hoja_112.py durmiente-directivo-gpt` → `assets/sprites/zombi-directivo` (la ficha de la secretaria, con más `luz` y un
@@ -712,7 +719,7 @@ ya no usa nadie están en `tools/viejos/`.
 - **Hojas de PixelLab:** `bajar_zip.py`, `bajar.py`, `bajar_fotogramas.py` (bajar), `hacer_frames.py` (hoja →
   animaciones), `jefe_hoja.py` (jefes: `py tools/jefe_hoja.py gloton-72 jefe-gloton`; cada jefe en su ficha `JEFES`),
   `superviviente.py`, `zombi.py` + `png.py`, `piel.py`, `piel_verde.py` (la piel del verde del vecino, ver abajo), `espejo_oeste.py`, `hoja.py` (hoja de revisión); `hoja_112.py` (los zombis de 112 px, como la dependienta: hoja apretada, cada fotograma recortado con su `margin`; receta en `docs/ZOMBIS_112.md`). `reducir.py`: reduce un zombi detallado a la altura de Johnny con su borde negro; lo usan `hoja_112.py` y `zombi.py` si la ficha trae `"reducir"` (cómo, al principio del archivo).
-- **Un zombi hecho con GPT (la vecina, 8 nov):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:
+- **Un zombi hecho con GPT (la vecina, 8 nov; desde el 1 ene el juego usa la de 48 px, arriba):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:
   `personaje.webp` con las 5 vistas en fila y una por animación y vista, `andar-s.webp`, `ataque-e.webp`…, con los fotogramas
   en una o dos filas sobre negro puro) a los dibujos que monta `zombi.py`: quita el fondo, reduce mezclando colores como los
   muebles, con un contorno suave, y coloca cada fotograma midiendo la rejilla de GPT con un punto que no se mueve (la cabeza

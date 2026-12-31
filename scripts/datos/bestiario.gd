@@ -33,7 +33,7 @@ const LISTA := {
 	"vecina": {"nombre": "La vecina",
 		"frase": "Se pasaba el día pegada a la mirilla. Ahora baja en bata y rulos a ver qué es ese ruido, y el ruido eres tú.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-vecina.tres",
-		"recorte": Rect2i(38, 36, 21, 43), "retrato": "reposo_s", "escala": 2, "jefe": false},
+		"recorte": Rect2i(40, 31, 32, 49), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# los de uniforme de los Apartamentos (31 dic, el dueño)
 	"durmiente_policia": {"nombre": "El policía",
 		"frase": "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo.",

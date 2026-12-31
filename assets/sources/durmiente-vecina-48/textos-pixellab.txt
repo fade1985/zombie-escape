@@ -1,0 +1,16 @@
+La vecina a 48 px (1 ene 2027). Personaje en PixelLab: «Durmiente vecina 48 final», be97e466-490d-42bf-95ad-a92f48f80f91
+
+De pie: candidata 21 de create_image_pro_from_style (tanda1/), con la boca de la 20 y los rulos y la sangre repasados a mano
+(elegida-21-rulos.png). Girada con rotate_image (giros/b) y la nuca repasada (tools/durmiente_vecina_48_vistas.py).
+
+Animaciones (animate_character, pixminimax), con los textos del vecino cambiando la descripción:
+  andar be450bca · zarpazo 6b54b64b (de frente, e7caddc3) · golpe 1cb7ec5e · muerte c14e7f4a (se usan las diagonales)
+  golpe de frente y de espaldas: los fotogramas del vecino, vestidos de ella (transfer_outfit, 3bdefe0c y f825f23c)
+Caídas que acaban en un cuerpo a su tamaño (custom_start_frame + end_frame, tumbada/):
+  de frente caadcfe9 (s1.png) · derecha 9814965c (e1.png) · izquierda 0dab55f2 (w2.png)
+  de espaldas, en dos tomas: db07654b (se sienta) y f579dde7 (se tumba, desde el fotograma 4 de la otra hasta n.png)
+
+Lo aprendido:
+- El cuerpo en el suelo tiene que ocupar lo mismo que de pie (contar píxeles): si no, parece que encoge al morir.
+- De espaldas: ella de FRENTE, girada 180 grados y muy achatada (unos 30 px de alto, el doble de ancho). Más alta, hace el pino.
+- Si el último paso da un salto, generar aparte ese trozo, de un fotograma del medio al último.

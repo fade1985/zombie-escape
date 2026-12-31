@@ -21,3 +21,6 @@ EL DURMIENTE MILITAR A 48 PX (31 dic). Sustituye al de durmiente-militar-gpt, qu
    de perfil (estela verde; vale 431128c4: «as if scratching, the arm always drawn sharp and solid»).
 6. LA MUERTE DE FRENTE, OTRA VEZ (31 dic, el dueno: que caiga hacia atras, no en diagonal): la del vecino (durmiente-vecino-48/textos-pixellab.txt, 4),
    vestida de militar con transfer_outfit (10 generaciones), en pixellab-casco/caida-atras/.
+
+MUERTES DE FRENTE Y DE ESPALDAS, A SU TAMAÑO (1 ene 2027; sustituyen a las anteriores, que encogían): militar: caida_s_talla da2a6c60, caida_n_talla_b a32837c3 (la usada) y caida_n_talla ff1550ef; cuerpos, edit_image 54750f78.
+   Con custom_start_frame (de pie) y end_frame (cuerpo-a-tamano/s.png y n.png).

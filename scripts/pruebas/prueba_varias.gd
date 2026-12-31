@@ -2699,7 +2699,7 @@ func probar_vecino_gpt(tipo := "normal", nombre := "vecino", otras: Array = []) 
 				if hijo is CanvasItem and hijo != z.sprite:
 					hijo.visible = false
 			z.sprite.sprite_frames = hojas[fila]
-			z.sprite.offset.x = -56.0 if hojas[fila].resource_path.ends_with("zombi-vecino.tres") else -48.0   # (el medio de su casilla)
+			z.sprite.offset.x = -56.0 if hojas[fila].resource_path.get_file() in ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-militar.tres"] else -48.0   # (el medio de su casilla)
 			z.sprite.set_meta("dir", direcciones[d])
 			todos.append(z)
 	for anim in ["andar", "ataque", "golpe", "muerte"]:
@@ -5909,6 +5909,8 @@ func probar_engendro(tipo := "engendro") -> void:
 	Captura.foto("captura-%s-muertos.png" % tipo)
 	if tipo in Planta.UNIFORMADOS and not await probar_uniformado(tipo):
 		return
+	if tipo in ["normal", "vecina"]:
+		await foto_bestiario(tipo)
 	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()
 
@@ -5926,13 +5928,18 @@ func probar_uniformado(tipo: String) -> bool:
 		if (cuenta.get(tipo, 0) > 0) != (edificio == "apartamentos"):
 			Captura.fallar("%s en %s: %d" % [tipo, edificio, cuenta.get(tipo, 0)])
 			return false
+	await foto_bestiario(tipo)
+	return true
+
+
+# La ficha de un zombi en el bestiario del ordenador (captura-bestiario-<tipo>.png)
+func foto_bestiario(tipo: String) -> void:
 	Guardado.cambiar(func(g): g.bestiario = [tipo])
 	abrir_ordenador()
 	await get_tree().create_timer(0.5, true).timeout
 	ordenador.abrir("colecciones", "z_" + tipo)
 	await get_tree().create_timer(0.5, true).timeout
 	Captura.foto("captura-bestiario-%s.png" % tipo)
-	return true
 
 
 # Con "-- --captura --durmiente-fuego": el durmiente de fuego del laboratorio (19 dic; zombi_fuego.tscn), en la sala de pruebas:

@@ -14,3 +14,6 @@ EL VECINO A 48 PX (31 dic; el dueño: al estilo de Johnny y del militar)
    El militar lleva los mismos, vestidos con transfer_outfit (durmiente-militar-48/pixellab-casco/caida-atras/).
 5. La muerte de espaldas (muerte-militar/): los fotogramas del militar vestidos de vecino con transfer_outfit.
 Descartado: caer de lado, en diagonal, o tumbado a lo ancho.
+
+MUERTES DE FRENTE Y DE ESPALDAS, A SU TAMAÑO (1 ene 2027; sustituyen a las anteriores, que encogían): vecino: caida_s_talla 7e9c25d5, caida_n_talla_b 888b1675 (la usada) y caida_n_talla fe6420ad; cuerpos, edit_image 774fbbec.
+   Con custom_start_frame (de pie) y end_frame (cuerpo-a-tamano/s.png y n.png).

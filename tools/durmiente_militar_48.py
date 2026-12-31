@@ -51,7 +51,20 @@ VIVO = (190, 110, 255, 255)     # el brillo del mutágeno en los tanques (mueble
 IRIS = (122, 40, 205, 255)      # y su parte más honda
 
 
-CAIDA = [1, 2, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5]   # la muerte de frente: recto hacia atrás, la misma del vecino (transfer_outfit de PixelLab)
+# la muerte de frente y de espaldas: recto hacia atrás, hasta un cuerpo a su tamaño (cuerpo-a-tamano/; 1 ene: con las de antes encogía).
+# La toma, sus fotogramas y lo que se baja cada uno para que no flote
+CAIDA = {'south': ('caida_s_talla', [1, 2, 3, 4, 5, 8, 8, 8, 8, 8, 8, 8], {3: 5, 4: 3}),
+         'north': ('caida_n_talla_b', [2, 4, 5, 6, 7, 9, 11, 12, 13, 16, 16, 16], {2: 3, 4: 6, 5: 7, 6: 6, 7: 3, 9: 1})}
+
+
+def caida(d, k):
+    toma, orden, baja = CAIDA[d]
+    ruta = f'{RAIZ}/pixellab-casco/{toma}/{d}/frame_%03d.png'
+    a = Image.open(f'{RAIZ}/casco-camuflaje/{d}.png').convert('RGBA').getbbox()
+    b = Image.open(ruta % 0).convert('RGBA').getbbox()   # (él de pie: con eso se cuadra)
+    s = Image.new('RGBA', (68, 68))
+    s.paste(Image.open(ruta % orden[k]).convert('RGBA'), (10 + a[0] - b[0], 10 + a[1] - b[1] + baja.get(orden[k], 0)))
+    return s
 
 
 def ojos(f, d, de_pie=None):
@@ -97,10 +110,8 @@ for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
     for d in DIRS:
         os.makedirs(f'{SALIDA}/{anim}/{d}')
         for k, n in enumerate(ANDAR[d] if anim == 'andar' else range(1, 13 if anim == 'muerte' else 9)):
-            if (anim, d) == ('muerte', 'south'):
-                f = Image.new('RGBA', (68, 68))
-                f.paste(Image.open(f'{RAIZ}/pixellab-casco/caida-atras/south/frame_{CAIDA[k]:03d}.png').convert('RGBA'), (2, 2))
-                ojos(solo_cuerpo(f, f'{anim}/{d}/{n}'), d, True).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
+            if anim == 'muerte' and d in CAIDA:
+                ojos(solo_cuerpo(caida(d, k), f'{anim}/{d}/{n}'), d, True).save(f'{SALIDA}/{anim}/{d}/frame_{k:03d}.png')
                 continue
             f = Image.open(f'{RAIZ}/pixellab-casco/{anim}/{d}/frame_{n:03d}.png').convert('RGBA')
             if (anim, d, n) == ('zarpazo', 'south', 4):   # la estela verde roza la mano: se borra a mano

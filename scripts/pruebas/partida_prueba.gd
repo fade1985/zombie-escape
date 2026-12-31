@@ -590,7 +590,8 @@
 #   --durmiente-cientifico  lo mismo que --engendro, con el durmiente científico de la torre (20 dic) [prueba_varias.gd]
 #   --durmiente-sujeto  lo mismo, con el durmiente sujeto de pruebas de la torre (22 dic, mono naranja) [prueba_varias.gd]
 #   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
-#   --durmiente-vecino  lo mismo, con el vecino a 48 px (31 dic; captura-normal-...) [prueba_varias.gd]
+#   --durmiente-vecino y --durmiente-vecina  lo mismo, con el vecino (31 dic; captura-normal-...) y la vecina (1 ene; captura-vecina-...)
+#             a 48 px, y sus fichas del bestiario (captura-bestiario-normal.png y _vecina) [prueba_varias.gd]
 #   --durmiente-policia y --durmiente-militar  lo mismo, con los de uniforme de los apartamentos (31 dic); y cuántos salen en ellos y sus
 #             fichas del bestiario (captura-bestiario-durmiente_policia.png y _militar) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
@@ -648,7 +649,7 @@
 #   --crio-carrera      cómo corre el crío hacia Johnny, que va y viene: su camino antes (rojo) y ahora (verde) [prueba_varias.gd]
 #   --lento-gpt         lo mismo con el arrastrado de GPT, al lado del vecino (para ver su tamaño) [prueba_varias.gd]
 #   --gordo-real        el gordo (venenoso) más real (contorno suave, como el crío), quieto en sus 8 direcciones: andar, atacar, golpe y muerte [prueba_varias.gd]
-#   --tres-zombis       la vecina, el vecino y el crío (los tres de GPT) juntos, por tríos en sus 8 direcciones (mismas fotos) [prueba_varias.gd]
+#   --tres-zombis       la vecina, el vecino y el militar (los tres a 48 px) juntos, por tríos en sus 8 direcciones (mismas fotos) [prueba_varias.gd]
 #   --vigilantes        el vigilante y la vigilante, juntos en sus 8 direcciones: andar, atacar, golpe y muerte (con su
 #                       contorno negro cerrado desde el 19 nov; fotos captura-vigilante-gpt-*.png) [prueba_varias.gd]
 #   --durmientes        los doce durmientes normales en fila (el vecino, la vecina, el arrastrado, el crío, el dinamitero,
@@ -1627,7 +1628,7 @@ func empezar_prueba() -> void:
 		probar_vecino_gpt("venenoso", "gordo", ["zombi-venenoso"])
 	elif "--tres-zombis" in args:
 		set_process(false)   # sin la prueba larga
-		probar_vecino_gpt("normal", "tres", ["zombi-vecina", "zombi-vecino", "zombi-rapido-gpt"])
+		probar_vecino_gpt("normal", "tres", ["zombi-vecina", "zombi-vecino", "zombi-militar"])
 	elif "--durmientes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_durmientes()
@@ -1686,6 +1687,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-vecino" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("normal")
+	elif "--durmiente-vecina" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("vecina")
 	elif "--durmiente-policia" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_policia")
