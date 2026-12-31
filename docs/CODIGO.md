@@ -815,7 +815,7 @@ en una línea.
   limpiadora de noche, id `limpiadora`: encerrada en el cuarto de la limpieza de la Zona de residuos, con la masa de mutágeno en la puerta (`masa_residuos.gd`, 31 dic);
   ya rescatada, la fregona barre 200° en vez de 140°, `Supervivientes.FREGONA_ANCHA`;
   acompañando, tira lejía, `lejia.gd`, y
-  `huida.gd` (la secretaria, id `recepcionista`; 31 dic, idea del dueño; `dormido` en `DATOS`: aún no sale en la partida): se la persigue por las
+  `huida.gd` (la secretaria, id `recepcionista`; 31 dic, idea del dueño; `dormido` en `DATOS`: aún no sale en la partida; su dibujo, de GPT y animado en PixelLab, `assets/sources/superviviente-secretaria-gpt/`, hoja `superviviente-secretaria160`: agachada, `encogido_s`, y huyendo, `correr_<dir>`): se la persigue por las
   cuatro plantas, primero en Recursos Humanos y luego en una habitación pequeña de otra sala (`Huida.ESCONDITES`: Cuarentena del animalario,
   Habitación de aislamiento de los dormitorios y Almacén de gases del quirófano, a sorteo). Cerrada hasta limpiar la sala; al acercarse Johnny se
   escapa (`Aliado` en modo `huye`) y pasa a la planta siguiente (`Supervivientes.mover_rescate`); en la última se une. Si en una planta no se la

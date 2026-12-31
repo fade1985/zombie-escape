@@ -11,6 +11,7 @@ Lo saca todo de assets/sources/superviviente-<id>-48/:
                                 en modo esqueleto, como el andar
   superviviente.json (opcional) ajustes: "cuello" {dirección: fila desde lo alto de la cabeza}, "ojos" [desde, hasta]
                                 (filas desde lo alto de la cabeza donde buscar los ojos), "sin_tinte" {dirección: [n...]},
+                                "encogido_desde" n (la secretaria: ya está agachada, y del n al 8 se repite en bucle),
                                 "golpe" {dirección: n} (a mano, en qué fotograma de la acción, de 1 a 8, llega lo suyo)
 
 Y escribe assets/sprites/superviviente-<id>.png y .json con cinco animaciones (y hacer_frames.py las pasa a .tres):
@@ -332,6 +333,17 @@ for d in (DIRS if os.path.isdir(f'{SRC}/cojear') else []):
     cojear[d] = [cell(f, dx, dy) for f in fs]
     print(f'cojear {d:11s} 8 fotogramas, desplazados ({dx}, {dy})')
 
+# ═════════════ Correr (la secretaria cuando huye, 31 dic): como cojear ═════════════
+correr = {}
+for d in (DIRS if os.path.isdir(f'{SRC}/correr') else []):
+    fs = load('correr', d)
+    assert len(fs) == 8, f'correr de {d} debería tener 8 fotogramas'
+    ref, b0 = rot[d].getbbox(), fs[0].getbbox()
+    dx = round(((ref[0] + ref[2]) - (b0[0] + b0[2])) / 2)
+    dy = ref[3] - max(f.getbbox()[3] for f in fs)
+    correr[d] = [cell(f, dx, dy) for f in fs]
+    print(f'correr {d:11s} 8 fotogramas, desplazados ({dx}, {dy})')
+
 # Las del científico de Velaria (6 dic, opcionales): teclear en el panel de mandos, gritar señalando y encogerse de
 # miedo, solo mirando al sur y al norte. Los 8 fotogramas que siguen al quieto; el juego repite teclear entero y, del
 # encogido, los últimos (tiembla)
@@ -343,13 +355,13 @@ for nombre in ('teclear', 'hablar', 'encogido', 'morir', 'quemarse'):
         fs = load(nombre, d)
         assert len(fs) == 9, f'{nombre} de {d} debería tener 9 fotogramas'
         ox, oy = offset(fs, d, nombre)
-        escenas.setdefault(nombre, {})[d] = [placed(fs[n], ox, oy, d, n, nombre) for n in range(1, 9)]
+        escenas.setdefault(nombre, {})[d] = [placed(fs[n], ox, oy, d, n, nombre) for n in range(cfg.get('encogido_desde', 1) if nombre == 'encogido' else 1, 9)]
         print(f'{nombre:8s} {d:11s} 8 fotogramas')
 
 
 # ═════════════ Hoja y JSON ═════════════
 blocks = [(n, b) for n, b in [('idle', idle), ('walk', walk), ('attack', attack), ('fall', fall), ('forzar', forzar),
-                              ('cojear', cojear)] + list(escenas.items()) if b]
+                              ('cojear', cojear), ('correr', correr)] + list(escenas.items()) if b]
 cols = max(len(DIRS), *(len(fs) for _, b in blocks for fs in b.values()))
 rows_total = 1 + sum(len(b) for _, b in blocks)
 sheet = Image.new('RGBA', (cols * CW, rows_total * CH), (0, 0, 0, 0))
@@ -364,9 +376,9 @@ for name, b in blocks:
             sheet.alpha_composite(f, (i * CW, row * CH))
         dirs[d] = {'row': row, 'frames': len(b[d])}
         row += 1
-    fps = {'idle': IDLE_FPS, 'walk': WALK_FPS, 'attack': ATK_FPS, 'fall': FALL_FPS, 'forzar': 10, 'cojear': 8,
+    fps = {'idle': IDLE_FPS, 'walk': WALK_FPS, 'attack': ATK_FPS, 'fall': FALL_FPS, 'forzar': 10, 'cojear': 8, 'correr': 14,
            'teclear': 10, 'hablar': 10, 'encogido': 10, 'morir': 10, 'quemarse': 10}[name]
-    anims[name] = {'fps': fps, 'loop': name in ('idle', 'walk', 'forzar', 'cojear', 'teclear'), 'dirs': dirs}
+    anims[name] = {'fps': fps, 'loop': name in ('idle', 'walk', 'forzar', 'cojear', 'correr', 'teclear') or (name == 'encogido' and 'encogido_desde' in cfg), 'dirs': dirs}
 # en qué punto de la acción (de 0 a 1) llega el fogonazo o el pinchazo (el juego saca la bala o cura ahí)
 if attack:
     anims['attack']['hit'] = round(hits['east'] / 8, 3)

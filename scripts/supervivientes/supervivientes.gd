@@ -682,6 +682,8 @@ func unir(a: Aliado) -> void:
 	if equipo.size() >= MAX_EQUIPO:
 		return
 	a.modo = "equipo"
+	if a.sprite:
+		a.sprite.modulate = Color.WHITE   # (la secretaria iba aclarada mientras huía: huida.gd)
 	a.idx = equipo.size()
 	equipo.append(a)
 	rescate.rescatado = true

@@ -10,6 +10,7 @@ assets/sources/superviviente-<id>160-48/:
   caido/       la caída (solo south), igual
   forzar/      arreglar el cable (south y north), igual: el 0, el quieto; el 1, agacharse; del 2 al 8, el bucle
   cojear/      (la farmacéutica herida, modo esqueleto como el andar) arrastrando la pierna, 8 fotogramas de 48 × 48
+  correr/      (la secretaria, cuando huye) igual que cojear
   quemarse/    (el personal del laboratorio, south y east; y hablar, east) como forzar
   teclear/, hablar/, encogido/  (el científico de Velaria, south y north) como forzar: el 0, el quieto, y 8 más
 Todo se reduce con la MISMA escala y con la rejilla puesta en el mismo sitio respecto al cuerpo que el dibujo quieto
@@ -90,7 +91,7 @@ def donde_quieto(f0, rot):
 
 
 shutil.rmtree(A, ignore_errors=True)
-for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir", "quemarse"):
+for c in ("rotations", "walk", "accion", "caido", "forzar", "cojear", "correr", "teclear", "hablar", "encogido", "morir", "quemarse"):
     os.makedirs(f"{A}/{c}")
 
 rot160, rot48 = {}, {}
@@ -116,9 +117,9 @@ for d in VISTAS:
         if este == d:
             os.replace(f"{A}/rotations/{oeste}-x.png", f"{A}/rotations/{oeste}.png")
 
-# andar y cojear (modo esqueleto: no empiezan en el quieto): pies abajo y centrado por el primer fotograma,
+# andar, cojear y correr (modo esqueleto: no empiezan en el quieto): pies abajo y centrado por el primer fotograma,
 # superviviente.py lo vuelve a colocar a la altura de los pies del quieto
-for anim, carpeta in (("andar", "walk"), ("cojear", "cojear")):
+for anim, carpeta in (("andar", "walk"), ("cojear", "cojear"), ("correr", "correr")):
     for d in VISTAS:
         if not os.path.isdir(f"{DE}/{anim}/{d}"):
             continue
@@ -167,7 +168,7 @@ if os.path.isdir(f"{DE}/morir/south"):
 
 # lo que no tiene (la farmacéutica no tiene acción; el ferretero no fuerza nada: su barricada pasa detrás de la puerta), fuera, que superviviente.py
 # monta todo lo que encuentra
-for c in ("walk", "accion", "caido", "forzar", "cojear", "teclear", "hablar", "encogido", "morir", "quemarse"):
+for c in ("walk", "accion", "caido", "forzar", "cojear", "correr", "teclear", "hablar", "encogido", "morir", "quemarse"):
     if not os.listdir(f"{A}/{c}"):
         os.rmdir(f"{A}/{c}")
 

@@ -14,6 +14,7 @@ ESTADOS = {"walk": "andar", "idle": "reposo", "attack": "ataque", "hurt": "golpe
            "getup": "levantarse",   # y Johnny se levanta (tools/caida.py)
            "forzar": "forzar",   # "forzar": agachada con la ganzúa en la cerradura (solo al sur y al norte)
            "cojear": "cojear",   # "cojear": la farmacéutica herida en su rescate, arrastrando la pierna (tools/superviviente.py)
+           "correr": "correr",   # "correr": la secretaria de Torre Velaria, huyendo (tools/superviviente.py)
            "still": "quieto", "throw": "lanzar", "roar": "grito",   # estos tres, de la portera
            # y los del científico de Velaria (6 dic; solo al sur y al norte, morir solo al sur): teclear en el panel de mandos,
            # gritar señalando, encogerse de miedo y, encogido, morir (tools/superviviente.py)

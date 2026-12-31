@@ -69,7 +69,8 @@ const HOJAS := {
 	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador160.tres"), "fogonazo": 0.2},
 	# (la limpiadora de noche, desde el 31 dic, la de PixelLab a 160 reducida: con el brazo estirado, en el 5º fotograma, sale la lejía)
 	"limpiadora": {"hoja": preload("res://assets/sprites/superviviente-limpiadora160.tres"), "fogonazo": 0.27},
-	"recepcionista": {"hoja": preload("res://assets/sprites/superviviente-recepcionista.tres"), "fogonazo": 0.4},
+	# (la secretaria, desde el 31 dic, la de PixelLab a 160 reducida: agachada tapándose los oídos, "encogido_s", y corriendo, "correr_<dir>")
+	"recepcionista": {"hoja": preload("res://assets/sprites/superviviente-secretaria160.tres"), "fogonazo": 0.4},
 }
 # El fogonazo de pixelfx (fogonazo.gd) de cada arma de los que disparan: el policía, el de la pistola, y el militar,
 # que dispara en ráfagas, el de la MP5 (sus llamas se van turnando)
@@ -849,12 +850,19 @@ func dibujar_hoja(delta: float, rapidez: float) -> void:
 		poner_animacion("teclear_n")   # el informático joven, en su ordenador (en bucle)
 		sprite.speed_scale = 1.0
 		return
+	if modo == "encerrado" and asustado and sprite.sprite_frames.has_animation("encogido_s"):
+		poner_animacion("encogido_s")   # la secretaria, agachada tapándose los oídos (en bucle)
+		sprite.speed_scale = 1.0
+		return
 	if forzando and rapidez <= 20.0 and en_su_sitio() and forzar_con_dibujo():
 		poner_animacion("forzar_" + direccion)   # agachada trasteando con la ganzúa (en bucle)
 		sprite.speed_scale = 1.0
 		return
 	if rapidez > 20.0 and herida and cojea_con_dibujo():
 		poner_animacion("cojear_" + direccion)   # arrastrando la pierna mordida (en bucle)
+		sprite.speed_scale = 1.0
+	elif rapidez > 20.0 and modo == "huye" and sprite.sprite_frames.has_animation("correr_" + direccion):
+		poner_animacion("correr_" + direccion)   # la secretaria, huyendo
 		sprite.speed_scale = 1.0
 	elif rapidez > 20.0:
 		poner_animacion("andar_" + direccion)

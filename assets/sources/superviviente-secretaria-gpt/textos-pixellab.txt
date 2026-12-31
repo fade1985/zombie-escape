@@ -1,0 +1,20 @@
+TEXTOS PARA PIXELLAB: LA SECRETARIA (superviviente de Torre Velaria, id del juego "recepcionista", 160 px, 31 dic)
+Como la limpiadora (sus textos-pixellab.txt). Personaje: «Secretaria 160», id 011ecfbf-d051-43fe-b3e6-add1e96f7129 (41 generaciones en
+total, 3 de ellas en repetir una dirección). Referencias: referencia-160-<vista>.png (de personaje.webp, de GPT con texto-gpt.txt, con
+py tools/superviviente_referencia.py secretaria 160). En el juego se reduce al alto de Johnny, un 20 % más ancha (tamano.json).
+Montar: py tools/superviviente_160_montar.py secretaria; py tools/superviviente.py secretaria160;
+py tools/hacer_frames.py assets/sprites/superviviente-secretaria160
+
+1. EL PERSONAJE · create_character v3, la de frente de referencia y las otras cuatro en direction_images · 4
+frightened office secretary of about thirty, long wavy dark brown hair falling over one shoulder, big round glasses with thick bright pink frames, worried eyebrows, bright pink silk scarf around her neck, dark charcoal blue suit jacket with two buttons, white blouse with a big open collar, white cuffs, small white identity card on her jacket, matching straight skirt above the knees, bare legs, white sneakers with thick pink soles, empty hands, standing with her knees together
+
+2. ANDAR (animaciones/andar) · skeleton-v3, plantilla walking-8-frames, {"stride": 1.0, "arm_swing": 0.6}, las 5 direcciones · 15
+
+3. CORRER (animaciones/correr) · skeleton-v3, plantilla running-8-frames, las 5 direcciones · 15 (y 3 de repetir sureste: un fotograma salió roto)
+
+4. AGACHADA (animaciones/encogido, solo abajo) · pixminimax, 8 fotogramas · 2. En el juego, en bucle del 3 al 8 ("encogido_desde")
+subject_description: a frightened office secretary with long wavy brown hair, pink glasses, pink scarf, dark suit jacket, skirt and white sneakers
+Facing the viewer, she crouches down in fear: she bends her knees until she is squatting low on the spot, raises both hands and presses her palms flat over her ears, shuts her eyes and stays curled up small, trembling. Plain empty background, only the woman. She stays in place and never turns.
+
+5. CAÍDA (animaciones/caida, solo abajo) · pixminimax, 8 fotogramas · 2
+secretary facing the viewer suddenly gives way and collapses: she staggers, her knees buckle, she drops to her knees, then falls over onto her side and ends lying still on the ground; she stays in place and does not walk

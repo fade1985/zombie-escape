@@ -28,6 +28,7 @@ const SE_VEN := Color(3.0, 3.0, 3.2)   # aclarados mientras la cámara los ense�
 const TIPOS := ["durmiente_secretaria", "durmiente_directivo"]
 const CAMARA := 0.7          # lo que tarda la cámara en ir y volver
 const CERCA := 170.0         # a esta distancia de Johnny (en su habitación) se asusta
+const SE_LA_VE := Color(2.6, 2.6, 2.6)
 const CORRE := 270.0         # Johnny va a 210
 const TOPE := 14.0           # si en esto no ha llegado a la salida, desaparece igual
 # [traducir]
@@ -173,6 +174,9 @@ func esperar(s: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# (ella, más clara mientras se esconde o huye, que a oscuras no se la veía; ya en el equipo, como los demás)
+	if es_el_suyo() and is_instance_valid(sup.npc) and sup.npc.sprite and sup.npc.modo == "encerrado":
+		sup.npc.sprite.modulate = SE_LA_VE
 	if ella != null:
 		correr(delta)
 	if not vale():
