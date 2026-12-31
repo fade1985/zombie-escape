@@ -594,6 +594,7 @@
 #   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
 #   --durmiente-forense, --nomuerto  lo mismo, con los dos de la morgue de la torre (23 dic) [prueba_varias.gd]
+#   --durmiente-elite    lo mismo, con la élite electrocutada de la Sala de servidores (31 dic) [prueba_varias.gd]
 #   --rata              (con --edificio torre) la rata topo del animalario (20 dic) en la sala de colonias: su tamaño, un ataque
 #                       entero por debajo del suelo, que apartándose no muerde, que bajo tierra no se le da, cinco a la vez
 #                       y cómo caen (con --gif, fotos seguidas del ataque) [prueba_varias.gd]
@@ -1662,6 +1663,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-forense" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("durmiente_forense")
+	elif "--durmiente-elite" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("durmiente_elite")
 	elif "--nomuerto" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("nomuerto")

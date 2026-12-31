@@ -1,0 +1,19 @@
+TEXTO PARA GPT: LA ÉLITE ELECTROCUTADA (en lo que muta la tropa de élite de la Sala de servidores, idea del dueño, 31 dic)
+El mutágeno los transforma, los servidores los electrocutan y se les quema el uniforme de cintura para arriba: quedan el casco y los
+pantalones. Atacan con descargas que rebotan un par de veces en paredes y muebles si no dan a la primera.
+Se adjuntan dos imágenes, en este orden: 1-tropa-elite.webp (nuestro soldado: estilo y personaje) y 2-electricidad.jpg (la del dueño: solo
+la electricidad). Lo que sale, aquí como personaje.webp. Los rayos sueltos por el aire no van en el dibujo: los pone el juego, en movimiento.
+
+Using the first attached image as the STYLE and CHARACTER reference and the second attached image only as the reference for the ELECTRICITY, draw a new character sheet: the same soldier of the first image after a terrible mutation, in exactly five views side by side in one row, on a pure black background (#000000), in the same order as the first image: 1) facing the viewer, 2) three-quarter front view facing down and to the right, 3) side view facing right, 4) three-quarter back view facing up and to the right, 5) seen from behind. Copy the style of the first image exactly: the same pixel-art look, the same proportions of the figure, the same lighting and shading, the same camera angle, the same height of the figures and the same spacing between the views.
+
+What happened to him: a mutagen gas turned him into a zombie-like mutant while the computer servers around him electrocuted him, and the electricity burned away the upper half of his uniform. He no longer carries any weapon.
+
+His upper body: his torso, shoulders, arms and hands are completely bare, with sickly green skin (main green #90a860, light highlights #b8cc80, dark shadows #607830). He is strong and muscular, a little wider in the shoulders than the soldier of the first image, with well-defined chest, abdomen and back muscles and tense arms with thick, clawed hands. Thin electric cracks, bright cyan-white (core #e8fcff, glow #3fc8ff), run over his skin like glowing veins or small lightning bolts: they branch across his chest, his back, his shoulders and down both arms to his hands, and his fingers glow the brightest. There are a few small dark burn marks on his skin. The cracks must be few, thick and clear, so that they can still be seen when the drawing is made very small, and they must be visible in all five views.
+
+His head: he keeps the same black helmet of the first image, now scorched and dented, with its transparent visor broken: only a few jagged pieces of it are left at the edges. Below the helmet his green face can be seen, with no mask, two bright cyan-white glowing eyes and a clenched, snarling mouth.
+
+His lower body: he keeps the same tactical trousers, belt with pouches, knee pads and black boots of the first image. Around his waist hang a few short, burnt, ragged strips of what is left of the black uniform. The holster is empty. The trousers, the boots and the helmet are very dark grey (#24262c, with lighter grey folds and edges #4a4e58), never pure black, so that they stand out clearly from the background. There is no emblem and no moon on his bare skin.
+
+His pose: he stands upright and tense, slightly hunched forward, with his feet apart, his arms a little separated from his body and his hands open like claws, empty, the same pose in all five views. A thin dark outline surrounds the whole figure.
+
+The electricity stays ON his body, inside his silhouette: do not draw any lightning bolts, sparks, rays, smoke, halo or glow in the air around him or between the figures. No blood, no text, no letters, no logos, no labels, no shadow on the ground and nothing in the background: only the five figures on pure black, all the same height, complete from head to feet, not touching each other, with their feet on the same line. Landscape image, 1536 × 1024 pixels.

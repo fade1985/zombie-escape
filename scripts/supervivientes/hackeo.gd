@@ -4,7 +4,8 @@
 #   1. Al entrar, la salida se cierra (sitio.fuga, partida.gd) y las puertas de la nave no se abren. El comunicador de la pared
 #      (comunicador.gd) llama a Johnny.
 #   2. Al contestar, la escena: el informático cuenta quién hay en la nave y su plan. Hackea el sistema y manda por los conductos el
-#      mutágeno que queda en el aire del laboratorio: el gas llena la nave y las élites mutan (MUTA_EN), ya sin sus fusiles.
+#      mutágeno que queda en el aire del laboratorio: el gas llena la nave, los armarios de servidores les sueltan rayos que les
+#      queman el uniforme, y mutan en la élite electrocutada (MUTA_EN, zombis/zombi_elite.gd), ya sin sus fusiles.
 #   3. Se abren las puertas y hay que matarlos a todos. Al quedar limpia se abre la de él, como la de los demás
 #      (supervivientes.piso_limpio), y se une al arrimarse, sin horda.
 # Con la escena ya vista (Guardado "cinematicas", "hackeo"), la siguiente vez va derecha al gas. La E pasa cada frase.
@@ -17,7 +18,7 @@ extends Node
 const COMUNICADOR := preload("res://scripts/supervivientes/comunicador.gd")
 const FUGA := preload("res://scripts/peligros/fuga_mutageno.gd")
 const ELITE := preload("res://escenas/personajes/tropa_elite.tscn")
-const MUTA_EN := "durmiente_sujeto"   # (provisional: hasta tener el dibujo de la élite mutada)
+const MUTA_EN := "durmiente_elite"
 # Dónde está cada élite, en partes del ancho y del fondo de la nave: cuatro en el pasillo de arriba y ocho en el de abajo, al tresbolillo,
 # que no se tapen (los armarios de "tienda-servidores", en catalogo.gd, quedan en medio)
 const PUESTOS := [[0.29, [0.14, 0.38, 0.62, 0.86]], [0.68, [0.2, 0.44, 0.68, 0.92]], [0.79, [0.08, 0.32, 0.56, 0.8]]]
@@ -26,7 +27,8 @@ const REJILLA := 11.5        # la columna de la nave donde está la rejilla por 
 const SU_SITIO := Vector2(4.5, 2.5)   # dónde está él en la sala de programación, en casillas: de pie, delante de su mesa
 const CAMARA := 0.8          # lo que tarda la cámara en ir y volver
 const LLENA := 2.2           # lo que tarda el gas en llenar la nave antes de que muten
-const MUTA := 0.16           # entre uno y otro
+const MUTA := 0.2            # entre uno y otro
+const SACUDIDA := 0.55       # lo que se pasa cada uno electrocutándose antes de mutar
 const GRACIA := 0.8          # quietos, al acabar la escena
 const COLUMNA_X := 32.0
 const SE_VEN := Color(4.5, 4.5, 4.8)   # la tropa (de negro y a oscuras) y los mutados, aclarados mientras dura la escena
@@ -210,18 +212,9 @@ func gasear() -> void:
 	for e in elites:
 		if not vale():
 			return
-		var z: Node2D = sup.partida.meter_zombi(MUTA_EN, e.position)
-		z.espabilando = 60.0   # (quieto hasta que acabe la escena)
-		z.sprite.modulate = SE_VEN
-		z.destellar()
-		Luz.destello(mapa, e.position, 160.0, 0.5, 1.1, Color("#b070ff"))
-		for i in 12:
-			Particulas.soltar(mapa.cosas, e.position + Vector2(randf_range(-16, 16), randf_range(-50, 20)),
-				Vector2(randf_range(-60, 60), randf_range(-130, -30)), FUGA.MORADO.lightened(randf() * 0.4), 4.0, 0.5)
-		Sonido.tocar("alarido")
-		e.queue_free()
-		mutados.append(z)
+		electrocutar(e, mutados)
 		await esperar(MUTA)
+	await esperar(SACUDIDA + 0.2)
 	elites = []
 	if not vale():
 		return
@@ -234,6 +227,41 @@ func gasear() -> void:
 		if is_instance_valid(z):
 			z.espabilando = CAMARA + GRACIA
 			z.create_tween().tween_property(z.sprite, "modulate", Color.WHITE, CAMARA + GRACIA)
+
+
+# Uno: los armarios de servidores más cercanos le sueltan rayos, se sacude, se le quema el uniforme y muta
+func electrocutar(e: Node2D, mutados: Array) -> void:
+	var armarios: Array = get_tree().get_nodes_in_group("muebles").filter(func(m):
+		return "serarmario" in m.get_node("Sprite").texture.resource_path and mapa.is_ancestor_of(m))
+	armarios.sort_custom(func(a, b): return a.global_position.distance_squared_to(e.global_position) < b.global_position.distance_squared_to(e.global_position))
+	var sitio: Vector2 = e.position
+	for i in 4:
+		if not vale() or not is_instance_valid(e):
+			return
+		if not armarios.is_empty():
+			var de: Vector2 = armarios[i % mini(2, armarios.size())].global_position
+			Relampago.soltar(mapa.cosas, de + Vector2(randf_range(-20, 20), -60), e.global_position + Vector2(randf_range(-8, 8), -44))
+		Sonido.tocar("rayo")
+		Luz.destello(mapa, sitio + Vector2(0, -40), 130.0, 0.16, 1.0, Color("#7fe4ff"))
+		e.position = sitio + Vector2(-2 if i % 2 else 2, 0)
+		# los trozos del uniforme, ardiendo
+		for j in 5:
+			Particulas.soltar(mapa.cosas, sitio + Vector2(randf_range(-14, 14), randf_range(-64, -30)),
+				Vector2(randf_range(-70, 70), randf_range(-110, -20)), [Color("#ff9a3c"), Color("#ffd23f"), Color("#4a4e58")][j % 3], 4.0, 0.6)
+		await esperar(SACUDIDA / 4.0)
+	if not vale() or not is_instance_valid(e):
+		return
+	var z: Node2D = sup.partida.meter_zombi(MUTA_EN, sitio)
+	z.espabilando = 60.0   # (quieto hasta que acabe la escena)
+	z.sprite.modulate = SE_VEN
+	z.destellar()
+	Luz.destello(mapa, sitio, 160.0, 0.5, 1.1, Color("#7fe4ff"))
+	for i in 10:
+		Particulas.soltar(mapa.cosas, sitio + Vector2(randf_range(-16, 16), randf_range(-50, 20)),
+			Vector2(randf_range(-60, 60), randf_range(-130, -30)), FUGA.MORADO.lightened(randf() * 0.4), 4.0, 0.5)
+	Sonido.tocar("alarido")
+	e.queue_free()
+	mutados.append(z)
 
 
 func centro_nave() -> Vector2:

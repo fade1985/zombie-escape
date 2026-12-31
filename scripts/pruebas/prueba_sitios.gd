@@ -4187,6 +4187,9 @@ func probar_servidores() -> void:
 			if is_instance_valid(h.humo) and h.humo.t > 1.6 and not fotos.has("x"):
 				fotos["x"] = INF
 				Captura.foto("captura-servidores-%s-gas.png" % lado)
+			if fotos.has("x") and not fotos.has("y") and get_tree().get_nodes_in_group("zombis").filter(func(z): return z.get_meta("tipo", "") == Hackeo.MUTA_EN).size() >= 4:
+				fotos["y"] = INF
+				Captura.foto("captura-servidores-%s-electrocuta.png" % lado)
 		var mutados := get_tree().get_nodes_in_group("zombis")
 		bien = bien and mutados.size() == 12 and mutados.all(func(z): return z.get_meta("tipo", "") == Hackeo.MUTA_EN) \
 			and not johnny.escena and de_nave.all(func(x): return not x.bloqueada) and not sitio.limpio
@@ -4196,6 +4199,28 @@ func probar_servidores() -> void:
 		camara.reset_smoothing()
 		await get_tree().create_timer(1.5).timeout
 		Captura.foto("captura-servidores-%s-pelea.png" % lado)
+		# sus descargas: rebotan dos veces, se apagan y nunca hay más de A_LA_VEZ
+		var vistas := {}
+		var tope := 0
+		var foto_d := 0
+		for i in 3:   # (tres que no van hacia Johnny, que está quieto y se las lleva todas: estas tienen que rebotar)
+			var suelta := DescargaRebota.new()
+			suelta.position = johnny.position + Vector2(0, -60)
+			suelta.velocidad = Vector2.from_angle(-PI / 2.0 + (i - 1) * 0.7) * DescargaRebota.VELOCIDAD
+			suelta.set_meta("suelta", true)
+			mapa.cosas.add_child(suelta)
+		for paso in 480:   # 8 s
+			await get_tree().physics_frame
+			tope = maxi(tope, get_tree().get_nodes_in_group("descargas").filter(func(d): return not d.has_meta("suelta")).size())
+			for d in get_tree().get_nodes_in_group("descargas"):
+				if d is DescargaRebota:
+					vistas[d.get_instance_id()] = maxi(vistas.get(d.get_instance_id(), 0), d.rebotes)
+			if foto_d < 6 and paso % 25 == 0 and tope >= 2:
+				Captura.foto("captura-servidores-%s-descarga-%d.png" % [lado, foto_d])
+				foto_d += 1
+		var mas: int = vistas.values().max() if not vistas.is_empty() else 0
+		print("Servidores (puerta %s): descargas %d · rebotes como mucho %d · a la vez como mucho %d" % [lado, vistas.size(), mas, tope])
+		bien = bien and vistas.size() >= 4 and mas == DescargaRebota.REBOTES and tope <= 4
 		for z in get_tree().get_nodes_in_group("zombis"):
 			z.queue_free()
 		await get_tree().create_timer(1.2).timeout

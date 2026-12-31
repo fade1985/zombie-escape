@@ -1,0 +1,14 @@
+TEXTOS PARA PIXELLAB: LA ÉLITE ELECTROCUTADA DE TORRE VELARIA (160 px, 31 dic)
+Misma receta que el durmiente científico (assets/sources/durmiente-cientifico-gpt/textos-pixellab.txt).
+Personaje: «Élite electrocutada Velaria 160», id 1b4363b3-aa70-4870-800b-42e42406214e (4 generaciones; lienzo de 224).
+Referencias: referencia-160-<vista>.png: la de frente es la principal (south) y las otras cuatro, sus direcciones. El oeste, en espejo en el juego.
+
+ANDAR (esqueleto, walking-8-frames, skeleton-v3): SE, E y NE con stride 1.15 y arm_swing 0.6; S y N, «andar abierto», con stride 0.9, arm_swing 0.6, posture 1.
+DESCARGA (v3, 8 fotogramas, las cinco): «the mutant soldier gathers his strength and pushes both open hands forward». A pesar de pedir que no, de frente
+  salió con un resplandor en las manos (fotogramas 5 y 7): lo quita durmiente_elite.py animaciones.
+GOLPE (pixminimax, las cinco). De espaldas parecía una reverencia: se repiten fotogramas (REPETIR). De perfil, el brazo de atrás salió negro (MANGAS).
+MUERTE (pixminimax, 12 fotogramas, las cinco): los textos del científico (apartado 5), cambiando «zombie scientist» por «mutant soldier». A la primera.
+subject_description: mutant zombie soldier with a bare muscular green torso, glowing cyan cracks on the skin, a black helmet, dark grey tactical trousers
+  and black boots
+
+Los rayos que le rodean NO están en el dibujo: los pinta el juego (scripts/efectos/rayos_cuerpo.gd), como en personaje-1-con-rayos.webp.
