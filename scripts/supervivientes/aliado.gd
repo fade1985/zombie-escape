@@ -67,7 +67,8 @@ const HOJAS := {
 	# (el informático joven, desde el 31 dic, el de PixelLab a 160 reducido, piloto de drones: al levantar el mando, en el
 	# 4º fotograma, sale el dron)
 	"programador": {"hoja": preload("res://assets/sprites/superviviente-programador160.tres"), "fogonazo": 0.2},
-	"limpiadora": {"hoja": preload("res://assets/sprites/superviviente-limpiadora.tres"), "fogonazo": 0.3},
+	# (la limpiadora de noche, desde el 31 dic, la de PixelLab a 160 reducida: con el brazo estirado, en el 5º fotograma, sale la lejía)
+	"limpiadora": {"hoja": preload("res://assets/sprites/superviviente-limpiadora160.tres"), "fogonazo": 0.27},
 	"recepcionista": {"hoja": preload("res://assets/sprites/superviviente-recepcionista.tres"), "fogonazo": 0.4},
 }
 # El fogonazo de pixelfx (fogonazo.gd) de cada arma de los que disparan: el policía, el de la pistola, y el militar,

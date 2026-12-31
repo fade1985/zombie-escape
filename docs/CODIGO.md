@@ -520,7 +520,8 @@ en una línea.
   pierde se divide en dos (1, 2, 4 y 8: `TAMANOS`, con su vida, velocidad, daño y ritmo) y ataca con un lengüetazo que avisa. Su dibujo, de GPT, en cuatro tamaños (`tools/masa_gpt.py`); la primera, algo más alta que el durmiente grande. Todas sus animaciones,
   de PixelLab (`assets/sources/masa-gpt/`; `tools/masa_hoja.py` monta `masa-0.png` a `masa-3.png`): reposo, andar, dividirse, morir y el lengüetazo en ocho direcciones, que llega hasta donde se ve la punta (`PUNTAS`).
   `masa.gdshader` solo enseña su casilla y la estrecha en las puertas y junto a las paredes. La que se divide no muere: pasa a ser una de las dos, y solo cuentan las ocho
-  últimas. Con todas muertas se abre la puerta y se une. Su habilidad, la lejía (`supervivientes/lejia.gd`, `aliado.tirar_lejia`): empapa a los tres durmientes más cercanos (`zombi.lejia`,
+  últimas. Con todas muertas se abre la puerta y se une. Su dibujo, de GPT y animado en PixelLab (`assets/sources/superviviente-limpiadora-gpt/`, hoja
+  `superviviente-limpiadora160`; el bote que vuela, `tools/lejia_bote.py`). Su habilidad, la lejía (`supervivientes/lejia.gd`, `aliado.tirar_lejia`): empapa a los tres durmientes más cercanos (`zombi.lejia`,
   × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Provisionales: el bote de lejía, por código, y ella, su dibujo viejo. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
   (`utiles`, una sola puerta, a la nave). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.

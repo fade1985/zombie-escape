@@ -1,9 +1,11 @@
 # La lejía de la limpiadora de noche de Torre Velaria (31 dic, idea del dueño): el chorro que le tira a un durmiente cuando te acompaña
 # (aliado.gd, "lejia"). Al llegarle, el durmiente queda empapado hasta que muere (zombi.lejia) y todo le quita la mitad más
-# (Zombi.CON_LEJIA). Aquí va el bote en el aire y, luego, las gotas que le escurren. Dibujo provisional, a píxeles de 2 unidades.
+# (Zombi.CON_LEJIA). Aquí va el bote en el aire y, luego, las gotas que le escurren. El bote, el que lleva ella en la mano
+# (tools/lejia_bote.py).
 class_name Lejia
 extends Node2D
 
+const BOTE := preload("res://assets/sprites/lejia-bote.png")
 const VUELA := 0.42
 const SUBE := 46.0
 const GOTAS := [Color("#ffffff"), Color("#dff4ff"), Color("#a9d8f0")]
@@ -51,12 +53,9 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if not puesta:
-		# el bote, dando vueltas, y su estela
-		draw_set_transform(Vector2.ZERO, snappedf(t * 14.0, PI / 4.0))
-		draw_rect(Rect2(-6, -8, 12, 16), Color("#1d1b2c"))
-		draw_rect(Rect2(-4, -4, 8, 10), Color("#f4f8ff"))
-		draw_rect(Rect2(-4, 0, 8, 4), Color("#4aa3e8"))
-		draw_rect(Rect2(-2, -8, 4, 4), Color("#4aa3e8"))
+		# el bote, dando vueltas (de cuarto en cuarto, para que sus píxeles sigan en su sitio)
+		draw_set_transform(Vector2.ZERO, snappedf(t * 14.0, PI / 2.0), Vector2(2, 2))
+		draw_texture(BOTE, -(BOTE.get_size() / 2.0).floor())
 		return
 	var ancho := a.radio * 0.75
 	for i in 11:

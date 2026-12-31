@@ -1,0 +1,20 @@
+TEXTOS PARA PIXELLAB: LA LIMPIADORA DE NOCHE (superviviente de Torre Velaria, 160 px, 31 dic)
+Como el informático (sus textos-pixellab.txt). Personaje: «Limpiadora 160», id 59aa4a39-878d-4648-bc54-e1e66601d9e2 (41 generaciones en
+total, 10 de ellas en la toma descartada). Referencias: referencia-160-<vista>.png (de personaje.webp, de GPT con texto-gpt.txt, con
+py tools/superviviente_referencia.py limpiadora 160). En el juego se reduce al alto de Johnny, un 8 % más ancha (tamano.json).
+
+1. EL PERSONAJE · create_character v3, la de frente de referencia y otras tres en direction_images · 4
+La de lado (east) NO se le dio: en la de GPT el delantal venía cortado en recto; la dibujó PixelLab a partir de las otras.
+stout strong veteran cleaning lady of about sixty with a round belly, short curly grey hair, red headscarf with white dots tied in a knot on top of the head, tanned face, thick eyebrows, determined half smile, royal blue work shirt with rolled up sleeves, long turquoise bib apron with violet slime stains at the bottom, tied at the back with a large turquoise bow, thick brown leather belt with a white and blue bleach bottle hanging on each hip, light grey-blue trousers rolled up to the calf, navy clogs, one long turquoise rubber glove on her right hand holding a white and blue plastic bleach bottle by its handle, left hand bare, standing relaxed
+
+2. ANDAR (animaciones/andar) · skeleton-v3, plantilla walking-8-frames, {"stride": 1.1, "arm_swing": 0.35}, las 5 direcciones · 15
+
+3. LANZAR LA LEJÍA (animaciones/descarga) · pixminimax, 8 fotogramas, «ofrecer bote», las 5 direcciones · 10
+Con «swings... with force... as if splashing» pintaba estrellas y estelas azules, aunque se le dijera que no: pedir el gesto tranquilo
+(en el juego va a 15 por segundo y se ve enérgico) y no nombrar golpes, salpicaduras ni efectos.
+subject_description: a stout grey-haired cleaning lady with a red headscarf, blue shirt, turquoise apron, one turquoise rubber glove and a closed white and blue plastic bottle in her gloved hand
+ESTE (las otras, igual diciendo hacia dónde mira y hacia dónde lo tiende): Side view facing right, she calmly bends her gloved arm and lifts the closed bottle up to her chest, then holds it out to the right, tilted, with her arm stretched in front of her at chest height, pauses, and lowers it back down to her side. Plain empty background, only the woman and her bottle. Her feet stay still and she never turns.
+ARRIBA: Seen from behind, she calmly lifts the closed bottle with her right arm out to the right side, up to shoulder height, tilted, pauses, and lowers it back down to her side. Plain empty background, only the woman and her bottle. Her feet stay still, her back with the big bow stays to the viewer the whole time and her face is never seen.
+
+4. CAÍDA (animaciones/caida, solo abajo) · pixminimax, 8 fotogramas · 2
+cleaning lady facing the viewer suddenly gives way and collapses: she staggers, her knees buckle, she drops to her knees, then falls over onto her side and ends lying still on the ground; she stays in place and does not walk

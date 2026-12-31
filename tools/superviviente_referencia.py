@@ -21,8 +21,8 @@ CARPETA = QUIEN if QUIEN.endswith("/") else f"assets/sources/superviviente-{QUIE
 PIES = LADO - 2                    # la fila de los pies
 ALTO = round(LADO * 107 / 112)     # lo que mide de alto la de frente (a 160, 153)
 VISTAS = ["south", "south-east", "east", "north-east", "north"]
-# (el informático joven, 31 dic: su imagen vino comprimida, con puntitos casi negros alrededor de la figura)
-zombi_gpt.FONDO = 9 if QUIEN == "programador" or "durmiente-elite" in QUIEN else 2   # (las botas y los guantes negros, como el militar)
+# (el informático joven y la limpiadora, 31 dic: su imagen vino comprimida, con puntitos casi negros alrededor de la figura)
+zombi_gpt.FONDO = 9 if QUIEN in ("programador", "limpiadora") or "durmiente-elite" in QUIEN else 2   # (las botas y los guantes negros, como el militar)
 
 
 def quitar_motas(p):
@@ -54,8 +54,8 @@ for vista, (dibujo, _, _) in zip(VISTAS, dibujos):
     peque = dibujo.convert("RGBa").resize((ancho, alto), Image.LANCZOS).convert("RGBA")
     p = np.array(peque)
     p[..., 3] = np.where(p[..., 3] < 110, 0, 255)   # pixel art: cada píxel o está o no está
-    if QUIEN == "programador" or "durmiente-elite" in QUIEN:
-        if vista == "south-east":   # (el hueco de entre las piernas, que quedaba encerrado en negro: menos el contorno, de 1 píxel)
+    if QUIEN in ("programador", "limpiadora") or "durmiente-elite" in QUIEN:
+        if vista == "south-east" and QUIEN != "limpiadora":   # (el hueco de entre las piernas, que quedaba encerrado en negro: menos el contorno, de 1 píxel)
             negro = (p[..., 3] > 0) & (p[..., :3].max(axis=2) < 14)
             negro[:round(alto * 0.62)] = False
             dentro = negro.copy()
