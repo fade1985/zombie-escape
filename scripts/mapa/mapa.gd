@@ -266,6 +266,7 @@ const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # l
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_CAZADOR := preload("res://assets/sprites/mueble-cazaalfombra.png")   # la piel de oso del salón del cazador (dibujar_fondo)
 const ALFOMBRA_CAZADOR_DORMITORIO := preload("res://assets/sprites/mueble-cazaalfombra_dormitorio.png")   # y la de lana de su dormitorio
+const ALFOMBRILLA_CAZADOR := preload("res://assets/sprites/mueble-cazaalfombrilla.png")   # y la de su baño, delante de la bañera
 const CHIMENEA := preload("res://scripts/mapa/chimenea.gd")
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const REJILLA_CHICA := preload("res://assets/sprites/suelo-rejilla-chica.png")   # la del incinerador de la morgue (dibujar_fondo; tools/suelo_rejilla.py)
@@ -898,6 +899,9 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 			elif s.uso == "dormitorio":   # la de lana, a la izquierda de la cama
 				lienzo.draw_texture(ALFOMBRA_CAZADOR_DORMITORIO, Vector2(roundf((s.c0 + 4.6) * 16 - ALFOMBRA_CAZADOR_DORMITORIO.get_width() / 2.0),
 					roundf((s.f0 + 4.7) * 16 - ALFOMBRA_CAZADOR_DORMITORIO.get_height() / 2.0)))
+			elif s.uso == "bano":
+				lienzo.draw_texture(ALFOMBRILLA_CAZADOR, Vector2(roundf((s.c0 + 5.0) * 16 - ALFOMBRILLA_CAZADOR.get_width() / 2.0),
+					roundf((s.f0 + (7.1 if sitio.apt.entrada.lado == "abajo" else 5.1)) * 16 - ALFOMBRILLA_CAZADOR.get_height() / 2.0)))
 	# las rejillas del suelo del incinerador de la morgue de la torre, que queman (22 dic, el dueño; peligros/fogones_suelo.gd)
 	for d in sitio.get("peligros", []):
 		if d.tipo == "fogones_suelo":
@@ -1002,6 +1006,9 @@ const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trof
 }, "cocina-cazador": {   # (las hachuelas y los embutidos, en la pared de la mesa de despiece; el pez, sobre el arcón)
 	"abajo": [["mueble-cazapez", 3.9, "alto", 1], ["mueble-cazaembutidos", 17.4, "alto", 3], ["mueble-cazahachuelas", 20.9, "alto", 6]],
 	"arriba": [["mueble-cazapez", 3.9, "alto", 1], ["mueble-cazaembutidos", 15.6, "alto", 3], ["mueble-cazahachuelas", 19.6, "alto", 6]],
+}, "bano-cazador": {   # (el espejo, encima del lavabo, y el farol, a su lado, que alumbra el baño: poner_faroles)
+	"abajo": [["mueble-cazaespejo", 1.45, "alto", -1], ["mueble-cazafarol", 2.45, "alto", -1], ["mueble-cazatoallero", 9.05, "alto", 4]],
+	"arriba": [["mueble-cazaespejo", 1.6, "alto", -1], ["mueble-cazafarol", 2.6, "alto", -1], ["mueble-cazatoallero", 6.3, "alto", 4]],
 }, "dormitorio-cazador": {"abajo": [["mueble-cazalobo", 19.2, "alto", -1]], "arriba": [["mueble-cazalobo", 14.9, "alto", -1]],   # (y el lobo de su dormitorio)
 }, "servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
 	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
@@ -1357,6 +1364,7 @@ func poner_puertas() -> void:
 
 # Los muebles que planta.gd ha decidido para este sitio (muebles.gd), con su variante
 func poner_muebles() -> void:
+	poner_faroles()
 	for m in sitio.get("muebles", []):
 		var mueble := MUEBLE.new()
 		mueble.montar(m, sitio.surtido)
@@ -1559,6 +1567,29 @@ func poner_lampara(mueble: Node2D, m: Dictionary) -> void:
 	if sitio.has("apt"):   # en un apartamento, solo alumbra su habitación (y las tapas de los muros)
 		luz.get_node("LuzCosas").range_item_cull_mask = Luz.CAPA_COSAS | Luz.capa_sala(m.zona)
 	mueble.add_child(luz)
+
+
+# La luz de los faroles colgados en la pared de arriba de una sala (PANELES_TIENDA, "mueble-cazafarol": el del baño del cazador), que
+# parpadea de vez en cuando, como todas las de los apartamentos
+func poner_faroles() -> void:
+	if not sitio.has("apt") or sitio.apt.get("especial", "") == "":
+		return
+	for s in sitio.apt.salas:
+		for p in PANELES_TIENDA.get("%s-%s" % [s.uso, sitio.apt.especial], {}).get(sitio.apt.entrada.lado, []):
+			if p[0] != "mueble-cazafarol":
+				continue
+			var luz := LAMPARA.instantiate()
+			luz.name = "Farol"   # no-tr
+			luz.position = Vector2((s.c0 + p[1]) * CASILLA, s.f0 * CASILLA + 1.0)
+			luz.semilla = fposmod(sin(luz.position.x * 12.9898 + luz.position.y * 78.233) * 43758.5453, 1.0)
+			luz.parpadea = true
+			luz.alto = 82.0   # (en la llama)
+			luz.radio = 240.0
+			luz.suelo = Vector2(0, 46)   # (por delante del lavabo, para que no lo deje todo en sombra)
+			luz.mapa = self
+			luz.zona = s.id
+			luz.get_node("LuzCosas").range_item_cull_mask = Luz.CAPA_COSAS | Luz.capa_sala(s.id)
+			cosas.add_child(luz)
 
 
 # El fuego de la chimenea del cazador (chimenea.gd) y su luz naranja, que llena el salón: una lámpara sin bombilla, delante del poyete

@@ -442,6 +442,8 @@ func probar_piso_cazador() -> void:
 		var luces: int = mapa.muebles.filter(func(m): return m.datos.tipo in ["cazalampara", "cazamesilla"] and not m.has_node("Sombra")).size()
 		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 5 y %s: si le ha tocado a este piso)" % [
 			lado, fuegos, luces, mapa.tele_salon != null, sitio.has("tele")])
+		print("Cazador (puerta %s): farol del baño encendido %s, botiquín %d, colgados de los otros pisos %d (esperado: true, 1 y 0)" % [
+			lado, mapa.cosas.has_node("Farol"), mapa.armaritos.size(), sitio.get("colgados_bano", []).size()])
 		var red: RID = mapa.get_node("Navegacion").get_navigation_map()
 		var desde: Vector2 = johnny.position
 		var llega := []
