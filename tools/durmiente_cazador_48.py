@@ -20,6 +20,7 @@ ORDEN = {('correr', 'south'): range(3, 9), ('correr', 'south-east'): range(4, 12
 for d in DIRS:   # el impacto, en el cuarto
     ORDEN['hachazo', d] = [1, 2, 3, 4, 5, 7] if 'north' in d else [1, 2, 3, 5, 6, 7]
     ORDEN['poner', d] = {'east': [2, 3, 4, 6, 7, 8], 'south': [1, 2, 3, 5, 6, 7], 'north': [1, 2, 3, 5, 6, 7]}.get(d, [1, 2, 3, 4, 6, 7])
+    ORDEN['atrapado', d] = range(3, 9) if d == 'south' else range(2, 8)
 BAJA, ABRE = 13, 4   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan a los hombros (el dueño) y se abren
 BAJA_NORTE = 6     # y de espaldas, lo mismo
 N = (0, 0, 0, 0)
@@ -264,6 +265,37 @@ HACHAS = {
     ('hachazo', 'north', 4): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 62), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 5): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 61), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 7): par([(25, 57, 33, 67)], ((32, 59), SO, SE, 1, 'detras')),
+    # atrapado: se inclina a un lado, así que de frente y de espaldas cada hacha va a su altura
+    ('atrapado', 'south', 3): ([(18, 54, 27, 68), (55, 58, 65, 70)], [((28, 56), SO, SE, 1, 'detras'), ((56, 58), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south', 4): ([(17, 54, 27, 67), (56, 58, 66, 70)], [((27, 56), SO, SE, 1, 'detras'), ((57, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south', 5): ([(16, 53, 27, 66), (56, 58, 67, 70)], [((27, 55), SO, SE, 1, 'detras'), ((58, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south', 6): ([(16, 52, 26, 65), (57, 58, 68, 70)], [((26, 54), SO, SE, 1, 'detras'), ((59, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south', 7): ([(17, 53, 27, 66), (56, 57, 67, 69)], [((27, 55), SO, SE, 1, 'detras'), ((58, 58), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south', 8): ([(18, 54, 28, 67), (55, 57, 66, 69)], [((28, 56), SO, SE, 1, 'detras'), ((57, 58), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 2): ([(31, 59, 34, 68), (54, 54, 66, 67)], [((34, 58), ABAJO, DER, 2, 'delante'), ((55, 55), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 3): ([(31, 59, 35, 70), (55, 54, 67, 68)], [((35, 59), ABAJO, DER, 2, 'delante'), ((56, 56), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 4): ([(32, 59, 36, 70), (56, 55, 68, 69)], [((36, 59), ABAJO, DER, 2, 'delante'), ((57, 57), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 5): ([(31, 59, 36, 70), (55, 55, 67, 69)], [((36, 59), ABAJO, DER, 2, 'delante'), ((57, 57), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 6): ([(31, 59, 35, 70), (55, 54, 67, 68)], [((35, 59), ABAJO, DER, 2, 'delante'), ((56, 56), SE, SO, 1, 'detras')]),
+    ('atrapado', 'south-east', 7): ([(31, 60, 34, 69), (54, 54, 66, 68)], [((34, 59), ABAJO, DER, 2, 'delante'), ((55, 56), SE, SO, 1, 'detras')]),
+    ('atrapado', 'east', 2): ([(36, 59, 46, 67), (47, 54, 52, 65)], [((36, 58), SE, SO, 1, 'delante')], [(37, 59, 45, 66, 'vaquero')]),
+    ('atrapado', 'east', 3): ([(32, 58, 40, 69)], [((34, 57), ABAJO, IZQ, 3, 'delante')], [(37, 60, 41, 67, 'vaquero')]),
+    ('atrapado', 'east', 4): ([(28, 57, 38, 69)], [((32, 56), ABAJO, IZQ, 3, 'delante')], [(37, 60, 41, 66, 'vaquero')]),
+    ('atrapado', 'east', 5): ([(28, 56, 37, 69)], [((31, 55), ABAJO, IZQ, 3, 'delante')], [(37, 59, 41, 66, 'vaquero')]),
+    ('atrapado', 'east', 6): ([(32, 58, 40, 69)], [((34, 57), ABAJO, IZQ, 3, 'delante')], [(37, 60, 41, 67, 'vaquero')]),
+    ('atrapado', 'east', 7): ([(36, 60, 46, 68), (47, 55, 52, 65)], [((36, 59), SE, SO, 1, 'delante')], [(37, 60, 45, 67, 'vaquero')]),
+    ('atrapado', 'north-east', 2): ([(51, 55, 63, 67), (28, 56, 33, 65)], [((52, 57), DER, ABAJO, 2, 'detras'), ((31, 57), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north-east', 3): ([(51, 54, 62, 65), (27, 55, 32, 64)], [((51, 56), DER, ABAJO, 2, 'detras'), ((30, 56), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north-east', 4): ([(50, 53, 61, 60), (51, 61, 61, 65, True), (26, 55, 31, 63)], [((50, 55), DER, ABAJO, 2, 'detras'), ((29, 55), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north-east', 5): ([(50, 53, 60, 60), (51, 61, 60, 65), (25, 55, 31, 63)], [((50, 55), DER, ABAJO, 2, 'detras'), ((28, 55), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north-east', 6): ([(51, 54, 62, 65), (27, 56, 32, 64), (33, 59, 33, 63, True)], [((51, 56), DER, ABAJO, 2, 'detras'), ((30, 56), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north-east', 7): ([(52, 54, 63, 66), (28, 57, 33, 65)], [((52, 56), DER, ABAJO, 2, 'detras'), ((31, 57), ABAJO, IZQ, 1, 'detras')]),
+    ('atrapado', 'north', 2): ([(20, 57, 27, 69), (56, 57, 64, 69)], [((27, 59), SO, SE, 1, 'detras'), ((56, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'north', 3): ([(19, 57, 26, 69), (56, 57, 64, 69)], [((26, 59), SO, SE, 1, 'detras'), ((57, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'north', 4): ([(19, 58, 27, 70), (57, 58, 65, 70)], [((26, 60), SO, SE, 1, 'detras'), ((58, 60), SE, SO, 1, 'detras')]),
+    ('atrapado', 'north', 5): ([(46, 36, 46, 36, True), (19, 57, 26, 69), (56, 57, 64, 69)], [((26, 59), SO, SE, 1, 'detras'), ((57, 59), SE, SO, 1, 'detras')]),
+    ('atrapado', 'north', 6): ([(20, 56, 27, 68), (55, 57, 64, 69)], [((27, 58), SO, SE, 1, 'detras'), ((57, 58), SE, SO, 1, 'detras')]),
+    ('atrapado', 'north', 7): ([(47, 26, 47, 33, True), (21, 56, 28, 67), (55, 56, 63, 67)], [((28, 58), SO, SE, 1, 'detras'), ((56, 58), SE, SO, 1, 'detras')]),
 }
 
 
@@ -273,7 +305,10 @@ OJOS = {('hachazo', 'south'): {1: 31, 2: 30, 3: 30, 5: 35, 6: 35, 7: 33},
         ('hachazo', 'east'): {1: 30, 2: 30, 3: 30, 5: 33, 6: 32, 7: 31},
         ('poner', 'south'): {1: 36, 2: 49, 3: 50, 5: 49, 6: 42, 7: 36},
         ('poner', 'south-east'): {1: 33, 2: 40, 3: 48, 4: 49, 6: 47, 7: 40},
-        ('poner', 'east'): {2: 35, 3: 39, 4: 43, 6: 44, 7: 38, 8: 32}}
+        ('poner', 'east'): {2: 35, 3: 39, 4: 43, 6: 44, 7: 38, 8: 32},
+        ('atrapado', 'south'): {3: 34, 4: 35, 5: 36, 6: 36, 7: 35, 8: 34},
+        ('atrapado', 'south-east'): {2: 31, 3: 32, 4: 33, 5: 33, 6: 33, 7: 32},
+        ('atrapado', 'east'): {2: 30, 3: 33, 4: 35, 5: (35, 36), 6: (33, 34), 7: 31}}
 # de espaldas, al agacharse se quedaba sin cabeza: la de su primer fotograma, asomando por encima de los hombros (fila en la que acaba lo
 # que había, y fila en la que empieza la cabeza)
 CABEZA = {2: (47, 41), 3: (47, 42), 5: (47, 42), 6: (46, 40)}
@@ -302,6 +337,10 @@ def ojos_en(f, y, lado):
     return f
 
 
+# atrapado, en la diagonal de frente, la pierna de este lado se perdía detrás del hacha: la de su fotograma 2 (a la derecha, hacia arriba)
+PIERNA = {3: (1, 1), 4: (2, 2), 5: (2, 2), 6: (1, 1)}
+
+
 def abre(anim, d, k):
     f = limpio(Image.open(f'{P}{anim}/{d}/frame_{k:03d}.png').convert('RGBA'))
     if (anim, d) == ('correr', 'north-east'):
@@ -311,12 +350,17 @@ def abre(anim, d, k):
     if (anim, d) == ('poner', 'north') and k in CABEZA:
         f = con_cabeza(f, k)
     if (anim, d) in OJOS:
-        f = ojos_en(f, OJOS[anim, d][k], d == 'east')
+        filas = OJOS[anim, d][k]
+        for y in (filas if isinstance(filas, tuple) else (filas,)):   # con la cabeza torcida, en dos filas
+            f = ojos_en(f, y, d == 'east')
     else:
         f = ojos_de_frente(f) if d == 'south' else ojos(f, d)
     if anim == 'poner':
         f = cambia(f, *sin_hachas(d, k))
         return con_manos(f, k) if d == 'north' else f
+    if (anim, d) == ('atrapado', 'south-east') and k in PIERNA:
+        suya = limpio(Image.open(f'{P}atrapado/south-east/frame_002.png').convert('RGBA')).crop((35, 60, 40, 71))
+        f.paste(suya, (35 + PIERNA[k][0], 60 - PIERNA[k][1]))
     if (anim, d, k) in HACHAS:
         return cambia(f, *HACHAS[anim, d, k])
     if anim != 'correr':
@@ -337,7 +381,7 @@ def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas
 
 
 if __name__ == '__main__':
-    for anim in ('correr', 'hachazo', 'poner'):
+    for anim in ('correr', 'hachazo', 'poner', 'atrapado'):
         shutil.rmtree(L + anim, ignore_errors=True)
         for d in DIRS:
             oeste = d.replace('east', 'west') if 'east' in d else ''
