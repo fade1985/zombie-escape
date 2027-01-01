@@ -1664,6 +1664,38 @@ func quitar_y_poner(c: Node2D, donde: Vector2) -> void:
 	c.cepos[0].suelto = true
 
 
+# El cazador corriendo detrás de Johnny por el salón, sin cepos: fotos seguidas de sus copias (estela_cazador.gd), centradas en él, para un GIF
+func probar_estela_cazador() -> void:
+	var c := await ir_al_piso_del_cazador()
+	var salon: Dictionary = mapa.sitio.apt.salas.filter(func(s): return s.uso == "salon")[0]
+	var red := get_world_2d().navigation_map
+	var vuelta := []
+	for k in [[0.3, 0.55], [0.5, 0.5], [0.8, 0.5], [0.85, 0.85], [0.5, 0.92], [0.2, 0.85], [0.12, 0.6]]:
+		vuelta.append(NavigationServer2D.map_get_closest_point(red, Vector2(salon.c0 + k[0] * salon.ancho, salon.f0 + k[1] * salon.fondo) * 32.0))
+	johnny.modo = "quieto"
+	johnny.position = vuelta[0]
+	johnny.get_node("Camara").reset_smoothing()
+	c.position = vuelta[6]
+	c.despertar()
+	var paso := 1
+	var mas := 0
+	for i in 300:
+		await get_tree().physics_frame
+		johnny.invulnerable = 9.0
+		c.cepo_t = 9.0
+		if johnny.position.distance_to(vuelta[paso]) < 8.0:
+			paso = (paso + 1) % vuelta.size()
+		johnny.position = johnny.position.move_toward(vuelta[paso], 210.0 / 60.0)
+		var estela: Node2D = c.get_node("Estela")
+		mas = maxi(mas, estela.copias.size())
+		if i % 4 == 0 and DisplayServer.get_name() != "headless":
+			var foto := get_viewport().get_texture().get_image()
+			var en: Vector2 = c.get_global_transform_with_canvas().origin
+			foto.get_region(Rect2i(Vector2i(en) - Vector2i(210, 150), Vector2i(420, 260))).save_png("res://capturas/captura-estela-%03d.png" % i)
+	print("Estela: %d copias a la vez como mucho; a %d por segundo (esperado: unas 4)" % [mas, roundi(c.velocidad)])
+	get_tree().quit()
+
+
 # Un combate entero jugado: se le lleva a sus cepos y a las lámparas y se le dispara solo cuando se puede. Dice si se gana, lo que
 # tarda, cuántas veces cae y cuánta vida quita (--arma pistola|escopeta|mp5, --semilla)
 func probar_cazador_bot() -> void:

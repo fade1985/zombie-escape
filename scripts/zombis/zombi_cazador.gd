@@ -2,7 +2,7 @@
 #   - Duerme de pie en el salón, de espaldas, mirando sus trofeos, hasta que ve a Johnny (u oye un disparo).
 #   - Nada le hace daño: lleva las hachas cruzadas y lo para todo (parar). Solo cuando cae en uno de sus cepos (cepo.gd) o se queda ciego
 #     con una lámpara, un par de segundos como mucho (VULNERABLE).
-#   - Primera mitad de la vida: corre detrás de Johnny, le da hachazos al llegar y cada pocos segundos pone un cepo donde está.
+#   - Primera mitad de la vida: corre detrás de Johnny dejando copias de sí mismo (estela_cazador.gd), le da hachazos al llegar y cada pocos segundos pone un cepo donde está.
 #   - Segunda mitad: se vuelve invisible (se le ven los ojos y la niebla morada que arrastra: niebla_cazador.gd) y se van todas las luces
 #     del piso, la linterna también, menos una lámpara. Si entra en su luz persiguiendo a Johnny, aparece y se queda ciego. Si no muere,
 #     esa lámpara se apaga y se enciende otra en otra estancia.
@@ -14,8 +14,10 @@ extends "res://scripts/zombis/zombi_ojos.gd"
 
 const CEPO := preload("res://scripts/zombis/cepo.gd")
 const NIEBLA := preload("res://scripts/zombis/niebla_cazador.gd")
+const ESTELA := preload("res://scripts/zombis/estela_cazador.gd")
+const ZANCADA := 182.0        # a qué velocidad van bien los pies de su dibujo: más deprisa, mueve más las piernas
 
-const CORRE := 182.0          # persiguiendo (Johnny anda a 210)
+const CORRE := 205.0          # persiguiendo (Johnny anda a 210 con la vida entera, y más lento si está herido). Hasta el 1 ene 2027, 182
 const CORRE_INVISIBLE := 150.0   # y a oscuras: que dé tiempo a buscar la lámpara
 const VULNERABLE := 2.0       # lo que dura aturdido en el cepo o ciego
 const AMAGO := 0.2            # lo que tarda en caer el hachazo...
@@ -58,6 +60,10 @@ func _ready() -> void:
 	niebla = NIEBLA.new()
 	niebla.cazador = self
 	add_child(niebla)
+	var estela := ESTELA.new()   # (las copias que deja al correr, detrás de él)
+	estela.cazador = self
+	add_child(estela)
+	move_child(estela, sprite.get_index())
 
 
 # Si se va de la escena a oscuras (Johnny cae, se cambia de sitio), la luz vuelve a lo suyo
@@ -133,7 +139,7 @@ func andar(delta: float, johnny: Node2D) -> void:
 		sprite.speed_scale = 1.0
 		poner_animacion("poner", true)
 		return
-	sprite.speed_scale = 1.0 if fase == 1 else CORRE_INVISIBLE / CORRE
+	sprite.speed_scale = (CORRE if fase == 1 else CORRE_INVISIBLE) / ZANCADA
 	ir_hacia(delta, camino_hacia(johnny.global_position), velocidad if fase == 1 else velocidad * CORRE_INVISIBLE / CORRE)
 
 

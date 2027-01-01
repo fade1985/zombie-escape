@@ -94,6 +94,13 @@ one small hatchet in each hand, arms hanging down at his sides, slightly away fr
 El cepo (abierto y cerrado) y la llave, ya con GPT (`py tools/muebles_gpt.py cepo_abierto cepo_cerrado objeto_llave_cazador`). Cerrado, la mandíbula de atrás va
 detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.gd`). Prueba: `--cepos` (él en cada estado y los cepos, con luz).
 
+## Su carrera (1 ene 2027, el dueño)
+
+- **Más rápido:** corre a 205 (antes 182). Johnny, a 210 con la vida entera; en cuanto pierde un tercio (178), el cazador es más rápido que él. Invisible
+  sigue a 150, para que dé tiempo a buscar la lámpara.
+- **Deja copias de sí mismo** al correr, como el rastro del puntero del ratón: `scripts/zombis/estela_cazador.gd` (una cada 38 unidades, 0,75 s en borrarse, en
+  morado claro y con luz propia). Solo en la primera mitad: invisible tiene su niebla. Más juntas se hacían una mancha. Prueba: `--estela-cazador`.
+
 ## Cuándo sale (1 ene 2027, el dueño)
 
 - **Uno por partida como mucho, en la 1ª o la 2ª planta** de los Apartamentos, en una de sus puertas normales (`Planta.PLANTAS_CAZADOR`). Ni en la
@@ -105,7 +112,7 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 
 ## Lo que falta
 
-1. Ajustado: el dueño deja los números como están (1 ene 2027).
+1. Ajustado: el dueño deja los números como están (1 ene 2027), y luego sube la velocidad de su carrera.
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
 3. El visto bueno a su niebla de invisible, ya puesta (1 ene, quedan 84,5 generaciones).
 4. Hecho (1 ene 2027): las luces del piso, aligeradas para la web; va a unos 8 ms por fotograma, también en el combate (`docs/WEB.md`, «Las sombras de las luces»).
