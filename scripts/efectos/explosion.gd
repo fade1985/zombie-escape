@@ -29,6 +29,7 @@ var origen: Node = null       # quien ha reventado (no se hace daño a sí mismo
 var a_johnny := true          # si le hace daño a Johnny
 var de := "granada"           # de quién es, para el cartel de derrota (johnny.gd, golpe_de): la del dinamitero lleva
                               # "explosivo"; las demás que le dan a Johnny son de su granada
+var de_arma := false          # la del lanzagranadas: al que tiene campo de fuerza (zombi_tentaculos.gd) no le hace nada; la de mano, sí
 var helada := false           # la de la congeladora (M51): en vez de la bola de fuego, el estallido de escarcha de pixelfx
                               # (EfectoSuelo, "escarcha"), con luz fría y sonido de cristal
 var mutageno := false         # la del inestable (1 ene, el dueño): con el fuego y la luz morados, del mutágeno
@@ -52,6 +53,9 @@ func _ready() -> void:
 			continue
 		var hacia: Vector2 = zombi.global_position - global_position
 		if hacia.length() <= radio + zombi.radio and not tapado(zombi.global_position):
+			if de_arma and CampoFuerza.protege(zombi):
+				zombi.onda_en(zombi.centro_burbuja() - hacia.normalized() * zombi.radio_burbuja())
+				continue
 			pilla = true
 			var cuanto := roundi((dano if dano_zombis < 0 else dano_zombis) * Lanzables.a_jefe(zombi))   # (a los jefes, la mitad)
 			if zombi is Minijefe:   # la explosión les da de lleno (el escudo del antidisturbios no la para)

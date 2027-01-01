@@ -383,8 +383,8 @@ msgid "El de los tentáculos"
 msgstr "Спрут"
 
 #: scripts/datos/bestiario.gd
-msgid "Apenas se mueve, pero cuando marca la raya roja, no te quedes en ella."
-msgstr "Почти не двигается, но если провел красную линию — не стой на ней."
+msgid "Un campo de fuerza le para las balas y los chorros: a golpes, o con algo que lanzarle. Cuando más le brillen los tentáculos, apártate."
+msgstr "Силовое поле держит пули и струи: бей вблизи или кидай что-нибудь. Когда щупальца светятся ярче всего — отойди."
 
 #: scripts/datos/bestiario.gd
 msgid "El gordo"

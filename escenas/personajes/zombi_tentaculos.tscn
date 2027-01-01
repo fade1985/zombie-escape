@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/zombis/zombi_tentaculos.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/personajes/sombra.gd" id="sombra"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-tentaculos-gpt.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-tentaculos.tres" id="frames"]
 
 [sub_resource type="CircleShape2D" id="cuerpo"]
 radius = 18.0
@@ -29,13 +29,13 @@ alto = 16.0
 shape = SubResource("cuerpo")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 28)
+position = Vector2(0, 30)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("frames")
 animation = &"reposo_s"
 autoplay = "reposo_s"
 centered = false
-offset = Vector2(-40, -58)
+offset = Vector2(-48, -82)
 
 [node name="Agente" type="NavigationAgent2D" parent="."]
 path_desired_distance = 12.0

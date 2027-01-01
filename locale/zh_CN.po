@@ -381,8 +381,8 @@ msgid "El de los tentáculos"
 msgstr "触手怪"
 
 #: scripts/datos/bestiario.gd
-msgid "Apenas se mueve, pero cuando marca la raya roja, no te quedes en ella."
-msgstr "他几乎不动，但他划出红线的时候，别站在线上。"
+msgid "Un campo de fuerza le para las balas y los chorros: a golpes, o con algo que lanzarle. Cuando más le brillen los tentáculos, apártate."
+msgstr "力场会挡下子弹和喷射：近身打他，或者朝他扔东西。触手最亮的时候，赶紧躲开。"
 
 #: scripts/datos/bestiario.gd
 msgid "El gordo"

@@ -68,6 +68,7 @@ func reventar() -> void:
 	boom.dano = mini(dano_zombis, Lanzables.DANO_JOHNNY)
 	boom.dano_zombis = dano_zombis
 	boom.paredes = true
+	boom.de_arma = true
 	boom.position = position
 	get_parent().add_child(boom)
 	Mancha.quemado(get_parent(), position, radio * 0.5)

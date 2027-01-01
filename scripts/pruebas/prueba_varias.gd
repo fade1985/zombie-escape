@@ -3193,12 +3193,12 @@ func sitio_acido(i: int) -> Vector2:
 
 # Con "--captura --tentaculos": el zombi de tentáculos con su hoja de PixelLab (zombi_tentaculos.gd). En la sala de
 # pruebas, dos vienen andando hacia Johnny, uno por cada lado (captura-tentaculos-andar.png); luego uno, ya cerca,
-# avisa del latigazo echando los tentáculos atrás (captura-tentaculos-aviso.png) y los lanza al dar el golpe
+# avisa del latigazo encendiendo los tentáculos y echándolos atrás (captura-tentaculos-aviso.png) y los lanza al dar el golpe
 # (captura-tentaculos-latigazo.png); luego se queda parado a su distancia, con el reposo que mueve los tentáculos
 # (captura-tentaculos-reposo.png); se le pega (captura-tentaculos-golpe.png) y se le mata
-# (captura-tentaculos-muerte.png, ya tendido). Luego, el tentáculo que pega (pintado con código) con Johnny abajo,
-# arriba, de lado, en diagonal y junto a una pared (que lo corta): avisando, con el aviso de las cargas de los jefes
-# (captura-tentaculos-aviso-abajo.png, -arriba, -lado, -diagonal, -pared) y dando el latigazo
+# (captura-tentaculos-muerte.png, ya tendido). Luego, el latigazo con Johnny abajo,
+# arriba, de lado, en diagonal, apartándose a un lado y alejándose (ahí no le da): avisando
+# (captura-tentaculos-aviso-abajo.png, -arriba, -lado, -diagonal, -se-aparta, -se-aleja) y dando el latigazo
 # (captura-tentaculos-latigazo-abajo.png...). En la terminal, la animación y el fotograma de cada momento
 func probar_tentaculos() -> void:
 	await pulsar_y_esperar(KEY_F9)
@@ -3229,14 +3229,14 @@ func probar_tentaculos() -> void:
 		await get_tree().create_timer(0.1).timeout
 		visto.append("%s | %s" % [que_hace.call(z), que_hace.call(otro)])
 	Captura.foto("captura-tentaculos-andar.png")
-	print("Tentáculos andando: %s (esperado: andar andar_e y andar andar_o, con el fotograma cambiando de 0 a 4)" % [visto])
+	print("Tentáculos andando: %s (esperado: andar andar_e y andar andar_o, con el fotograma cambiando)" % [visto])
 	otro.remove_from_group("zombis")
 	otro.queue_free()
 
-	# el latigazo: a tiro y sin esperar, avisa (fotogramas 0 a 2 del ataque) y lo da (del 3 en adelante)
-	z.position = johnny.position + Vector2(-180, -20)
+	# el latigazo: a tiro y sin esperar, avisa (fotogramas 0 a 3 del ataque) y lo da (del 4 en adelante)
+	z.position = johnny.position + Vector2(-80, 0)
 	z.espera = 0.0
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.2).timeout
 	var en_aviso: String = que_hace.call(z)
 	Captura.foto("captura-tentaculos-aviso.png")
 	while z.estado == "aviso":
@@ -3247,7 +3247,7 @@ func probar_tentaculos() -> void:
 	while z.estado == "latigazo":
 		await get_tree().physics_frame
 	await get_tree().physics_frame
-	print("Tentáculos: avisando %s · al dar el latigazo %s · después %s (esperado: aviso ataque_e/1 o 2, latigazo ataque_e/3 y andar o reposo)" % [
+	print("Tentáculos: avisando %s · al dar el latigazo %s · después %s (esperado: aviso ataque_e/1 a 3, latigazo ataque_e/4 y andar o reposo)" % [
 		en_aviso, en_latigazo, que_hace.call(z)])
 
 	# parado a su distancia (más cerca que PARARSE), esperando: el reposo va cambiando de fotograma
@@ -3260,7 +3260,7 @@ func probar_tentaculos() -> void:
 		if reposo.size() >= 10:
 			break
 	Captura.foto("captura-tentaculos-reposo.png")
-	print("Tentáculos parados: fotogramas del reposo %s (esperado: diez, cambiando entre el 0 y el 7)" % [reposo])
+	print("Tentáculos parados: fotogramas del reposo %s (esperado: diez, cambiando entre el 0 y el 1)" % [reposo])
 
 	# un golpe (se encoge) y luego otro que lo mata (se cae y se queda tendido)
 	z.recibir_golpe(5, Vector2(-60, 0))
@@ -3272,39 +3272,68 @@ func probar_tentaculos() -> void:
 	z.recibir_golpe(999, Vector2(-60, 0))
 	await get_tree().create_timer(1.4).timeout
 	Captura.foto("captura-tentaculos-muerte.png")
-	print("Tentáculos: con el golpe %s, luego %s · muerto %s (esperado: golpe golpe_e, andar o reposo, muerto muerte_e/8)" % [
+	print("Tentáculos: con el golpe %s, luego %s · muerto %s (esperado: golpe golpe_e, andar o reposo, muerto muerte_e/11)" % [
 		en_golpe, tras_golpe, que_hace.call(z)])
 
-	# el tentáculo de código en otras direcciones, para ver que sale del hombro: con Johnny abajo (le pega mirando
-	# al sur, de frente), arriba (al norte, de espaldas), de lado (al este) y en diagonal (al suroeste). Y con Johnny
-	# a 40 de la pared de la derecha: el latigazo se para en ella (con la estrella en el aviso). Johnny, invencible y
-	# lejos de la diana. Cada caso: nombre, dónde está Johnny (desde la diana) y dónde el zombi (desde Johnny)
-	johnny.invencible = true
-	for caso in [["abajo", Vector2(260, 60), Vector2(0, -170)], ["arriba", Vector2(260, 60), Vector2(0, 170)],
-			["lado", Vector2(260, 60), Vector2(-170, -10)], ["diagonal", Vector2(260, 60), Vector2(130, -120)],
-			["pared", Vector2(440, 60), Vector2(-150, 0)]]:
-		johnny.global_position = sala.diana.global_position + caso[1]
-		johnny.get_node("Camara").reset_smoothing()
-		var t: Node2D = meter_zombi("tentaculos", johnny.position + caso[2])
+	# el latigazo en otras direcciones, con los tentáculos de su espalda: con Johnny a tiro le da, y si se aparta durante el aviso (a un
+	# lado o más lejos), no. Cada caso: nombre, dónde está el zombi (desde Johnny) y hacia dónde se aparta Johnny (nada: se queda)
+	johnny.invencible = false
+	johnny.global_position = sala.diana.global_position + Vector2(260, 60)
+	johnny.get_node("Camara").reset_smoothing()
+	for caso in [["abajo", Vector2(0, -80), Vector2.ZERO], ["arriba", Vector2(0, 80), Vector2.ZERO], ["lado", Vector2(-80, 0), Vector2.ZERO],
+			["diagonal", Vector2(58, -58), Vector2.ZERO], ["se-aparta", Vector2(-80, 0), Vector2(0, 110)], ["se-aleja", Vector2(-80, 0), Vector2(60, 0)]]:
+		var aqui: Vector2 = johnny.global_position
+		var t: Node2D = meter_zombi("tentaculos", johnny.position + caso[1])
 		t.espera = 0.0
+		johnny.vida = 100
+		johnny.invulnerable = 0.0
 		var esperado := 0
-		while not (t.estado == "aviso" and t.t_ataque >= 0.5) and esperado < 300:
+		while not (t.estado == "aviso" and t.t_ataque >= 0.2) and esperado < 300:
 			await get_tree().physics_frame
 			esperado += 1
 		await RenderingServer.frame_post_draw
 		Captura.foto("captura-tentaculos-aviso-%s.png" % caso[0])
-		var avisando: String = que_hace.call(t)
-		while not (t.estado == "latigazo" and t.t_ataque >= 0.08) and esperado < 400:
+		johnny.global_position += caso[2]
+		while not (t.estado == "latigazo" and t.t_ataque >= 0.05) and esperado < 400:
 			await get_tree().physics_frame
 			esperado += 1
 		await RenderingServer.frame_post_draw
 		Captura.foto("captura-tentaculos-latigazo-%s.png" % caso[0])
-		print("Tentáculo con Johnny %s: avisando %s · latigazo %s · llega a %d%s (esperado: ataque_%s y %s; sin pasarse de los 400 pasos: %d)" % [
-			caso[0], avisando, que_hace.call(t), t.tentaculo.llega, ", choca" if t.tentaculo.choca else "",
-			{"abajo": "s", "arriba": "n", "lado": "e", "diagonal": "so", "pared": "e"}[caso[0]],
-			"choca antes de 220" if caso[0] == "pared" else "220 sin chocar", esperado])
+		var le_da: bool = johnny.vida < 100
+		print("Tentáculos, %s: Johnny pierde %d (esperado: %s)" % [caso[0], 100 - johnny.vida, "más de 0" if caso[2] == Vector2.ZERO else "0"])
+		if le_da != (caso[2] == Vector2.ZERO):
+			Captura.fallar("el latigazo de los tentáculos no va bien: %s" % caso[0])
+			return
+		johnny.global_position = aqui
 		t.remove_from_group("zombis")
 		t.queue_free()
+		await get_tree().create_timer(1.2).timeout
+	# andando a su velocidad (sin esquiva), ¿le da tiempo a salir desde lo más cerca que se para? Reacciona a las 0,15 del aviso. Hacia atrás y de lado
+	for caso in [["atrás", Vector2(1, 0)], ["de lado", Vector2(0, 1)], ["en diagonal", Vector2(1, 1).normalized()]]:
+		var aqui: Vector2 = johnny.global_position
+		var t: Node2D = meter_zombi("tentaculos", johnny.position + Vector2(-60.0, 0))
+		t.espera = 0.0
+		johnny.vida = 100
+		johnny.invulnerable = 0.0
+		var pasos := 0
+		while t.estado != "latigazo" and pasos < 300:
+			await get_tree().physics_frame
+			pasos += 1
+			if t.estado == "aviso" and t.t_ataque >= 0.15:
+				johnny.global_position += caso[1] * johnny.stats.velocidad * get_physics_process_delta_time()
+		print("Tentáculos, Johnny sale andando %s a %.0f por segundo: pierde %d" % [caso[0], johnny.stats.velocidad, 100 - johnny.vida])
+		johnny.global_position = aqui
+		t.remove_from_group("zombis")
+		t.queue_free()
+		await get_tree().create_timer(0.6).timeout
+	# uno solo, dos golpes seguidos (captura-tentaculos-ritmo-NN.png, una cada 0,1 s)
+	johnny.invencible = true
+	var solo: Node2D = meter_zombi("tentaculos", johnny.position + Vector2(-80, 0))
+	solo.espera = 0.3
+	for k in 32:
+		await get_tree().create_timer(0.1).timeout
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-tentaculos-ritmo-%02d.png" % k)
 	get_tree().quit()
 
 
@@ -5835,7 +5864,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo", "tentaculos"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5844,7 +5873,7 @@ func probar_engendro(tipo := "engendro") -> void:
 			var z: Node2D = meter_zombi(tipo, johnny.position + v)
 			z.dormido = false
 			z.velocidad = 20.0
-			if tipo == "venenoso":
+			if tipo in ["venenoso", "tentaculos"]:
 				z.espera = 99.0   # (escupiendo no se gira: aquí, que no escupa)
 			tres.append(z)
 		await get_tree().create_timer(1.2).timeout
@@ -5863,7 +5892,7 @@ func probar_engendro(tipo := "engendro") -> void:
 				var luce: bool = z.has_node("Sprite/Ojos") and z.get_node("Sprite/Ojos").visible
 				var espaldas := str(z.sprite.animation).get_slice("_", 1).begins_with("n")
 				vistos[espaldas] += 1
-				if luce == (espaldas and tipo != "venenoso"):   # (al gordo le lucen también las ampollas: por todos lados)
+				if luce == (espaldas and tipo not in ["venenoso", "tentaculos"]):   # (al gordo le lucen también las ampollas, y a este los tentáculos: por todos lados)
 					mal[str(z.sprite.animation)] = mal.get(str(z.sprite.animation), 0) + 1
 		print("%s: ojos mirados %d veces de cara y %d de espaldas; mal: %s (esperado: {})" % [tipo, vistos[false], vistos[true], mal])
 		if not mal.is_empty() or vistos[true] == 0 or vistos[false] == 0:
@@ -5878,7 +5907,7 @@ func probar_engendro(tipo := "engendro") -> void:
 	var lados := [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1), Vector2(-1, 0)]
 	var ellos: Array = []
 	for v in lados:
-		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * (150.0 if tipo == "lento" else 260.0))   # (el arrastrado, más cerca: no le daba tiempo a llegar)
+		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * (150.0 if tipo in ["lento", "tentaculos"] else 260.0))   # (el arrastrado, más cerca: no le daba tiempo a llegar)
 		z.dormido = false
 		ellos.append(z)
 	var vistas := {}
@@ -5935,6 +5964,8 @@ func probar_engendro(tipo := "engendro") -> void:
 					print("moco %s en %s" % [z.direccion, z.get_global_transform_with_canvas().origin])
 			if fotos.size() >= 6:
 				break
+	if tipo == "tentaculos" and not await probar_carga(ellos):
+		return
 	# ── un golpe que no los mata: cada uno, el gesto de recibirlo hacia donde mira (captura-<tipo>-golpe-N.png) ──
 	if ellos[0].sprite.sprite_frames.has_animation("golpe_n"):
 		for z in ellos:
@@ -5956,10 +5987,173 @@ func probar_engendro(tipo := "engendro") -> void:
 	Captura.foto("captura-%s-muertos.png" % tipo)
 	if tipo in Planta.UNIFORMADOS and not await probar_uniformado(tipo):
 		return
-	if tipo in ["normal", "vecina", "rapido", "lento", "venenoso"]:
+	if tipo in ["normal", "vecina", "rapido", "lento", "venenoso", "tentaculos"]:
 		await foto_bestiario(tipo)
 	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()
+
+
+# --campo-fuerza: el campo de fuerza del de los tentáculos (1 ene), en la sala de pruebas (F9): se le dispara con todas las armas a distancia y las
+# especiales (ni vida, ni fuego, ni ácido, ni frío, ni empujón) y el campo se enciende; a un vecino, con las mismas, sí. Y los golpes y los
+# arrojables sí le quitan vida. Fotos: captura-campo-<arma>-N.png
+func probar_campo_fuerza() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	var sala: SalaArmas = null
+	for n in mapa.get_children():
+		if n is SalaArmas:
+			sala = n
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	if not SalaArmas.escondido:
+		await pulsar_y_esperar(KEY_MINUS)
+	johnny.modo = "quieto"
+	johnny.invencible = true
+	johnny.municion_sin_fin = true
+	johnny.global_position = sala.diana.global_position + Vector2(-120, 200)
+	johnny.direccion = "e"
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(0.3).timeout
+	for id in Armas.DATOS:
+		if Armas.datos(id).tipo != "fuego":
+			continue
+		johnny.coger(id)
+		await get_tree().create_timer(0.2).timeout
+		for tipo in ["tentaculos", "normal"]:
+			var z: Node2D = meter_zombi(tipo, johnny.position + Vector2(170, 0))
+			z.dormido = false
+			z.vida_max = 5000
+			z.vida = 5000
+			z.velocidad = 0.0
+			z.aturdido = 30.0
+			await get_tree().create_timer(0.1).timeout
+			var antes := z.global_position
+			if Armas.familia(id) == "especial":
+				if tipo == "tentaculos":
+					await echar_fuego(0.0, 0.7, "captura-campo-%s-0.png" % id)
+					await echar_fuego(0.0, 0.8, "captura-campo-%s-1.png" % id)
+				else:
+					await echar_fuego(0.0, 1.5)
+			else:
+				for k in 3:
+					johnny.disparar(0.0)
+					for paso in 40:
+						await get_tree().physics_frame
+						if tipo == "tentaculos" and z.campo != null and z.campo.visible and not z.campo.golpes.is_empty() and z.campo.golpes[-1].t > 0.04:
+							break
+					await RenderingServer.frame_post_draw
+					if tipo == "tentaculos":
+						Captura.foto("captura-campo-%s-%d.png" % [id, k])
+					await get_tree().create_timer(0.15).timeout
+			await get_tree().create_timer(0.4).timeout
+			var limpio: bool = z.vida == 5000 and z.arder_t <= 0.0 and z.helor <= 0.0 and z.congelado <= 0.0 and not z.has_node("herida_acido") \
+				and z.global_position.distance_to(antes) < 1.0
+			var visto: bool = tipo == "tentaculos" and z.campo != null
+			print("campo · %s contra %s: pierde %d, arde %.1f, frío %.2f, movido %.0f, campo %s" % [id, tipo, 5000 - z.vida, z.arder_t,
+				z.helor, z.global_position.distance_to(antes), visto])
+			if limpio != (tipo == "tentaculos") or visto != (tipo == "tentaculos"):
+				Captura.fallar("el campo de fuerza no va bien con %s contra %s" % [id, tipo])
+				return
+			z.remove_from_group("zombis")
+			z.queue_free()
+			await get_tree().create_timer(0.3).timeout
+	# los golpes y los arrojables, sí
+	var z: Node2D = meter_zombi("tentaculos", johnny.position + Vector2(50, 0))
+	z.vida_max = 5000
+	z.vida = 5000
+	z.velocidad = 0.0
+	z.espera = 99.0
+	johnny.coger("pistola")
+	johnny.disparar(0.0)
+	await get_tree().create_timer(0.3).timeout
+	var pegado: int = 5000 - z.vida
+	johnny.sostener("cuerpo")
+	johnny.golpear(0.0)
+	await get_tree().create_timer(0.4).timeout
+	var de_golpe: int = 5000 - z.vida - pegado
+	print("campo · pistola pegado a él: pierde %d · un golpe: pierde %d (esperado: 0 y más de 0)" % [pegado, de_golpe])
+	if pegado != 0 or de_golpe <= 0:
+		Captura.fallar("el campo de fuerza no va bien de cerca")
+		return
+	z.global_position = johnny.global_position + Vector2(190, 0)
+	for tipo in ["granada", "molotov", "congeladora"]:
+		z.vida = 5000
+		z.aturdido = 30.0
+		lanzables.meter(tipo, 1)
+		lanzables.tipo = tipo
+		lanzables.lanzar(z.global_position)
+		await get_tree().create_timer(3.0).timeout
+		print("campo · %s: pierde %d, congelado %.1f (esperado: más de 0, o congelado)" % [tipo, 5000 - z.vida, z.congelado])
+		if z.vida == 5000 and z.congelado <= 0.0:
+			Captura.fallar("un arrojable (%s) no le hace nada al de los tentáculos" % tipo)
+			return
+	# en el garaje del reto del día «Sin cuerpo a cuerpo», sin campo: las balas sí le dan
+	z.vida = 5000
+	Garaje.activo = true
+	Garaje.condicion = "cuerpo"
+	johnny.coger("pistola")
+	johnny.disparar(0.0)
+	await get_tree().create_timer(0.6).timeout
+	Garaje.activo = false
+	Garaje.condicion = ""
+	print("campo · con «Sin cuerpo a cuerpo», la pistola: pierde %d (esperado: más de 0)" % (5000 - z.vida))
+	if z.vida == 5000:
+		Captura.fallar("con «Sin cuerpo a cuerpo» no se puede matar al de los tentáculos")
+		return
+	print("campo: TODO BIEN")
+	get_tree().quit()
+
+
+# La luz de los tentáculos, que es su aviso (1 ene; lo llama probar_engendro): a oscuras y con luz, los seis alrededor de Johnny a la vez,
+# de apagados al golpe y otra vez apagados (captura-tentaculos-carga-<oscuras|luz>-NN.png). Que solo crezca hasta el golpe, que esté a tope
+# al darlo, que después se apague, y que no quede ningún aviso rojo en el suelo
+func probar_carga(ellos: Array) -> bool:
+	var antes := Luz.apagada
+	for oscuras in [true, false]:
+		Luz.apagada = not oscuras
+		Luz.evento = 0.85 if oscuras else 0.0
+		for z in ellos:
+			while z.estado in ["aviso", "latigazo"]:
+				await get_tree().physics_frame
+			z.global_position = johnny.global_position + (z.global_position - johnny.global_position).normalized() * 82.0
+			z.espera = z.ESPERA
+		await get_tree().create_timer(0.1).timeout
+		var z0: Node2D = ellos[0]
+		var t := 0.0
+		var n := 0
+		var anterior := 0.0
+		var al_golpe := -1.0
+		var despues := 1.0
+		var toca := [0.03, 0.1, 0.2, 0.28, 0.35, 0.43, 0.5, 0.57, 0.7, 0.88]
+		while t < 1.1:
+			await get_tree().physics_frame
+			t += get_physics_process_delta_time()
+			if z0.estado == "latigazo":
+				al_golpe = maxf(al_golpe, z0.carga)
+				despues = minf(despues, z0.carga)
+			elif al_golpe < 0.0 and z0.carga < anterior - 0.001:
+				Captura.fallar("la luz de los tentáculos baja antes del golpe")
+				return false
+			elif al_golpe >= 0.0:
+				despues = minf(despues, z0.carga)
+			anterior = z0.carga
+			for z in ellos:
+				for hijo in z.get_children():
+					if hijo is Aviso:
+						Captura.fallar("el de los tentáculos sigue avisando en rojo")
+						return false
+			if n < toca.size() and t >= toca[n]:
+				await RenderingServer.frame_post_draw
+				Captura.foto("captura-tentaculos-carga-%s-%02d.png" % ["oscuras" if oscuras else "luz", n])
+				n += 1
+		print("tentaculos: carga en el golpe %.2f y después %.2f (esperado: 1.00 y 0.00)" % [al_golpe, despues])
+		if al_golpe < 0.99 or despues > 0.08:
+			Captura.fallar("la luz de los tentáculos no va con el golpe")
+			return false
+	Luz.evento = 0.0
+	Luz.apagada = antes
+	return true
 
 
 # El inestable (1 ene; lo llama probar_engendro, con los seis ya con la gabardina abierta): que revientan y no dejan cuerpo; el golpe

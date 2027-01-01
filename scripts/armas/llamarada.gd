@@ -34,6 +34,9 @@
 # juntan y bajan, con cristalitos que destellan); alumbra un poco, de azul frío; suelta cristalitos y copos que caen; y,
 # en vez de prenderlos, los enfría (zombi.enfriar): se ponen azules y lentos y, con "congela" segundos de nube, se quedan
 # congelados "congelado" segundos. No hace daño ni empuja. Los jefes se congelan menos (minijefe.enfriar).
+#
+# Al de los tentáculos no le hace nada ninguno (frena_armas): el chorro choca en su campo de fuerza, se corta ahí, como en una
+# pared, y el campo se enciende (frenar). El rayo tampoco salta a él.
 class_name Llamarada
 extends Node2D
 
@@ -110,6 +113,7 @@ var largo_humo := 0.0       # y lo larga que era al soltarla (el humo de la punt
 var saltos := 0             # el rayo: a cuántos zombis más salta la descarga, además del primero (la calidad)
 var abertura := ABRE        # lo que se abre el cono a cada lado (el del rayo, más estrecho)
 var blancos: Array = []     # el rayo: los zombis que toca
+var frenan: Array = []   # los que paran el chorro con su campo de fuerza (frenar)
 var arcos: Array = []       # el rayo: lo que salta de uno a otro, [desde, hasta] (los zombis)
 var forma := 0              # el rayo: cuál de sus zigzags (cambia FORMAS veces por segundo)
 var latigazos: Array = []   # el rayo: los que están saliendo, {"u" (por dónde del tronco), "a", "l", "t", "semilla"}
@@ -193,7 +197,7 @@ func _physics_process(delta: float) -> void:
 	forma = floori(tiempo * FORMAS)
 	if encendida:
 		apagado = -1.0
-		tope = medir()
+		tope = frenar(medir())
 		cola = 0.0
 		largo = minf(largo + alcance / CRECE * delta, tope)
 		Sonido.tocar({"acido": "chorro_acido", "rayo": "rayo", "hielo": "chorro_hielo"}.get(variante, "llamarada"))
@@ -268,6 +272,27 @@ func medir() -> float:
 	return alcance if choque.is_empty() else global_position.distance_to(choque.position)
 
 
+# El campo de fuerza del de los tentáculos: si el chorro le da a alguno, se corta en el borde del primero ("hasta" es donde
+# lo corta ya la pared). Se quedan apuntados (frenan) para encender su campo en cada pellizco
+const CAMPO_SUELO := 54.0   # lo que mide el campo en el suelo
+
+func frenar(hasta: float) -> float:
+	frenan.clear()
+	tope = hasta
+	var u := Vector2.from_angle(angulo)
+	var corta := hasta
+	for zombi in get_tree().get_nodes_in_group("zombis"):
+		if not CampoFuerza.protege(zombi) or not dentro(zombi, get_parent(), u):
+			continue
+		frenan.append(zombi)
+		var p: Vector2 = zombi.global_position - global_position
+		var lado := absf(p.cross(u))
+		if lado < CAMPO_SUELO:
+			corta = minf(corta, maxf(4.0, p.dot(u) - sqrt(CAMPO_SUELO * CAMPO_SUELO - lado * lado)))
+	frenan = frenan.filter(func(z): return (z.global_position - global_position).dot(u) - CAMPO_SUELO <= corta + 1.0)
+	return corta
+
+
 # Un pellizco a todos los zombis que están dentro de la llama (y, uno de cada EMPUJA, con empujón). El ácido, en vez
 # de prenderlos, les deja la herida de ácido; y al jefe de bomberos sí le hace daño, pero por el golpe (su herir() es
 # el de las llamas de los charcos, que no le quita vida), y la herida solo lo tiñe de verde (ArmasCreadas.Herida)
@@ -277,6 +302,10 @@ func quemar() -> void:
 	var u := Vector2.from_angle(angulo)
 	var empuja := ticks % EMPUJA == 1
 	johnny.oir_disparo()   # el fuego se oye: despierta a los que duermen cerca
+	for zombi in frenan:
+		if is_instance_valid(zombi):
+			var desde: Vector2 = global_position + Vector2(0, -ALTURA)
+			zombi.onda_en(zombi.centro_burbuja() + (desde - zombi.centro_burbuja()).normalized() * zombi.radio_burbuja())
 	if variante == "rayo":
 		electrocutar(johnny)
 		return
@@ -286,7 +315,7 @@ func quemar() -> void:
 	if tope < alcance - 1.0 and largo >= tope - 1.0:
 		EfectoSuelo.soltar(sala, "pared-" + cual, global_position + u * tope)
 	for zombi in get_tree().get_nodes_in_group("zombis"):
-		if not dentro(zombi, johnny, u):
+		if CampoFuerza.protege(zombi) or not dentro(zombi, johnny, u):
 			continue
 		# lo que hace el chorro al darle (M59), en el suelo debajo de él (el golpe, a la altura del cuerpo)
 		EfectoSuelo.soltar(sala, "chorro-" + cual, zombi.global_position)
@@ -511,7 +540,7 @@ func buscar_blancos() -> void:
 	var johnny: Node2D = get_parent()
 	var u := Vector2.from_angle(angulo)
 	for zombi in get_tree().get_nodes_in_group("zombis"):
-		if dentro(zombi, johnny, u):
+		if not CampoFuerza.protege(zombi) and dentro(zombi, johnny, u):
 			blancos.append(zombi)
 	var pillados: Array = blancos.duplicate()
 	for zombi in blancos:
@@ -532,7 +561,7 @@ func mas_cercano(desde: Node2D, menos: Array) -> Node2D:
 	var espacio := get_world_2d().direct_space_state
 	for o in get_tree().get_nodes_in_group("zombis"):
 		var d: float = o.global_position.distance_to(desde.global_position)
-		if o in menos or d >= mejor:
+		if o in menos or d >= mejor or CampoFuerza.protege(o):
 			continue
 		if not espacio.intersect_ray(PhysicsRayQueryParameters2D.create(desde.global_position, o.global_position, 1)).is_empty():
 			continue

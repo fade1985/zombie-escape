@@ -108,6 +108,7 @@ const EFECTOS := {
 	"ducha_aire": {"hueco": 300, "notas": [[5200, 1.1, "ruido", 0.03, -1800], [1600, 1.3, "ruido", 0.022, -500, 0.04]]},
 	"portazo": {"notas": [[110, 0.16, "cuadrada", 0.07, -50], [70, 0.22, "triangulo", 0.08, -20, 0.03]]},
 	"clonc": {"hueco": 70, "notas": [[1500, 0.04, "cuadrada", 0.04, -400], [620, 0.16, "triangulo", 0.05, -120, 0.02]]},   # el escudo del antidisturbios
+	"campo": {"hueco": 90, "notas": [[420, 0.16, "triangulo", 0.05, 520], [1900, 0.1, "seno", 0.025, -900, 0.02], [95, 0.14, "triangulo", 0.05, -30]]},   # el campo de fuerza del de los tentáculos
 	"boing": {"hueco": 120, "notas": [[150, 0.22, "triangulo", 0.08, 330], [300, 0.12, "seno", 0.03, 200, 0.06]]},   # la mascota salta o rebota
 	"pisoton": {"notas": [[75, 0.3, "triangulo", 0.12, -40], [150, 0.14, "cuadrada", 0.05, -90]]},   # la mascota cae del salto
 	"cuchillos": {"hueco": 80, "notas": [[1300, 0.1, "sierra", 0.016, -800], [900, 0.08, "sierra", 0.012, -500, 0.05]]},   # el cocinero los lanza

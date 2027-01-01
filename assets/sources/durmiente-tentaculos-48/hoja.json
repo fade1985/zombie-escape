@@ -1,0 +1,12 @@
+{
+  "sprite": "zombi-tentaculos",
+  "lienzo": {"casilla": 96, "pose": 80},
+  "oeste_propio": true,
+  "reposo": {"cintura": 52, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 6},
+    "attack": {"de": "latigazo", "duracion": 0.95, "impacto": 4},
+    "hurt": {"de": "golpe", "duracion": 0.35},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}

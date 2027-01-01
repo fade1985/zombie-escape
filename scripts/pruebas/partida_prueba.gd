@@ -598,6 +598,10 @@
 #   --durmiente-gordo   lo mismo, con el gordo de 48 px, el que escupe (1 ene; captura-venenoso-...) [prueba_varias.gd]
 #   --durmiente-inestable  lo mismo, con el inestable, el de la gabardina (1 ene; sustituye al dinamitero): también el núcleo encendiéndose y
 #                       su explosión morada, a oscuras y con luz (captura-explosivo-...) [prueba_varias.gd]
+#   --durmiente-tentaculos  lo mismo, con el de los tentáculos (1 ene): también su luz cargándose hasta el golpe, a oscuras y con luz, y que no
+#                       avise en rojo (captura-tentaculos-carga-...) [prueba_varias.gd]
+#   --campo-fuerza      el campo de fuerza del de los tentáculos (1 ene): todas las armas a distancia y especiales contra él, los golpes y los
+#                       arrojables (captura-campo-<arma>-N.png) [prueba_varias.gd]
 #   --durmiente-corredor  lo mismo, con el corredor, el zombi rápido (1 ene; captura-rapido-...; sustituye al crío) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
 #   --durmiente-forense, --nomuerto  lo mismo, con los dos de la morgue de la torre (23 dic) [prueba_varias.gd]
@@ -1704,6 +1708,12 @@ func empezar_prueba() -> void:
 	elif "--durmiente-inestable" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("explosivo")
+	elif "--campo-fuerza" in args:
+		set_process(false)   # sin la prueba larga
+		probar_campo_fuerza()
+	elif "--durmiente-tentaculos" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("tentaculos")
 	elif "--durmiente-corredor" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("rapido")

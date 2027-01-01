@@ -73,6 +73,9 @@ func _physics_process(delta: float) -> void:
 			if zombi.has_method("esquivar_bala") and zombi.esquivar_bala(velocidad):
 				tocados.append(zombi)
 				continue
+			if CampoFuerza.protege(zombi):   # (el campo de fuerza del de los tentáculos: ni daño ni empujón)
+				rebotar(zombi)
+				return
 			var fuerza := velocidad.normalized() * EMPUJE * empuje
 			Zombi.critico = critico   # (su número sale en amarillo)
 			Zombi.sin_encoger = sin_encoger
@@ -127,7 +130,7 @@ func chocar(pared := false, sigue := false) -> void:
 		queue_free()
 
 
-# Ha dado en la burbuja de fuego del jefe de bomberos (o en la cúpula del científico): se queda en su borde y rebota con
+# Ha dado en la burbuja de fuego del jefe de bomberos (o en la cúpula del científico, o en el campo del de los tentáculos): se queda en su borde y rebota con
 # el impacto de las paredes (impacto.gd), en colores de fuego (o de cristal) y el doble de grande, con las chispas hacia
 # fuera
 func rebotar(zombi: Node2D) -> void:

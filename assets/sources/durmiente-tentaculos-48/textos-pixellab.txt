@@ -1,0 +1,32 @@
+EL DE LOS TENTÁCULOS A 48 PX (1 ene 2027; para sustituir a zombi-tentaculos-gpt). El cuerpo, del alto de los demás (47); los tentáculos sobresalen.
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones). Estilo: el vecino, el policía y el corredor.
+- tanda1/A (seed 101; también, de estilo, el de antes): "tall thin zombie man... bald head... torn dark grey vest open over a bare green chest and ragged
+  grey trousers, barefoot. Four thick fleshy dusky-pink tentacles with suckers grow out of his upper back and curl up and outwards behind his shoulders".
+- tanda1/B (seed 102): "short messy dark hair... dirty torn white tank top with a little blood... Four thick smooth purple mutant tentacles with
+  lighter violet suckers burst out of his upper back".
+ojos-*.png: los mejores, con los ojos morados pintados a mano.
+El dueño: el A00 con los tentáculos en morado, a mano: tools/durmiente_tentaculos_48_frente.py → morado-A00.png.
+GIRO: rotate_image (1 generación cada una) desde giros/south80.png (lienzo de 80, ojos en blanco): giros/a y b (semillas 11 y 22, con texto: "four purple
+tentacles growing out of his upper back behind the shoulders, two up and two down, always attached to his back"), c y d (33 y 44, sin texto).
+Se usan la d (diagonal de frente y perfil) y la b (de espaldas), las de la izquierda en espejo: tools/durmiente_tentaculos_48_vistas.py → giros/final.
+Personaje para animar: «Durmiente tentaculos 48 final», 214f4e3a-7877-4376-a607-16c37f780fc5 (las 8 vistas de giros/final). Todo con pixminimax.
+ANDAR (12), cinco direcciones y las de la izquierda en espejo; a la primera: "slow heavy walk in place in a seamless looping walk cycle: he lifts one
+bare foot clearly off the ground and steps forward, then the other foot... while the four purple tentacles on his back sway gently up and down; the
+tentacles keep their length and curled shape and never cross in front of his face". Se monta con tools/durmiente_tentaculos_48.py.
+ANDAR, repetido (el dueño: que los tentáculos se agiten más): andar_v1 ("his four purple tentacles writhe and wave strongly like living octopus arms,
+each one curling and uncurling..."), que se usa de lado y de espaldas; de frente y en diagonal no cerraba el bucle: andar_v2 ("one seamless loop that ends
+exactly as it starts: he takes two slow steps in place, one with each bare foot, feet close together, and during those two steps the four purple tentacles
+on his back make one full wave, uncurling outwards and curling back in like octopus arms"). Ese texto es el bueno. v3 y v4, sin usar.
+
+LATIGAZO, GOLPE Y MUERTE (1 ene 2027; animate_character, pixminimax; qué fotogramas valen, en TOMAS de tools/durmiente_tentaculos_48.py)
+- latigazo, 12: "he plants his feet and pulls all four purple tentacles far back and up behind him at the same time, holding them tense, then he leans
+  forward and lashes all four tentacles forward like whips in one fast violent move". De frente le salían seis: latigazo_s1 ("his two left tentacles and
+  his two right tentacles slowly uncurl and stretch upward above his head... no new tentacles ever appear"); la s2, con manos en las puntas, fuera.
+- golpe, 8: en diagonal, el primero. De frente abría la boca con dientes, de perfil se le hacía hocico y de espaldas salía un golpe de cómic ("shot"):
+  golpe_b ("his small mouth stays tightly closed"; "his head keeps exactly the same round shape"; "his bald head tips back over his shoulder blades").
+- muerte, 12, las tres de lado y diagonales, a la primera; en la diagonal de espaldas la cara salía a rayas: la calva, lisa (calva()).
+- De frente y de espaldas: los cuerpos del vecino, el corredor y el policía vestidos con transfer_outfit (v0 a v5), con el segundo par de tentáculos a
+  mano (tools/durmiente_tentaculos_48_cuerpos.py), y las caídas hasta ellos: caida_s (8) y caida_n (16).
+- latigazo de perfil, repetido (el dueño: los cuatro iban por el mismo hombro): el aviso de latigazo_e1 y el golpe de latigazo_e3 ("the near pair swings
+  forward on the near side of his body and the far pair swings forward on the far side of his body, partly hidden behind his head and chest, all four
+  pointing to the right like spears; his head stays clear in the middle"). La e2, sin usar.

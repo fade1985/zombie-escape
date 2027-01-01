@@ -75,6 +75,9 @@ static func estallido(zombi: Node2D, tipo: String, dano: float, quema := 1.0) ->
 		if otro == zombi or otro.global_position.distance_to(donde) > Armas.TRUCO.estallido + otro.radio \
 				or tapado(zombi, donde, otro.global_position):
 			continue
+		if CampoFuerza.protege(otro):   # (el campo de fuerza del de los tentáculos)
+			otro.onda_en(otro.centro_burbuja() + (donde - otro.global_position).normalized() * otro.radio_burbuja())
+			continue
 		match tipo:
 			"llama":
 				if not otro.get("inmune_fuego"):

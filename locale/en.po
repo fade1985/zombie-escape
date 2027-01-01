@@ -382,8 +382,8 @@ msgid "El de los tentáculos"
 msgstr "The Tentacle Guy"
 
 #: scripts/datos/bestiario.gd
-msgid "Apenas se mueve, pero cuando marca la raya roja, no te quedes en ella."
-msgstr "He barely moves, but when he marks a red line, don't stand on it."
+msgid "Un campo de fuerza le para las balas y los chorros: a golpes, o con algo que lanzarle. Cuando más le brillen los tentáculos, apártate."
+msgstr "A force field stops bullets and sprays: hit him up close, or throw something at him. When his tentacles glow brightest, step back."
 
 #: scripts/datos/bestiario.gd
 msgid "El gordo"

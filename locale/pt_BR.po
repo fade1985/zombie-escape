@@ -382,8 +382,8 @@ msgid "El de los tentáculos"
 msgstr "O dos tentáculos"
 
 #: scripts/datos/bestiario.gd
-msgid "Apenas se mueve, pero cuando marca la raya roja, no te quedes en ella."
-msgstr "Quase não se mexe, mas quando marca a linha vermelha, não fique em cima dela."
+msgid "Un campo de fuerza le para las balas y los chorros: a golpes, o con algo que lanzarle. Cuando más le brillen los tentáculos, apártate."
+msgstr "Um campo de força para as balas e os jatos: só na pancada, ou jogando algo nele. Quando os tentáculos brilharem mais forte, saia de perto."
 
 #: scripts/datos/bestiario.gd
 msgid "El gordo"
