@@ -14,9 +14,10 @@ OJOS = {'south': [(36, 30, CLARO), (37, 30, OSCURO), (42, 30, CLARO), (43, 30, O
         'south-east': [(41, 29, CLARO), (42, 29, OSCURO), (45, 29, CLARO), (46, 29, OSCURO)],
         'east': [(43, 30, OSCURO), (44, 30, CLARO)]}
 PINTA = {'south-east': [(47, 30, NEGRO)],
-         'east': [(34, 35, NEGRO), (35, 30, HONDO), (35, 31, HONDO), (36, 30, PELO)],
-         'north-east': [(x, 28, PELO) for x in range(37, 43)] + [(x, 29, HONDO if x in (38, 41) else PELO) for x in range(37, 42)]
-         + [(37, 30, HONDO), (38, 30, HONDO), (40, 30, HONDO)],
+         'east': [(34, 35, NEGRO), (35, 30, HONDO), (35, 31, HONDO), (36, 30, PELO), (36, 31, PELO)],
+         # (el pelo entero, desde el borde de atrás hasta la oreja, y la patilla hasta la barba: el dueño, «pierde pelo sin ningún sentido»)
+         'north-east': [(x, 28, PELO) for x in range(35, 42)] + [(x, 29, HONDO if x in (37, 40) else PELO) for x in range(35, 42)]
+         + [(x, 30, HONDO) for x in (36, 37, 39, 40, 41)] + [(38, 30, PELO)] + [(43, y, HONDO) for y in range(28, 32)],
          'north': [(x, 29, PELO) for x in range(35, 45)] + [(x, 30, HONDO if x % 3 == 0 else PELO) for x in range(35, 45)]
          + [(x, 31, HONDO) for x in (35, 37, 38, 40, 41, 43, 44)]}
 
