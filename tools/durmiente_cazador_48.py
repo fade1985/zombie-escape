@@ -540,6 +540,28 @@ def es_piel(c):
     return c[1] > c[0] + 8 and c[1] > c[2] + 8
 
 
+# La luz del juego dejaba casi negras las hachas, la gorra y la ropa (1 ene, el dueño: más claro): el acero, bastante; lo demás, lo justo. El
+# contorno, los filos, los ojos y la piel, como estaban
+ACERO = {(72, 72, 68): (158, 163, 168), (62, 70, 74): (132, 141, 152)}
+CLAREA = {'gris': 1.45, 'rojo': 1.28, 'vaquero': 1.45, 'marron': 1.5}
+
+
+def aclara(f):
+    f = f.copy()
+    for y in range(f.height):
+        for x in range(f.width):
+            c = f.getpixel((x, y))
+            r, g, b = c[:3]
+            if not c[3] or max(r, g, b) < 21 or min(r, g, b) > 120 or es_piel(c) or b > g * 1.5 and b > 150:
+                continue
+            if c[:3] in ACERO:
+                f.putpixel((x, y), ACERO[c[:3]] + (255,))
+                continue
+            que = 'rojo' if r > 2.2 * g else 'marron' if r > b + 10 else 'vaquero' if b > r + 8 else 'gris'
+            f.putpixel((x, y), tuple(min(255, round(v * CLAREA[que])) for v in (r, g, b)) + (255,))
+    return f
+
+
 def muestra(anim, ruta, caja=(11, 4, 73, 76), final=0):   # las cinco direcciones a la vez, para enseñarlas
     tomas = [[Image.open(f'{L}{anim}/{d}/{n}').convert('RGBA') for n in sorted(os.listdir(f'{L}{anim}/{d}'))] for d in DIRS]
     fotos = []
@@ -558,7 +580,7 @@ if __name__ == '__main__':
         shutil.rmtree(L + cual, ignore_errors=True)
         os.makedirs(L + cual)
         for d in DIRS:
-            f, pie = hace(d), GUARDIA[d][1]
+            f, pie = aclara(hace(d)), GUARDIA[d][1]
             baja = f.copy()                                 # (la guardia respira: el torso, un píxel más abajo, y vuelta)
             baja.paste((0, 0, 0, 0), (0, 0, 84, pie + 1))
             baja.alpha_composite(f.crop((0, 0, 84, pie)), (0, 1))
@@ -575,7 +597,7 @@ if __name__ == '__main__':
             for q in filter(None, (d, oeste)):
                 os.makedirs(f'{L}{anim}/{q}')
             for n, k in enumerate(ORDEN[anim, d]):
-                f = abre(anim, d, k)
+                f = aclara(abre(anim, d, k))
                 f.save(f'{L}{anim}/{d}/frame_{n:03d}.png')
                 if oeste:
                     f.transpose(Image.FLIP_LEFT_RIGHT).save(f'{L}{anim}/{oeste}/frame_{n:03d}.png')
