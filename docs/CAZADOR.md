@@ -106,8 +106,8 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 
 ## Cómo se cubre (1 ene 2027, el dueño: «como el de los tentáculos»)
 
-- Con el mismo **campo de fuerza morado** (`efectos/campo_fuerza.gd`): **solo se ve el trozo donde le dan**, con una onda que se abre desde el impacto, nunca la
-  cúpula entera (el dueño; los dos igual; hasta dónde se ve, `zona` en su shader). Antes, unas chispas.
+- Con el mismo **campo de fuerza morado** (`efectos/campo_fuerza.gd`): solo se ve cuando algo choca en él, y se enciende por donde le dan. Antes, unas chispas.
+  Se probó a enseñar solo el trozo del impacto, sin la cúpula, en los dos (1 ene 2027, commits 6a05dae6a y 1f02a9cc2): al dueño no le gustó y se volvió a esta.
 - **Lo para todo:** armas a distancia y especiales (`frena_armas`), y también los golpes y los arrojables (`parar`), que al de los tentáculos sí le hacen daño.
 - **Atrapado o ciego no lo lleva** (es cuando se le puede pegar), **ni invisible**: a oscuras, el destello diría dónde está.
 - Prueba: `--campo-cazador` (todas las armas, un golpe, una granada, atrapado e invisible).

@@ -154,7 +154,7 @@ en una línea.
   hereda de `zombi_ojos.gd`; misma vida, velocidad y daño. Su aviso es la luz de los tentáculos, `carga`, de 0 a 1: se encienden poco a poco mientras
   espera, `ESPERANDO`, a tope en el golpe, `lucir`, y luego se apagan; llega al shader en el verde de `self_modulate`; sin nada rojo en el suelo, y el
   inestable tampoco. El golpe es el de su dibujo (el dueño: nada de tentáculos largos pintados con código, que llegaban a 220): `LARGO` 78, en un
-  `ABANICO` hacia donde apuntó. Le protege un campo de fuerza, `efectos/campo_fuerza.gd` (+ `campo_fuerza.gdshader`; solo se ve el trozo donde algo choca, nunca la burbuja entera; también lo lleva el cazador): las armas a
+  `ABANICO` hacia donde apuntó. Le protege un campo de fuerza, `efectos/campo_fuerza.gd` (+ `campo_fuerza.gdshader`; solo se ve donde algo choca): las armas a
   distancia y las especiales no le hacen nada (`frena_armas`, que miran con `CampoFuerza.protege`: `bala.gd`, `explosion.gd` con `de_arma`, la del lanzagranadas,
   `llamarada.gd`, que además corta el chorro en el campo, `frenar`, y `armas_creadas.gd`); los golpes y los arrojables, sí. En el garaje del reto «Sin cuerpo a cuerpo»
   no lleva campo, que sería imposible matarlo. El cazador se cubre con el mismo (`docs/CAZADOR.md`). Pruebas `--durmiente-tentaculos`, `--tentaculos` y `--campo-fuerza`),

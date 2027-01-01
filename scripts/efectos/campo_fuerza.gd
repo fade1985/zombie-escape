@@ -1,7 +1,7 @@
-# El campo de fuerza del sleeper de los tentáculos y del cazador (1 ene 2027, el dueño): una burbuja morada, como el mutágeno,
-# de la que solo se ve el trozo donde choca algo, nunca entera: salta un destello y se abre una onda que enseña sus celdas y su
-# borde. La pinta su shader (escenas/personajes/campo_fuerza.gdshader), en pixel art y sin que le afecte la penumbra. Va de
-# hijo de quien lo lleva, con el centro en el de la burbuja. Apagado, no se dibuja.
+# El campo de fuerza del zombi de los tentáculos (1 ene, el dueño): una burbuja morada, como el mutágeno, que solo se ve
+# cuando algo choca en ella. Donde le dan salta un destello y de ahí corre una onda por toda la burbuja, que enseña sus
+# celdas y su borde mientras pasa. La pinta su shader (escenas/personajes/campo_fuerza.gdshader), en pixel art y sin que
+# le afecte la penumbra. Va de hijo del zombi, con el centro en el de la burbuja. Apagado, no se dibuja.
 class_name CampoFuerza
 extends Node2D
 
