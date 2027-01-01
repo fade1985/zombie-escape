@@ -839,7 +839,7 @@ const SALAS := {
 	}},
 	"dormitorio-cazador": {"colocados": {
 		"abajo": [["wardrobe", 1.6], ["nightstand", 8.1], ["doublebed", 10.5], ["nightstand", 12.9], ["desk", 15.6], ["bookcase", 18.8], ["storageshelf", 5.2]],
-		"arriba": [["wardrobe", 1.6], ["nightstand", 8.1], ["doublebed", 10.5], ["nightstand", 12.9], ["desk", 15.6], ["bookcase", 18.8]],
+		"arriba": [["wardrobe", 1.6], ["nightstand", 8.1], ["doublebed", 10.5], ["nightstand", 12.9], ["desk", 15.2], ["plant", 20.0]],
 	}},
 	"bano-cazador": {"colocados": {
 		"abajo": [["showertray", 1.0, "libre", 0.5], ["staffsink", 2.5, "derecha"], ["stafftoilet", 6.0, "derecha"]],
