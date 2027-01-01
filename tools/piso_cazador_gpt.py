@@ -1,7 +1,7 @@
 """Las paredes y los suelos del piso del cazador (1 ene 2027, el dueño), de GPT (assets/sources/cazador-gpt/), reducidos mezclando
 colores, como los muebles (tools/muebles_gpt.py). mapa.gd los usa por ESTILO_FIJO ("<uso>-cazador").
 El salón de trofeos, bloques de piedra caliza y tarima de roble envejecido; el dormitorio, piedra oscura y tarima color miel; la
-cocina, tablas de pino y losas de pizarra. El rodapié, en todos, de nogal.
+cocina, tablas de pino y losas de pizarra; el baño, piedra redondeada y losas con la junta clara. El rodapié, en todos, de nogal.
 
   py tools/piso_cazador_gpt.py   → assets/sprites/pared-, techo- y suelo-<uso>-cazador.png (y sus .json)
 Después, importar en Godot (--headless --path . --import).
@@ -54,11 +54,19 @@ def pared(uso, origen, ancho, desde=0, juntas=False):
     guardar(techo, 'techo-%s-cazador' % uso)
 
 
-def suelo(uso, origen, lado, corrido=0, junta=None, sigue=()):
+def suelo(uso, origen, lado, corrido=0, junta=None, sigue=(), losas=()):
     """El trozo que se repite. "corrido": lo que se baja la imagen para que la línea entre tablas caiga en un píxel justo.
     "junta": si las losas de abajo no siguen en las de arriba, el color de la junta que se dibuja en la última fila, menos en
-    "sigue" (de qué columna a cuál), donde la losa es la misma a los dos lados"""
-    im = ImageChops.offset(Image.open(FUENTES + origen).convert('RGB'), corrido, corrido)
+    "sigue" (de qué columna a cuál), donde la losa es la misma a los dos lados.
+    "losas": las que se copian enteras encima del corte de la derecha con la izquierda, donde las dos mitades eran de otro color:
+    (x, y) de la que se copia y la fila (y) donde va; miden 200 × 100 en la imagen de GPT (197
+    sin la junta de la derecha, que ya está)"""
+    im = Image.open(FUENTES + origen).convert('RGB')
+    copias = [(im.crop((x, y, x + 197, y + 100)), fila) for x, y, fila in losas]
+    for losa, fila in copias:
+        im.paste(losa, (im.width - 100, fila))
+        im.paste(losa, (-100, fila))
+    im = ImageChops.offset(im, corrido, corrido)
     im = reducir(im, lado, lado, True)
     if junta:
         for x in range(lado):
@@ -79,3 +87,6 @@ if __name__ == '__main__':
     # la cocina: cinco tablas anchas de pino y losas de pizarra
     pared('cocina', 'cocina-pared-gpt.webp', 72)
     suelo('cocina', 'cocina-suelo-gpt.webp', 128, 0, (72, 60, 46), (57, 85))
+    # el baño: piedras redondeadas de río y losas iguales con la junta clara
+    pared('bano', 'bano-pared-gpt.webp', 72)
+    suelo('bano', 'bano-suelo-gpt.webp', 128, 1, losas=((200, 400, 300), (0, 200, 500)))

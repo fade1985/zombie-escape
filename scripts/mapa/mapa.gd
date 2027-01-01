@@ -69,7 +69,7 @@ const GARAJE := preload("res://assets/sprites/garaje-gpt.png")   # el garaje del
 # horizontal (tools/suelo_salon.py), para que no se confunda con el del pasillo (que sigue con el de siempre)
 const ESTILO_FIJO := {"dormitorio-matrimonio": ["-matrimonio", "-matrimonio"], "dormitorio-individual": ["-individual", "-individual"], "cocina": ["-pisos", "-pisos"], "salon": ["-pisos", "-pisos"],
 	# el piso del cazador: el salón de trofeos, con piedra caliza y tarima de roble viejo, de GPT (tools/piso_cazador_gpt.py), y el
-	# dormitorio, con piedra oscura y tarima color miel; la cocina, con tablas de pino y losas de pizarra
+	# dormitorio, con piedra oscura y tarima color miel; la cocina, con tablas de pino y losas de pizarra (el baño, en su rama)
 	"salon-cazador": ["-cazador", "-cazador"], "cocina-cazador": ["-cazador", "-cazador"], "dormitorio-cazador": ["-cazador", "-cazador"]}
 const ESTILO_DE := {"salon": "salon", "jefe": "salon", "cocina": "cocina", "dormitorio": "dormitorio", "bano": "bano"}
 # Las salas de las tiendas del centro comercial: [suelos (uno al azar), pared]. Sprites suelo-<x>, pared-<x> y
@@ -436,9 +436,10 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 				continue
 			var estilo: String = ESTILO_DE[s.uso]
 			if estilo == "bano":
-				# los baños de los pisos, siempre de azulejo verde con baldosa hidráulica ("-pisos", de GPT: tools/dormitorios.py); los
-				# aseos de las tiendas, unos según dónde caen
-				estilos[s.id] = textura("bano", "-pisos", "-pisos") if not tienda else \
+				# los baños de los pisos, siempre de azulejo verde con baldosa hidráulica ("-pisos", de GPT: tools/dormitorios.py), menos
+				# el del cazador, de piedra; los aseos de las tiendas, unos según dónde caen
+				var de_piso := "-cazador" if s.get("tipo", "") == "cazador" else "-pisos"
+				estilos[s.id] = textura("bano", de_piso, de_piso) if not tienda else \
 					textura("bano", "-a" if h % 2 else "-b", "-a" if (h >> 1) % 2 else "-b")
 			else:
 				# el suelo y la pared, los de su tipo si los tiene fijos (ESTILO_FIJO) y si no, unos según dónde cae la habitación
