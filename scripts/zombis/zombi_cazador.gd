@@ -8,12 +8,11 @@
 #     esa lámpara se apaga y se enciende otra en otra estancia.
 #   - Al morir vuelve la luz y suelta la llave del armero y del baúl (partida.soltar_llave_cazador).
 # El juego no explica nada de esto a propósito: se descubre jugando.
-# El dibujo es PRESTADO (el vecino con la camisa roja, tools/cazador_prestado.py) y las hachas las pinta hachas_cazador.gd: se
-# cambiarán por el suyo cuando se haga en PixelLab.
+# Su dibujo, un leñador a 48 px hecho en PixelLab: tools/durmiente_cazador_48.py y tools/hoja_112.py durmiente-cazador-48. Con las hachas
+# cruzadas (andar y guardia) lo para todo; caídas (atrapado y ciego), se le puede pegar. Mientras pone un cepo no las lleva.
 extends "res://scripts/zombis/zombi_ojos.gd"
 
 const CEPO := preload("res://scripts/zombis/cepo.gd")
-const HACHAS := preload("res://scripts/zombis/hachas_cazador.gd")
 const NIEBLA := preload("res://scripts/zombis/niebla_cazador.gd")
 
 const CORRE := 182.0          # persiguiendo (Johnny anda a 210)
@@ -26,8 +25,11 @@ const DESCANSO := 0.45        # tras un hachazo que no da
 const DESCANSO_DA := 0.8      # y tras uno que da: que Johnny pueda apartarse
 const DESCANSO_INVISIBLE := 1.5
 const CADA_CEPO := 3.5        # segundos entre cepo y cepo
-const PONIENDO := 0.45        # lo que se para a ponerlo
+const PONIENDO := 0.45        # lo que se para a ponerlo...
+const EN_EL_SUELO := 0.22     # ...y cuándo lo deja: con las manos en el suelo
 const CEPOS := 4              # los que puede haber a la vez (si pone otro, se quita el más viejo)
+# el pie que no mueve al forcejear, a los lados de su centro: ahí se le cierra el cepo (las del oeste, al revés)
+const PIE_ATRAPADO := {"s": 8.0, "se": 12.0, "e": 0.0, "ne": -10.0, "n": 12.0, "no": 10.0, "o": 0.0, "so": -12.0}
 const ESFUMARSE := 1.3        # lo que tarda en desaparecer a media vida
 const A_OSCURAS := 0.13       # la oscuridad de más con las luces apagadas (Luz.evento)
 const EN_LA_LUZ := 0.75       # se ciega dentro de esta parte de lo que alumbra la lámpara (la que se ve clara)
@@ -37,13 +39,12 @@ var fase := 1                 # 1: a la vista, con cepos; 2: invisible
 var vulnerable := 0.0         # lo que le queda sin poder parar los golpes
 var visto := 1.0              # lo que se le ve (0: invisible)
 var t_estado := 0.0
-var dado := false             # si este hachazo ya ha caído
+var dado := false             # si este hachazo ya ha caído (o si este cepo ya está puesto)
 var descanso := 0.0
 var cepo_t := 1.5
 var cepos: Array = []
 var lamparas: Array = []      # las que valen en este piso (las de luz/lampara.gd)
 var encendida: Node2D = null  # la única que luce a oscuras
-var hachas: Node2D
 var niebla: Node2D
 
 
@@ -54,9 +55,6 @@ func _ready() -> void:
 	velocidad = CORRE * Alerta.velocidad() / Alerta.BASE
 	super()
 	agente.max_speed = velocidad
-	hachas = HACHAS.new()
-	hachas.cazador = self
-	add_child(hachas)
 	niebla = NIEBLA.new()
 	niebla.cazador = self
 	add_child(niebla)
@@ -114,7 +112,8 @@ func andar(delta: float, johnny: Node2D) -> void:
 	if descanso > 0.0:
 		pedir_velocidad(Vector2.ZERO)
 		mirar_hacia(johnny.global_position - global_position)
-		poner_animacion("reposo")
+		sprite.speed_scale = 1.0
+		poner_animacion("guardia")
 		return
 	var distancia := distancia_a(johnny)
 	if distancia < radio + johnny.RADIO + alcance and se_ve(johnny):
@@ -122,17 +121,18 @@ func andar(delta: float, johnny: Node2D) -> void:
 		t_estado = 0.0
 		dado = false
 		mirar_hacia(johnny.global_position - global_position)
-		sprite.speed_scale = 1.6
+		sprite.speed_scale = 1.0
 		poner_animacion("ataque", true)
 		Sonido.tocar("barrido")
 		return
 	if fase == 1 and cepo_t <= 0.0 and distancia > 90.0 and not en_puerta():
 		estado = "poniendo"
 		t_estado = 0.0
+		dado = false
 		sprite.speed_scale = 1.0
-		poner_animacion("reposo")
+		poner_animacion("poner", true)
 		return
-	sprite.speed_scale = 1.7   # (corre: su dibujo prestado solo anda)
+	sprite.speed_scale = 1.0 if fase == 1 else CORRE_INVISIBLE / CORRE
 	ir_hacia(delta, camino_hacia(johnny.global_position), velocidad if fase == 1 else velocidad * CORRE_INVISIBLE / CORRE)
 
 
@@ -154,13 +154,14 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 				estado = "andar"
 		"poniendo":
 			pedir_velocidad(Vector2.ZERO)
-			if t_estado >= PONIENDO:
+			if not dado and t_estado >= EN_EL_SUELO:
+				dado = true
 				poner_cepo()
+			if t_estado >= PONIENDO:
 				estado = "andar"
 		"cepo", "ciego":
 			pedir_velocidad(Vector2.ZERO)
 			vulnerable -= delta
-			sprite.position.x = roundf(sin(tiempo * 40.0)) * 2.0   # (forcejea)
 			if randf() < 8.0 * delta:
 				Particulas.soltar(self, global_position + Vector2(randf_range(-10, 10), -altura * 0.75), Vector2(randf_range(-15, 15), -35),
 					Color("#ffd23f"), 2, 0.45)
@@ -206,14 +207,13 @@ func quedar_vulnerable(como: String) -> void:
 	pedir_velocidad(Vector2.ZERO)
 	velocity = Vector2.ZERO
 	sprite.speed_scale = 1.0
-	poner_animacion("golpe", true)
+	poner_animacion("atrapado" if como == "cepo" else "ciego", true)
 	destellar()
 	Sonido.tocar("alarido")
 
 
 func recuperarse() -> void:
 	vulnerable = 0.0
-	sprite.position.x = 0.0
 	estado = "andar"
 	descanso = 0.0
 	if fase == 2:
@@ -303,11 +303,11 @@ func mirar_media_vida() -> void:
 		return
 	fase = 2
 	vulnerable = 0.0
-	sprite.position.x = 0.0
 	arder_t = 0.0
 	estado = "esfumarse"
 	t_estado = 0.0
-	poner_animacion("reposo")
+	sprite.speed_scale = 1.0
+	poner_animacion("guardia")
 	quitar_cepos()   # (a oscuras no se verían)
 	Sonido.tocar("apagon")
 	Sonido.tocar("rugido")
@@ -323,7 +323,6 @@ func morir() -> void:
 		vida = 1   # (mirar_media_vida le deja la mitad)
 		return
 	vulnerable = 0.0
-	sprite.position.x = 0.0
 	visto = 1.0
 	quitar_cepos()
 	if fase == 2:

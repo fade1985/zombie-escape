@@ -98,7 +98,7 @@
 #                       (--nivel, --semilla; docs/BOT.md)                                   [prueba_bot.gd]
 #                       Con --bot-carrera X, una partida de una carrera (partidas seguidas con el guardado
 #                       user://carrera-X; --nueva lo empieza de cero, --despistado no vuelve al ordenador)
-#   --cepos       los dibujos del cepo del cazador: abiertos y cerrados en el pie de Johnny y en el suyo (captura-cepos.png)
+#   --cepos       los dibujos del cazador en cada estado y los de su cepo, con Johnny pillado en otro (captura-cepos-*.png)
 #   --combate-cazador   el combate del cazador, regla a regla: dormido, lo para todo, cepos, invisible, lámparas y la llave. Con
 #                       --jugado (y --fixed-fps 60 delante), lo juega entero y dice si se gana y lo que quita (--arma, --semilla) [prueba_bot.gd]
 #   --pelea-cazador     (con --fixed-fps 60 delante, para que vaya a toda prisa) el piso del cazador y uno normal, llenos de

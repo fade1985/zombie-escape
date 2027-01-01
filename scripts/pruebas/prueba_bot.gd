@@ -1426,23 +1426,35 @@ func probar_cazador() -> void:
 	get_tree().quit()
 
 
-# Los dibujos del cepo del cazador, con luz: dos abiertos, y uno cerrado en el pie de Johnny y otro en el del cazador
+# Los dibujos del cazador y de su cepo, con luz (en el pasillo): una foto por estado, con Johnny pillado en otro cepo al lado
 func probar_cepos() -> void:
 	var c := await ir_al_piso_del_cazador()
-	c.set_physics_process(false)
 	johnny.modo = "quieto"
-	johnny.position = mapa.sitio.apt.salas[mapa.zona_en(c.position)].centro + Vector2(-25, -30)
-	c.position = johnny.position + Vector2(120, 0)
-	for x in [-70, 0, 60, 120]:
-		var cepo: Node2D = c.CEPO.new()
-		cepo.position = johnny.position + Vector2(x, 0)
-		mapa.add_child(cepo)
-		cepo.set_physics_process(false)
-		if x in [0, 120]:
-			cepo.cerrar()
-	await get_tree().create_timer(0.5).timeout
-	Captura.foto("captura-cepos.png")
-	await get_tree().create_timer(0.1).timeout
+	var pasillo: Dictionary = mapa.sitio.apt.salas.filter(func(s): return s.nombre == "Pasillo")[0]
+	var medio: Vector2 = Vector2(pasillo.c0 + pasillo.ancho / 2.0, pasillo.f0 + pasillo.fondo / 2.0) * mapa.CASILLA
+	c.dormido = false
+	c.set_physics_process(false)
+	johnny.position = medio + Vector2(-60, 20)
+	c.position = medio + Vector2(70, 20)
+	for par in [["reposo", "n"], ["guardia", "s"], ["guardia", "o"], ["andar", "so"], ["andar", "o"], ["ataque", "o"], ["poner", "s"],
+			["atrapado", "s"], ["atrapado", "so"], ["atrapado", "o"], ["atrapado", "no"], ["atrapado", "n"], ["ciego", "s"], ["muerte", "so"]]:
+		c.direccion = par[1]
+		c.poner_animacion(par[0], true)
+		var cepos := []
+		for x in ([0, 130] if par[0] == "atrapado" else [65]):
+			var cepo: Node2D = c.CEPO.new()
+			cepo.position = johnny.position + Vector2(x, 0)
+			mapa.add_child(cepo)
+			cepo.set_physics_process(false)
+			if par[0] == "atrapado":
+				cepo.cerrar(c.PIE_ATRAPADO[par[1]] if x else null)
+			cepos.append(cepo)
+		await get_tree().create_timer(0.9 if par[0] == "muerte" else 0.25).timeout
+		print("Cepos: %s_%s en la foto, %s" % [par[0], par[1], c.get_global_transform_with_canvas().origin.round()])
+		Captura.foto("captura-cepos-%s-%s.png" % par)
+		await get_tree().create_timer(0.05).timeout
+		for cepo in cepos:
+			cepo.queue_free()
 	get_tree().quit()
 
 

@@ -1,0 +1,15 @@
+{
+  "sprite": "zombi-cazador",
+  "lienzo": {"casilla": 96, "pose": 84},
+  "oeste_propio": true,
+  "reposo": {"cintura": 50, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "correr", "fps": 12},
+    "guardia": {"de": "guardia", "fps": 3, "bucle": true},
+    "attack": {"de": "hachazo", "duracion": 0.42, "impacto": 3},
+    "poner": {"de": "poner", "duracion": 0.45},
+    "atrapado": {"de": "atrapado", "fps": 10, "bucle": true},
+    "ciego": {"de": "ciego", "fps": 7, "bucle": true},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}

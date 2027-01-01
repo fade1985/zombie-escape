@@ -502,6 +502,44 @@ def abre(anim, d, k):
     return {'south': hachas_de_frente, 'south-east': hachas_de_diagonal, 'east': hachas_de_lado}.get(d, lambda i: i)(f)
 
 
+# ── De pie ── "rotaciones", con nuestras hachas (las poses de giros/final llevaban las suyas), y "guardia", parado y con las hachas cruzadas
+# (lo que hace entre hachazo y hachazo: con ellas bajadas parecería que se le puede pegar): el torso de la carrera sobre las piernas de pie
+PIE = {'north': par([(12, 54, 31, 66)], ((28, 57), SO, SE, 1, 'detras')),
+       'north-east': ([(28, 57, 34, 65), (52, 55, 64, 66)], [((32, 58), ABAJO, IZQ, 1, 'detras'), ((52, 58), DER, ABAJO, 2, 'detras')])}
+# por dirección: la fila del cinturón en la carrera y en la pose de pie, lo que se corre a los lados, y de dónde a dónde van las piernas y las botas
+GUARDIA = {'south': (52, 53, 0, (34, 49), (32, 51)), 'south-east': (50, 51, -1, (35, 48), (35, 51)), 'east': (52, 53, -2, (33, 48), (32, 49)),
+           'north-east': (49, 50, -1, (34, 48), (34, 50)), 'north': (49, 50, 0, (34, 49), (32, 51))}
+
+
+def de_pie(d):
+    if d in ('south', 'south-east', 'east'):
+        return muere(d, 1 if d == 'east' else 0)
+    f = Image.open(f'assets/sources/durmiente-cazador-48/giros/final/{d}.png').convert('RGBA')
+    return cambia(f.crop((-2, -2, 82, 82)), *PIE[d])
+
+
+def guardia(d):
+    corre, pie, dx, piernas, botas = GUARDIA[d]
+    if d == 'east':                                         # (las de haber puesto el cepo, sin el brazo que las tapaba)
+        abajo = cambia(abre('poner', d, ORDEN['poner', d][5]), [(30, 50, 39, 60, True)], [], [(35, 54, 39, 60, 'vaquero')])
+    else:
+        abajo = Image.open(f'assets/sources/durmiente-cazador-48/giros/final/{d}.png').convert('RGBA').crop((-2, -2, 82, 82))
+    sale = Image.new('RGBA', (84, 84))
+    for y in range(pie, 84):
+        a, b = piernas if y < 67 else botas
+        for x in range(a, b + 1):
+            c = abajo.getpixel((x, y))
+            if c[3]:
+                sale.putpixel((x, y), (0, 0, 0, 255) if x in (a, b) or es_piel(c) else c)
+    arriba = abre('correr', d, ORDEN['correr', d][4]).crop((0, 0, 84, corre))
+    sale.alpha_composite(arriba.crop((-dx, corre - pie, 84 - dx, corre)).crop((0, 0, 84, pie)))
+    return sale
+
+
+def es_piel(c):
+    return c[1] > c[0] + 8 and c[1] > c[2] + 8
+
+
 def muestra(anim, ruta, caja=(11, 4, 73, 76), final=0):   # las cinco direcciones a la vez, para enseñarlas
     tomas = [[Image.open(f'{L}{anim}/{d}/{n}').convert('RGBA') for n in sorted(os.listdir(f'{L}{anim}/{d}'))] for d in DIRS]
     fotos = []
@@ -516,6 +554,20 @@ def muestra(anim, ruta, caja=(11, 4, 73, 76), final=0):   # las cinco direccione
 
 
 if __name__ == '__main__':
+    for cual, hace in (('rotaciones', de_pie), ('guardia', guardia)):
+        shutil.rmtree(L + cual, ignore_errors=True)
+        os.makedirs(L + cual)
+        for d in DIRS:
+            f, pie = hace(d), GUARDIA[d][1]
+            baja = f.copy()                                 # (la guardia respira: el torso, un píxel más abajo, y vuelta)
+            baja.paste((0, 0, 0, 0), (0, 0, 84, pie + 1))
+            baja.alpha_composite(f.crop((0, 0, 84, pie)), (0, 1))
+            for q in {d, d.replace('east', 'west')}:
+                if cual == 'guardia':
+                    os.makedirs(f'{L}{cual}/{q}')
+                for n, g in enumerate((f, baja) if cual == 'guardia' else (f,)):
+                    g = g if q == d else g.transpose(Image.FLIP_LEFT_RIGHT)
+                    g.save(f'{L}{cual}/{q}/frame_{n:03d}.png' if cual == 'guardia' else f'{L}{cual}/{q}.png')
     for anim in ('correr', 'hachazo', 'poner', 'atrapado', 'ciego', 'muerte'):
         shutil.rmtree(L + anim, ignore_errors=True)
         for d in DIRS:

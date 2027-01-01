@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		if not suelto:
 			suelto = d > APARTA
 		elif d < PISA_EL and cazador.inmune():
-			cerrar()
+			cerrar(cazador.PIE_ATRAPADO.get(cazador.direccion, 0.0))
 			cazador.global_position = global_position
 			cazador.caer_en_cepo()
 			return
@@ -64,12 +64,15 @@ func _physics_process(delta: float) -> void:
 		johnny.recibir_dano(DANO, cazador if is_instance_valid(cazador) else null)
 
 
-func cerrar() -> void:
+# "pie": lo que queda a un lado el pie que agarra (el cazador; zombi_cazador.PIE_ATRAPADO)
+func cerrar(pie: Variant = null) -> void:
 	cerrado = true
 	t = 0.0
 	Sonido.tocar("clonc")
 	Sonido.tocar("tijeras")
 	pintar()
+	if pie != null:
+		dibujo.position += Vector2(pie, 6)   # (sus pies, un poco más abajo que los de Johnny)
 
 
 func pintar() -> void:

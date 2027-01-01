@@ -1,6 +1,6 @@
 # El cazador: el durmiente del piso del cazador
 
-**Programado el 1 ene 2027 con un dibujo prestado**, sin gastar PixelLab: se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». Falta su
+**Programado el 1 ene 2027, y desde ese mismo día con su dibujo**, sin gastar PixelLab: se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». Falta su
 dibujo, que espera a que se renueve PixelLab (31 ene 2027: quedaban 155 generaciones y el dueño no quiere dejarlo a medias). El piso
 (`docs/CODIGO.md`, «El piso del cazador») aún no sale en la partida (`Planta.piso_cazador`, a 0).
 
@@ -42,9 +42,12 @@ durabilidad. Si Johnny lleva ya dos armas a distancia, primero tiene que soltar 
 |---|---|
 | `scripts/zombis/zombi_cazador.gd` (y su escena) | El combate entero; los números, arriba del todo |
 | `scripts/zombis/cepo.gd` | El cepo: se cierra con el primero que lo pisa. Con el cazador, solo cuando ya se ha apartado de él |
-| `scripts/zombis/hachas_cazador.gd` | Las hachas, **provisionales**: cruzadas mientras lo para todo, caídas cuando se le puede pegar |
 | `scripts/zombis/niebla_cazador.gd` | La niebla morada de cuando es invisible |
-| `tools/cazador_prestado.py` | El dibujo **prestado**: el vecino con la camisa roja |
+| `tools/durmiente_cazador_48.py` y `hoja_112.py durmiente-cazador-48` | Su dibujo: los fotogramas con nuestras hachas, y la hoja (`assets/sprites/zombi-cazador`) |
+
+**Qué se ve en cada estado:** hachas cruzadas al correr (`andar`) y al descansar tras un hachazo (`guardia`, el torso de la carrera sobre las piernas
+de pie): lo para todo. Caídas (`atrapado`, `ciego`): se le puede pegar. Al poner el cepo no las lleva, y el cepo sale cuando toca el suelo (`EN_EL_SUELO`).
+El cepo se le cierra en el pie que no mueve (`PIE_ATRAPADO`). El hachazo cae en el cuarto fotograma, a los 0,2 s (`AMAGO`): si cambia uno, cambiar el otro.
 
 Lo que toca fuera: `corte` en `luz/lampara.gd` (una lámpara sin corriente), `Luz.sin_linterna`, `johnny.atrapado` (el cepo: ni anda ni esquiva,
 pero puede atacar), `Planta.ante_trofeos` (dónde espera) y `partida.soltar_llave_cazador` (`sitio.llave_cazador`).
@@ -80,8 +83,8 @@ Lo que se calcula (1 ene quedaban 155,75 generaciones):
 Unas **65** si sale todo a la primera; con repeticiones, **entre 90 y 110**.
 
 **Va por aquí** (1 ene, quedan 92,5): elegido el 10, girado y con la **carrera, el hachazo, poner el cepo, atrapado, ciego y la muerte hechos en sus ocho lados** (al poner el cepo, las hachas desaparecen, el dueño) (`py tools/durmiente_cazador_48.py`
-→ `assets/sources/durmiente-cazador-48/animaciones`). Por dirección, **1 con 8 fotogramas y 2 con 12**. Falta
-montar la hoja y ponerla en el juego en lugar del dibujo prestado (sin gasto). El hacha es siempre la nuestra (`tools/hacha_cazador_48.py`): PixelLab la cambia en cada toma. Textos y tomas,
+→ `assets/sources/durmiente-cazador-48/animaciones`). Por dirección, **1 con 8 fotogramas y 2 con 12**. Puesto en el
+juego. El hacha es siempre la nuestra (`tools/hacha_cazador_48.py`): PixelLab la cambia en cada toma. Textos y tomas,
 en su `textos-pixellab.txt`.
 
 Texto de los candidatos: "A zombie lumberjack standing still, full body, front view facing the viewer, same height and proportions as the style
@@ -90,10 +93,10 @@ beard. He wears a plain black cap, a red and black checkered flannel shirt with 
 one small hatchet in each hand, arms hanging down at his sides, slightly away from the body, both hatchet heads pointing down."
 
 El cepo (abierto y cerrado) y la llave, ya con GPT (`py tools/muebles_gpt.py cepo_abierto cepo_cerrado objeto_llave_cazador`). Cerrado, la mandíbula de atrás va
-detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.gd`). Prueba: `--cepos`.
+detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.gd`). Prueba: `--cepos` (él en cada estado y los cepos, con luz).
 
 ## Lo que falta
 
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
-2. Su dibujo, cuando dé el visto bueno al texto y al coste; luego, quitar el prestado y las hachas de `hachas_cazador.gd`.
+2. El visto bueno del dueño a su dibujo en el juego (con poca luz se ve oscuro, como el policía; ¿aclararlo?).
 3. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
