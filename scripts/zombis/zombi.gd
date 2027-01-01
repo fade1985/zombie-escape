@@ -151,6 +151,7 @@ func _ready() -> void:
 	sprite.material.set_shader_parameter("alto", (altura + sprite.position.y) / sprite.scale.y * 0.85)
 	# la barrita de vida encima de la cabeza (sale al herirle)
 	var barra := BARRA.new()
+	barra.name = "Barra"   # no-tr (nombre de nodo)
 	barra.zombi = self
 	barra.alto = altura - 8.0
 	add_child(barra)

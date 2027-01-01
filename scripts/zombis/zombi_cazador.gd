@@ -85,6 +85,7 @@ func _physics_process(delta: float) -> void:
 	# (después de sufrir(), que le pone su tinte en cada paso; los ojos van aparte y se siguen viendo)
 	sprite.self_modulate.a = visto
 	$Sombra.visible = visto > 0.3
+	$Barra.self_modulate.a = visto   # (invisible, la barra era un rectángulo negro encima de la niebla)
 	if fase == 2:
 		Luz.evento = A_OSCURAS
 		Luz.sin_linterna = true

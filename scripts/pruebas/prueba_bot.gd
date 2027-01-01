@@ -1386,6 +1386,8 @@ func probar_cazador() -> void:
 	print("Combate: un golpe enorme lo deja en %d (esperado: %d, la mitad) y en la fase %d (esperado: 2)" % [c.vida, mitad, c.fase])
 	await get_tree().create_timer(1.1).timeout
 	foto_cazador("6-invisible")
+	await get_tree().create_timer(0.8).timeout   # (la niebla, con el rastro que deja al correr)
+	foto_cazador("6-niebla")
 	var lucen: Array = c.todas_las_lamparas().filter(func(l): return l.corte > 0.0)
 	print("Combate: lámparas que valen %d, encendidas %d, linterna %s, oscuridad %.2f, se le ve %.1f, cepos %d (esperado: 8 con la puerta abajo, 1, false, 0.97, 0 y 0)" % [
 		c.lamparas.size(), lucen.size(), luz.linterna.visible, Luz.nivel, c.visto, c.cepos.size()])

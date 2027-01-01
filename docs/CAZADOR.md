@@ -41,7 +41,7 @@ durabilidad. Si Johnny lleva ya dos armas a distancia, primero tiene que soltar 
 |---|---|
 | `scripts/zombis/zombi_cazador.gd` (y su escena) | El combate entero; los números, arriba del todo |
 | `scripts/zombis/cepo.gd` | El cepo: se cierra con el primero que lo pisa. Con el cazador, solo cuando ya se ha apartado de él |
-| `scripts/zombis/niebla_cazador.gd` | La niebla morada de cuando es invisible |
+| `scripts/zombis/niebla_cazador.gd` | La niebla morada de cuando es invisible: dos cintas de PixelLab (`py tools/niebla_cazador.py` → `assets/sprites/niebla-cazador.png`), al 25 % (`TENUE`, el dueño) y con rastro |
 | `tools/durmiente_cazador_48.py` y `hoja_112.py durmiente-cazador-48` | Su dibujo: los fotogramas con nuestras hachas, y la hoja (`assets/sprites/zombi-cazador`) |
 
 **Qué se ve en cada estado:** hachas cruzadas al correr (`andar`) y al descansar tras un hachazo (`guardia`, el torso de la carrera sobre las piernas
@@ -98,6 +98,5 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
-3. Su niebla de invisible, de PixelLab, muy tenue y sinuosa (el dueño, 1 ene): hecho el dibujo quieto (`assets/sources/durmiente-cazador-48/niebla/`,
-   `py tools/niebla_cazador.py`; quedan 87,5 generaciones); falta su visto bueno, moverla y ponerla en `niebla_cazador.gd`.
+3. El visto bueno a su niebla de invisible, ya puesta (1 ene, quedan 84,5 generaciones).
 4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.

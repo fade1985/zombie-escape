@@ -1,6 +1,6 @@
 """La niebla del cazador invisible: difumina el dibujo de PixelLab (que lo da con colores sólidos). Los bordes de las cintas y las puntas,
 más transparentes, en ocho pasos. Lo tenue que se ve en total se pone en el juego. Textos, en textos-pixellab.txt de su carpeta.
-  py tools/niebla_cazador.py  ->  assets/sources/durmiente-cazador-48/niebla/niebla-suave.png"""
+  py tools/niebla_cazador.py  ->  assets/sprites/niebla-cazador.png (4 × 2 casillas de 96: se repite cada 8 fotogramas)"""
 from PIL import Image
 D = 'assets/sources/durmiente-cazador-48/niebla/'
 BORDE = {1: 0.35, 2: 0.65, 3: 0.85, 4: 1.0}   # lo opaco, según los píxeles que haya hasta el borde de la cinta
@@ -27,4 +27,7 @@ def suave(n, caja):
 
 if __name__ == '__main__':
     quieta = Image.open(D + 'niebla.png').convert('RGBA')
-    suave(quieta, quieta.getbbox()).save(D + 'niebla-suave.png')
+    hoja = Image.new('RGBA', (4 * 96, 2 * 96))
+    for k in range(8):   # (PixelLab dio 16, pero el octavo ya es igual que el primero)
+        hoja.paste(suave(Image.open(f'{D}mueve/frame_{k:03d}.png').convert('RGBA'), quieta.getbbox()), (k % 4 * 96, k // 4 * 96))
+    hoja.save('assets/sprites/niebla-cazador.png', optimize=True)
