@@ -1,7 +1,7 @@
 # El cazador: el durmiente del piso del cazador
 
 **Hecho el 1 ene 2027, el combate y su dibujo** (el leñador): se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». El piso
-(`docs/CODIGO.md`, «El piso del cazador») aún no sale en la partida (`Planta.piso_cazador`, a 0).
+(`docs/CODIGO.md`, «El piso del cazador») **sale en la partida desde el 1 ene 2027**, abajo, «Cuándo sale».
 
 ## Cómo es (decidido por el dueño, 1 ene 2027)
 
@@ -94,11 +94,19 @@ one small hatchet in each hand, arms hanging down at his sides, slightly away fr
 El cepo (abierto y cerrado) y la llave, ya con GPT (`py tools/muebles_gpt.py cepo_abierto cepo_cerrado objeto_llave_cazador`). Cerrado, la mandíbula de atrás va
 detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.gd`). Prueba: `--cepos` (él en cada estado y los cepos, con luz).
 
+## Cuándo sale (1 ene 2027, el dueño)
+
+- **Uno por partida como mucho, en la 1ª o la 2ª planta** de los Apartamentos, en una de sus puertas normales (`Planta.PLANTAS_CAZADOR`). Ni en la
+  baja (es el principio y solo tiene dos pisos) ni en la 3ª (perder ahí la partida duele mucho y la escopeta casi no se aprovecha).
+- **Hasta que se entra en él por primera vez, en todas las partidas; después, en una de cada dos** (`Planta.SALE_CAZADOR`, `sortear_cazador`). «Entrar» es
+  tenerlo apuntado en el bestiario.
+- Se sortea al empezar la partida y se guarda con ella (`partida_guardada.gd`, `"cazador"`). De su piso no se sale hasta ganarle, como en los demás.
+- En él no están nunca la llave de la jefa, el superviviente ni la página del dosier; las noticias sí pueden salir en su tele. Prueba: `--piso-en-partida`.
+
 ## Lo que falta
 
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
 3. El visto bueno a su niebla de invisible, ya puesta (1 ene, quedan 84,5 generaciones).
 4. Aligerar las luces del piso en la web.
-5. Decidir cada cuánto sale en la partida. Ese día, **quitar `"oculto"` a su ficha** (`bestiario.gd`): hecha el 1 ene, con una frase que insinúa cómo ganarle sin
-   decirlo (el dueño); mientras, solo se ve en el cartel de derrota y en la Exposición, y no cuenta para el logro del bestiario.
+5. Hecho: sale en la partida y su ficha cuenta para el logro del bestiario (46), con una frase que insinúa cómo ganarle sin decirlo (el dueño).

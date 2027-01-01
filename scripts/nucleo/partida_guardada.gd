@@ -114,7 +114,7 @@ static func apuntar(p: Node, num: int) -> void:
 		# lo sorteado de la sala de mantenimiento y de las viviendas de la planta baja: al continuar más arriba se hacen
 		# solo ellas con esto, sin generar otra vez la planta baja entera (tardaba casi medio segundo: partida.gd)
 		"baja": [int(p.sala_mantenimiento.get("surtido", -1)), int(p.sala_viviendas.get("surtido", -1))],
-		"orden_jefes": p.orden_jefes, "joyeria": Planta.joyeria_planta,
+		"orden_jefes": p.orden_jefes, "joyeria": Planta.joyeria_planta, "cazador": Planta.piso_cazador,
 		"rescate": rescate, "equipo": equipo, "gastadas": Armas.gastadas,
 		"mutaciones": p.mutaciones.tengo, "eventos": p.eventos.usados,
 		"logros": {"con_ayudas": p.logros.con_ayudas, "fregonazos": p.logros.fregonazos, "curado": p.logros.curado,
@@ -156,6 +156,7 @@ static func poner(p: Node, foto: Dictionary) -> void:
 	var s := Guardado.cargar()
 	Planta.semilla = foto.semilla
 	Planta.joyeria_planta = foto.joyeria
+	Planta.piso_cazador = int(foto.get("cazador", 0))   # (una foto de antes del 1 ene 2027 no lo trae)
 	p.orden_jefes = foto.orden_jefes.duplicate()
 	p.mutaciones.tengo = foto.mutaciones.duplicate()
 	p.eventos.usados = foto.eventos.duplicate()

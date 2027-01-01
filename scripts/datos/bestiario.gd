@@ -46,11 +46,10 @@ const LISTA := {
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-militar.tres",
 		"recorte": Rect2i(41, 32, 30, 48), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# el de su piso (M126, zombi_cazador.gd). La frase insinúa cómo se le gana sin decirlo: el dueño quiere que se descubra (1 ene).
-	# QUITARLE "oculto" cuando su piso salga en la partida (Planta.piso_cazador)
 	"cazador": {"nombre": "El cazador",
 		"frase": "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-cazador.tres",
-		"recorte": Rect2i(31, 29, 34, 49), "retrato": "guardia_s", "escala": 2, "jefe": false, "oculto": true},
+		"recorte": Rect2i(31, 29, 34, 49), "retrato": "guardia_s", "escala": 2, "jefe": false},
 	"lento": {"nombre": "El arrastrado",
 		"frase": "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos y lo deja todo perdido.",
 		"edificios": ["apartamentos", "centro", "torre"], "hoja": "res://assets/sprites/zombi-arrastrado.tres",

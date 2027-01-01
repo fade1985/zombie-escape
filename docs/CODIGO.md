@@ -786,7 +786,7 @@ en una línea.
   textos se ven con `--historia`, y los relatos con `--relato`; los de Torre Velaria, solos, con `--historia-torre`. En la
   torre las páginas dicen su planta como «planta 14» o «planta 13» (`donde(p, edificio)`) y la última la suelta el Sujeto 1
   en el «laboratorio») y `bestiario.gd` (sus fichas;
-  `recorte` lo calcula `tools/recortes_bestiario.py`; `"oculto"`, los que aún no salen en la partida, como el cazador: ni se apuntan ni cuentan, `contados()`; `SOLO_LLEGADA`, los que solo salen en la llegada a la torre: quien ya la
+  `recorte` lo calcula `tools/recortes_bestiario.py`; `"oculto"`, los que aún no salen en la partida (ahora, ninguno): ni se apuntan ni cuentan, `contados()`; `SOLO_LLEGADA`, los que solo salen en la llegada a la torre: quien ya la
   ha superado los tiene por vistos, `guardado.gd`). Un enemigo visto por primera vez va a `sujetos_nuevos` del
   guardado: su casilla, su pestaña y el icono de Sujetos llevan el «!» hasta que se hace clic en él (`es_nuevo`,
   `mirado`; 15 nov). Prueba: `--sujetos-nuevos`.
@@ -1130,8 +1130,8 @@ en una línea.
   (`partida.mirar_ring`). No choca nada: se entra y se sale andando. No tiene más puerta que la de llegada: se sale por la escalera del helicóptero. Se prueba con `--azotea`.
   **El piso del cazador** (1 ene 2027, el dueño; `Apartamento.PLANO_CAZADOR`): más ancho y menos hondo que los
   demás (60×24 casillas), con dos filas de estancias anchas, para que luzca la pared de arriba: el salón de trofeos con la tele (34×10) y el
-  dormitorio (21×10); debajo, la cocina (24×9), el pasillo con la entrada (20×9) y el baño (10×9), con su puerta al dormitorio. Sin cepos
-  ni enemigo propio: solo ambiente, con los zombis de siempre. El salón y el dormitorio ya
+  dormitorio (21×10); debajo, la cocina (24×9), el pasillo con la entrada (20×9) y el baño (10×9), con su puerta al dormitorio. Dentro
+  solo está el cazador (`docs/CAZADOR.md`, también cuándo sale: uno por partida como mucho, `Planta.sortear_cazador`). El salón y el dormitorio ya
   tienen su pared de piedra y su tarima, la cocina, sus tablas de pino y sus losas, el baño, su piedra redondeada y sus losas claras, y el pasillo, su pared encalada y su tarima de roble claro (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). El salón ya tiene
   sus muebles, de GPT (`caza*` en `Catalogo.MUEBLES`, `tools/muebles_gpt.py`): chimenea con su fuego y su luz (`mapa/chimenea.gd`, con las
   llamas de `Llamas.llama`; no quema), oso disecado, dos sofás (uno por detrás, de cara a la tele), mesa, dos lámparas de astas y el mueble con la tele, que puede dar las noticias

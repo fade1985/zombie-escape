@@ -1428,6 +1428,108 @@ func probar_cazador() -> void:
 	get_tree().quit()
 
 
+# El piso del cazador en la partida (1 ene 2027): cuánto sale, que en su planta no falte nada, que se guarde con la partida y, entrando en él
+# con un acompañante, que se cierre, se apunte en el bestiario y se abra al caer. "--cuantas N": plantas de cada (100)
+func probar_piso_en_partida() -> void:
+	seed(int(Captura.dato("--semilla", "7")))
+	for conocido in [false, true]:
+		var veces := {0: 0, 2: 0, 3: 0}
+		for i in 4000:
+			veces[Planta.sortear_cazador(conocido)] += 1
+		print("Piso del cazador · %s: en ninguna %d %%, en la 1ª %d %%, en la 2ª %d %% (esperado: %s)" % ["ya conocido" if conocido else "sin conocer",
+			roundi(veces[0] / 40.0), roundi(veces[2] / 40.0), roundi(veces[3] / 40.0), "50, 25 y 25" if conocido else "0, 50 y 50"])
+	# muchas plantas, con y sin superviviente por rescatar, con cada minijefe
+	var mal := {}
+	var miradas := 0
+	var tele_suya := 0
+	Planta.semilla = 0
+	for k in int(Captura.dato("--cuantas", "100")):
+		for num in Planta.PLANTAS_CAZADOR:
+			Planta.piso_cazador = num
+			Planta.rescate_planta = num if k % 2 else 0
+			var p: Dictionary = Planta.generar(num, "apartamentos", ["portera", "gloton", "gymbro", "bombero"][k % 4])
+			miradas += 1
+			var suyos := range(p.sitios.size()).filter(func(i): return p.sitios[i].get("apt", {}).get("especial", "") == "cazador")
+			var fallos := []
+			if suyos.size() != 1:
+				fallos.append("hay %d pisos del cazador" % suyos.size())
+			else:
+				var suyo: Dictionary = p.sitios[suyos[0]]
+				if suyo.zombis.size() != 1 or suyo.zombis[0].tipo != "cazador":
+					fallos.append("no está él solo")
+				if suyo.zombis.any(func(z): return z.get("llave", false)):
+					fallos.append("lleva la llave de la jefa")
+				if p.superviviente.get("sitio", -1) == suyos[0]:
+					fallos.append("el superviviente se esconde con él")
+				if p.get("cientifico", {}).get("sitio", -1) == suyos[0]:
+					fallos.append("la página está en su piso")
+				if suyo.has("tele"):
+					tele_suya += 1
+			var con_llave := 0
+			for s in p.sitios:
+				con_llave += s.get("zombis", []).filter(func(z): return z.get("llave", false)).size()
+			if con_llave != 1:
+				fallos.append("%d llaves de la jefa" % con_llave)
+			if p.superviviente.is_empty():
+				fallos.append("sin superviviente")
+			if p.get("cientifico", {}).is_empty():
+				fallos.append("sin página")
+			if p.sitios.filter(func(s): return s.has("tele")).size() != 1:
+				fallos.append("sin tele")
+			for q in fallos:
+				mal[q] = mal.get(q, 0) + 1
+	print("Piso del cazador · %d plantas con él, las noticias en su tele en %d; lo que está mal: %s (esperado: {})" % [miradas, tele_suya, mal])
+	Planta.rescate_planta = 0
+	# se guarda con la partida y vuelve igual
+	Planta.piso_cazador = 3
+	PartidaGuardada.apuntar(self, 2)
+	var foto: Dictionary = PartidaGuardada.guardada()
+	Planta.piso_cazador = 0
+	PartidaGuardada.poner(self, foto)
+	var vuelve := Planta.piso_cazador
+	foto.erase("cazador")
+	PartidaGuardada.poner(self, foto)
+	print("Piso del cazador · al continuar, en la %d; con una partida guardada de antes, en la %d (esperado: 3 y 0)" % [vuelve, Planta.piso_cazador])
+	# y se entra en él como en los demás, con un acompañante
+	Guardado.cambiar(func(g):
+		g.bestiario.erase("cazador")
+		g.sujetos_nuevos.erase("cazador"))
+	Planta.piso_cazador = 2
+	guarda_mapas = true   # (como en la partida: al volver, el piso está como se dejó)
+	await nueva_planta(2)
+	supervivientes.equipo.append(supervivientes.crear(Supervivientes.DATOS.policia, "equipo"))
+	var suyo := -1
+	for i in planta.sitios.size():
+		if planta.sitios[i].get("apt", {}).get("especial", "") == "cazador":
+			suyo = i
+	await montar(suyo, 0)
+	await get_tree().create_timer(1.0).timeout
+	var c := el_cazador()
+	var amigos := get_tree().get_nodes_in_group("aliados").size()
+	print("Piso del cazador · al entrar: la puerta cerrada %s, en el bestiario %s, acompañantes %d (esperado: true, true y 1)" % [cerrada,
+		Bestiario.visto(Guardado.cargar(), "cazador"), amigos])
+	# media vida y a oscuras, con el acompañante disparando: no le quita nada
+	johnny.invulnerable = 999.0
+	c.despertar()
+	c.quedar_vulnerable("cepo")
+	c.recibir_golpe(5000, Vector2.LEFT)
+	await get_tree().create_timer(2.0).timeout
+	var antes: int = c.vida
+	await hasta(func(): return c.vulnerable > 0.0, 4.0)
+	print("Piso del cazador · invisible, con el acompañante al lado, pierde %d (esperado: 0)" % [antes - c.vida])
+	c.quedar_vulnerable("ciego")
+	c.recibir_golpe(5000, Vector2.LEFT)
+	await get_tree().create_timer(1.0).timeout
+	print("Piso del cazador · al caer: limpio %s, la puerta cerrada %s, oscuridad %.2f (esperado: true, false y 0)" % [planta.sitios[suyo].limpio, cerrada, Luz.evento])
+	await montar(0, 0)
+	await montar(suyo, 0)
+	await get_tree().create_timer(0.5).timeout
+	print("Piso del cazador · al volver: cazador %s, la puerta cerrada %s, oscuridad %.2f, su llave %s (esperado: false, false, 0 y que siga ahí)" % [
+		el_cazador() != null, cerrada, Luz.evento, mapa.find_child("LlaveCazador", true, false) != null or planta.sitios[suyo].get("llave_cazador", false)])
+	PartidaGuardada.borrar()
+	get_tree().quit()
+
+
 # Los dibujos del cazador y de su cepo, con luz (en el pasillo): una foto por estado, con Johnny pillado en otro cepo al lado
 func probar_cepos() -> void:
 	var c := await ir_al_piso_del_cazador()

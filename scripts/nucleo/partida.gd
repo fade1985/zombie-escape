@@ -41,7 +41,7 @@ const ZOMBIS := {
 	# el policía y el militar (31 dic, el dueño): dos durmientes normales más, de zarpazos, de los apartamentos (tools/durmiente_uniforme.py)
 	"durmiente_policia": preload("res://escenas/personajes/zombi_policia.tscn"),
 	"durmiente_militar": preload("res://escenas/personajes/zombi_militar.tscn"),
-	"cazador": preload("res://escenas/personajes/zombi_cazador.tscn"),   # el de su piso (M126; zombis/zombi_cazador.gd), solo F9
+	"cazador": preload("res://escenas/personajes/zombi_cazador.tscn"),   # el de su piso (M126; zombis/zombi_cazador.gd)
 	"lento": preload("res://escenas/personajes/zombi_lento.tscn"),
 	"rapido": preload("res://escenas/personajes/zombi_rapido.tscn"),
 	"explosivo": preload("res://escenas/personajes/zombi_explosivo.tscn"),
@@ -390,6 +390,9 @@ func _ready() -> void:
 	supervivientes.elegir()
 	# la joyería del centro comercial (parte 9): una por partida, en una planta al azar de la 1ª a la 3ª
 	Planta.joyeria_planta = randi_range(2, Planta.PLANTAS - 1) if ed.generador == "tienda" else 0
+	# y el piso del cazador, en los Apartamentos (en las pruebas, solo con --con-cazador: quieren la planta de siempre)
+	Planta.piso_cazador = Planta.sortear_cazador(Bestiario.visto(s, "cazador")) if edificio == "apartamentos" \
+		and (not captura or "--con-cazador" in OS.get_cmdline_user_args()) else 0
 	var botiquin := supervivientes.botiquin_al_empezar()   # la mejora de la farmacéutica
 	# los minijefes, uno por planta en orden al azar (sin repetir)
 	orden_jefes = ed.get("minijefes", []).duplicate()
@@ -2870,7 +2873,7 @@ func ir_al_animalario(de_prueba := true) -> void:
 	await ir_a_sala_de_torre("animalario", de_prueba)
 
 
-# Y al piso del cazador de los Apartamentos (Apartamento.PLANO_CAZADOR), que aún no sale en la partida
+# Y al piso del cazador de los Apartamentos (Apartamento.PLANO_CAZADOR), sin esperar a que toque (Planta.sortear_cazador)
 func ir_al_cazador() -> void:
 	if en_pruebas():
 		for sala in get_tree().get_nodes_in_group("sala_pruebas"):
@@ -2881,9 +2884,10 @@ func ir_al_cazador() -> void:
 		ed = Edificios.datos(edificio)
 		Sonido.edificio = edificio
 		orden_jefes = ed.get("minijefes", []).duplicate()
+	var el_suyo := Planta.piso_cazador
 	Planta.piso_cazador = 2
 	nueva_planta(2)
-	Planta.piso_cazador = 0
+	Planta.piso_cazador = el_suyo
 	for i in planta.sitios.size():
 		if planta.sitios[i].get("apt", {}).get("especial", "") == "cazador":
 			await montar(i, 0)

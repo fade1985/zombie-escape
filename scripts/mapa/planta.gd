@@ -96,9 +96,13 @@ const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nav
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
 # y Recursos Humanos (31 dic: la cristalera de la secretaria va en la pared de arriba de la oficina)
 const SOLO_PUERTA_ARRIBA := ["invernadero", "rrhh"]
-# El piso del cazador (Apartamento.PLANO_CAZADOR): en qué planta sale, en una de sus puertas normales (0 = en ninguna). De momento solo lo
-# ponen F9 (partida.ir_al_cazador) y su prueba
+# El piso del cazador (Apartamento.PLANO_CAZADOR): en qué planta de la partida sale, en una de sus puertas normales (0 = en ninguna). Lo sortea
+# la partida al empezar (sortear_cazador) y se guarda con ella (partida_guardada.gd); F9, partida.ir_al_cazador
 static var piso_cazador := 0
+# (1 ene 2027, el dueño) uno por partida como mucho, en la 1ª o la 2ª planta: con algo de equipo y con jefes por delante para usar su escopeta.
+# Hasta que se entra en su piso por primera vez, en todas las partidas; después, en una de cada dos
+const PLANTAS_CAZADOR := [2, 3]
+const SALE_CAZADOR := 0.5
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -1118,6 +1122,11 @@ static func sala_armas(mant: int) -> Dictionary:
 # Los zombis de un apartamento: ya están dentro, dormidos y repartidos por las habitaciones según su
 # tamaño. Devuelve [{tipo, pos}]. "orden" es el puesto del apartamento dentro de la planta (1, 2, 3).
 # "sin" es la habitación que se queda sin zombis (el baño del superviviente), o -1
+# En qué planta sale esta vez el piso del cazador, o 0 si en ninguna ("conocido": si ya se ha entrado alguna vez)
+static func sortear_cazador(conocido: bool) -> int:
+	return 0 if conocido and randf() >= SALE_CAZADOR else PLANTAS_CAZADOR.pick_random()
+
+
 # Dónde espera el cazador: delante del oso de su salón
 static func ante_trofeos(sitio: Dictionary) -> Vector2:
 	for m in sitio.muebles:

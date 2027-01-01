@@ -98,6 +98,9 @@
 #                       (--nivel, --semilla; docs/BOT.md)                                   [prueba_bot.gd]
 #                       Con --bot-carrera X, una partida de una carrera (partidas seguidas con el guardado
 #                       user://carrera-X; --nueva lo empieza de cero, --despistado no vuelve al ordenador)
+#   --piso-en-partida   el piso del cazador en la partida: cuánto sale, que en su planta no falte nada (--cuantas N), que se guarde y que,
+#                       al entrar con un acompañante, se cierre, se apunte y se abra al caer él   [prueba_bot.gd]
+#   --con-cazador   con el piso del cazador a sorteo, como en la partida (en las demás pruebas no sale): con --bot-partida
 #   --cepos       los dibujos del cazador en cada estado y los de su cepo, con Johnny pillado en otro (captura-cepos-*.png)
 #   --combate-cazador   el combate del cazador, regla a regla: dormido, lo para todo, cepos, invisible, lámparas y la llave. Con
 #                       --jugado (y --fixed-fps 60 delante), lo juega entero y dice si se gana y lo que quita (--arma, --semilla) [prueba_bot.gd]
@@ -749,6 +752,9 @@ func empezar_prueba() -> void:
 	elif "--bot-jefes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_bot_jefes()
+	elif "--piso-en-partida" in args:
+		set_process(false)
+		probar_piso_en_partida()
 	elif "--cepos" in args:
 		set_process(false)
 		probar_cepos()

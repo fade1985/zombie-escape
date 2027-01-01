@@ -489,8 +489,8 @@ func probar_colecciones() -> void:
 		var suyos: Array = Bestiario.de_familia(fam)
 		suman += suyos.size()
 		print("Familia %s: %d/%d vistos" % [fam, suyos.filter(func(id): return id in g.bestiario).size(), suyos.size()])
-	if suman != Bestiario.contados().size() or Bestiario.contados().size() != 45:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, los dos de la morgue, 23, y el policía y el militar, 31)
-		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 45 y 45)" % [suman, Bestiario.contados().size()])
+	if suman != Bestiario.contados().size() or Bestiario.contados().size() != 46:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, los dos de la morgue, 23, el policía y el militar, 31, y el cazador, 1 ene)
+		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 46 y 46)" % [suman, Bestiario.contados().size()])
 	# los que aún no salen en la partida ("oculto"): ni se apuntan ni cuentan para el logro
 	for id in Bestiario.LISTA:
 		if not id in Bestiario.contados():
