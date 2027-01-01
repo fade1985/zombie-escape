@@ -39,6 +39,11 @@ const MUEBLES := {
 	"cazamesa":     {"len": 108, "dep": 30, "paredes": "", "archivo": "cazador/mesa-gpt"},
 	"cazatele":     {"len": 132, "dep": 40, "paredes": "", "archivo": "cazador/tele-gpt"},
 	"cazacama":     {"len": 120, "dep": 140, "paredes": "", "archivo": "cazador/cama-gpt"},   # (la del dormitorio)
+	"cazaarmero":   {"len": 52,  "dep": 36, "paredes": "", "archivo": "cazador/armero-gpt"},
+	"cazaarmario":  {"len": 86,  "dep": 36, "paredes": "", "archivo": "cazador/armario-gpt"},
+	"cazamesilla":  {"len": 50,  "dep": 36, "paredes": "", "archivo": "cazador/mesilla-gpt"},   # (con su lamparita, encendida)
+	"cazaescritorio": {"len": 126, "dep": 40, "paredes": "", "archivo": "cazador/escritorio-gpt"},
+	"cazabaul":     {"len": 86,  "dep": 36, "paredes": "", "archivo": "cazador/baul-gpt"},
 	"cazalampara":  {"len": 30,  "dep": 30, "paredes": "", "archivo": "cazador/lampara-gpt"},
 	"counter":    {"len": 158, "dep": 50,  "paredes": "",      "archivo": "cocina/encimera"},
 	"fridge":     {"len": 44,  "dep": 58,  "paredes": "",      "archivo": "cocina/nevera"},
@@ -844,7 +849,12 @@ const SALAS := {
 		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazasofa_detras", 11.0, "libre", 4.2], ["cazachimenea", 17.0], ["cazasofa", 24.0, "libre", 1.09375],
 			["cazamesa", 24.0, "libre", 4.3], ["cazalampara", 32.6]]}},
 	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
-	"dormitorio-cazador": {"colocados": {"abajo": [["cazacama", 11.5]], "arriba": [["cazacama", 11.5]]}},
+	# (el lobo, colgado: mapa.PANELES_TIENDA; lo que va debajo, separado de la pared para que no lo toque)
+	"dormitorio-cazador": {"colocados": {
+		"abajo": [["cazaescritorio", 2.3], ["cazaarmario", 6.1], ["cazamesilla", 8.7], ["cazacama", 11.5], ["cazamesilla", 14.3],
+			["cazaarmero", 16.4], ["cazabaul", 19.2, "libre", 1.0625]],
+		"arriba": [["cazaarmario", 1.9], ["cazamesilla", 6.95], ["cazacama", 9.7], ["cazalampara", 12.25], ["cazaescritorio", 14.9, "libre", 1.125],
+			["cazabaul", 9.7, "libre", 5.75], ["cazaarmero", 20.0]]}},
 	"bano-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"pasillo-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	# Las salas de las tiendas del centro comercial (tienda.gd), fijas desde la M77: "<uso>-<tipo de tienda>" ("tienda-

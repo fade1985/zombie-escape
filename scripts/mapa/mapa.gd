@@ -265,6 +265,7 @@ const FELPUDO_PORTAL := preload("res://assets/sprites/felpudo-portal.png")   # e
 const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # la capa de suciedad de las salas destrozadas de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_CAZADOR := preload("res://assets/sprites/mueble-cazaalfombra.png")   # la piel de oso del salón del cazador (dibujar_fondo)
+const ALFOMBRA_CAZADOR_DORMITORIO := preload("res://assets/sprites/mueble-cazaalfombra_dormitorio.png")   # y la de lana de su dormitorio
 const CHIMENEA := preload("res://scripts/mapa/chimenea.gd")
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const REJILLA_CHICA := preload("res://assets/sprites/suelo-rejilla-chica.png")   # la del incinerador de la morgue (dibujar_fondo; tools/suelo_rejilla.py)
@@ -894,6 +895,9 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 				var y_oso: float = s.f0 + (4.95 if sitio.apt.entrada.lado == "abajo" else 5.8)
 				lienzo.draw_texture(ALFOMBRA_CAZADOR, Vector2(roundf((s.c0 + 17.0) * 16 - ALFOMBRA_CAZADOR.get_width() / 2.0),
 					roundf(y_oso * 16 - ALFOMBRA_CAZADOR.get_height() / 2.0)))
+			elif s.uso == "dormitorio":   # la de lana, a la izquierda de la cama
+				lienzo.draw_texture(ALFOMBRA_CAZADOR_DORMITORIO, Vector2(roundf((s.c0 + 4.6) * 16 - ALFOMBRA_CAZADOR_DORMITORIO.get_width() / 2.0),
+					roundf((s.f0 + 4.7) * 16 - ALFOMBRA_CAZADOR_DORMITORIO.get_height() / 2.0)))
 	# las rejillas del suelo del incinerador de la morgue de la torre, que queman (22 dic, el dueño; peligros/fogones_suelo.gd)
 	for d in sitio.get("peligros", []):
 		if d.tipo == "fogones_suelo":
@@ -995,6 +999,7 @@ func poner_muros() -> void:
 const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trofeos del salón del cazador: "<uso>-<apt.especial>"
 	"abajo": [["mueble-cazajabali", 10.0, "alto", 1], ["mueble-cazaciervo", 25.0, "alto", -1]],
 	"arriba": [["mueble-cazajabali", 27.6, "alto", 1], ["mueble-cazaciervo", 24.0, "alto", -1]],
+}, "dormitorio-cazador": {"abajo": [["mueble-cazalobo", 19.2, "alto", -1]], "arriba": [["mueble-cazalobo", 14.9, "alto", -1]],   # (y el lobo de su dormitorio)
 }, "servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
 	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
 	"arriba": [["mueble-serrejilla", 11.5, "alto", 8]],
@@ -1360,7 +1365,7 @@ func poner_muebles() -> void:
 			mueble.add_child(tele_salon)
 		if m.tipo == "cazachimenea":
 			poner_chimenea(mueble, m)
-		if m.tipo in ["lamp", "nightstand", "cazalampara"] and not m.get("apagada", false):
+		if m.tipo in ["lamp", "nightstand", "cazalampara", "cazamesilla"] and not m.get("apagada", false):
 			poner_lampara(mueble, m)   # (las apagadas, sin luz ni brillo: solo el dibujo)
 		if Catalogo.MUEBLES.get(m.tipo, {}).has("luz"):
 			poner_luz_de_color(mueble, m, Catalogo.MUEBLES[m.tipo].luz)
@@ -1544,7 +1549,7 @@ func poner_lampara(mueble: Node2D, m: Dictionary) -> void:
 	luz.semilla = fposmod(sin(m.x * 12.9898 + m.y * 78.233) * 43758.5453, 1.0)
 	var apartamento: bool = sitio.tipo in ["apartamento", "jefe"] and sitio.get("tienda", "") == ""
 	luz.parpadea = apartamento or m.tipo == "nightstand" or luz.semilla < 0.2
-	luz.alto = {"lamp": 72.0, "cazalampara": 102.0}.get(m.tipo, 56.0)   # (la de astas del cazador, más alta)
+	luz.alto = {"lamp": 72.0, "cazalampara": 102.0, "cazamesilla": 78.0}.get(m.tipo, 56.0)   # (la de astas del cazador, más alta)
 	luz.radio = 150.0 if m.tipo == "nightstand" else 210.0
 	luz.mapa = self
 	luz.zona = m.zona

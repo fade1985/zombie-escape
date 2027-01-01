@@ -433,8 +433,8 @@ func probar_piso_cazador() -> void:
 		await get_tree().create_timer(0.4).timeout
 		Captura.foto("captura-cazador-%s-entrada.png" % lado)
 		var fuegos: int = mapa.muebles.filter(func(m): return m.has_node("Fuego")).size()
-		var luces: int = mapa.muebles.filter(func(m): return m.datos.tipo == "cazalampara" and not m.has_node("Sombra")).size()
-		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 2 y %s: si le ha tocado a este piso)" % [
+		var luces: int = mapa.muebles.filter(func(m): return m.datos.tipo in ["cazalampara", "cazamesilla"] and not m.has_node("Sombra")).size()
+		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 4 y %s: si le ha tocado a este piso)" % [
 			lado, fuegos, luces, mapa.tele_salon != null, sitio.has("tele")])
 		var red: RID = mapa.get_node("Navegacion").get_navigation_map()
 		var desde: Vector2 = johnny.position
