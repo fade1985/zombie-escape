@@ -98,4 +98,6 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
-3. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
+3. Su niebla de invisible, de PixelLab, muy tenue y sinuosa (el dueño, 1 ene): hecho el dibujo quieto (`assets/sources/durmiente-cazador-48/niebla/`,
+   `py tools/niebla_cazador.py`; quedan 87,5 generaciones); falta su visto bueno, moverla y ponerla en `niebla_cazador.gd`.
+4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
