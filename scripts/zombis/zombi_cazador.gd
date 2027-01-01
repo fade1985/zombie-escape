@@ -17,8 +17,7 @@ const NIEBLA := preload("res://scripts/zombis/niebla_cazador.gd")
 const ESTELA := preload("res://scripts/zombis/estela_cazador.gd")
 const ZANCADA := 182.0        # a qué velocidad van bien los pies de su dibujo: más deprisa, mueve más las piernas
 
-const CORRE := 205.0          # persiguiendo (Johnny anda a 210 con la vida entera, y más lento si está herido). Hasta el 1 ene 2027, 182
-const CORRE_INVISIBLE := 150.0   # y a oscuras: que dé tiempo a buscar la lámpara
+const CORRE := 205.0          # persiguiendo, a la vista o invisible (Johnny anda a 210 con la vida entera, y más lento si está herido). Hasta el 1 ene 2027, 182
 const VULNERABLE := 2.0       # lo que dura aturdido en el cepo o ciego
 const AMAGO := 0.2            # lo que tarda en caer el hachazo...
 const HACHAZO := 0.42         # ...y lo que dura entero
@@ -140,8 +139,8 @@ func andar(delta: float, johnny: Node2D) -> void:
 		sprite.speed_scale = 1.0
 		poner_animacion("poner", true)
 		return
-	sprite.speed_scale = (CORRE if fase == 1 else CORRE_INVISIBLE) / ZANCADA
-	ir_hacia(delta, camino_hacia(johnny.global_position), velocidad if fase == 1 else velocidad * CORRE_INVISIBLE / CORRE)
+	sprite.speed_scale = CORRE / ZANCADA
+	ir_hacia(delta, camino_hacia(johnny.global_position), velocidad)
 
 
 func estado_propio(delta: float, johnny: Node2D) -> void:

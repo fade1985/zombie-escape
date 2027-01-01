@@ -97,7 +97,7 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 ## Su carrera (1 ene 2027, el dueño)
 
 - **Más rápido:** corre a 205 (antes 182). Johnny, a 210 con la vida entera; en cuanto pierde un tercio (178), el cazador es más rápido que él. Invisible
-  sigue a 150, para que dé tiempo a buscar la lámpara.
+  va igual de rápido (el dueño; al principio, a 150).
 - **Si se le cambia la velocidad, gira en proporción** (`giro`, en su `_ready`): más rápido y con el giro de antes, al dar la vuelta se abría y se saltaba sus
   propios cepos (pasaba a 29 y saltan a 26, `Cepo.PISA_EL`).
 - **Deja copias de sí mismo** al correr, como el rastro del puntero del ratón: `scripts/zombis/estela_cazador.gd` (una cada 38 unidades, 1,3 s en borrarse: unas siete a la
