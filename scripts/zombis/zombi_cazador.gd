@@ -57,6 +57,7 @@ func _ready() -> void:
 	velocidad = CORRE * Alerta.velocidad() / Alerta.BASE
 	super()
 	agente.max_speed = velocidad
+	giro *= velocidad / ZANCADA * 1.05   # (más deprisa, gira más cerrado: si no, al dar la vuelta se abría y se saltaba sus propios cepos)
 	niebla = NIEBLA.new()
 	niebla.cazador = self
 	add_child(niebla)
