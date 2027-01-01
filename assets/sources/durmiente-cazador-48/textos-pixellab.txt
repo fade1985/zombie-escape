@@ -7,3 +7,7 @@ CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaci
   pointing down."
   En la lámina que vio el dueño, el número 1 es A00 y el 16, A15.
 El dueño: el 10 (A09). Los ojos, grises, pintados de morado a mano (tools/durmiente_cazador_48_elegido.py) -> elegido-A09.png.
+GIRO: rotate_image desde giros/south80.png (lienzo de 80, ojos en blanco), sin texto, 1 generación por toma: giros/1 (seed 811, trabajo 5f54a654) y giros/2
+(seed 812, trabajo 8cc4aa8f). Vale la 1, con las dos hachas en todas las vistas; en la 2 se pierde una por detrás. Se repasa con
+tools/durmiente_cazador_48_vistas.py (altura, nuca con pelo, ojos) → giros/final y giros/blancos. Las de la izquierda, en espejo.
+Gastadas hasta aquí: 12 generaciones (quedan 143,75).
