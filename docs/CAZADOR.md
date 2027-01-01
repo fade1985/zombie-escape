@@ -66,14 +66,29 @@ quien lo descubre por primera vez: eso, jugándolo.
 
 ## Dibujos y coste
 
-- **PixelLab**, a 112 px y solo cinco direcciones (`docs/ZOMBIS_112.md`), calculado con lo que costaron los demás: el personaje (4), correr
-  con las hachas cruzadas, los hachazos, poner el cepo, atrapado en el cepo y ciego (unas 15 cada animación) y la muerte (5). Unas **85 generaciones** si sale todo a
-  la primera; con repeticiones, **entre 110 y 130**.
-- **GPT** (no gasta PixelLab): el cazador de frente, que es la referencia para PixelLab, el cepo abierto y cerrado, y la llave.
+**El cazador, a 48 px y entero en PixelLab, sin GPT** (el dueño, 1 ene 2027: «con el estilo nuevo»), con la receta de los demás durmientes de los
+Apartamentos (`docs/HERRAMIENTAS.md`, «El científico, a 48 px»; sus textos, en `assets/sources/durmiente-cientifico-48/textos-pixellab.txt`).
+Lo que se calcula (1 ene quedaban 155,75 generaciones):
+
+| Paso | Generaciones |
+|---|---|
+| 16 candidatos de frente, con el vecino, el policía y el militar como estilo (`create_image_pro_from_style`) | 10 por tanda |
+| Girarlo (`rotate_image`; las de la izquierda, en espejo) | 1 por toma, unas 4 |
+| Correr con las hachas cruzadas, hachazo, poner el cepo, atrapado, ciego y muerte (PixMiniMax, cinco direcciones) | 5 cada una: 30 |
+| Los cuerpos tumbados de frente y de espaldas (`transfer_outfit`) | 20 |
+
+Unas **65** si sale todo a la primera; con repeticiones, **entre 90 y 110**.
+
+Texto de los candidatos (sin lanzar): "A zombie lumberjack standing still, full body, front view facing the viewer, same height and proportions as the style
+characters, strong but lean build with broad shoulders. Green skin, glowing purple eyes, mouth closed, hard angry face, neatly trimmed dark brown
+beard. He wears a plain black cap, a red and black checkered flannel shirt with big squares, blue jeans with a brown belt and black boots. He holds
+one small hatchet in each hand, arms hanging down at his sides, slightly away from the body, both hatchet heads pointing down."
+
+El cepo (abierto y cerrado) y la llave: con GPT, sin gastar PixelLab.
 
 ## Lo que falta
 
-1. Que el dueño lo juegue en F9 y ajustar los números.
-2. Ya se puede: el cazador de frente, los cepos y la llave, con GPT (el dueño da antes la foto de referencia).
-3. Desde el 31 ene 2027: las animaciones en PixelLab y cambiar el dibujo prestado y las hachas.
+1. Ajustado: el dueño deja los números como están (1 ene 2027).
+2. Su dibujo, cuando dé el visto bueno al texto y al coste; luego, quitar el prestado y las hachas de `hachas_cazador.gd`.
+3. El cepo y la llave.
 4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
