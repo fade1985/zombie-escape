@@ -4038,6 +4038,10 @@ msgid "Vacío"
 msgstr "Пусто"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡YA LLEVO UNA!!!"
+msgstr "У МЕНЯ УЖЕ ЕСТЬ!!!"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "Нельзя использовать"
 

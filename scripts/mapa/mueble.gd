@@ -107,7 +107,9 @@ func montar(m: Dictionary, surtido: int) -> void:
 		Vector2(-m.w / 2.0, 0)])
 	sombra.occluder = huella
 	add_child(sombra)
-	if m.tipo in Objetos.MUEBLES_CON_PIEZA or (m.tipo in Objetos.MUEBLES_CON_COMIDA and Objetos.hay_comida()):
+	if m.get("abierto", false):
+		dibujar_abierto()
+	if m.tipo in Objetos.MUEBLES_CON_PIEZA or m.tipo in Objetos.MUEBLES_CON_PREMIO or (m.tipo in Objetos.MUEBLES_CON_COMIDA and Objetos.hay_comida()):
 		poner_zona()
 
 
@@ -124,3 +126,10 @@ func poner_zona() -> void:
 # Ya abierto: se apunta en sus datos (en la planta) y deja de tener contorno
 func abrir() -> void:
 	datos.abierto = true
+	dibujar_abierto()
+
+
+# Si tiene su dibujo de abierto (mueble-<tipo>-abierto: el armero del cazador, sin la escopeta que se ha llevado Johnny), se cambia
+func dibujar_abierto() -> void:
+	if existe("mueble-%s-abierto" % datos.tipo):
+		get_node("Sprite").texture = load(ruta("mueble-%s-abierto" % datos.tipo))

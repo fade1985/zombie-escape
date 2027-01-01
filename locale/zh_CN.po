@@ -4030,6 +4030,10 @@ msgid "Vacío"
 msgstr "空"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡YA LLEVO UNA!!!"
+msgstr "我已经有一把了！！！"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "无法使用"
 

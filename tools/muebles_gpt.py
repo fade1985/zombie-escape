@@ -10,7 +10,9 @@
 #   py tools/muebles_gpt.py banco      → solo ese
 #   (y luego Godot --headless --path . --import)
 import json
+import os
 import sys
+import tempfile
 from collections import deque
 from PIL import Image
 
@@ -851,6 +853,17 @@ if "pufprobador" in (sys.argv[1:] or ["pufprobador"]) and "destrozado" not in MU
             if al and max(r, g, b) > 120:
                 px[x, y] = (r, int(g * 0.95), int(b * 0.86), al)
     puf.save(ruta)
+
+# el armero del cazador ya abierto (1 ene 2027, el dueño): el mismo, sin la escopeta de en medio, que es la que se lleva Johnny (mueble.gd, abrir)
+if "cazaarmero" in (sys.argv[1:] or MUEBLES):
+    origen, ruta = MUEBLES["cazaarmero"][:2]
+    vacio = Image.open(origen).convert("RGB")
+    vacio.paste((24, 13, 12), (380, 210, 446, 856))      # el fondo de dentro
+    vacio.paste(vacio.crop((340, 360, 380, 384)), (380, 360))   # y el listón donde se apoyan los cañones
+    vacio.paste(vacio.crop((340, 360, 366, 384)), (420, 360))
+    sin_ella = os.path.join(tempfile.mkdtemp(), "armero-abierto.png")
+    vacio.save(sin_ella)
+    pasar(sin_ella, ruta.replace(".png", "-abierto.png"), *MUEBLES["cazaarmero"][2:4], False)
 
 # los trofeos colgados del salón del cazador, al doble sin mezclar: los paneles de pared se pintan a la mitad (mapa.gd, paneles_de_pared) y
 # así sus píxeles miden lo mismo que los de los muebles

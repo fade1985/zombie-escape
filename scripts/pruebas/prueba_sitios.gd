@@ -448,6 +448,7 @@ func probar_piso_cazador() -> void:
 			johnny.position = NavigationServer2D.map_get_closest_point(red, s.centro)
 			await get_tree().create_timer(0.8).timeout
 			Captura.foto("captura-cazador-%s-%s.png" % [lado, s.uso])
+		await probar_premios_cazador(lado)
 		await foto_entera(sitio, "captura-cazador-%s.png" % lado)
 		$Pantalla.show()
 		johnny.get_node("Camara").zoom = Vector2.ONE
@@ -458,6 +459,44 @@ func probar_piso_cazador() -> void:
 	print("Cazador: con el botón de F9 se llega a su piso %s y queda apagado para la partida %s (esperado: true y true)" % [
 		mapa.sitio.get("apt", {}).get("especial", "") == "cazador", Planta.piso_cazador == 0])
 	get_tree().quit()
+
+
+# El armero y el baúl del dormitorio del cazador, abiertos con la E: la escopeta Normal y dos montones de cartuchos. Antes, con una
+# escopeta mejor encima, el armero no se la cambia
+func probar_premios_cazador(lado: String) -> void:
+	var de := {}
+	for m in mapa.muebles:
+		de[m.datos.tipo] = m
+	var usar_en := func(m: Node2D, foto: String) -> void:
+		johnny.position = m.position + Vector2(0, 24)
+		await get_tree().create_timer(0.3).timeout
+		pulsar_accion("usar", true)
+		await get_tree().physics_frame
+		pulsar_accion("usar", false)
+		await get_tree().create_timer(0.2).timeout
+		Captura.foto(foto)
+		await get_tree().create_timer(1.2).timeout
+	armas_guardadas.assign([])
+	johnny.calidades.clear()
+	johnny.municion.clear()
+	johnny.cargadores.clear()
+	llevar_arma("escopeta", 2)
+	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-ya.png" % lado)
+	print("Cazador (puerta %s): con una escopeta mejor, el armero se abre %s y la suya sigue siendo de calidad %d (esperado: false y 2)" % [
+		lado, de.cazaarmero.datos.get("abierto", false), johnny.calidad("escopeta")])
+	johnny.huecos.fuego = ""
+	armas_guardadas.assign([])
+	johnny.calidades.clear()
+	johnny.municion.clear()
+	johnny.cargadores.clear()
+	llevar_arma("pistola")
+	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero.png" % lado)
+	print("Cazador (puerta %s): del armero, %s de calidad %d, de repuesto %s, abierto %s (esperado: escopeta, 0, [\"pistola\"], true)" % [
+		lado, johnny.huecos.fuego, johnny.calidad("escopeta"), armas_guardadas, de.cazaarmero.datos.get("abierto", false)])
+	var antes: int = johnny.cuanta("cartuchos")
+	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-otra.png" % lado)
+	await usar_en.call(de.cazabaul, "captura-cazador-%s-baul.png" % lado)
+	print("Cazador (puerta %s): del baúl, %d cartuchos (esperado: 24, dos montones de 12)" % [lado, johnny.cuanta("cartuchos") - antes])
 
 
 # Con "--captura --zombis-sala": cuántos zombis hay en cada habitación de los apartamentos (planta.gd, horda: el reparto

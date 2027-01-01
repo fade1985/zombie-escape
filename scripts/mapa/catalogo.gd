@@ -39,7 +39,7 @@ const MUEBLES := {
 	"cazamesa":     {"len": 108, "dep": 30, "paredes": "", "archivo": "cazador/mesa-gpt"},
 	"cazatele":     {"len": 132, "dep": 40, "paredes": "", "archivo": "cazador/tele-gpt"},
 	"cazacama":     {"len": 120, "dep": 140, "paredes": "", "archivo": "cazador/cama-gpt"},   # (la del dormitorio)
-	"cazaarmero":   {"len": 52,  "dep": 36, "paredes": "", "archivo": "cazador/armero-gpt"},
+	"cazaarmero":   {"len": 52,  "dep": 36, "paredes": "", "archivo": "cazador/armero-gpt", "luz": Color("#ffc98a")},
 	"cazaarmario":  {"len": 86,  "dep": 36, "paredes": "", "archivo": "cazador/armario-gpt"},
 	"cazamesilla":  {"len": 50,  "dep": 36, "paredes": "", "archivo": "cazador/mesilla-gpt"},   # (con su lamparita, encendida)
 	"cazaescritorio": {"len": 126, "dep": 40, "paredes": "", "archivo": "cazador/escritorio-gpt"},

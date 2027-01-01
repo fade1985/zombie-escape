@@ -4034,6 +4034,10 @@ msgid "Vacío"
 msgstr "Vide"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡YA LLEVO UNA!!!"
+msgstr "J'EN AI DÉJÀ UN !!!"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "Impossible à utiliser"
 

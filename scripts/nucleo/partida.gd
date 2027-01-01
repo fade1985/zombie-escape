@@ -825,6 +825,8 @@ func hacer_mapa(idx: int, sitio: Dictionary) -> void:
 		# nevera y la encimera, con la comida de los supervivientes: Objetos.MUEBLES_CON_COMIDA)
 		if mueble.datos.tipo in Objetos.MUEBLES_CON_PIEZA or mueble.datos.tipo in Objetos.MUEBLES_CON_COMIDA:
 			mueble.usar.connect(abrir_mueble.bind(mueble))
+		elif mueble.datos.tipo in Objetos.MUEBLES_CON_PREMIO:
+			mueble.usar.connect(abrir_premio.bind(mueble))
 	for armarito in mapa.armaritos:
 		armarito.johnny = johnny
 		armarito.usar.connect(abrir_armarito.bind(armarito))
@@ -1717,8 +1719,8 @@ func soltar_lanzable(k: String, donde: Vector2, tirado := false, quedan := -1) -
 
 # Una caja de munición: un cargador más para el arma de fuego (johnny.sumar_municion). Va hacia Johnny solo si le cabe.
 # Con "tipo", la que ha tirado Johnny desde el inventario: vuelve entera
-# ("cuanta" de ese tipo), si le cabe
-func soltar_municion(donde: Vector2, tipo := "", cuanta := 0) -> void:
+# ("cuanta" de ese tipo), si le cabe. "salida": hacia dónde sale despedida (la del baúl del cazador: abrir_premio)
+func soltar_municion(donde: Vector2, tipo := "", cuanta := 0, salida := Vector2.ZERO) -> void:
 	var cosa := BILLETE.new()
 	cosa.johnny = johnny
 	if tipo == "":
@@ -1739,7 +1741,8 @@ func soltar_municion(donde: Vector2, tipo := "", cuanta := 0) -> void:
 					no_puedo_mas()
 					return
 	else:
-		cosa.tirado = true
+		cosa.tirado = salida == Vector2.ZERO
+		cosa.salida = salida
 		cosa.puede = func() -> bool: return johnny.sitio(tipo) >= cuanta
 		cosa.al_no_caber = no_puedo_mas
 	cosa.cogido.connect(func():
@@ -2056,6 +2059,35 @@ func abrir_mueble(mueble: Node2D) -> void:
 	soltar_objeto(pieza, donde, false, hacia * randf_range(110.0, 160.0), true)
 	if comida:
 		tutorial("comida")   # (para qué sirve: dársela en los trasteros)
+
+
+# Los muebles que dan siempre lo mismo (Objetos.MUEBLES_CON_PREMIO; 1 ene 2027, el dueño). El armero del cazador: la escopeta, a la mano
+# como la de la vitrina de la joyería (llevar_arma). Si Johnny ya lleva una, no se la cambia por la Normal: lo dice y el armero se
+# queda cerrado, por si luego la quiere. Su baúl: los montones de cartuchos, al suelo, hacia él (lo que no le quepa, allí se queda)
+func abrir_premio(mueble: Node2D) -> void:
+	if mueble.datos.get("abierto", false):
+		return
+	var premio: Dictionary = Objetos.MUEBLES_CON_PREMIO[mueble.datos.tipo]
+	if premio.has("arma"):
+		if premio.arma == johnny.huecos.fuego or premio.arma in armas_guardadas:
+			Sonido.tocar("no")
+			gran_aviso(Idioma.t("¡¡¡YA LLEVO UNA!!!"))
+			return
+		mueble.abrir()
+		Sonido.tocar("compra")
+		gran_aviso(Armas.nombre(premio.arma, premio.calidad).to_upper())
+		llevar_arma(premio.arma, premio.calidad)
+		return
+	mueble.abrir()
+	Sonido.tocar("puerta")
+	gran_aviso(Objetos.nombre(premio.municion).to_upper())
+	var medio: Vector2 = mueble.position + Vector2(0, -mueble.datos.h / 2.0)
+	var hacia: Vector2 = (johnny.position - medio).normalized()
+	var borde := Vector2(mueble.datos.w, mueble.datos.h) / 2.0 + Vector2(10, 10)
+	var donde := medio + hacia * minf(borde.x / maxf(absf(hacia.x), 0.01), borde.y / maxf(absf(hacia.y), 0.01))
+	for i in premio.montones:
+		var giro: float = (i - (premio.montones - 1) / 2.0) * 0.9   # (abiertos en abanico, que se vean los dos)
+		soltar_municion(donde, premio.municion, Objetos.monton(premio.municion), hacia.rotated(giro) * 150.0)
 
 
 # Cura "cura" de vida, con el número verde y las chispas encima de "sobre" (el armarito o Johnny)
