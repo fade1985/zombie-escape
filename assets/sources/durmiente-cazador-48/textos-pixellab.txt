@@ -11,3 +11,38 @@ GIRO: rotate_image desde giros/south80.png (lienzo de 80, ojos en blanco), sin t
 (seed 812, trabajo 8cc4aa8f). Vale la 1, con las dos hachas en todas las vistas; en la 2 se pierde una por detrás. Se repasa con
 tools/durmiente_cazador_48_vistas.py (altura, nuca con pelo, ojos) → giros/final y giros/blancos. Las de la izquierda, en espejo.
 Gastadas hasta aquí: 12 generaciones (quedan 143,75).
+
+ANIMACIONES (1 ene 2027: escritas, SIN LANZAR; animate_character con pixminimax, sobre el personaje hecho con las 8 vistas de giros/blancos, 0,25).
+Cinco direcciones (south, south-east, east, north-east, north) y las de la izquierda en espejo. Las de espaldas (north y north-east) llevan además su frase.
+Primero, CORRER solo en south, de prueba.
+
+1. CORRER CON LAS HACHAS CRUZADAS (12): "He lifts both forearms and crosses the two hatchets in front of his chest like an X, blades up, and from then on keeps them
+   crossed and still as a shield while he sprints in place at full speed in a seamless looping run cycle: high knees, torso leaning forward, each black boot lifting
+   clearly and landing flat under his body. His arms never swing, both hatchets stay whole and the same size, his cap and his beard keep their shape, mouth
+   closed, no effects."
+   De espaldas, además: "Seen exactly from behind the whole time: only his back, the back of his black cap and his short brown hair. His elbows stick out at both
+   sides and his body hides the crossed hatchets. He never turns his head."
+   PLAN B, si no las cruza: edit_image con las cinco vistas juntas (10 en total): "He holds both hatchets crossed in front of his chest like an X, blades up, in a
+   defensive guard. Same man, same clothes, same size, same legs and feet." Y desde esas posturas (custom_start_frame), correr y el hachazo.
+2. HACHAZO (8): "He raises both hatchets high above his shoulders, then brings both arms down hard at the same time in front of him, the blades ending low near his
+   knees, and returns to his starting pose. A heavy double chop. Both hatchets are always drawn sharp and solid, the air around him stays empty, mouth closed,
+   same body size."
+   De espaldas, además: "Seen exactly from behind: the hatchets rise at both sides of the black cap, then go down in front of him, where his body hides them. He never
+   turns his head."
+3. PONER EL CEPO (8): "He drops quickly onto one knee, leans forward and presses both hands down on the floor right in front of his boots, still holding the
+   hatchets, then stands up again to his starting pose. The floor stays clean and empty, mouth closed, same body size, no effects."
+4. ATRAPADO (8): "His right boot is stuck to the floor and never moves. He struggles in place: bent forward over that leg, both arms dropped with the hatchets hanging
+   low at his sides, he jerks the trapped leg up again and again and shakes his head. Seamless loop. The floor stays clean and empty, no trap, no chain, no blood,
+   same body size."
+5. CIEGO (8): "He is blinded: he lifts his left forearm and keeps it pressed over his eyes, his head turned down, the other arm hanging low with its hatchet, while he
+   sways and staggers on the spot, his boots almost in place. Seamless loop. No light, no rays, no effects, same body size."
+   De espaldas, además: "Seen exactly from behind: he bends his head forward and hides his face in his arm, so only his back, his cap and one raised elbow show."
+6. MUERTE (12), south-east, east y north-east: "He dies: his knees give way, he falls backwards onto the floor and ends lying flat on his back, completely still, legs
+   stretched out, arms resting on the floor beside him, a hatchet next to each open hand. His body keeps the same size and length, mouth closed, no effects, no
+   blood."
+   De frente y de espaldas, hasta un cuerpo preparado (transfer_outfit, 10 cada uno, sobre los cuerpos guía de durmiente-cientifico-48):
+   south (12): "Facing the viewer, he collapses dead: knees bend, hips go down to the floor, then his back and head lower smoothly to the floor away from the viewer,
+   his hands open at both sides and let go of the hatchets, then he lies completely still. Smooth, no jump, same body size, no effects."
+   north (16): "Seen from behind, he dies: knees give way, he sits down on the floor and falls backwards toward the viewer onto his back, his black cap coming down
+   toward the viewer, his hands opening at both sides and letting go of the hatchets, feet staying away from us, and lies still. Smooth, symmetrical, no jump, same
+   body size, no effects."
