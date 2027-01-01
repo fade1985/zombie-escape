@@ -1,7 +1,6 @@
 # El cazador: el durmiente del piso del cazador
 
-**Programado el 1 ene 2027, y desde ese mismo día con su dibujo**, sin gastar PixelLab: se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». Falta su
-dibujo, que espera a que se renueve PixelLab (31 ene 2027: quedaban 155 generaciones y el dueño no quiere dejarlo a medias). El piso
+**Hecho el 1 ene 2027, el combate y su dibujo** (el leñador): se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». El piso
 (`docs/CODIGO.md`, «El piso del cazador») aún no sale en la partida (`Planta.piso_cazador`, a 0).
 
 ## Cómo es (decidido por el dueño, 1 ene 2027)
