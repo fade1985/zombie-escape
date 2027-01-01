@@ -1,4 +1,4 @@
-# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía, el corredor, el arrastrado, el gordo y el inestable, 1 ene; el dueño): durmientes normales de zarpazos a los
+# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía, el corredor, el arrastrado, el gordo, el inestable y el científico, 1 ene; el dueño): durmientes normales de zarpazos a los
 # que les lucen los ojos, morados como el mutágeno líquido de los tanques. La luz es una copia de su dibujo, encima, que solo pinta los ojos y su halo y a la que no le afecta la
 # penumbra (ojos_mutageno.gdshader). Muertos, congelados o de espaldas, no se ven.
 # El gordo (zombi_venenoso.gd) hereda de este: a él le lucen también las ampollas, que se ven por todos lados, también de espaldas.
@@ -11,7 +11,7 @@ extends Zombi
 
 const OJOS := preload("res://escenas/personajes/ojos_mutageno.gdshader")
 const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres", "zombi-gordo.tres",
-	"zombi-inestable.tres", "zombi-tentaculos.tres", "zombi-unas-48.tres"]
+	"zombi-inestable.tres", "zombi-tentaculos.tres", "zombi-unas-48.tres", "zombi-cientifico-48.tres"]
 const MORADO := Color(0.64, 0.36, 1.0)   # #a35cff, la luz del mutágeno (como la de los tanques)
 const PECHO := -30.0       # a qué altura sale la luz de lucir()
 

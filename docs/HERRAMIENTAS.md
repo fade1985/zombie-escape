@@ -748,6 +748,9 @@ ya no usa nadie están en `tools/viejos/`.
   `_vistas.py` (las vistas quietas), `_cuerpos.py` (los cuerpos caídos de frente y de espaldas), `durmiente_tentaculos_48.py` (qué fotogramas, los ojos, la ropa más
   clara) y `hoja_112.py durmiente-tentaculos-48` → `assets/sprites/zombi-tentaculos`. Lanza los tentáculos en el fotograma 4 del ataque: si cambia, `IMPACTO` en
   `zombi_tentaculos.gd`. Prueba: `--captura --durmiente-tentaculos`.
+- **El científico, a 48 px** (1 ene; sustituye a `zombi-cientifico`): en `assets/sources/durmiente-cientifico-48/` (con `textos-pixellab.txt`), lienzo de 80, casilla de 96;
+  las direcciones de la izquierda, espejo. `py tools/durmiente_cientifico_48_vistas.py` (las vistas quietas), `_cuerpos.py` (los cuerpos caídos, el de espaldas sin orejas),
+  `durmiente_cientifico_48.py` (qué fotogramas y los ojos) y `hoja_112.py durmiente-cientifico-48` → `assets/sprites/zombi-cientifico-48`.
 - **La de las uñas, a 48 px** (1 ene; sustituye a `zombi-unas`, el vecino flaquísimo): en `assets/sources/durmiente-unas-48/` (con `textos-pixellab.txt`), lienzo de 80,
   casilla de 96; las direcciones de la izquierda, espejo de las de la derecha, con la sangre del vestido siempre en su lado. `py tools/durmiente_unas_48_frente.py` (el dibujo de
   frente), `_vistas.py` (las vistas quietas), `_cuerpos.py` (los cuerpos caídos de frente y de espaldas), `durmiente_unas_48.py` (qué fotogramas, los ojos y la sangre) y

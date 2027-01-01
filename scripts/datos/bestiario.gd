@@ -86,11 +86,11 @@ const LISTA := {
 		"edificios": ["centro"], "hoja": "res://assets/sprites/zombi-guardia.tres",
 		"recorte": Rect2i(32, 32, 31, 47), "retrato": "quieto_s", "escala": 2, "jefe": false},
 	# los de Torre Velaria. El oficinista y el escolta se quitaron del juego el 22 dic (el dueño)
-	# el científico (22 dic): en la horda de la llegada a la torre y, él solo, en el invernadero
+	# el científico (22 dic): en la horda de la llegada a la torre y, él solo, en el invernadero; desde el 1 ene, también en los Apartamentos
 	"durmiente_cientifico": {"nombre": "El científico",
 		"frase": "Trabajaba en el somnífero de Velaria y acabó probando su propia medicina. Solo da zarpazos, pero nunca viene solo: que no te rodeen.",
-		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-cientifico.tres",
-		"recorte": Rect2i(36, 29, 24, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+		"edificios": ["apartamentos", "torre"], "hoja": "res://assets/sprites/zombi-cientifico-48.tres",
+		"recorte": Rect2i(33, 27, 30, 52), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# los otros de la llegada a la torre (SOLO_LLEGADA, abajo) y los del laboratorio y la Sala de especímenes (22 dic)
 	"durmiente_sujeto": {"nombre": "El sujeto de pruebas",
 		"frase": "Se apuntó a un ensayo de Velaria y le dieron un mono naranja. Nadie le ha dicho que ya ha terminado: sigue dando zarpazos.",

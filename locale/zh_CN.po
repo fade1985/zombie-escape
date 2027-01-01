@@ -8026,6 +8026,10 @@ msgid "Todos los edificios"
 msgstr "所有大楼"
 
 #: scripts/ui/ordenador.gd
+msgid "Apartamentos y torre"
+msgstr "公寓楼和大厦"
+
+#: scripts/ui/ordenador.gd
 msgid "Apartamentos y centro"
 msgstr "公寓楼和购物中心"
 

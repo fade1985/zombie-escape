@@ -1,0 +1,31 @@
+EL CIENTÍFICO A 48 PX (1 ene 2027; para sustituir a zombi-cientifico en la torre y que salga también en los Apartamentos)
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones). Estilo: el vecino, el policía y el militar (estilo-*.png).
+- tanda1/A (seed 501): "A zombie scientist standing still, full body, front view facing the viewer, arms hanging at his sides, same height and
+  proportions as the style characters. Green skin, glowing purple eyes, mouth closed, angry tired face, messy dark brown hair and short brown beard.
+  He wears a long open white lab coat down to the knees, dirty and torn at the hem with one small dark blood stain, a light shirt with a loose blue
+  tie, dark grey trousers and black shoes, a small ID badge on the chest. Empty hands."
+- tanda1/B (seed 502): el viejo calvo de pelo blanco, con gafas en la frente y manchas moradas.
+El dueño: el A00 (elegido-A00.png).
+GIRO: rotate_image desde giros/south80.png (lienzo de 80, ojos en blanco), 1 generación por toma, seeds 601 a 604 (giros/1 a 4; la 3 y la 4, con
+texto). Vale la 2, sin texto; las de la izquierda, en espejo. Se limpian con tools/durmiente_cientifico_48_vistas.py → giros/final y giros/blancos.
+PERSONAJE EN PIXELLAB: «Durmiente cientifico 48», 0545bb68-8ae7-4e7b-ba8c-7a7e10e615be (las 8 vistas de giros/blancos). Se monta con
+tools/durmiente_cientifico_48.py; cinco direcciones y las de la izquierda en espejo.
+ANDAR (12, pixminimax, a la primera, grupo 9942802e): "one seamless loop that ends exactly as it starts: he shambles slowly in place, taking two heavy
+steps, one with each foot, each foot lifting clearly and landing flat under his body, the legs alternate clearly; his arms hang down and swing slightly
+opposite to the legs, the hem of the long lab coat sways a little; his head stays level and his mouth stays closed". De frente y de espaldas, texto
+propio: "...he walks straight toward the viewer on the spot with his feet close together... he never steps sideways".
+
+ZARPAZO, GOLPE Y MUERTE (pixminimax; qué fotogramas valen, en TOMAS de tools/durmiente_cientifico_48.py)
+- zarpazo (8, "swipes it forward and down in one fast violent claw attack"): pintó estelas verdes en el aire y de espaldas se giraba; valen las dos
+  diagonales, sin el fotograma de la estela. No usar "swipe" ni "claw attack".
+- zarpazo_b (8, los textos del policía: "lifts his right arm high above his head with the fingers spread like claws, then brings the arm down hard across
+  his chest in a big diagonal scratching motion... the air around him stays empty"; de espaldas, el «zarpazo c» del corredor): de frente, de perfil y de espaldas.
+- golpe (8): los textos buenos de la de las uñas, a la primera.
+- muerte (12; las diagonales y el perfil): el texto de la de las uñas, a la primera; en la diagonal de espaldas pintó la corbata roja (se corrige al montar).
+- De frente y de espaldas, hasta un cuerpo preparado: transfer_outfit (semillas 701 y 702) sobre los mismos cuerpos guía de la de las uñas
+  (durmiente-unas-48/cuerpo-a-tamano/guia-*): s = s1 y n = n0, con los colores de pie, en lienzo de 96. Caídas: caida_s (12) y caida_n (16).
+- REPETIDOS (el dueño: de lado atacaba con una mano y acababa con la otra; al caer de espaldas se le veían dos cosas verdes, las orejas):
+  lado_a (8): "side view facing right the whole time. Only the near arm moves, the one closest to the viewer that hangs in front of the coat: its hand
+  travels forward and up in front of his face until it is raised high... then the same near arm comes down hard... The far arm stays hidden behind the
+  body". Se usa la subida, con la bajada de zarpazo_b (el mismo brazo). lado_b (sale la otra mano) y lado_c (flojo), sin usar.
+  caida_n2 (16), hasta el cuerpo sin orejas de tools/durmiente_cientifico_48_cuerpos.py: "...only brown hair is visible on the head...". caida_n, sin usar.

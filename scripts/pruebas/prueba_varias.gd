@@ -5881,7 +5881,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo", "tentaculos", "unas"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo", "tentaculos", "unas", "durmiente_cientifico"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -6260,6 +6260,8 @@ func probar_uniformado(tipo: String) -> bool:
 				for z in sitio.get("zombis", []):
 					cuenta[z.tipo] = cuenta.get(z.tipo, 0) + 1
 		print("En 40 plantas de %s: %s" % [edificio, cuenta])
+		if edificio == "torre" and tipo in Planta.GENTE_TORRE:   # (el científico sale en los dos)
+			continue
 		if (cuenta.get(tipo, 0) > 0) != (edificio == "apartamentos"):
 			Captura.fallar("%s en %s: %d" % [tipo, edificio, cuenta.get(tipo, 0)])
 			return false

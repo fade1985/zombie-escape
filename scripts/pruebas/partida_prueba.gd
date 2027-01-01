@@ -587,7 +587,8 @@
 #                       revienten los tanques (captura-sala-<lado>-antes/despues.png; a oscuras, -oscuras.png)             [prueba_varias.gd]
 #   --engendro          el engendro de la Sala de especímenes (7 dic, de prueba): su tamaño al lado de Johnny y de los vecinos,
 #                       andando, dando zarpazos (sin las rayas blancas), cayendo (sin el chorro de sangre) y muerto [prueba_varias.gd]
-#   --durmiente-cientifico  lo mismo que --engendro, con el durmiente científico de la torre (20 dic) [prueba_varias.gd]
+#   --durmiente-cientifico  lo mismo que --engendro, con el científico de 48 px (1 ene): también sus ojos a oscuras, cuántos salen en los Apartamentos y su ficha
+#             del bestiario (captura-durmiente_cientifico-...) [prueba_varias.gd]
 #   --durmiente-sujeto  lo mismo, con el durmiente sujeto de pruebas de la torre (22 dic, mono naranja) [prueba_varias.gd]
 #   --durmiente-secretaria  lo mismo, con la durmiente secretaria de la torre (22 dic, con los cascos) [prueba_varias.gd]
 #   --durmiente-vecino y --durmiente-vecina  lo mismo, con el vecino (31 dic; captura-normal-...) y la vecina (1 ene; captura-vecina-...)

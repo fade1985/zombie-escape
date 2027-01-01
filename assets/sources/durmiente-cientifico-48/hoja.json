@@ -1,0 +1,12 @@
+{
+  "sprite": "zombi-cientifico-48",
+  "lienzo": {"casilla": 96, "pose": 80},
+  "oeste_propio": true,
+  "reposo": {"cintura": 48, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 10},
+    "attack": {"de": "zarpazo", "duracion": 0.55, "impacto": 4},
+    "hurt": {"de": "golpe", "duracion": 0.35},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}

@@ -8068,6 +8068,10 @@ msgid "Todos los edificios"
 msgstr "Все здания"
 
 #: scripts/ui/ordenador.gd
+msgid "Apartamentos y torre"
+msgstr "Жилой дом и башня"
+
+#: scripts/ui/ordenador.gd
 msgid "Apartamentos y centro"
 msgstr "Жилой дом и ТЦ"
 

@@ -8047,6 +8047,10 @@ msgid "Todos los edificios"
 msgstr "Tous les bâtiments"
 
 #: scripts/ui/ordenador.gd
+msgid "Apartamentos y torre"
+msgstr "Appartements et tour"
+
+#: scripts/ui/ordenador.gd
 msgid "Apartamentos y centro"
 msgstr "Appartements et centre"
 

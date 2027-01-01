@@ -1332,6 +1332,8 @@ func sale_en(d: Dictionary, con_articulo := false) -> String:
 		for e in eds.slice(1):
 			texto = Idioma.t("%s y %s") % [texto, Idioma.t(Edificios.datos(e).el_nombre)]
 		return texto
+	if eds.size() > 1 and "torre" in eds:   # (el científico)
+		return Idioma.t("Apartamentos y torre")
 	return Idioma.t("Apartamentos y centro") if eds.size() > 1 else Idioma.t(Edificios.datos(eds[0]).nombre)
 
 

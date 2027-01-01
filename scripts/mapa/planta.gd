@@ -145,8 +145,8 @@ const EXTRA_POR_SALA := 2
 # Los empleados de Torre Velaria ya convertidos: el público del presentador y los que llegan cuando te ve una cámara
 const EMPLEADOS := ["durmiente_secretaria", "durmiente_directivo"]
 # Los de uniforme de los Apartamentos (31 dic, el dueño): entran en el sorteo como el vecino y la vecina, sin límite y desde la
-# planta baja; también en su garaje (garaje.gd)
-const UNIFORMADOS := ["durmiente_policia", "durmiente_militar"]
+# planta baja; también en su garaje (garaje.gd). Y el científico (1 ene, el dueño), que sale además en la torre (GENTE_TORRE)
+const UNIFORMADOS := ["durmiente_policia", "durmiente_militar", "durmiente_cientifico"]
 # Y los de zarpazos de siempre de la torre: la base de la horda del pasillo (eventos.gd) y del garaje (garaje.gd)
 const GENTE_TORRE := ["durmiente_cientifico", "durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 # Y en las tiendas del centro comercial (M84: con el presupuesto solo salían unos 9 por tienda; así, unos 27, como un
