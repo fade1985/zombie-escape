@@ -1,7 +1,8 @@
 # El campo de fuerza del zombi de los tentáculos (1 ene, el dueño): una burbuja morada, como el mutágeno, que solo se ve
 # cuando algo choca en ella. Donde le dan salta un destello y de ahí corre una onda por toda la burbuja, que enseña sus
 # celdas y su borde mientras pasa. La pinta su shader (escenas/personajes/campo_fuerza.gdshader), en pixel art y sin que
-# le afecte la penumbra. Va de hijo del zombi, con el centro en el de la burbuja. Apagado, no se dibuja.
+# le afecte la penumbra. Con "zona" (el cazador; 1 ene 2027, el dueño) no se ve la burbuja entera: solo el trozo donde da
+# el golpe, con su onda. Va de hijo del zombi, con el centro en el de la burbuja. Apagado, no se dibuja.
 class_name CampoFuerza
 extends Node2D
 
@@ -12,6 +13,7 @@ const JUNTOS := 14.0     # dos golpes más cerca que esto y casi a la vez son el
 const MORADO := Color(0.64, 0.36, 1.0)
 
 var radio := 54.0
+var zona := 0.0          # hasta dónde se ve alrededor de cada golpe (0: la burbuja entera)
 var golpes: Array = []   # {p (desde el centro), t}
 var luz_en := 0.0        # lo que falta para poder alumbrar otra vez
 
@@ -56,6 +58,7 @@ func _process(delta: float) -> void:
 		datos.append(Vector3(golpes[i].p.x, golpes[i].p.y, golpes[i].t / DURA) if i < golpes.size() else Vector3(0, 0, 1))
 	material.set_shader_parameter("golpes", datos)
 	material.set_shader_parameter("radio", radio)
+	material.set_shader_parameter("zona", zona)
 
 
 func _draw() -> void:

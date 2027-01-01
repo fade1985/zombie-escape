@@ -5,6 +5,7 @@ render_mode unshaded;
 
 uniform vec3 golpes[6];   // dónde (desde el centro, en unidades) y cuánto lleva, de 0 a 1 (1: nada)
 uniform float radio = 54.0;
+uniform float zona = 0.0;   // 0: la onda recorre la burbuja entera; si no, solo se ve hasta esta distancia del golpe
 const vec3 OSCURO = vec3(0.35, 0.12, 0.68);
 const vec3 MORADO = vec3(0.68, 0.38, 1.0);
 const vec3 CLARO = vec3(0.93, 0.84, 1.0);
@@ -43,6 +44,14 @@ void fragment() {
 		}
 		float d = distance(p, golpes[i].xy);
 		float queda = (1.0 - t) * (1.0 - t);
+		if (zona > 0.0) {
+			// solo el trozo de escudo donde da: la onda se abre hasta "zona" y se borra antes de llegar
+			float dentro = 1.0 - smoothstep(zona * 0.55, zona, d);
+			float aro = exp(-abs(d - t * zona * 1.1) / 4.0);
+			luz += queda * dentro * (exp(-d / (zona * 0.5)) * 1.7 + aro * 1.1);
+			chispa += step(d, 9.0 * (1.0 - t * 2.2)) + queda * dentro * aro * step(0.7, aro) * 0.7;
+			continue;
+		}
 		float frente = t * radio * 2.6;
 		float onda = exp(-abs(d - frente) / 7.0);
 		float cerca = exp(-d / (radio * 0.55));

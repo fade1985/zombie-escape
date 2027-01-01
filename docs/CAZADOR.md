@@ -106,7 +106,8 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 
 ## Cómo se cubre (1 ene 2027, el dueño: «como el de los tentáculos»)
 
-- Con el mismo **campo de fuerza morado** (`efectos/campo_fuerza.gd`): solo se ve cuando algo choca en él, y se enciende por donde le dan. Antes, unas chispas.
+- Con el mismo **campo de fuerza morado** (`efectos/campo_fuerza.gd`), pero **solo se ve el trozo donde le dan**, con una onda que se abre desde el impacto
+  (`CAMPO_ZONA`); nunca la cúpula entera, como en el de los tentáculos (el dueño). Antes, unas chispas.
 - **Lo para todo:** armas a distancia y especiales (`frena_armas`), y también los golpes y los arrojables (`parar`), que al de los tentáculos sí le hacen daño.
 - **Atrapado o ciego no lo lleva** (es cuando se le puede pegar), **ni invisible**: a oscuras, el destello diría dónde está.
 - Prueba: `--campo-cazador` (todas las armas, un golpe, una granada, atrapado e invisible).

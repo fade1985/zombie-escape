@@ -105,7 +105,7 @@
 #   --con-cazador   con el piso del cazador a sorteo, como en la partida (en las demás pruebas no sale): con --bot-partida
 #   --cepos       los dibujos del cazador en cada estado y los de su cepo, con Johnny pillado en otro (captura-cepos-*.png)
 #   --campo-cazador     el campo de fuerza con el que se cubre: todas las armas a distancia y especiales, un golpe y una granada, y que
-#                       atrapado o invisible no lo lleve (captura-campo-cazador-*) [prueba_bot.gd]
+#                       atrapado o invisible no lo lleve (captura-combate-campo-*); con --seguidas, solo fotos seguidas para un GIF [prueba_bot.gd]
 #   --combate-cazador   el combate del cazador, regla a regla: dormido, lo para todo, cepos, invisible, lámparas y la llave. Con
 #                       --jugado (y --fixed-fps 60 delante), lo juega entero y dice si se gana y lo que quita (--arma, --semilla) [prueba_bot.gd]
 #   --estela-cazador    (con --fixed-fps 60 delante) fotos seguidas de él corriendo con sus copias, captura-estela-*.png [prueba_bot.gd]

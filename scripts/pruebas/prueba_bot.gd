@@ -1684,6 +1684,19 @@ func probar_campo_cazador() -> void:
 		johnny.velocity = Vector2.ZERO
 		johnny.direccion = "o" if l > 0.0 else "e"
 		johnny.get_node("Camara").reset_smoothing()
+	if "--seguidas" in OS.get_cmdline_user_args():   # (tres tiros de pistola y tres golpes, en fotos seguidas centradas en él, para un GIF)
+		for i in 150:
+			if i % 25 == 0:
+				colocar.call(150.0 if i < 75 else 52.0)
+				johnny.coger("pistola") if i < 75 else johnny.sostener("cuerpo")
+			if i % 25 == 8:
+				johnny.disparar(angulo) if i < 75 else johnny.golpear(angulo)
+			await get_tree().physics_frame
+			if i % 2 == 0 and DisplayServer.get_name() != "headless":
+				var en: Vector2 = c.get_global_transform_with_canvas().origin
+				get_viewport().get_texture().get_image().get_region(Rect2i(Vector2i(en) - Vector2i(110, 130), Vector2i(300, 190))).save_png("res://capturas/captura-campo-seguida-%03d.png" % i)
+		get_tree().quit()
+		return
 	var mal: Array = []
 	var ataques: Array = Armas.DATOS.keys().filter(func(id): return Armas.datos(id).tipo == "fuego") + ["golpe", "granada"]
 	for id in ataques:
