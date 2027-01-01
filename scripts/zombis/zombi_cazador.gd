@@ -1,6 +1,6 @@
 # El cazador (M126; 1 ene 2027, el dueño): el único durmiente de su piso (Planta.piso_cazador). Todo lo decidido, en docs/CAZADOR.md.
 #   - Duerme de pie en el salón, de espaldas, mirando sus trofeos, hasta que ve a Johnny (u oye un disparo).
-#   - Nada le hace daño: lleva las hachas cruzadas y lo para todo (parar). Solo cuando cae en uno de sus cepos (cepo.gd) o se queda ciego
+#   - Nada le hace daño: lleva las hachas cruzadas y lo para todo, con un campo de fuerza como el del de los tentáculos (parar). Solo cuando cae en uno de sus cepos (cepo.gd) o se queda ciego
 #     con una lámpara, un par de segundos como mucho (VULNERABLE).
 #   - Primera mitad de la vida: corre detrás de Johnny dejando copias de sí mismo (estela_cazador.gd), le da hachazos al llegar y cada pocos segundos pone un cepo donde está.
 #   - Segunda mitad: se vuelve invisible (se le ven los ojos y la niebla morada que arrastra: niebla_cazador.gd) y se van todas las luces
@@ -34,6 +34,8 @@ const PIE_ATRAPADO := {"s": 8.0, "se": 12.0, "e": 0.0, "ne": -10.0, "n": 12.0, "
 const ESFUMARSE := 1.3        # lo que tarda en desaparecer a media vida
 const A_OSCURAS := 0.13       # la oscuridad de más con las luces apagadas (Luz.evento)
 const EN_LA_LUZ := 0.75       # se ciega dentro de esta parte de lo que alumbra la lámpara (la que se ve clara)
+const CAMPO_RADIO := 62.0     # su campo de fuerza, como el del de los tentáculos (zombi_tentaculos.gd)...
+const CAMPO_ALTO := -14.0     # ...y a qué altura tiene el centro
 const LAMPARAS := ["cazalampara", "cazamesilla"]   # las que valen, además de los faroles (la chimenea y el fogón son fuego: no)
 
 var fase := 1                 # 1: a la vista, con cepos; 2: invisible
@@ -47,6 +49,7 @@ var cepos: Array = []
 var lamparas: Array = []      # las que valen en este piso (las de luz/lampara.gd)
 var encendida: Node2D = null  # la única que luce a oscuras
 var niebla: Node2D
+var campo: CampoFuerza
 
 
 func _ready() -> void:
@@ -233,18 +236,57 @@ func inmune() -> bool:
 	return vulnerable <= 0.0
 
 
-# Las hachas cruzadas: chispas y un golpe de metal, sin empujarle y sin decir nada (que lo descubra el jugador)
+# Los golpes y los arrojables: el campo se enciende por el lado del que vienen, sin empujarle y sin decir nada (que lo descubra el jugador)
 func parar(fuerza: Vector2) -> void:
 	if tiempo - inmune_avisado < 0.08 and inmune_avisado >= 0.0:
 		return
 	inmune_avisado = tiempo
-	Sonido.tocar("clonc")
-	if fase == 2 and visto < 0.5:
-		return   # (invisible, las balas lo atraviesan sin más)
-	mirar_hacia(-fuerza)
-	for i in 5:
-		Particulas.soltar(self, global_position + Vector2(0, -24) - fuerza.normalized() * 14.0,
-			(-fuerza.normalized()).rotated(randf_range(-0.9, 0.9)) * randf_range(60, 150), Color("#ffe9a8"), 2, 0.25)
+	if not frena_armas():
+		Sonido.tocar("clonc")   # (invisible, ni campo ni nada: se sabría dónde está)
+		return
+	var johnny := get_tree().get_first_node_in_group("jugador") as Node2D
+	var desde := -fuerza   # (lo que no empuja, como el molotov: por el lado de Johnny)
+	if desde == Vector2.ZERO and johnny:
+		desde = johnny.global_position - global_position
+	mirar_hacia(desde)
+	onda_en(centro_burbuja() + desde.normalized() * CAMPO_RADIO)
+
+
+# El campo de fuerza con el que se cubre (1 ene 2027, el dueño: como el de los tentáculos; efectos/campo_fuerza.gd). En él chocan las armas a distancia y
+# las especiales (bala.gd, granada_40.gd, explosion.gd, llamarada.gd y armas_creadas.gd, con CampoFuerza.protege). Atrapado, ciego o invisible no lo lleva
+func frena_armas() -> bool:
+	return estado != "muerto" and inmune() and visto >= 0.5
+
+
+func centro_burbuja() -> Vector2:
+	return global_position + Vector2(0, CAMPO_ALTO)
+
+
+func radio_burbuja() -> float:
+	return CAMPO_RADIO
+
+
+func escudo_toca(p: Vector2) -> bool:
+	return frena_armas() and p.distance_to(centro_burbuja()) < CAMPO_RADIO
+
+
+# Los colores del rebote de las balas, de blanco a oscuro como pide impacto.gd
+func colores_escudo() -> Array:
+	return [Color.WHITE, Color("#ead6ff"), Color("#be6eff"), Color("#8a3ff0"), Color("#4f1e96")]
+
+
+# Algo ha chocado en "p" (un punto de su borde): ahí se enciende. Y si dormía, se despierta
+func onda_en(p: Vector2) -> void:
+	if estado == "muerto":
+		return
+	if dormido:
+		despertar()
+	if campo == null:
+		campo = CampoFuerza.new()
+		campo.radio = CAMPO_RADIO
+		campo.position = Vector2(0, CAMPO_ALTO)
+		add_child(campo)
+	campo.chocar(p - centro_burbuja())
 
 
 func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
@@ -255,10 +297,9 @@ func recibir_golpe(cantidad: int, fuerza: Vector2) -> void:
 		vulnerable = maxf(vulnerable, 0.01)
 		super(cantidad, fuerza)
 		return
-	if dormido:
-		despertar()
-		return
-	if inmune():
+	if inmune():   # (y si dormía, se despierta)
+		if dormido:
+			despertar()
 		parar(fuerza)
 		return
 	super(cantidad, fuerza)

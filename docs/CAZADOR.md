@@ -104,6 +104,13 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
   vez; el dueño las pidió más largas y brillantes). Son luz morada que se suma a lo de detrás: pintadas encima, parecían siete leñadores en fila. Solo en
   la primera mitad: invisible tiene su niebla. Más juntas se hacían una mancha. Prueba: `--estela-cazador`.
 
+## Cómo se cubre (1 ene 2027, el dueño: «como el de los tentáculos»)
+
+- Con el mismo **campo de fuerza morado** (`efectos/campo_fuerza.gd`): solo se ve cuando algo choca en él, y se enciende por donde le dan. Antes, unas chispas.
+- **Lo para todo:** armas a distancia y especiales (`frena_armas`), y también los golpes y los arrojables (`parar`), que al de los tentáculos sí le hacen daño.
+- **Atrapado o ciego no lo lleva** (es cuando se le puede pegar), **ni invisible**: a oscuras, el destello diría dónde está.
+- Prueba: `--campo-cazador` (todas las armas, un golpe, una granada, atrapado e invisible).
+
 ## Cuándo sale (1 ene 2027, el dueño)
 
 - **Uno por partida como mucho, en la 1ª o la 2ª planta** de los Apartamentos, en una de sus puertas normales (`Planta.PLANTAS_CAZADOR`). Ni en la

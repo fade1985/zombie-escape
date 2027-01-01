@@ -1664,6 +1664,79 @@ func quitar_y_poner(c: Node2D, donde: Vector2) -> void:
 	c.cepos[0].suelto = true
 
 
+# El campo de fuerza del cazador (zombi_cazador.gd; como el de los tentáculos): parado en guardia, en su salón, se le ataca con todo. Nada le quita vida
+# ni le prende y siempre se enciende el campo; atrapado le duele y no lo lleva, e invisible tampoco se ve
+func probar_campo_cazador() -> void:
+	var c := await ir_al_piso_del_cazador()
+	johnny.modo = "quieto"
+	johnny.invencible = true
+	johnny.municion_sin_fin = true
+	var l := -1.0 if mapa.zona_en(c.position + Vector2(-400, 130)) >= 0 else 1.0
+	var sitio_suyo: Vector2 = c.position + Vector2(200 * l, 130)
+	c.despertar()
+	var angulo := PI if l > 0.0 else 0.0   # (Johnny, del lado de dentro del salón, mirándole)
+	var colocar := func(lejos: float) -> void:
+		c.estado = "andar"
+		c.descanso = 99.0
+		c.cepo_t = 99.0
+		c.position = sitio_suyo
+		johnny.position = sitio_suyo + Vector2(lejos * l, 0)
+		johnny.velocity = Vector2.ZERO
+		johnny.direccion = "o" if l > 0.0 else "e"
+		johnny.get_node("Camara").reset_smoothing()
+	var mal: Array = []
+	var ataques: Array = Armas.DATOS.keys().filter(func(id): return Armas.datos(id).tipo == "fuego") + ["golpe", "granada"]
+	for id in ataques:
+		colocar.call(52.0 if id == "golpe" else 150.0)
+		await get_tree().create_timer(0.7).timeout   # (que se apague el de antes)
+		var antes: int = c.vida
+		if id == "golpe":
+			johnny.sostener("cuerpo")
+			johnny.golpear(angulo)
+		elif id == "granada":
+			var boom: Node2D = preload("res://escenas/armas/explosion.tscn").instantiate()
+			boom.radio = 90.0
+			boom.dano = 0
+			boom.dano_zombis = 60
+			boom.position = sitio_suyo + Vector2(70 * l, 0)
+			mapa.add_child(boom)
+		else:
+			johnny.coger(id)
+			if Armas.familia(id) == "especial":
+				echar_fuego(angulo, 0.6)
+			else:
+				johnny.disparar(angulo)
+		var sale := await hasta(func(): return c.campo != null and c.campo.visible and not c.campo.golpes.is_empty() and c.campo.golpes[-1].t > 0.05, 1.5)
+		foto_cazador("campo-" + id)
+		await get_tree().create_timer(0.5).timeout
+		print("Campo del cazador · %s: sale a los %.2f s, pierde %d, arde %s, movido %.0f (esperado: que salga, 0, false y 0)" % [id, sale, antes - c.vida,
+			c.arder_t > 0.0, c.position.distance_to(sitio_suyo)])
+		if sale < 0.0 or c.vida != antes or c.arder_t > 0.0:
+			mal.append(id)
+	# atrapado, y luego invisible
+	for como in ["atrapado", "invisible"]:
+		colocar.call(150.0)
+		johnny.coger("pistola")
+		if como == "atrapado":
+			c.quedar_vulnerable("cepo")
+		else:
+			c.fase = 2
+		await get_tree().create_timer(0.3 if como == "atrapado" else 1.2).timeout
+		var antes: int = c.vida
+		johnny.disparar(angulo)
+		await get_tree().create_timer(0.35).timeout
+		foto_cazador("campo-" + como)
+		print("Campo del cazador · %s, con la pistola: se ve %s, pierde %d (esperado: false y %s)" % [como, c.campo.visible, antes - c.vida,
+			"más de 0" if como == "atrapado" else "0"])
+		if c.campo.visible or (c.vida < antes) != (como == "atrapado"):
+			mal.append(como)
+		c.vulnerable = 0.0
+	if not mal.is_empty():
+		Captura.fallar("el campo del cazador no va bien con: %s" % ", ".join(mal))
+		return
+	get_tree().quit()
+
+
 # El cazador corriendo detrás de Johnny por el salón, sin cepos: fotos seguidas de sus copias (estela_cazador.gd), centradas en él, para un GIF
 func probar_estela_cazador() -> void:
 	var c := await ir_al_piso_del_cazador()
