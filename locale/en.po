@@ -394,12 +394,12 @@ msgid "Guarda las distancias y escupe un moco que deja el suelo envenenado."
 msgstr "He keeps his distance and spits a loogie that leaves the floor poisoned."
 
 #: scripts/datos/bestiario.gd
-msgid "El de las uñas"
-msgstr "The Nail Guy"
+msgid "La de las uñas"
+msgstr "The Nail Lady"
 
 #: scripts/datos/bestiario.gd
-msgid "Un vecino estirado como un palo. Se dispara las uñas de los dedos de tres en tres: apártate de lado."
-msgstr "A neighbor stretched thin as a stick. He shoots his fingernails three at a time: sidestep them."
+msgid "No se corta las uñas desde el mutágeno: te las lanza de tres en tres. Cuando ponga las manos por delante, apártate de lado."
+msgstr "She hasn't cut her nails since the mutagen: she fires them at you three at a time. When she puts her hands out, sidestep."
 
 #: scripts/datos/bestiario.gd
 msgid "La portera"

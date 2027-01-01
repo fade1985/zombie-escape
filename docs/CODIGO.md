@@ -166,11 +166,11 @@ en una línea.
   `zombi_fuego.gd`, el durmiente de fuego del laboratorio de Torre Velaria (19 dic; tipo `"durmiente_fuego"`; sale en la fuga): a tiro, coge aire (`AVISO`) y
   escupe por la máscara una bola de fuego que va recta (20 dic, el dueño; antes, una llamarada): `bola_mascara.gd`, que hereda de la del
   bombero (`bola_fuego.gd`) con su dibujo de PixelLab girado a píxeles por su shader, y revienta al dar en Johnny, en paredes o en muebles; `lumbre.gdshader` hace brillar a oscuras las llamas de su dibujo. Prueba: `--captura --durmiente-fuego`.
-  `zombi_unas.gd`, el de las uñas (23 nov; su dibujo, en `docs/ZOMBIS_112.md`): copiado del oficinista (que se quitó del juego el 22 dic, con el escolta), guarda las
-  distancias y cada 2,5-3 s, si ve a Johnny y hay paso libre, se planta y dispara 3 uñas en abanico (12° entre una y
-  otra; `bala_zombi.gd`, forma `"una"`, a la altura de su mano, `alto`). Sin zarpazo: acorralado, dispara a quemarropa.
+  `zombi_unas.gd`, la de las uñas (23 nov; desde el 1 ene, una mujer de manos enormes, con dibujo de 48 px, `zombi-unas-48`, en `docs/HERRAMIENTAS.md`): copiado del oficinista (que se quitó del juego el 22 dic, con el escolta), guarda las
+  distancias y cada 1-1,3 s (algo más al empezar la partida), si ve a Johnny y hay paso libre, se planta y dispara 3 uñas en abanico (12° entre una y
+  otra; `bala_zombi.gd`, forma `"una"`, desde la punta de sus manos, `salida`). Sin zarpazo: acorralado, dispara a quemarropa.
   Sale en todos los edificios desde el nivel 3 (`planta.gd`, `horda`, con el inestable) y en el garaje desde la
-  oleada 7 (`garaje.gd`, `tipos`), menos en la horda del pasillo y el garaje de la torre, que solo sacan a los suyos (`Planta.GENTE_TORRE`, engendros y de fuego). Prueba: `--captura --unas`.
+  oleada 7 (`garaje.gd`, `tipos`), menos en la horda del pasillo y el garaje de la torre, que solo sacan a los suyos (`Planta.GENTE_TORRE`, engendros y de fuego). Pruebas: `--captura --unas` y `--durmiente-unas`.
   El cuerpo de choque de un zombi no puede ser mucho mayor que el radio de la navegación (18, `mapa.hornear`): si no,
   no cabe por los caminos que le salen. Por eso el del venenoso mide 18 aunque su `radio`, el de los golpes, sea 30.
   `zombi_gigante.gd`, el durmiente grande de la Sala de especímenes (6 dic; escena `zombi_gigante.tscn`, tipo `"gigante"` de `partida.gd`; no sale en ninguna horda: solo del tanque ancho, `especimenes.gd` `soltar_gigante`): hereda de `zombi.gd`, con el cuerpo del Gymbro (desde el 7 dic, verde, desnudo y liso como un maniquí y con las ampollas moradas, como el engendro). Puñetazo de arriba abajo con aviso en abanico (`Aviso.golpe`, 26), salto como el del Gymbro con su círculo rojo (22; si le aturden o le congelan en el aire, le hace efecto al caer), y al pegarle salpica ácido hasta Johnny con su charco (como el Glotón). No se encoge ni tiene muerte dibujada. Su dibujo: GPT (`frente-desnudo.webp`, texto en `texto-gpt-desnudo.txt`; el de antes, con calzoncillos, `frente.webp`) → `py tools/durmiente_grande_referencia.py 160 desnudo` → «Durmiente grande desnudo 160» en PixelLab (id `07b39687-bfec-4f39-81a3-d88d435d189e`; textos y costes, 65 generaciones, en `assets/sources/durmiente-grande-gpt/textos-pixellab-desnudo.txt`; el viejo, «Durmiente grande 160», sigue en PixelLab y sus animaciones en `animaciones-con-ropa/`, fuera de git) → `py tools/hoja_112.py durmiente-grande-gpt` (ficha `hoja.json`: reducido a 0,45, casilla 100; `"ampollas"` las pasa al morado del mutágeno, y `"efectos"` y `"sangre"` quitan las salpicaduras del tiro de la muerte y las rayas blancas del golpe de lado). Prueba: `--captura --gigante`.
@@ -294,7 +294,7 @@ en una línea.
   ni empujan ni paran (`bala.sin_encoger`, `Zombi.sin_encoger`). Los durmientes van a por la élite más cercana
   (`Zombi.objetivo`). Su hoja, `py tools/superviviente.py tropa-elite`. Prueba: `--captura --edificio torre --llegada`.
 - `bala_zombi.gd` (el agua sucia de la portera, gotas de pixel art, rojiza si está enfadada; el polvo de su giro; los
-  alfileres de la modista; las uñas de hueso del de las uñas,
+  alfileres de la modista; las uñas de hueso de la de las uñas,
   `dibujar_una`), `salpicadura.gd`
   (lo que salpica una gota al chocar y su manchita, que se seca), `proyectil.gd` (lo que va en parábola: moco, lejía, molotov del bombero, sartén, probetas) y
   `explosion.gd` (lo que se ve es la explosión de pixelfx: `tools/pixelfx/explosion.js`, una copia de "small-explosion" más

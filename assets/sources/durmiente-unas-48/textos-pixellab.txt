@@ -1,0 +1,56 @@
+EL DE LAS UÑAS A 48 PX (1 ene 2027; para sustituir a unas-gpt). Más alto que los demás (57-59; ellos, 47): es «un vecino estirado como un palo».
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones). Estilo: el vecino, el policía y el de los tentáculos.
+- tanda1/A (seed 201): "one very tall, extremely thin zombie man standing still... stretched like a stick... small bald head, long thin neck, bare bony chest with
+  visible ribs, dirty ragged pale grey shorts, barefoot... big bony dark red hands with very long sharp pale bone claws".
+- tanda1/B (seed 202): lo mismo con "thin messy dark hair... torn striped pyjamas in pale blue and white that are far too short for him".
+ojos-*.png: los mejores, con los ojos morados pintados a mano.
+El dueño: el A08, pero con el pelo largo y la barba larga. tanda2, el mismo método con el A08 y el vecino de estilo (10 generaciones cada una):
+- C (seed 211): "very long straggly dark brown hair parted in the middle, falling down past his shoulders... long unkempt dark brown beard".
+- D (seed 212): "like an old castaway: very long dirty grey hair... balding on top of the head... very long ragged grey beard".
+ojos-C00, C12, D08 y D12: los mejores; unas-*.png, los mismos con las uñas tres píxeles más largas, a mano.
+El dueño: a probar con una mujer de la altura de Johnny, pelo largo, vestido, brazos hasta el suelo y manos enormes con uñas largas; que las lance con las manos hacia
+delante. Si no gusta, se vuelve al alto y delgado (C00, C12, D08 o D12). tanda3, estilo: el vecino y la vecina (10 generaciones cada una):
+- E (seed 221): pelo negro y liso y vestido blanco sucio. F (seed 222): melena castaña y vestido rojo oscuro. Salen de 57 de alto.
+mujer-*.png: las mejores, a 49 de alto (quitando filas casi repetidas, sin tocar la cara ni las manos) y con los ojos morados.
+postura-0 (E11) y postura-1 (F02): edit_image, seed 231, "raising both long thin arms and thrusting both huge open hands forward toward the viewer at chest height".
+El dueño: la E11, pero con los brazos normales y las manos tan grandes que las uñas casi lleguen al suelo. tanda4 (10 generaciones cada llamada):
+- G (seed 241, estilo la mujer-E11 y el vecino): repite los brazos largos; no vale.
+- H (edit_image, seed 242, sobre mujer-E11 y E15): "her arms become normal human length, hanging straight down... her hands become gigantic". Esta es la forma buena.
+- K (seed 251, estilo solo la H00): las mismas, con las uñas más claras y el vestido más largo.
+manos-K00, K07 y H01: las mejores, con los ojos morados.
+El dueño: la K07, con más pecho para que se note que es una mujer: a mano, tools/durmiente_unas_48_frente.py → frente-1.png y frente-2.png.
+El dueño: la 1, sin la raya negra que le partía el brazo izquierdo (arreglado en durmiente_unas_48_frente.py).
+Vistas: rotate_image desde giros/south80.png (la frente-1 en 80x80 con los ojos blancos), 1 generación por toma, seeds 301 a 304 (giros/1 a 4). Vale la 4.
+tools/durmiente_unas_48_vistas.py las limpia, dibuja la cara de perfil y pone la sangre en su lado → giros/final.
+La cara de perfil: el dueño la vio fea (mucha frente, mucha nariz). perfil-A, B y C: versiones con flequillo; puesta la B.
+El dueño: la C, con el cuello más atrás, que salía pegado a la barbilla (hecho en durmiente_unas_48_vistas.py).
+Y el vestido, subido hasta la base del cuello, que si no quedaba demasiado largo (perfil-C2 es la del cuello largo).
+El escote, de pico también de lado y en las diagonales, con borde negro entre piel y vestido.
+El cuello de pico de lado y en diagonal no le gustó: se deja recto, con su borde negro (no volver a tocarlo).
+
+PERSONAJE EN PIXELLAB: «Durmiente unas 48» (51cc2937-a804-44e1-900d-cfab0ea41cd5), con las 8 vistas de giros/blancos (giros/final con los ojos blancos).
+ANDAR (12 fotogramas, pixminimax, cinco direcciones y las de la izquierda en espejo; se monta con tools/durmiente_unas_48.py):
+- andar: "one seamless loop that ends exactly as it starts: she walks slowly in place, taking two heavy steps, one with each bare foot... while her two huge
+  heavy clawed hands hang straight down beside her legs and swing slightly back and forth; the hands and claws keep exactly the same size and length".
+- andar_b (de lado y en diagonal: en la primera se le hinchaba el pie de atrás): "...two short heavy steps, one with each small bare foot, each foot lifting
+  a little and landing flat, her small feet keep the same size... her dress keeps its shape and her mouth stays closed".
+- andar_ne2 (diagonal de espaldas; el dueño: repetirla): "seamless looping walk cycle seen from behind in three-quarter view: two short heavy steps... the legs alternate clearly and never merge into one... hands swing gently opposite to the legs". andar_ne1 y andar_no, sin usar.
+
+LANZAR LAS UÑAS (10 fotogramas montados en tools/durmiente_unas_48.py; las uñas salen en el 6):
+- lanzar (12, un texto por dirección): vale de lado y en la diagonal de frente ("lifts both long arms until they are stretched out horizontally..."); de
+  frente las manos salían gigantes (solo se usa el fotograma 1, para el tirón) y de espaldas abría los brazos a los lados.
+- lanzar_b (8): de frente ("raises both forearms only to waist and chest height... The hands stay exactly the size they have while hanging"), de espaldas
+  ("only her two clawed hands show close to her body, one beside each shoulder") y diagonal de espaldas ("stretches them out toward the right side of the
+  image at shoulder height, both arms parallel... no arm on the left side of the image").
+- lanzar_c (8, "like a sleepwalker"): solo los primeros fotogramas, para subir y bajar los brazos.
+
+GOLPE (1 ene 2027), 8 fotogramas
+- golpe (south-east, east, north-east): "she gets pushed hard in the chest and recoils backwards: her head and shoulders jerk back, her long hair flies, her hanging clawed hands swing forward, knees bend, then she straightens up again to her starting pose. Her mouth stays tightly closed, her head keeps the same shape and size, no effects". North-east pintó un chorro de sangre en los dos primeros: no se usa el 1 y el 2 se limpia.
+- golpe_d (south): "facing the viewer she takes a hard punch in the chest: symmetrical recoil, her knees bend and she sinks a little, her shoulders and head are pushed back away from us so the head looks slightly lower, chin lifted a little, long hair lifting on both sides of the head, both huge hands swing outwards at the same height, then she straightens up to the starting pose. Her face with its two white eyes stays visible, lips closed, head same size and always centred, never leaning to one side, no effects" (sin lo de simétrico se iba hacia un lado).
+- golpe_c (north): "seen from behind she flinches toward the viewer: the back of her head drops backwards onto her upper back, a thin line of green forehead appears at the top of the head, the long straight hair keeps hanging down in front of her back, both arms lift a little to the sides, knees bend, then returns to the starting pose. Head same width as at the start, no effects". Salió a la primera.
+
+MUERTE, 12 fotogramas
+- muerte (south-east, east, north-east): "she dies: her knees give way, she falls backwards onto the floor and ends lying flat on her back, completely still, legs stretched out, arms and huge clawed hands resting on the floor beside her, long black hair spread on the floor. Her body keeps the same size and length, mouth closed, no effects, no blood"
+- De frente y de espaldas, hasta un cuerpo preparado: transfer_outfit (semillas 401 y 402) sobre los cuerpos caídos de la vecina, el vecino y el policía (cuerpo-a-tamano/guia-*), retocado con tools/durmiente_unas_48_cuerpos.py.
+- caida_s2 (12), de pie-south a s: "facing the viewer, she collapses dead: knees bend, hips go down to the floor, then her back and head lower smoothly to the floor away from the viewer, hands slide open to both sides, then she lies completely still. Smooth, no jump, same body size, no effects"
+- caida_n (16), de pie-north a n: "seen from behind, she dies: knees give way, she sits down on the floor and falls backwards toward the viewer onto her back, her head and long black hair coming down toward the viewer, hair spreading on the floor, huge hands opening at both sides, feet staying away from us, and lies still. Smooth, symmetrical, no jump, same body size, no effects"

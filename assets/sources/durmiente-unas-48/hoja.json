@@ -1,0 +1,12 @@
+{
+  "sprite": "zombi-unas-48",
+  "lienzo": {"casilla": 96, "pose": 80},
+  "oeste_propio": true,
+  "reposo": {"cintura": 48, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 12},
+    "attack": {"de": "lanzar", "duracion": 0.5, "impacto": 6},
+    "hurt": {"de": "golpe", "duracion": 0.35},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}

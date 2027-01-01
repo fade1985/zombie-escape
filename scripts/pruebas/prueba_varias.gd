@@ -5783,8 +5783,23 @@ func probar_unas() -> void:
 	var acabadas := [0, 0]    # [antes de tiempo (pared o Johnny), en total]
 	var golpes := 0
 	var fotos := 0
+	var gesto := {}           # desde cuándo está cada una lanzando (en pasos de física)
+	var ultimo := {}          # cuándo soltó cada una las últimas
+	var entre: Array = []     # lo que pasa entre un disparo y el siguiente de la misma, en segundos
+	var tardan: Array = []    # lo que tarda cada una en soltar las uñas, en segundos
 	for paso in 420:   # 7 s
 		await get_tree().physics_frame
+		for z in ellos:
+			if z.estado != "tirar":
+				gesto.erase(z)
+			elif not gesto.has(z):
+				gesto[z] = paso
+			elif z.tirado and gesto[z] >= 0:
+				tardan.append(snappedf((paso - gesto[z]) / float(Engine.physics_ticks_per_second), 0.01))
+				gesto[z] = -1
+				if ultimo.has(z):
+					entre.append(snappedf((paso - ultimo[z]) / float(Engine.physics_ticks_per_second), 0.01))
+				ultimo[z] = paso
 		var nuevas: Array = []
 		for b in get_tree().get_nodes_in_group("balas_zombi"):
 			if not vistas.has(b):
@@ -5807,13 +5822,15 @@ func probar_unas() -> void:
 			await RenderingServer.frame_post_draw
 			Captura.foto("captura-unas-tiro-%d.png" % fotos)
 	print("Uñas: disparos %s (esperado: [3, ~24°, una] en cada uno)" % [disparos])
+	print("Uñas: tarda en soltarlas %s s (esperado: unos %.2f, 0,3 entre su ritmo de ataque, que sube con la alerta)" % [tardan, 0.3 / Alerta.ataque()])
+	print("Uñas: entre disparo y disparo %s s (esperado: de %.1f a %.1f)" % [entre, 1.0 / Alerta.ataque(), 1.3 / Alerta.ataque()])
 	print("Uñas: %d le dan a Johnny; %d de %d se paran antes de tiempo (pared o Johnny)" % [golpes, acabadas[0], acabadas[1]])
 	# ── uno muerto ──
 	ellos[0].herir(999.0)
 	await get_tree().create_timer(2.5).timeout
 	Captura.foto("captura-unas-muerto.png")
 	var retrato := Bestiario.retrato("unas")
-	print("Retrato del bestiario: %s (esperado: (25.0, 67.0))" % retrato.get_size())
+	print("Retrato del bestiario: %s (esperado: (46.0, 52.0))" % retrato.get_size())
 	retrato.get_image().save_png(Captura.CARPETA + "captura-unas-retrato.png")
 	get_tree().quit()
 
@@ -5864,7 +5881,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo", "tentaculos"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo", "tentaculos", "unas"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5873,7 +5890,7 @@ func probar_engendro(tipo := "engendro") -> void:
 			var z: Node2D = meter_zombi(tipo, johnny.position + v)
 			z.dormido = false
 			z.velocidad = 20.0
-			if tipo in ["venenoso", "tentaculos"]:
+			if tipo in ["venenoso", "tentaculos", "unas"]:
 				z.espera = 99.0   # (escupiendo no se gira: aquí, que no escupa)
 			tres.append(z)
 		await get_tree().create_timer(1.2).timeout
@@ -5908,8 +5925,16 @@ func probar_engendro(tipo := "engendro") -> void:
 	var ellos: Array = []
 	for v in lados:
 		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * (150.0 if tipo in ["lento", "tentaculos"] else 260.0))   # (el arrastrado, más cerca: no le daba tiempo a llegar)
+		if tipo == "unas":   # (guarda las distancias: las de los lados, lejos, se acercan; las demás, cerca, se apartan)
+			z.global_position = johnny.global_position + v.normalized() * (400.0 if v.y == 0.0 else 150.0)
+			z.espera = 1.5
 		z.dormido = false
 		ellos.append(z)
+	if tipo == "unas":
+		for k in 75:   # (captura-unas-ritmo-NN.png, una cada 0,06 s)
+			await get_tree().create_timer(0.06).timeout
+			await RenderingServer.frame_post_draw
+			Captura.foto("captura-unas-ritmo-%02d.png" % k)
 	var vistas := {}
 	var andar := 0
 	var ataque := 0

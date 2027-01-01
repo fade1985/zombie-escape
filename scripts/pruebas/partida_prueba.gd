@@ -581,7 +581,7 @@
 #   --escudo            el escudo de Acero: se gasta antes que la vida, y su barra encima de la de vida [prueba_varias.gd]
 #   --dependienta       la dependienta (del alto de Johnny desde el 19 nov) al lado de Johnny y de otros zombis, y seis andando
 #                       hacia Johnny desde seis lados (fotos para un GIF) [prueba_varias.gd]
-#   --unas              el de las uñas (23 nov) al lado de Johnny y de otros zombis; tres disparándole (3 uñas en
+#   --unas              la de las uñas (23 nov) al lado de Johnny y de otros zombis; tres disparándole (3 uñas en
 #                       abanico, cuántas le dan y cuántas se paran), uno muerto y su retrato del bestiario [prueba_varias.gd]
 #   --sala-entera       (con --edificio torre) la Sala de especímenes entera, puerta abajo y arriba, antes y después de que
 #                       revienten los tanques (captura-sala-<lado>-antes/despues.png; a oscuras, -oscuras.png)             [prueba_varias.gd]
@@ -598,6 +598,7 @@
 #   --durmiente-gordo   lo mismo, con el gordo de 48 px, el que escupe (1 ene; captura-venenoso-...) [prueba_varias.gd]
 #   --durmiente-inestable  lo mismo, con el inestable, el de la gabardina (1 ene; sustituye al dinamitero): también el núcleo encendiéndose y
 #                       su explosión morada, a oscuras y con luz (captura-explosivo-...) [prueba_varias.gd]
+#   --durmiente-unas    lo mismo, con la de las uñas de 48 px (1 ene; captura-unas-...); sus disparos, en --unas [prueba_varias.gd]
 #   --durmiente-tentaculos  lo mismo, con el de los tentáculos (1 ene): también su luz cargándose hasta el golpe, a oscuras y con luz, y que no
 #                       avise en rojo (captura-tentaculos-carga-...) [prueba_varias.gd]
 #   --campo-fuerza      el campo de fuerza del de los tentáculos (1 ene): todas las armas a distancia y especiales contra él, los golpes y los
@@ -1711,6 +1712,9 @@ func empezar_prueba() -> void:
 	elif "--campo-fuerza" in args:
 		set_process(false)   # sin la prueba larga
 		probar_campo_fuerza()
+	elif "--durmiente-unas" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("unas")
 	elif "--durmiente-tentaculos" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("tentaculos")

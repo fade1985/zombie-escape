@@ -394,12 +394,12 @@ msgid "Guarda las distancias y escupe un moco que deja el suelo envenenado."
 msgstr "Mantém distância e cospe uma meleca que deixa o chão envenenado."
 
 #: scripts/datos/bestiario.gd
-msgid "El de las uñas"
-msgstr "O das unhas"
+msgid "La de las uñas"
+msgstr "A das unhas"
 
 #: scripts/datos/bestiario.gd
-msgid "Un vecino estirado como un palo. Se dispara las uñas de los dedos de tres en tres: apártate de lado."
-msgstr "Um vizinho esticado feito um palito. Dispara as unhas dos dedos de três em três: desvie para o lado."
+msgid "No se corta las uñas desde el mutágeno: te las lanza de tres en tres. Cuando ponga las manos por delante, apártate de lado."
+msgstr "Não corta as unhas desde o mutagênico: lança três de cada vez em você. Quando ela puser as mãos à frente, desvie para o lado."
 
 #: scripts/datos/bestiario.gd
 msgid "La portera"

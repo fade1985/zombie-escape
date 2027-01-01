@@ -34,7 +34,7 @@ cinta de la dinamita). La cara, reducida a unos 6 píxeles, salía con puntos su
 sangre mezclados, y sombras moradas): `"cara"` la deja ya reducida en tres verdes (los de la dependienta) con los ojos y
 la boca en un verde muy oscuro. Se prueba con `--captura --explosivo-nuevo`.
 
-**El de las uñas (23 nov)**, un durmiente flaquísimo que dispara las uñas, se hizo **a 160** en vez de a 112 (el dueño lo
+**El de las uñas (23 nov; desde el 1 ene lo sustituye una mujer de 48 px, en `docs/HERRAMIENTAS.md`)**, un durmiente flaquísimo que dispara las uñas, se hizo **a 160** en vez de a 112 (el dueño lo
 quería con más detalle): frente de GPT en magenta, `py tools/unas_referencia.py 160` (sale `referencia-160.png`),
 «Durmiente uñas 160» (id `17f80a9c-aee4-479f-83cd-3d9d9e59c49d`; carpeta `assets/sources/unas-gpt/`, con sus textos). A
 160 cuesta más: personaje 4, golpe en v3 6 por dirección; el andar (esqueleto, 3) y el modo barato (1) igual. En total,

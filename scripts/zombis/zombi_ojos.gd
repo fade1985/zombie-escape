@@ -5,12 +5,13 @@
 # El inestable (zombi_explosivo.gd), también: a él le luce además el núcleo del pecho, cuando abre la gabardina.
 # El de los tentáculos (zombi_tentaculos.gd), también: a él le lucen además los tentáculos, que se cargan de luz hasta que ataca.
 # A los dos les crece una luz morada que da a la habitación (lucir): es su aviso, sin nada rojo en el suelo (1 ene, el dueño).
+# La de las uñas (zombi_unas.gd), también: a ella, solo los ojos.
 # Lo llevan zombi_rapido.tscn (el corredor), zombi_lento.tscn (el arrastrado) y zombi_normal.tscn, de la que heredan otros muchos: a los que no tienen los ojos pintados así (HOJAS) no les pone nada.
 extends Zombi
 
 const OJOS := preload("res://escenas/personajes/ojos_mutageno.gdshader")
 const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres", "zombi-gordo.tres",
-	"zombi-inestable.tres", "zombi-tentaculos.tres"]
+	"zombi-inestable.tres", "zombi-tentaculos.tres", "zombi-unas-48.tres"]
 const MORADO := Color(0.64, 0.36, 1.0)   # #a35cff, la luz del mutágeno (como la de los tanques)
 const PECHO := -30.0       # a qué altura sale la luz de lucir()
 
