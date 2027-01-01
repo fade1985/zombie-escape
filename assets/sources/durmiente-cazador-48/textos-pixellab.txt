@@ -60,3 +60,5 @@ LANZADO (1 ene 2027):
 - hachazo, las cinco (8 fotogramas; grupo e5580510-b91c-4aec-9397-7ab42414b56b), con el texto 2, a la primera. Costó 1 por dirección: 5 (con 8 fotogramas es la
   mitad que con 12). Se usan 1, 2, 3, 5, 6 y 7 (de espaldas y en su diagonal, 1, 2, 3, 4, 5 y 7): el impacto, en el cuarto. Las hachas, cambiadas por la nuestra
   en cada fotograma (tools/hacha_cazador_48.py y la tabla HACHAS de durmiente_cazador_48.py). Quedan 128,5.
+- poner (el cepo), las cinco (8 fotogramas; grupo fd2fe048-92f9-4dd1-839d-64cd47da2131; 5 generaciones), con el texto 3, a la primera y sin dibujar el cepo.
+  De espaldas, al agacharse se quedaba sin cabeza: puesta a mano la de su primer fotograma (CABEZA, en durmiente_cazador_48.py). Quedan 123,5.

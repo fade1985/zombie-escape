@@ -19,6 +19,7 @@ ORDEN = {('correr', 'south'): range(3, 9), ('correr', 'south-east'): range(4, 12
          ('correr', 'north-east'): range(3, 10), ('correr', 'north'): range(3, 8)}
 for d in DIRS:   # el impacto, en el cuarto
     ORDEN['hachazo', d] = [1, 2, 3, 4, 5, 7] if 'north' in d else [1, 2, 3, 5, 6, 7]
+    ORDEN['poner', d] = {'east': [2, 3, 4, 6, 7, 8], 'south': [1, 2, 3, 5, 6, 7], 'north': [1, 2, 3, 5, 6, 7]}.get(d, [1, 2, 3, 4, 6, 7])
 BAJA, ABRE = 13, 4   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan a los hombros (el dueño) y se abren
 BAJA_NORTE = 6     # y de espaldas, lo mismo
 N = (0, 0, 0, 0)
@@ -212,18 +213,65 @@ HACHAS = {
     ('hachazo', 'north', 4): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 62), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 5): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 61), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 7): par([(25, 57, 33, 67)], ((32, 59), SO, SE, 1, 'detras')),
+    # al poner el cepo, las hachas quedan planas a los lados, con las manos en el suelo
+    ('poner', 'south', 1): par([(12, 55, 25, 68)], ((25, 59), IZQ, ABAJO, 3, 'detras')),
+    ('poner', 'south', 2): par([(15, 62, 29, 76)], ((29, 69), IZQ, ABAJO, 2, 'detras')),
+    ('poner', 'south', 3): par([(15, 62, 29, 76)], ((29, 70), IZQ, ABAJO, 2, 'detras')),
+    ('poner', 'south', 5): par([(15, 62, 29, 76)], ((29, 69), IZQ, ABAJO, 2, 'detras')),
+    ('poner', 'south', 6): par([(15, 62, 30, 76)], ((30, 67), IZQ, ABAJO, 3, 'detras')),
+    ('poner', 'south', 7): par([(15, 59, 30, 75)], ((28, 60), SO, SE, 1, 'detras')),
+    ('poner', 'south-east', 1): ([(56, 52, 70, 67)], [((35, 58), ABAJO, DER, 1, 'delante'), ((56, 54), SE, SO, 1, 'detras')]),
+    ('poner', 'south-east', 2): ([(58, 52, 72, 68)], [((41, 62), DER, ABAJO, 1, 'delante'), ((59, 59), DER, ABAJO, 3, 'detras')]),
+    ('poner', 'south-east', 3): ([(44, 69, 52, 82), (57, 60, 72, 76)], [((42, 70), DER, ABAJO, 2, 'delante'), ((57, 66), DER, ABAJO, 3, 'detras')]),
+    ('poner', 'south-east', 4): ([(44, 69, 52, 82), (56, 60, 72, 76)], [((42, 70), DER, ABAJO, 2, 'delante'), ((56, 67), DER, ABAJO, 3, 'detras')]),
+    ('poner', 'south-east', 6): ([(44, 68, 52, 82), (57, 60, 72, 76)], [((42, 69), DER, ABAJO, 2, 'delante'), ((57, 66), DER, ABAJO, 3, 'detras')]),
+    ('poner', 'south-east', 7): ([(37, 68, 43, 76), (55, 60, 70, 75)], [((38, 64), SE, SO, 1, 'delante'), ((55, 62), SE, SO, 1, 'detras')]),
+    ('poner', 'east', 2): ([(53, 55, 65, 74), (51, 55, 52, 64)], [((51, 58), DER, ABAJO, 3, 'detras'), ((45, 62), DER, ABAJO, 3, 'delante')]),
+    ('poner', 'east', 3): ([(53, 58, 67, 75), (52, 69, 52, 75)], [((53, 61), DER, ABAJO, 3, 'detras'), ((48, 64), DER, ABAJO, 3, 'delante')]),
+    ('poner', 'east', 4): ([(52, 61, 70, 77)], [((56, 64), DER, ABAJO, 3, 'detras'), ((50, 67), DER, ABAJO, 3, 'delante')]),
+    ('poner', 'east', 6): ([(51, 61, 70, 77)], [((55, 64), DER, ABAJO, 3, 'detras'), ((50, 67), DER, ABAJO, 3, 'delante')]),
+    ('poner', 'east', 7): ([(53, 57, 67, 75), (52, 69, 52, 75)], [((52, 60), DER, ABAJO, 3, 'detras'), ((47, 64), DER, ABAJO, 3, 'delante')]),
+    ('poner', 'east', 8): ([(51, 55, 63, 72)], [((50, 58), DER, ABAJO, 2, 'detras'), ((43, 61), DER, ABAJO, 2, 'delante')]),
+    ('poner', 'north-east', 1): ([(60, 53, 73, 71)], [((60, 62), DER, ABAJO, 1, 'detras')]),
+    ('poner', 'north-east', 2): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
+    ('poner', 'north-east', 3): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
+    ('poner', 'north-east', 4): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
+    ('poner', 'north-east', 6): ([(60, 54, 73, 72)], [((60, 64), DER, ABAJO, 1, 'detras')]),
+    ('poner', 'north-east', 7): ([(56, 53, 70, 70)], [((57, 59), DER, ABAJO, 2, 'detras')]),
+    ('poner', 'north', 1): par([(14, 55, 23, 70, True), (24, 55, 27, 70)], ((27, 61), IZQ, ABAJO, 1, 'detras')),
+    ('poner', 'north', 2): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
+    ('poner', 'north', 3): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
+    ('poner', 'north', 5): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
+    ('poner', 'north', 6): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
+    ('poner', 'north', 7): par([(14, 57, 23, 71, True), (24, 57, 26, 71)], ((26, 61), IZQ, ABAJO, 1, 'detras')),
 }
 
 
 # la fila de los ojos de cada fotograma (con los brazos en alto, lo de más arriba son las hachas y no la gorra)
 OJOS = {('hachazo', 'south'): {1: 31, 2: 30, 3: 30, 5: 35, 6: 35, 7: 33},
         ('hachazo', 'south-east'): {1: 30, 2: 30, 3: 30, 5: 34, 6: 34, 7: 32},
-        ('hachazo', 'east'): {1: 30, 2: 30, 3: 30, 5: 33, 6: 32, 7: 31}}
+        ('hachazo', 'east'): {1: 30, 2: 30, 3: 30, 5: 33, 6: 32, 7: 31},
+        ('poner', 'south'): {1: 36, 2: 49, 3: 50, 5: 49, 6: 42, 7: 36},
+        ('poner', 'south-east'): {1: 33, 2: 40, 3: 48, 4: 49, 6: 47, 7: 40},
+        ('poner', 'east'): {2: 35, 3: 39, 4: 43, 6: 44, 7: 38, 8: 32}}
+# de espaldas, al agacharse se quedaba sin cabeza: la de su primer fotograma, asomando por encima de los hombros (fila en la que acaba lo
+# que había, y fila en la que empieza la cabeza)
+CABEZA = {2: (47, 41), 3: (47, 42), 5: (47, 42), 6: (46, 40)}
+
+
+def con_cabeza(f, k):
+    acaba, empieza = CABEZA[k]
+    f.paste(Image.new('RGBA', (f.width, acaba + 1)), (0, 0))
+    primero = limpio(Image.open(f'{P}poner/north/frame_001.png').convert('RGBA'))
+    sale = Image.new('RGBA', f.size)
+    sale.paste(primero.crop((35, 32, 49, 42)), (35, empieza))
+    sale.alpha_composite(f)
+    return sale
 
 
 def ojos_en(f, y, lado):
     x = 36
-    while x < 54:
+    while x < 58:
         n = 0
         while min(f.getpixel((x + n, y))[:3]) > 190 and f.getpixel((x + n, y))[3]:
             n += 1
@@ -240,6 +288,8 @@ def abre(anim, d, k):
         f = hachas_abajo(f)
     if (anim, d) == ('correr', 'north'):
         f = hachas_abajo_norte(limpio(cabeza_fija(f, d)))
+    if (anim, d) == ('poner', 'north') and k in CABEZA:
+        f = con_cabeza(f, k)
     if (anim, d) in OJOS:
         f = ojos_en(f, OJOS[anim, d][k], d == 'east')
     else:
@@ -264,7 +314,7 @@ def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas
 
 
 if __name__ == '__main__':
-    for anim in ('correr', 'hachazo'):
+    for anim in ('correr', 'hachazo', 'poner'):
         shutil.rmtree(L + anim, ignore_errors=True)
         for d in DIRS:
             oeste = d.replace('east', 'west') if 'east' in d else ''
