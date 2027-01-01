@@ -354,6 +354,14 @@ msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar s
 msgstr "They sent him to cordon off the building and he got stuck inside. He still won't let anyone out, only now he uses his claws."
 
 #: scripts/datos/bestiario.gd
+msgid "El cazador"
+msgstr "The Hunter"
+
+#: scripts/datos/bestiario.gd
+msgid "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él."
+msgstr "He's spent his whole life setting traps and has never fallen into one. While his hatchets are crossed, don't even try. And in the dark, he's the boss."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "The Crawler"
 

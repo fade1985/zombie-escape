@@ -59,6 +59,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Español | Portugués |
 |---|---|
 | el vecino · la vecina · el arrastrado · el corredor · el inestable · el de los tentáculos · el gordo · la de las uñas | o vizinho · a vizinha · o rastejante · o corredor · o instável · o dos tentáculos · o gordo · a das unhas |
+| El cazador (1 ene 2027) | o caçador |
 | la dependienta · el vigilante · el guardia de la llave maestra · el maniquí | a vendedora · o segurança · o guarda da chave mestra · o manequim |
 | ¡¡¡AAAHHH!!! (grito de la dependienta) | AAAHHH!!! |
 

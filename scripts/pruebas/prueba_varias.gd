@@ -4012,7 +4012,7 @@ func probar_derrota() -> void:
 	await get_tree().create_timer(0.1).timeout
 	print("Pasado medio segundo, «Jugar otra vez»: %d veces y «Menú principal»: %d (esperado: 1 y 1)" % [otra_vez[0], al_menu[0]])
 	# 4) por el fuego y sin nada nuevo; por un jefe grande (con todo lo nuevo); y ganando (con todo lo nuevo)
-	for caso in [["fuego", false, false], ["durmiente_cientifico", false, false],
+	for caso in [["fuego", false, false], ["cazador", false, false], ["durmiente_cientifico", false, false],
 			["durmiente_sujeto", false, false], ["durmiente_secretaria", false, false], ["durmiente_directivo", false, false], ["durmiente_fuego", false, false], ["engendro", false, false], ["gigante", false, false],
 			["gloton", true, false], ["", true, true]]:
 		terminada = false

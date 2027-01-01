@@ -99,4 +99,6 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
 3. El visto bueno a su niebla de invisible, ya puesta (1 ene, quedan 84,5 generaciones).
-4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
+4. Aligerar las luces del piso en la web.
+5. Decidir cada cuánto sale en la partida. Ese día, **quitar `"oculto"` a su ficha** (`bestiario.gd`): hecha el 1 ene, con una frase que insinúa cómo ganarle sin
+   decirlo (el dueño); mientras, solo se ve en el cartel de derrota y en la Exposición, y no cuenta para el logro del bestiario.

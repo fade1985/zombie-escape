@@ -157,3 +157,4 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |
 | control de productividad · refuerzos | Leistungskontrolle · Verstärkung |
+| El cazador (1 ene 2027) | der Jäger |

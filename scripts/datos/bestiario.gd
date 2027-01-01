@@ -18,6 +18,8 @@
 #              Sujeto 1, 1,4). Con ella, el ordenador los enseña a todos en
 #              proporción: el grande, grande y el pequeño, pequeño (ver tamano)
 #   jefe       true en los jefes de planta y en el jefe final
+#   oculto     true en los que aún no salen en la partida (solo en F9): tienen su ficha en el cartel de derrota y en la Exposición, pero
+#              ni se apuntan, ni salen en «Sujetos», ni cuentan para el logro de completar el bestiario, que sería imposible
 #
 # PARA CAMBIAR los nombres o las frases, aquí. Lo único que no hay que tocar es la clave de una entrada ya
 # publicada: el guardado apunta los vistos por su clave. Los nombres y las frases están en español entre las marcas
@@ -43,6 +45,12 @@ const LISTA := {
 		"frase": "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-militar.tres",
 		"recorte": Rect2i(41, 32, 30, 48), "retrato": "reposo_s", "escala": 2, "jefe": false},
+	# el de su piso (M126, zombi_cazador.gd). La frase insinúa cómo se le gana sin decirlo: el dueño quiere que se descubra (1 ene).
+	# QUITARLE "oculto" cuando su piso salga en la partida (Planta.piso_cazador)
+	"cazador": {"nombre": "El cazador",
+		"frase": "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él.",
+		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-cazador.tres",
+		"recorte": Rect2i(31, 29, 34, 49), "retrato": "guardia_s", "escala": 2, "jefe": false, "oculto": true},
 	"lento": {"nombre": "El arrastrado",
 		"frase": "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos y lo deja todo perdido.",
 		"edificios": ["apartamentos", "centro", "torre"], "hoja": "res://assets/sprites/zombi-arrastrado.tres",
@@ -250,6 +258,11 @@ static func de(nodo) -> String:
 const SOLO_LLEGADA := ["durmiente_sujeto", "durmiente_secretaria", "durmiente_directivo"]
 
 
+# Los que cuentan: todos menos los que aún no salen en la partida ("oculto")
+static func contados() -> Array:
+	return LISTA.keys().filter(func(id): return not LISTA[id].get("oculto", false))
+
+
 # Las familias de Colecciones (una pestaña cada una): los "durmientes" (los zombis de siempre) y los "sonambulos"
 # (los jefes: los de planta y los finales)
 static func familias() -> Array:
@@ -261,9 +274,9 @@ static func familia(id: String) -> String:
 
 
 # Los de una familia, ordenados por dónde salen: primero los de todos los edificios y luego los de cada edificio, en
-# el orden de Edificios.LISTA (y entre ellos, en el de LISTA)
-static func de_familia(fam: String) -> Array:
-	var suyos := LISTA.keys().filter(func(id): return familia(id) == fam)
+# el orden de Edificios.LISTA (y entre ellos, en el de LISTA). Sin los ocultos, salvo que se pidan (la Exposición)
+static func de_familia(fam: String, con_ocultos := false) -> Array:
+	var suyos := (LISTA.keys() if con_ocultos else contados()).filter(func(id): return familia(id) == fam)
 	var lista := suyos.filter(func(id): return LISTA[id].edificios.size() >= Edificios.LISTA.size())
 	for ed in Edificios.LISTA:
 		lista += suyos.filter(func(id): return not id in lista and LISTA[id].edificios[0] == ed)
@@ -277,7 +290,7 @@ static func matados(s: Dictionary, id: String) -> int:
 
 # Los que salen en un edificio, en el orden de LISTA
 static func de_edificio(edificio: String) -> Array:
-	return LISTA.keys().filter(func(id): return edificio in LISTA[id].edificios)
+	return contados().filter(func(id): return edificio in LISTA[id].edificios)
 
 
 # ¿Ya se ha visto alguna vez? (s es el guardado)
@@ -306,7 +319,7 @@ static var apuntados_en := -1     # con cuántas escrituras llevaba el guardado 
 
 
 static func apuntar(id: String) -> void:
-	if not id in LISTA:
+	if not id in LISTA or LISTA[id].get("oculto", false):
 		return
 	if apuntados_de != Guardado.archivo or apuntados_en != Guardado.escrituras:
 		apuntados = {}
@@ -329,8 +342,8 @@ static func apuntar(id: String) -> void:
 static func todo_visto() -> void:
 	Guardado.cambiar(func(g):
 		g.encontrados = Objetos.NOMBRES.keys()
-		g.bestiario = LISTA.keys()
-		g.sujetos_nuevos = LISTA.keys())
+		g.bestiario = contados()
+		g.sujetos_nuevos = contados())
 
 
 # Lo que mide en el juego, en unidades del juego: el trozo dibujado por la escala de su sprite. Con esto el ordenador

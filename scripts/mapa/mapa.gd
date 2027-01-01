@@ -2428,7 +2428,7 @@ func poner_exposicion() -> void:
 func poner_expo_familia(fam: String, y: float) -> float:
 	var filas := [[]]   # cada fila, sus [clave, hoja, ancho]
 	var x := 0.0
-	for id in Bestiario.de_familia(fam):
+	for id in Bestiario.de_familia(fam, true):
 		for hoja in [Bestiario.LISTA[id].hoja] + EXPO_ROPAS.get(id, []):
 			var hueco := maxf(Bestiario.tamano(id).x + 40.0, 190.0)   # (190: lo que ocupa el nombre más largo)
 			if x + hueco > sitio.ancho - MURO * 2 - 40:

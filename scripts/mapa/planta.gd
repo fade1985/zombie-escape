@@ -45,7 +45,7 @@ const SALA_ESTANCIAS := [{"uso": "vestuario", "nombre": "Vestuario"}, {"uso": "d
 	{"uso": "taller", "nombre": "Taller"}]
 # [/traducir]
 const EXPO_COLS := 46            # la sala de exposición del modo pruebas
-const EXPO_FILAS := 664           # (larga para que quepan todos los muebles y, debajo, junto a la puerta, todos los enemigos; si se queda corta, mapa.gd avisa)
+const EXPO_FILAS := 692           # (larga para que quepan todos los muebles y, debajo, junto a la puerta, todos los enemigos; si se queda corta, mapa.gd avisa)
 const ARMAS_CASILLAS := 34       # la sala de pruebas (cuadrada): del centro a la pared caben 15 casillas
 const AZOTEA_COLS := 44           # la azotea del centro comercial, como la del juego JS (rooms.js, ROOF_COLS)
 const AZOTEA_FILAS := 30

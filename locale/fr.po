@@ -354,6 +354,14 @@ msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar s
 msgstr "On l'a envoyé boucler l'immeuble et il est resté dedans. Il ne laisse toujours sortir personne, mais maintenant à coups de griffes."
 
 #: scripts/datos/bestiario.gd
+msgid "El cazador"
+msgstr "Le chasseur"
+
+#: scripts/datos/bestiario.gd
+msgid "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él."
+msgstr "Il a passé sa vie à poser des pièges et n'est jamais tombé dans un seul. Tant qu'il croise ses hachettes, n'essaie même pas. Et dans le noir, c'est lui qui commande."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "Le rampant"
 

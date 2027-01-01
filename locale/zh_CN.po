@@ -353,6 +353,14 @@ msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar s
 msgstr "他奉命来封锁这栋楼，结果自己困在了里面。他还是不放任何人出去，只不过现在用的是爪子。"
 
 #: scripts/datos/bestiario.gd
+msgid "El cazador"
+msgstr "猎人"
+
+#: scripts/datos/bestiario.gd
+msgid "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él."
+msgstr "他放了一辈子陷阱，自己却从没踩中过。他交叉双斧的时候，别白费力气。到了黑暗里，他说了算。"
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "爬行者"
 

@@ -203,3 +203,4 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |
 | control de productividad · refuerzos | проверка продуктивности · подкрепление |
+| El cazador (1 ene 2027) | Охотник |

@@ -786,7 +786,7 @@ en una línea.
   textos se ven con `--historia`, y los relatos con `--relato`; los de Torre Velaria, solos, con `--historia-torre`. En la
   torre las páginas dicen su planta como «planta 14» o «planta 13» (`donde(p, edificio)`) y la última la suelta el Sujeto 1
   en el «laboratorio») y `bestiario.gd` (sus fichas;
-  `recorte` lo calcula `tools/recortes_bestiario.py`; `SOLO_LLEGADA`, los que solo salen en la llegada a la torre: quien ya la
+  `recorte` lo calcula `tools/recortes_bestiario.py`; `"oculto"`, los que aún no salen en la partida, como el cazador: ni se apuntan ni cuentan, `contados()`; `SOLO_LLEGADA`, los que solo salen en la llegada a la torre: quien ya la
   ha superado los tiene por vistos, `guardado.gd`). Un enemigo visto por primera vez va a `sujetos_nuevos` del
   guardado: su casilla, su pestaña y el icono de Sujetos llevan el «!» hasta que se hace clic en él (`es_nuevo`,
   `mirado`; 15 nov). Prueba: `--sujetos-nuevos`.

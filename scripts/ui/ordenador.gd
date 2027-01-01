@@ -1161,9 +1161,9 @@ func programa_colecciones(c: VBoxContainer, foco: String) -> String:
 	titulo.add_theme_font_size_override("font_size", 24)
 	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	arriba.add_child(titulo)
-	var vistos := cuantos(Bestiario.LISTA.keys(), s.bestiario)
-	for h: Control in [texto_tarjeta(Idioma.t("Vistos"), TINTA_SUAVE), barra_progreso(vistos, Bestiario.LISTA.size()),
-			texto_tarjeta("%d / %d" % [vistos, Bestiario.LISTA.size()], TINTA)]:
+	var vistos := cuantos(Bestiario.contados(), s.bestiario)
+	for h: Control in [texto_tarjeta(Idioma.t("Vistos"), TINTA_SUAVE), barra_progreso(vistos, Bestiario.contados().size()),
+			texto_tarjeta("%d / %d" % [vistos, Bestiario.contados().size()], TINTA)]:
 		h.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		arriba.add_child(h)
 

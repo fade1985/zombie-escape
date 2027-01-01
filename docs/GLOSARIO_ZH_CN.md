@@ -65,6 +65,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Español | Chino |
 |---|---|
 | el vecino · la vecina · el arrastrado · el corredor · el inestable | 邻居 · 女邻居 · 爬行者 · 跑者 · 失稳者 |
+| El cazador (1 ene 2027) | 猎人 |
 | el de los tentáculos · el gordo · la de las uñas | 触手怪 · 胖子 · 指甲女 |
 | la dependienta · el vigilante · el guardia (de la llave maestra) · el maniquí | 店员 · 巡逻保安 · 持万能钥匙的保安 · 假人模特 |
 | durmiente · noctámbulo | 沉睡者 · 夜行者 |

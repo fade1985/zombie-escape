@@ -355,6 +355,14 @@ msgid "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar s
 msgstr "Его отправили оцепить здание, а он остался внутри. Он по-прежнему никого не выпускает, только теперь когтями."
 
 #: scripts/datos/bestiario.gd
+msgid "El cazador"
+msgstr "Охотник"
+
+#: scripts/datos/bestiario.gd
+msgid "Se ha pasado la vida poniendo trampas y nunca ha caído en una. Mientras cruce las hachas, ni lo intentes. Y a oscuras, manda él."
+msgstr "Всю жизнь ставил капканы и сам ни разу не попался. Пока топоры скрещены, даже не пытайся. В темноте хозяин — он."
+
+#: scripts/datos/bestiario.gd
 msgid "El arrastrado"
 msgstr "Ползун"
 

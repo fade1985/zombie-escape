@@ -489,8 +489,14 @@ func probar_colecciones() -> void:
 		var suyos: Array = Bestiario.de_familia(fam)
 		suman += suyos.size()
 		print("Familia %s: %d/%d vistos" % [fam, suyos.filter(func(id): return id in g.bestiario).size(), suyos.size()])
-	if suman != Bestiario.LISTA.size() or Bestiario.LISTA.size() != 45:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, los dos de la morgue, 23, y el policía y el militar, 31)
-		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 45 y 45)" % [suman, Bestiario.LISTA.size()])
+	if suman != Bestiario.contados().size() or Bestiario.contados().size() != 45:   # (con la vecina, 8 nov, el de las uñas, 23 nov, las ratas topo, 20 dic, y la planta madre y los siete de la torre, 22 dic, los dos de la morgue, 23, y el policía y el militar, 31)
+		push_error("Colecciones: las familias suman %d y el bestiario tiene %d (esperado: 45 y 45)" % [suman, Bestiario.contados().size()])
+	# los que aún no salen en la partida ("oculto"): ni se apuntan ni cuentan para el logro
+	for id in Bestiario.LISTA:
+		if not id in Bestiario.contados():
+			Bestiario.apuntar(id)
+			print("Oculto %s: apuntado %s, el logro pide %d (esperado: false y %d)" % [id, id in Guardado.cargar().bestiario,
+				Logros.meta({"mira": "bestiario"}), Bestiario.contados().size()])
 	# ningún enemigo se llama como un peligro: el cartel de derrota no sabría cuál de los dos ha sido (menus.gd)
 	var repetidos := Bestiario.LISTA.keys().filter(func(id): return id in menus.PELIGROS)
 	if not repetidos.is_empty():

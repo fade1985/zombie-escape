@@ -64,6 +64,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Español | Francés |
 |---|---|
 | el vecino · la vecina · el arrastrado · el corredor · el inestable | le voisin · la voisine · le rampant · le coureur · l'instable |
+| El cazador (1 ene 2027) | le chasseur |
 | el de los tentáculos · el gordo · la dependienta · la de las uñas | le gars aux tentacules · le gros · la vendeuse · la femme aux ongles |
 | el vigilante · el guardia (de la llave maestra) · el maniquí | le vigile · le garde (au passe-partout) · le mannequin |
 | ¡¡¡AAAHHH!!! (grito de la dependienta) | AAAHHH !!! |
