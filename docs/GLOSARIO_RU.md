@@ -52,7 +52,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | La planta madre | Материнское растение | |
 | VD-7 · Marta Ruiz · Elena · Canal 8 | VD-7 · Марта Руис · Елена · Канал 8 | |
 | Dirección (de Velaria) · gerencia (del centro) | Дирекция · руководство | |
-| Durmientes: vecino, vecina, arrastrado, corredor, dinamitero, el de los tentáculos, gordo, el de las uñas | Сосед, Соседка, Ползун, Бегун, Подрывник, Спрут, Толстяк, Ногтемёт | |
+| Durmientes: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, el de las uñas | Сосед, Соседка, Ползун, Бегун, Нестабильный, Спрут, Толстяк, Ногтемёт | |
 | dependienta · vigilante · guardia de la llave maestra · maniquí | Продавщица · Охранник · Охранник с мастер-ключом · Манекен | |
 | durmiente · noctámbulo · Sujeto 0 · sujetos | спящий · полуночник · Объект 0 · объекты / подопытные | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Полицейский · Военный · Врач · Мастер · Фармацевт · Техник | |

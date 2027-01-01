@@ -5835,7 +5835,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso", "explosivo"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5904,6 +5904,9 @@ func probar_engendro(tipo := "engendro") -> void:
 	if ataque == 0:
 		Captura.fallar("ningún %s ha atacado a Johnny" % tipo)
 		return
+	if tipo == "explosivo":
+		await probar_inestable(ellos)
+		return
 	# ── el gordo: que el moco le salga de la boca, mire hacia donde mire (captura-venenoso-moco-<lado>.png) ──
 	if tipo == "venenoso":
 		# primero, sin fotos (que lo retrasan): cuando sale el moco ya tiene la boca abierta (del cuarto fotograma en adelante)
@@ -5956,6 +5959,75 @@ func probar_engendro(tipo := "engendro") -> void:
 	if tipo in ["normal", "vecina", "rapido", "lento", "venenoso"]:
 		await foto_bestiario(tipo)
 	print("%s: TODO BIEN" % tipo)
+	get_tree().quit()
+
+
+# El inestable (1 ene; lo llama probar_engendro, con los seis ya con la gabardina abierta): que revientan y no dejan cuerpo; el golpe
+# (captura-explosivo-golpe-N.png); y a oscuras y con luz, uno de frente y otro de espaldas, del núcleo encendiéndose a la explosión
+# morada (captura-explosivo-<oscuras|luz>-<s|n>-NN.png). Y que otra explosión (la de una granada) sigue siendo naranja
+func probar_inestable(ellos: Array) -> void:
+	await get_tree().create_timer(3.0).timeout
+	var enteros := ellos.filter(func(z): return is_instance_valid(z) and z.sprite.visible).size()
+	print("explosivo: quedan enteros %d (esperado: 0)" % enteros)
+	if enteros > 0:
+		Captura.fallar("algún inestable no ha reventado")
+		return
+	var cuatro: Array = []
+	for v in [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(0, 1), Vector2(-1, 1)]:
+		var z: Node2D = meter_zombi("explosivo", johnny.position + v.normalized() * 190.0)
+		z.dormido = false
+		z.velocidad = 1.0
+		cuatro.append(z)
+	await get_tree().create_timer(0.8).timeout
+	for z in cuatro:
+		z.recibir_golpe(1, (z.global_position - johnny.global_position).normalized() * 60.0)
+	for k in 4:
+		await get_tree().create_timer(0.08).timeout
+		if k == 0:
+			print("explosivo: al golpe, %s (esperado: golpe_...)" % [cuatro.map(func(z): return str(z.sprite.animation))])
+		await RenderingServer.frame_post_draw
+		Captura.foto("captura-explosivo-golpe-%d.png" % k)
+	for z in cuatro:
+		z.queue_free()
+	await get_tree().create_timer(0.3).timeout
+	var antes := Luz.apagada
+	for oscuras in [true, false]:
+		Luz.apagada = not oscuras
+		Luz.evento = 0.85 if oscuras else 0.0
+		for lado in {"s": -1.0, "n": 1.0}:
+			var y: float = {"s": -1.0, "n": 1.0}[lado]
+			var z: Node2D = meter_zombi("explosivo", johnny.position + Vector2(0, 100.0 * y))
+			z.dormido = false
+			var t := 0.0
+			var n := 0
+			var abierto := false
+			while t < 3.5 and n < 9:
+				await get_tree().physics_frame
+				t += get_physics_process_delta_time()
+				abierto = abierto or z.estado == "mecha"
+				if not abierto:
+					t = minf(t, 1.0)
+					continue
+				var toca: float = [1.05, 1.35, 1.5, 1.7, 1.85, 1.95, 2.1, 2.4, 3.0][n]
+				if t >= toca:
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-explosivo-%s-%s-%02d.png" % ["oscuras" if oscuras else "luz", lado, n])
+					n += 1
+			if is_instance_valid(z) and z.sprite.visible:
+				Captura.fallar("el inestable no revienta")
+				return
+			await get_tree().create_timer(1.0).timeout
+	Luz.evento = 0.0
+	Luz.apagada = antes
+	var boom: Node2D = load("res://escenas/armas/explosion.tscn").instantiate()
+	boom.position = johnny.position + Vector2(200, -60)
+	boom.a_johnny = false
+	johnny.get_parent().add_child(boom)
+	await get_tree().create_timer(0.25).timeout
+	await RenderingServer.frame_post_draw
+	Captura.foto("captura-explosivo-otra-explosion.png")
+	await foto_bestiario("explosivo")
+	print("explosivo: TODO BIEN")
 	get_tree().quit()
 
 

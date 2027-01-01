@@ -2440,7 +2440,7 @@ func ir_al_menu() -> void:
 # charcos), un charco que se va extendiendo. Los zombis que sangran ya no revientan en trozos de piel, gotas por todos
 # lados y un anillo blanco (killEnemy del JS): el dueño lo veía irreal (8 nov). Les queda la sangre que salta del golpe
 # que los mata, hacia donde va el golpe (zombi.gd: recibir_golpe). Siguen reventando el explosivo (su explosión: trozos
-# color fuego y sin anillo) y los jefes (los trozos de su color)
+# del morado del mutágeno y sin anillo) y los jefes (los trozos de su color)
 func sangre(tipo: String, zombi: Node2D) -> void:
 	if zombi.get("en_anicos"):   # muerto congelado: ha reventado en hielo (zombi.reventar_hielo), sin sangre
 		Temblor.temblar(3.0)
@@ -2448,7 +2448,7 @@ func sangre(tipo: String, zombi: Node2D) -> void:
 	var color: Color = MANCHAS.get(tipo, SANGRE)
 	var jefa := tipo in JEFES
 	if jefa or tipo == "explosivo":
-		var trozos: Color = Color("#ff9f1c") if tipo == "explosivo" else PIELES.get(tipo, PIELES.normal)
+		var trozos: Color = Color("#a35cff") if tipo == "explosivo" else PIELES.get(tipo, PIELES.normal)
 		Particulas.reventon(zombi, zombi.global_position, trozos, 12, zombi.radio, tipo != "explosivo", color, zombi.get_parent())
 	# de un golpe fuerte (un crítico, una explosión...), además revienta en sangre (M49; efecto_suelo.gd)
 	if zombi.get("muerte_fuerte") and not jefa and tipo != "explosivo":

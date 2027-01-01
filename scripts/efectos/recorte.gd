@@ -23,13 +23,15 @@ static var casilla := 32.0
 
 
 # El material de un modo ("suelo", "aire" o "punto"; ver recorte.gdshaderinc; o "vuela": recorte_vuela.gdshader).
-# "suma": para las capas que se suman
-static func material(modo: String, suma := false) -> ShaderMaterial:
-	var clave := modo + ("+" if suma else "")
+# "suma": para las capas que se suman. "mutageno": con el fuego morado (la explosión del inestable)
+static func material(modo: String, suma := false, mutageno := false) -> ShaderMaterial:
+	var clave := modo + ("+" if suma else "") + ("m" if mutageno else "")
 	if not materiales.has(clave):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER_VUELA if modo == "vuela" else SHADER_BRILLA if modo == "brilla" else SHADER_SUMA if suma else SHADER
 		m.set_shader_parameter("modo", MODOS[modo])
+		if mutageno:
+			m.set_shader_parameter("mutageno", true)
 		poner(m)
 		materiales[clave] = m
 	return materiales[clave]

@@ -370,8 +370,8 @@ msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fata
 msgstr "Am Tag des Mutagens ging er joggen und hat bis heute nicht angehalten. Bremsen kann er nicht: Geh zur Seite, und er schießt vorbei."
 
 #: scripts/datos/bestiario.gd
-msgid "El dinamitero"
-msgstr "Der Sprengmeister"
+msgid "El inestable"
+msgstr "Der Instabile"
 
 #: scripts/datos/bestiario.gd
 msgid "Un hombretón con gabardina. Cuando la abre no es para enseñarte nada bueno: corre."

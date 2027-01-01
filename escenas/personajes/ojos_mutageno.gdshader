@@ -6,6 +6,7 @@ render_mode unshaded;
 
 uniform vec3 luz : source_color = vec3(0.64, 0.36, 1.0);   // #a35cff, la de los tanques (catalogo.gd)
 uniform bool ampollas = false;   // el gordo: le lucen también las ampollas, algo menos que los ojos (que son los dos morados justos, #be6eff y #7a28cd)
+uniform bool nucleo = false;   // el inestable: le luce también el núcleo del pecho, al abrir la gabardina, con su centro casi blanco
 varying float fase;
 
 void vertex() {
@@ -16,6 +17,9 @@ void vertex() {
 float ojo(vec4 c) {
 	if (ampollas) {
 		return c.a > 0.5 && min(distance(c.rgb, vec3(190.0, 110.0, 255.0) / 255.0), distance(c.rgb, vec3(122.0, 40.0, 205.0) / 255.0)) < 0.02 ? 1.0 : 0.0;
+	}
+	if (nucleo && c.a > 0.5 && c.b > 0.9 && (c.b > c.g + 0.1 || c.g > 0.98)) {
+		return 1.0;
 	}
 	return (c.a > 0.5 && c.b > 0.6 && c.b > c.g * 1.6 && c.r > c.g + 0.08 && c.b > c.r + 0.08) ?   // (más azul que rojo: los rulos rosas de la vecina no)
 		 1.0 : 0.0;

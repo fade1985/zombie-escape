@@ -1,0 +1,11 @@
+{
+  "sprite": "zombi-inestable",
+  "lienzo": {"casilla": 96, "pose": 64},
+  "oeste_propio": true,
+  "reposo": {"cintura": 36, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 11},
+    "attack": {"de": "abrir", "duracion": 0.6},
+    "hurt": {"de": "golpe", "duracion": 0.35}
+  }
+}

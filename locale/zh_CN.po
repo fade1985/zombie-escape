@@ -369,8 +369,8 @@ msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fata
 msgstr "诱变剂泄漏那天他出门跑步，到现在还没停下来。刹车奇差：闪到一边，他就冲过头了。"
 
 #: scripts/datos/bestiario.gd
-msgid "El dinamitero"
-msgstr "自爆客"
+msgid "El inestable"
+msgstr "失稳者"
 
 #: scripts/datos/bestiario.gd
 msgid "Un hombretón con gabardina. Cuando la abre no es para enseñarte nada bueno: corre."

@@ -9,5 +9,8 @@ void vertex() {
 }
 
 void fragment() {
+	if (mutageno) {
+		COLOR.rgb = morado(COLOR.rgb, false);
+	}
 	COLOR.a *= visible();
 }

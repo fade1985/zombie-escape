@@ -371,8 +371,8 @@ msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fata
 msgstr "Вышел на пробежку в день мутагена и до сих пор не остановился. Тормозит ужасно: отойди в сторону — и он пролетит мимо."
 
 #: scripts/datos/bestiario.gd
-msgid "El dinamitero"
-msgstr "Подрывник"
+msgid "El inestable"
+msgstr "Нестабильный"
 
 #: scripts/datos/bestiario.gd
 msgid "Un hombretón con gabardina. Cuando la abre no es para enseñarte nada bueno: corre."

@@ -10,9 +10,25 @@ uniform sampler2D mascara : filter_nearest, repeat_disable, hint_default_white;
 uniform vec2 origen = vec2(0.0);   // dónde empieza el mapa
 uniform vec2 medida = vec2(0.0);   // lo que mide el mapa (0: no hay mapa y no se recorta nada)
 uniform int modo = 0;
+uniform bool mutageno = false;   // (recorte.gd, "mutageno") el fuego, del morado del mutágeno: la explosión del inestable
 
 varying vec2 mundo;   // el píxel, en el mundo
 varying vec2 pie;     // el centro del efecto (la posición de su nodo)
+
+// El fuego de un dibujo (rojo, naranja, amarillo), pasado al morado del mutágeno según lo claro que es (el verde de su
+// color); el humo y lo gris se quedan como están. "suma": las capas que se suman, que solo cambian de tono
+vec3 morado(vec3 c, bool suma) {
+	if (suma) {
+		float centro = smoothstep(0.55, 1.0, c.b);   // (lo casi blanco, casi blanco)
+		return mix(vec3(0.64, 0.36, 1.0) * max(c.r, c.g), c, centro);
+	}
+	if (c.r < c.b + 0.12) {
+		return c;
+	}
+	vec3 oscuro = mix(vec3(0.20, 0.06, 0.36), vec3(0.48, 0.16, 0.80), smoothstep(0.05, 0.3, c.g));
+	vec3 claro = mix(vec3(0.64, 0.36, 1.0), vec3(0.90, 0.78, 1.0), smoothstep(0.6, 0.92, c.g));
+	return mix(oscuro, claro, smoothstep(0.3, 0.6, c.g));
+}
 
 float libre(vec2 q) {
 	vec2 uv = (q - origen) / medida;

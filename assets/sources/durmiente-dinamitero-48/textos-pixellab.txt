@@ -1,0 +1,28 @@
+EL DINAMITERO A 48 PX (1 ene 2027; para sustituir al explosivo de ahora). Alto (55 a 60) y ancho de hombros, con la cabeza del tamaño de los demás.
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones). Estilo: el vecino, el policía y el dinamitero de antes.
+- tanda1/A (seed 81): "tall, broad-shouldered zombie man... long closed slate-grey trench coat... grey fedora".
+- tanda1/B (seed 82): lo mismo en beis, sombrero marrón y "the ends of red dynamite sticks barely peek out between the lapels".
+ojos-*.png: los mejores con los ojos morados pintados a mano (en la B se los tapaba el sombrero).
+El dueño: el B12, con la gabardina y el sombrero oscuros, sin nada en el pecho y, en vez de dinamita, al abrirse la gabardina un resplandor morado
+de mutágeno en reacción, que es lo que explota. Oscuro a mano: tools/durmiente_dinamitero_48_frente.py → oscuro-carbon.png.
+ABIERTO: edit_image con nueve copias de oscuro-carbon-80.png (10 generaciones cada tanda; salen casi iguales entre sí).
+- abierto/A (seed 91): "holds his dark trench coat wide open with both hands... split open by a big glowing core of bright purple mutagen energy".
+- abierto/B (seed 92): "whole torso swollen and translucent, full of bubbling bright glowing purple liquid mutagen".
+El dueño eligió la A (el núcleo en el pecho): abierto-nucleo.png. GIRO: rotate_image (1 generación cada una; semillas 11, 22 y 33) desde giros/south64.png
+(a, b, c) y giros/abierto80.png (ab1, ab2, ab3), con los ojos en blanco. Se usan la b y, abierto, la ab3 (de espaldas, la ab1), repasadas con
+tools/durmiente_dinamitero_48_vistas.py → giros/final y giros/final-abierto.
+De frente, las solapas y la hebilla redibujadas a mano (solapas(), en tools/durmiente_dinamitero_48_frente.py): al quitarle lo del pecho quedaban manchadas.
+Personaje para animar: «Durmiente dinamitero 48 final», 74761f3b-887a-4cc6-9244-fd49b7a22798 (las 8 vistas de giros/final). Todo con pixminimax.
+ANDAR (12, sin el último, que es igual que el quieto): las ocho direcciones a la vez; a la izquierda daba pasos muy cortos: se usan las de la derecha en espejo.
+De frente, repetido: andar_s1 (2 a 11): "he marches heavily toward the viewer on the spot... the left knee lifts high under the coat and the left
+boot stamps down in front, then the right knee...; the torn coat hem swings open over each raised knee". Se monta con tools/durmiente_dinamitero_48.py.
+ABRIR LA GABARDINA (8, abrir_s, _se, _e, _ne, _n): una por dirección, con el primer fotograma (giros/inicio80) y el último (giros/final-abierto)
+puestos: "he grabs both lapels of his closed trench coat with his hands, then flings the coat wide open to both sides in one fast move and holds it
+open; a purple glowing core in the middle of his bare chest lights up brighter and brighter and purple cracks spread from it...".
+GOLPE (8): "a push on the chest makes the big zombie rock back on his heels...". En diagonal de frente se usa golpe_b (en golpe cambiaba de cara y de
+sombrero) y en diagonal de espaldas golpe_c ("he loses his balance backwards for a moment: the torso tilts strongly toward the lower left, the arms
+spread wide like wings..."). De espaldas parecía agacharse hacia delante (el dueño): repetido,
+golpe_n3: "he is shot in the chest from the far side and recoils toward the viewer: the head snaps back, the hat slides down in front of his collar
+and upper back, the shoulders come closer and lower, the knees buckle and bend outwards... the head always stays in front of the shoulders, never
+hidden behind them". Ese texto sale bien a la primera (golpe_n1 y n2, parecidos, también): usarlo en los próximos.
+No hay muerte: al morir explota.

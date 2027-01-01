@@ -18,6 +18,7 @@ const FILAS := 5
 const FPS := 30.0
 const APAGA := 0.4                  # los últimos segundos, se apaga (lo que queda es humo que casi no se ve)
 const FRIO := Color(0.55, 0.85, 1.0)  # la luz de la helada
+const MORADO := Color(0.64, 0.36, 1.0)   # la luz de la del mutágeno (la de los tanques)
 const RADIO_ESCARCHA := 120.0       # el radio para el que está hecho el estallido de escarcha (el de la congeladora)
 const PEQUENA := 70.0               # con menos radio, la explosión se ve a la mitad de tamaño
 
@@ -30,6 +31,7 @@ var de := "granada"           # de quién es, para el cartel de derrota (johnny.
                               # "explosivo"; las demás que le dan a Johnny son de su granada
 var helada := false           # la de la congeladora (M51): en vez de la bola de fuego, el estallido de escarcha de pixelfx
                               # (EfectoSuelo, "escarcha"), con luz fría y sonido de cristal
+var mutageno := false         # la del inestable (1 ene, el dueño): con el fuego y la luz morados, del mutágeno
 var paredes := true           # si la paran las paredes, las puertas cerradas y las barricadas (los muebles, no). Desde
                               # el 10 nov, todas (antes, la del dinamitero y la de Mezcla explosiva las pasaban)
 var tiempo := 0.0
@@ -65,8 +67,9 @@ func _ready() -> void:
 		queue_free()
 		return
 	# La explosión ilumina toda la zona, y el resplandor del fuego tarda en apagarse
-	Luz.destello(self, global_position, maxf(200.0, radio * 2.5), 0.4)
-	Luz.destello(self, global_position, maxf(160.0, radio * 1.8), 1.2, 0.5)
+	var luz := MORADO if mutageno else Luz.FOGONAZO
+	Luz.destello(self, global_position, maxf(200.0, radio * 2.5), 0.4, 1.0, luz)
+	Luz.destello(self, global_position, maxf(160.0, radio * 1.8), 1.2, 0.5, luz)
 	# La explosión de pixelfx: el color y, encima, el brillo sumado
 	var escala := 2.0 if radio >= PEQUENA else 1.0
 	for i in 2:
@@ -77,7 +80,7 @@ func _ready() -> void:
 		capa.centered = false
 		capa.offset = -ORIGEN
 		capa.scale = Vector2(escala, escala)
-		capa.material = Recorte.material("aire", i == 1)   # (sin pintarse encima de las paredes; la de brillo, sumada)
+		capa.material = Recorte.material("aire", i == 1, mutageno)   # (sin pintarse encima de las paredes; la de brillo, sumada)
 		add_child(capa)
 		capas.append(capa)
 

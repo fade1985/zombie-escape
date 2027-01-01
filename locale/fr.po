@@ -370,8 +370,8 @@ msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fata
 msgstr "Il est sorti courir le jour du mutagène et ne s'est toujours pas arrêté. Il freine très mal : écarte-toi et il file tout droit."
 
 #: scripts/datos/bestiario.gd
-msgid "El dinamitero"
-msgstr "Le dynamiteur"
+msgid "El inestable"
+msgstr "L'instable"
 
 #: scripts/datos/bestiario.gd
 msgid "Un hombretón con gabardina. Cuando la abre no es para enseñarte nada bueno: corre."
