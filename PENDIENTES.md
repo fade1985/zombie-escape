@@ -17,6 +17,9 @@ Dictados el 16 nov, repartidos en cuatro tandas (cada una, su sesión): **T1** a
 
 ## Mejoras
 
+- **M126** El cazador, el durmiente del piso del cazador: dos hachas, cepos, invisible a media vida y la llave del armero y el baúl.
+  Espera a que se renueve PixelLab (31 ene 2027). Todo, en `docs/CAZADOR.md`.
+
 ## Por limar
 
 

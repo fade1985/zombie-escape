@@ -6,7 +6,7 @@ Sacado de CLAUDE.md el 13 de octubre de 2026 para que ese archivo pese menos. Se
 Los sprites se generan con PixelLab. Desde el 12 de octubre de 2026 está conectado a Claude Code por su
 **servidor MCP** (herramientas `mcp__pixellab__*`), que es la vía principal: no hace falta clave ni script.
 
-- **Plan:** Tier 1 (Pixel Apprentice), **2000 generaciones al mes** (se renuevan el día 12) más un bono diario de 20
+- **Plan:** Tier 1 (Pixel Apprentice), **2000 generaciones al mes** (la próxima renovación, el 31 ene 2027; la fecha, en `get_balance`) más un bono diario de 20
   que solo se gasta si se agotan las del mes. Para ver cuántas quedan: herramienta `get_balance`.
 - **Lo que cuesta cada cosa** (orientativo; la respuesta de cada herramienta dice lo que se ha cobrado):
   - Personaje en modo estándar: 1. En modo `v3`: 2–9. En modo `pro`: 10–25.
