@@ -836,11 +836,12 @@ const SALAS := {
 	# El piso del cazador (Apartamento.PLANO_CAZADOR): el salón de trofeos, con sus muebles (el dueño, 1 ene 2027; lo colgado, en
 	# mapa.PANELES_TIENDA, y la alfombra, en mapa.dibujar_fondo); los demás, vacíos a la espera de los suyos, de GPT.
 	# Al voltearlo, las puertas de arriba cambian de estancia: por eso irán aparte los de "abajo" y los de "arriba"
+	# (el sofá del ciervo, 5 píxeles separado de la pared: que la cabeza no lo toque)
 	"salon-cazador": {"colocados": {
-		"abajo": [["cazalampara", 1.2], ["cazatele", 5.0], ["cazasofa_detras", 5.0, "libre", 4.2], ["cazaoso", 13.0], ["cazachimenea", 17.0], ["cazasofa", 25.0],
-			["cazamesa", 25.0, "libre", 4.0], ["cazalampara", 30.5]],
-		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazasofa_detras", 11.0, "libre", 4.2], ["cazachimenea", 17.0], ["cazasofa", 24.0],
-			["cazamesa", 24.0, "libre", 4.0], ["cazalampara", 32.6]]}},
+		"abajo": [["cazalampara", 1.2], ["cazatele", 5.0], ["cazasofa_detras", 5.0, "libre", 4.2], ["cazaoso", 13.0], ["cazachimenea", 17.0], ["cazasofa", 25.0, "libre", 1.09375],
+			["cazamesa", 25.0, "libre", 4.3], ["cazalampara", 30.5]],
+		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazasofa_detras", 11.0, "libre", 4.2], ["cazachimenea", 17.0], ["cazasofa", 24.0, "libre", 1.09375],
+			["cazamesa", 24.0, "libre", 4.3], ["cazalampara", 32.6]]}},
 	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"dormitorio-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"bano-cazador": {"colocados": {"abajo": [], "arriba": []}},

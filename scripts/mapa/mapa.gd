@@ -993,8 +993,8 @@ func poner_muros() -> void:
 # normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura (y
 # con un número después, esos píxeles de la cara más abajo)
 const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trofeos del salón del cazador: "<uso>-<apt.especial>"
-	"abajo": [["mueble-cazajabali", 10.0, "alto", 1], ["mueble-cazaciervo", 25.0, "alto"]],
-	"arriba": [["mueble-cazajabali", 27.6, "alto", 1], ["mueble-cazaciervo", 24.0, "alto"]],
+	"abajo": [["mueble-cazajabali", 10.0, "alto", 1], ["mueble-cazaciervo", 25.0, "alto", -1]],
+	"arriba": [["mueble-cazajabali", 27.6, "alto", 1], ["mueble-cazaciervo", 24.0, "alto", -1]],
 }, "servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
 	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
 	"arriba": [["mueble-serrejilla", 11.5, "alto", 8]],
