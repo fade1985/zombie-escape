@@ -98,6 +98,8 @@
 #                       (--nivel, --semilla; docs/BOT.md)                                   [prueba_bot.gd]
 #                       Con --bot-carrera X, una partida de una carrera (partidas seguidas con el guardado
 #                       user://carrera-X; --nueva lo empieza de cero, --despistado no vuelve al ordenador)
+#   --combate-cazador   el combate del cazador, regla a regla: dormido, lo para todo, cepos, invisible, lámparas y la llave. Con
+#                       --jugado (y --fixed-fps 60 delante), lo juega entero y dice si se gana y lo que quita (--arma, --semilla) [prueba_bot.gd]
 #   --pelea-cazador     (con --fixed-fps 60 delante, para que vaya a toda prisa) el piso del cazador y uno normal, llenos de
 #                       zombis de todos los tipos: Johnny rodea cada mueble con todos detrás y luego el bot pelea; que no se
 #                       enganche nadie                                                       [prueba_bot.gd]
@@ -746,6 +748,12 @@ func empezar_prueba() -> void:
 	elif "--bot-jefes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_bot_jefes()
+	elif "--combate-cazador" in args:
+		set_process(false)
+		if "--jugado" in args:
+			probar_cazador_bot()
+		else:
+			probar_cazador()
 	elif "--pelea-cazador" in args:
 		set_process(false)
 		probar_pelea_cazador()

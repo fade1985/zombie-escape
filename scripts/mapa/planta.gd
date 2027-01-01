@@ -659,8 +659,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# El baño del superviviente, en un apartamento normal al azar (como floor.survivor de src/building.js); en el
 	# centro comercial, en una tienda que tenga aseo (no todas tienen) o, si le toca esta planta a uno de los suyos,
 	# en la habitación de su tienda (la cámara del restaurante...), cerrada por la puerta que da a la sala de venta
-	var con_bano: Array = normales.filter(func(i): return planta.sitios[i].apt.salas.any(func(s): return s.uso == "bano"))
-	var de_superv: int = con_bano[rng.randi() % con_bano.size()] if not con_bano.is_empty() else normales[rng.randi() % normales.size()]
+	# (en el del cazador no se esconde nadie)
+	var sin_cazador: Array = normales.filter(func(i): return planta.sitios[i].apt.get("especial", "") == "")
+	var con_bano: Array = sin_cazador.filter(func(i): return planta.sitios[i].apt.salas.any(func(s): return s.uso == "bano"))
+	var de_superv: int = con_bano[rng.randi() % con_bano.size()] if not con_bano.is_empty() else sin_cazador[rng.randi() % sin_cazador.size()]
 	var de_su_tienda: Array = normales.filter(func(i): return planta.sitios[i].tienda == fija.tienda) if not fija.is_empty() else []
 	if not de_su_tienda.is_empty():
 		de_superv = de_su_tienda[0]
@@ -683,6 +685,9 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	for orden in normales.size():
 		var sitio: Dictionary = planta.sitios[normales[orden]]
 		sitio.zombis = horda(sitio, orden + 1, num, planta.superviviente.sala if normales[orden] == de_superv and not planta.superviviente.is_empty() else -1)
+		# (1 ene 2027, el dueño) en el piso del cazador, solo él, en el salón, mirando sus trofeos (zombis/zombi_cazador.gd)
+		if sitio.apt.get("especial", "") == "cazador":
+			sitio.zombis = [{"tipo": "cazador", "pos": ante_trofeos(sitio)}]
 		# (la Sala de especímenes de la torre: no hay nadie esperando; de los tanques salen engendros, especimenes.gd)
 		for p in sitio.get("peligros", []):
 			if p.tipo == "especimenes":
@@ -751,8 +756,8 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		# le ve nada: la partida solo le pone la marca "llave") y la suelta al caer. Solo si no hubiera ningún zombi, se
 		# queda en el suelo de la habitación elegida
 		var candidatos: Array = []
-		for i in normales:
-			candidatos.append_array(planta.sitios[i].zombis)
+		for i in normales:   # (el cazador no: ya suelta la suya, la de su armero)
+			candidatos.append_array(planta.sitios[i].zombis.filter(func(z): return z.tipo != "cazador"))
 		if not candidatos.is_empty():
 			candidatos[rng.randi() % candidatos.size()].llave = true
 			planta.llave = {"sitio": -1, "pos": Vector2.ZERO}
@@ -775,13 +780,14 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 	# (ni en la Sala de especímenes de la torre, que ya tiene su científico, vivo: peligros/especimenes.gd; ni en el
 	# laboratorio, con su personal: 19 dic, el dueño. En la torre, solo en el animalario, el invernadero y la morgue, y fuera de su sala grande: ahí están la reina,
 	# terrario_reina.gd, la planta madre y los nomuertos)
-	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
+	# (ni en el piso del cazador: su página para el juego y, a oscuras, se pisaba sin querer en mitad del combate)
+	otros = otros.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"] and i in sin_cazador)
 	# (si no queda ninguna, en la del rescate, fuera de donde está escondido, como la Zona de residuos con la limpiadora: 31 dic; sin la página no hay noticia)
 	if otros.is_empty() and de_sos >= 0 and not planta.sitios[de_sos].get("tienda", "") in ["especimenes", "laboratorio"]:
 		otros = [de_sos]
 	# (o en la misma de las noticias, si las demás son esas dos: 31 dic; antes, la planta se quedaba sin página)
 	if otros.is_empty():
-		otros = normales.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
+		otros = sin_cazador.filter(func(i): return not planta.sitios[i].get("tienda", "") in ["especimenes", "laboratorio"])
 	if not otros.is_empty():
 		var de_cientifico: int = otros[rng.randi() % otros.size()]
 		var cuartos: Array = planta.sitios[de_cientifico].apt.salas.filter(func(s):
@@ -1112,6 +1118,14 @@ static func sala_armas(mant: int) -> Dictionary:
 # Los zombis de un apartamento: ya están dentro, dormidos y repartidos por las habitaciones según su
 # tamaño. Devuelve [{tipo, pos}]. "orden" es el puesto del apartamento dentro de la planta (1, 2, 3).
 # "sin" es la habitación que se queda sin zombis (el baño del superviviente), o -1
+# Dónde espera el cazador: delante del oso de su salón
+static func ante_trofeos(sitio: Dictionary) -> Vector2:
+	for m in sitio.muebles:
+		if m.tipo == "cazaoso":
+			return Vector2(m.x, m.y + m.h / 2.0 + 44.0)
+	return sitio.apt.salas.filter(func(s): return s.uso == "salon")[0].centro
+
+
 static func horda(sitio: Dictionary, orden: int, num: int, sin := -1) -> Array:
 	var apt: Dictionary = sitio.apt
 	var nivel := orden + (num - 1)

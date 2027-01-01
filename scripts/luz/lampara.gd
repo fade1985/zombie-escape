@@ -18,6 +18,7 @@ extends Node2D
 @export var alto := 72.0
 @export var tramo := 3.5           # cada cuánto puede fallar (en algo más de la mitad de los tramos falla), en segundos
 
+var corte := 1.0                   # 0: sin corriente (el cazador se lleva la luz de su piso: zombis/zombi_cazador.gd)
 var mapa: Node = null              # para mirar la niebla de su habitación
 var zona := -1
 var tiempo := 0.0
@@ -71,7 +72,7 @@ func poner_polvo() -> void:
 
 func _process(delta: float) -> void:
 	tiempo += delta
-	var b := brillo(tiempo)
+	var b := brillo(tiempo) * corte
 	if mapa and zona >= 0:
 		b *= 1.0 - mapa.niebla.get(zona, 0.0)
 	var e := fuerza * b * Luz.fuerza()

@@ -65,6 +65,7 @@ const CAMBIO := 1.5                        # lo rápido que entra o se va la osc
 static var nivel := 0.0     # lo oscuro que está ahora (0 nada, 1 negro)
 static var extra := 0.0     # oscuridad de más (o de menos) del sitio: la tienda de electrónica, con y sin corriente (agua.gd)
 static var evento := 0.0    # y la de un evento sorpresa: el apagón de toda la planta (eventos.gd)
+static var sin_linterna := false   # la linterna de Johnny, apagada (el cazador invisible: zombis/zombi_cazador.gd)
 static var apagada := false # sin penumbra, para comparar (el panel de la sala de pruebas)
 static var destellos := 0
 
@@ -86,6 +87,7 @@ static func fuerza() -> float:
 
 func _ready() -> void:
 	name = "Luz"
+	sin_linterna = false   # (es de la clase: podría venir de la partida anterior)
 	color = Color.WHITE
 
 
@@ -208,6 +210,8 @@ func _process(delta: float) -> void:
 	if nivel != quiero:
 		nivel = move_toward(nivel, quiero, delta * CAMBIO)
 		pintar()
+	if linterna and linterna.visible == sin_linterna:
+		pintar()
 	if linterna and is_instance_valid(johnny):
 		var hacia := angulo_de(johnny.direccion)
 		linterna.rotation = lerp_angle(linterna.rotation, hacia, minf(delta * LINTERNA_GIRO, 1.0))
@@ -244,7 +248,7 @@ func pintar() -> void:
 	if linterna:
 		linterna_suelo.energy = 1.1 * nivel
 		linterna_cosas.energy = 0.9 * nivel
-		linterna.visible = nivel > 0.01
+		linterna.visible = nivel > 0.01 and not sin_linterna
 		foco.visible = linterna.visible
 		rayo.visible = linterna.visible
 

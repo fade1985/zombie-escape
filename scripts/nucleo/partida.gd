@@ -41,6 +41,7 @@ const ZOMBIS := {
 	# el policía y el militar (31 dic, el dueño): dos durmientes normales más, de zarpazos, de los apartamentos (tools/durmiente_uniforme.py)
 	"durmiente_policia": preload("res://escenas/personajes/zombi_policia.tscn"),
 	"durmiente_militar": preload("res://escenas/personajes/zombi_militar.tscn"),
+	"cazador": preload("res://escenas/personajes/zombi_cazador.tscn"),   # el de su piso (M126; zombis/zombi_cazador.gd), solo F9
 	"lento": preload("res://escenas/personajes/zombi_lento.tscn"),
 	"rapido": preload("res://escenas/personajes/zombi_rapido.tscn"),
 	"explosivo": preload("res://escenas/personajes/zombi_explosivo.tscn"),
@@ -2067,6 +2068,11 @@ func abrir_mueble(mueble: Node2D) -> void:
 func abrir_premio(mueble: Node2D) -> void:
 	if mueble.datos.get("abierto", false):
 		return
+	# (1 ene 2027, el dueño) los del cazador, con la llave que suelta él al caer
+	if not mapa.sitio.get("llave_cazador", false):
+		Sonido.tocar("no")
+		gran_aviso(Idioma.t("¡¡¡NECESITO UNA LLAVE!!!"))
+		return
 	var premio: Dictionary = Objetos.MUEBLES_CON_PREMIO[mueble.datos.tipo]
 	if premio.has("arma"):
 		if premio.arma == johnny.huecos.fuego or premio.arma in armas_guardadas:
@@ -2093,6 +2099,23 @@ func abrir_premio(mueble: Node2D) -> void:
 	for i in premio.montones:
 		var giro: float = (i - (premio.montones - 1) / 2.0) * 0.9   # (abiertos en abanico, que se vean los dos)
 		soltar_municion(donde, premio.municion, Objetos.monton(premio.municion), hacia.rotated(giro) * 150.0)
+
+
+# La llave del armero y del baúl del cazador, en el suelo donde cae él (M126): se queda apuntada en su piso
+func soltar_llave_cazador(donde: Vector2) -> void:
+	var sitio: Dictionary = mapa.sitio
+	var cosa := BILLETE.new()
+	cosa.name = "LlaveCazador"   # no-tr (nombre de nodo)
+	cosa.johnny = johnny
+	cosa.icono = MAPA.LLAVE
+	cosa.tamano = 1.0
+	cosa.a_oscuras = true
+	cosa.position = donde
+	cosa.cogido.connect(func():
+		sitio.llave_cazador = true
+		Sonido.tocar("compra")
+		gran_aviso(Idioma.t("¡¡¡LA LLAVE!!!")))
+	mapa.cosas.add_child.call_deferred(cosa)
 
 
 # Cura "cura" de vida, con el número verde y las chispas encima de "sobre" (el armarito o Johnny)
@@ -2574,6 +2597,8 @@ func meter_zombi(tipo: String, donde: Vector2) -> Node2D:
 		sangre(tipo, zombi)
 		if tipo == "guardia":
 			_al_caer_guardia(zombi)
+		if tipo == "cazador":
+			soltar_llave_cazador(zombi.position)
 		# Lo que suelta (15 nov, lo pidió el dueño). Ya nadie suelta lanzables (antes, a veces un molotov o una granada:
 		# se compran en la tienda). Cada durmiente llena la barra del mutágeno (llenar_mutageno, 19 nov) y suelta una
 		# cosa más (soltar_premio_durmiente: un billete o munición), y con la skin del doctor Salas, la mitad de las

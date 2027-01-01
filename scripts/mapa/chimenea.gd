@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	t += delta
 	if luz:
 		luz.fuerza = 1.05 + 0.1 * sin(t * 9.0) + 0.07 * sin(t * 21.3 + 1.7)
-	modulate.a = 1.0 - (mapa.niebla.get(zona, 0.0) if mapa else 0.0)   # en una habitación sin descubrir, no se ve
+	modulate.a = (1.0 - (mapa.niebla.get(zona, 0.0) if mapa else 0.0)) * (luz.corte if luz else 1.0)   # en una habitación sin descubrir, no se ve
 	queue_redraw()
 
 

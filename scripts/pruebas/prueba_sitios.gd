@@ -421,7 +421,7 @@ func probar_piso_cazador() -> void:
 					faltan.append("%s (%s)" % [c[0], s.nombre])
 				else:
 					estan.remove_at(en)
-		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · muebles %d (esperado: %d)" % [
+		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: 1, el cazador) · muebles %d (esperado: %d)" % [
 			lado, faltan, sitio.zombis.size(), sitio.muebles.size(), pedidos])
 		if lado == "arriba":   # la tele, encendida, como la de las noticias
 			for m in sitio.muebles:
@@ -488,6 +488,11 @@ func probar_premios_cazador(lado: String) -> void:
 	johnny.calidades.clear()
 	johnny.municion.clear()
 	johnny.cargadores.clear()
+	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-llave.png" % lado)
+	await usar_en.call(de.cazabaul, "captura-cazador-%s-baul-llave.png" % lado)
+	print("Cazador (puerta %s): sin su llave se abren el armero %s y el baúl %s (esperado: false y false)" % [lado,
+		de.cazaarmero.datos.get("abierto", false), de.cazabaul.datos.get("abierto", false)])
+	mapa.sitio.llave_cazador = true
 	llevar_arma("escopeta", 2)
 	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-ya.png" % lado)
 	print("Cazador (puerta %s): con una escopeta mejor, el armero se abre %s y la suya sigue siendo de calidad %d (esperado: false y 2)" % [

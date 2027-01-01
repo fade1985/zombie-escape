@@ -1257,3 +1257,274 @@ func probar_fluidez_cazador() -> void:
 		johnny.set_physics_process(true)
 	print("Fluidez: fin")
 	get_tree().quit()
+
+
+# ── El combate del cazador (M126; zombis/zombi_cazador.gd) ──
+
+func el_cazador() -> Node2D:
+	for z in get_tree().get_nodes_in_group("zombis"):
+		if z.get_meta("tipo", "") == "cazador":
+			return z
+	return null
+
+
+# Espera hasta que se cumpla algo o pasen "segundos" (de juego). Devuelve los segundos que ha tardado, o -1
+func hasta(condicion: Callable, segundos: float) -> float:
+	var t := 0.0
+	while t < segundos:
+		if condicion.call():
+			return snappedf(t, 0.01)
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	return -1.0
+
+
+func foto_cazador(nombre: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		Captura.foto("captura-combate-%s.png" % nombre)
+
+
+func ir_al_piso_del_cazador() -> Node2D:
+	Guardado.cambiar(func(g):
+		g.ajustes.temblor = 0
+		g.acompanante = "")
+	await ir_al_cazador()
+	planta.cientifico = {}
+	for a in supervivientes.equipo:
+		if is_instance_valid(a):
+			a.queue_free()
+	supervivientes.equipo.clear()
+	return el_cazador()
+
+
+# Cada regla por separado, con Johnny colocado a mano
+func probar_cazador() -> void:
+	seed(int(Captura.dato("--semilla", "7")))
+	var c := await ir_al_piso_del_cazador()
+	var mitad: int = c.vida_max / 2
+	johnny.modo = "quieto"
+	lanzables.vaciar()
+	print("Combate: zombis en el piso %d, dormido %s, mirando al %s, en %s (esperado: 1, true, n y Salón de trofeos)" % [
+		get_tree().get_nodes_in_group("zombis").size(), c.dormido, c.direccion, mapa.sitio.apt.salas[mapa.zona_en(c.position)].nombre])
+	var cae := func() -> void: johnny.vida = johnny.stats.vida_max
+	var l := -1.0 if mapa.zona_en(c.position + Vector2(-400, 130)) >= 0 else 1.0   # (hacia dónde hay salón: el oso cambia con la puerta)
+	johnny.position = c.position + Vector2(380 * l, 130)
+	johnny.velocity = Vector2.ZERO
+	await get_tree().create_timer(1.2).timeout
+	foto_cazador("1-dormido")
+	print("Combate: con Johnny en el salón, a 400, sigue dormido %s (esperado: true)" % c.dormido)
+	johnny.position = c.position + Vector2(200 * l, 130)
+	print("Combate: se despierta al verle en %.2f s (esperado: menos de 0,1)" % await hasta(func(): return not c.dormido, 1.0))
+	# nada le hace daño
+	var antes: int = c.vida
+	c.recibir_golpe(50, Vector2.RIGHT * 100.0)
+	c.prender()
+	c.herir(30.0)
+	ArmasCreadas.aturdir(c, 3.0)
+	c.enfriar(2.0, 3.0)
+	var donde: Vector2 = c.position
+	await get_tree().create_timer(0.9).timeout
+	foto_cazador("2-persigue")
+	print("Combate: con un golpe, fuego, ácido, calambre y hielo pierde %d, arde %s, aturdido %s, congelado %s y anda %d (esperado: 0, false, false, false y más de 40)" % [
+		antes - c.vida, c.arder_t > 0.0, c.aturdido > 0.0, c.congelado > 0.0, c.position.distance_to(donde)])
+	# alcanza a Johnny y le da
+	cae.call()
+	var tarda := await hasta(func(): return johnny.vida < johnny.stats.vida_max, 6.0)
+	foto_cazador("3-hachazo")
+	print("Combate: alcanza a Johnny quieto en %.2f s y le quita %d (esperado: que llegue)" % [tarda, johnny.stats.vida_max - johnny.vida])
+	# los cepos: pone uno y, al volver a por Johnny, cae
+	quitar_y_poner(c, donde + Vector2(200 * l, 165))
+	var cepo: Node2D = c.cepos[0]
+	c.position = cepo.position + Vector2(110, 0)
+	johnny.position = cepo.position + Vector2(-110, 0)
+	johnny.invulnerable = 0.0
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	tarda = await hasta(func(): return c.estado == "cepo", 3.0)
+	await get_tree().create_timer(0.3).timeout
+	foto_cazador("4-cepo")
+	antes = c.vida
+	c.recibir_golpe(10, Vector2.LEFT * 100.0)
+	var dura := await hasta(func(): return c.estado != "cepo", 4.0)
+	print("Combate: cae en su cepo en %.2f s, un golpe de 10 le quita %d y está atrapado %.2f s (esperado: que caiga, 10 y como mucho 2)" % [
+		tarda, antes - c.vida, dura + 0.3])
+	antes = c.vida
+	c.recibir_golpe(10, Vector2.LEFT * 100.0)
+	print("Combate: suelto, otro golpe le quita %d (esperado: 0)" % (antes - c.vida))
+	# Johnny en un cepo, y cruzándolo con el dash
+	c.set_physics_process(false)
+	for dash in [false, true]:
+		quitar_y_poner(c, donde + Vector2(200 * l, 130))
+		cepo = c.cepos[0]
+		c.position = donde
+		johnny.position = cepo.position + Vector2(-70, 0)
+		johnny.velocity = Vector2.ZERO
+		johnny.invulnerable = 0.0
+		johnny.esquiva_espera = 0.0
+		johnny.atrapado = 0.0
+		johnny.direccion = "e"
+		cae.call()
+		await get_tree().create_timer(0.4).timeout
+		Input.action_press("derecha")
+		await get_tree().physics_frame
+		if dash:
+			pulsar_accion("esquivar", true)
+		await get_tree().create_timer(0.55).timeout
+		pulsar_accion("esquivar", false)
+		Input.action_release("derecha")
+		if not dash:
+			foto_cazador("5-johnny-cepo")
+		print("Combate: Johnny cruza un cepo %s: atrapado %s, pierde %d, el cepo se cierra %s (esperado: %s)" % ["con el dash" if dash else "andando",
+			johnny.atrapado > 0.0, johnny.stats.vida_max - johnny.vida, cepo.cerrado, "false, 0 y false" if dash else "true, más de 0 y true"])
+	c.set_physics_process(true)
+	# a media vida, invisible
+	johnny.atrapado = 0.0
+	johnny.position = donde + Vector2(200 * l, 130)
+	c.quedar_vulnerable("cepo")
+	c.recibir_golpe(5000, Vector2.LEFT)
+	await get_tree().create_timer(0.1).timeout
+	print("Combate: un golpe enorme lo deja en %d (esperado: %d, la mitad) y en la fase %d (esperado: 2)" % [c.vida, mitad, c.fase])
+	await get_tree().create_timer(1.1).timeout
+	foto_cazador("6-invisible")
+	var lucen: Array = c.todas_las_lamparas().filter(func(l): return l.corte > 0.0)
+	print("Combate: lámparas que valen %d, encendidas %d, linterna %s, oscuridad %.2f, se le ve %.1f, cepos %d (esperado: 8 con la puerta abajo, 1, false, 0.97, 0 y 0)" % [
+		c.lamparas.size(), lucen.size(), luz.linterna.visible, Luz.nivel, c.visto, c.cepos.size()])
+	antes = c.vida
+	c.recibir_golpe(30, Vector2.LEFT * 100.0)
+	print("Combate: invisible, un golpe le quita %d (esperado: 0)" % (antes - c.vida))
+	# cada lámpara le ciega, se apaga y se enciende otra en otra estancia
+	for i in 3:
+		var lam: Node2D = c.encendida
+		var red := get_world_2d().navigation_map
+		var luz_en: Vector2 = mapa.to_local(c.centro_de_luz(lam))
+		johnny.position = NavigationServer2D.map_get_closest_point(red, luz_en + Vector2(40, 30))
+		johnny.invulnerable = 99.0
+		c.position = NavigationServer2D.map_get_closest_point(red, luz_en + Vector2(-60 if i else 60, 150))
+		tarda = await hasta(func(): return c.estado == "ciego", 5.0)
+		await get_tree().create_timer(0.3).timeout
+		foto_cazador("7-ciego-%d" % i)
+		antes = c.vida
+		c.recibir_golpe(10, Vector2.LEFT)
+		dura = await hasta(func(): return c.estado != "ciego", 4.0)
+		print("Combate: la lámpara de %s le ciega en %.2f s, se le ve %s, pierde %d, dura %.2f s; luego luce la de %s y la otra %s (esperado: que le ciegue, 10, hasta 2 s y apagada)" % [
+			mapa.sitio.apt.salas[lam.zona].nombre, tarda, c.visto > 0.0, antes - c.vida, dura + 0.3, mapa.sitio.apt.salas[c.encendida.zona].nombre, "apagada" if lam.corte == 0.0 else "encendida"])
+	# el premio, cerrado sin la llave; al caer, la luz vuelve y suelta la llave
+	c.quedar_vulnerable("ciego")
+	var caido: Vector2 = c.position
+	johnny.position = NavigationServer2D.map_get_closest_point(get_world_2d().navigation_map, caido + Vector2(160, 0))
+	c.recibir_golpe(5000, Vector2.LEFT)
+	await get_tree().create_timer(1.0).timeout
+	foto_cazador("8-muerto")
+	print("Combate: cae: estado %s, oscuridad %.2f, linterna %s, lámparas encendidas %d de %d, piso limpio %s, llave en el suelo %s (esperado: muerto, 0.84, true, todas, true y true)" % [
+		c.estado, Luz.nivel, luz.linterna.visible, c.todas_las_lamparas().filter(func(l): return l.corte > 0.0).size(), c.todas_las_lamparas().size(),
+		mapa.sitio.limpio, mapa.cosas.has_node("LlaveCazador")])
+	if mapa.cosas.has_node("LlaveCazador"):
+		johnny.position = mapa.cosas.get_node("LlaveCazador").position
+	print("Combate: coge la llave en %.2f s (esperado: que la coja)" % await hasta(func(): return mapa.sitio.get("llave_cazador", false), 3.0))
+	foto_cazador("9-llave")
+	await get_tree().create_timer(0.1).timeout
+	get_tree().quit()
+
+
+func quitar_y_poner(c: Node2D, donde: Vector2) -> void:
+	c.quitar_cepos()
+	c.estado = "andar"
+	c.descanso = 0.0
+	c.position = donde
+	c.poner_cepo()
+	c.cepos[0].suelto = true
+
+
+# Un combate entero jugado: se le lleva a sus cepos y a las lámparas y se le dispara solo cuando se puede. Dice si se gana, lo que
+# tarda, cuántas veces cae y cuánta vida quita (--arma pistola|escopeta|mp5, --semilla)
+func probar_cazador_bot() -> void:
+	seed(int(Captura.dato("--semilla", "7")))
+	var c := await ir_al_piso_del_cazador()
+	var arma: String = Captura.dato("--arma", "pistola")
+	armas_guardadas.assign([])
+	llevar_arma(arma)
+	johnny.municion[johnny.base(arma).municion] = 900
+	lanzables.vaciar()
+	bot = BOT.new()
+	bot.partida = self
+	bot.johnny = johnny
+	add_child(bot)
+	bot.set_physics_process(false)
+	johnny.sostener("fuego")
+	var vida0: int = johnny.stats.vida_max
+	johnny.vida = VIDA_BOT
+	c.despertar()
+	var red := get_world_2d().navigation_map
+	var salon: Dictionary = mapa.sitio.apt.salas.filter(func(s): return s.uso == "salon")[0]
+	# la vuelta que da por el salón mientras no hay cepos
+	var vuelta := []
+	for k in [[0.25, 0.5], [0.5, 0.45], [0.8, 0.5], [0.8, 0.85], [0.5, 0.9], [0.25, 0.85]]:
+		vuelta.append(NavigationServer2D.map_get_closest_point(red, Vector2(salon.c0 + k[0] * salon.ancho, salon.f0 + k[1] * salon.fondo) * 32.0))
+	var paso := 0
+	var t := 0.0
+	var veces := {"cepo": 0, "ciego": 0}
+	var media := -1.0
+	var golpes := 0
+	var antes_vida: int = johnny.vida
+	var estado := ""
+	while t < 240.0 and is_instance_valid(c) and c.estado != "muerto":
+		await get_tree().physics_frame
+		if get_tree().paused:   # (una ventana del juego lo ha parado: decir cuál)
+			var abiertas := get_tree().root.find_children("*", "Control", true, false).filter(func(n): return n.is_visible_in_tree() and (n is Button or n is Label) and str(n.text) != "")
+			print("  EN PAUSA a los %.0f s, con Johnny en %s: %s" % [t, johnny.position.round(), abiertas.map(func(n): return str(n.get_path()).right(60) + "=" + str(n.text).left(40))])
+			break
+		var delta := get_physics_process_delta_time()
+		t += delta
+		if johnny.vida < antes_vida:
+			golpes += 1
+		antes_vida = johnny.vida
+		if c.estado != estado:
+			estado = c.estado
+			if veces.has(estado):
+				veces[estado] += 1
+		if c.fase == 2 and media < 0.0:
+			media = t
+		# (si se alarga, dónde está cada uno: para ver quién se ha quedado parado)
+		if t > 90.0 and fmod(t, 30.0) < delta:
+			print("  a los %.0f s: cazador %s en %s (%s, descanso %.1f), Johnny en %s (%s), lámpara %s en %s, distancia a la luz %.0f, se ven %s" % [t, c.estado,
+				c.position.round(), mapa.zona_en(c.position), c.descanso, johnny.position.round(), mapa.zona_en(johnny.position), c.encendida.name if c.encendida else "-",
+				mapa.to_local(c.centro_de_luz(c.encendida)).round() if c.encendida else "-", c.global_position.distance_to(c.centro_de_luz(c.encendida)) if c.encendida else 0.0, c.se_ve(johnny)])
+		var suyo: Vector2 = c.position
+		var mio: Vector2 = johnny.position
+		johnny.modo = "asistido" if c.vulnerable > 0.0 else "quieto"
+		var meta := mio
+		if c.vulnerable > 0.0:
+			if mio.distance_to(suyo) < 90.0:
+				meta = mio + (mio - suyo).normalized() * 60.0
+		elif c.fase == 2:
+			if c.encendida:   # se pone al otro lado de la luz
+				var centro: Vector2 = mapa.to_local(c.centro_de_luz(c.encendida))
+				meta = centro + (centro - suyo).normalized() * (70.0 if mapa.zona_en(suyo) == c.encendida.zona else 20.0)
+		else:
+			var abiertos: Array = c.cepos.filter(func(x): return is_instance_valid(x) and not x.cerrado and x.suelto)
+			abiertos.sort_custom(func(a, b): return a.position.distance_to(mio) < b.position.distance_to(mio))
+			if not abiertos.is_empty() and abiertos[0].position.distance_to(mio) < abiertos[0].position.distance_to(suyo) + 40.0:
+				var p: Vector2 = abiertos[0].position
+				meta = p + (p - suyo).normalized() * 90.0
+			else:
+				if mio.distance_to(vuelta[paso]) < 50.0:
+					paso = (paso + 1) % vuelta.size()
+				meta = vuelta[paso]
+		meta = NavigationServer2D.map_get_closest_point(red, meta)
+		bot.meta = mapa.to_global(meta)
+		var v: Vector2 = bot.hacia_meta(johnny.global_position)
+		bot.mover(v)
+		# salta los cepos, y se escapa si lo tiene encima
+		var salta: bool = c.vulnerable <= 0.0 and mio.distance_to(suyo) < 62.0
+		for x in c.cepos:
+			if is_instance_valid(x) and not x.cerrado and mio.distance_to(x.position) < 48.0 and v.dot((x.position - mio).normalized()) > 0.6:
+				salta = true
+		if salta and johnny.esquiva_espera <= 0.0 and v != Vector2.ZERO:
+			pulsar_accion("esquivar", true)
+		else:
+			pulsar_accion("esquivar", false)
+	bot.soltar()
+	print("Combate jugado (%s, semilla %s): %s en %.0f s (media vida a los %.0f); cae %d veces en cepos y se ciega %d; da %d golpes y quita %d de vida (la de Johnny: %d)" % [
+		arma, Captura.dato("--semilla", "7"), "gana" if not is_instance_valid(c) or c.estado == "muerto" else "NO GANA, le quedan %d" % c.vida,
+		t, media, veces.cepo, veces.ciego, golpes, VIDA_BOT - johnny.vida, vida0])
+	get_tree().quit()

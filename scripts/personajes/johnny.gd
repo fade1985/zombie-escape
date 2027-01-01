@@ -132,6 +132,7 @@ var resucitado := false    # Desfibrilador: solo una vez por partida
 var copia_usada := false   # la «Copia de seguridad» de la skin del becario (skins.gd): solo una vez por partida
 var aliento_usado := false   # Segundo aliento: ya ha curado en esta planta (partida.nueva_planta lo quita)
 var con_adrenalina := false  # Adrenalina: si en el paso de antes estaba por debajo de la mitad (para avisar al entrar)
+var atrapado := 0.0        # lo que le queda en un cepo del cazador (zombis/cepo.gd): no anda ni esquiva, pero puede atacar
 var sin_mandos := 0.0      # lo que le queda sin hacer caso a los mandos: tras un relato (ver_relato, en partida.gd) o
 						   # petrificado por el rugido del jefe de seguridad (zombi_guardia.gd)
 var caido_t := 0.0        # lo que le queda tirado en el suelo por un tropezón (caer; 0 = de pie)
@@ -580,7 +581,11 @@ func _physics_process(delta: float) -> void:
 
 	# Lo que pide el jugador: un vector de largo 0 a 1 (el stick a medias da menos de 1)
 	var pedido := Input.get_vector("izquierda", "derecha", "arriba", "abajo")
-	if Input.is_action_just_pressed("esquivar") and esquiva_espera <= 0.0:
+	if atrapado > 0.0:
+		atrapado -= delta
+		pedido = Vector2.ZERO
+		velocity = Vector2.ZERO
+	elif Input.is_action_just_pressed("esquivar") and esquiva_espera <= 0.0:
 		esquivar(pedido)
 	if esquiva_t > 0.0:
 		# Durante la esquiva va lanzado, dejando una estela; al acabar frena (y Ninja pega)
@@ -1781,6 +1786,13 @@ func contar_a_la_vista() -> void:
 		var d: Vector2 = zombi.global_position - global_position
 		if absf(d.x) < 480.0 and absf(d.y) < 320.0 and not zombi.get("dormido") and not (mapa and mapa.oculto(zombi.global_position)):
 			a_la_vista += 1
+
+
+# Un cepo del cazador le sujeta (zombis/cepo.gd)
+func atrapar(segundos: float) -> void:
+	if vivo:
+		atrapado = maxf(atrapado, segundos)
+		velocity = Vector2.ZERO
 
 
 # Un empujón (el fregonazo de la portera, su grito): se suma a su velocidad y su frenada lo va parando

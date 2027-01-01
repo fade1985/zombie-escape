@@ -155,6 +155,8 @@ func al_montar(idx: int, sitio: Dictionary, nuevo: bool) -> void:
 	if evento != "" and evento != "horda" and not empezado and sitio.tipo == "pasillo":
 		empezar()   # (la horda, no: espera a que Johnny llegue al medio del pasillo, en _physics_process)
 	activo = empezado and sitio.tipo in ["pasillo", "apartamento"]   # (las tiendas también son "apartamento")
+	# (en el piso del cazador, ninguno: la luz la maneja él, zombis/zombi_cazador.gd)
+	activo = activo and sitio.get("apt", {}).get("especial", "") == ""
 	# A oscuras y con las luces apagadas: con el apagón
 	var oscuras: bool = activo and evento == "apagon"
 	Luz.evento = APAGON if oscuras else 0.0

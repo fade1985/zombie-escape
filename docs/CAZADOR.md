@@ -1,8 +1,8 @@
 # El cazador: el durmiente del piso del cazador
 
-**Sin empezar** (dictado por el dueño el 1 ene 2027). Se espera a que se renueve PixelLab (31 ene 2027): quedaban 155 generaciones y no
-quiere dejarlo a medias. Es el enemigo del piso del cazador (`docs/CODIGO.md`, «El piso del cazador»), que ya está hecho y sin salir en la
-partida (`Planta.piso_cazador`, a 0).
+**Programado el 1 ene 2027 con un dibujo prestado**, sin gastar PixelLab: se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». Falta su
+dibujo, que espera a que se renueve PixelLab (31 ene 2027: quedaban 155 generaciones y el dueño no quiere dejarlo a medias). El piso
+(`docs/CODIGO.md`, «El piso del cazador») aún no sale en la partida (`Planta.piso_cazador`, a 0).
 
 ## Cómo es (decidido por el dueño, 1 ene 2027)
 
@@ -31,28 +31,38 @@ tutorial ni avisos que lo expliquen (es la excepción a «explicar con ventanas�
   **otra** que esté encendida.
 - Solo valen las **lámparas**: ni el molotov ni el fuego cuentan como luz.
 
-**Al morir suelta la llave** del armero y del baúl del dormitorio (hoy se abren con la E, sin llave).
+**Al morir suelta la llave** del armero y del baúl del dormitorio: sin ella, «¡¡¡NECESITO UNA LLAVE!!!».
 
 **El premio, ya hecho:** la escopeta del armero es **Poco común**, para que no se rompa al acabar la partida y vuelva al baúl con una de
 durabilidad. Si Johnny lleva ya dos armas a distancia, primero tiene que soltar una.
 
-## Detalles por confirmar al programarlo
+## Cómo está hecho
 
-- Se entiende que el cazador aparece **al entrar él en la luz** de la lámpara persiguiendo a Johnny, sin tocar ningún botón.
-- Lámparas que valen: las de astas, las de las mesillas y los faroles (hay por lo menos una en cada estancia). La chimenea y el fogón se apagan
-  y no cuentan, por ser fuego.
-- La siguiente luz, siempre en otra estancia. Si se acaban, se vuelve a empezar: que nunca se quede sin salida.
-- Los cepos que queden puestos al apagarse las luces: quitarlos (a oscuras serían injustos).
-- Cuánto sujeta y cuánto quita un cepo a Johnny, la vida del cazador y cada cuánto pone cepos: se ajusta jugándolo.
+| Archivo | Qué hace |
+|---|---|
+| `scripts/zombis/zombi_cazador.gd` (y su escena) | El combate entero; los números, arriba del todo |
+| `scripts/zombis/cepo.gd` | El cepo: se cierra con el primero que lo pisa. Con el cazador, solo cuando ya se ha apartado de él |
+| `scripts/zombis/hachas_cazador.gd` | Las hachas, **provisionales**: cruzadas mientras lo para todo, caídas cuando se le puede pegar |
+| `scripts/zombis/niebla_cazador.gd` | La niebla morada de cuando es invisible |
+| `tools/cazador_prestado.py` | El dibujo **prestado**: el vecino con la camisa roja |
 
-## Lo que ya hay en el juego y sirve
+Lo que toca fuera: `corte` en `luz/lampara.gd` (una lámpara sin corriente), `Luz.sin_linterna`, `johnny.atrapado` (el cepo: ni anda ni esquiva,
+pero puede atacar), `Planta.ante_trofeos` (dónde espera) y `partida.soltar_llave_cazador` (`sitio.llave_cazador`).
 
-- El aturdimiento de un enemigo (`aturdir`, en `armas/armas_creadas.gd`), la oscuridad de todo el sitio (`Luz.evento`, la del apagón de
-  `nucleo/eventos.gd`) y las lámparas que se apagan y se encienden (`luz/lampara.gd`; la chimenea, `mapa/chimenea.gd`).
-- El armero y el baúl que se abren una vez (`mapa/mueble.gd`): falta que pidan la llave.
-- Lo nuevo: los cepos, que pare todos los ataques, volverse invisible con sus ojos y su niebla morada, apagar la linterna y dejar una sola
-  lámpara encendida.
-- La prueba `--pelea-cazador` (que nadie se enganche en los muebles) vale también para él.
+Lo que se decidió al programarlo:
+- **Se ciega al entrar él en la luz**, sin pulsar nada: en la misma estancia y dentro del 75 % de lo que alumbra la lámpara (`EN_LA_LUZ`). Con
+  una distancia fija más corta se le veía iluminado y seguía invisible.
+- Valen las lámparas de astas, las de las mesillas y los faroles; la chimenea y el fogón se apagan y no cuentan.
+- La siguiente luz está siempre en otra estancia que la de Johnny, la suya y la de antes, y nunca se acaban.
+- Los cepos puestos desaparecen al irse la luz, y a oscuras ya no pone más.
+- **A media vida cambia siempre**, aunque el golpe diera para matarlo entero.
+- No se congela, no se duerme con el gas, no arde mientras lo para todo y Ninja no lo mata de un golpe.
+- En su piso no hay superviviente, ni apagón, ni el científico muerto (su página para el juego y se pisaba sin querer a oscuras), y él no
+  lleva la llave de la jefa.
+
+**Pruebas:** `--combate-cazador` (regla a regla, con fotos) y `--combate-cazador --jugado` (con `--fixed-fps 60` delante: el bot lo juega entero;
+`--arma`, `--semilla`). El bot sabe lo que hay que hacer: gana siempre, en 30-110 s, y recibe de 0 a 2 golpes. No dice lo difícil que es para
+quien lo descubre por primera vez: eso, jugándolo.
 
 ## Dibujos y coste
 
@@ -61,10 +71,9 @@ durabilidad. Si Johnny lleva ya dos armas a distancia, primero tiene que soltar 
   la primera; con repeticiones, **entre 110 y 130**.
 - **GPT** (no gasta PixelLab): el cazador de frente, que es la referencia para PixelLab, el cepo abierto y cerrado, y la llave.
 
-## Orden propuesto
+## Lo que falta
 
-1. Ya se puede: el cazador de frente, los cepos y la llave, con GPT (el dueño da antes la foto de referencia).
-2. Ya se puede: el combate entero en la sala de pruebas (F9), **con el dibujo prestado de otro durmiente**, hasta que se juegue bien. Así se
-   sabe qué animaciones hacen falta de verdad antes de gastar.
-3. Desde el 31 ene 2027: las animaciones en PixelLab y cambiar el dibujo prestado.
-4. La llave en el armero y el baúl, el bestiario, las traducciones y decidir cada cuánto sale el piso en la partida.
+1. Que el dueño lo juegue en F9 y ajustar los números.
+2. Ya se puede: el cazador de frente, los cepos y la llave, con GPT (el dueño da antes la foto de referencia).
+3. Desde el 31 ene 2027: las animaciones en PixelLab y cambiar el dibujo prestado y las hachas.
+4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.

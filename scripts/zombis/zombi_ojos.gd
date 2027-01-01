@@ -10,7 +10,7 @@
 extends Zombi
 
 const OJOS := preload("res://escenas/personajes/ojos_mutageno.gdshader")
-const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres", "zombi-gordo.tres",
+const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-cazador.tres", "zombi-corredor.tres", "zombi-arrastrado.tres", "zombi-gordo.tres",
 	"zombi-inestable.tres", "zombi-tentaculos.tres", "zombi-unas-48.tres", "zombi-cientifico-48.tres"]
 const MORADO := Color(0.64, 0.36, 1.0)   # #a35cff, la luz del mutágeno (como la de los tanques)
 const PECHO := -30.0       # a qué altura sale la luz de lucir()
