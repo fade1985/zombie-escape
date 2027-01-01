@@ -60,6 +60,40 @@ def cabeza_fija(f, d):   # norte: la gorra y las hachas salían con motas suelta
     return f
 
 
+# el hacha de frente (la izquierda; la otra, en espejo): del tamaño de las demás vistas, con el filo asomando por el hombro (el dueño)
+HACHA = ["......BBBB....",
+         ".....BBLWWB...",
+         "....BBsLLLB...",
+         "...BBggggBB...",
+         ".BBBgggdgB....",
+         "BWgggggBmB....",
+         "BBWdggBBmmB...",
+         ".BBWsBB.BmmB..",
+         "..BWWB...BmmB.",
+         "..BBBB....BmmB",
+         "...........BmB"]
+TINTA = {'B': (5, 2, 2), 'W': (235, 235, 240), 'L': (176, 176, 172), 's': (98, 104, 102), 'g': (72, 72, 68), 'd': (62, 70, 74), 'm': (106, 78, 56)}
+
+
+def hachas_de_frente(f):   # de frente salían más pequeñas que en las demás vistas, y no asomaban por los hombros
+    t = f.getbbox()[1]
+    izq = min(x for x in range(f.width) for y in range(t + 5, t + 10) if f.getpixel((x, y))[3])   # el borde de la gorra
+    lados = (lambda x: izq + x, lambda x: izq + 13 - x)   # (la cabeza mide 14 de ancho: el espejo)
+    for lado in lados:
+        for y in range(t + 15, t + 24):   # fuera las pequeñas: cuadros de la camisa
+            for x in range(-5, 7):
+                r, v, a, _ = f.getpixel((lado(x), y))
+                metal = max(r, v, a) > 50 and max(r, v, a) - min(r, v, a) < 30
+                mango = y > t + 17 and r >= 88 and 60 < v < r - 8   # (la barba es más oscura, y la piel, más verde que roja)
+                if metal or mango:
+                    f.putpixel((lado(x), y), ((126, 33, 28) if (x // 2 + (y - t) // 2) % 2 else (70, 22, 17)) + (255,))
+        for n, fila in enumerate(HACHA):
+            for x, q in enumerate(fila):
+                if q != '.':
+                    f.putpixel((lado(x - 10), t + 11 + n), TINTA[q] + (255,))
+    return f
+
+
 def ojos_de_frente(f):   # de frente, cada ojo son dos píxeles claros seguidos debajo de la visera (ojos() no los reconoce)
     t = f.getbbox()[1]
     for y in range(t + 6, t + 13):
@@ -90,7 +124,7 @@ def abre(anim, d, k):
         f = hachas_abajo(f)
     if (anim, d) == ('correr', 'north'):
         f = hachas_abajo_norte(limpio(cabeza_fija(f, d)))
-    return ojos_de_frente(f) if d == 'south' else ojos(f, d)
+    return hachas_de_frente(ojos_de_frente(f)) if (anim, d) == ('correr', 'south') else ojos(f, d)
 
 
 def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas
