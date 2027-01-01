@@ -824,6 +824,32 @@ const SALAS := {
 	"pasillo": {"muebles": [], "cuantos": [0, 0]},
 	# el pasillo de dentro de un piso (apartamento.gd: PLANO_PASILLO), con su recibidor: sin muebles
 	"pasillo-piso": {"muebles": [], "cuantos": [0, 0]},
+	# El piso del cazador (Apartamento.PLANO_CAZADOR): de momento, con muebles de los que ya hay, en el sitio de los suyos (la
+	# chimenea con el ciervo, el oso, el arcón, la mesa de despiece, la cama de troncos y el armero, por hacer). Las puertas
+	# de arriba del salón y de la cocina cambian al voltearlo, así que lo de en medio va suelto y lejos de ellas
+	"salon-cazador": {"colocados": {
+		"abajo": [["lamp", 0.6], ["bookcase", 3.0], ["storageshelf", 6.5], ["tv", 12.0], ["storageshelf", 17.5], ["bookcase", 21.0],
+			["lamp", 23.4], ["sofaback", 12.0, "libre", 4.0], ["kitchentable", 4.5, "libre", 9.0]],
+		"arriba": [["lamp", 0.6], ["bookcase", 3.0], ["tv", 12.0], ["storageshelf", 16.5],
+			["lamp", 23.4], ["sofaback", 12.0, "libre", 4.0], ["kitchentable", 4.5, "libre", 9.0]],
+	}},
+	"cocina-cazador": {"colocados": {
+		"abajo": [["counter", 3.0], ["fridge", 9.2], ["stove", 11.0], ["counter", 14.6], ["kitchentable", 4.5, "libre", 4.5]],
+		"arriba": [["counter", 3.0], ["fridge", 9.2], ["stove", 11.0], ["counter", 14.6], ["kitchentable", 4.5, "libre", 4.5]],
+	}},
+	"dormitorio-cazador": {"colocados": {
+		"abajo": [["wardrobe", 1.5], ["nightstand", 3.4], ["doublebed", 5.8], ["nightstand", 8.2], ["desk", 10.4]],
+		"arriba": [["wardrobe", 1.5], ["nightstand", 3.4], ["doublebed", 5.8], ["nightstand", 8.2], ["desk", 10.4]],
+	}},
+	"bano-cazador": {"colocados": {
+		"abajo": [["showertray", 1.0, "libre", 0.5], ["staffsink", 2.5, "derecha"], ["stafftoilet", 6.0, "derecha"]],
+		"arriba": [["showertray", 1.0, "libre", 0.5], ["staffsink", 2.5, "derecha"], ["stafftoilet", 6.0, "derecha"]],
+	}},
+	# (las casillas, desde la esquina de arriba a la izquierda de la L: con la puerta abajo, el recibidor empieza en la fila 17)
+	"pasillo-cazador": {"colocados": {
+		"abajo": [["lockers", 11.9, "libre", 17.65]],
+		"arriba": [["lockers", 11.9]],
+	}},
 	# Las salas de las tiendas del centro comercial (tienda.gd), fijas desde la M77: "<uso>-<tipo de tienda>" ("tienda-
 	# supermercado", "cocina-restaurante", "bano-farmacia"...), cada una solo con sus "colocados" (Muebles.de_tienda)
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, Tienda.PLANOS). La sala de venta, sin muebles de momento: se irán

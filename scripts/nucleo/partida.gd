@@ -2808,6 +2808,26 @@ func ir_al_animalario(de_prueba := true) -> void:
 	await ir_a_sala_de_torre("animalario", de_prueba)
 
 
+# Y al piso del cazador de los Apartamentos (Apartamento.PLANO_CAZADOR), que aún no sale en la partida
+func ir_al_cazador() -> void:
+	if en_pruebas():
+		for sala in get_tree().get_nodes_in_group("sala_pruebas"):
+			sala.quedarse_con_lo_de_aqui()
+	guarda_partida = false
+	if edificio != "apartamentos":
+		edificio = "apartamentos"
+		ed = Edificios.datos(edificio)
+		Sonido.edificio = edificio
+		orden_jefes = ed.get("minijefes", []).duplicate()
+	Planta.piso_cazador = 2
+	nueva_planta(2)
+	Planta.piso_cazador = 0
+	for i in planta.sitios.size():
+		if planta.sitios[i].get("apt", {}).get("especial", "") == "cazador":
+			await montar(i, 0)
+			return
+
+
 # Y a cualquier sala de Torre Velaria (Tienda.TIPOS), aunque aún no salga en la partida: el invernadero
 func ir_a_sala_de_torre(tipo: String, de_prueba := true) -> void:
 	if en_pruebas():

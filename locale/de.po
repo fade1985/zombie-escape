@@ -2351,6 +2351,10 @@ msgstr "Hauptbad"
 msgid "Dormitorio individual"
 msgstr "Einzelzimmer"
 
+#: scripts/mapa/apartamento.gd
+msgid "Salón de trofeos"
+msgstr "Trophäenzimmer"
+
 #: scripts/mapa/cartel_trasteros.gd
 msgid "TRASTEROS"
 msgstr "KELLER"

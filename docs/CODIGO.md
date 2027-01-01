@@ -1128,6 +1128,12 @@ en una línea.
   lados 2). Sin aparatos. Lo de dentro de las líneas blancas (`PLATAFORMA`, `plataforma()`) es el ring del jefe final:
   espera en el aro (`AZOTEA_ARO`; `esperando` en `minijefe.gd`) y, al entrar Johnny en las líneas, empieza la pelea
   (`partida.mirar_ring`). No choca nada: se entra y se sale andando. No tiene más puerta que la de llegada: se sale por la escalera del helicóptero. Se prueba con `--azotea`.
+  **El piso del cazador** (1 ene 2027, el dueño; `Apartamento.PLANO_CAZADOR`): mismo tamaño y entrada que los demás, con otro
+  reparto: salón de trofeos con la tele (24×16, tres puertas), cocina, un dormitorio, un baño y el pasillo en L. Sin cepos
+  ni enemigo propio: solo ambiente, con los zombis de siempre. Lleva muebles provisionales (`<uso>-cazador` en
+  `Catalogo.SALAS`) hasta que tenga los suyos, de GPT: chimenea con ciervo, oso disecado, mesa de despiece, arcón congelador, cama
+  de troncos y armero. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
+  Prueba: `--piso-cazador`.
   `apartamento.gd` da cada piso, que es siempre el mismo (dibujado con letras en `PLANO_PASILLO`, volteado cuando la
   puerta da arriba; sus muebles, solo los puestos a mano: `colocados` en `catalogo.gd`, por ahora el dormitorio de matrimonio con la
   puerta abajo), y la habitación de cada jefe; `tienda.gd` da cada tienda: desde la M77, todas fijas, dibujadas con letras en `Tienda.PLANOS` (la electrónica, con su

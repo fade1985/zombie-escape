@@ -2351,6 +2351,10 @@ msgstr "Grande salle de bain"
 msgid "Dormitorio individual"
 msgstr "Petite chambre"
 
+#: scripts/mapa/apartamento.gd
+msgid "Salón de trofeos"
+msgstr "Salon des trophées"
+
 #: scripts/mapa/cartel_trasteros.gd
 msgid "TRASTEROS"
 msgstr "CAVES"

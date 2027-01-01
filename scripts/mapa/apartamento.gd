@@ -82,9 +82,51 @@ const DORMITORIOS := {
 	"individual": {"nombre": "Dormitorio individual", "bano": "Baño"},
 }
 # [/traducir]
+# El piso del cazador (1 ene 2027, el dueño): mide por fuera lo mismo y tiene la entrada en el mismo sitio, pero otro
+# reparto: el salón de trofeos (S, el más grande, con la tele y tres puertas), la cocina (C, con puerta al salón y al recibidor), un
+# dormitorio (M), un baño (B) que da al recibidor y el pasillo en forma de L. De momento, solo desde F9 («Ir a») y en su
+# prueba (--piso-cazador): no sale en la partida hasta que tenga sus muebles (Planta.piso_cazador)
+const PLANO_CAZADOR := [
+	"##############################################",
+	"##############################################",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS ....#MMMMMMMMMMMM##",   # no-tr
+	"##SSSSSSSSSSSSSSSSSSSSSSSS ....#MMMMMMMMMMMM##",   # no-tr
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#.... MMMMMMMMMMMM##",   # no-tr
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#.... MMMMMMMMMMMM##",   # no-tr
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
+	"########  ############  ###....###############",   # no-tr
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCC#.............. BBBBBBBB##",   # no-tr
+	"##CCCCCCCCCCCCCCCCCC .............. BBBBBBBB##",   # no-tr
+	"##CCCCCCCCCCCCCCCCCC ..............#BBBBBBBB##",   # no-tr
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
+	"######################EE######################",
+	"######################EE######################",
+]
+const LETRAS_CAZADOR := {"S": {"uso": "salon", "tipo": "cazador"}, "C": {"uso": "cocina", "tipo": "cazador"},
+	"M": {"uso": "dormitorio", "tipo": "cazador"}, "B": {"uso": "bano", "tipo": "cazador"}, ".": {"uso": "pasillo", "tipo": "cazador"}}
+# Las habitaciones que no se llaman como su uso: "<uso>-<tipo>"
+# [traducir]
+const NOMBRES_PROPIOS := {"salon-cazador": "Salón de trofeos"}
+# [/traducir]
 
 
-# Un apartamento: el piso de siempre o, con "jefe", la habitación de un jefe. "lado" es dónde está la puerta de entrada,
+# Un apartamento: el piso de siempre (o, con "especial", el del "cazador") o, con "jefe", la habitación de un jefe. "lado" es dónde está la puerta de entrada,
 # la que da al pasillo del edificio: "abajo" o "arriba". Devuelve un diccionario con:
 #   cols, filas   su tamaño en casillas         dueno   de quién es cada casilla (ver arriba), por filas
 #   salas         [{id, uso, nombre, c0, f0, ancho, fondo, casillas, centro}] (la primera, el salón o la del jefe).
@@ -92,11 +134,11 @@ const DORMITORIOS := {
 #                 individual)
 #   puertas       [{a, b, c, f, ancho, fondo}] huecos entre las habitaciones a y b, en casillas
 #   entrada       {c, lado} la casilla izquierda de la puerta de entrada
-static func generar(jefe := false, lado := "abajo") -> Dictionary:
-	var apt := habitacion_jefe() if jefe else pasillo_del_plano()
+static func generar(jefe := false, lado := "abajo", especial := "") -> Dictionary:
+	var apt := habitacion_jefe() if jefe else pasillo_del_plano(especial)
 	var malos := fallos(apt)
 	if not malos.is_empty():
-		push_error("El %s está mal: %s" % ["apartamento del jefe" if jefe else "plano del piso (PLANO_PASILLO)", ", ".join(malos)])
+		push_error("El %s está mal: %s" % ["apartamento del jefe" if jefe else "plano del piso (PLANO_%s)" % ("CAZADOR" if especial == "cazador" else "PASILLO"), ", ".join(malos)])
 	if lado == "arriba":
 		voltear(apt)
 	apt.lado = lado
@@ -124,9 +166,11 @@ static func habitacion_jefe() -> Dictionary:
 
 # El piso, montado tal cual a partir de su dibujo (PLANO_PASILLO), con la puerta de entrada abajo. Devuelve lo que
 # cuenta generar()
-static func pasillo_del_plano() -> Dictionary:
-	var apt := del_plano(PLANO_PASILLO, LETRAS)
+static func pasillo_del_plano(especial := "") -> Dictionary:
+	var apt := del_plano(PLANO_CAZADOR, LETRAS_CAZADOR) if especial == "cazador" else del_plano(PLANO_PASILLO, LETRAS)
 	apt.forma = "pasillo"
+	if especial != "":
+		apt.especial = especial
 	describir(apt)
 	return apt
 
@@ -230,7 +274,7 @@ static func describir(apt: Dictionary) -> void:
 	var de := func(c: int, f: int) -> int:
 		return -1 if c < 0 or f < 0 or c >= cols or f >= filas else dueno[f * cols + c]
 	for s in apt.salas:
-		s.nombre = NOMBRES[s.uso]
+		s.nombre = NOMBRES_PROPIOS.get("%s-%s" % [s.uso, s.get("tipo", "")], NOMBRES[s.uso])
 		s.casillas = 0
 		var mejor := -1
 		for f in range(s.f0, s.f0 + s.fondo):

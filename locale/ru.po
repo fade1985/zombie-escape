@@ -2353,6 +2353,10 @@ msgstr "Главная ванная"
 msgid "Dormitorio individual"
 msgstr "Маленькая спальня"
 
+#: scripts/mapa/apartamento.gd
+msgid "Salón de trofeos"
+msgstr "Трофейная"
+
 #: scripts/mapa/cartel_trasteros.gd
 msgid "TRASTEROS"
 msgstr "КЛАДОВКИ"

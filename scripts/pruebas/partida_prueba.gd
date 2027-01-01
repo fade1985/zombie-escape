@@ -359,6 +359,7 @@
 #   --salida            la salida de incendios del fondo del pasillo (escaleras): cerrada y, al caer la jefa, abierta [prueba_sitios.gd]
 #   --piso              el piso de los apartamentos (siempre el mismo): puerta abajo y arriba, y su pasillo con las
 #                       manchas de sangre sueltas (L36), y sus baños con las toallas (M96)  [prueba_sitios.gd]
+#   --piso-cazador      el piso del cazador: puerta abajo y arriba, sus cinco estancias y sus muebles [prueba_sitios.gd]
 #   --zombis-sala       cuántos zombis hay en cada habitación de los apartamentos (y de cada tipo), y que no se amontonen [prueba_sitios.gd]
 #   --durmientes-planta cuántos durmientes trae cada planta de cada edificio y la partida entera (el mutágeno que da) [prueba_sitios.gd]
 #   --tiendas-fijas     (con --edificio centro; --tipo X, solo esa) las tiendas fijas (M77), con la puerta abajo y
@@ -1406,6 +1407,9 @@ func empezar_prueba() -> void:
 	elif "--salida" in args:
 		set_process(false)   # sin la prueba larga
 		probar_salida()
+	elif "--piso-cazador" in args:
+		set_process(false)   # sin la prueba larga
+		probar_piso_cazador()
 	elif "--piso" in args:
 		set_process(false)   # sin la prueba larga
 		probar_piso()

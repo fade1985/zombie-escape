@@ -67,7 +67,9 @@ const GARAJE := preload("res://assets/sprites/garaje-gpt.png")   # el garaje del
 # se sigue eligiendo según dónde cae). El dormitorio de matrimonio, siempre con el suelo gris azulado y el papel beige, con la
 # puerta arriba y abajo; el individual, con el suelo rojo; el salón, con el suelo de madera de nogal, oscuro y con las tablas en
 # horizontal (tools/suelo_salon.py), para que no se confunda con el del pasillo (que sigue con el de siempre)
-const ESTILO_FIJO := {"dormitorio-matrimonio": ["-matrimonio", "-matrimonio"], "dormitorio-individual": ["-individual", "-individual"], "cocina": ["-pisos", "-pisos"], "salon": ["-pisos", "-pisos"]}
+const ESTILO_FIJO := {"dormitorio-matrimonio": ["-matrimonio", "-matrimonio"], "dormitorio-individual": ["-individual", "-individual"], "cocina": ["-pisos", "-pisos"], "salon": ["-pisos", "-pisos"],
+	# el piso del cazador, de momento con los mismos
+	"salon-cazador": ["-pisos", "-pisos"], "cocina-cazador": ["-pisos", "-pisos"], "dormitorio-cazador": ["-individual", "-individual"]}
 const ESTILO_DE := {"salon": "salon", "jefe": "salon", "cocina": "cocina", "dormitorio": "dormitorio", "bano": "bano"}
 # Las salas de las tiendas del centro comercial: [suelos (uno al azar), pared]. Sprites suelo-<x>, pared-<x> y
 # techo-<x>. El aseo de las tiendas usa los del baño de los pisos (ESTILO_DE).
@@ -400,7 +402,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 					"pared": load("res://assets/sprites/pared-%s.png" % de[1]), "techo": load("res://assets/sprites/techo-%s.png" % de[2])}
 				continue
 			var h: int = s.c0 * 7 + s.f0 * 13 + s.casillas
-			if s.uso == "pasillo" and s.get("tipo", "") == "piso":
+			if s.uso == "pasillo" and s.get("tipo", "") in ["piso", "cazador"]:
 				# el de dentro de un piso con pasillo (apartamento.gd), como su salón, que va primero: como en una casa
 				estilos[s.id] = textura("pasillopiso", "-gpt", "-gpt")   # de GPT: tools/dormitorios.py
 				continue
@@ -1969,7 +1971,7 @@ const MANCHAS_PASILLO := 12   # sangre-suelo-1.png ... -12.png
 const SALPICON_COLORES := [Color("#b8141a", 0.95), Color("#8a0d12", 0.95), Color("#d2302a", 0.9)]
 func manchas_del_pasillo() -> void:
 	for s in sitio.apt.salas:
-		if s.uso != "pasillo" or s.get("tipo", "") != "piso":
+		if s.uso != "pasillo" or not s.get("tipo", "") in ["piso", "cazador"]:
 			continue
 		manchas_en_sala(s, 41, -1)
 

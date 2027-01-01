@@ -383,6 +383,72 @@ func probar_piso() -> void:
 	get_tree().quit()
 
 
+# Con "--captura --piso-cazador": el piso del cazador (Apartamento.PLANO_CAZADOR), con la puerta abajo y arriba. En plantas
+# con semillas seguidas, hasta tener uno de cada: dice sus habitaciones, que estén todos sus muebles (Muebles.repasar no ha quitado
+# ninguno), sus zombis, su tele y si desde la entrada se llega andando a todas. Fotos: captura-cazador-<lado>-<estancia>.png
+# y el piso entero (captura-cazador-<lado>.png), sin zombis. Luego se cierra
+func probar_piso_cazador() -> void:
+	var hechos := []
+	for i in 30:
+		if hechos.size() == 2:
+			break
+		Planta.semilla = 500 + i
+		Planta.piso_cazador = 2
+		nueva_planta(2)
+		Planta.piso_cazador = 0
+		var idx := -1
+		for k in planta.sitios.size():
+			if planta.sitios[k].get("apt", {}).get("especial", "") == "cazador":
+				idx = k
+		if idx < 0:
+			print("Cazador: la planta no lo tiene (esperado: siempre)")
+			break
+		var sitio: Dictionary = planta.sitios[idx]
+		var apt: Dictionary = sitio.apt
+		var lado: String = apt.entrada.lado
+		if lado in hechos or planta.superviviente.get("sitio", -1) == idx:
+			continue
+		hechos.append(lado)
+		print("Cazador (puerta %s): %s" % [lado, " · ".join(apt.salas.map(func(s): return "%s %d×%d" % [s.nombre, s.ancho, s.fondo]))])
+		var faltan := []
+		var estan: Array = sitio.muebles.map(func(m): return [m.zona, m.tipo])
+		for s in apt.salas:
+			for c in Catalogo.SALAS["%s-cazador" % s.uso].colocados[lado]:
+				var en := estan.find([s.id, c[0]])
+				if en < 0:
+					faltan.append("%s (%s)" % [c[0], s.nombre])
+				else:
+					estan.remove_at(en)
+		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · televisores %d (esperado: 1)" % [
+			lado, faltan, sitio.zombis.size(), sitio.muebles.filter(func(m): return m.tipo == "tv").size()])
+		sitio.limpio = true   # sin zombis: aquí se mira el piso
+		await montar(idx, 0, false)
+		await get_tree().create_timer(0.4).timeout
+		Captura.foto("captura-cazador-%s-entrada.png" % lado)
+		var red: RID = mapa.get_node("Navegacion").get_navigation_map()
+		var desde: Vector2 = johnny.position
+		var llega := []
+		for s in apt.salas:
+			var meta := NavigationServer2D.map_get_closest_point(red, s.centro)
+			var camino := NavigationServer2D.map_get_path(red, desde, meta, true)
+			llega.append("%s %s" % [s.nombre, mapa.zona_en(meta) == s.id and not camino.is_empty() and camino[-1].distance_to(meta) < 24.0])
+		print("Cazador (puerta %s): desde la entrada se llega andando a %s (esperado: todas true)" % [lado, " · ".join(llega)])
+		for s in apt.salas:
+			johnny.position = NavigationServer2D.map_get_closest_point(red, s.centro)
+			await get_tree().create_timer(0.8).timeout
+			Captura.foto("captura-cazador-%s-%s.png" % [lado, s.uso])
+		await foto_entera(sitio, "captura-cazador-%s.png" % lado)
+		$Pantalla.show()
+		johnny.get_node("Camara").zoom = Vector2.ONE
+		Temblor.desplazamiento = Vector2.ZERO
+	print("Cazador: probado con la puerta %s (esperado: abajo y arriba)" % [hechos])
+	# el botón de F9, «Ir a» → «Piso del cazador»
+	await ir_al_cazador()
+	print("Cazador: con el botón de F9 se llega a su piso %s y queda apagado para la partida %s (esperado: true y true)" % [
+		mapa.sitio.get("apt", {}).get("especial", "") == "cazador", Planta.piso_cazador == 0])
+	get_tree().quit()
+
+
 # Con "--captura --zombis-sala": cuántos zombis hay en cada habitación de los apartamentos (planta.gd, horda: el reparto
 # del presupuesto y, además, EXTRA_POR_SALA de más en cada una). En doce plantas (de la baja a la 5ª) cuenta los
 # zombis de cada piso y dice qué habitaciones se quedan con menos de 2 (esperado: ninguna, salvo que no quepan), si hay

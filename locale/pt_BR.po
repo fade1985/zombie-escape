@@ -2351,6 +2351,10 @@ msgstr "Banheiro principal"
 msgid "Dormitorio individual"
 msgstr "Quarto de solteiro"
 
+#: scripts/mapa/apartamento.gd
+msgid "Salón de trofeos"
+msgstr "Sala de troféus"
+
 #: scripts/mapa/cartel_trasteros.gd
 msgid "TRASTEROS"
 msgstr "DEPÓSITOS"

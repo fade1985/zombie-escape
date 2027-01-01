@@ -175,6 +175,7 @@ func elegir(nombre: String) -> void:
 						continue
 					var fuera := "" if otro == partida.edificio else "  (%s)" % Edificios.LISTA[otro].nombre
 					boton("Sala: " + JEFES.get(tipo, tipo) + fuera, cerrar_y.bind(partida.ir_al_jefe.bind(tipo)))
+			boton("Piso del cazador (Apartamentos)", cerrar_y.bind(partida.ir_al_cazador))
 			boton("Animalario (Torre Velaria)", cerrar_y.bind(partida.ir_al_animalario))
 			boton("Invernadero (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("invernadero")))
 			boton("Morgue (Torre Velaria)", cerrar_y.bind(partida.ir_a_sala_de_torre.bind("morgue")))

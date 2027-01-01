@@ -96,6 +96,9 @@ const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nav
 # el invernadero (21 dic, el dueño: la planta madre va en la pared de arriba de su nave, y del revés no quedaba bien)
 # y Recursos Humanos (31 dic: la cristalera de la secretaria va en la pared de arriba de la oficina)
 const SOLO_PUERTA_ARRIBA := ["invernadero", "rrhh"]
+# El piso del cazador (Apartamento.PLANO_CAZADOR): en qué planta sale, en una de sus puertas normales (0 = en ninguna). De momento solo lo
+# ponen F9 (partida.ir_al_cazador) y su prueba
+static var piso_cazador := 0
 # Para las pruebas: la sala de la torre que sale en la primera puerta normal de cada planta (si no, la Sala de especímenes)
 static var departamento_forzado := ""
 
@@ -429,6 +432,10 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 			else:
 				tipo_de[h.letra] = tipos.filter(func(t): return t not in tipo_de.values())[0]
 
+	var del_cazador := {}
+	if not tiendas and piso_cazador == num:
+		var donde_puede: Array = libres.filter(func(h): return h != de_jefa)
+		del_cazador = donde_puede[rng.randi() % donde_puede.size()]
 	for h in huecos:
 		if h in cerradas:
 			# sin nada detrás: no se abre nunca, con la luz roja de su lector de tarjetas y el cartel de «CERRADO» (puerta.gd)
@@ -448,7 +455,7 @@ static func generar(num: int, edificio := "apartamentos", su_jefe := "") -> Dict
 		var jefe: bool = h == de_jefa
 		# la puerta del apartamento está en el lado que da al pasillo
 		var lado := "abajo" if h.dir == "arriba" else "arriba"
-		var apt := Tienda.generar(rng.randi(), tipo_tienda, jefe, lado) if tiendas else Apartamento.generar(jefe, lado)
+		var apt := Tienda.generar(rng.randi(), tipo_tienda, jefe, lado) if tiendas else Apartamento.generar(jefe, lado, "cazador" if h == del_cazador else "")
 		if jefe and not mini.has("tienda") and ed.generador == "departamento":
 			# (en la torre, mientras no esté su minijefe)
 			apt.salas[0].nombre = "Oficina destrozada"   # [traducir]

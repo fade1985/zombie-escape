@@ -2349,6 +2349,10 @@ msgstr "主卫"
 msgid "Dormitorio individual"
 msgstr "次卧"
 
+#: scripts/mapa/apartamento.gd
+msgid "Salón de trofeos"
+msgstr "战利品陈列室"
+
 #: scripts/mapa/cartel_trasteros.gd
 msgid "TRASTEROS"
 msgstr "储藏室"

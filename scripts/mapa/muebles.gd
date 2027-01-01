@@ -97,7 +97,7 @@ static func de_piso(apt: Dictionary) -> Array:
 	var lista := []
 	for s in apt.salas:
 		var clave: String = s.uso + ("-" + s.tipo if s.has("tipo") else "")
-		if s.uso == "bano" and s.has("dueno_bano"):
+		if s.uso == "bano" and s.has("dueno_bano") and not s.has("tipo"):   # (el del cazador lleva el suyo)
 			clave += "-" + apt.salas[s.dueno_bano].get("tipo", "")
 		var datos: Dictionary = Catalogo.SALAS.get(clave, {})
 		lista += colocados(datos.get("colocados", {}).get(apt.entrada.lado, []), s)
