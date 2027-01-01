@@ -652,6 +652,7 @@ MUEBLES = {
     "cazasofa_detras": ("assets/sources/cazador-gpt/salon-muebles/sofa-espalda-gpt.webp", "assets/sprites/mueble-cazasofa_detras.png", 68, 28, True),   # (el mismo, visto por detrás: de cara a la tele)
     "cazamesa": ("assets/sources/cazador-gpt/salon-muebles/mesa-gpt.webp", "assets/sprites/mueble-cazamesa.png", 54, 25, True),
     "cazatele": ("assets/sources/cazador-gpt/salon-muebles/tele-gpt.webp", "assets/sprites/mueble-cazatele.png", 66, 50, True),
+    "cazacama": ("assets/sources/cazador-gpt/dormitorio-muebles/cama-gpt.webp", "assets/sprites/mueble-cazacama.png", 60, 98, True, (), "negro"),   # (la de troncos de su dormitorio)
     "cazalampara": ("assets/sources/cazador-gpt/salon-muebles/lampara-gpt.webp", "assets/sprites/mueble-cazalampara.png", 20, 58, True, (), "negro"),
     "cazaciervo": ("assets/sources/cazador-gpt/salon-muebles/ciervo-gpt.webp", "assets/sprites/mueble-cazaciervo.png", 34, 40, False, (), "negro"),
     "cazajabali": ("assets/sources/cazador-gpt/salon-muebles/jabali-gpt.webp", "assets/sprites/mueble-cazajabali.png", 26, 34, False),
