@@ -7,7 +7,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 
 ## Reglas
 
-- **«zombi» → *adormecido(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «durmientes»). Nunca *zumbi*.
+- **«zombi» → *adormecido(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «sleepers»). Nunca *zumbi*.
 - **Portugués de Brasil**, informal y seco, como el español. Nada de portuguesismos de Portugal (*apartamento*, *elevador*,
   *andar*, *banheiro*, *celular*, *tela cheia*, *mouse*, *time*...).
 - **Trato al jugador: `você`**. En la interfaz y los tutoriales, imperativo normal (*Aperte*, *Clique*, *Escolha*, *Abaixe a
@@ -43,18 +43,18 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Velaria, Velaria Corp., VD-7, Marta Ruiz | igual | |
 | Canal 8 | Canal 8 | |
 | Torre Velaria · Turno infinito · Dirección · Velaria Noche | Torre Velaria · Turno Infinito · Diretoria · Velaria Noite | |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | O policial · O soldado | |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | o cientista · A cobaia · A secretária · O diretor · O adormecido de fogo · A aberração · O adormecido grande | |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | O policial · O soldado | |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | o cientista · A cobaia · A secretária · O diretor · O adormecido de fogo · A aberração · O adormecido grande | |
 | La élite electrocutada (Sala de servidores) | A elite eletrocutada |
 | La masa de mutágeno (Zona de residuos) | A massa de mutágeno |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
 | La planta madre | A planta-mãe | |
-| durmiente · noctámbulo | adormecido · noctâmbulo | |
+| sleeper · noctámbulo | adormecido · noctâmbulo | |
 | Sujeto 0 · sujetos | Sujeito 0 · sujeitos (y *cobaias* en los gritos de Salas) | |
 | piso (vivienda) · edificio | apartamento (*apto.*) · prédio | |
 | puertas Bajo C · 1ºD | apto. TC · apto. 1D | T de *térreo* |
 
-## Durmientes (bestiario)
+## Sleepers (bestiario)
 
 | Español | Portugués |
 |---|---|
@@ -168,9 +168,9 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Español | Portugués |
 |---|---|
 | Tentacular · Gastroenteritis · Insensible · Caníbal · Ansiedad · Endurecimiento · Locura · Flatulento | Tentacular · Gastroenterite · Insensível · Canibal · Ansiedade · Pele grossa · Loucura · Flatulento |
-| Mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutágeno |
+| Mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutágeno |
 | Trajes: Conserje · El portero · El glotón · El gymbro · El bombero | Zelador · O síndico · O glutão · O maromba · O bombeiro |
-| Solo cuerpo a cuerpo · Todo a oscuras · Sin curas · Durmientes rápidos · De cristal · Casa llena · Oído fino | Só corpo a corpo · Tudo no escuro · Sem curas · Adormecidos rápidos · De vidro · Casa cheia · Ouvido fino |
+| Solo cuerpo a cuerpo · Todo a oscuras · Sin curas · Sleepers rápidos · De cristal · Casa llena · Oído fino | Só corpo a corpo · Tudo no escuro · Sem curas · Adormecidos rápidos · De vidro · Casa cheia · Ouvido fino |
 
 ## Mapa (plantas, salas, tiendas)
 
@@ -216,7 +216,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Sala de servidores · Salão de servidores · Controle de acesso · Sala elétrica · Climatização · Sala de programação |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zona de resíduos · RESÍDUOS · Galpão de contêineres · Coleta de resíduos · Depósito de mutagênico · Sala da compactadora |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Recursos Humanos · RECURSOS HUMANOS · Escritório geral · Guichê · Sala da diretoria · Arquivo de pessoal · Sala de reuniões · Sala de descanso |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | o legista · o não morto |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | o legista · o não morto |
 | Logros: Reestructuración · Horas extra | Reestruturação · Hora extra |
 | Tutoriales: Peligros de la torre | Perigos da torre |
 | control de productividad · refuerzos | controle de produtividade · reforços |

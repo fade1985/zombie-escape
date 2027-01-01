@@ -7,7 +7,7 @@ armas, objetos, talentos, logros...). Si cambia un nombre, se cambia aquí y en 
 
 ## Reglas
 
-- **«zombi» → *sleeper(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «durmientes»). Mayúscula solo al principio de frase o título (*Fast Sleepers*); *the key sleeper* = el zombi de la llave.
+- **«zombi» → *sleeper(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «sleepers», que hasta el 1 ene 2027 en español eran «durmientes»). Mayúscula solo al principio de frase o título (*Fast Sleepers*); *the key sleeper* = el zombi de la llave.
 - **Inglés americano** (*apartment*, *elevator*, *janitor*, *flashlight*, *gray*...).
 - El tono del español se mantiene: seco, algo irónico, frases cortas. Los gritos de los jefes se **adaptan**, no se
   traducen palabra por palabra (¡QUE ACABO DE FREGAR! → *I JUST MOPPED!*).
@@ -98,7 +98,7 @@ son **adaptaciones**, no traducciones literales.
 | Logros: Alerta naranja / máxima · Sube, conserje · Liquidación total · Visto y no visto · Sin tiritas | Orange Alert / Red Alert · Going Up · Everything Must Go · In a Flash · No Band-Aids |
 | Logros: Comunidad de vecinos · Chatarrero · Caja fuerte · Ninguna regla me para | Tenants' Association · Packrat · Safecracker · No Rule Stops Me |
 | Mutaciones: Tentacular · Gastroenteritis · Insensible · Caníbal · Ansiedad · Endurecimiento · Locura · Flatulento | Tentacular · Gastroenteritis · Numb · Cannibal · Anxiety · Thick Skin · Madness · Flatulent |
-| Mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagen |
+| Mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagen |
 | Trajes: Conserje · El portero · El glotón · El gymbro · El bombero | Janitor · The Super · The Glutton · The Gymbro · The Fireman |
 | pasillo · cámara acorazada · llave dorada · llave maestra («Maestra» en la mochila) | hallway · vault · gold key · master key («Master») |
 | rueda de combinación (la de la cámara acorazada, 1 dic) · rueda | combination dial (the vault's) · dial |
@@ -113,7 +113,7 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | Español | Inglés |
 |---|---|
 | Supervivientes (sin artículo, con mayúscula): Policía · Militar · Médica · Farmacéutica · Ferretero · Técnico | Cop · Soldier · Doctor · Pharmacist · Hardware Guy · Technician |
-| Durmientes: el vecino · la vecina · el reptante · el corredor · el inestable · el de los tentáculos · el gordo · la dependienta · el vigilante · el guardia · el maniquí · la de las uñas | the Neighbor · the Neighbor Lady · the Crawler · the Runner · the Unstable One · the Tentacle Guy · the Fat Man · the Sales Clerk · the Security Guard · the Keycard Guard · the Mannequin · the Nail Lady |
+| Sleepers: el vecino · la vecina · el reptante · el corredor · el inestable · el de los tentáculos · el gordo · la dependienta · el vigilante · el guardia · el maniquí · la de las uñas | the Neighbor · the Neighbor Lady · the Crawler · the Runner · the Unstable One · the Tentacle Guy · the Fat Man · the Sales Clerk · the Security Guard · the Keycard Guard · the Mannequin · the Nail Lady |
 | El cazador (1 ene 2027) | the Hunter |
 | Jefes: la criatura · el gerente mutado | the Creature · the Mutated Manager |
 | Gritos de la portera: ¡QUE ACABO DE FREGAR! · ¡VECINOS! · ¡LEJÍA! · ¡ÁCIDO! · ¡A BARRER! | I JUST MOPPED! · TENANTS! · BLEACH! · ACID! · CLEAN SWEEP! |
@@ -123,13 +123,13 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | Antidisturbios: ¡ATRÁS! · ¡QUEDAS DETENIDO! | GET BACK! · YOU'RE UNDER ARREST! |
 | Glotón: ¡HAMBRE! · ¡ÑAM! | HUNGRY! · CHOMP! |
 | Dr. Salas: ¡MÁS SUJETOS! · ¡NO ME TOCARÁS! | MORE TEST SUBJECTS! · HANDS OFF, JANITOR! |
-| Durmientes: ¡¡¡AAAHHH!!! (grito de la dependienta) | AAAHHH!!! |
-| durmiente · noctámbulo | sleeper · nightwalker |
+| Sleepers: ¡¡¡AAAHHH!!! (grito de la dependienta) | AAAHHH!!! |
+| sleeper · noctámbulo | sleeper · nightwalker |
 | Sujeto 0 · «Asunto:» | Subject 0 · «Subject:» |
 | Torre Velaria · Turno infinito · Dirección · SOLO DIRECCIÓN · Velaria Noche | Velaria Tower · Endless Shift · Head Office · DIRECTOR ONLY · Velaria Night |
 | Torre: Planta 10 (la del laboratorio; del 14 se baja al 10) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Floor 10 · keycard · Level 1 |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | The Police Officer · The Soldier |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | the Scientist · The Test Subject · The Secretary · The Executive · The Fire Sleeper · The Spawn · The Big Sleeper |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | The Police Officer · The Soldier |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | the Scientist · The Test Subject · The Secretary · The Executive · The Fire Sleeper · The Spawn · The Big Sleeper |
 | La élite electrocutada (Sala de servidores) | The Electrocuted Elite |
 | La masa de mutágeno (Zona de residuos) | The Mutagen Mass |
 | La rata topo · la reina de las ratas topo | The Mole-Rat · The Mole-Rat Queen |
@@ -175,7 +175,7 @@ El mundo. Las plantas se nombran así para que valgan detrás de «the» y en mi
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Server Room · Server Hall · Access Control · Electrical Room · Climate Control · Programming Room |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Waste Zone · WASTE · Container Hall · Waste Intake · Mutagen Storage · Compactor Room |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Human Resources · HUMAN RESOURCES · Main Office · Service Window · Director's Office · Personnel Files · Meeting Room · Break Room |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | the Coroner · the Undead |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | the Coroner · the Undead |
 | Logros: Reestructuración · Horas extra | Restructuring · Overtime |
 | Tutoriales: Peligros de la torre | Tower hazards |
 | control de productividad · refuerzos | productivity check · reinforcements |

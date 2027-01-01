@@ -38,8 +38,8 @@ const LISTA := {
 	# (también en la primera partida, al salir al pasillo: guia.al_montar; 16 nov, antes la tapaba un aviso de abajo)
 	"apartamentos": {"grupo": "Lo básico", "titulo": "Limpia los apartamentos", "icono": "puerta",
 		"cuando": "Al salir al pasillo",
-		"lineas": ["Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un durmiente.",
-			"La sala del jefe está cerrada con llave: la lleva un durmiente de algún apartamento. Al caer la suelta: pasa por encima para cogerla.",
+		"lineas": ["Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un sleeper.",
+			"La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla.",
 			"Vence al jefe y se abren las escaleras a la planta siguiente."]},
 	"tercios": {"grupo": "Lo básico", "titulo": "La vida en tercios", "icono": "corazon",
 		"cuando": "Al perder un tercio de vida",
@@ -64,7 +64,7 @@ const LISTA := {
 			"Elige una casilla para ver qué es y qué puedes hacer con ella.",
 			"Si caes o abandonas, pierdes lo de la mochila; si completas el edificio, pasa al baúl."]},
 	"dolares": {"grupo": "Lo básico", "titulo": "Dólares", "icono": "billete", "cuando": "Al coger el primer billete",
-		"lineas": ["Los durmientes sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos.",
+		"lineas": ["Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos.",
 			"Si completas el edificio te los quedas todos; si caes o abandonas, los pierdes.",
 			"Se gastan en la tienda de armas del ordenador de la sala de mantenimiento."]},
 	# (15 nov: el mutágeno, que paga las mutaciones; sale como el de los dólares, desde partida.mirar_tutoriales)
@@ -86,13 +86,13 @@ const LISTA := {
 		"lineas": ["Recarga con {recargar}; al vaciarse el cargador, recarga solo.",
 			"Cada arma gasta su munición. Una caja de munición del suelo te da un cargador.",
 			"Sin munición, Johnny saca el arma de cuerpo a cuerpo.",
-			"¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."]},
+			"¡Ojo! Disparar dentro de un apartamento despierta a todos los sleepers."]},
 	# (15 nov: sale con el primer lanzable, comprado o regalado en la tienda, que va al baúl, o sacado del baúl:
 	# ui/ordenador.gd, comprar_lanzable, y partida.mirar_tutoriales. Antes, en la primera pelea)
 	"lanzables": {"grupo": "Armas", "titulo": "Lanzables", "icono": "molotov", "cuando": "Al conseguir el primer lanzable",
 		"lineas": ["Se compran en la tienda de armas del ordenador y van al baúl: sácalos de allí para llevarlos.",
 			"Mantén {lanzar} para apuntar y suelta para lanzar. Cambia de lanzable con {cambiar_lanzable}.",
-			"Molotov: fuego. Granada: explota. Atraedora: llama a los durmientes y explota. Congeladora: los congela.",
+			"Molotov: fuego. Granada: explota. Atraedora: llama a los sleepers y explota. Congeladora: los congela.",
 			"¡Ojo! El fuego y las explosiones también te hacen daño a ti."]},
 	# (16 nov, M123: al salir de la sala de mantenimiento sin ningún lanzable encima; partida.cruzar)
 	"lanzables_siempre": {"grupo": "Armas", "titulo": "Lleva lanzables", "icono": "molotov", "cuando": "Al salir sin lanzables",
@@ -141,20 +141,20 @@ const LISTA := {
 			"Si completas el edificio con él, se muda a los trasteros y podrá acompañarte."]},
 	"rescate_horda": {"grupo": "Supervivientes", "titulo": "Rescate en los apartamentos", "icono": "medico",
 		"cuando": "Al encontrar al primero de los apartamentos",
-		"lineas": ["Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran durmientes por las habitaciones.",
+		"lineas": ["Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran sleepers por las habitaciones.",
 			"Quédate cerca y protégelo. Si lo tumban, la cerradura no avanza: ponte a su lado para levantarlo."]},
 	"rescate_barricada": {"grupo": "Supervivientes", "titulo": "El ferretero", "icono": "medico",
 		"cuando": "Al encontrar al ferretero",
-		"lineas": ["Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran durmientes.",
-			"Defiende su puerta: mientras haya un durmiente pegado a ella, no avanza."]},
+		"lineas": ["Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran sleepers.",
+			"Defiende su puerta: mientras haya un sleeper pegado a ella, no avanza."]},
 	"rescate_escolta": {"grupo": "Supervivientes", "titulo": "La farmacéutica", "icono": "medico",
 		"cuando": "Al encontrar a la farmacéutica",
 		"lineas": ["Está herida y va cojeando: llévala hasta la puerta de las escaleras de la planta.",
-			"Por el camino salen durmientes. No te alejes de ella: si se queda sola, van a por ella."]},
+			"Por el camino salen sleepers. No te alejes de ella: si se queda sola, van a por ella."]},
 	"rescate_averia": {"grupo": "Supervivientes", "titulo": "El técnico", "icono": "medico",
 		"cuando": "Al encontrar al técnico",
 		"lineas": ["Está encerrado en el almacén, detrás de la puerta atascada por el cortocircuito: corta la luz en el cuadro eléctrico de la sala de juegos y se abrirá.",
-			"No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."]},
+			"No se va sin arreglar el cable pelado: con la tienda a oscuras entran sleepers. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."]},
 	"rescate_hackeo": {"grupo": "Supervivientes", "titulo": "El informático joven", "icono": "medico",
 		"cuando": "Al encontrar al informático joven",
 		"lineas": ["Está encerrado en la sala de programación, al otro lado de la nave de servidores, y las puertas de la nave no se abren.",
@@ -165,7 +165,7 @@ const LISTA := {
 			"Cada vez que la masa pierde un cuarto de su vida se divide en dos, más rápidas pero más débiles. Acaba con todas y se abrirá la puerta."]},
 	"rescate_huida": {"grupo": "Supervivientes", "titulo": "La secretaria", "icono": "medico",
 		"cuando": "Al encontrar a la secretaria",
-		"lineas": ["Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo.",
+		"lineas": ["Está muerta de miedo: acaba con los sleepers de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo.",
 			"Se esconde en una sala de cada planta, de la 14 a la 11. Encuéntrala en las cuatro y se irá contigo: si te saltas una, le pierdes el rastro."]},
 	"apagon": {"grupo": "Eventos sorpresa", "titulo": "Apagón", "icono": "alerta", "cuando": "En el primer apagón",
 		"lineas": ["Se ha ido la luz en toda la planta: solo ves lo que alumbra tu linterna, hacia donde miras.",
@@ -174,7 +174,7 @@ const LISTA := {
 	"incendio": {"grupo": "Eventos sorpresa", "titulo": "Alarma de incendios", "icono": "alerta",
 		"cuando": "En la primera alarma de incendios",
 		"lineas": ["Los aspersores llenan el suelo de charcos que resbalan.",
-			"En algunos cae un cable pelado que da calambrazos a ti y a los durmientes: ¡llévalos hasta él! Esquivando lo cruzas sin daño.",
+			"En algunos cae un cable pelado que da calambrazos a ti y a los sleepers: ¡llévalos hasta él! Esquivando lo cruzas sin daño.",
 			"Al subir a la planta siguiente, te llevas un premio en dólares y munición."]},
 	"horda": {"grupo": "Eventos sorpresa", "titulo": "Horda", "icono": "alerta", "cuando": "En la primera horda",
 		"lineas": ["Una horda enorme llena el pasillo y va a por ti.",
@@ -221,7 +221,7 @@ const LISTA := {
 	# (el programa Sujetos: hasta el 16 nov la ficha se llamaba «Colecciones»; el id sigue igual, por los guardados)
 	"colecciones": {"grupo": "Sala de mantenimiento", "titulo": "Sujetos", "icono": "escritorio-colecciones",
 		"cuando": "Al abrir Sujetos",
-		"lineas": ["Aquí se apuntan los durmientes y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."]},
+		"lineas": ["Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."]},
 	"videos": {"grupo": "Sala de mantenimiento", "titulo": "Vídeos", "icono": "escritorio-videos",
 		"cuando": "Al abrir Vídeos",
 		"lineas": ["Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}.",
@@ -231,7 +231,7 @@ const LISTA := {
 		# (17 nov, lo pidió el dueño: cómo ayudan sin venir, las «mejora» de Supervivientes.DATOS; que viene uno a la vez, y
 		# en líneas más cortas)
 		"lineas": ["Aquí viven los supervivientes que rescatas, cada uno en su trastero.",
-			"Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los durmientes en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe.",
+			"Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe.",
 			"Ponte delante de uno y pulsa {usar}: te contará su vida y cuál es su comida favorita.",
 			"Si le das de comer, te acompañará una partida y luego volverá a su trastero. Solo viene uno a la vez."]},
 	# (17 nov, lo pidió el dueño: si no, no se sabe que las cocinas se han abierto; partida.gd, al limpiar un piso)
@@ -251,7 +251,7 @@ const LISTA := {
 	"peligros": {"grupo": "Más edificios", "titulo": "Peligros de las tiendas", "icono": "alerta",
 		"cuando": "En la primera tienda con peligro",
 		"lineas": ["La cámara frigorífica te frena y te hiela, la cocina quema y el agua de Electrónica da calambres (su cuadro eléctrico la apaga).",
-			"También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."]},
+			"También dañan a los sleepers: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."]},
 	# (28 nov, el dueño: la electrónica inundada, con su camino seco hasta el cuadro de la sala de juegos; agua.gd, al entrar)
 	"electronica": {"grupo": "Más edificios", "titulo": "La tienda de electrónica", "icono": "alerta",
 		"cuando": "Al entrar en la tienda de electrónica",
@@ -259,7 +259,7 @@ const LISTA := {
 			"Sigue el camino seco hasta la sala de juegos y corta la luz en el cuadro eléctrico con {usar}: el agua deja de dar calambres y se desatasca la puerta del almacén."]},
 	"dependienta": {"grupo": "Más edificios", "titulo": "La dependienta", "icono": "alerta",
 		"cuando": "Al oír su primer grito",
-		"lineas": ["Su grito despierta a toda la tienda y pone furiosos a todos los demás durmientes: arden en rojo, andan y atacan más rápido y aguantan más.",
+		"lineas": ["Su grito despierta a toda la tienda y pone furiosos a todos los demás sleepers: arden en rojo, andan y atacan más rápido y aguantan más.",
 			"La furia no se va hasta que cae ella: ve primero a por la dependienta, que es flojita, o cárgate a todos furiosos."]},
 	# (16 nov: la cámara acorazada de la joyería, al entrar en ella la primera vez: joyeria.al_montar)
 	"joyeria": {"grupo": "Más edificios", "titulo": "La joyería", "icono": "centro", "cuando": "Al entrar en la joyería",
@@ -278,18 +278,18 @@ const LISTA := {
 	# (6 dic: la llegada a la torre, llegada_torre.gd, al quitarse Johnny las esposas)
 	"llegada": {"grupo": "Más edificios", "titulo": "La llegada a la torre", "icono": "torre",
 		"cuando": "Al quitarte las esposas en la Planta 14",
-		"lineas": ["Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes.",
+		"lineas": ["Acaba con todos: los sleepers y también las tropas de élite de Velaria. Ellas solo disparan a los sleepers.",
 			"Cuando no quede ninguno, aparecerá la tarjeta de nivel 1: abre las puertas del pasillo de cada planta."]},
 	# (16 nov, M121: la alerta pasa a ser la mejora del compuesto VD-7, sin premios)
 	"alerta": {"grupo": "Más edificios", "titulo": "Compuesto VD-7 y Reto del día", "icono": "trofeo",
 		"cuando": "Al completar el primer edificio",
 		"lineas": ["Debajo de cada edificio completado eliges la mejora del compuesto VD-7 con < y >: cada nivel, los enemigos tienen un 20 % más de vida, daño, velocidad y ataque.",
 			"No da premios: es para quien busque más reto. Cada mejora se abre al completar ese edificio con la anterior.",
-			"El Reto del día es un garaje con 25 oleadas de durmientes y una condición distinta cada día. Se juega una vez al día en cada edificio."]},
+			"El Reto del día es un garaje con 25 oleadas de sleepers y una condición distinta cada día. Se juega una vez al día en cada edificio."]},
 	# (16 nov, M125: el reto del día pasa a ser el garaje; sale al entrar en él, partida.empezar_garaje)
 	"garaje": {"grupo": "Más edificios", "titulo": "El garaje del reto del día", "icono": "trofeo",
 		"cuando": "Al entrar en el garaje",
-		"lineas": ["Aguanta 25 oleadas de durmientes, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio.",
+		"lineas": ["Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio.",
 			"En el centro está el baúl, con lo que tengas guardado: si te quedas sin nada, ve a por más.",
 			"Cada oleada superada da tantos dólares como su número: la 5, $5. Te los llevas siempre, ganes, caigas o abandones.",
 			"Cada día hay una condición, la misma para todos: algo que no vale, ni sacarlo del baúl ni usarlo. Sale arriba del todo.",
@@ -403,7 +403,7 @@ static func atacar_modo() -> String:
 	if not Guardado.ajuste("disparo_asistido"):
 		var como := Idioma.t("Apunta y ataca con {apuntar}.") if Tactil.activo else Idioma.t("Apunta con {apuntar} y ataca con {atacar}.")
 		return como + " " + Idioma.t("Si prefieres que Johnny apunte solo, en Opciones → Ayudas está «Disparo asistido».")
-	return Idioma.t("Johnny apunta y ataca solo al durmiente más cercano: tú preocúpate de moverte.")
+	return Idioma.t("Johnny apunta y ataca solo al sleeper más cercano: tú preocúpate de moverte.")
 
 
 # El nombre de lo que se pulsa para una acción: en el móvil, el botón de la pantalla; jugando con el mando, sus

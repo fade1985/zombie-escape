@@ -61,22 +61,22 @@ const DOSIERES := {
 			{"id": "vd7_diario", "cuerpo": "Tomás Vidal, enfermero de noche",   # [traducir]
 				"look": {"skin": Color("#c68642"), "hair": Color("#1d1b2c")},
 				"tipo": "DIARIO DE TURNO", "titulo": "Noches 6 a 13",   # [traducir]
-				"texto": "Noche 6. Funciona. El del 1ºA, que no pegaba ojo desde hacía años, ronca a las 23:10.\n\nNoche 9. Siguen dormidos, pero se levantan. Andan, abren la nevera, vuelven a la cama. Con los ojos cerrados.\n\nNoche 12. Ya no vuelven a la cama. La piel se les cae a tiras. Se han comido todo lo de los pisos, y al perro del 2ºC. De la escolta solo queda uno.\n\nNoche 13. El del 3ºB me ha mordido. Salas los llama «durmientes». Tengo mucho sueño.",   # [traducir]
+				"texto": "Noche 6. Funciona. El del 1ºA, que no pegaba ojo desde hacía años, ronca a las 23:10.\n\nNoche 9. Siguen dormidos, pero se levantan. Andan, abren la nevera, vuelven a la cama. Con los ojos cerrados.\n\nNoche 12. Ya no vuelven a la cama. La piel se les cae a tiras. Se han comido todo lo de los pisos, y al perro del 2ºC. De la escolta solo queda uno.\n\nNoche 13. El del 3ºB me ha mordido. Salas los llama «sleepers». Tengo mucho sueño.",   # [traducir]
 				"nota": ""},
 			{"id": "vd7_correo", "cuerpo": "Andrés Peña, técnico de muestras",   # [traducir]
 				"look": {"skin": Color("#ffd2a8"), "hair": Color("#8a5a2b")},
 				"tipo": "CORREO INTERNO IMPRESO", "titulo": "Asunto: RE: ¿virus?",   # [traducir]
-				"texto": "De: Dirección de Velaria Corp.\nPara: Equipo de campo\n\nNo hay ningún virus, lo sabemos. Pero «virus» lo entiende todo el mundo y nadie pregunta por las pastillas.\n\nEsta noche nuestra seguridad precinta el edificio: nadie entra ni sale, tampoco vosotros ni la escolta. El edificio es nuestro y la policía de fuera no puede pasar.\n\nEl mordisco cambia el ADN del mordido: un durmiente más. No estaba previsto. Ahora forma parte del estudio.\n\nBorrad este correo.",   # [traducir]
+				"texto": "De: Dirección de Velaria Corp.\nPara: Equipo de campo\n\nNo hay ningún virus, lo sabemos. Pero «virus» lo entiende todo el mundo y nadie pregunta por las pastillas.\n\nEsta noche nuestra seguridad precinta el edificio: nadie entra ni sale, tampoco vosotros ni la escolta. El edificio es nuestro y la policía de fuera no puede pasar.\n\nEl mordisco cambia el ADN del mordido: un sleeper más. No estaba previsto. Ahora forma parte del estudio.\n\nBorrad este correo.",   # [traducir]
 				"nota": "No lo borro. Que alguien lo lea."},   # [traducir]
 			{"id": "vd7_anexo", "cuerpo": "Dr. Ramón Gil, investigador de Velaria",   # [traducir]
 				"look": {"skin": Color("#e0ac69"), "hair": Color("#9b93a0")},
 				"tipo": "INFORME · DOSIS ALTA", "titulo": "Los noctámbulos",   # [traducir]
-				"texto": "Cuatro sujetos con dosis alta no se han quedado en durmientes. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n\nS-1. La portera. Dosis triple. Sigue fregando.\nS-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\nS-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\nS-4. Bombero jubilado, 2ºA. El fuego no le quema.\n\nSalas les saca sangre cada noche y se la sube a la azotea.",   # [traducir]
+				"texto": "Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n\nS-1. La portera. Dosis triple. Sigue fregando.\nS-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\nS-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\nS-4. Bombero jubilado, 2ºA. El fuego no le quema.\n\nSalas les saca sangre cada noche y se la sube a la azotea.",   # [traducir]
 				"nota": "S-1 sabe mi nombre. ¡Evacuad arriba YA!"},   # [traducir]
 			{"id": "vd7_sujeto_cero", "cuerpo": "Ayudante del director del estudio",   # [traducir]
 				"look": {"skin": Color("#f1c27d"), "hair": Color("#d9d1bd")},
 				"tipo": "LISTA DE SUJETOS · SOLO DIRECCIÓN", "titulo": "Sujeto 0",   # [traducir]
-				"texto": "Durmientes: 131, contando al personal. Noctámbulos: 4.\n\nSujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n\nEs la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n\nYo no espero. Los noctámbulos son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano.",   # [traducir]
+				"texto": "Sleepers: 131, contando al personal. Noctámbulos: 4.\n\nSujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n\nEs la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n\nYo no espero. Los noctámbulos son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano.",   # [traducir]
 				"nota": "Conserje: no te fíes de las batas. Ni de quien te rescate."},   # [traducir]
 		],
 	},

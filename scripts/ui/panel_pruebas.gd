@@ -21,14 +21,14 @@ const JEFES := {"portera": "Portera", "antidisturbios": "Antidisturbios", "cocin
 const ZOMBIS := {"normal": "Normal", "lento": "Lento", "rapido": "Rápido", "explosivo": "Explosivo",
 	"tentaculos": "Tentáculos", "venenoso": "Venenoso", "vigilante": "Vigilante", "dependienta": "Dependienta",
 	"vecina": "Vecina", "unas": "La de las uñas",
-	"durmiente_policia": "Durmiente policía", "durmiente_militar": "Durmiente militar",   # (los de uniforme de los apartamentos)
-	"gigante": "Durmiente grande", "engendro": "Engendro",   # (sin atajo: de la 11 en adelante; estos dos, de la Sala de especímenes de Torre Velaria)
-	"durmiente_cientifico": "Durmiente científico",   # (y este, también de la torre)
-	"durmiente_sujeto": "Durmiente sujeto de pruebas",   # (y este)
-	"durmiente_secretaria": "Durmiente secretaria",   # (y esta)
-	"durmiente_directivo": "Durmiente directivo",   # (y este)
-	"durmiente_forense": "Durmiente forense", "nomuerto": "Nomuerto",   # (y estos dos, de la morgue)
-	"durmiente_fuego": "Durmiente de fuego",   # (y este, del laboratorio)
+	"durmiente_policia": "Sleeper policía", "durmiente_militar": "Sleeper militar",   # (los de uniforme de los apartamentos)
+	"gigante": "Sleeper grande", "engendro": "Engendro",   # (sin atajo: de la 11 en adelante; estos dos, de la Sala de especímenes de Torre Velaria)
+	"durmiente_cientifico": "Sleeper científico",   # (y este, también de la torre)
+	"durmiente_sujeto": "Sleeper sujeto de pruebas",   # (y este)
+	"durmiente_secretaria": "Sleeper secretaria",   # (y esta)
+	"durmiente_directivo": "Sleeper directivo",   # (y este)
+	"durmiente_forense": "Sleeper forense", "nomuerto": "Nomuerto",   # (y estos dos, de la morgue)
+	"durmiente_fuego": "Sleeper de fuego",   # (y este, del laboratorio)
 	"durmiente_elite": "Élite electrocutada",   # (y este, de la Sala de servidores)
 	"masa": "Masa de mutágeno",   # (y esta, de la Zona de residuos)
 	"rata": "Rata topo", "reina": "Reina rata topo"}   # (y estas dos, del animalario)

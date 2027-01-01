@@ -29,7 +29,7 @@ class_name Bestiario
 # [traducir]
 const LISTA := {
 	"normal": {"nombre": "El vecino",
-		"frase": "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un durmiente: no saluda en la escalera, muerde.",
+		"frase": "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un sleeper: no saluda en la escalera, muerde.",
 		"edificios": ["apartamentos", "centro", "torre"], "hoja": "res://assets/sprites/zombi-vecino.tres",
 		"recorte": Rect2i(41, 31, 30, 49), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	"vecina": {"nombre": "La vecina",
@@ -122,7 +122,7 @@ const LISTA := {
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-directivo.tres",
 		"recorte": Rect2i(34, 29, 28, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	# (su clave, "durmiente_fuego" y no "fuego", que en el cartel de derrota es el fuego del suelo: menus.gd, PELIGROS)
-	"durmiente_fuego": {"nombre": "El durmiente de fuego",
+	"durmiente_fuego": {"nombre": "El sleeper de fuego",
 		"frase": "Arde por dentro de su traje. Si coge aire, viene una bola de fuego: ruedas y no te toca. Con fuego no le harás nada.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-fuego.tres",
 		"recorte": Rect2i(33, 30, 31, 55), "retrato": "reposo_s", "escala": 2, "jefe": false},
@@ -130,7 +130,7 @@ const LISTA := {
 		"frase": "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambre: túmbalo antes de que se junte con los demás.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-engendro.tres",
 		"recorte": Rect2i(20, 9, 24, 47), "retrato": "reposo_s", "escala": 2, "jefe": false},
-	"gigante": {"nombre": "El durmiente grande",
+	"gigante": {"nombre": "El sleeper grande",
 		"frase": "Si levanta los puños, apártate; si se agacha, va a saltar. Y cada golpe que le das te salpica ácido: no te quedes quieto.",
 		"edificios": ["torre"], "hoja": "res://assets/sprites/zombi-gigante.tres",
 		"recorte": Rect2i(14, 18, 72, 68), "retrato": "reposo_s", "escala": 2, "jefe": false},

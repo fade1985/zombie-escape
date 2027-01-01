@@ -7,7 +7,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 
 ## Reglas
 
-- **«zombi» → *dormeur(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «durmientes»). Nunca *zombie*.
+- **«zombi» → *dormeur(s)*** (decidido el 13 nov: en el juego ya no hay «zombis», hay «sleepers»). Nunca *zombie*.
 - **Tipografía francesa:** espacio normal antes de `!` `?` `:` `;` y dentro de las comillas (`« texte »`). Comillas rectas `"` y
   apóstrofo recto `'` donde el español lleva comillas rectas.
 - Títulos y nombres: solo la primera palabra en mayúscula (uso francés: *Défi du jour*, *Arbre de talents*), salvo nombres propios.
@@ -39,8 +39,8 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Poste de sécurité · Cuisine centrale · Atelier de couture · Magasin de jouets | |
 | los Apartamentos · el Centro comercial | les Appartements · le Centre commercial | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria, Velaria Corp., Tour Velaria, Velaria Nuit | |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Le policier · Le soldat | |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | le scientifique · Le cobaye · La secrétaire · Le cadre dirigeant · Le dormeur de feu · L'avorton · Le grand dormeur | |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | Le policier · Le soldat | |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | le scientifique · Le cobaye · La secrétaire · Le cadre dirigeant · Le dormeur de feu · L'avorton · Le grand dormeur | |
 | La élite electrocutada (Sala de servidores) | Le soldat d'élite électrocuté |
 | La masa de mutágeno (Zona de residuos) | La masse de mutagène |
 | La rata topo · la reina de las ratas topo | Le rat-taupe · La reine des rats-taupes | |
@@ -48,7 +48,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Canal 8 · CANAL8.TV | Canal 8 · CANAL8.TV | |
 | Turno infinito (programa) | Jour sans fin | guiño a *Un jour sans fin* (*Groundhog Day*) |
 | Dirección (de Velaria) · Gerencia (del centro) | Direction · Gérance | SOLO DIRECCIÓN = *RÉSERVÉ À LA DIRECTION* |
-| Sujeto 0 · durmientes · noctámbulos | Sujet 0 · dormeurs · noctambules | |
+| Sujeto 0 · sleepers · noctámbulos | Sujet 0 · dormeurs · noctambules | |
 | Asunto: · De: · Para: | Objet : · De : · À : | correo = *e-mail* |
 | Marta Ruiz, VD-7, Johnny, Velaria | sin cambios | |
 
@@ -59,7 +59,7 @@ Johnny es hombre (participios en masculino: «Tu es tombé»).
 | Policía · Militar · Médica | Flic · Soldat · Médecin (*la médecin*) |
 | Farmacéutica · Ferretero · Técnico | Pharmacienne · Quincaillier · Technicien |
 
-## Durmientes (bestiario)
+## Sleepers (bestiario)
 
 | Español | Francés |
 |---|---|
@@ -167,7 +167,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Español | Francés |
 |---|---|
 | Tentacular · Gastroenteritis · Insensible · Caníbal · Ansiedad · Endurecimiento · Locura · Flatulento | Tentaculaire · Gastro-entérite · Insensible · Cannibale · Anxiété · Carapace · Folie · Flatulent |
-| Mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagène |
+| Mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagène |
 | Trajes: Conserje · El portero · El glotón · El gymbro · El bombero | Concierge · Le gardien · Le glouton · Le gymbro · Le pompier |
 
 ## Gritos (adaptados, no traducidos)
@@ -205,7 +205,7 @@ Sufijos sueltos: « gauche», « droite», « haut», « bas».
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Salle des serveurs · Hall des serveurs · Contrôle d'accès · Local électrique · Climatisation · Salle de programmation |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Zone des déchets · DÉCHETS · Hall des conteneurs · Collecte des déchets · Dépôt de mutagène · Salle du compacteur |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Ressources humaines · RESSOURCES HUMAINES · Bureau principal · Guichet · Bureau de la direction · Archives du personnel · Salle de réunion · Salle de repos |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | le légiste · le non-mort |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | le légiste · le non-mort |
 | Logros: Reestructuración · Horas extra | Restructuration · Heures sup |
 | Tutoriales: Peligros de la torre | Dangers de la tour |
 | control de productividad · refuerzos | contrôle de productivité · renforts |

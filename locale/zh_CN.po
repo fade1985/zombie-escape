@@ -84,8 +84,8 @@ msgid "cargador un %d %% más grande y recarga un %d %% más rápida"
 msgstr "弹匣扩容 %d%%，换弹加快 %d%%"
 
 #: scripts/datos/armas.gd
-msgid "depósito un %d %% más grande y la descarga salta a %d durmiente más"
-msgid_plural "depósito un %d %% más grande y la descarga salta a %d durmientes más"
+msgid "depósito un %d %% más grande y la descarga salta a %d sleeper más"
+msgid_plural "depósito un %d %% más grande y la descarga salta a %d sleepers más"
 msgstr[0] "储罐扩容 %d%%，电弧多跳 %d 个沉睡者"
 
 #: scripts/datos/armas.gd
@@ -105,15 +105,15 @@ msgid "Truco: cada %d golpes que dan, uno es crítico (doble daño)."
 msgstr "绝活：每命中 %d 次，必有一次暴击（双倍伤害）。"
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a un durmiente y siguen."
+msgid "Truco: sus balas atraviesan a un sleeper y siguen."
 msgstr "绝活：子弹能穿透一个沉睡者继续飞。"
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a %d durmientes y siguen."
+msgid "Truco: sus balas atraviesan a %d sleepers y siguen."
 msgstr "绝活：子弹能穿透 %d 个沉睡者继续飞。"
 
 #: scripts/datos/armas.gd
-msgid "Truco: los durmientes que mata revientan y pasan su efecto a los de al lado."
+msgid "Truco: los sleepers que mata revientan y pasan su efecto a los de al lado."
 msgstr "绝活：被它杀死的沉睡者会爆开，把效果传给旁边的沉睡者。"
 
 #: scripts/datos/armas.gd
@@ -325,7 +325,7 @@ msgid "El vecino"
 msgstr "邻居"
 
 #: scripts/datos/bestiario.gd
-msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un durmiente: no saluda en la escalera, muerde."
+msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un sleeper: no saluda en la escalera, muerde."
 msgstr "凌晨坐着Velaria的卡车搬来的，换来一套免费公寓。现在他是个沉睡者：在楼梯上碰见不打招呼，直接咬。"
 
 #: scripts/datos/bestiario.gd
@@ -489,7 +489,7 @@ msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro,
 msgstr "以前他派别人来抓你，现在他亲自来了。西装很贵，爪子却平平无奇。"
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente de fuego"
+msgid "El sleeper de fuego"
 msgstr "火焰沉睡者"
 
 #: scripts/datos/bestiario.gd
@@ -505,7 +505,7 @@ msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambr
 msgstr "Velaria没能把它做完。它带着半成品的身体和饥饿爬出培养罐：趁它还没和同伴会合，先放倒它。"
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente grande"
+msgid "El sleeper grande"
 msgstr "大块头沉睡者"
 
 #: scripts/datos/bestiario.gd
@@ -709,7 +709,7 @@ msgid "los Apartamentos"
 msgstr "公寓楼"
 
 #: scripts/datos/edificios.gd
-msgid "Vecinos durmientes, pisos a oscuras y una portera con muy mal genio"
+msgid "Vecinos convertidos en sleepers, pisos a oscuras y una portera con muy mal genio"
 msgstr "沉睡者邻居、漆黑的房间，还有一个脾气超差的楼管大妈"
 
 #: scripts/datos/edificios.gd
@@ -721,7 +721,7 @@ msgid "el doctor Salas"
 msgstr "萨拉斯博士"
 
 #: scripts/datos/edificios.gd
-msgid "limpia los apartamentos y caza al durmiente que lleva la llave de la portera"
+msgid "limpia los apartamentos y caza al sleeper que lleva la llave de la portera"
 msgstr "清理各户公寓，干掉拿着楼管大妈钥匙的沉睡者"
 
 #: scripts/datos/edificios.gd
@@ -885,8 +885,8 @@ msgid "%s: maestro"
 msgstr "%s：大师"
 
 #: scripts/datos/logros.gd
-msgid "Mata %d durmiente con esta arma, sumando todas tus partidas."
-msgid_plural "Mata %d durmientes con esta arma, sumando todas tus partidas."
+msgid "Mata %d sleeper con esta arma, sumando todas tus partidas."
+msgid_plural "Mata %d sleepers con esta arma, sumando todas tus partidas."
 msgstr[0] "用这把武器累计杀死%d个沉睡者。"
 
 #: scripts/datos/logros.gd
@@ -1026,7 +1026,7 @@ msgid "Fregona de oro"
 msgstr "金拖把"
 
 #: scripts/datos/logros.gd
-msgid "Mata 10 durmientes a fregonazos en una misma partida."
+msgid "Mata 10 sleepers a fregonazos en una misma partida."
 msgstr "在一局中用拖把打死10个沉睡者。"
 
 #: scripts/datos/logros.gd
@@ -1034,7 +1034,7 @@ msgid "Exterminador"
 msgstr "除害专家"
 
 #: scripts/datos/logros.gd
-msgid "Mata 100 durmientes, sumando todas tus partidas."
+msgid "Mata 100 sleepers, sumando todas tus partidas."
 msgstr "累计杀死100个沉睡者。"
 
 #: scripts/datos/logros.gd
@@ -1042,7 +1042,7 @@ msgid "Limpieza general"
 msgstr "大扫除"
 
 #: scripts/datos/logros.gd
-msgid "Mata 1.000 durmientes, sumando todas tus partidas."
+msgid "Mata 1.000 sleepers, sumando todas tus partidas."
 msgstr "累计杀死1000个沉睡者。"
 
 #: scripts/datos/logros.gd
@@ -1050,7 +1050,7 @@ msgid "Pirómano"
 msgstr "纵火狂"
 
 #: scripts/datos/logros.gd
-msgid "Prende fuego a 5 durmientes con un mismo molotov."
+msgid "Prende fuego a 5 sleepers con un mismo molotov."
 msgstr "用一个燃烧瓶点燃5个沉睡者。"
 
 #: scripts/datos/logros.gd
@@ -1058,7 +1058,7 @@ msgid "Racha imparable"
 msgstr "势不可挡"
 
 #: scripts/datos/logros.gd
-msgid "Mata 30 durmientes seguidos sin perder vida."
+msgid "Mata 30 sleepers seguidos sin perder vida."
 msgstr "连续杀死30个沉睡者，不掉血。"
 
 #: scripts/datos/logros.gd
@@ -1098,7 +1098,7 @@ msgid "Arsenal completo"
 msgstr "全副武装"
 
 #: scripts/datos/logros.gd
-msgid "Mata un durmiente con cada arma: la fregona y todas las de la tienda."
+msgid "Mata un sleeper con cada arma: la fregona y todas las de la tienda."
 msgstr "用每种武器各杀一个沉睡者：拖把和商店里的所有武器。"
 
 #: scripts/datos/logros.gd
@@ -1286,7 +1286,7 @@ msgid "Tentacular"
 msgstr "触手缠身"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los durmientes de alrededor y los aturde 1 s"
+msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los sleepers de alrededor y los aturde 1 s"
 msgstr "每4秒从你胸口冒出一条触手，把周围的沉睡者推开并击晕1秒"
 
 #: scripts/datos/mutaciones.gd
@@ -1294,7 +1294,7 @@ msgid "Gastroenteritis"
 msgstr "肠胃炎"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s le lanzas un vómito de ácido al durmiente más cercano: deja un charco que quema a los durmientes que lo pisan"
+msgid "Cada 4 s le lanzas un vómito de ácido al sleeper más cercano: deja un charco que quema a los sleepers que lo pisan"
 msgstr "每4秒朝最近的沉睡者吐一口酸液：留下一滩酸水，灼伤踩到的沉睡者"
 
 #: scripts/datos/mutaciones.gd
@@ -1310,7 +1310,7 @@ msgid "Caníbal"
 msgstr "食人魔"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada durmiente que matas te cura un 2 % de la vida"
+msgid "Cada sleeper que matas te cura un 2 % de la vida"
 msgstr "每杀死一个沉睡者，恢复2%的生命"
 
 #: scripts/datos/mutaciones.gd
@@ -1318,7 +1318,7 @@ msgid "Ansiedad"
 msgstr "焦虑"
 
 #: scripts/datos/mutaciones.gd
-msgid "Golpeas más rápido cuerpo a cuerpo cuantos más durmientes tengas a la vista (+10 % cada uno, hasta +50 %)"
+msgid "Golpeas más rápido cuerpo a cuerpo cuantos más sleepers tengas a la vista (+10 % cada uno, hasta +50 %)"
 msgstr "视野里的沉睡者越多，近战攻击越快（每个+10%，最多+50%）"
 
 #: scripts/datos/mutaciones.gd
@@ -1334,7 +1334,7 @@ msgid "Locura"
 msgstr "疯狂"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s gritas tan fuerte que los durmientes de alrededor se desorientan 2 s"
+msgid "Cada 6 s gritas tan fuerte que los sleepers de alrededor se desorientan 2 s"
 msgstr "每6秒发出一声狂吼，让周围的沉睡者晕头转向2秒"
 
 #: scripts/datos/mutaciones.gd
@@ -1342,7 +1342,7 @@ msgid "Flatulento"
 msgstr "屁王"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los durmientes cercanos"
+msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los sleepers cercanos"
 msgstr "每6秒放出腐蚀性气体，灼伤附近的沉睡者并使其麻痹2秒"
 
 #: scripts/datos/objetos.gd
@@ -1358,7 +1358,7 @@ msgid "lo suelta el gordo"
 msgstr "胖子会掉落"
 
 #: scripts/datos/objetos.gd
-msgid "lo suelta cualquier durmiente"
+msgid "lo suelta cualquier sleeper"
 msgstr "任何沉睡者都可能掉落"
 
 #: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario/baul_guardar.gd scripts/ui/ordenador.gd
@@ -1462,7 +1462,7 @@ msgid "El glotón"
 msgstr "大胃王"
 
 #: scripts/datos/skins.gd
-msgid "Quien te hace daño lo paga: un durmiente muere y un jefe pierde un 3 % de vida."
+msgid "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida."
 msgstr "谁伤你谁买单：沉睡者直接死亡，首领损失3%的生命。"
 
 #: scripts/datos/skins.gd
@@ -1494,7 +1494,7 @@ msgid "Mata al jefe de bomberos por primera vez."
 msgstr "首次杀死消防队长。"
 
 #: scripts/datos/skins.gd
-msgid "Un 50 % de las veces, cada durmiente suelta otro billete o más munición."
+msgid "Un 50 % de las veces, cada sleeper suelta otro billete o más munición."
 msgstr "每个沉睡者有50%的几率多掉一张钞票或更多弹药。"
 
 #: scripts/datos/skins.gd
@@ -1518,7 +1518,7 @@ msgid "Mata al antidisturbios por primera vez."
 msgstr "首次杀死防暴警察。"
 
 #: scripts/datos/skins.gd
-msgid "Los durmientes no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
+msgid "Los sleepers no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
 msgstr "你走进房间时，沉睡者不会醒来，而且只能在一半的距离内发现你。"
 
 #: scripts/datos/skins.gd
@@ -1546,7 +1546,7 @@ msgid "La directora"
 msgstr "人事总监"
 
 #: scripts/datos/skins.gd
-msgid "«Despido»: el primer golpe a un durmiente que sigue dormido lo mata (a los jefes, no)."
+msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no)."
 msgstr "“开除”：对仍在沉睡的沉睡者的第一击直接将其杀死（首领除外）。"
 
 #: scripts/datos/skins.gd
@@ -1842,7 +1842,7 @@ msgid "Ninja"
 msgstr "忍者"
 
 #: scripts/datos/talentos.gd
-msgid "Al acabar una esquiva, golpe en área que mata a los durmientes (como mucho cada 5 s)"
+msgid "Al acabar una esquiva, golpe en área que mata a los sleepers (como mucho cada 5 s)"
 msgstr "闪避结束时发动范围攻击，秒杀周围沉睡者（最多每5秒一次）"
 
 #: scripts/datos/talentos.gd
@@ -1906,7 +1906,7 @@ msgid "Incendiario"
 msgstr "火上浇油"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que prendes arden 0,25 s más por punto"
+msgid "Los sleepers que prendes arden 0,25 s más por punto"
 msgstr "每点使被你点燃的沉睡者多烧0.25秒"
 
 #: scripts/datos/talentos.gd
@@ -1930,7 +1930,7 @@ msgid "Reacción en cadena"
 msgstr "连锁反应"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren ardiendo revientan y prenden a los de al lado"
+msgid "Los sleepers que mueren ardiendo revientan y prenden a los de al lado"
 msgstr "烧死的沉睡者会爆开，点燃旁边的沉睡者"
 
 #: scripts/datos/talentos.gd
@@ -1938,7 +1938,7 @@ msgid "Residuo tóxico"
 msgstr "有毒废料"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con ácido dejan un charco de ácido que afecta a todos"
+msgid "Los sleepers que mueren con ácido dejan un charco de ácido que afecta a todos"
 msgstr "沾着酸液死去的沉睡者会留下一滩酸液，对所有人都有伤害"
 
 #: scripts/datos/talentos.gd
@@ -1946,7 +1946,7 @@ msgid "Pararrayos"
 msgstr "避雷针"
 
 #: scripts/datos/talentos.gd
-msgid "Al durmiente que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
+msgid "Al sleeper que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
 msgstr "打你的沉睡者会挨一道闪电，被击晕，闪电还会跳到另一个沉睡者身上（最多每3秒一次）"
 
 #: scripts/datos/talentos.gd
@@ -1962,7 +1962,7 @@ msgid "Pegajoso"
 msgstr "粘糊糊"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes con ácido van un 5 % más lentos por punto"
+msgid "Los sleepers con ácido van un 5 % más lentos por punto"
 msgstr "每点使沾了酸液的沉睡者移速降低5%"
 
 #: scripts/datos/talentos.gd
@@ -1970,7 +1970,7 @@ msgid "Alto voltaje"
 msgstr "高压电"
 
 #: scripts/datos/talentos.gd
-msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 durmiente más por punto"
+msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 sleeper más por punto"
 msgstr "每点使闪电枪和“避雷针”的闪电多跳1个沉睡者"
 
 #: scripts/datos/talentos.gd
@@ -1978,7 +1978,7 @@ msgid "Mezcla explosiva"
 msgstr "爆炸配方"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
+msgid "Los sleepers que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
 msgstr "同时带有两种效果（火焰、酸液、闪电或冰冻）死去的沉睡者会爆炸"
 
 #: scripts/jefes/antidisturbios.gd
@@ -3028,7 +3028,7 @@ msgid "Una horda enorme avanza por el pasillo... ¡prepárate!"
 msgstr "一大波沉睡者正沿着走廊涌来……做好准备！"
 
 #: scripts/nucleo/guia.gd
-msgid "¡Ese durmiente lleva la llave del %s!"
+msgid "¡Ese sleeper lleva la llave del %s!"
 msgstr "那个沉睡者拿着%s的钥匙！"
 
 #: scripts/nucleo/historia.gd
@@ -3107,7 +3107,7 @@ msgid ""
 "\n"
 "Noche 12. Ya no vuelven a la cama. La piel se les cae a tiras. Se han comido todo lo de los pisos, y al perro del 2ºC. De la escolta solo queda uno.\n"
 "\n"
-"Noche 13. El del 3ºB me ha mordido. Salas los llama «durmientes». Tengo mucho sueño."
+"Noche 13. El del 3ºB me ha mordido. Salas los llama «sleepers». Tengo mucho sueño."
 msgstr ""
 "第6夜。有效果了。1A那位好几年没合过眼的，23:10就呼呼大睡了。\n"
 "\n"
@@ -3138,7 +3138,7 @@ msgid ""
 "\n"
 "Esta noche nuestra seguridad precinta el edificio: nadie entra ni sale, tampoco vosotros ni la escolta. El edificio es nuestro y la policía de fuera no puede pasar.\n"
 "\n"
-"El mordisco cambia el ADN del mordido: un durmiente más. No estaba previsto. Ahora forma parte del estudio.\n"
+"El mordisco cambia el ADN del mordido: un sleeper más. No estaba previsto. Ahora forma parte del estudio.\n"
 "\n"
 "Borrad este correo."
 msgstr ""
@@ -3171,7 +3171,7 @@ msgstr "夜行者"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Cuatro sujetos con dosis alta no se han quedado en durmientes. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
+"Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
 "\n"
 "S-1. La portera. Dosis triple. Sigue fregando.\n"
 "S-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\n"
@@ -3207,7 +3207,7 @@ msgstr "0号受试者"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Durmientes: 131, contando al personal. Noctámbulos: 4.\n"
+"Sleepers: 131, contando al personal. Noctámbulos: 4.\n"
 "\n"
 "Sujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n"
 "\n"
@@ -4002,7 +4002,7 @@ msgid "¡¡¡QUÉ SUSTO!!!"
 msgstr "吓死我了！！！"
 
 #: scripts/nucleo/partida.gd
-msgid "¡Ha caído el durmiente de la llave! Ha soltado la llave del %s"
+msgid "¡Ha caído el sleeper de la llave! Ha soltado la llave del %s"
 msgstr "拿钥匙的沉睡者倒下了！它掉落了%s的钥匙"
 
 #: scripts/nucleo/partida.gd
@@ -4142,7 +4142,7 @@ msgid "¡¡¡JURARÍA QUE ME ESTABAN MORDIENDO!!!"
 msgstr "我发誓刚才有东西在咬我！！！"
 
 #: scripts/nucleo/partida.gd
-msgid "¡¡¡OTRA VEZ ESE SUEÑO DE DURMIENTES!!!"
+msgid "¡¡¡OTRA VEZ ESE SUEÑO DE SLEEPERS!!!"
 msgstr "又是那个沉睡者的梦！！！"
 
 #: scripts/nucleo/partida_guardada.gd
@@ -4162,7 +4162,7 @@ msgid "Si prefieres que Johnny apunte solo, en Opciones → Ayudas está «Dispa
 msgstr "如果想让 Johnny 自己瞄准，可以在“选项 → 辅助”里开启“辅助射击”。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano: tú preocúpate de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano: tú preocúpate de moverte."
 msgstr "Johnny会自动瞄准并攻击最近的沉睡者：你只管走位。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4250,11 +4250,11 @@ msgid "Al salir al pasillo"
 msgstr "走进走廊时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un durmiente."
+msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un sleeper."
 msgstr "进入公寓后，门会关上，直到一个沉睡者都不剩。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La sala del jefe está cerrada con llave: la lleva un durmiente de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
+msgid "La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
 msgstr "首领房间用钥匙锁着：钥匙在某间公寓的一个沉睡者身上。它倒下时会掉落钥匙：走过去捡起来。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4338,7 +4338,7 @@ msgid "Al coger el primer billete"
 msgstr "第一次捡到钞票时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los durmientes sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
+msgid "Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
 msgstr "沉睡者倒下时会掉钞票，首领掉得更多：走过去捡起来。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4426,7 +4426,7 @@ msgid "Sin munición, Johnny saca el arma de cuerpo a cuerpo."
 msgstr "没有弹药时，Johnny会换上近战武器。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."
+msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los sleepers."
 msgstr "小心！在公寓里开枪会吵醒所有沉睡者。"
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd scripts/ui/tienda_armas.gd
@@ -4446,7 +4446,7 @@ msgid "Mantén {lanzar} para apuntar y suelta para lanzar. Cambia de lanzable co
 msgstr "按住{lanzar}瞄准，松开投出。用{cambiar_lanzable}切换投掷物。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los durmientes y explota. Congeladora: los congela."
+msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los sleepers y explota. Congeladora: los congela."
 msgstr "燃烧瓶：放火。手雷：爆炸。诱饵弹：吸引沉睡者并爆炸。冰冻弹：把它们冻住。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4622,7 +4622,7 @@ msgid "Al encontrar al primero de los apartamentos"
 msgstr "找到公寓里的第一个人时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran durmientes por las habitaciones."
+msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran sleepers por las habitaciones."
 msgstr "带他离开房间时，门会猛地关上：他开始撬锁，沉睡者从各个房间涌进来。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4638,11 +4638,11 @@ msgid "Al encontrar al ferretero"
 msgstr "找到五金店老板时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran durmientes."
+msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran sleepers."
 msgstr "他躲在仓库里：清理完商店后，他开始拆木板，沉睡者就会涌进来。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Defiende su puerta: mientras haya un durmiente pegado a ella, no avanza."
+msgid "Defiende su puerta: mientras haya un sleeper pegado a ella, no avanza."
 msgstr "守住他的门：只要有沉睡者贴在门上，进度就不会前进。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4658,7 +4658,7 @@ msgid "Está herida y va cojeando: llévala hasta la puerta de las escaleras de 
 msgstr "她受伤了，一瘸一拐：带她走到这一层的楼梯门。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Por el camino salen durmientes. No te alejes de ella: si se queda sola, van a por ella."
+msgid "Por el camino salen sleepers. No te alejes de ella: si se queda sola, van a por ella."
 msgstr "路上会冒出沉睡者。别离她太远：她一落单，它们就会扑向她。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4674,7 +4674,7 @@ msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cort
 msgstr "他被关在仓库里，门因为短路卡死了：去游戏室的配电箱断电，门就会打开。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran sleepers. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
 msgstr "他不修好裸露的电线就不肯走：店里一黑，沉睡者就会进来。保护他直到修完，别再通电，不然他就停工了。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4714,7 +4714,7 @@ msgid "Al encontrar a la secretaria"
 msgstr "找到女秘书时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgid "Está muerta de miedo: acaba con los sleepers de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
 msgstr "她吓坏了：消灭房间里的沉睡者，她的门就会打开，但你一靠近她就会逃跑。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4746,7 +4746,7 @@ msgid "Los aspersores llenan el suelo de charcos que resbalan."
 msgstr "喷淋头会让地面积满水洼，非常滑。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En algunos cae un cable pelado que da calambrazos a ti y a los durmientes: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
+msgid "En algunos cae un cable pelado que da calambrazos a ti y a los sleepers: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
 msgstr "有些会落下一根裸露的电线，电你也电沉睡者：把它们引过去！闪避着就能毫发无伤地穿过。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4922,7 +4922,7 @@ msgid "Al abrir Sujetos"
 msgstr "打开实验对象时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aquí se apuntan los durmientes y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
+msgid "Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
 msgstr "这里记录你遇到的沉睡者和首领，包括它们的能力和出没地点。没见过的显示为“???”。"
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
@@ -4954,7 +4954,7 @@ msgid "Aquí viven los supervivientes que rescatas, cada uno en su trastero."
 msgstr "你救出的幸存者住在这里，每人一间储藏室。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los durmientes en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
+msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
 msgstr "有些人即使不跟着你也会帮你，各有各的方式：开局一个急救包、小地图上显示沉睡者、商店更便宜、拖把横扫范围更大，还有头目房间的线索。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5026,7 +5026,7 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "冷库会让你减速并冻伤你，厨房会烧伤你，电器店的水会电你（关掉它的配电箱就能断电）。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgid "También dañan a los sleepers: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
 msgstr "它们也会伤到沉睡者：把它们引过去！冷气和火焰可以闪避着毫发无伤地穿过；带电的水不行。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5050,7 +5050,7 @@ msgid "Al oír su primer grito"
 msgstr "第一次听到她尖叫时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás durmientes: arden en rojo, andan y atacan más rápido y aguantan más."
+msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás sleepers: arden en rojo, andan y atacan más rápido y aguantan más."
 msgstr "她的尖叫会吵醒整个商店，让其他所有沉睡者陷入狂怒：它们燃起红光，走得更快、攻击更快，也更耐打。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5118,7 +5118,7 @@ msgid "Al quitarte las esposas en la Planta 14"
 msgstr "在14楼解开手铐时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgid "Acaba con todos: los sleepers y también las tropas de élite de Velaria. Ellas solo disparan a los sleepers."
 msgstr "把他们全部解决：沉睡者，还有Velaria的精英部队。部队只会朝沉睡者开枪。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5142,7 +5142,7 @@ msgid "No da premios: es para quien busque más reto. Cada mejora se abre al com
 msgstr "没有奖励：留给想要更多挑战的人。用上一级强化完成这栋楼，就能解锁下一级。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "El Reto del día es un garaje con 25 oleadas de durmientes y una condición distinta cada día. Se juega una vez al día en cada edificio."
+msgid "El Reto del día es un garaje con 25 oleadas de sleepers y una condición distinta cada día. Se juega una vez al día en cada edificio."
 msgstr "每日挑战是一座地下车库，有 25 波沉睡者，每天的条件都不同。每栋楼每天可以玩一次。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5154,7 +5154,7 @@ msgid "Al entrar en el garaje"
 msgstr "进入地下车库时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aguanta 25 oleadas de durmientes, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
+msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
 msgstr "撑过 25 波沉睡者，一波比一波难。每 5 波还会来一个这栋楼的首领。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5739,7 +5739,7 @@ msgid "La secretaria: la llave está en el suelo de %s"
 msgstr "女秘书：钥匙掉在%s的地上"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgid "La secretaria: la llave la lleva un sleeper de %s"
 msgstr "女秘书：钥匙在%s的某个沉睡者身上"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5856,7 +5856,7 @@ msgid "¡Fuera tablas! Gracias, chaval. Vámonos de aquí"
 msgstr "木板拆完了！谢了，小伙子。咱们走"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Va a por los durmientes que ve y les da martillazos (8 de daño)"
+msgid "Va a por los sleepers que ve y les da martillazos (8 de daño)"
 msgstr "看见沉睡者就冲上去抡锤子（8点伤害）"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5916,11 +5916,11 @@ msgid "¡Gracias! Antes de irnos tengo que arreglar ese cable pelado"
 msgstr "谢谢！走之前我得把那根裸露的电线修好"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 3 s, una descarga deja quieto 1,5 s al durmiente más cercano"
+msgid "Cada 3 s, una descarga deja quieto 1,5 s al sleeper más cercano"
 msgstr "每3秒放一次电，让最近的沉睡者定住1.5秒"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Arregla las cámaras de seguridad: el minimapa enseña los durmientes"
+msgid "Arregla las cámaras de seguridad: el minimapa enseña los sleepers"
 msgstr "修好监控摄像头：小地图上会显示沉睡者"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5936,7 +5936,7 @@ msgid "¡Qué bien limpias! Me voy contigo"
 msgstr "你打扫得真干净！我跟你走"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Lanza un dron que atrae a los durmientes hasta que lo destruyen"
+msgid "Lanza un dron que atrae a los sleepers hasta que lo destruyen"
 msgstr "放出无人机吸引沉睡者，直到它被摧毁"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5964,7 +5964,7 @@ msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
 msgstr "真恶心！现在谁来拖干净这一地？"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgid "Tira lejía a tres sleepers: les haces un 50 % más de daño hasta que mueren"
 msgstr "向三个沉睡者泼漂白剂：你对他们的伤害提高 50%，直到他们死亡"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -6962,11 +6962,11 @@ msgid_plural "%d baterías"
 msgstr[0] "%d 块电池"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Barre un abanico muy ancho y echa lejos a los durmientes."
+msgid "Barre un abanico muy ancho y echa lejos a los sleepers."
 msgstr "扇形横扫范围很大，能把沉睡者击飞。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Un golpe fuerte que empuja a los durmientes."
+msgid "Un golpe fuerte que empuja a los sleepers."
 msgstr "重重一击，能把沉睡者击退。"
 
 #: scripts/ui/inventario/piezas.gd
@@ -6974,7 +6974,7 @@ msgid "Muy rápido, pero hay que arrimarse."
 msgstr "出手很快，但得贴近才行。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Lenta, pero un durmiente normal cae de un solo golpe. Llega lejos, recto hacia delante."
+msgid "Lenta, pero un sleeper normal cae de un solo golpe. Llega lejos, recto hacia delante."
 msgstr "很慢，但普通沉睡者一击就倒。攻击距离远，只打正前方。"
 
 #: scripts/ui/inventario/piezas.gd
@@ -7014,11 +7014,11 @@ msgid "Nube helada que no hace daño: enfría a todos hasta congelarlos, y luego
 msgstr "不造成伤害的冰雾：让所有人越来越冷直到冻住，然后用别的武器解决他们。用液氮罐加满。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Rayo continuo que aturde y salta al durmiente de al lado. Se llena con baterías."
+msgid "Rayo continuo que aturde y salta al sleeper de al lado. Se llena con baterías."
 msgstr "持续放电，能击晕沉睡者并跳到旁边的沉睡者身上。用电池充满。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Se rompe y deja un charco de fuego que quema a los durmientes."
+msgid "Se rompe y deja un charco de fuego que quema a los sleepers."
 msgstr "摔碎后留下一滩火，灼烧沉睡者。"
 
 #: scripts/ui/inventario/piezas.gd
@@ -7026,11 +7026,11 @@ msgid "Bota, rueda y explota a los 2 segundos."
 msgstr "弹跳、滚动，2秒后爆炸。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Suena, atrae a los durmientes 3 s y explota."
+msgid "Suena, atrae a los sleepers 3 s y explota."
 msgstr "发出响声，吸引沉睡者3秒后爆炸。"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Explota y deja a los durmientes congelados 3 s."
+msgid "Explota y deja a los sleepers congelados 3 s."
 msgstr "爆炸后将沉睡者冰冻3秒。"
 
 #: scripts/ui/menu_principal.gd
@@ -7402,7 +7402,7 @@ msgid "Lanzar apuntando solo"
 msgstr "自动瞄准投掷"
 
 #: scripts/ui/opciones.gd
-msgid "El molotov, la granada y las arrojadizas van solos al durmiente más cercano que veas. Si no ves ninguno, se lanzan como siempre."
+msgid "El molotov, la granada y las arrojadizas van solos al sleeper más cercano que veas. Si no ves ninguno, se lanzan como siempre."
 msgstr "燃烧瓶、手雷和其他投掷物会自动飞向你看到的最近的沉睡者。如果一个都看不到，就照常投掷。"
 
 #: scripts/ui/opciones.gd
@@ -7410,7 +7410,7 @@ msgid "Disparo asistido"
 msgstr "辅助射击"
 
 #: scripts/ui/opciones.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano. Tú solo te preocupas de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano. Tú solo te preocupas de moverte."
 msgstr "Johnny会自动瞄准并攻击最近的沉睡者。你只需要专心走位。"
 
 #: scripts/ui/opciones.gd
@@ -7838,7 +7838,7 @@ msgid "Elige un arma: se paga con los dólares ahorrados."
 msgstr "选一件武器：用存下的美元支付。"
 
 #: scripts/ui/ordenador.gd
-msgid "%s: no hace daño, su nube congela a los durmientes; depósito de %d s que se llena con %s."
+msgid "%s: no hace daño, su nube congela a los sleepers; depósito de %d s que se llena con %s."
 msgstr "%s：不造成伤害，冰雾会冻住沉睡者；储罐可用 %d 秒，用%s加满。"
 
 #: scripts/ui/ordenador.gd
@@ -8034,7 +8034,7 @@ msgid "Sonámbulos"
 msgstr "梦游者"
 
 #: scripts/ui/ordenador.gd
-msgid "Durmientes"
+msgid "Sleepers"
 msgstr "沉睡者"
 
 #: scripts/ui/ordenador.gd
@@ -8294,7 +8294,7 @@ msgid "Al encontrar a la recepcionista"
 msgstr "找到前台接待时"
 
 #, sin-usar
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran sleepers por las puertas del vestíbulo."
 msgstr "她想用门卡打开入口的闸机：这期间，沉睡者会从大厅的门涌进来。"
 
 #, sin-usar
@@ -8306,7 +8306,7 @@ msgid "La recepcionista: la llave está en el suelo de %s"
 msgstr "前台接待：钥匙掉在%s的地上"
 
 #, sin-usar
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgid "La recepcionista: la llave la lleva un sleeper de %s"
 msgstr "前台接待：钥匙在%s的某个沉睡者身上"
 
 #, sin-usar
@@ -8342,7 +8342,7 @@ msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
 msgstr "终于见到活人了！我去开闸机，咱们走"
 
 #, sin-usar
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgid "Te avisa con un «¡Detrás!» cuando un sleeper va a pegarte por la espalda"
 msgstr "沉睡者要从背后偷袭你时，她会喊「身后！」"
 
 #, sin-usar
@@ -8362,7 +8362,7 @@ msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que r
 msgstr "走到哪儿拖到哪儿：清除毒液、酸液和湿滑的水洼"
 
 #, sin-usar
-msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
+msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran sleepers. Protégelo hasta que acabe."
 msgstr "他要复制完Velaria的文件才肯走：门会关上，沉睡者涌入。保护他直到完成。"
 
 #, sin-usar
@@ -8418,7 +8418,7 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "谢谢！不过不带走维拉里亚的文件我不走"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s"
 msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒"
 
 #, sin-usar
@@ -8438,7 +8438,7 @@ msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, 
 msgstr "她被关在充满毒气的保洁间里。要打开它，得关上部门里的三个阀门：站到每个阀门前。"
 
 #, sin-usar
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los sleepers de cerca."
 msgstr "每个阀门关上时都会发出哨声，让附近的沉睡者狂暴地醒来。"
 
 #, sin-usar
@@ -8450,7 +8450,7 @@ msgid "En el primer departamento con peligro"
 msgstr "第一次进入有危险的部门时"
 
 #, sin-usar
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los sleepers que llegan al borde salen volando."
 msgstr "破碎的落地窗会把你往外拽：贴着桌子穿过。到达边缘的沉睡者会被甩出去。"
 
 #, sin-usar
@@ -8458,7 +8458,7 @@ msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un 
 msgstr "如果摄像头发现你，警报响起，增援赶来：先一枪把它打掉。"
 
 #, sin-usar
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgid "El gas duerme a los sleepers, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "毒气会让沉睡者睡着，但它们醒来会狂暴。对你没有效果；关上阀门就能切断。"
 
 #, sin-usar
@@ -8490,7 +8490,7 @@ msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
 msgstr "哎呀！复制程序触发了摄像头"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s; las cámaras no le ven"
 msgstr "每 4 秒入侵最近沉睡者的大脑，让它定住 1 秒；摄像头看不见他"
 
 #, sin-usar

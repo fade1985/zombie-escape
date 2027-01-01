@@ -29,8 +29,8 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 |---|---|---|
 | Johnny | Johnny | letras latinas (la marca) |
 | Velaria · Velaria Corp. · Torre Velaria | Velaria · Velaria公司 · Velaria大厦 | latinas |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | 警察 · 士兵 | |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | 科学家 · 实验对象 · 女秘书 · 高管 · 火焰沉睡者 · 畸形体 · 大块头沉睡者 | |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | 警察 · 士兵 | |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | 科学家 · 实验对象 · 女秘书 · 高管 · 火焰沉睡者 · 畸形体 · 大块头沉睡者 | |
 | La élite electrocutada (Sala de servidores) | 触电精英 |
 | La masa de mutágeno (Zona de residuos) | 诱变剂聚合体 |
 | La rata topo · la reina de las ratas topo | 裸鼹鼠 · 裸鼹鼠女王 | |
@@ -60,7 +60,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Supervivientes: Policía · Militar · Médica · Farmacéutica · Ferretero · Técnico | 警察 · 士兵 · 医生 · 药剂师 · 五金店老板 · 电工 | sin artículo, como en inglés |
 | superviviente(s) | 幸存者 | |
 
-## Durmientes
+## Sleepers
 
 | Español | Chino |
 |---|---|
@@ -68,7 +68,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | El cazador (1 ene 2027) | 猎人 |
 | el de los tentáculos · el gordo · la de las uñas | 触手怪 · 胖子 · 指甲女 |
 | la dependienta · el vigilante · el guardia (de la llave maestra) · el maniquí | 店员 · 巡逻保安 · 持万能钥匙的保安 · 假人模特 |
-| durmiente · noctámbulo | 沉睡者 · 夜行者 |
+| sleeper · noctámbulo | 沉睡者 · 夜行者 |
 | sujeto(s) · Sujeto 0 | 受试者 · 0号受试者 (el Dr. Salas, en sus gritos: 实验品) |
 | horda | 尸潮 (y «一大波沉睡者») |
 
@@ -169,10 +169,10 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Español | Chino |
 |---|---|
 | Tentacular · Gastroenteritis · Insensible · Caníbal | 触手缠身 · 肠胃炎 · 麻木 · 食人魔 |
-| Mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | 诱变剂 |
+| Mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | 诱变剂 |
 | Ansiedad · Endurecimiento · Locura · Flatulento | 焦虑 · 皮糙肉厚 · 疯狂 · 屁王 |
 | Trajes: Conserje · El portero · El glotón · El gymbro · El bombero | 清洁工 · 楼管大爷 · 大胃王 · 健身哥 · 消防员 |
-| Reto: Solo cuerpo a cuerpo · Todo a oscuras · Sin curas · Durmientes rápidos | 只许近战 · 一片漆黑 · 不许治疗 · 快速沉睡者 |
+| Reto: Solo cuerpo a cuerpo · Todo a oscuras · Sin curas · Sleepers rápidos | 只许近战 · 一片漆黑 · 不许治疗 · 快速沉睡者 |
 | Reto: De cristal · Casa llena · Oído fino | 玻璃人 · 人满为患 · 顺风耳 |
 
 ## Gritos (adaptados)
@@ -207,7 +207,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | 服务器室 · 服务器大厅 · 门禁处 · 配电室 · 空调机房 · 编程室 |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | 废物处理区 · 废物 · 废料箱大厅 · 废物回收处 · 诱变剂仓库 · 压缩机房 |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | 人力资源部 · 人力资源部 · 综合办公室 · 接待窗口 · 主管办公室 · 人事档案室 · 会议室 · 休息室 |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | 法医 · 不死者 |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | 法医 · 不死者 |
 | Logros: Reestructuración · Horas extra | 企业重组 · 加班 |
 | Tutoriales: Peligros de la torre | 大厦里的危险 |
 | control de productividad · refuerzos | 效率检查 · 增援 |

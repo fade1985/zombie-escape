@@ -56,15 +56,15 @@ const BASE := [
 		"mira": "jefes", "desc": "Derrota a 25 jefes, sumando todas tus partidas."},
 	# ── Combate
 	{"id": "fregona_oro", "tema": "combate", "nombre": "Fregona de oro", "icono": "logro-fregona_oro", "premio": 10, "meta": 10, "cuenta": "partida",
-		"desc": "Mata 10 durmientes a fregonazos en una misma partida."},
+		"desc": "Mata 10 sleepers a fregonazos en una misma partida."},
 	{"id": "exterminador", "tema": "combate", "nombre": "Exterminador", "icono": "logro-exterminador", "premio": 15, "meta": 100, "cuenta": "total",
-		"desc": "Mata 100 durmientes, sumando todas tus partidas."},
+		"desc": "Mata 100 sleepers, sumando todas tus partidas."},
 	{"id": "limpieza_general", "tema": "combate", "nombre": "Limpieza general", "icono": "logro-limpieza_general", "premio": 20, "meta": 1000, "cuenta": "total",
-		"desc": "Mata 1.000 durmientes, sumando todas tus partidas."},
+		"desc": "Mata 1.000 sleepers, sumando todas tus partidas."},
 	{"id": "piromano", "tema": "combate", "nombre": "Pirómano", "icono": "logro-piromano", "premio": 15, "meta": 5, "cuenta": "partida",
-		"desc": "Prende fuego a 5 durmientes con un mismo molotov."},
+		"desc": "Prende fuego a 5 sleepers con un mismo molotov."},
 	{"id": "racha", "tema": "combate", "nombre": "Racha imparable", "icono": "logro-racha", "premio": 10, "meta": 30, "cuenta": "partida",
-		"desc": "Mata 30 durmientes seguidos sin perder vida."},
+		"desc": "Mata 30 sleepers seguidos sin perder vida."},
 	{"id": "intocable", "tema": "combate", "nombre": "Intocable", "icono": "logro-intocable", "premio": 25, "meta": 1, "cuenta": "",
 		"desc": "Pasa una planta entera, de la llegada a las escaleras, sin perder vida."},
 	{"id": "sin_tiritas", "tema": "combate", "nombre": "Sin tiritas", "icono": "logro-sin_tiritas", "premio": 15, "meta": 1, "cuenta": "",
@@ -75,7 +75,7 @@ const BASE := [
 	{"id": "joya_corona", "tema": "armas", "nombre": "Joya de la corona", "icono": "logro-joya_corona", "premio": 15, "meta": 1, "cuenta": "",
 		"desc": "Sube un arma o un lanzable a Épica en el banco de trabajo."},
 	{"id": "arsenal", "tema": "armas", "nombre": "Arsenal completo", "icono": "logro-arsenal", "premio": 15, "cuenta": "total",
-		"mira": "armas", "desc": "Mata un durmiente con cada arma: la fregona y todas las de la tienda."},
+		"mira": "armas", "desc": "Mata un sleeper con cada arma: la fregona y todas las de la tienda."},
 	{"id": "especialista", "tema": "armas", "nombre": "Especialista", "icono": "logro-especialista", "premio": 15, "cuenta": "",
 		"mira": "rama", "desc": "Llena una rama entera de mutaciones."},
 	{"id": "conserje_total", "tema": "armas", "nombre": "Conserje total", "icono": "logro-conserje_total", "premio": 25, "cuenta": "",
@@ -253,8 +253,8 @@ static func nombre_de(id: String) -> String:
 static func desc_de(id: String) -> String:
 	var l := datos(id)
 	if l.has("arma"):
-		return Idioma.n("Mata %d durmiente con esta arma, sumando todas tus partidas.",
-			"Mata %d durmientes con esta arma, sumando todas tus partidas.", l.meta) % l.meta
+		return Idioma.n("Mata %d sleeper con esta arma, sumando todas tus partidas.",
+			"Mata %d sleepers con esta arma, sumando todas tus partidas.", l.meta) % l.meta
 	return Idioma.t(l.get("desc", ""))
 
 

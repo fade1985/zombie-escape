@@ -188,7 +188,7 @@ func mirar_avisos() -> void:
 		for z in zombis_despiertos():
 			if z.has_meta("llave"):
 				dicho.append("llave")
-				partida.decir(Idioma.t("¡Ese durmiente lleva la llave del %s!") % partida.nombre_jefa(), 3.5)
+				partida.decir(Idioma.t("¡Ese sleeper lleva la llave del %s!") % partida.nombre_jefa(), 3.5)
 
 
 func zombis_despiertos() -> Array:

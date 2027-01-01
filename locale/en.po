@@ -84,8 +84,8 @@ msgid "cargador un %d %% más grande y recarga un %d %% más rápida"
 msgstr "magazine %d %% bigger and reload %d %% faster"
 
 #: scripts/datos/armas.gd
-msgid "depósito un %d %% más grande y la descarga salta a %d durmiente más"
-msgid_plural "depósito un %d %% más grande y la descarga salta a %d durmientes más"
+msgid "depósito un %d %% más grande y la descarga salta a %d sleeper más"
+msgid_plural "depósito un %d %% más grande y la descarga salta a %d sleepers más"
 msgstr[0] "tank %d %% bigger and the discharge jumps to %d more sleeper"
 msgstr[1] "tank %d %% bigger and the discharge jumps to %d more sleepers"
 
@@ -106,15 +106,15 @@ msgid "Truco: cada %d golpes que dan, uno es crítico (doble daño)."
 msgstr "Perk: every %d hits they land, one is a crit (double damage)."
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a un durmiente y siguen."
+msgid "Truco: sus balas atraviesan a un sleeper y siguen."
 msgstr "Perk: its bullets pierce a sleeper and keep going."
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a %d durmientes y siguen."
+msgid "Truco: sus balas atraviesan a %d sleepers y siguen."
 msgstr "Perk: its bullets pierce %d sleepers and keep going."
 
 #: scripts/datos/armas.gd
-msgid "Truco: los durmientes que mata revientan y pasan su efecto a los de al lado."
+msgid "Truco: los sleepers que mata revientan y pasan su efecto a los de al lado."
 msgstr "Perk: sleepers it kills burst and pass their effect to the ones next to them."
 
 #: scripts/datos/armas.gd
@@ -326,7 +326,7 @@ msgid "El vecino"
 msgstr "The Neighbor"
 
 #: scripts/datos/bestiario.gd
-msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un durmiente: no saluda en la escalera, muerde."
+msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un sleeper: no saluda en la escalera, muerde."
 msgstr "He came in at dawn on a Velaria truck, in exchange for a free apartment. Now he's a sleeper: he doesn't say hi on the stairs, he bites."
 
 #: scripts/datos/bestiario.gd
@@ -490,7 +490,7 @@ msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro,
 msgstr "He used to send others after you; now he comes in person. The suit is expensive, but the claws are nothing special."
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente de fuego"
+msgid "El sleeper de fuego"
 msgstr "The Fire Sleeper"
 
 #: scripts/datos/bestiario.gd
@@ -506,7 +506,7 @@ msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambr
 msgstr "Velaria never finished it. It comes out of the tank half-made and hungry: drop it before it joins the others."
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente grande"
+msgid "El sleeper grande"
 msgstr "The Big Sleeper"
 
 #: scripts/datos/bestiario.gd
@@ -710,7 +710,7 @@ msgid "los Apartamentos"
 msgstr "the Apartments"
 
 #: scripts/datos/edificios.gd
-msgid "Vecinos durmientes, pisos a oscuras y una portera con muy mal genio"
+msgid "Vecinos convertidos en sleepers, pisos a oscuras y una portera con muy mal genio"
 msgstr "Sleeper neighbors, dark apartments and a super with a terrible temper"
 
 #: scripts/datos/edificios.gd
@@ -722,7 +722,7 @@ msgid "el doctor Salas"
 msgstr "Dr. Salas"
 
 #: scripts/datos/edificios.gd
-msgid "limpia los apartamentos y caza al durmiente que lleva la llave de la portera"
+msgid "limpia los apartamentos y caza al sleeper que lleva la llave de la portera"
 msgstr "clear the apartments and hunt down the sleeper carrying the super's key"
 
 #: scripts/datos/edificios.gd
@@ -886,8 +886,8 @@ msgid "%s: maestro"
 msgstr "%s: master"
 
 #: scripts/datos/logros.gd
-msgid "Mata %d durmiente con esta arma, sumando todas tus partidas."
-msgid_plural "Mata %d durmientes con esta arma, sumando todas tus partidas."
+msgid "Mata %d sleeper con esta arma, sumando todas tus partidas."
+msgid_plural "Mata %d sleepers con esta arma, sumando todas tus partidas."
 msgstr[0] "Kill %d sleeper with this weapon, across all your runs."
 msgstr[1] "Kill %d sleepers with this weapon, across all your runs."
 
@@ -1028,7 +1028,7 @@ msgid "Fregona de oro"
 msgstr "Golden Mop"
 
 #: scripts/datos/logros.gd
-msgid "Mata 10 durmientes a fregonazos en una misma partida."
+msgid "Mata 10 sleepers a fregonazos en una misma partida."
 msgstr "Kill 10 sleepers with the mop in a single run."
 
 #: scripts/datos/logros.gd
@@ -1036,7 +1036,7 @@ msgid "Exterminador"
 msgstr "Exterminator"
 
 #: scripts/datos/logros.gd
-msgid "Mata 100 durmientes, sumando todas tus partidas."
+msgid "Mata 100 sleepers, sumando todas tus partidas."
 msgstr "Kill 100 sleepers, across all your runs."
 
 #: scripts/datos/logros.gd
@@ -1044,7 +1044,7 @@ msgid "Limpieza general"
 msgstr "Spring Cleaning"
 
 #: scripts/datos/logros.gd
-msgid "Mata 1.000 durmientes, sumando todas tus partidas."
+msgid "Mata 1.000 sleepers, sumando todas tus partidas."
 msgstr "Kill 1,000 sleepers, across all your runs."
 
 #: scripts/datos/logros.gd
@@ -1052,7 +1052,7 @@ msgid "Pirómano"
 msgstr "Pyromaniac"
 
 #: scripts/datos/logros.gd
-msgid "Prende fuego a 5 durmientes con un mismo molotov."
+msgid "Prende fuego a 5 sleepers con un mismo molotov."
 msgstr "Set 5 sleepers on fire with a single molotov."
 
 #: scripts/datos/logros.gd
@@ -1060,7 +1060,7 @@ msgid "Racha imparable"
 msgstr "Unstoppable Streak"
 
 #: scripts/datos/logros.gd
-msgid "Mata 30 durmientes seguidos sin perder vida."
+msgid "Mata 30 sleepers seguidos sin perder vida."
 msgstr "Kill 30 sleepers in a row without losing health."
 
 #: scripts/datos/logros.gd
@@ -1100,7 +1100,7 @@ msgid "Arsenal completo"
 msgstr "Full Arsenal"
 
 #: scripts/datos/logros.gd
-msgid "Mata un durmiente con cada arma: la fregona y todas las de la tienda."
+msgid "Mata un sleeper con cada arma: la fregona y todas las de la tienda."
 msgstr "Kill a sleeper with every weapon: the mop and all the ones in the shop."
 
 #: scripts/datos/logros.gd
@@ -1288,7 +1288,7 @@ msgid "Tentacular"
 msgstr "Tentacular"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los durmientes de alrededor y los aturde 1 s"
+msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los sleepers de alrededor y los aturde 1 s"
 msgstr "Every 4 s a tentacle bursts out of your chest, shoves nearby sleepers away and stuns them for 1 s"
 
 #: scripts/datos/mutaciones.gd
@@ -1296,7 +1296,7 @@ msgid "Gastroenteritis"
 msgstr "Gastroenteritis"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s le lanzas un vómito de ácido al durmiente más cercano: deja un charco que quema a los durmientes que lo pisan"
+msgid "Cada 4 s le lanzas un vómito de ácido al sleeper más cercano: deja un charco que quema a los sleepers que lo pisan"
 msgstr "Every 4 s you spew acid vomit at the nearest sleeper: it leaves a puddle that burns any sleeper that steps in it"
 
 #: scripts/datos/mutaciones.gd
@@ -1312,7 +1312,7 @@ msgid "Caníbal"
 msgstr "Cannibal"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada durmiente que matas te cura un 2 % de la vida"
+msgid "Cada sleeper que matas te cura un 2 % de la vida"
 msgstr "Every sleeper you kill heals 2 % of your health"
 
 #: scripts/datos/mutaciones.gd
@@ -1320,7 +1320,7 @@ msgid "Ansiedad"
 msgstr "Anxiety"
 
 #: scripts/datos/mutaciones.gd
-msgid "Golpeas más rápido cuerpo a cuerpo cuantos más durmientes tengas a la vista (+10 % cada uno, hasta +50 %)"
+msgid "Golpeas más rápido cuerpo a cuerpo cuantos más sleepers tengas a la vista (+10 % cada uno, hasta +50 %)"
 msgstr "You hit faster in melee the more sleepers you can see (+10 % each, up to +50 %)"
 
 #: scripts/datos/mutaciones.gd
@@ -1336,7 +1336,7 @@ msgid "Locura"
 msgstr "Madness"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s gritas tan fuerte que los durmientes de alrededor se desorientan 2 s"
+msgid "Cada 6 s gritas tan fuerte que los sleepers de alrededor se desorientan 2 s"
 msgstr "Every 6 s you scream so loud that nearby sleepers get disoriented for 2 s"
 
 #: scripts/datos/mutaciones.gd
@@ -1344,7 +1344,7 @@ msgid "Flatulento"
 msgstr "Flatulent"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los durmientes cercanos"
+msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los sleepers cercanos"
 msgstr "Every 6 s you let out corrosive gas that burns nearby sleepers and paralyzes them for 2 s"
 
 #: scripts/datos/objetos.gd
@@ -1360,7 +1360,7 @@ msgid "lo suelta el gordo"
 msgstr "dropped by the fat sleeper"
 
 #: scripts/datos/objetos.gd
-msgid "lo suelta cualquier durmiente"
+msgid "lo suelta cualquier sleeper"
 msgstr "dropped by any sleeper"
 
 #: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario/baul_guardar.gd scripts/ui/ordenador.gd
@@ -1464,7 +1464,7 @@ msgid "El glotón"
 msgstr "The Glutton"
 
 #: scripts/datos/skins.gd
-msgid "Quien te hace daño lo paga: un durmiente muere y un jefe pierde un 3 % de vida."
+msgid "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida."
 msgstr "Whoever hurts you pays for it: a sleeper dies and a boss loses 3 % of its health."
 
 #: scripts/datos/skins.gd
@@ -1496,7 +1496,7 @@ msgid "Mata al jefe de bomberos por primera vez."
 msgstr "Kill the fire chief for the first time."
 
 #: scripts/datos/skins.gd
-msgid "Un 50 % de las veces, cada durmiente suelta otro billete o más munición."
+msgid "Un 50 % de las veces, cada sleeper suelta otro billete o más munición."
 msgstr "50 % of the time, each sleeper drops an extra bill or more ammo."
 
 #: scripts/datos/skins.gd
@@ -1520,7 +1520,7 @@ msgid "Mata al antidisturbios por primera vez."
 msgstr "Kill the riot cop for the first time."
 
 #: scripts/datos/skins.gd
-msgid "Los durmientes no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
+msgid "Los sleepers no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
 msgstr "Sleepers don't wake up when you enter their room and only see you from half as far."
 
 #: scripts/datos/skins.gd
@@ -1548,7 +1548,7 @@ msgid "La directora"
 msgstr "The HR Director"
 
 #: scripts/datos/skins.gd
-msgid "«Despido»: el primer golpe a un durmiente que sigue dormido lo mata (a los jefes, no)."
+msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no)."
 msgstr "\"Layoff\": your first hit on a sleeper that's still asleep kills it (not bosses)."
 
 #: scripts/datos/skins.gd
@@ -1844,7 +1844,7 @@ msgid "Ninja"
 msgstr "Ninja"
 
 #: scripts/datos/talentos.gd
-msgid "Al acabar una esquiva, golpe en área que mata a los durmientes (como mucho cada 5 s)"
+msgid "Al acabar una esquiva, golpe en área que mata a los sleepers (como mucho cada 5 s)"
 msgstr "After a dodge, an area strike kills sleepers (at most every 5 s)"
 
 #: scripts/datos/talentos.gd
@@ -1908,7 +1908,7 @@ msgid "Incendiario"
 msgstr "Incendiary"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que prendes arden 0,25 s más por punto"
+msgid "Los sleepers que prendes arden 0,25 s más por punto"
 msgstr "Sleepers you ignite burn 0.25 s longer per point"
 
 #: scripts/datos/talentos.gd
@@ -1932,7 +1932,7 @@ msgid "Reacción en cadena"
 msgstr "Chain Reaction"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren ardiendo revientan y prenden a los de al lado"
+msgid "Los sleepers que mueren ardiendo revientan y prenden a los de al lado"
 msgstr "Sleepers that die burning burst and set the ones next to them on fire"
 
 #: scripts/datos/talentos.gd
@@ -1940,7 +1940,7 @@ msgid "Residuo tóxico"
 msgstr "Toxic Waste"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con ácido dejan un charco de ácido que afecta a todos"
+msgid "Los sleepers que mueren con ácido dejan un charco de ácido que afecta a todos"
 msgstr "Sleepers that die with acid on them leave an acid puddle that hurts everyone"
 
 #: scripts/datos/talentos.gd
@@ -1948,7 +1948,7 @@ msgid "Pararrayos"
 msgstr "Lightning Rod"
 
 #: scripts/datos/talentos.gd
-msgid "Al durmiente que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
+msgid "Al sleeper que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
 msgstr "The sleeper that hits you gets zapped by lightning that stuns it and jumps to another (at most every 3 s)"
 
 #: scripts/datos/talentos.gd
@@ -1964,7 +1964,7 @@ msgid "Pegajoso"
 msgstr "Sticky"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes con ácido van un 5 % más lentos por punto"
+msgid "Los sleepers con ácido van un 5 % más lentos por punto"
 msgstr "Sleepers with acid on them move 5% slower per point"
 
 #: scripts/datos/talentos.gd
@@ -1972,7 +1972,7 @@ msgid "Alto voltaje"
 msgstr "High Voltage"
 
 #: scripts/datos/talentos.gd
-msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 durmiente más por punto"
+msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 sleeper más por punto"
 msgstr "The lightning gun's bolt and the Lightning Rod's bolt jump to 1 more sleeper per point"
 
 #: scripts/datos/talentos.gd
@@ -1980,7 +1980,7 @@ msgid "Mezcla explosiva"
 msgstr "Explosive Mix"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
+msgid "Los sleepers que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
 msgstr "Sleepers that die with two effects at once (fire, acid, lightning or cold) explode"
 
 #: scripts/jefes/antidisturbios.gd
@@ -3032,7 +3032,7 @@ msgid "Una horda enorme avanza por el pasillo... ¡prepárate!"
 msgstr "A huge horde is coming down the hallway... get ready!"
 
 #: scripts/nucleo/guia.gd
-msgid "¡Ese durmiente lleva la llave del %s!"
+msgid "¡Ese sleeper lleva la llave del %s!"
 msgstr "That sleeper has the key to apt. %s!"
 
 #: scripts/nucleo/historia.gd
@@ -3111,7 +3111,7 @@ msgid ""
 "\n"
 "Noche 12. Ya no vuelven a la cama. La piel se les cae a tiras. Se han comido todo lo de los pisos, y al perro del 2ºC. De la escolta solo queda uno.\n"
 "\n"
-"Noche 13. El del 3ºB me ha mordido. Salas los llama «durmientes». Tengo mucho sueño."
+"Noche 13. El del 3ºB me ha mordido. Salas los llama «sleepers». Tengo mucho sueño."
 msgstr ""
 "Night 6. It works. The guy in 1A, who hadn't slept a wink in years, is snoring by 23:10.\n"
 "\n"
@@ -3142,7 +3142,7 @@ msgid ""
 "\n"
 "Esta noche nuestra seguridad precinta el edificio: nadie entra ni sale, tampoco vosotros ni la escolta. El edificio es nuestro y la policía de fuera no puede pasar.\n"
 "\n"
-"El mordisco cambia el ADN del mordido: un durmiente más. No estaba previsto. Ahora forma parte del estudio.\n"
+"El mordisco cambia el ADN del mordido: un sleeper más. No estaba previsto. Ahora forma parte del estudio.\n"
 "\n"
 "Borrad este correo."
 msgstr ""
@@ -3175,7 +3175,7 @@ msgstr "The Nightwalkers"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Cuatro sujetos con dosis alta no se han quedado en durmientes. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
+"Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
 "\n"
 "S-1. La portera. Dosis triple. Sigue fregando.\n"
 "S-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\n"
@@ -3211,7 +3211,7 @@ msgstr "Subject 0"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Durmientes: 131, contando al personal. Noctámbulos: 4.\n"
+"Sleepers: 131, contando al personal. Noctámbulos: 4.\n"
 "\n"
 "Sujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n"
 "\n"
@@ -4006,7 +4006,7 @@ msgid "¡¡¡QUÉ SUSTO!!!"
 msgstr "WHAT A SCARE!!!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡Ha caído el durmiente de la llave! Ha soltado la llave del %s"
+msgid "¡Ha caído el sleeper de la llave! Ha soltado la llave del %s"
 msgstr "The key sleeper is down! It dropped the key to apt. %s"
 
 #: scripts/nucleo/partida.gd
@@ -4150,7 +4150,7 @@ msgid "¡¡¡JURARÍA QUE ME ESTABAN MORDIENDO!!!"
 msgstr "I SWEAR THEY WERE BITING ME!!!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡¡¡OTRA VEZ ESE SUEÑO DE DURMIENTES!!!"
+msgid "¡¡¡OTRA VEZ ESE SUEÑO DE SLEEPERS!!!"
 msgstr "THAT SLEEPER DREAM AGAIN!!!"
 
 #: scripts/nucleo/partida_guardada.gd
@@ -4170,7 +4170,7 @@ msgid "Si prefieres que Johnny apunte solo, en Opciones → Ayudas está «Dispa
 msgstr "If you'd rather Johnny aimed on his own, Options → Assists has \"Assisted shooting\"."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano: tú preocúpate de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano: tú preocúpate de moverte."
 msgstr "Johnny aims and attacks the nearest sleeper on his own: you just worry about moving."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4258,11 +4258,11 @@ msgid "Al salir al pasillo"
 msgstr "On stepping into the hallway"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un durmiente."
+msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un sleeper."
 msgstr "When you enter an apartment, the door locks until there isn't a single sleeper left."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La sala del jefe está cerrada con llave: la lleva un durmiente de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
+msgid "La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
 msgstr "The boss room is locked: a sleeper in one of the apartments carries the key. It drops it when it falls: walk over it to pick it up."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4346,7 +4346,7 @@ msgid "Al coger el primer billete"
 msgstr "On picking up your first bill"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los durmientes sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
+msgid "Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
 msgstr "Sleepers drop bills when they fall, and bosses drop a lot: walk over them to pick them up."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4434,7 +4434,7 @@ msgid "Sin munición, Johnny saca el arma de cuerpo a cuerpo."
 msgstr "Out of ammo, Johnny pulls out his melee weapon."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."
+msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los sleepers."
 msgstr "Careful! Shooting inside an apartment wakes up every sleeper."
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd scripts/ui/tienda_armas.gd
@@ -4454,7 +4454,7 @@ msgid "Mantén {lanzar} para apuntar y suelta para lanzar. Cambia de lanzable co
 msgstr "Hold {lanzar} to aim and release to throw. Switch throwables with {cambiar_lanzable}."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los durmientes y explota. Congeladora: los congela."
+msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los sleepers y explota. Congeladora: los congela."
 msgstr "Molotov: fire. Grenade: explodes. Decoy: calls the sleepers and explodes. Freeze bomb: freezes them."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4630,7 +4630,7 @@ msgid "Al encontrar al primero de los apartamentos"
 msgstr "On finding the first one in the apartments"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran durmientes por las habitaciones."
+msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran sleepers por las habitaciones."
 msgstr "When you leave the apartment with them, the door slams shut: they start picking the lock and sleepers come in through the rooms."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4646,11 +4646,11 @@ msgid "Al encontrar al ferretero"
 msgstr "On finding the Hardware Guy"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran durmientes."
+msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran sleepers."
 msgstr "He's barricaded himself in the storeroom: once you clear the store, he starts pulling off the boards and sleepers come in."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Defiende su puerta: mientras haya un durmiente pegado a ella, no avanza."
+msgid "Defiende su puerta: mientras haya un sleeper pegado a ella, no avanza."
 msgstr "Defend his door: while a sleeper is stuck to it, he makes no progress."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4666,7 +4666,7 @@ msgid "Está herida y va cojeando: llévala hasta la puerta de las escaleras de 
 msgstr "She's hurt and limping: take her to the stairway door on the floor."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Por el camino salen durmientes. No te alejes de ella: si se queda sola, van a por ella."
+msgid "Por el camino salen sleepers. No te alejes de ella: si se queda sola, van a por ella."
 msgstr "Sleepers show up along the way. Don't stray from her: if she's left alone, they go after her."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4682,7 +4682,7 @@ msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cort
 msgstr "He's locked in the storeroom, behind the door jammed by the short circuit: cut the power at the electrical panel in the gaming room and it will open."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran sleepers. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
 msgstr "He won't leave without fixing the exposed wire: with the store in the dark, sleepers come in. Protect him until he's done, and don't turn the power back on or he'll stop working."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4722,7 +4722,7 @@ msgid "Al encontrar a la secretaria"
 msgstr "On finding the Secretary"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgid "Está muerta de miedo: acaba con los sleepers de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
 msgstr "She's scared to death: take out the sleepers in the room and her door will open, but she'll run off as soon as you get close."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4754,7 +4754,7 @@ msgid "Los aspersores llenan el suelo de charcos que resbalan."
 msgstr "The sprinklers cover the floor with slippery puddles."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En algunos cae un cable pelado que da calambrazos a ti y a los durmientes: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
+msgid "En algunos cae un cable pelado que da calambrazos a ti y a los sleepers: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
 msgstr "In some, an exposed wire drops that shocks you and the sleepers: lead them to it! Dodging lets you cross it unharmed."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4930,7 +4930,7 @@ msgid "Al abrir Sujetos"
 msgstr "On opening Subjects"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aquí se apuntan los durmientes y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
+msgid "Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
 msgstr "Here are noted the sleepers and bosses you run into, with what they do and where they show up. The ones you're missing show as \"???\"."
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
@@ -4962,7 +4962,7 @@ msgid "Aquí viven los supervivientes que rescatas, cada uno en su trastero."
 msgstr "The survivors you rescue live here, each in their own storage room."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los durmientes en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
+msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
 msgstr "Some help you even if they don't come along, each in their own way: a medkit at the start, the sleepers on the minimap, a cheaper shop, a mop that sweeps wider and hints about the boss room."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5034,7 +5034,7 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "The freezer slows you down and chills you, the kitchen burns and the water in Electronics shocks you (its electrical panel shuts it off)."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgid "También dañan a los sleepers: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
 msgstr "They hurt sleepers too: lead them into it! You can dodge through cold and fire unharmed; live water, no."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5058,7 +5058,7 @@ msgid "Al oír su primer grito"
 msgstr "When you first hear her scream"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás durmientes: arden en rojo, andan y atacan más rápido y aguantan más."
+msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás sleepers: arden en rojo, andan y atacan más rápido y aguantan más."
 msgstr "Her scream wakes up the whole store and sends every other sleeper into a rage: they burn red, walk and attack faster and take more hits."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5126,7 +5126,7 @@ msgid "Al quitarte las esposas en la Planta 14"
 msgstr "When you get the handcuffs off on Floor 14"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgid "Acaba con todos: los sleepers y también las tropas de élite de Velaria. Ellas solo disparan a los sleepers."
 msgstr "Take them all down: the sleepers and Velaria's elite troops too. The troops only shoot at the sleepers."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5150,7 +5150,7 @@ msgid "No da premios: es para quien busque más reto. Cada mejora se abre al com
 msgstr "It gives no rewards: it's for those who want more challenge. Each upgrade unlocks when you complete that building with the previous one."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "El Reto del día es un garaje con 25 oleadas de durmientes y una condición distinta cada día. Se juega una vez al día en cada edificio."
+msgid "El Reto del día es un garaje con 25 oleadas de sleepers y una condición distinta cada día. Se juega una vez al día en cada edificio."
 msgstr "The Daily Challenge is a garage with 25 waves of sleepers and a different condition every day. You can play it once a day in each building."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5162,7 +5162,7 @@ msgid "Al entrar en el garaje"
 msgstr "On entering the garage"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aguanta 25 oleadas de durmientes, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
+msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
 msgstr "Survive 25 waves of sleepers, each one tougher than the last. Every 5 waves, a boss from the building shows up too."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5747,7 +5747,7 @@ msgid "La secretaria: la llave está en el suelo de %s"
 msgstr "The secretary: the key is on the floor of %s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgid "La secretaria: la llave la lleva un sleeper de %s"
 msgstr "The secretary: a sleeper in %s has the key"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5864,7 +5864,7 @@ msgid "¡Fuera tablas! Gracias, chaval. Vámonos de aquí"
 msgstr "Boards off! Thanks, kid. Let's get out of here"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Va a por los durmientes que ve y les da martillazos (8 de daño)"
+msgid "Va a por los sleepers que ve y les da martillazos (8 de daño)"
 msgstr "Goes after any sleeper he sees and hammers it (8 damage)"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5924,11 +5924,11 @@ msgid "¡Gracias! Antes de irnos tengo que arreglar ese cable pelado"
 msgstr "Thanks! Before we go, I have to fix that bare wire"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 3 s, una descarga deja quieto 1,5 s al durmiente más cercano"
+msgid "Cada 3 s, una descarga deja quieto 1,5 s al sleeper más cercano"
 msgstr "Every 3 s, a shock stuns the nearest sleeper for 1.5 s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Arregla las cámaras de seguridad: el minimapa enseña los durmientes"
+msgid "Arregla las cámaras de seguridad: el minimapa enseña los sleepers"
 msgstr "Fixes the security cameras: the minimap shows the sleepers"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5944,7 +5944,7 @@ msgid "¡Qué bien limpias! Me voy contigo"
 msgstr "You sure clean up well! I'm coming with you"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Lanza un dron que atrae a los durmientes hasta que lo destruyen"
+msgid "Lanza un dron que atrae a los sleepers hasta que lo destruyen"
 msgstr "Launches a drone that lures sleepers until they destroy it"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5972,7 +5972,7 @@ msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
 msgstr "Gross! And who's going to mop all this up now?"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgid "Tira lejía a tres sleepers: les haces un 50 % más de daño hasta que mueren"
 msgstr "Throws bleach at three sleepers: you deal 50% more damage to them until they die"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -6983,11 +6983,11 @@ msgstr[0] "%d battery"
 msgstr[1] "%d batteries"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Barre un abanico muy ancho y echa lejos a los durmientes."
+msgid "Barre un abanico muy ancho y echa lejos a los sleepers."
 msgstr "Sweeps a very wide arc and sends sleepers flying."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Un golpe fuerte que empuja a los durmientes."
+msgid "Un golpe fuerte que empuja a los sleepers."
 msgstr "One heavy hit that shoves sleepers back."
 
 #: scripts/ui/inventario/piezas.gd
@@ -6995,7 +6995,7 @@ msgid "Muy rápido, pero hay que arrimarse."
 msgstr "Very fast, but you have to get close."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Lenta, pero un durmiente normal cae de un solo golpe. Llega lejos, recto hacia delante."
+msgid "Lenta, pero un sleeper normal cae de un solo golpe. Llega lejos, recto hacia delante."
 msgstr "Slow, but a normal sleeper goes down in a single hit. Long reach, straight ahead."
 
 #: scripts/ui/inventario/piezas.gd
@@ -7035,11 +7035,11 @@ msgid "Nube helada que no hace daño: enfría a todos hasta congelarlos, y luego
 msgstr "Icy cloud that deals no damage: it chills everyone until they freeze, then you finish them off with another weapon. Refills with nitrogen tanks."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Rayo continuo que aturde y salta al durmiente de al lado. Se llena con baterías."
+msgid "Rayo continuo que aturde y salta al sleeper de al lado. Se llena con baterías."
 msgstr "Continuous beam that stuns and jumps to the next sleeper. Refills with batteries."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Se rompe y deja un charco de fuego que quema a los durmientes."
+msgid "Se rompe y deja un charco de fuego que quema a los sleepers."
 msgstr "Shatters and leaves a pool of fire that burns sleepers."
 
 #: scripts/ui/inventario/piezas.gd
@@ -7047,11 +7047,11 @@ msgid "Bota, rueda y explota a los 2 segundos."
 msgstr "Bounces, rolls and explodes after 2 seconds."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Suena, atrae a los durmientes 3 s y explota."
+msgid "Suena, atrae a los sleepers 3 s y explota."
 msgstr "Makes noise, lures sleepers for 3 s, then explodes."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Explota y deja a los durmientes congelados 3 s."
+msgid "Explota y deja a los sleepers congelados 3 s."
 msgstr "Explodes and freezes sleepers for 3 s."
 
 #: scripts/ui/menu_principal.gd
@@ -7423,7 +7423,7 @@ msgid "Lanzar apuntando solo"
 msgstr "Auto-aimed throws"
 
 #: scripts/ui/opciones.gd
-msgid "El molotov, la granada y las arrojadizas van solos al durmiente más cercano que veas. Si no ves ninguno, se lanzan como siempre."
+msgid "El molotov, la granada y las arrojadizas van solos al sleeper más cercano que veas. Si no ves ninguno, se lanzan como siempre."
 msgstr "Molotovs, grenades and throwables go straight to the nearest sleeper you can see. If you can't see any, they're thrown as usual."
 
 #: scripts/ui/opciones.gd
@@ -7431,7 +7431,7 @@ msgid "Disparo asistido"
 msgstr "Assisted shooting"
 
 #: scripts/ui/opciones.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano. Tú solo te preocupas de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano. Tú solo te preocupas de moverte."
 msgstr "Johnny aims at and attacks the nearest sleeper by himself. You only worry about moving."
 
 #: scripts/ui/opciones.gd
@@ -7859,7 +7859,7 @@ msgid "Elige un arma: se paga con los dólares ahorrados."
 msgstr "Pick a weapon: you pay with your saved dollars."
 
 #: scripts/ui/ordenador.gd
-msgid "%s: no hace daño, su nube congela a los durmientes; depósito de %d s que se llena con %s."
+msgid "%s: no hace daño, su nube congela a los sleepers; depósito de %d s que se llena con %s."
 msgstr "%s: deals no damage, its cloud freezes sleepers; %d s tank refilled with %s."
 
 #: scripts/ui/ordenador.gd
@@ -8055,7 +8055,7 @@ msgid "Sonámbulos"
 msgstr "Sleepwalkers"
 
 #: scripts/ui/ordenador.gd
-msgid "Durmientes"
+msgid "Sleepers"
 msgstr "Sleepers"
 
 #: scripts/ui/ordenador.gd
@@ -8315,7 +8315,7 @@ msgid "Al encontrar a la recepcionista"
 msgstr "On finding the Receptionist"
 
 #, sin-usar
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran sleepers por las puertas del vestíbulo."
 msgstr "She wants to open the lobby turnstiles with her card: meanwhile, sleepers come in through the lobby doors."
 
 #, sin-usar
@@ -8327,7 +8327,7 @@ msgid "La recepcionista: la llave está en el suelo de %s"
 msgstr "The receptionist: the key is on the floor of %s"
 
 #, sin-usar
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgid "La recepcionista: la llave la lleva un sleeper de %s"
 msgstr "The receptionist: a sleeper in %s has the key"
 
 #, sin-usar
@@ -8363,7 +8363,7 @@ msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
 msgstr "Finally, someone alive! I'll open the turnstiles and we're out"
 
 #, sin-usar
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgid "Te avisa con un «¡Detrás!» cuando un sleeper va a pegarte por la espalda"
 msgstr "Shouts \"Behind you!\" when a sleeper is about to hit you from behind"
 
 #, sin-usar
@@ -8383,7 +8383,7 @@ msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que r
 msgstr "Mops wherever she goes: clears poison, acid and slippery puddles"
 
 #, sin-usar
-msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
+msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran sleepers. Protégelo hasta que acabe."
 msgstr "He won't leave without copying Velaria's files: the door locks and sleepers come in. Protect him until he's done."
 
 #, sin-usar
@@ -8439,7 +8439,7 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "Thanks! But I'm not leaving without Velaria's files"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s"
 msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s"
 
 #, sin-usar
@@ -8459,7 +8459,7 @@ msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, 
 msgstr "She's locked in the janitor's closet, full of gas. To open it, shut the department's three valves: stand in front of each one."
 
 #, sin-usar
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los sleepers de cerca."
 msgstr "Each valve hisses as it closes and wakes up nearby sleepers in a frenzy."
 
 #, sin-usar
@@ -8471,7 +8471,7 @@ msgid "En el primer departamento con peligro"
 msgstr "In the first department with a hazard"
 
 #, sin-usar
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los sleepers que llegan al borde salen volando."
 msgstr "The broken windows pull you outward: cross them hugging the desks. Sleepers that reach the edge go flying."
 
 #, sin-usar
@@ -8479,7 +8479,7 @@ msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un 
 msgstr "If a camera sees you, the alarm goes off and reinforcements arrive: shoot it out first."
 
 #, sin-usar
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgid "El gas duerme a los sleepers, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "The gas puts sleepers to sleep, but they wake up in a frenzy. It does nothing to you; a valve shuts it off."
 
 #, sin-usar
@@ -8511,7 +8511,7 @@ msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
 msgstr "Oops! The copy program set off the cameras"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s; las cámaras no le ven"
 msgstr "Every 4 s, he hacks the nearest sleeper's brain and freezes it for 1 s; cameras can't see him"
 
 #, sin-usar

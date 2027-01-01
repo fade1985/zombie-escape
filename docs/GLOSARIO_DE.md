@@ -33,13 +33,13 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | el cocinero · la modista · la mascota | der Koch · die Schneiderin · das Maskottchen | |
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Sicherheitsbüro · Großküche · Schneiderei · Spielwaren | |
 | los Apartamentos · el Centro comercial | das Mietshaus · das Einkaufszentrum | |
-| Durmientes: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Nachbar, Nachbarin, Kriecher, Läufer, Instabiler, Tentakeltyp, Dicke, Nagelfrau | |
+| Sleepers: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Nachbar, Nachbarin, Kriecher, Läufer, Instabiler, Tentakeltyp, Dicke, Nagelfrau | |
 | dependienta · vigilante · guardia (de la llave maestra) · maniquí | Verkäuferin · Wachmann · Wächter (Wächter mit dem Generalschlüssel) · Schaufensterpuppe | |
-| durmiente · noctámbulo · Sujeto 0 | Schläfer · Nachtschwärmer · Proband 0 | |
+| sleeper · noctámbulo · Sujeto 0 | Schläfer · Nachtschwärmer · Proband 0 | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Polizist · Soldat · Ärztin · Handwerker · Apothekerin · Techniker | |
 | Velaria Corp. · Torre Velaria · Velaria Noche · Turno infinito | Velaria Corp. · Velaria-Turm · Velaria Nacht · Endlosschicht | |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Der Polizist · Der Soldat | |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Wissenschaftler · Der Proband · Die Sekretärin · Der Manager · Der Feuerschläfer · Das Scheusal · Der große Schläfer | |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | Der Polizist · Der Soldat | |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | Wissenschaftler · Der Proband · Die Sekretärin · Der Manager · Der Feuerschläfer · Das Scheusal · Der große Schläfer | |
 | La élite electrocutada (Sala de servidores) | Der Elektro-Elitesoldat |
 | La masa de mutágeno (Zona de residuos) | Die Mutagen-Masse |
 | La rata topo · la reina de las ratas topo | Der Nacktmull · Die Nacktmull-Königin | |
@@ -66,7 +66,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | logro · bestiario · dosier · colecciones · noticias | Erfolg · Bestiarium · Akte · Sammlungen · Nachrichten |
 | talento · rama · árbol de talentos · punto | Talent · Zweig · Talentbaum · Punkt |
 | mutación | Mutation |
-| mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagen |
+| mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | Mutagen |
 | dólares · materiales (de fabricación; antes «piezas», 11 nov) | Dollar · Material (Herstellungsmaterial; Plural Materialien) |
 | sala de mantenimiento · ordenador · taquilla · baúl · banco de trabajo · taller | Wartungsraum · Computer · Spind · Truhe · Werkbank · Werkstatt |
 | inventario · mochila · casilla / hueco · montón | Inventar · Rucksack · Platz · Stapel |
@@ -153,7 +153,7 @@ Mittelklick · Mausrad; Controller · L-Stick / R-Stick · D-Pad hoch/runter/lin
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Serverraum · Serverhalle · Zugangskontrolle · Elektroraum · Klimatechnik · Programmierraum |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Abfallbereich · ABFALL · Containerhalle · Abfallannahme · Mutagenlager · Pressenraum |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Personalabteilung · PERSONALABTEILUNG · Großraumbüro · Schalter · Direktionsbüro · Personalarchiv · Besprechungsraum · Pausenraum |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | der Gerichtsmediziner · der Untote |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | der Gerichtsmediziner · der Untote |
 | Logros: Reestructuración · Horas extra | Umstrukturierung · Überstunden |
 | Tutoriales: Peligros de la torre | Gefahren im Turm |
 | control de productividad · refuerzos | Leistungskontrolle · Verstärkung |

@@ -804,7 +804,7 @@ func resumen(w: Dictionary) -> String:
 	var nombre := Idioma.t(w.nombre)
 	var con: String = Armas.relleno_uno(w.relleno) if w.has("relleno") else ""   # con qué se llena (un objeto de la mochila)
 	if w.get("efecto", "") == "hielo":
-		return Idioma.t("%s: no hace daño, su nube congela a los durmientes; depósito de %d s que se llena con %s.") % [nombre, roundi(w.deposito), con]
+		return Idioma.t("%s: no hace daño, su nube congela a los sleepers; depósito de %d s que se llena con %s.") % [nombre, roundi(w.deposito), con]
 	if w.has("deposito"):
 		var chorro := Idioma.t("rayo continuo") if w.get("efecto", "") == "rayo" else Idioma.t("chorro continuo")
 		if con != "":
@@ -1301,7 +1301,7 @@ func estilo_pestana(b: Button, abierta_ya: bool) -> void:
 
 # El nombre de una familia en su pestaña
 func nombre_familia(fam: String) -> String:
-	return Idioma.t("Sonámbulos") if fam == "sonambulos" else Idioma.t("Durmientes")
+	return Idioma.t("Sonámbulos") if fam == "sonambulos" else Idioma.t("Sleepers")
 
 
 # Una barra hundida, verde hasta donde se ha llegado (lo visto del bestiario)

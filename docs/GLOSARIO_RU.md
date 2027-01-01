@@ -44,17 +44,17 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | Oficina de seguridad · Cocina central · Taller de costura · Juguetería | Пост охраны · Главная кухня · Ателье · Магазин игрушек | |
 | los Apartamentos · el Centro comercial | Жилой дом · Торговый центр (жилой дом, торговый центр en frase) | |
 | Velaria, Velaria Corp., Torre Velaria, Velaria Noche | Velaria (en latino, marca; no se declina) · Башня Velaria · «Velaria Ночь» | |
-| Durmientes de uniforme de los Apartamentos (31 dic): el policía · el militar | Полицейский · Военный | |
-| Durmientes de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el durmiente de fuego · el engendro · el durmiente grande | Учёный · Подопытный · Секретарша · Топ-менеджер · Огненный спящий · Отродье · Большой спящий | |
+| Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | Полицейский · Военный | |
+| Sleepers de la torre: el científico · el sujeto de pruebas · la secretaria · el directivo · el sleeper de fuego · el engendro · el sleeper grande | Учёный · Подопытный · Секретарша · Топ-менеджер · Огненный спящий · Отродье · Большой спящий | |
 | La élite electrocutada (Sala de servidores) | Наэлектризованный элитник |
 | La masa de mutágeno (Zona de residuos) | Мутагенная масса |
 | La rata topo · la reina de las ratas topo | Землекоп · Королева землекопов | |
 | La planta madre | Материнское растение | |
 | VD-7 · Marta Ruiz · Elena · Canal 8 | VD-7 · Марта Руис · Елена · Канал 8 | |
 | Dirección (de Velaria) · gerencia (del centro) | Дирекция · руководство | |
-| Durmientes: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Сосед, Соседка, Ползун, Бегун, Нестабильный, Спрут, Толстяк, Ногтемётка | |
+| Sleepers: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Сосед, Соседка, Ползун, Бегун, Нестабильный, Спрут, Толстяк, Ногтемётка | |
 | dependienta · vigilante · guardia de la llave maestra · maniquí | Продавщица · Охранник · Охранник с мастер-ключом · Манекен | |
-| durmiente · noctámbulo · Sujeto 0 · sujetos | спящий · полуночник · Объект 0 · объекты / подопытные | |
+| sleeper · noctámbulo · Sujeto 0 · sujetos | спящий · полуночник · Объект 0 · объекты / подопытные | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Полицейский · Военный · Врач · Мастер · Фармацевт · Техник | |
 | escolta (militar) | конвой | |
 
@@ -74,7 +74,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | logro · bestiario · dosier · colecciones · noticias | достижение · бестиарий · досье · коллекции · новости (выпуски) |
 | talento · rama · árbol de talentos | талант · ветка · дерево талантов |
 | mutación | мутация |
-| mutágeno (lo que suelta cada durmiente y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | мутаген |
+| mutágeno (lo que suelta cada sleeper y paga los talentos (15 nov); en el marcador, una hélice de ADN en vez del «$») | мутаген |
 | dólares · materiales (de fabricación; antes «piezas», 11 nov) | доллары · материалы (материалы для изготовления) |
 | sala de mantenimiento (Mantenimiento) · Trasteros (antes viviendas) | дворницкая · кладовки |
 | ordenador · taquilla · baúl · banco de trabajo · taller | компьютер · шкафчик · сундук · верстак · мастерская |
@@ -199,7 +199,7 @@ que las sustituyen («мышь», «левый стик», «кнопка укл
 | Sala de servidores de la torre (31 dic): Sala de servidores · Nave de servidores · Control de accesos · Cuarto eléctrico · Climatización · Sala de programación | Серверная · Зал серверов · Контроль доступа · Электрощитовая · Климат-контроль · Комната программистов |
 | Zona de residuos de la torre (31 dic): Zona de residuos · RESIDUOS · Nave de contenedores · Recogida de residuos · Depósito de mutágeno · Sala de la compactadora | Зона отходов · ОТХОДЫ · Контейнерный зал · Приём отходов · Хранилище мутагена · Прессовочная |
 | Recursos Humanos de la torre (31 dic): Recursos Humanos · RECURSOS HUMANOS · Oficina general · Ventanilla · Despacho de dirección · Archivo de personal · Sala de reuniones · Sala de descanso | Отдел кадров · ОТДЕЛ КАДРОВ · Общий офис · Окно приёма · Кабинет дирекции · Архив личных дел · Переговорная · Комната отдыха |
-| Durmientes de la morgue (23 dic): el forense · el nomuerto | Патологоанатом · Неупокоенный |
+| Sleepers de la morgue (23 dic): el forense · el nomuerto | Патологоанатом · Неупокоенный |
 | Logros: Reestructuración · Horas extra | Реструктуризация · Сверхурочные |
 | Tutoriales: Peligros de la torre | Опасности башни |
 | control de productividad · refuerzos | проверка продуктивности · подкрепление |

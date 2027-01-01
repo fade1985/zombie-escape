@@ -1646,7 +1646,7 @@ func probar_logros_nuevos(limpiar: Callable) -> void:
 		katana_9, katana_quemado, estados.call(["arma_katana_1"]), logros.progreso("arma_katana_2"), Logros.datos("arma_katana_2").meta])
 	for i in 10:
 		logros.zombi_muerto("lanzallamas", true)   # (con el lanzallamas, los quemados sí)
-	print("Logros por arma · 10 quemados con el lanzallamas: %s · nombre «%s» · «%s» · apartado %s (esperado: conseguido · Lanzallamas: novato · Mata 10 durmientes con esta arma, sumando todas tus partidas. · arsenal_especial)" % [
+	print("Logros por arma · 10 quemados con el lanzallamas: %s · nombre «%s» · «%s» · apartado %s (esperado: conseguido · Lanzallamas: novato · Mata 10 sleepers con esta arma, sumando todas tus partidas. · arsenal_especial)" % [
 		estados.call(["arma_lanzallamas_1"]), Logros.nombre_de("arma_lanzallamas_1"), Logros.desc_de("arma_lanzallamas_1"), Logros.datos("arma_lanzallamas_1").tema])
 	logros.guardar_armas()
 	print("Logros por arma · al guardarlos: %s (esperado: katana 10, lanzallamas 10) · en el ordenador se ve el de la katana: nivel 1 %s, nivel 2 %s (esperado: true, false: el 1 está sin cobrar)" % [

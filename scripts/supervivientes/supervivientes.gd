@@ -75,7 +75,7 @@ const DATOS := {
 		"nombre": "Ferretero",   # [traducir]
 		"gritos": ["¡Socorro!", "¡Estoy en el almacén!", "¡Aquí dentro!", "¡He atrancado la puerta!", "¡Que alguien me oiga!"],   # [traducir]
 		"rescate": "barricada", "al_abrir": "¡Fuera tablas! Gracias, chaval. Vámonos de aquí",   # [traducir]
-		"desc": "Va a por los durmientes que ve y les da martillazos (8 de daño)",   # [traducir]
+		"desc": "Va a por los sleepers que ve y les da martillazos (8 de daño)",   # [traducir]
 		"habilidad": {"tipo": "golpear", "cada": 0.9, "dano": 8, "alcance": 80.0}},   # (alcance: lo cerca que tiene que estar para pegar)
 	"farmaceutica": {"id": "farmaceutica", "comida": "yogur", "edificio": "centro", "color": Color("#3ddc84"), "arma": "",
 		"tienda": "farmacia", "sala": "rebotica",
@@ -97,9 +97,9 @@ const DATOS := {
 		"nombre": "Técnico",   # [traducir]
 		"gritos": ["¡Socorro!", "¡Estoy en el almacén!", "¡No toquéis el agua!", "¡Aquí dentro!", "¡Que alguien me saque!"],   # [traducir]
 		"rescate": "averia", "al_abrir": "¡Gracias! Antes de irnos tengo que arreglar ese cable pelado",   # [traducir]
-		"desc": "Cada 3 s, una descarga deja quieto 1,5 s al durmiente más cercano",   # [traducir]
+		"desc": "Cada 3 s, una descarga deja quieto 1,5 s al sleeper más cercano",   # [traducir]
 		"habilidad": {"tipo": "aturdir", "cada": 3.0, "segundos": 1.5, "alcance": 260.0},   # (hasta el 27 oct, 1 s cada 4)
-		"mejora": "Arregla las cámaras de seguridad: el minimapa enseña los durmientes"},   # [traducir]
+		"mejora": "Arregla las cámaras de seguridad: el minimapa enseña los sleepers"},   # [traducir]
 	# los de Torre Velaria (parte 7 del plan; viven al final del pasillo de las viviendas: Viviendas.TORRE). El
 	# informático joven (id "programador": "informatico" es el minijefe del centro de datos), el que hacía las prácticas
 	# con el becario: encerrado en la Sala de servidores, con la tropa de élite de Velaria delante; la hace mutar con el
@@ -113,7 +113,7 @@ const DATOS := {
 		"soy": "¡SOY INFORMÁTICO!",   # [traducir]
 		"nombre": "Informático joven",   # [traducir]
 		"rescate": "hackeo", "al_abrir": "¡Qué bien limpias! Me voy contigo",   # [traducir]
-		"desc": "Lanza un dron que atrae a los durmientes hasta que lo destruyen",   # [traducir]
+		"desc": "Lanza un dron que atrae a los sleepers hasta que lo destruyen",   # [traducir]
 		# (dron.gd; 31 dic, el dueño: antes dejaba quieto a uno 1 s cada 4. "cada": desde que se rompe uno hasta que saca otro)
 		"habilidad": {"tipo": "dron", "cada": 20.0, "vida": 60, "dura": 8.0, "atrae": 360.0},
 		"mejora": "Precio de empleado: la tienda del ordenador, un 15 % más barata"},   # [traducir]
@@ -129,7 +129,7 @@ const DATOS := {
 		"nombre": "Limpiadora de noche",   # [traducir]
 		"gritos": ["¡Socorro!", "¡Aquí dentro!", "¡Va a tirar la puerta!", "¡Yo solo venía a tirar la basura!"],   # [traducir]
 		"al_abrir": "¡Qué asco! ¿Y ahora quién friega todo esto?",   # [traducir]
-		"desc": "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren",   # [traducir]
+		"desc": "Tira lejía a tres sleepers: les haces un 50 % más de daño hasta que mueren",   # [traducir]
 		"habilidad": {"tipo": "lejia", "cada": 12.0, "alcance": 260.0, "cuantos": 3},
 		"mejora": "Te arregla la fregona: el fregonazo barre más ancho"},   # [traducir]
 	# la secretaria (id "recepcionista", que es lo que era hasta el 31 dic: detrás del mostrador del vestíbulo, tornos.gd, ya sin usar): muerta de
@@ -662,7 +662,7 @@ func pista() -> String:
 				return Idioma.t("La secretaria: la llave está en el suelo de %s") % Planta.nombre_de_sitio(planta.sitios[planta.llave.sitio])
 			for sitio in planta.sitios:
 				if sitio.get("zombis", []).any(func(z): return z.get("llave", false)):
-					return Idioma.t("La secretaria: la llave la lleva un durmiente de %s") % Planta.nombre_de_sitio(sitio)
+					return Idioma.t("La secretaria: la llave la lleva un sleeper de %s") % Planta.nombre_de_sitio(sitio)
 		"maestra":
 			if planta.get("guardia", {}).get("vivo", false):
 				return Idioma.t("La secretaria: la llave maestra la lleva el guardia de seguridad, que ronda el pasillo")

@@ -525,7 +525,7 @@ static func donde(id: String, edificio: String) -> String:
 	if id == "bidon_acido":
 		return Idioma.t("lo suelta el gordo")
 	if edificio != "centro":
-		return Idioma.t("lo suelta cualquier durmiente")
+		return Idioma.t("lo suelta cualquier sleeper")
 	var tiendas := []
 	for tipo in TIENDAS:
 		if id in TIENDAS[tipo]:

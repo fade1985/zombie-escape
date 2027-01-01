@@ -84,8 +84,8 @@ msgid "cargador un %d %% más grande y recarga un %d %% más rápida"
 msgstr "Magazin %d %% größer und Nachladen %d %% schneller"
 
 #: scripts/datos/armas.gd
-msgid "depósito un %d %% más grande y la descarga salta a %d durmiente más"
-msgid_plural "depósito un %d %% más grande y la descarga salta a %d durmientes más"
+msgid "depósito un %d %% más grande y la descarga salta a %d sleeper más"
+msgid_plural "depósito un %d %% más grande y la descarga salta a %d sleepers más"
 msgstr[0] "Tank %d %% größer und die Entladung springt auf %d weiteren Schläfer über"
 msgstr[1] "Tank %d %% größer und die Entladung springt auf %d weitere Schläfer über"
 
@@ -106,15 +106,15 @@ msgid "Truco: cada %d golpes que dan, uno es crítico (doble daño)."
 msgstr "Trick: Von je %d Treffern ist einer kritisch (doppelter Schaden)."
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a un durmiente y siguen."
+msgid "Truco: sus balas atraviesan a un sleeper y siguen."
 msgstr "Trick: Die Kugeln durchschlagen einen Schläfer und fliegen weiter."
 
 #: scripts/datos/armas.gd
-msgid "Truco: sus balas atraviesan a %d durmientes y siguen."
+msgid "Truco: sus balas atraviesan a %d sleepers y siguen."
 msgstr "Trick: Die Kugeln durchschlagen %d Schläfer und fliegen weiter."
 
 #: scripts/datos/armas.gd
-msgid "Truco: los durmientes que mata revientan y pasan su efecto a los de al lado."
+msgid "Truco: los sleepers que mata revientan y pasan su efecto a los de al lado."
 msgstr "Trick: Schläfer, die damit sterben, platzen und geben ihren Effekt an die Nachbarn weiter."
 
 #: scripts/datos/armas.gd
@@ -326,7 +326,7 @@ msgid "El vecino"
 msgstr "Der Nachbar"
 
 #: scripts/datos/bestiario.gd
-msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un durmiente: no saluda en la escalera, muerde."
+msgid "Llegó de madrugada en un camión de Velaria, a cambio de un piso gratis. Ahora es un sleeper: no saluda en la escalera, muerde."
 msgstr "Kam frühmorgens mit einem Velaria-Laster, für eine Gratiswohnung. Jetzt ist er ein Schläfer: Er grüßt nicht im Treppenhaus, er beißt."
 
 #: scripts/datos/bestiario.gd
@@ -490,7 +490,7 @@ msgid "Antes mandaba a otros a por ti; ahora viene en persona. El traje es caro,
 msgstr "Früher schickte er andere auf dich los, jetzt kommt er persönlich. Der Anzug ist teuer, aber seine Krallen sind nichts Besonderes."
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente de fuego"
+msgid "El sleeper de fuego"
 msgstr "Der Feuerschläfer"
 
 #: scripts/datos/bestiario.gd
@@ -506,7 +506,7 @@ msgid "Velaria no llegó a terminarlo. Sale del tanque a medio hacer y con hambr
 msgstr "Velaria hat es nie fertiggestellt. Halb fertig und hungrig kommt es aus dem Tank: Leg es um, bevor es sich den anderen anschließt."
 
 #: scripts/datos/bestiario.gd
-msgid "El durmiente grande"
+msgid "El sleeper grande"
 msgstr "Der große Schläfer"
 
 #: scripts/datos/bestiario.gd
@@ -710,7 +710,7 @@ msgid "los Apartamentos"
 msgstr "das Mietshaus"
 
 #: scripts/datos/edificios.gd
-msgid "Vecinos durmientes, pisos a oscuras y una portera con muy mal genio"
+msgid "Vecinos convertidos en sleepers, pisos a oscuras y una portera con muy mal genio"
 msgstr "Schläfer-Nachbarn, dunkle Wohnungen und eine Portierin mit übler Laune"
 
 #: scripts/datos/edificios.gd
@@ -722,7 +722,7 @@ msgid "el doctor Salas"
 msgstr "Dr. Salas"
 
 #: scripts/datos/edificios.gd
-msgid "limpia los apartamentos y caza al durmiente que lleva la llave de la portera"
+msgid "limpia los apartamentos y caza al sleeper que lleva la llave de la portera"
 msgstr "Säubere die Wohnungen und jag den Schläfer mit dem Schlüssel der Portierin"
 
 #: scripts/datos/edificios.gd
@@ -886,8 +886,8 @@ msgid "%s: maestro"
 msgstr "%s: Meister"
 
 #: scripts/datos/logros.gd
-msgid "Mata %d durmiente con esta arma, sumando todas tus partidas."
-msgid_plural "Mata %d durmientes con esta arma, sumando todas tus partidas."
+msgid "Mata %d sleeper con esta arma, sumando todas tus partidas."
+msgid_plural "Mata %d sleepers con esta arma, sumando todas tus partidas."
 msgstr[0] "Erledige %d Schläfer mit dieser Waffe, über alle Runden gezählt."
 msgstr[1] "Erledige %d Schläfer mit dieser Waffe, über alle Runden gezählt."
 
@@ -1028,7 +1028,7 @@ msgid "Fregona de oro"
 msgstr "Goldener Mopp"
 
 #: scripts/datos/logros.gd
-msgid "Mata 10 durmientes a fregonazos en una misma partida."
+msgid "Mata 10 sleepers a fregonazos en una misma partida."
 msgstr "Erledige 10 Schläfer mit dem Mopp in einer einzigen Runde."
 
 #: scripts/datos/logros.gd
@@ -1036,7 +1036,7 @@ msgid "Exterminador"
 msgstr "Kammerjäger"
 
 #: scripts/datos/logros.gd
-msgid "Mata 100 durmientes, sumando todas tus partidas."
+msgid "Mata 100 sleepers, sumando todas tus partidas."
 msgstr "Erledige 100 Schläfer, über alle Runden gezählt."
 
 #: scripts/datos/logros.gd
@@ -1044,7 +1044,7 @@ msgid "Limpieza general"
 msgstr "Frühjahrsputz"
 
 #: scripts/datos/logros.gd
-msgid "Mata 1.000 durmientes, sumando todas tus partidas."
+msgid "Mata 1.000 sleepers, sumando todas tus partidas."
 msgstr "Erledige 1.000 Schläfer, über alle Runden gezählt."
 
 #: scripts/datos/logros.gd
@@ -1052,7 +1052,7 @@ msgid "Pirómano"
 msgstr "Pyromane"
 
 #: scripts/datos/logros.gd
-msgid "Prende fuego a 5 durmientes con un mismo molotov."
+msgid "Prende fuego a 5 sleepers con un mismo molotov."
 msgstr "Zünde 5 Schläfer mit einem einzigen Molotow an."
 
 #: scripts/datos/logros.gd
@@ -1060,7 +1060,7 @@ msgid "Racha imparable"
 msgstr "Nicht zu stoppen"
 
 #: scripts/datos/logros.gd
-msgid "Mata 30 durmientes seguidos sin perder vida."
+msgid "Mata 30 sleepers seguidos sin perder vida."
 msgstr "Erledige 30 Schläfer am Stück, ohne Leben zu verlieren."
 
 #: scripts/datos/logros.gd
@@ -1100,7 +1100,7 @@ msgid "Arsenal completo"
 msgstr "Volles Arsenal"
 
 #: scripts/datos/logros.gd
-msgid "Mata un durmiente con cada arma: la fregona y todas las de la tienda."
+msgid "Mata un sleeper con cada arma: la fregona y todas las de la tienda."
 msgstr "Erledige einen Schläfer mit jeder Waffe: dem Mopp und allen aus dem Waffenladen."
 
 #: scripts/datos/logros.gd
@@ -1288,7 +1288,7 @@ msgid "Tentacular"
 msgstr "Tentakel"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los durmientes de alrededor y los aturde 1 s"
+msgid "Cada 4 s te sale un tentáculo del pecho que aparta a los sleepers de alrededor y los aturde 1 s"
 msgstr "Alle 4 s schießt dir ein Tentakel aus der Brust, der die Schläfer ringsum wegstößt und 1 s betäubt"
 
 #: scripts/datos/mutaciones.gd
@@ -1296,7 +1296,7 @@ msgid "Gastroenteritis"
 msgstr "Gastroenteritis"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 4 s le lanzas un vómito de ácido al durmiente más cercano: deja un charco que quema a los durmientes que lo pisan"
+msgid "Cada 4 s le lanzas un vómito de ácido al sleeper más cercano: deja un charco que quema a los sleepers que lo pisan"
 msgstr "Alle 4 s kotzt du dem nächsten Schläfer Säure entgegen: Die Pfütze verätzt jeden Schläfer, der hineintritt"
 
 #: scripts/datos/mutaciones.gd
@@ -1312,7 +1312,7 @@ msgid "Caníbal"
 msgstr "Kannibale"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada durmiente que matas te cura un 2 % de la vida"
+msgid "Cada sleeper que matas te cura un 2 % de la vida"
 msgstr "Jeder Schläfer, den du erledigst, heilt dich um 2 % deines Lebens"
 
 #: scripts/datos/mutaciones.gd
@@ -1320,7 +1320,7 @@ msgid "Ansiedad"
 msgstr "Panik"
 
 #: scripts/datos/mutaciones.gd
-msgid "Golpeas más rápido cuerpo a cuerpo cuantos más durmientes tengas a la vista (+10 % cada uno, hasta +50 %)"
+msgid "Golpeas más rápido cuerpo a cuerpo cuantos más sleepers tengas a la vista (+10 % cada uno, hasta +50 %)"
 msgstr "Je mehr Schläfer du siehst, desto schneller schlägst du im Nahkampf zu (+10 % pro Schläfer, bis +50 %)"
 
 #: scripts/datos/mutaciones.gd
@@ -1336,7 +1336,7 @@ msgid "Locura"
 msgstr "Wahnsinn"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s gritas tan fuerte que los durmientes de alrededor se desorientan 2 s"
+msgid "Cada 6 s gritas tan fuerte que los sleepers de alrededor se desorientan 2 s"
 msgstr "Alle 6 s schreist du so laut, dass die Schläfer ringsum 2 s lang verwirrt sind"
 
 #: scripts/datos/mutaciones.gd
@@ -1344,7 +1344,7 @@ msgid "Flatulento"
 msgstr "Blähungen"
 
 #: scripts/datos/mutaciones.gd
-msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los durmientes cercanos"
+msgid "Cada 6 s sueltas gases corrosivos que queman y paralizan 2 s a los sleepers cercanos"
 msgstr "Alle 6 s lässt du ätzende Gase ab, die Schläfer in der Nähe verätzen und 2 s lähmen"
 
 #: scripts/datos/objetos.gd
@@ -1360,7 +1360,7 @@ msgid "lo suelta el gordo"
 msgstr "vom Dicken"
 
 #: scripts/datos/objetos.gd
-msgid "lo suelta cualquier durmiente"
+msgid "lo suelta cualquier sleeper"
 msgstr "von jedem Schläfer"
 
 #: scripts/datos/objetos.gd scripts/datos/talentos.gd scripts/ui/inventario/baul_guardar.gd scripts/ui/ordenador.gd
@@ -1464,7 +1464,7 @@ msgid "El glotón"
 msgstr "Der Vielfraß"
 
 #: scripts/datos/skins.gd
-msgid "Quien te hace daño lo paga: un durmiente muere y un jefe pierde un 3 % de vida."
+msgid "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida."
 msgstr "Wer dir wehtut, zahlt dafür: Ein Schläfer stirbt, ein Boss verliert 3 % Leben."
 
 #: scripts/datos/skins.gd
@@ -1496,7 +1496,7 @@ msgid "Mata al jefe de bomberos por primera vez."
 msgstr "Erledige den Feuerwehrchef zum ersten Mal."
 
 #: scripts/datos/skins.gd
-msgid "Un 50 % de las veces, cada durmiente suelta otro billete o más munición."
+msgid "Un 50 % de las veces, cada sleeper suelta otro billete o más munición."
 msgstr "In 50 % der Fälle lässt jeder Schläfer einen weiteren Schein oder mehr Munition fallen."
 
 #: scripts/datos/skins.gd
@@ -1520,7 +1520,7 @@ msgid "Mata al antidisturbios por primera vez."
 msgstr "Erledige den Einsatzpolizisten zum ersten Mal."
 
 #: scripts/datos/skins.gd
-msgid "Los durmientes no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
+msgid "Los sleepers no se despiertan al entrar en su habitación y te ven a la mitad de distancia."
 msgstr "Schläfer wachen nicht auf, wenn du ihr Zimmer betrittst, und sehen dich erst aus halber Entfernung."
 
 #: scripts/datos/skins.gd
@@ -1548,7 +1548,7 @@ msgid "La directora"
 msgstr "Die Personalchefin"
 
 #: scripts/datos/skins.gd
-msgid "«Despido»: el primer golpe a un durmiente que sigue dormido lo mata (a los jefes, no)."
+msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no)."
 msgstr "\"Kündigung\": Dein erster Treffer tötet einen Schläfer, der noch schläft (Bosse nicht)."
 
 #: scripts/datos/skins.gd
@@ -1844,7 +1844,7 @@ msgid "Ninja"
 msgstr "Ninja"
 
 #: scripts/datos/talentos.gd
-msgid "Al acabar una esquiva, golpe en área que mata a los durmientes (como mucho cada 5 s)"
+msgid "Al acabar una esquiva, golpe en área que mata a los sleepers (como mucho cada 5 s)"
 msgstr "Nach dem Ausweichen ein Flächenschlag, der Schläfer tötet (höchstens alle 5 s)"
 
 #: scripts/datos/talentos.gd
@@ -1908,7 +1908,7 @@ msgid "Incendiario"
 msgstr "Brandstifter"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que prendes arden 0,25 s más por punto"
+msgid "Los sleepers que prendes arden 0,25 s más por punto"
 msgstr "Schläfer, die du anzündest, brennen pro Punkt 0,25 s länger"
 
 #: scripts/datos/talentos.gd
@@ -1932,7 +1932,7 @@ msgid "Reacción en cadena"
 msgstr "Kettenreaktion"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren ardiendo revientan y prenden a los de al lado"
+msgid "Los sleepers que mueren ardiendo revientan y prenden a los de al lado"
 msgstr "Schläfer, die brennend sterben, platzen und zünden ihre Nachbarn an"
 
 #: scripts/datos/talentos.gd
@@ -1940,7 +1940,7 @@ msgid "Residuo tóxico"
 msgstr "Giftmüll"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con ácido dejan un charco de ácido que afecta a todos"
+msgid "Los sleepers que mueren con ácido dejan un charco de ácido que afecta a todos"
 msgstr "Schläfer, die mit Säure sterben, hinterlassen eine Säurepfütze, die allen schadet"
 
 #: scripts/datos/talentos.gd
@@ -1948,7 +1948,7 @@ msgid "Pararrayos"
 msgstr "Blitzableiter"
 
 #: scripts/datos/talentos.gd
-msgid "Al durmiente que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
+msgid "Al sleeper que te golpea le salta un rayo que lo aturde y pasa a otro (como mucho cada 3 s)"
 msgstr "Wer dich schlägt, kriegt einen Blitz ab, der betäubt und weiterspringt (höchstens alle 3 s)"
 
 #: scripts/datos/talentos.gd
@@ -1964,7 +1964,7 @@ msgid "Pegajoso"
 msgstr "Klebrig"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes con ácido van un 5 % más lentos por punto"
+msgid "Los sleepers con ácido van un 5 % más lentos por punto"
 msgstr "Schläfer mit Säure sind pro Punkt 5 % langsamer"
 
 #: scripts/datos/talentos.gd
@@ -1972,7 +1972,7 @@ msgid "Alto voltaje"
 msgstr "Hochspannung"
 
 #: scripts/datos/talentos.gd
-msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 durmiente más por punto"
+msgid "El rayo del lanza rayos y el de Pararrayos saltan a 1 sleeper más por punto"
 msgstr "Die Blitze von Blitzwerfer und Blitzableiter springen pro Punkt auf 1 Schläfer mehr über"
 
 #: scripts/datos/talentos.gd
@@ -1980,7 +1980,7 @@ msgid "Mezcla explosiva"
 msgstr "Explosive Mischung"
 
 #: scripts/datos/talentos.gd
-msgid "Los durmientes que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
+msgid "Los sleepers que mueren con dos efectos a la vez (fuego, ácido, rayo o frío) explotan"
 msgstr "Schläfer, die mit zwei Effekten zugleich sterben (Feuer, Säure, Blitz oder Kälte), explodieren"
 
 #: scripts/jefes/antidisturbios.gd
@@ -3032,7 +3032,7 @@ msgid "Una horda enorme avanza por el pasillo... ¡prepárate!"
 msgstr "Eine riesige Horde wälzt sich durch den Flur... mach dich bereit!"
 
 #: scripts/nucleo/guia.gd
-msgid "¡Ese durmiente lleva la llave del %s!"
+msgid "¡Ese sleeper lleva la llave del %s!"
 msgstr "Dieser Schläfer hat den Schlüssel für Wohnung %s!"
 
 #: scripts/nucleo/historia.gd
@@ -3111,7 +3111,7 @@ msgid ""
 "\n"
 "Noche 12. Ya no vuelven a la cama. La piel se les cae a tiras. Se han comido todo lo de los pisos, y al perro del 2ºC. De la escolta solo queda uno.\n"
 "\n"
-"Noche 13. El del 3ºB me ha mordido. Salas los llama «durmientes». Tengo mucho sueño."
+"Noche 13. El del 3ºB me ha mordido. Salas los llama «sleepers». Tengo mucho sueño."
 msgstr ""
 "Nacht 6. Es wirkt. Der aus 1A, der seit Jahren kein Auge zugetan hat, schnarcht um 23:10 Uhr.\n"
 "\n"
@@ -3142,7 +3142,7 @@ msgid ""
 "\n"
 "Esta noche nuestra seguridad precinta el edificio: nadie entra ni sale, tampoco vosotros ni la escolta. El edificio es nuestro y la policía de fuera no puede pasar.\n"
 "\n"
-"El mordisco cambia el ADN del mordido: un durmiente más. No estaba previsto. Ahora forma parte del estudio.\n"
+"El mordisco cambia el ADN del mordido: un sleeper más. No estaba previsto. Ahora forma parte del estudio.\n"
 "\n"
 "Borrad este correo."
 msgstr ""
@@ -3175,7 +3175,7 @@ msgstr "Die Nachtschwärmer"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Cuatro sujetos con dosis alta no se han quedado en durmientes. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
+"Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
 "\n"
 "S-1. La portera. Dosis triple. Sigue fregando.\n"
 "S-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\n"
@@ -3211,7 +3211,7 @@ msgstr "Proband 0"
 
 #: scripts/nucleo/historia.gd
 msgid ""
-"Durmientes: 131, contando al personal. Noctámbulos: 4.\n"
+"Sleepers: 131, contando al personal. Noctámbulos: 4.\n"
 "\n"
 "Sujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n"
 "\n"
@@ -4006,7 +4006,7 @@ msgid "¡¡¡QUÉ SUSTO!!!"
 msgstr "WAS FÜR EIN SCHRECK!!!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡Ha caído el durmiente de la llave! Ha soltado la llave del %s"
+msgid "¡Ha caído el sleeper de la llave! Ha soltado la llave del %s"
 msgstr "Der Schlüsselschläfer ist erledigt! Er hat den Schlüssel für Wohnung %s fallen lassen"
 
 #: scripts/nucleo/partida.gd
@@ -4150,7 +4150,7 @@ msgid "¡¡¡JURARÍA QUE ME ESTABAN MORDIENDO!!!"
 msgstr "ICH SCHWÖRE, DIE HABEN MICH GEBISSEN!!!"
 
 #: scripts/nucleo/partida.gd
-msgid "¡¡¡OTRA VEZ ESE SUEÑO DE DURMIENTES!!!"
+msgid "¡¡¡OTRA VEZ ESE SUEÑO DE SLEEPERS!!!"
 msgstr "SCHON WIEDER DIESER SCHLÄFERTRAUM!!!"
 
 #: scripts/nucleo/partida_guardada.gd
@@ -4170,7 +4170,7 @@ msgid "Si prefieres que Johnny apunte solo, en Opciones → Ayudas está «Dispa
 msgstr "Soll Johnny lieber selbst zielen: Unter Optionen → Hilfen gibt es \"Assistiertes Schießen\"."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano: tú preocúpate de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano: tú preocúpate de moverte."
 msgstr "Johnny zielt und schlägt von selbst auf den nächsten Schläfer: Du musst nur laufen."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4258,11 +4258,11 @@ msgid "Al salir al pasillo"
 msgstr "Im Flur"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un durmiente."
+msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un sleeper."
 msgstr "Betrittst du eine Wohnung, schließt sich die Tür, bis kein Schläfer mehr übrig ist."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La sala del jefe está cerrada con llave: la lleva un durmiente de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
+msgid "La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
 msgstr "Der Bossraum ist abgeschlossen: Den Schlüssel trägt ein Schläfer aus irgendeiner Wohnung. Wenn er fällt, lässt er ihn fallen: Lauf drüber, um ihn aufzuheben."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4346,7 +4346,7 @@ msgid "Al coger el primer billete"
 msgstr "Beim ersten Geldschein"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los durmientes sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
+msgid "Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
 msgstr "Schläfer lassen beim Fallen Scheine fallen, Bosse jede Menge: Lauf drüber, um sie aufzuheben."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4434,7 +4434,7 @@ msgid "Sin munición, Johnny saca el arma de cuerpo a cuerpo."
 msgstr "Ohne Munition zieht Johnny die Nahkampfwaffe."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los durmientes."
+msgid "¡Ojo! Disparar dentro de un apartamento despierta a todos los sleepers."
 msgstr "Vorsicht! Wer in einer Wohnung schießt, weckt alle Schläfer."
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/inventario/banco.gd scripts/ui/inventario/baul.gd scripts/ui/inventario/mochila.gd scripts/ui/tienda_armas.gd
@@ -4454,7 +4454,7 @@ msgid "Mantén {lanzar} para apuntar y suelta para lanzar. Cambia de lanzable co
 msgstr "Halte {lanzar} gedrückt, um zu zielen, und lass los, um zu werfen. Die Wurfwaffe wechselst du mit {cambiar_lanzable}."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los durmientes y explota. Congeladora: los congela."
+msgid "Molotov: fuego. Granada: explota. Atraedora: llama a los sleepers y explota. Congeladora: los congela."
 msgstr "Molotow: Feuer. Granate: explodiert. Köder: lockt die Schläfer an und explodiert. Eisbombe: friert sie ein."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4630,7 +4630,7 @@ msgid "Al encontrar al primero de los apartamentos"
 msgstr "Beim ersten Überlebenden im Mietshaus"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran durmientes por las habitaciones."
+msgid "Al salir del piso con él, la puerta se cierra de golpe: se pone a forzar la cerradura y entran sleepers por las habitaciones."
 msgstr "Wenn du die Wohnung mit ihm verlässt, fällt die Tür zu: Er macht sich daran, das Schloss aufzubrechen, und Schläfer dringen durch die Zimmer ein."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4646,11 +4646,11 @@ msgid "Al encontrar al ferretero"
 msgstr "Beim Fund des Handwerkers"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran durmientes."
+msgid "Se ha atrincherado en el almacén: al limpiar la tienda, se pone a quitar las tablas y entran sleepers."
 msgstr "Er hat sich im Lager verschanzt: Sobald der Laden gesäubert ist, entfernt er die Bretter, und Schläfer strömen herein."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Defiende su puerta: mientras haya un durmiente pegado a ella, no avanza."
+msgid "Defiende su puerta: mientras haya un sleeper pegado a ella, no avanza."
 msgstr "Verteidige seine Tür: Solange ein Schläfer an ihr klebt, kommt er nicht voran."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4666,7 +4666,7 @@ msgid "Está herida y va cojeando: llévala hasta la puerta de las escaleras de 
 msgstr "Sie ist verletzt und humpelt: Bring sie zur Treppentür des Stocks."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Por el camino salen durmientes. No te alejes de ella: si se queda sola, van a por ella."
+msgid "Por el camino salen sleepers. No te alejes de ella: si se queda sola, van a por ella."
 msgstr "Unterwegs tauchen Schläfer auf. Entfern dich nicht von ihr: Wenn sie allein bleibt, gehen sie auf sie los."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4682,7 +4682,7 @@ msgid "Está encerrado en el almacén, detrás de la puerta atascada por el cort
 msgstr "Er ist im Lager eingesperrt, hinter der Tür, die durch den Kurzschluss klemmt: Schalte am Sicherungskasten im Spieleraum den Strom ab, dann geht sie auf."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran durmientes. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
+msgid "No se va sin arreglar el cable pelado: con la tienda a oscuras entran sleepers. Protégelo hasta que acabe, y no vuelvas a dar la luz o dejará de trabajar."
 msgstr "Er geht nicht, ohne das blanke Kabel zu reparieren: Im dunklen Laden kommen Schläfer herein. Beschütze ihn, bis er fertig ist, und schalte den Strom nicht wieder ein, sonst hört er auf zu arbeiten."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4722,7 +4722,7 @@ msgid "Al encontrar a la secretaria"
 msgstr "Beim Fund der Sekretärin"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Está muerta de miedo: acaba con los durmientes de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
+msgid "Está muerta de miedo: acaba con los sleepers de la sala y se abrirá su puerta, pero en cuanto te acerques saldrá corriendo."
 msgstr "Sie hat Todesangst: Erledige die Schläfer im Raum, dann öffnet sich ihre Tür. Aber sobald du näher kommst, rennt sie weg."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4754,7 +4754,7 @@ msgid "Los aspersores llenan el suelo de charcos que resbalan."
 msgstr "Die Sprinkler setzen den Boden voller rutschiger Pfützen."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En algunos cae un cable pelado que da calambrazos a ti y a los durmientes: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
+msgid "En algunos cae un cable pelado que da calambrazos a ti y a los sleepers: ¡llévalos hasta él! Esquivando lo cruzas sin daño."
 msgstr "In manchen fällt ein blankes Kabel herab, das dir und den Schläfern Stromschläge verpasst: Lock sie dorthin! Wenn du ausweichst, kommst du schadlos hindurch."
 
 #: scripts/nucleo/tutoriales.gd
@@ -4930,7 +4930,7 @@ msgid "Al abrir Sujetos"
 msgstr "Beim Öffnen der Probanden"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aquí se apuntan los durmientes y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
+msgid "Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
 msgstr "Hier werden die Schläfer und Bosse notiert, denen du begegnest, mit ihren Fähigkeiten und Fundorten. Die fehlenden stehen mit \"???\" da."
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
@@ -4962,7 +4962,7 @@ msgid "Aquí viven los supervivientes que rescatas, cada uno en su trastero."
 msgstr "Hier wohnen die Überlebenden, die du rettest, jeder in seinem Kellerabteil."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los durmientes en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
+msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
 msgstr "Manche helfen dir, auch wenn sie nicht mitkommen, jeder auf seine Art: ein Medikit zu Beginn, die Schläfer auf der Minikarte, ein billigerer Laden, ein Mopp, der breiter fegt, und Hinweise zum Bossraum."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5034,7 +5034,7 @@ msgid "La cámara frigorífica te frena y te hiela, la cocina quema y el agua de
 msgstr "Der Kühlraum bremst dich und lässt dich erfrieren, die Küche verbrennt dich, und das Wasser in der Elektronik gibt Stromschläge (ihr Sicherungskasten schaltet es ab)."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "También dañan a los durmientes: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
+msgid "También dañan a los sleepers: ¡llévalos hasta ellos! El frío y el fuego se cruzan esquivando sin daño; el agua con corriente, no."
 msgstr "Sie verletzen auch die Schläfer: Lock sie dorthin! Durch Kälte und Feuer kommst du mit Ausweichen schadlos; durch Wasser unter Strom nicht."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5058,7 +5058,7 @@ msgid "Al oír su primer grito"
 msgstr "Wenn du sie zum ersten Mal schreien hörst"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás durmientes: arden en rojo, andan y atacan más rápido y aguantan más."
+msgid "Su grito despierta a toda la tienda y pone furiosos a todos los demás sleepers: arden en rojo, andan y atacan más rápido y aguantan más."
 msgstr "Ihr Schrei weckt den ganzen Laden und macht alle anderen Schläfer rasend: Sie glühen rot, laufen und schlagen schneller und halten mehr aus."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5126,7 +5126,7 @@ msgid "Al quitarte las esposas en la Planta 14"
 msgstr "Wenn du im 14. Stock die Handschellen los bist"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Acaba con todos: los durmientes y también las tropas de élite de Velaria. Ellas solo disparan a los durmientes."
+msgid "Acaba con todos: los sleepers y también las tropas de élite de Velaria. Ellas solo disparan a los sleepers."
 msgstr "Erledige alle: die Schläfer und auch die Elitetruppen von Velaria. Die Truppen schießen nur auf die Schläfer."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5150,7 +5150,7 @@ msgid "No da premios: es para quien busque más reto. Cada mejora se abre al com
 msgstr "Es gibt keine Belohnung: Das ist für alle, die mehr Herausforderung wollen. Jede Stufe wird freigeschaltet, wenn du dieses Gebäude mit der vorherigen abschließt."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "El Reto del día es un garaje con 25 oleadas de durmientes y una condición distinta cada día. Se juega una vez al día en cada edificio."
+msgid "El Reto del día es un garaje con 25 oleadas de sleepers y una condición distinta cada día. Se juega una vez al día en cada edificio."
 msgstr "Die Tagesaufgabe ist eine Tiefgarage mit 25 Wellen Schläfern und jeden Tag einer anderen Bedingung. Du kannst sie einmal am Tag in jedem Gebäude spielen."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5162,7 +5162,7 @@ msgid "Al entrar en el garaje"
 msgstr "Beim Betreten der Tiefgarage"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aguanta 25 oleadas de durmientes, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
+msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
 msgstr "Überstehe 25 Wellen Schläfer, jede härter als die davor. Alle 5 Wellen kommt auch ein Boss des Gebäudes."
 
 #: scripts/nucleo/tutoriales.gd
@@ -5747,7 +5747,7 @@ msgid "La secretaria: la llave está en el suelo de %s"
 msgstr "Die Sekretärin: Der Schlüssel liegt auf dem Boden von %s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "La secretaria: la llave la lleva un durmiente de %s"
+msgid "La secretaria: la llave la lleva un sleeper de %s"
 msgstr "Die Sekretärin: Ein Schläfer in %s hat den Schlüssel"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5864,7 +5864,7 @@ msgid "¡Fuera tablas! Gracias, chaval. Vámonos de aquí"
 msgstr "Bretter weg! Danke, Junge. Nichts wie raus hier"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Va a por los durmientes que ve y les da martillazos (8 de daño)"
+msgid "Va a por los sleepers que ve y les da martillazos (8 de daño)"
 msgstr "Geht auf Schläfer in Sicht los und haut mit dem Hammer zu (8 Schaden)"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5924,11 +5924,11 @@ msgid "¡Gracias! Antes de irnos tengo que arreglar ese cable pelado"
 msgstr "Danke! Bevor wir gehen, muss ich das blanke Kabel da flicken"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Cada 3 s, una descarga deja quieto 1,5 s al durmiente más cercano"
+msgid "Cada 3 s, una descarga deja quieto 1,5 s al sleeper más cercano"
 msgstr "Alle 3 s lähmt ein Stromstoß den nächsten Schläfer für 1,5 s"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Arregla las cámaras de seguridad: el minimapa enseña los durmientes"
+msgid "Arregla las cámaras de seguridad: el minimapa enseña los sleepers"
 msgstr "Repariert die Überwachungskameras: Die Minikarte zeigt die Schläfer"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5944,7 +5944,7 @@ msgid "¡Qué bien limpias! Me voy contigo"
 msgstr "Du putzt echt gut! Ich komme mit"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Lanza un dron que atrae a los durmientes hasta que lo destruyen"
+msgid "Lanza un dron que atrae a los sleepers hasta que lo destruyen"
 msgstr "Startet eine Drohne, die Schläfer anlockt, bis sie zerstört wird"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -5972,7 +5972,7 @@ msgid "¡Qué asco! ¿Y ahora quién friega todo esto?"
 msgstr "Igitt! Und wer wischt das jetzt alles auf?"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Tira lejía a tres durmientes: les haces un 50 % más de daño hasta que mueren"
+msgid "Tira lejía a tres sleepers: les haces un 50 % más de daño hasta que mueren"
 msgstr "Bewirft drei Schläfer mit Bleiche: Du fügst ihnen 50 % mehr Schaden zu, bis sie sterben"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -6983,11 +6983,11 @@ msgstr[0] "%d Batterie"
 msgstr[1] "%d Batterien"
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Barre un abanico muy ancho y echa lejos a los durmientes."
+msgid "Barre un abanico muy ancho y echa lejos a los sleepers."
 msgstr "Fegt einen sehr breiten Fächer und schleudert Schläfer weit weg."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Un golpe fuerte que empuja a los durmientes."
+msgid "Un golpe fuerte que empuja a los sleepers."
 msgstr "Ein harter Schlag, der Schläfer zurückstößt."
 
 #: scripts/ui/inventario/piezas.gd
@@ -6995,7 +6995,7 @@ msgid "Muy rápido, pero hay que arrimarse."
 msgstr "Sehr schnell, aber du musst nah ran."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Lenta, pero un durmiente normal cae de un solo golpe. Llega lejos, recto hacia delante."
+msgid "Lenta, pero un sleeper normal cae de un solo golpe. Llega lejos, recto hacia delante."
 msgstr "Langsam, aber ein normaler Schläfer fällt mit einem einzigen Schlag. Große Reichweite, gerade nach vorn."
 
 #: scripts/ui/inventario/piezas.gd
@@ -7035,11 +7035,11 @@ msgid "Nube helada que no hace daño: enfría a todos hasta congelarlos, y luego
 msgstr "Eiswolke ohne Schaden: kühlt alle ab, bis sie einfrieren, dann erledigst du sie mit einer anderen Waffe. Wird mit Stickstoffflaschen gefüllt."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Rayo continuo que aturde y salta al durmiente de al lado. Se llena con baterías."
+msgid "Rayo continuo que aturde y salta al sleeper de al lado. Se llena con baterías."
 msgstr "Dauerblitz, der betäubt und auf den nächsten Schläfer überspringt. Wird mit Batterien gefüllt."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Se rompe y deja un charco de fuego que quema a los durmientes."
+msgid "Se rompe y deja un charco de fuego que quema a los sleepers."
 msgstr "Zerbricht und hinterlässt eine Feuerpfütze, die Schläfer verbrennt."
 
 #: scripts/ui/inventario/piezas.gd
@@ -7047,11 +7047,11 @@ msgid "Bota, rueda y explota a los 2 segundos."
 msgstr "Hüpft, rollt und explodiert nach 2 Sekunden."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Suena, atrae a los durmientes 3 s y explota."
+msgid "Suena, atrae a los sleepers 3 s y explota."
 msgstr "Lärmt, lockt Schläfer 3 s lang an und explodiert."
 
 #: scripts/ui/inventario/piezas.gd
-msgid "Explota y deja a los durmientes congelados 3 s."
+msgid "Explota y deja a los sleepers congelados 3 s."
 msgstr "Explodiert und friert Schläfer 3 s lang ein."
 
 #: scripts/ui/menu_principal.gd
@@ -7423,7 +7423,7 @@ msgid "Lanzar apuntando solo"
 msgstr "Auto-Zielen beim Werfen"
 
 #: scripts/ui/opciones.gd
-msgid "El molotov, la granada y las arrojadizas van solos al durmiente más cercano que veas. Si no ves ninguno, se lanzan como siempre."
+msgid "El molotov, la granada y las arrojadizas van solos al sleeper más cercano que veas. Si no ves ninguno, se lanzan como siempre."
 msgstr "Molotow, Granate und die anderen Wurfwaffen fliegen von selbst zum nächsten Schläfer in Sicht. Siehst du keinen, wird normal geworfen."
 
 #: scripts/ui/opciones.gd
@@ -7431,7 +7431,7 @@ msgid "Disparo asistido"
 msgstr "Assistiertes Schießen"
 
 #: scripts/ui/opciones.gd
-msgid "Johnny apunta y ataca solo al durmiente más cercano. Tú solo te preocupas de moverte."
+msgid "Johnny apunta y ataca solo al sleeper más cercano. Tú solo te preocupas de moverte."
 msgstr "Johnny zielt und schlägt von selbst auf den nächsten Schläfer. Du musst dich nur bewegen."
 
 #: scripts/ui/opciones.gd
@@ -7859,7 +7859,7 @@ msgid "Elige un arma: se paga con los dólares ahorrados."
 msgstr "Wähle eine Waffe: Bezahlt wird mit den gesparten Dollar."
 
 #: scripts/ui/ordenador.gd
-msgid "%s: no hace daño, su nube congela a los durmientes; depósito de %d s que se llena con %s."
+msgid "%s: no hace daño, su nube congela a los sleepers; depósito de %d s que se llena con %s."
 msgstr "%s: kein Schaden, die Wolke friert Schläfer ein; Tank für %d s, gefüllt mit %s."
 
 #: scripts/ui/ordenador.gd
@@ -8055,7 +8055,7 @@ msgid "Sonámbulos"
 msgstr "Schlafwandler"
 
 #: scripts/ui/ordenador.gd
-msgid "Durmientes"
+msgid "Sleepers"
 msgstr "Schläfer"
 
 #: scripts/ui/ordenador.gd
@@ -8315,7 +8315,7 @@ msgid "Al encontrar a la recepcionista"
 msgstr "Beim Fund der Empfangsdame"
 
 #, sin-usar
-msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran durmientes por las puertas del vestíbulo."
+msgid "Quiere abrir los tornos de la entrada con su tarjeta: mientras tanto, entran sleepers por las puertas del vestíbulo."
 msgstr "Sie will die Drehkreuze am Eingang mit ihrer Karte öffnen: Währenddessen dringen Schläfer durch die Türen der Eingangshalle ein."
 
 #, sin-usar
@@ -8327,7 +8327,7 @@ msgid "La recepcionista: la llave está en el suelo de %s"
 msgstr "Die Empfangsdame: Der Schlüssel liegt auf dem Boden von %s"
 
 #, sin-usar
-msgid "La recepcionista: la llave la lleva un durmiente de %s"
+msgid "La recepcionista: la llave la lleva un sleeper de %s"
 msgstr "Die Empfangsdame: Ein Schläfer in %s hat den Schlüssel"
 
 #, sin-usar
@@ -8363,7 +8363,7 @@ msgid "¡Por fin alguien vivo! Abro los tornos y nos vamos"
 msgstr "Endlich jemand Lebendiges! Ich öffne die Drehkreuze, und wir hauen ab"
 
 #, sin-usar
-msgid "Te avisa con un «¡Detrás!» cuando un durmiente va a pegarte por la espalda"
+msgid "Te avisa con un «¡Detrás!» cuando un sleeper va a pegarte por la espalda"
 msgstr "Ruft „Hinter dir!“, wenn dich ein Schläfer von hinten erwischen will"
 
 #, sin-usar
@@ -8383,7 +8383,7 @@ msgid "Friega por donde pasa: quita los charcos de veneno, de ácido y los que r
 msgstr "Wischt, wo sie langgeht: entfernt Gift-, Säure- und rutschige Pfützen"
 
 #, sin-usar
-msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran durmientes. Protégelo hasta que acabe."
+msgid "No se va sin copiar los archivos de Velaria: la puerta se cierra y entran sleepers. Protégelo hasta que acabe."
 msgstr "Er geht nicht, ohne die Velaria-Dateien zu kopieren: Die Tür schließt sich, und Schläfer dringen ein. Beschütze ihn, bis er fertig ist."
 
 #, sin-usar
@@ -8439,7 +8439,7 @@ msgid "¡Gracias! Pero no me voy sin los archivos de Velaria"
 msgstr "Danke! Aber ohne Velarias Dateien gehe ich nicht"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s"
 msgstr "Alle 4 s hackt er das Hirn des nächsten Schläfers und friert ihn 1 s ein"
 
 #, sin-usar
@@ -8459,7 +8459,7 @@ msgid "Está encerrada en el cuarto de la limpieza, lleno de gas. Para abrirlo, 
 msgstr "Sie ist in der Putzkammer eingesperrt, die voller Gas ist. Um sie zu öffnen, schließ die drei Ventile der Abteilung: Stell dich vor jedes einzelne."
 
 #, sin-usar
-msgid "Cada válvula silba al cerrarse y despierta frenéticos a los durmientes de cerca."
+msgid "Cada válvula silba al cerrarse y despierta frenéticos a los sleepers de cerca."
 msgstr "Jedes Ventil pfeift beim Schließen und weckt die Schläfer in der Nähe in Raserei."
 
 #, sin-usar
@@ -8471,7 +8471,7 @@ msgid "En el primer departamento con peligro"
 msgstr "In der ersten gefährlichen Abteilung"
 
 #, sin-usar
-msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los durmientes que llegan al borde salen volando."
+msgid "Los ventanales rotos te arrastran hacia fuera: crúzalos pegado a las mesas. Los sleepers que llegan al borde salen volando."
 msgstr "Die zerbrochenen Fensterfronten ziehen dich nach draußen: Geh dicht an den Tischen vorbei. Schläfer, die den Rand erreichen, fliegen hinaus."
 
 #, sin-usar
@@ -8479,7 +8479,7 @@ msgid "Si una cámara te ve, salta la alarma y llegan refuerzos: rómpela de un 
 msgstr "Wenn dich eine Kamera sieht, geht der Alarm los und Verstärkung kommt: Zerschieß sie vorher mit einem Schuss."
 
 #, sin-usar
-msgid "El gas duerme a los durmientes, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
+msgid "El gas duerme a los sleepers, pero despiertan frenéticos. A ti no te hace nada; una válvula lo corta."
 msgstr "Das Gas schläfert die Schläfer ein, aber sie wachen rasend wieder auf. Dir tut es nichts; ein Ventil dreht es ab."
 
 #, sin-usar
@@ -8511,7 +8511,7 @@ msgid "¡Ay! El programa de copia ha hecho saltar las cámaras"
 msgstr "Au weia! Das Kopierprogramm hat die Kameras ausgelöst"
 
 #, sin-usar
-msgid "Cada 4 s, se cuela en el cerebro del durmiente más cercano y lo deja quieto 1 s; las cámaras no le ven"
+msgid "Cada 4 s, se cuela en el cerebro del sleeper más cercano y lo deja quieto 1 s; las cámaras no le ven"
 msgstr "Alle 4 s hackt er das Hirn des nächsten Schläfers und friert ihn 1 s ein; Kameras sehen ihn nicht"
 
 #, sin-usar

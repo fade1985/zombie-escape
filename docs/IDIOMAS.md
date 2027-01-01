@@ -48,6 +48,10 @@ Reglas:
    igual: «¿¿¿ME HE VUELTO A DORMIR EN EL TRABAJO???». En los demás idiomas, con los suyos: «THE KEY!!!», «LA CLÉ !!!»,
    «钥匙！！！».
 
+8. **Los enemigos normales se llaman «sleepers», también en español** (el dueño, 1 ene 2027; antes, «durmientes», y antes, «zombis»): «un sleeper», «los
+   sleepers». En los demás idiomas siguen con su palabra (*Schläfer*, *dormeur*, *adormecido*, *спящий*, *沉睡者*). En el código y en los archivos siguen
+   siendo `durmiente_…` y `zombi_…`: esos nombres van en las partidas guardadas y no se cambian.
+
 ### Tablas de datos (`const`)
 
 En una `const` no se puede llamar a `Idioma.t`. Los textos se dejan en español en la tabla, se **marcan** con
