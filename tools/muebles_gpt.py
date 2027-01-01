@@ -643,6 +643,18 @@ MUEBLES = {
     "valvula_cerrada": ("assets/sources/planta-madre-gpt/valvula-cerrada-gpt.webp", "assets/sprites/valvula-riego-cerrada.png", 26, 56, False),
     "valvula_abierta": ("assets/sources/planta-madre-gpt/valvula-abierta-gpt.webp", "assets/sprites/valvula-riego-abierta.png", 26, 56, False),
     "valvula_envuelta": ("assets/sources/planta-madre-gpt/valvula-envuelta-gpt.webp", "assets/sprites/valvula-riego-envuelta.png", 26, 56, False),
+    # Los del salón de trofeos del piso del cazador (1 ene 2027, el dueño; de sus fotos): la chimenea (sin llamas: el fuego, chimenea.gd),
+    # el oso disecado, el sofá de cuero, la mesa de tronco, el mueble con la tele de tubo y la lámpara de astas; el ciervo y el jabalí
+    # van colgados en la pared (mapa.gd, PANELES_TIENDA; por eso se guardan al doble, al final) y la piel de oso, en el suelo (dibujar_fondo)
+    "cazachimenea": ("assets/sources/cazador-gpt/salon-muebles/chimenea-gpt.webp", "assets/sprites/mueble-cazachimenea.png", 74, 68, True),
+    "cazaoso": ("assets/sources/cazador-gpt/salon-muebles/oso-gpt.webp", "assets/sprites/mueble-cazaoso.png", 28, 64, True, (), "negro"),
+    "cazasofa": ("assets/sources/cazador-gpt/salon-muebles/sofa-gpt.webp", "assets/sprites/mueble-cazasofa.png", 68, 33, True),
+    "cazamesa": ("assets/sources/cazador-gpt/salon-muebles/mesa-gpt.webp", "assets/sprites/mueble-cazamesa.png", 54, 25, True),
+    "cazatele": ("assets/sources/cazador-gpt/salon-muebles/tele-gpt.webp", "assets/sprites/mueble-cazatele.png", 66, 50, True),
+    "cazalampara": ("assets/sources/cazador-gpt/salon-muebles/lampara-gpt.webp", "assets/sprites/mueble-cazalampara.png", 20, 58, True, (), "negro"),
+    "cazaciervo": ("assets/sources/cazador-gpt/salon-muebles/ciervo-gpt.webp", "assets/sprites/mueble-cazaciervo.png", 34, 40, False, (), "negro"),
+    "cazajabali": ("assets/sources/cazador-gpt/salon-muebles/jabali-gpt.webp", "assets/sprites/mueble-cazajabali.png", 26, 34, False),
+    "cazaalfombra": ("assets/sources/cazador-gpt/salon-muebles/alfombra-gpt.webp", "assets/sprites/mueble-cazaalfombra.png", 76, 60, False),
 }
 
 
@@ -830,3 +842,10 @@ if "pufprobador" in (sys.argv[1:] or ["pufprobador"]) and "destrozado" not in MU
             if al and max(r, g, b) > 120:
                 px[x, y] = (r, int(g * 0.95), int(b * 0.86), al)
     puf.save(ruta)
+
+# los trofeos colgados del salón del cazador, al doble sin mezclar: los paneles de pared se pintan a la mitad (mapa.gd, paneles_de_pared) y
+# así sus píxeles miden lo mismo que los de los muebles
+for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cazaciervo", "cazajabali")]:
+    ruta = MUEBLES[nombre][1]
+    trofeo = Image.open(ruta)
+    trofeo.resize((trofeo.width * 2, trofeo.height * 2), Image.NEAREST).save(ruta)

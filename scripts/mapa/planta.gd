@@ -111,7 +111,7 @@ static var departamento_forzado := ""
 # salen en uno de los ordenadores ya dibujados de sus salas ("salas": en qué muebles y en qué habitación de cada una). El
 # invernadero y la Zona de residuos no tienen ninguno: por eso, donde solo caben dos salas, no salen juntas (salas_de_torre)
 const TELE_EN := {
-	"apartamentos": {"tienda": "", "mueble": "tv", "sala": "salon"},
+	"apartamentos": {"tienda": "", "muebles": ["tv", "cazatele"], "sala": "salon"},   # (la segunda, la del piso del cazador)
 	"centro": {"tienda": "electronica", "mueble": "telespared3", "sala": "tienda"},
 	"torre": {"salas": {
 		"especimenes": {"muebles": ["panelmandos", "panelmandos_detras"], "sala": "tienda"},

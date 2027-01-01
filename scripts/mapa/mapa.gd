@@ -264,6 +264,8 @@ const FELPUDO := preload("res://assets/sprites/felpudo.png")   # el de las puert
 const FELPUDO_PORTAL := preload("res://assets/sprites/felpudo-portal.png")   # el de la puerta de la calle, en la planta baja
 const SUCIEDAD_SUELO := preload("res://assets/sprites/suciedad-suelo.png")   # la capa de suciedad de las salas destrozadas de la tienda de ropa (dibujar_fondo)
 const ALFOMBRA_PROBADOR := preload("res://assets/sprites/alfombra-probador.png")   # la de los probadores de la tienda de ropa (dibujar_fondo)
+const ALFOMBRA_CAZADOR := preload("res://assets/sprites/mueble-cazaalfombra.png")   # la piel de oso del salón del cazador (dibujar_fondo)
+const CHIMENEA := preload("res://scripts/mapa/chimenea.gd")
 const ALFOMBRA_JOYERIA := preload("res://assets/sprites/mueble-joyaalfombra.png")   # la persa de la sala de venta de la joyería (dibujar_fondo): 176 × 104 unidades
 const REJILLA_CHICA := preload("res://assets/sprites/suelo-rejilla-chica.png")   # la del incinerador de la morgue (dibujar_fondo; tools/suelo_rejilla.py)
 const FELPUDO_CENTRO := preload("res://assets/sprites/felpudo-centro.png")   # el de la entrada del centro comercial (galería)
@@ -884,6 +886,14 @@ func dibujar_fondo(lienzo: Node2D) -> void:
 			var y_alfombra: float = s.f0 + (7.5 if sitio.apt.get("lado", "abajo") == "abajo" else 4.25)
 			lienzo.draw_texture_rect(ALFOMBRA_JOYERIA, Rect2(Vector2(roundf((s.c0 + s.ancho / 2.0) * 16 - tam.x / 2.0),
 				roundf(y_alfombra * 16 - tam.y / 2.0)), tam), false)
+	# la piel de oso del salón de trofeos del cazador (1 ene 2027, el dueño; de GPT, tools/muebles_gpt.py), delante de la chimenea: se pisa.
+	# Con la puerta abajo, más arriba: la pared de las habitaciones de debajo tapa las tres últimas filas del salón
+	if sitio.get("apt", {}).get("especial", "") == "cazador":
+		for s in sitio.apt.salas:
+			if s.uso == "salon":
+				var y_oso: float = s.f0 + (4.95 if sitio.apt.entrada.lado == "abajo" else 5.8)
+				lienzo.draw_texture(ALFOMBRA_CAZADOR, Vector2(roundf((s.c0 + 17.0) * 16 - ALFOMBRA_CAZADOR.get_width() / 2.0),
+					roundf(y_oso * 16 - ALFOMBRA_CAZADOR.get_height() / 2.0)))
 	# las rejillas del suelo del incinerador de la morgue de la torre, que queman (22 dic, el dueño; peligros/fogones_suelo.gd)
 	for d in sitio.get("peligros", []):
 		if d.tipo == "fogones_suelo":
@@ -982,7 +992,10 @@ func poner_muros() -> void:
 # (mueble-camaraevaporador.png, de tools/muebles_supermercado_gpt.py), en el hueco entre las dos estanterías de en medio en la
 # normal, y en la inversa, a la derecha de la puerta, antes de las estanterías. Con "alto" detrás, colgado arriba, bajo la moldura (y
 # con un número después, esos píxeles de la cara más abajo)
-const PANELES_TIENDA := {"servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
+const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trofeos del salón del cazador: "<uso>-<apt.especial>"
+	"abajo": [["mueble-cazajabali", 10.0, "alto", 1], ["mueble-cazaciervo", 25.0, "alto"]],
+	"arriba": [["mueble-cazajabali", 27.6, "alto", 1], ["mueble-cazaciervo", 24.0, "alto"]],
+}, "servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
 	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
 	"arriba": [["mueble-serrejilla", 11.5, "alto", 8]],
 }, "climatizacion-servidores": {
@@ -1049,7 +1062,8 @@ func paneles_de_pared(cara: Node2D, sala: int) -> Array:
 	if sala < 0 or sala >= sitio.apt.salas.size():
 		return lista
 	var s: Dictionary = sitio.apt.salas[sala]
-	var clave: String = sitio.get("tienda", "") if s.uso == "tienda" else "%s-%s" % [s.uso, sitio.get("tienda", "")]
+	var de: String = sitio.get("tienda", "")
+	var clave: String = de if s.uso == "tienda" else "%s-%s" % [s.uso, sitio.apt.get("especial", "") if de == "" else de]
 	for p in PANELES_TIENDA.get(clave, {}).get(sitio.apt.entrada.lado, []):
 		if p[0] == "":
 			continue
@@ -1127,6 +1141,8 @@ func poner_caras() -> void:
 			if sitio.has("tienda") and sitio.has("apt"):
 				cara.adornos += paneles_de_pared(cara, sala)
 				cara.adornos += rejillas_laboratorio(cara, sala)
+			elif sitio.get("apt", {}).get("especial", "") != "":   # (el piso del cazador: sus trofeos)
+				cara.adornos += paneles_de_pared(cara, sala)
 			# (y en el cuarto de la limpieza de Recursos Humanos, donde se encierra la limpiadora de noche: planta.gd)
 			if sitio.get("apt", {}).get("tipo", "") == "portera" or sala == sitio.get("cuarto_limpieza", -1) \
 					or (sitio.get("tienda", "") == "vertedero" and sitio.apt.salas.any(func(s): return s.id == sala and s.uso == "utiles")):   # no-tr
@@ -1342,7 +1358,9 @@ func poner_muebles() -> void:
 			tele_salon = TELE_SALON.new()
 			tele_salon.montar(sitio.tele, mueble, m.w)
 			mueble.add_child(tele_salon)
-		if (m.tipo == "lamp" or m.tipo == "nightstand") and not m.get("apagada", false):
+		if m.tipo == "cazachimenea":
+			poner_chimenea(mueble, m)
+		if m.tipo in ["lamp", "nightstand", "cazalampara"] and not m.get("apagada", false):
 			poner_lampara(mueble, m)   # (las apagadas, sin luz ni brillo: solo el dibujo)
 		if Catalogo.MUEBLES.get(m.tipo, {}).has("luz"):
 			poner_luz_de_color(mueble, m, Catalogo.MUEBLES[m.tipo].luz)
@@ -1526,13 +1544,36 @@ func poner_lampara(mueble: Node2D, m: Dictionary) -> void:
 	luz.semilla = fposmod(sin(m.x * 12.9898 + m.y * 78.233) * 43758.5453, 1.0)
 	var apartamento: bool = sitio.tipo in ["apartamento", "jefe"] and sitio.get("tienda", "") == ""
 	luz.parpadea = apartamento or m.tipo == "nightstand" or luz.semilla < 0.2
-	luz.alto = 72.0 if m.tipo == "lamp" else 56.0
-	luz.radio = 210.0 if m.tipo == "lamp" else 150.0
+	luz.alto = {"lamp": 72.0, "cazalampara": 102.0}.get(m.tipo, 56.0)   # (la de astas del cazador, más alta)
+	luz.radio = 150.0 if m.tipo == "nightstand" else 210.0
 	luz.mapa = self
 	luz.zona = m.zona
 	if sitio.has("apt"):   # en un apartamento, solo alumbra su habitación (y las tapas de los muros)
 		luz.get_node("LuzCosas").range_item_cull_mask = Luz.CAPA_COSAS | Luz.capa_sala(m.zona)
 	mueble.add_child(luz)
+
+
+# El fuego de la chimenea del cazador (chimenea.gd) y su luz naranja, que llena el salón: una lámpara sin bombilla, delante del poyete
+# (sin la sombra de la chimenea, que la dejaría a oscuras, como en las lámparas)
+func poner_chimenea(mueble: Node2D, m: Dictionary) -> void:
+	mueble.get_node("Sombra").free()
+	var luz := LAMPARA.instantiate()
+	luz.alto = 60.0
+	luz.radio = 300.0
+	luz.suelo = Vector2(0, 24)
+	luz.mapa = self
+	luz.zona = m.zona
+	luz.get_node("LuzCosas").range_item_cull_mask = Luz.CAPA_COSAS | Luz.capa_sala(m.zona)
+	mueble.add_child(luz)
+	luz.get_node("Bombilla").visible = false
+	for nombre in ["LuzSuelo", "LuzCosas"]:   # no-tr (nombres de nodo)
+		luz.get_node(nombre).color = Color(1.0, 0.62, 0.3)
+	var fuego := CHIMENEA.new()
+	fuego.name = "Fuego"   # no-tr
+	fuego.luz = luz
+	fuego.mapa = self
+	fuego.zona = m.zona
+	mueble.add_child(fuego)
 
 
 # (27 nov, el dueño) La luz de color que echan en el suelo de delante los muebles que lucen (Catalogo.MUEBLES "luz": los puestos de la sala

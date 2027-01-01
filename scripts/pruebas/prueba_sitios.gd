@@ -411,20 +411,31 @@ func probar_piso_cazador() -> void:
 		hechos.append(lado)
 		print("Cazador (puerta %s): %s" % [lado, " · ".join(apt.salas.map(func(s): return "%s %d×%d" % [s.nombre, s.ancho, s.fondo]))])
 		var faltan := []
+		var pedidos := 0
 		var estan: Array = sitio.muebles.map(func(m): return [m.zona, m.tipo])
 		for s in apt.salas:
+			pedidos += Catalogo.SALAS["%s-cazador" % s.uso].colocados[lado].size()
 			for c in Catalogo.SALAS["%s-cazador" % s.uso].colocados[lado]:
 				var en := estan.find([s.id, c[0]])
 				if en < 0:
 					faltan.append("%s (%s)" % [c[0], s.nombre])
 				else:
 					estan.remove_at(en)
-		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · muebles %d (esperado: 0, mientras no tenga los suyos)" % [
-			lado, faltan, sitio.zombis.size(), sitio.muebles.size()])
+		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · muebles %d (esperado: %d)" % [
+			lado, faltan, sitio.zombis.size(), sitio.muebles.size(), pedidos])
+		if lado == "arriba":   # la tele, encendida, como la de las noticias
+			for m in sitio.muebles:
+				if m.tipo == "cazatele":
+					m.tele = true
+					sitio.tele = {"estado": "encendida"}
 		sitio.limpio = true   # sin zombis: aquí se mira el piso
 		await montar(idx, 0, false)
 		await get_tree().create_timer(0.4).timeout
 		Captura.foto("captura-cazador-%s-entrada.png" % lado)
+		var fuegos: int = mapa.muebles.filter(func(m): return m.has_node("Fuego")).size()
+		var luces: int = mapa.muebles.filter(func(m): return m.datos.tipo == "cazalampara" and not m.has_node("Sombra")).size()
+		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 2 y %s: si le ha tocado a este piso)" % [
+			lado, fuegos, luces, mapa.tele_salon != null, sitio.has("tele")])
 		var red: RID = mapa.get_node("Navegacion").get_navigation_map()
 		var desde: Vector2 = johnny.position
 		var llega := []

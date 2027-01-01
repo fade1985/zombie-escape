@@ -1132,9 +1132,11 @@ en una línea.
   demás (60×24 casillas), con dos filas de estancias anchas, para que luzca la pared de arriba: el salón de trofeos con la tele (34×10) y el
   dormitorio (21×10); debajo, la cocina (24×9), el pasillo con la entrada (20×9) y el baño (10×9), con su puerta al dormitorio. Sin cepos
   ni enemigo propio: solo ambiente, con los zombis de siempre. El salón y el dormitorio ya
-  tienen su pared de piedra y su tarima, la cocina, sus tablas de pino y sus losas, el baño, su piedra redondeada y sus losas claras, y el pasillo, su pared encalada y su tarima de roble claro (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). Está vacío (`<uso>-cazador` en
-  `Catalogo.SALAS`) hasta que tenga sus muebles, de GPT: chimenea con ciervo, oso disecado, mesa de despiece, arcón congelador, cama
-  de troncos y armero. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
+  tienen su pared de piedra y su tarima, la cocina, sus tablas de pino y sus losas, el baño, su piedra redondeada y sus losas claras, y el pasillo, su pared encalada y su tarima de roble claro (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). El salón ya tiene
+  sus muebles, de GPT (`caza*` en `Catalogo.MUEBLES`, `tools/muebles_gpt.py`): chimenea con su fuego y su luz (`mapa/chimenea.gd`, con las
+  llamas de `Llamas.llama`; no quema), oso disecado, sofá, mesa, dos lámparas de astas y el mueble con la tele, que puede dar las noticias
+  (`cazatele` en `Planta.TELE_EN` y `tele_salon.gd`); el ciervo y el jabalí, colgados (`Mapa.PANELES_TIENDA`, `"salon-cazador"`), y la piel
+  de oso, en el suelo (`dibujar_fondo`). Los demás siguen vacíos (`<uso>-cazador` en `Catalogo.SALAS`) hasta que tengan los suyos. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
   Prueba: `--piso-cazador`.
   `apartamento.gd` da cada piso, que es siempre el mismo (dibujado con letras en `PLANO_PASILLO`, volteado cuando la
   puerta da arriba; sus muebles, solo los puestos a mano: `colocados` en `catalogo.gd`, por ahora el dormitorio de matrimonio con la

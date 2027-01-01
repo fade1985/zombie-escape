@@ -18,6 +18,7 @@ const POLIGONO := preload("res://scripts/efectos/poligono.gd")   # (no un Polygo
 # Electrónica nueva (mueble-telespared3.png, 104 × 136, de GPT: un píxel por unidad), la tele grande de la balda del medio
 const PANTALLAS := {
 	"tv": [Rect2(-16, -64, 32, 22), 4.0, 84.0],
+	"cazatele": [Rect2(-22, -92, 42, 30), 4.0, 100.0],   # (la del salón del cazador, 1 ene 2027)
 	"telespared3": [Rect2(12, -82, 32, 18), 1.0, 136.0],
 	# los ordenadores de Torre Velaria (31 dic, el dueño: los que ya estaban dibujados)
 	"panelmandos": [Rect2(-10, -86, 10, 12), 0.0, 98.0],

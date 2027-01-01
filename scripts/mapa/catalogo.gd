@@ -30,6 +30,14 @@ const MUEBLES := {
 	"tv":         {"len": 64,  "dep": 40,  "paredes": "",      "archivo": "salon/tele"},
 	"bookshelf":  {"len": 42,  "dep": 34,  "paredes": "",      "archivo": "salon/estanteria"},
 	"lamp":       {"len": 30,  "dep": 30,  "paredes": "todas", "archivo": "comun/lampara"},
+	# los del salón de trofeos del piso del cazador (1 ene 2027, el dueño; de sus fotos, GPT: tools/muebles_gpt.py). La chimenea lleva su
+	# fuego aparte (chimenea.gd); la cabeza de ciervo y la de jabalí van colgadas (mapa.PANELES_TIENDA) y la piel de oso, en el suelo
+	"cazachimenea": {"len": 148, "dep": 40, "paredes": "", "archivo": "cazador/chimenea-gpt"},
+	"cazaoso":      {"len": 56,  "dep": 32, "paredes": "", "archivo": "cazador/oso-gpt"},
+	"cazasofa":     {"len": 136, "dep": 50, "paredes": "", "archivo": "cazador/sofa-gpt"},
+	"cazamesa":     {"len": 108, "dep": 30, "paredes": "", "archivo": "cazador/mesa-gpt"},
+	"cazatele":     {"len": 132, "dep": 40, "paredes": "", "archivo": "cazador/tele-gpt"},
+	"cazalampara":  {"len": 30,  "dep": 30, "paredes": "", "archivo": "cazador/lampara-gpt"},
 	"counter":    {"len": 158, "dep": 50,  "paredes": "",      "archivo": "cocina/encimera"},
 	"fridge":     {"len": 44,  "dep": 58,  "paredes": "",      "archivo": "cocina/nevera"},
 	"stove":      {"len": 56,  "dep": 50,  "paredes": "",      "archivo": "cocina/fogon"},
@@ -824,9 +832,14 @@ const SALAS := {
 	"pasillo": {"muebles": [], "cuantos": [0, 0]},
 	# el pasillo de dentro de un piso (apartamento.gd: PLANO_PASILLO), con su recibidor: sin muebles
 	"pasillo-piso": {"muebles": [], "cuantos": [0, 0]},
-	# El piso del cazador (Apartamento.PLANO_CAZADOR): vacío (el dueño, 1 ene 2027), a la espera de sus propios muebles, de GPT.
+	# El piso del cazador (Apartamento.PLANO_CAZADOR): el salón de trofeos, con sus muebles (el dueño, 1 ene 2027; lo colgado, en
+	# mapa.PANELES_TIENDA, y la alfombra, en mapa.dibujar_fondo); los demás, vacíos a la espera de los suyos, de GPT.
 	# Al voltearlo, las puertas de arriba cambian de estancia: por eso irán aparte los de "abajo" y los de "arriba"
-	"salon-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"salon-cazador": {"colocados": {
+		"abajo": [["cazalampara", 1.2], ["cazatele", 5.0], ["cazaoso", 13.0], ["cazachimenea", 17.0], ["cazasofa", 25.0],
+			["cazamesa", 25.0, "libre", 4.0], ["cazalampara", 30.5]],
+		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazachimenea", 17.0], ["cazasofa", 24.0],
+			["cazamesa", 24.0, "libre", 4.0], ["cazalampara", 32.6]]}},
 	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"dormitorio-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"bano-cazador": {"colocados": {"abajo": [], "arriba": []}},
