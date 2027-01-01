@@ -824,31 +824,13 @@ const SALAS := {
 	"pasillo": {"muebles": [], "cuantos": [0, 0]},
 	# el pasillo de dentro de un piso (apartamento.gd: PLANO_PASILLO), con su recibidor: sin muebles
 	"pasillo-piso": {"muebles": [], "cuantos": [0, 0]},
-	# El piso del cazador (Apartamento.PLANO_CAZADOR): de momento, con muebles de los que ya hay, en el sitio de los suyos (la
-	# chimenea con el ciervo, el oso, el arcón, la mesa de despiece, la cama de troncos y el armero, por hacer). Al voltearlo, las
-	# puertas de arriba cambian de estancia: por eso el salón y el dormitorio llevan algún mueble menos
-	"salon-cazador": {"colocados": {
-		"abajo": [["lamp", 0.6], ["bookcase", 3.0], ["storageshelf", 10.5], ["lamp", 13.3], ["tv", 17.0], ["lamp", 20.7], ["storageshelf", 23.5], ["lamp", 33.4],
-			["sofaback", 17.0, "libre", 4.0], ["kitchentable", 7.0, "libre", 5.5], ["plant", 7.0], ["bookcase", 29.5]],
-		"arriba": [["lamp", 0.6], ["bookcase", 3.0], ["storageshelf", 10.5], ["lamp", 13.3], ["tv", 17.0], ["lamp", 20.7], ["storageshelf", 23.5], ["lamp", 33.4],
-			["sofaback", 17.0, "libre", 4.0], ["kitchentable", 7.0, "libre", 5.5]],
-	}},
-	"cocina-cazador": {"colocados": {
-		"abajo": [["counter", 3.0], ["fridge", 9.3], ["stove", 11.1], ["counter", 14.7], ["fridge", 19.0], ["boxstack", 22.0], ["kitchentable", 12.0, "libre", 5.0]],
-		"arriba": [["counter", 3.0], ["fridge", 9.3], ["stove", 11.1], ["counter", 14.7], ["fridge", 19.0], ["boxstack", 22.0], ["kitchentable", 12.0, "libre", 4.0]],
-	}},
-	"dormitorio-cazador": {"colocados": {
-		"abajo": [["wardrobe", 1.6], ["nightstand", 8.1], ["doublebed", 10.5], ["nightstand", 12.9], ["desk", 15.6], ["bookcase", 18.8], ["storageshelf", 5.2]],
-		"arriba": [["wardrobe", 1.6], ["nightstand", 8.1], ["doublebed", 10.5], ["nightstand", 12.9], ["desk", 15.2], ["plant", 20.0]],
-	}},
-	"bano-cazador": {"colocados": {
-		"abajo": [["showertray", 1.0, "libre", 0.5], ["staffsink", 2.5, "derecha"], ["stafftoilet", 6.0, "derecha"]],
-		"arriba": [["showertray", 1.0, "libre", 0.5], ["staffsink", 2.5, "derecha"], ["stafftoilet", 5.2, "derecha"]],
-	}},
-	"pasillo-cazador": {"colocados": {
-		"abajo": [["lockers", 9.5], ["lamp", 12.0], ["bookshelf", 18.5]],
-		"arriba": [["lockers", 9.5], ["lamp", 12.0], ["bookshelf", 18.5]],
-	}},
+	# El piso del cazador (Apartamento.PLANO_CAZADOR): vacío (el dueño, 1 ene 2027), a la espera de sus propios muebles, de GPT.
+	# Al voltearlo, las puertas de arriba cambian de estancia: por eso irán aparte los de "abajo" y los de "arriba"
+	"salon-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"dormitorio-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"bano-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"pasillo-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	# Las salas de las tiendas del centro comercial (tienda.gd), fijas desde la M77: "<uso>-<tipo de tienda>" ("tienda-
 	# supermercado", "cocina-restaurante", "bano-farmacia"...), cada una solo con sus "colocados" (Muebles.de_tienda)
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, Tienda.PLANOS). La sala de venta, sin muebles de momento: se irán

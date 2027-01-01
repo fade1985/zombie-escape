@@ -419,8 +419,8 @@ func probar_piso_cazador() -> void:
 					faltan.append("%s (%s)" % [c[0], s.nombre])
 				else:
 					estan.remove_at(en)
-		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · televisores %d (esperado: 1)" % [
-			lado, faltan, sitio.zombis.size(), sitio.muebles.filter(func(m): return m.tipo == "tv").size()])
+		print("Cazador (puerta %s): muebles quitados por estorbar %s (esperado: []) · zombis %d (esperado: más de 15) · muebles %d (esperado: 0, mientras no tenga los suyos)" % [
+			lado, faltan, sitio.zombis.size(), sitio.muebles.size()])
 		sitio.limpio = true   # sin zombis: aquí se mira el piso
 		await montar(idx, 0, false)
 		await get_tree().create_timer(0.4).timeout
