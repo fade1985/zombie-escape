@@ -2107,7 +2107,7 @@ func soltar_llave_cazador(donde: Vector2) -> void:
 	var cosa := BILLETE.new()
 	cosa.name = "LlaveCazador"   # no-tr (nombre de nodo)
 	cosa.johnny = johnny
-	cosa.icono = MAPA.LLAVE
+	cosa.icono = preload("res://assets/sprites/objeto-llave-cazador.png")
 	cosa.tamano = 1.0
 	cosa.a_oscuras = true
 	cosa.position = donde

@@ -1422,6 +1422,15 @@ func probar_cazador() -> void:
 		johnny.position = mapa.cosas.get_node("LlaveCazador").position
 	print("Combate: coge la llave en %.2f s (esperado: que la coja)" % await hasta(func(): return mapa.sitio.get("llave_cazador", false), 3.0))
 	foto_cazador("9-llave")
+	# un cepo abierto y otro cerrado, con luz, para ver sus dibujos
+	for i in 2:
+		var suelto: Node2D = c.CEPO.new()
+		suelto.position = johnny.position + Vector2(70 + 75 * i, 0)
+		mapa.add_child(suelto)
+		if i == 1:
+			suelto.cerrar()
+	await get_tree().create_timer(0.3).timeout
+	foto_cazador("10-cepos")
 	await get_tree().create_timer(0.1).timeout
 	get_tree().quit()
 

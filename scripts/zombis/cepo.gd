@@ -1,9 +1,11 @@
 # Un cepo del cazador (zombi_cazador.gd): se queda abierto en el suelo y se cierra con el primero que lo pisa, el cazador o Johnny.
 #   - Él se queda atrapado y, entonces sí, se le puede hacer daño.
 #   - Johnny, también: sin poder andar un momento (johnny.atrapado). Con el dash se cruza por encima sin que salte.
-# Al ponerlo no salta con el cazador hasta que se aparta. Dibujo provisional, hecho aquí: se cambiará por uno de GPT.
+# Al ponerlo no salta con el cazador hasta que se aparta. Abierto, el dibujo de GPT (tools/muebles_gpt.py); cerrado, uno
+# provisional hecho aquí, hasta que llegue el suyo.
 extends Node2D
 
+const ABIERTO := preload("res://assets/sprites/cepo-abierto.png")
 const PISA := 20.0         # a esta distancia salta con Johnny...
 const PISA_EL := 26.0      # ...y con el cazador (más de lejos: que no lo esquive por un pelo al doblar un mueble)
 const A_OSCURAS := preload("res://escenas/luces/suelo_a_oscuras.gdshader")
@@ -13,20 +15,6 @@ const DANO := 8
 const SE_VA := 2.5         # lo que tarda en desaparecer, ya cerrado
 const PIES := Vector2(0, 18)   # del centro de un personaje a sus pies
 const COLORES := {"o": Color("#17141f"), "g": Color("#8d93a1"), "c": Color("#c9ced8"), "s": Color("#555b69"), "r": Color("#7a4a2c")}
-const ABIERTO := [
-	"....o..o..o..o....",
-	"..oocoocoocoocoo..",
-	".ogcggcggcggcggco.",
-	"oggooooooooooooggo",
-	"ogo....ossso...ogo",
-	"ogo...osgggso..ogo",
-	"ogo...osgggso..ogo",
-	"ogo....ossso...ogo",
-	"oggooooooooooooggo",
-	".ogcggcggcggcggco.",
-	"..oocoocoocoocoo..",
-	"....o..o..o..o....",
-]
 const CERRADO := [
 	"..................",
 	"..................",
@@ -48,7 +36,7 @@ var suelto := false        # si el cazador ya se ha apartado de él
 var t := 0.0
 var dibujo: Sprite2D
 var brillo: Sprite2D       # la copia que se ve un poco en las zonas oscuras, como la de la munición (efectos/billete.gd)
-static var dibujos := {}
+static var hecho: ImageTexture   # el cerrado, ya hecho
 
 
 func _ready() -> void:
@@ -97,17 +85,16 @@ func cerrar() -> void:
 
 
 func pintar() -> void:
-	dibujo.texture = hacer_dibujo("cerrado" if cerrado else "abierto")
+	dibujo.texture = dibujo_cerrado() if cerrado else ABIERTO
 	brillo.texture = dibujo.texture
 
 
-static func hacer_dibujo(cual: String) -> ImageTexture:
-	if not dibujos.has(cual):
-		var filas: Array = CERRADO if cual == "cerrado" else ABIERTO
-		var img := Image.create(filas[0].length(), filas.size(), false, Image.FORMAT_RGBA8)
-		for y in filas.size():
-			for x in filas[y].length():
-				if COLORES.has(filas[y][x]):
-					img.set_pixel(x, y, COLORES[filas[y][x]])
-		dibujos[cual] = ImageTexture.create_from_image(img)
-	return dibujos[cual]
+static func dibujo_cerrado() -> Texture2D:
+	if not hecho:
+		var img := Image.create(CERRADO[0].length(), CERRADO.size(), false, Image.FORMAT_RGBA8)
+		for y in CERRADO.size():
+			for x in CERRADO[y].length():
+				if COLORES.has(CERRADO[y][x]):
+					img.set_pixel(x, y, COLORES[CERRADO[y][x]])
+		hecho = ImageTexture.create_from_image(img)
+	return hecho

@@ -89,11 +89,12 @@ characters, strong but lean build with broad shoulders. Green skin, glowing purp
 beard. He wears a plain black cap, a red and black checkered flannel shirt with big squares, blue jeans with a brown belt and black boots. He holds
 one small hatchet in each hand, arms hanging down at his sides, slightly away from the body, both hatchet heads pointing down."
 
-El cepo (abierto y cerrado) y la llave: con GPT, sin gastar PixelLab.
+El cepo abierto y la llave, ya con GPT (`py tools/muebles_gpt.py cepo_abierto objeto_llave_cazador`). Falta el cepo cerrado, provisional en `cepo.gd`: el dueño
+lo quiere con las dos mandíbulas a medio cerrar y hueco para la pierna (el primero de GPT tenía una sola).
 
 ## Lo que falta
 
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. Su dibujo, cuando dé el visto bueno al texto y al coste; luego, quitar el prestado y las hachas de `hachas_cazador.gd`.
-3. El cepo y la llave.
+3. El cepo cerrado.
 4. El bestiario, aligerar las luces del piso en la web y decidir cada cuánto sale en la partida.
