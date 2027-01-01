@@ -1,12 +1,13 @@
 """Las paredes y los suelos del piso del cazador (1 ene 2027, el dueño), de GPT (assets/sources/cazador-gpt/), reducidos mezclando
 colores, como los muebles (tools/muebles_gpt.py). mapa.gd los usa por ESTILO_FIJO ("<uso>-cazador").
-De momento, el salón de trofeos: bloques de piedra caliza con rodapié de nogal y tarima de roble envejecido.
+El salón de trofeos, bloques de piedra caliza y tarima de roble envejecido; el dormitorio, piedra oscura y tarima color miel. El
+rodapié, en los dos, de nogal.
 
   py tools/piso_cazador_gpt.py   → assets/sprites/pared-, techo- y suelo-<uso>-cazador.png (y sus .json)
 Después, importar en Godot (--headless --path . --import).
 """
 import json
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 
 FUENTES = 'assets/sources/cazador-gpt/'
 CARPETA = 'assets/sprites/'
@@ -33,9 +34,15 @@ def reducir(im, ancho, alto, a_lo_hondo):
     return grande.resize((ancho * 3, alto * n), Image.LANCZOS).crop((ancho, y, ancho * 2, y + alto))
 
 
-def pared(uso, origen, ancho):
-    """La cara de la pared, 48 de alto. Se repite seguida, sin espejo: las piedras del borde empalman y en espejo se notaba"""
-    tira = reducir(Image.open(FUENTES + origen).convert('RGB'), ancho, 48, False)
+def pared(uso, origen, ancho, desde=0, juntas=False):
+    """La cara de la pared, 48 de alto. Se repite seguida, sin espejo: las piedras del borde empalman y en espejo se notaba.
+    "desde": se quita lo de arriba de la imagen, para que las piedras salgan más grandes; "juntas": las engorda antes de reducir,
+    si son más finas que un píxel, para que no se pierdan"""
+    im = Image.open(FUENTES + origen).convert('RGB')
+    im = im.crop((0, desde, im.width, im.height))
+    if juntas:
+        im = im.filter(ImageFilter.MinFilter(3))
+    tira = reducir(im, ancho, 48, False)
     medio = tira.crop((0, 0, ancho, 42)).resize((1, 1), Image.BOX).getpixel((0, 0))
     for x in range(ancho):   # la última fila, más oscura, donde la pared se junta con el suelo
         tira.putpixel((x, 47), tuple(int(v * 0.72) for v in tira.getpixel((x, 47))))
@@ -56,3 +63,6 @@ def suelo(uso, origen, lado, corrido=0):
 if __name__ == '__main__':
     pared('salon', 'salon-pared-gpt.webp', 72)
     suelo('salon', 'salon-suelo-gpt.webp', 128, 4)
+    # el dormitorio: piedra oscura de varios tonos y tarima de roble color miel
+    pared('dormitorio', 'dormitorio-pared-gpt.webp', 128, 233, True)
+    suelo('dormitorio', 'dormitorio-suelo-gpt.webp', 128, 4)

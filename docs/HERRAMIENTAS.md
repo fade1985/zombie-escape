@@ -894,7 +894,7 @@ ya no usa nadie están en `tools/viejos/`.
 - **El inventario en la mochila (M100):** `inventario_gpt.py` reduce como los muebles la mochila (la de la referencia
   vaciada por GPT; la ensancha o estrecha para que su forro caiga donde van las casillas y escribe su `MOCHILA_EN`), el
   papel de la ficha, la cinta de los títulos y la etiqueta de la llave (`assets/sources/inventario/` → `assets/ui/inventario-*.png`).
-- **Texturas:** `textura_suelo.py`, `textura_pared.py`, `textura_tapa.py`, `suelo_salon.py` (el suelo de nogal del salón), `piso_cazador_gpt.py` (la pared de piedra y la tarima del salón de trofeos del piso del cazador, de GPT: la pared se repite seguida, sin espejo, y el suelo se corre media línea para que las juntas caigan en un píxel justo), `suelo_rejilla.py` (el suelo de rejillas de la cocina del cocinero: un panel por cuadro del damero), `azotea_gpt.py` (la azotea
+- **Texturas:** `textura_suelo.py`, `textura_pared.py`, `textura_tapa.py`, `suelo_salon.py` (el suelo de nogal del salón), `piso_cazador_gpt.py` (la pared de piedra y la tarima del salón de trofeos y del dormitorio del piso del cazador, de GPT: la pared se repite seguida, sin espejo; si las piedras salen pequeñas, se usa solo la parte de abajo de la imagen (`desde`) y se engordan las juntas (`juntas`), y el suelo se corre media línea para que las juntas caigan en un píxel justo), `suelo_rejilla.py` (el suelo de rejillas de la cocina del cocinero: un panel por cuadro del damero), `azotea_gpt.py` (la azotea
   entera, de GPT; ver `FONDOS.md`).
 - **Iconos:** `icono_*.py` (los objetos son todos de PixelLab, 32×32: ya no queda ninguno hecho con código),
   `hacer_casillas.py`, `recortes_bestiario.py`.
