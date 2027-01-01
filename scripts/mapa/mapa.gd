@@ -1080,6 +1080,15 @@ const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trof
 const NEON_PARED := ["taquillas-electronica", "tienda-electronica"]   # (y, desde el 27 nov, su sala de venta)
 
 
+# La sangre de las paredes del piso del cazador, a mano, en los huecos que dejan los muebles y lo colgado (1 ene 2027, el dueño):
+# [qué sangre-pared-N, el centro en casillas de la sala, cuánto por debajo de lo alto de la pared, en píxeles]
+const SANGRE_PARED := {
+	"salon-cazador": {"abajo": [[3, 21.4, 6], [8, 28.1, 14]], "arriba": [[3, 20.6, 6]]},
+	"dormitorio-cazador": {"abajo": [[7, 2.3, 3]]},
+	"cocina-cazador": {"abajo": [[9, 15.5, 12]], "arriba": [[9, 12.9, 8]]},
+}
+
+
 # Los paneles de PANELES_TIENDA que caen en esta cara (la de arriba de la sala de venta, o de otra sala con "<uso>-<tienda>"), con su sombra
 func paneles_de_pared(cara: Node2D, sala: int) -> Array:
 	var lista := []
@@ -1088,6 +1097,11 @@ func paneles_de_pared(cara: Node2D, sala: int) -> Array:
 	var s: Dictionary = sitio.apt.salas[sala]
 	var de: String = sitio.get("tienda", "")
 	var clave: String = de if s.uso == "tienda" else "%s-%s" % [s.uso, sitio.apt.get("especial", "") if de == "" else de]
+	for p in SANGRE_PARED.get(clave, {}).get(sitio.apt.entrada.lado, []):   # (primero: lo colgado, por encima)
+		var mancha: Texture2D = load("res://assets/sprites/sangre-pared-%d.png" % p[0])
+		var x: float = (s.c0 + p[1]) * CASILLA - cara.position.x
+		if x >= 0.0 and x <= cara.ancho:
+			lista.append({"dibujo": mancha, "x": floorf(x / 2.0 - mancha.get_width() / 2.0), "y": p[2] - cara.alto / 2.0})
 	for p in PANELES_TIENDA.get(clave, {}).get(sitio.apt.entrada.lado, []):
 		if p[0] == "":
 			continue
@@ -2068,9 +2082,10 @@ const MANCHAS_PASILLO := 12   # sangre-suelo-1.png ... -12.png
 const SALPICON_COLORES := [Color("#b8141a", 0.95), Color("#8a0d12", 0.95), Color("#d2302a", 0.9)]
 func manchas_del_pasillo() -> void:
 	for s in sitio.apt.salas:
-		if s.uso != "pasillo" or not s.get("tipo", "") in ["piso", "cazador"]:
-			continue
-		manchas_en_sala(s, 41, -1)
+		if s.uso == "pasillo" and s.get("tipo", "") in ["piso", "cazador"]:
+			manchas_en_sala(s, 41, -1)
+		elif s.get("tipo", "") == "cazador":   # (1 ene 2027, el dueño) el piso del cazador, entero: sus suelos no llevan sangre pintada
+			manchas_en_sala(s, 41, -3)
 
 
 # La sangre de las salas de una tienda que están destrozadas (Tienda.TIPOS "destrozada": el aseo, los probadores y el almacén de la
@@ -2084,12 +2099,15 @@ func manchas_de_las_salas() -> void:
 			manchas_en_sala(s, 53, -2)
 
 
-# Las manchas de sangre de una sala (cuantas = -1: de 6 a 8, como el pasillo de un piso; -2: según lo grande que sea la sala)
+# Las manchas de sangre de una sala (cuantas = -1: de 6 a 8, como el pasillo de un piso; -2: según lo grande que sea la sala; -3: las
+# del piso del cazador, menos, y donde se vean: ni debajo de un mueble ni en las tres últimas filas que tapa la pared de las de abajo)
 func manchas_en_sala(s: Dictionary, semilla: int, cuantas: int) -> void:
 	var dado := RandomNumberGenerator.new()
 	dado.seed = int(sitio.get("surtido", 0)) + semilla + s.id
 	var casillas := []
-	for f in range(s.f0, s.f0 + s.fondo):
+	var del_cazador := cuantas == -3
+	var tapadas := 3 if del_cazador and s.f0 + s.fondo < filas - 3 else 0
+	for f in range(s.f0, s.f0 + s.fondo - tapadas):
 		for c in range(s.c0, s.c0 + s.ancho):
 			if dueno[f * cols + c] == s.id:
 				casillas.append(Vector2(c, f))
@@ -2099,7 +2117,16 @@ func manchas_en_sala(s: Dictionary, semilla: int, cuantas: int) -> void:
 		cuantas = dado.randi_range(6, 8)
 	elif cuantas == -2:
 		cuantas = clampi(roundi(casillas.size() / 20.0) + dado.randi_range(0, 1), 2, 7)
+	elif del_cazador:
+		cuantas = clampi(roundi(s.ancho * s.fondo / 50.0) + dado.randi_range(0, 1), 2, 7)
 	var lejos := 5.0 if s.uso == "pasillo" else 3.5   # (las salas de las tiendas, más pequeñas: los charcos, más juntos)
+	var estorbos := []
+	if del_cazador:
+		if s.uso != "bano":
+			lejos = 5.0
+		for m in sitio.muebles:   # (el hueco de cada mueble y lo que su dibujo tapa por encima)
+			if m.zona == s.id:
+				estorbos.append(Muebles.hueco(m).grow_individual(0, 40, 0, 0))
 	for intento in 300:
 		if puestas.size() >= cuantas or casillas.is_empty() or dibujos.is_empty():
 			break
@@ -2116,6 +2143,8 @@ func manchas_en_sala(s: Dictionary, semilla: int, cuantas: int) -> void:
 			tam = Vector2(tam.y, tam.x)
 		var pos := (casilla + Vector2(0.5, 0.5)) * CASILLA
 		var hueco := Rect2(pos - tam / 2.0, tam)
+		if estorbos.any(func(e): return e.intersects(hueco.grow(-6.0))):
+			continue
 		var cabe := true
 		for f in range(floori(hueco.position.y / CASILLA), floori((hueco.end.y - 1.0) / CASILLA) + 1):
 			for c in range(floori(hueco.position.x / CASILLA), floori((hueco.end.x - 1.0) / CASILLA) + 1):
