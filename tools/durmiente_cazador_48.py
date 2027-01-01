@@ -174,6 +174,79 @@ ARRIBA, ABAJO, IZQ, DER = (0, -1), (0, 1), (-1, 0), (1, 0)
 NO, NE, SO, SE = (-1, -1), (1, -1), (-1, 1), (1, 1)
 
 
+# Al poner el cepo, las manos van libres (el dueño) y las hachas, colgadas a la espalda: asoman por los hombros.
+# Por fotograma: lo que se borra de las de las manos, y la pierna o la bota que tapaban.
+LIBRES = {
+    ('south', 1): ([(12, 55, 31, 68)], []), ('south', 2): ([(15, 62, 29, 77), (28, 71, 36, 77)], []),
+    ('south', 3): ([(15, 62, 29, 77), (28, 72, 36, 77)], []), ('south', 5): ([(15, 62, 29, 77), (28, 71, 36, 77)], []),
+    ('south', 6): ([(15, 62, 32, 76)], []), ('south', 7): ([(15, 59, 31, 75)], []),
+    ('south-east', 1): ([(34, 56, 41, 66), (55, 52, 70, 67)], [(34, 57, 38, 62, 'vaquero')]),
+    ('south-east', 2): ([(40, 59, 49, 69), (57, 52, 72, 68)], [(44, 59, 49, 66, 'vaquero'), (44, 67, 49, 69, 'bota')]),
+    ('south-east', 3): ([(41, 67, 53, 82), (56, 60, 72, 76)], [(45, 67, 51, 69, 'bota')]),
+    ('south-east', 4): ([(41, 67, 53, 82), (55, 60, 72, 76)], [(45, 67, 51, 69, 'bota')]),
+    ('south-east', 6): ([(40, 66, 53, 82), (56, 60, 72, 76)], [(44, 66, 51, 69, 'bota')]),
+    ('south-east', 7): ([(37, 63, 43, 76), (54, 60, 70, 75)], []),
+    ('east', 2): ([(43, 60, 52, 66), (53, 55, 65, 74), (50, 55, 52, 60), (47, 66, 52, 69)], [(42, 61, 47, 66, 'vaquero'), (47, 67, 51, 69, 'bota')]),
+    ('east', 3): ([(46, 62, 51, 66), (52, 58, 67, 75)], []),
+    ('east', 4): ([(50, 63, 55, 77), (55, 61, 70, 77)], []),
+    ('east', 6): ([(50, 63, 55, 77), (54, 61, 70, 77)], []),
+    ('east', 7): ([(45, 62, 51, 66), (52, 57, 67, 75), (48, 66, 51, 69)], [(47, 67, 51, 69, 'bota')]),
+    ('east', 8): ([(41, 59, 63, 69), (48, 55, 63, 60)], [(41, 60, 46, 66, 'vaquero'), (41, 67, 47, 69, 'bota')]),
+    ('north-east', 1): ([(59, 53, 73, 71), (50, 62, 56, 69)], []), ('north-east', 2): ([(60, 55, 74, 74), (52, 67, 57, 74)], []),
+    ('north-east', 3): ([(61, 55, 74, 74), (52, 67, 57, 74)], []), ('north-east', 4): ([(61, 55, 74, 74), (51, 67, 57, 74)], []),
+    ('north-east', 6): ([(60, 54, 73, 72), (51, 65, 56, 72)], []), ('north-east', 7): ([(56, 53, 70, 70), (48, 58, 51, 63)], []),
+    ('north', 1): ([(14, 55, 23, 70, True), (24, 55, 32, 70)], []), ('north', 2): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []),
+    ('north', 3): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []), ('north', 5): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []),
+    ('north', 6): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []), ('north', 7): ([(14, 57, 23, 71, True), (24, 57, 31, 71)], []),
+}
+# dónde está la gorra en cada uno: su borde izquierdo, el derecho y lo más alto
+GORRA = {('south', 1): (35, 48, 27), ('south', 2): (35, 48, 40), ('south', 3): (35, 48, 41), ('south', 5): (35, 48, 40), ('south', 6): (35, 48, 33), ('south', 7): (35, 48, 27),
+         ('south-east', 1): (37, 50, 24), ('south-east', 2): (39, 52, 31), ('south-east', 3): (42, 55, 39), ('south-east', 4): (43, 56, 40), ('south-east', 6): (42, 55, 38), ('south-east', 7): (39, 52, 31),
+         ('east', 2): (39, 52, 27), ('east', 3): (41, 54, 31), ('east', 4): (44, 57, 35), ('east', 6): (44, 57, 36), ('east', 7): (41, 54, 30), ('east', 8): (37, 50, 24),
+         ('north-east', 1): (43, 56, 33), ('north-east', 2): (48, 60, 40), ('north-east', 3): (49, 61, 41), ('north-east', 4): (49, 61, 41), ('north-east', 6): (44, 57, 37), ('north-east', 7): (38, 51, 27),
+         ('north', 1): (35, 48, 32), ('north', 2): (35, 48, 41), ('north', 3): (35, 48, 42), ('north', 5): (35, 48, 42), ('north', 6): (35, 48, 40), ('north', 7): (35, 48, 32)}
+
+
+# de espaldas, las manos quedaban huecas al quitar los mangos: dónde empieza cada una (la derecha, en espejo)
+MANOS = {1: (27, 59), 2: (28, 69), 3: (28, 69), 5: (28, 69), 6: (28, 67), 7: (27, 60)}
+MANO = ('BVVVVB', 'BVVVvB', 'BVvVvB', 'BvVvvB', '.BBBB.')
+
+
+def con_manos(f, k):
+    x0, y0 = MANOS[k]
+    tinta = {'B': (0, 0, 0, 255), 'V': (139, 160, 90, 255), 'v': (88, 112, 60, 255)}
+    for lado in (lambda x: x, lambda x: 83 - x):
+        for y in range(y0 - 4, 80):                         # por encima de la mano, solo las motas sueltas de fuera
+            for x in range(12, x0 + 4 if y >= y0 else 27):
+                f.putpixel((lado(x), y), (0, 0, 0, 0))
+        for j, fila in enumerate(MANO):
+            for i, c in enumerate(fila):
+                if c in tinta:
+                    f.putpixel((lado(x0 - 1 + i), y0 + j), tinta[c])
+    return f
+
+
+def a_la_espalda(d, k):
+    izq, der, t = GORRA[d, k]
+    borra, rellena = LIBRES[d, k]
+    if d in ('south', 'north'):
+        borra = borra + [(83 - x1, y0, 83 - x0, y1, *q) for x0, y0, x1, y1, *q in borra]
+    if d == 'south':
+        h = [((izq, t + 18), NO, SO, 2, 'detras'), ((der, t + 18), NE, SE, 2, 'detras')]
+    elif d == 'south-east':
+        h = [((izq, t + {1: 16, 2: 14, 7: 14}.get(k, 10)), NO, SO, 2, 'detras')]
+        if k == 1:                                          # inclinado, la otra la tapa la cabeza
+            h.append(((der, t + 18), NE, SE, 2, 'detras'))
+    elif d == 'east':
+        h = [((izq + (-1 if k in (4, 6) else 1), t + {3: 14, 4: 11, 6: 11, 7: 14}.get(k, 17)), NO, SO, 2, 'detras')]
+    elif d == 'north-east':
+        h = [((izq + 3, t + 22) if k in (1, 7) else (izq, t + 16), NO, SO, 3, 'delante')]
+    else:
+        y = t + (20 if k in (1, 7) else 14)
+        h = [((41, y), NO, SO, 4, 'delante'), ((42, y), NE, SE, 4, 'delante')]
+    return borra, h, rellena
+
+
 def par(borra, h):   # de frente y de espaldas, lo mismo a los dos lados
     voltea = lambda v: (-v[0], v[1])
     return (borra + [(83 - x1, y0, 83 - x0, y1, *t) for x0, y0, x1, y1, *t in borra],
@@ -213,37 +286,6 @@ HACHAS = {
     ('hachazo', 'north', 4): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 62), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 5): par([(25, 59, 33, 67), (25, 68, 31, 71)], ((32, 61), SO, SE, 1, 'detras')),
     ('hachazo', 'north', 7): par([(25, 57, 33, 67)], ((32, 59), SO, SE, 1, 'detras')),
-    # al poner el cepo, las hachas quedan planas a los lados, con las manos en el suelo
-    ('poner', 'south', 1): par([(12, 55, 25, 68)], ((25, 59), IZQ, ABAJO, 3, 'detras')),
-    ('poner', 'south', 2): par([(15, 62, 29, 76)], ((29, 69), IZQ, ABAJO, 2, 'detras')),
-    ('poner', 'south', 3): par([(15, 62, 29, 76)], ((29, 70), IZQ, ABAJO, 2, 'detras')),
-    ('poner', 'south', 5): par([(15, 62, 29, 76)], ((29, 69), IZQ, ABAJO, 2, 'detras')),
-    ('poner', 'south', 6): par([(15, 62, 30, 76)], ((30, 67), IZQ, ABAJO, 3, 'detras')),
-    ('poner', 'south', 7): par([(15, 59, 30, 75)], ((28, 60), SO, SE, 1, 'detras')),
-    ('poner', 'south-east', 1): ([(56, 52, 70, 67)], [((35, 58), ABAJO, DER, 1, 'delante'), ((56, 54), SE, SO, 1, 'detras')]),
-    ('poner', 'south-east', 2): ([(58, 52, 72, 68)], [((41, 62), DER, ABAJO, 1, 'delante'), ((59, 59), DER, ABAJO, 3, 'detras')]),
-    ('poner', 'south-east', 3): ([(44, 69, 52, 82), (57, 60, 72, 76)], [((42, 70), DER, ABAJO, 2, 'delante'), ((57, 66), DER, ABAJO, 3, 'detras')]),
-    ('poner', 'south-east', 4): ([(44, 69, 52, 82), (56, 60, 72, 76)], [((42, 70), DER, ABAJO, 2, 'delante'), ((56, 67), DER, ABAJO, 3, 'detras')]),
-    ('poner', 'south-east', 6): ([(44, 68, 52, 82), (57, 60, 72, 76)], [((42, 69), DER, ABAJO, 2, 'delante'), ((57, 66), DER, ABAJO, 3, 'detras')]),
-    ('poner', 'south-east', 7): ([(37, 68, 43, 76), (55, 60, 70, 75)], [((38, 64), SE, SO, 1, 'delante'), ((55, 62), SE, SO, 1, 'detras')]),
-    ('poner', 'east', 2): ([(53, 55, 65, 74), (51, 55, 52, 64)], [((51, 58), DER, ABAJO, 3, 'detras'), ((45, 62), DER, ABAJO, 3, 'delante')]),
-    ('poner', 'east', 3): ([(53, 58, 67, 75), (52, 69, 52, 75)], [((53, 61), DER, ABAJO, 3, 'detras'), ((48, 64), DER, ABAJO, 3, 'delante')]),
-    ('poner', 'east', 4): ([(52, 61, 70, 77)], [((56, 64), DER, ABAJO, 3, 'detras'), ((50, 67), DER, ABAJO, 3, 'delante')]),
-    ('poner', 'east', 6): ([(51, 61, 70, 77)], [((55, 64), DER, ABAJO, 3, 'detras'), ((50, 67), DER, ABAJO, 3, 'delante')]),
-    ('poner', 'east', 7): ([(53, 57, 67, 75), (52, 69, 52, 75)], [((52, 60), DER, ABAJO, 3, 'detras'), ((47, 64), DER, ABAJO, 3, 'delante')]),
-    ('poner', 'east', 8): ([(51, 55, 63, 72)], [((50, 58), DER, ABAJO, 2, 'detras'), ((43, 61), DER, ABAJO, 2, 'delante')]),
-    ('poner', 'north-east', 1): ([(60, 53, 73, 71)], [((60, 62), DER, ABAJO, 1, 'detras')]),
-    ('poner', 'north-east', 2): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
-    ('poner', 'north-east', 3): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
-    ('poner', 'north-east', 4): ([(61, 55, 74, 74)], [((61, 66), DER, ABAJO, 1, 'detras')]),
-    ('poner', 'north-east', 6): ([(60, 54, 73, 72)], [((60, 64), DER, ABAJO, 1, 'detras')]),
-    ('poner', 'north-east', 7): ([(56, 53, 70, 70)], [((57, 59), DER, ABAJO, 2, 'detras')]),
-    ('poner', 'north', 1): par([(14, 55, 23, 70, True), (24, 55, 27, 70)], ((27, 61), IZQ, ABAJO, 1, 'detras')),
-    ('poner', 'north', 2): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
-    ('poner', 'north', 3): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
-    ('poner', 'north', 5): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
-    ('poner', 'north', 6): par([(14, 64, 27, 77)], ((28, 70), IZQ, ABAJO, 1, 'detras')),
-    ('poner', 'north', 7): par([(14, 57, 23, 71, True), (24, 57, 26, 71)], ((26, 61), IZQ, ABAJO, 1, 'detras')),
 }
 
 
@@ -294,6 +336,9 @@ def abre(anim, d, k):
         f = ojos_en(f, OJOS[anim, d][k], d == 'east')
     else:
         f = ojos_de_frente(f) if d == 'south' else ojos(f, d)
+    if anim == 'poner':
+        f = cambia(f, *a_la_espalda(d, k))
+        return con_manos(f, k) if d == 'north' else f
     if (anim, d, k) in HACHAS:
         return cambia(f, *HACHAS[anim, d, k])
     if anim != 'correr':

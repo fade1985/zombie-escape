@@ -2,10 +2,12 @@
 fotograma: PixelLab la cambia de tamaño y de forma en cada animación. La usa tools/durmiente_cazador_48.py.
 
 cambia(f, borra, hachas): quita las de PixelLab de los rectángulos `borra` (x0, y0, x1, y1; deja la piel, la camisa y los vaqueros, salvo con un quinto valor: todo) y pone las
-nuestras: (mano, hacia dónde va la cabeza, hacia dónde mira el filo, largo del mango, 'detras' o 'delante' del cuerpo)."""
+nuestras: (mano, hacia dónde va la cabeza, hacia dónde mira el filo, largo del mango, 'detras' o 'delante' del cuerpo).
+`rellena` (x0, y0, x1, y1, 'vaquero' o 'bota') pinta lo que tapaban las quitadas."""
 from PIL import Image
 N = (0, 0, 0, 0)
 TINTA = {'B': (5, 2, 2, 255), 'W': (235, 235, 240, 255), 'g': (72, 72, 68, 255), 'd': (62, 70, 74, 255), 'm': (106, 78, 56, 255)}
+TELA = {'vaquero': ((49, 74, 93, 255), (42, 62, 80, 255)), 'bota': ((28, 27, 26, 255), (38, 38, 36, 255))}
 RECTA = ["BBB.......",   # mango hacia abajo y filo a la izquierda
          "BWBBBBBBB.",
          "BWWggggdB.",
@@ -83,7 +85,7 @@ def sin_motas(f):   # los puntos sueltos de hasta cinco píxeles
                     f.putpixel(q, N)
 
 
-def cambia(f, borra, hachas):
+def cambia(f, borra, hachas, rellena=()):
     f, quitados = f.copy(), set()
     for x0, y0, x1, y1, *todo in borra:
         for y in range(y0, y1 + 1):
@@ -94,6 +96,10 @@ def cambia(f, borra, hachas):
     borde = [q for q in quitados if any(cuerpo_suyo(f.getpixel((q[0] + a, q[1] + b))) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
     for q in borde:
         f.putpixel(q, TINTA['B'])
+    for x0, y0, x1, y1, que in rellena:                     # la pierna o la bota que tapaba el hacha
+        for x, y in quitados:
+            if x0 <= x <= x1 and y0 <= y <= y1:
+                f.putpixel((x, y), TELA[que][(x // 2 + y // 3) % 2])
     for y in range(f.height):                               # el blanco que quede de las suyas (menos la hebilla del cinturón)
         for x in range(f.width):
             c = f.getpixel((x, y))
