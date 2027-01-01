@@ -429,12 +429,18 @@ func probar_piso_cazador() -> void:
 					m.tele = true
 					sitio.tele = {"estado": "encendida"}
 		sitio.limpio = true   # sin zombis: aquí se mira el piso
+		planta.cientifico = {}   # (sin la página del dosier, que se abriría y lo dejaría todo en pausa)
+		var rescatados: Array = Guardado.cargar().rescatados.duplicate()
+		Guardado.cambiar(func(x): x.rescatados = ["policia"])   # (con alguien en los trasteros, la nevera y la encimera se abren)
 		await montar(idx, 0, false)
+		Guardado.cambiar(func(x): x.rescatados = rescatados)
+		print("Cazador (puerta %s): con comida, se pueden abrir %s (esperado: cazanevera y cazafregadero)" % [lado, mapa.muebles.filter(
+			func(m): return m.datos.tipo in Objetos.MUEBLES_CON_COMIDA and m.has_node("Zona")).map(func(m): return m.datos.tipo)])
 		await get_tree().create_timer(0.4).timeout
 		Captura.foto("captura-cazador-%s-entrada.png" % lado)
 		var fuegos: int = mapa.muebles.filter(func(m): return m.has_node("Fuego")).size()
 		var luces: int = mapa.muebles.filter(func(m): return m.datos.tipo in ["cazalampara", "cazamesilla"] and not m.has_node("Sombra")).size()
-		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 4 y %s: si le ha tocado a este piso)" % [
+		print("Cazador (puerta %s): chimenea con fuego %d, lámparas encendidas %d, tele de las noticias %s (esperado: 1, 5 y %s: si le ha tocado a este piso)" % [
 			lado, fuegos, luces, mapa.tele_salon != null, sitio.has("tele")])
 		var red: RID = mapa.get_node("Navegacion").get_navigation_map()
 		var desde: Vector2 = johnny.position

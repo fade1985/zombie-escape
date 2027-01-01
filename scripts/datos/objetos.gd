@@ -132,7 +132,7 @@ const NOMBRES := {
 # los trasteros. Son objetos como los demás (van en la mochila, pasan al baúl al completar el edificio y se pierden si
 # caes), pero no salen al azar ni cuentan para el logro de los objetos
 const COMIDAS := ["donut", "manzana", "judias", "yogur", "bocadillo", "energetica", "pizza", "cafe", "ensalada"]
-const MUEBLES_CON_COMIDA := ["fridge", "counter"]
+const MUEBLES_CON_COMIDA := ["fridge", "counter", "cazanevera", "cazafregadero"]   # (y los de la cocina del cazador)
 const COMIDA_MUEBLE := 0.35   # probabilidad de que la nevera o la encimera tengan comida (como los materiales: PIEZA_MUEBLE)
 # Los de curar: no son chatarra, se usan (partida.usar_objeto) desde el inventario («Usar») o con su tecla sin abrirlo
 # ("accion": 1 las vendas y 2 el botiquín; sus casillas junto a la barra de vida, ui/hud.gd), y van al baúl como los

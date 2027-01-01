@@ -662,6 +662,16 @@ MUEBLES = {
     "cazabaul": ("assets/sources/cazador-gpt/dormitorio-muebles/baul-gpt.webp", "assets/sprites/mueble-cazabaul.png", 44, 30, True),
     "cazalobo": ("assets/sources/cazador-gpt/dormitorio-muebles/lobo-gpt.webp", "assets/sprites/mueble-cazalobo.png", 28, 34, False),
     "cazaalfombra_dormitorio": ("assets/sources/cazador-gpt/dormitorio-muebles/alfombra-gpt.webp", "assets/sprites/mueble-cazaalfombra_dormitorio.png", 72, 42, False),
+    # y los de su cocina: lo que cuelga (hachuelas, embutidos y pez) va en la pared (mapa.PANELES_TIENDA)
+    "cazadespiece": ("assets/sources/cazador-gpt/cocina-muebles/despiece-gpt.webp", "assets/sprites/mueble-cazadespiece.png", 62, 44, True, (), "negro"),
+    "cazahierro": ("assets/sources/cazador-gpt/cocina-muebles/hierro-gpt.webp", "assets/sprites/mueble-cazahierro.png", 39, 66, True),
+    "cazafregadero": ("assets/sources/cazador-gpt/cocina-muebles/fregadero-gpt.webp", "assets/sprites/mueble-cazafregadero.png", 66, 50, True),
+    "cazanevera": ("assets/sources/cazador-gpt/cocina-muebles/nevera-gpt.webp", "assets/sprites/mueble-cazanevera.png", 30, 62, True),
+    "cazaarcon": ("assets/sources/cazador-gpt/cocina-muebles/arcon-gpt.webp", "assets/sprites/mueble-cazaarcon.png", 50, 31, True),
+    "cazacomedor": ("assets/sources/cazador-gpt/cocina-muebles/comedor-gpt.webp", "assets/sprites/mueble-cazacomedor.png", 64, 43, True, (), "negro"),
+    "cazahachuelas": ("assets/sources/cazador-gpt/cocina-muebles/hachuelas-gpt.webp", "assets/sprites/mueble-cazahachuelas.png", 42, 24, False, (), "negro"),
+    "cazaembutidos": ("assets/sources/cazador-gpt/cocina-muebles/embutidos-gpt.webp", "assets/sprites/mueble-cazaembutidos.png", 54, 34, False, (), "negro"),
+    "cazapez": ("assets/sources/cazador-gpt/cocina-muebles/pez-gpt.webp", "assets/sprites/mueble-cazapez.png", 40, 24, False),
     "cazalampara": ("assets/sources/cazador-gpt/salon-muebles/lampara-gpt.webp", "assets/sprites/mueble-cazalampara.png", 20, 58, True, (), "negro"),
     "cazaciervo": ("assets/sources/cazador-gpt/salon-muebles/ciervo-gpt.webp", "assets/sprites/mueble-cazaciervo.png", 34, 40, False, (), "negro"),
     "cazajabali": ("assets/sources/cazador-gpt/salon-muebles/jabali-gpt.webp", "assets/sprites/mueble-cazajabali.png", 26, 34, False),
@@ -865,9 +875,21 @@ if "cazaarmero" in (sys.argv[1:] or MUEBLES):
     vacio.save(sin_ella)
     pasar(sin_ella, ruta.replace(".png", "-abierto.png"), *MUEBLES["cazaarmero"][2:4], False)
 
+# lo que luce de su cocina de hierro: el fuego de las rendijas, aparte, para que se vea a oscuras (luz_mueble.gd)
+if "cazahierro" in (sys.argv[1:] or MUEBLES):
+    ruta = MUEBLES["cazahierro"][1]
+    fuego = Image.open(ruta).convert("RGBA")
+    px = fuego.load()
+    for y in range(fuego.height):
+        for x in range(fuego.width):
+            r, g, b, al = px[x, y]
+            if r < 110 or r - b < 70:
+                px[x, y] = (0, 0, 0, 0)
+    fuego.save(ruta.replace(".png", "-luz.png"))
+
 # los trofeos colgados del salón del cazador, al doble sin mezclar: los paneles de pared se pintan a la mitad (mapa.gd, paneles_de_pared) y
 # así sus píxeles miden lo mismo que los de los muebles
-for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cazaciervo", "cazajabali", "cazalobo")]:
+for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cazaciervo", "cazajabali", "cazalobo", "cazahachuelas", "cazaembutidos", "cazapez")]:
     ruta = MUEBLES[nombre][1]
     trofeo = Image.open(ruta)
     trofeo.resize((trofeo.width * 2, trofeo.height * 2), Image.NEAREST).save(ruta)

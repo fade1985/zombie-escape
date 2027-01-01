@@ -999,6 +999,9 @@ func poner_muros() -> void:
 const PANELES_TIENDA := {"salon-cazador": {   # (1 ene 2027, el dueño) los trofeos del salón del cazador: "<uso>-<apt.especial>"
 	"abajo": [["mueble-cazajabali", 10.0, "alto", 1], ["mueble-cazaciervo", 25.0, "alto", -1]],
 	"arriba": [["mueble-cazajabali", 27.6, "alto", 1], ["mueble-cazaciervo", 24.0, "alto", -1]],
+}, "cocina-cazador": {   # (las hachuelas y los embutidos, en la pared de la mesa de despiece; el pez, sobre el arcón)
+	"abajo": [["mueble-cazapez", 3.9, "alto", 1], ["mueble-cazaembutidos", 17.4, "alto", 3], ["mueble-cazahachuelas", 20.9, "alto", 6]],
+	"arriba": [["mueble-cazapez", 3.9, "alto", 1], ["mueble-cazaembutidos", 15.6, "alto", 3], ["mueble-cazahachuelas", 19.6, "alto", 6]],
 }, "dormitorio-cazador": {"abajo": [["mueble-cazalobo", 19.2, "alto", -1]], "arriba": [["mueble-cazalobo", 14.9, "alto", -1]],   # (y el lobo de su dormitorio)
 }, "servidores": {   # (31 dic, el dueño) las rejillas de la nave de servidores, por las que entra el gas (hackeo.gd, REJILLA)
 	"abajo": [["mueble-serrejilla", 11.5, "alto", 8]],
@@ -1363,7 +1366,7 @@ func poner_muebles() -> void:
 			tele_salon = TELE_SALON.new()
 			tele_salon.montar(sitio.tele, mueble, m.w)
 			mueble.add_child(tele_salon)
-		if m.tipo == "cazachimenea":
+		if m.tipo in ["cazachimenea", "cazahierro"]:
 			poner_chimenea(mueble, m)
 		if m.tipo in ["lamp", "nightstand", "cazalampara", "cazamesilla"] and not m.get("apagada", false):
 			poner_lampara(mueble, m)   # (las apagadas, sin luz ni brillo: solo el dibujo)
@@ -1559,7 +1562,8 @@ func poner_lampara(mueble: Node2D, m: Dictionary) -> void:
 
 
 # El fuego de la chimenea del cazador (chimenea.gd) y su luz naranja, que llena el salón: una lámpara sin bombilla, delante del poyete
-# (sin la sombra de la chimenea, que la dejaría a oscuras, como en las lámparas)
+# (sin la sombra de la chimenea, que la dejaría a oscuras, como en las lámparas). La cocina de hierro, igual, pero sin llamas: su fuego
+# va en el dibujo (mueble-cazahierro-luz.png)
 func poner_chimenea(mueble: Node2D, m: Dictionary) -> void:
 	mueble.get_node("Sombra").free()
 	var luz := LAMPARA.instantiate()
@@ -1573,6 +1577,9 @@ func poner_chimenea(mueble: Node2D, m: Dictionary) -> void:
 	luz.get_node("Bombilla").visible = false
 	for nombre in ["LuzSuelo", "LuzCosas"]:   # no-tr (nombres de nodo)
 		luz.get_node(nombre).color = Color(1.0, 0.62, 0.3)
+	if m.tipo == "cazahierro":
+		luz.radio = 250.0
+		return
 	var fuego := CHIMENEA.new()
 	fuego.name = "Fuego"   # no-tr
 	fuego.luz = luz

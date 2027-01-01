@@ -44,6 +44,12 @@ const MUEBLES := {
 	"cazamesilla":  {"len": 50,  "dep": 36, "paredes": "", "archivo": "cazador/mesilla-gpt"},   # (con su lamparita, encendida)
 	"cazaescritorio": {"len": 126, "dep": 40, "paredes": "", "archivo": "cazador/escritorio-gpt"},
 	"cazabaul":     {"len": 86,  "dep": 36, "paredes": "", "archivo": "cazador/baul-gpt"},
+	"cazadespiece": {"len": 120, "dep": 36, "paredes": "", "archivo": "cazador/despiece-gpt"},   # (y los de su cocina)
+	"cazahierro":   {"len": 76,  "dep": 40, "paredes": "", "archivo": "cazador/hierro-gpt"},   # (encendida: mapa.poner_chimenea)
+	"cazafregadero": {"len": 130, "dep": 40, "paredes": "", "archivo": "cazador/fregadero-gpt"},
+	"cazanevera":   {"len": 60,  "dep": 36, "paredes": "", "archivo": "cazador/nevera-gpt"},
+	"cazaarcon":    {"len": 98,  "dep": 36, "paredes": "", "archivo": "cazador/arcon-gpt"},
+	"cazacomedor":  {"len": 124, "dep": 40, "paredes": "", "archivo": "cazador/comedor-gpt"},
 	"cazalampara":  {"len": 30,  "dep": 30, "paredes": "", "archivo": "cazador/lampara-gpt"},
 	"counter":    {"len": 158, "dep": 50,  "paredes": "",      "archivo": "cocina/encimera"},
 	"fridge":     {"len": 44,  "dep": 58,  "paredes": "",      "archivo": "cocina/nevera"},
@@ -848,7 +854,11 @@ const SALAS := {
 			["cazamesa", 25.0, "libre", 4.3], ["cazalampara", 30.5]],
 		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazasofa_detras", 11.0, "libre", 4.2], ["cazachimenea", 17.0], ["cazasofa", 24.0, "libre", 1.09375],
 			["cazamesa", 24.0, "libre", 4.3], ["cazalampara", 32.6]]}},
-	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"cocina-cazador": {"colocados": {
+		"abajo": [["cazanevera", 1.15], ["cazaarcon", 3.9], ["cazahierro", 9.6], ["cazafregadero", 13.1], ["cazalampara", 23.2],
+			["cazadespiece", 19.9, "libre", 3.9], ["cazacomedor", 11.0, "libre", 5.3]],
+		"arriba": [["cazanevera", 1.15], ["cazaarcon", 3.9], ["cazahierro", 7.1], ["cazafregadero", 10.6], ["cazalampara", 23.0],
+			["cazadespiece", 19.7, "libre", 3.7], ["cazacomedor", 11.3, "libre", 4.5]]}},
 	# (el lobo, colgado: mapa.PANELES_TIENDA; lo que va debajo, separado de la pared para que no lo toque)
 	"dormitorio-cazador": {"colocados": {
 		"abajo": [["cazaescritorio", 2.3], ["cazaarmario", 6.1], ["cazamesilla", 8.7], ["cazacama", 11.5], ["cazamesilla", 14.3],
