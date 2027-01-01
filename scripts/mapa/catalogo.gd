@@ -35,6 +35,7 @@ const MUEBLES := {
 	"cazachimenea": {"len": 148, "dep": 40, "paredes": "", "archivo": "cazador/chimenea-gpt"},
 	"cazaoso":      {"len": 56,  "dep": 32, "paredes": "", "archivo": "cazador/oso-gpt"},
 	"cazasofa":     {"len": 136, "dep": 50, "paredes": "", "archivo": "cazador/sofa-gpt"},
+	"cazasofa_detras": {"len": 136, "dep": 50, "paredes": "", "archivo": "cazador/sofa-espalda-gpt"},
 	"cazamesa":     {"len": 108, "dep": 30, "paredes": "", "archivo": "cazador/mesa-gpt"},
 	"cazatele":     {"len": 132, "dep": 40, "paredes": "", "archivo": "cazador/tele-gpt"},
 	"cazalampara":  {"len": 30,  "dep": 30, "paredes": "", "archivo": "cazador/lampara-gpt"},
@@ -836,9 +837,9 @@ const SALAS := {
 	# mapa.PANELES_TIENDA, y la alfombra, en mapa.dibujar_fondo); los demás, vacíos a la espera de los suyos, de GPT.
 	# Al voltearlo, las puertas de arriba cambian de estancia: por eso irán aparte los de "abajo" y los de "arriba"
 	"salon-cazador": {"colocados": {
-		"abajo": [["cazalampara", 1.2], ["cazatele", 5.0], ["cazaoso", 13.0], ["cazachimenea", 17.0], ["cazasofa", 25.0],
+		"abajo": [["cazalampara", 1.2], ["cazatele", 5.0], ["cazasofa_detras", 5.0, "libre", 4.2], ["cazaoso", 13.0], ["cazachimenea", 17.0], ["cazasofa", 25.0],
 			["cazamesa", 25.0, "libre", 4.0], ["cazalampara", 30.5]],
-		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazachimenea", 17.0], ["cazasofa", 24.0],
+		"arriba": [["cazalampara", 1.0], ["cazaoso", 4.2], ["cazatele", 11.0], ["cazasofa_detras", 11.0, "libre", 4.2], ["cazachimenea", 17.0], ["cazasofa", 24.0],
 			["cazamesa", 24.0, "libre", 4.0], ["cazalampara", 32.6]]}},
 	"cocina-cazador": {"colocados": {"abajo": [], "arriba": []}},
 	"dormitorio-cazador": {"colocados": {"abajo": [], "arriba": []}},

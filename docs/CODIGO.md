@@ -1134,7 +1134,7 @@ en una línea.
   ni enemigo propio: solo ambiente, con los zombis de siempre. El salón y el dormitorio ya
   tienen su pared de piedra y su tarima, la cocina, sus tablas de pino y sus losas, el baño, su piedra redondeada y sus losas claras, y el pasillo, su pared encalada y su tarima de roble claro (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). El salón ya tiene
   sus muebles, de GPT (`caza*` en `Catalogo.MUEBLES`, `tools/muebles_gpt.py`): chimenea con su fuego y su luz (`mapa/chimenea.gd`, con las
-  llamas de `Llamas.llama`; no quema), oso disecado, sofá, mesa, dos lámparas de astas y el mueble con la tele, que puede dar las noticias
+  llamas de `Llamas.llama`; no quema), oso disecado, dos sofás (uno por detrás, de cara a la tele), mesa, dos lámparas de astas y el mueble con la tele, que puede dar las noticias
   (`cazatele` en `Planta.TELE_EN` y `tele_salon.gd`); el ciervo y el jabalí, colgados (`Mapa.PANELES_TIENDA`, `"salon-cazador"`), y la piel
   de oso, en el suelo (`dibujar_fondo`). Los demás siguen vacíos (`<uso>-cazador` en `Catalogo.SALAS`) hasta que tengan los suyos. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
   Prueba: `--piso-cazador`.
