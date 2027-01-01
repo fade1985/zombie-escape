@@ -79,7 +79,11 @@ Lo que se calcula (1 ene quedaban 155,75 generaciones):
 
 Unas **65** si sale todo a la primera; con repeticiones, **entre 90 y 110**.
 
-Texto de los candidatos (sin lanzar): "A zombie lumberjack standing still, full body, front view facing the viewer, same height and proportions as the style
+**Va por aquí** (1 ene, quedan 133,5): elegido el 10, girado y con la **carrera hecha en sus ocho lados** (`py tools/durmiente_cazador_48.py` →
+`assets/sources/durmiente-cazador-48/animaciones/correr`). Cada dirección cuesta **2 y no 1** (con las hachas es más ancho): faltan hachazo, cepo,
+atrapado y ciego (10 cada una) y la muerte (unas 31), unas **71** a la primera. Textos y tomas, en su `textos-pixellab.txt`.
+
+Texto de los candidatos: "A zombie lumberjack standing still, full body, front view facing the viewer, same height and proportions as the style
 characters, strong but lean build with broad shoulders. Green skin, glowing purple eyes, mouth closed, hard angry face, neatly trimmed dark brown
 beard. He wears a plain black cap, a red and black checkered flannel shirt with big squares, blue jeans with a brown belt and black boots. He holds
 one small hatchet in each hand, arms hanging down at his sides, slightly away from the body, both hatchet heads pointing down."

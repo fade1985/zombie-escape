@@ -52,3 +52,6 @@ LANZADO (1 ene 2027):
 - correr, south (12; grupo 9836840f-7b66-47df-8eb7-6054fb8512cd): con el texto 1, a la primera. Bucle: fotogramas 3 a 8 (el 9 es casi igual que el 3). Costó 2
   generaciones, no 1: el lienzo sale de 84 por lo anchas que van las hachas. No hace falta el plan B. En pixellab/correr/south.
   Lo demás, a 2 por dirección, serían unas 77 más. Quedan 141,5.
+- correr, south-east, east, north-east y north (12; el mismo grupo; 8 generaciones), a la primera. Bucles: sureste y este 4-11, noreste 3-9, norte 3-7.
+  Repasado en tools/durmiente_cazador_48.py (→ animaciones/correr): al noreste las hachas asomaban sobre la gorra como cuernos (bajadas 9 píxeles y por detrás);
+  al norte, la cabeza del fotograma 5 en todos, que salía con motas. Quedan 133,5.
