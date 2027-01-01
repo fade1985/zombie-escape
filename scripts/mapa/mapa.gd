@@ -69,7 +69,7 @@ const GARAJE := preload("res://assets/sprites/garaje-gpt.png")   # el garaje del
 # horizontal (tools/suelo_salon.py), para que no se confunda con el del pasillo (que sigue con el de siempre)
 const ESTILO_FIJO := {"dormitorio-matrimonio": ["-matrimonio", "-matrimonio"], "dormitorio-individual": ["-individual", "-individual"], "cocina": ["-pisos", "-pisos"], "salon": ["-pisos", "-pisos"],
 	# el piso del cazador: el salón de trofeos, con piedra caliza y tarima de roble viejo, de GPT (tools/piso_cazador_gpt.py), y el
-	# dormitorio, con piedra oscura y tarima color miel; la cocina, con tablas de pino y losas de pizarra (el baño, en su rama)
+	# dormitorio, con piedra oscura y tarima color miel; la cocina, con tablas de pino y losas de pizarra (el baño y el pasillo, en su rama)
 	"salon-cazador": ["-cazador", "-cazador"], "cocina-cazador": ["-cazador", "-cazador"], "dormitorio-cazador": ["-cazador", "-cazador"]}
 const ESTILO_DE := {"salon": "salon", "jefe": "salon", "cocina": "cocina", "dormitorio": "dormitorio", "bano": "bano"}
 # Las salas de las tiendas del centro comercial: [suelos (uno al azar), pared]. Sprites suelo-<x>, pared-<x> y
@@ -405,7 +405,9 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 			var h: int = s.c0 * 7 + s.f0 * 13 + s.casillas
 			if s.uso == "pasillo" and s.get("tipo", "") in ["piso", "cazador"]:
 				# el de dentro de un piso con pasillo (apartamento.gd), como su salón, que va primero: como en una casa
-				estilos[s.id] = textura("pasillopiso", "-gpt", "-gpt")   # de GPT: tools/dormitorios.py
+				# (de GPT: tools/dormitorios.py; el del cazador, encalado y de roble claro: tools/piso_cazador_gpt.py)
+				var de_pasillo := "-cazador" if s.tipo == "cazador" else "-gpt"
+				estilos[s.id] = textura("pasillopiso", de_pasillo, de_pasillo)
 				continue
 			if s.uso == "pasillo":
 				# el pasillo de las viviendas, el de una zona de trasteros: el suelo de hormigón de los trasteros (con su
