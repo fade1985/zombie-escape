@@ -5308,6 +5308,7 @@ func probar_raices_suelo(p: Node) -> void:
 func probar_noticias_torre() -> void:
 	johnny.invencible = true
 	johnny.modo = "quieto"
+	Planta.sueltas = ["servidores", "vertedero", "rrhh"]   # (como con los tres ya rescatados: si no, sus salas no entran en el sorteo y dependía del guardado de la prueba)
 	var casos := {}   # "sala-puerta" -> [planta, semilla]
 	var miradas := 0
 	for i in 18:
