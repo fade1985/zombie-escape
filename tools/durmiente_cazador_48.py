@@ -16,7 +16,8 @@ L = R + 'animaciones/'
 DIRS = ['south', 'south-east', 'east', 'north-east', 'north']
 ORDEN = {('correr', 'south'): range(3, 9), ('correr', 'south-east'): range(4, 12), ('correr', 'east'): range(4, 12),
          ('correr', 'north-east'): range(3, 10), ('correr', 'north'): range(3, 8)}
-BAJA, ABRE = 9, 3   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan y se abren
+BAJA, ABRE = 13, 4   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan a los hombros (el dueño) y se abren
+BAJA_NORTE = 6     # y de espaldas, lo mismo
 N = (0, 0, 0, 0)
 
 
@@ -40,6 +41,11 @@ def hachas_abajo(f):   # noreste: las separa del cuerpo y las pone detrás, a lo
             if c[3] and lado and not (n == 8 and u == 10):
                 cuerpo.putpixel((x, y), N)
                 sale.putpixel((x + lado * ABRE, y + BAJA), c)
+    for y in range(t, t + 12):   # lo que quede suelto encima de la gorra (una fila de menos de tres píxeles)
+        fila = [x for x in range(f.width) if cuerpo.getpixel((x, y))[3]]
+        if fila and len(fila) < 3:
+            for x in fila:
+                cuerpo.putpixel((x, y), N)
     sale.alpha_composite(cuerpo)
     return sale
 
@@ -65,12 +71,25 @@ def ojos_de_frente(f):   # de frente, cada ojo son dos píxeles claros seguidos 
     return f
 
 
+def hachas_abajo_norte(f):   # norte: iban a la altura de la gorra; bajan, por detrás de los hombros
+    t = f.getbbox()[1]
+    cuerpo, sale = f.copy(), Image.new('RGBA', f.size)
+    for y in range(t + 2, t + 13):
+        for x in range(f.width):
+            fuera = 1 if y > t + 10 else 0   # (ahí abajo, el borde del cuello es suyo)
+            if f.getpixel((x, y))[3] and (x <= 35 - fuera or x >= 50 + fuera):
+                cuerpo.putpixel((x, y), N)
+                sale.putpixel((x, y + BAJA_NORTE), f.getpixel((x, y)))
+    sale.alpha_composite(cuerpo)
+    return sale
+
+
 def abre(anim, d, k):
     f = limpio(Image.open(f'{P}{anim}/{d}/frame_{k:03d}.png').convert('RGBA'))
     if (anim, d) == ('correr', 'north-east'):
         f = hachas_abajo(f)
     if (anim, d) == ('correr', 'north'):
-        f = limpio(cabeza_fija(f, d))
+        f = hachas_abajo_norte(limpio(cabeza_fija(f, d)))
     return ojos_de_frente(f) if d == 'south' else ojos(f, d)
 
 
