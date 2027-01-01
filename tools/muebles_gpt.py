@@ -903,6 +903,28 @@ if "cazahierro" in (sys.argv[1:] or MUEBLES):
                 px[x, y] = (0, 0, 0, 0)
     fuego.save(ruta.replace(".png", "-luz.png"))
 
+# la bañera del cazador, sin agua (1 ene 2027, el dueño): lo verdoso, por el fondo esmaltado, más oscuro cuanto más hondo, con el desagüe y el
+# óxido que ha dejado cada grifo
+if "cazabanera" in (sys.argv[1:] or MUEBLES):
+    ruta = MUEBLES["cazabanera"][1]
+    banera = Image.open(ruta).convert("RGBA")
+    px = banera.load()
+    for y, color in {13: (134, 119, 102), 14: (116, 102, 87), 15: (97, 84, 71), 16: (82, 70, 59), 17: (124, 110, 94)}.items():
+        for x in range(banera.width):
+            r, g, b, al = px[x, y]
+            if al == 0 or g < r - 5:
+                if y == 13 and (27 <= x <= 29 or 36 <= x <= 38):   # (el pie de los grifos, sin el reflejo verde)
+                    px[x, y] = (r, max(0, g - 14), max(0, b - 12), al)
+                continue
+            r, g, b = color
+            if y < 17 and x in (28, 37):
+                r, g, b = r + 14, g - 6, b - 20
+            sombra = 0.78 + 0.22 * max(0.0, min(1.0, min(x - 5, 60 - x) / 12))   # (los extremos, más oscuros)
+            px[x, y] = (round(r * sombra), round(g * sombra), round(b * sombra), 255)
+    for x in (32, 33):
+        px[x, 16] = (30, 24, 20, 255)
+    banera.save(ruta)
+
 # los trofeos colgados del salón del cazador, al doble sin mezclar: los paneles de pared se pintan a la mitad (mapa.gd, paneles_de_pared) y
 # así sus píxeles miden lo mismo que los de los muebles
 for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cazaciervo", "cazajabali", "cazalobo", "cazahachuelas", "cazaembutidos", "cazapez",
