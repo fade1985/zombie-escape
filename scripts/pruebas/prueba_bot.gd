@@ -960,3 +960,300 @@ func decidir_garaje() -> void:
 		return
 	var s: Dictionary = planta.sitios[aqui]
 	bot.meta = mapa.to_global(Vector2(s.ancho / 2.0, s.alto / 2.0 + 70.0))
+
+
+# ── El piso del cazador (1 ene 2027, el dueño: una pelea de prueba y si va fluido) ──
+
+const CAZADOR_TIPOS := ["normal", "venenoso", "tentaculos", "lento", "explosivo", "rapido", "durmiente_policia"]
+const CAZADOR_ZOMBIS := 24
+
+
+# Un piso del cazador con la entrada a ese lado y otro normal de la misma planta: [índice del suyo, índice del normal]
+func planta_del_cazador(lado: String) -> Array:
+	for i in 30:
+		Planta.semilla = 500 + i
+		Planta.piso_cazador = 2
+		nueva_planta(2)
+		Planta.piso_cazador = 0
+		var suyo := -1
+		var normal := -1
+		for k in planta.sitios.size():
+			var apt: Dictionary = planta.sitios[k].get("apt", {})
+			if planta.sitios[k].tipo != "apartamento" or apt.is_empty() or planta.superviviente.get("sitio", -1) == k:
+				continue
+			if apt.get("especial", "") == "cazador":
+				suyo = k if apt.entrada.lado == lado else -1
+			elif normal < 0:
+				normal = k
+		if suyo >= 0 and normal >= 0:
+			planta.cientifico = {}   # (sin la página del dosier, que lo pararía todo)
+			planta.sitios[suyo].limpio = true   # (los zombis los pone la prueba, los mismos en los dos)
+			planta.sitios[normal].limpio = true
+			return [suyo, normal]
+	return []
+
+
+# "cuantos" zombis mezclados y despiertos, repartidos por todas las estancias, donde caben
+func llenar_de_zombis(cuantos: int) -> Array:
+	var red := get_world_2d().navigation_map
+	var salas: Array = mapa.sitio.apt.salas.filter(func(s): return s.puertas.any(func(d): return not d.get("cerrada", false)))
+	var puestos := []
+	for intento in 600:
+		if puestos.size() >= cuantos:
+			break
+		var s: Dictionary = salas[intento % salas.size()]
+		var p := NavigationServer2D.map_get_closest_point(red, Vector2(s.c0 + randf() * s.ancho, s.f0 + randf() * s.fondo) * 32.0)
+		if mapa.zona_en(p) == s.id and p.distance_to(johnny.position) > 120.0 and puestos.all(func(o): return o.distance_to(p) > 44.0):
+			puestos.append(p)
+	var lista := []
+	for i in puestos.size():
+		var z: Node2D = meter_zombi(CAZADOR_TIPOS[i % CAZADOR_TIPOS.size()], puestos[i])
+		z.despertar()
+		lista.append(z)
+	if not lista.is_empty():   # (con la puerta cerrada, como en el juego mientras quede alguno: si no, Johnny se sale del piso)
+		mapa.sitio.limpio = false
+		cerrar_salida()
+	return lista
+
+
+# Apunta en "quietos" los zombis despiertos que llevan 4 s sin moverse lejos de Johnny (como --congelados), con el mueble de al lado
+func mirar_quietos(zombis: Array, rastro: Dictionary, quietos: Dictionary) -> void:
+	for z in zombis:
+		if not is_instance_valid(z) or z.estado == "muerto" or quietos.has(z):
+			continue
+		var hist: Array = rastro.get_or_add(z, [])
+		hist.append(z.global_position)
+		if hist.size() <= 8:
+			continue
+		hist.pop_front()
+		if z.global_position.distance_to(johnny.global_position) < 140.0 or hist.any(func(p): return p.distance_to(z.global_position) > 6.0):
+			continue
+		if z.get_meta("tipo") in ATASCO_DE_LEJOS and johnny.se_ve(z):   # (los que atacan de lejos se plantan)
+			continue
+		quietos[z] = "%s en %s, junto a %s" % [z.get_meta("tipo"), z.position.round(), mueble_mas_cerca(z.position)]
+
+
+func mueble_mas_cerca(p: Vector2) -> String:
+	var mejor := "nada"
+	var cerca := INF
+	for m in mapa.sitio.muebles:
+		var h := Muebles.hueco(m)
+		var d := p.distance_to(p.clamp(h.position, h.end))
+		if d < cerca:
+			cerca = d
+			mejor = "%s (a %d)" % [m.tipo, roundi(d)]
+	return mejor
+
+
+func probar_pelea_cazador() -> void:
+	con_bot = true
+	Guardado.cambiar(func(g):
+		g.ajustes.temblor = 0
+		g.ajustes.disparo_asistido = false
+		g.acompanante = "")
+	municion_inicial = johnny.municion.duplicate()
+	municion_inicial[johnny.base("pistola").municion] = 2000
+	seed(int(Captura.dato("--semilla", "7")))
+	bot = BOT.new()
+	bot.partida = self
+	bot.johnny = johnny
+	add_child(bot)
+	for lado in Captura.dato("--lado", "abajo,arriba").split(","):   # (por partes: --lado abajo --cual cazador)
+		var par := planta_del_cazador(lado)
+		if par.is_empty():
+			print("Pelea del cazador: no sale el piso con la puerta %s (esperado: que salga)" % lado)
+			continue
+		for k in 2:
+			if Captura.dato("--cual", "") not in ["", ["cazador", "normal"][k]]:
+				continue
+			await pelea_en_piso(par[k], "%s, puerta %s" % ["cazador" if k == 0 else "normal", lado], "%s-%s" % ["cazador" if k == 0 else "normal", lado])
+	get_tree().quit()
+
+
+func pelea_en_piso(idx: int, nombre: String, archivo: String) -> void:
+	# 1. Johnny, sin disparar, va a los cuatro lados de cada mueble con todos los zombis detrás
+	await montar(idx, 0, false)
+	await get_tree().create_timer(1.0).timeout
+	for a in supervivientes.equipo:
+		if is_instance_valid(a):
+			a.queue_free()
+	supervivientes.equipo.clear()
+	reponer_johnny()
+	lanzables.vaciar()
+	johnny.modo = "quieto"
+	johnny.vida = VIDA_BOT
+	var red := get_world_2d().navigation_map
+	var desde: Vector2 = johnny.position
+	var metas := []
+	for m in mapa.sitio.muebles:
+		var h := Muebles.hueco(m).grow(26.0)
+		for p in [Vector2(h.position.x, m.y), Vector2(m.x, h.end.y), Vector2(h.end.x, m.y), Vector2(m.x, h.position.y)]:
+			var q := NavigationServer2D.map_get_closest_point(red, p)
+			if q.distance_to(p) < 12.0 and metas.all(func(o): return o.distance_to(q) > 40.0):
+				metas.append(q)
+	var zombis := llenar_de_zombis(CAZADOR_ZOMBIS)
+	var puestos := zombis.size()
+	var rastro := {}
+	var quietos := {}
+	var no_llega := []
+	var enganches := []
+	var t := 0.0
+	bot.set_physics_process(false)   # (si no, parado suelta los botones en cada paso)
+	for meta in metas:
+		bot.meta = mapa.to_global(meta)
+		var va := 0.0
+		var sin_andar := 0.0
+		while johnny.position.distance_to(meta) > 16.0 and va < 10.0:
+			bot.mover(bot.hacia_meta(johnny.global_position))
+			await get_tree().physics_frame
+			var delta := get_physics_process_delta_time()
+			va += delta
+			if fmod(t, 0.5) + delta >= 0.5:
+				mirar_quietos(zombis, rastro, quietos)
+			t += delta
+			johnny.vida = VIDA_BOT
+			# quiere andar y no anda, sin un zombi encima que se lo impida
+			if johnny.get_real_velocity().length() < 20.0 and not zombis.any(func(z): return is_instance_valid(z) and z.estado != "muerto" and z.position.distance_to(johnny.position) < 70.0):
+				sin_andar += delta
+				if sin_andar > 0.7:
+					enganches.append("%s, junto a %s" % [johnny.position.round(), mueble_mas_cerca(johnny.position)])
+					sin_andar = -99.0
+			else:
+				sin_andar = 0.0
+		if johnny.position.distance_to(meta) > 16.0:
+			no_llega.append("%s, junto a %s" % [meta.round(), mueble_mas_cerca(meta)])
+	bot.soltar()
+	bot.set_physics_process(true)
+	print("Pelea (%s): Johnny rodea los muebles con %d zombis detrás, %.0f s: %d sitios, no llega a %s · enganches %s (esperado: [] y [])" % [
+		nombre, puestos, t, metas.size(), no_llega, enganches])
+	print("Pelea (%s): zombis que se quedan quietos lejos de Johnny %s (esperado: [])" % [nombre, quietos.values()])
+	for z in zombis:
+		if is_instance_valid(z):
+			z.queue_free()
+	# 2. el bot pelea de verdad: los mata a todos yendo de estancia en estancia
+	johnny.position = desde
+	await get_tree().create_timer(1.5).timeout
+	zombis = llenar_de_zombis(CAZADOR_ZOMBIS)
+	puestos = zombis.size()
+	reponer_johnny()
+	johnny.vida = VIDA_BOT
+	rastro = {}
+	quietos = {}
+	enganches = []
+	bot.empezar("normal")
+	t = 0.0
+	var caidos := []   # [segundo, a qué distancia de Johnny]
+	var parado := 0.0
+	var fotos := 0
+	var quedan := zombis
+	while t < 90.0 and not quedan.is_empty():
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		t += delta
+		quedan = zombis.filter(func(z): return is_instance_valid(z) and z.estado != "muerto")
+		for z in zombis:
+			if is_instance_valid(z) and z.estado == "muerto" and not z.has_meta("contado"):
+				z.set_meta("contado", true)
+				caidos.append([snappedf(t, 0.1), roundi(z.position.distance_to(johnny.position)), z.get_meta("tipo")])
+		if quedan.is_empty():
+			break
+		quedan.sort_custom(func(a, b): return a.position.distance_to(johnny.position) < b.position.distance_to(johnny.position))
+		bot.meta = quedan[0].global_position
+		if fmod(t, 0.5) + delta >= 0.5:
+			mirar_quietos(zombis, rastro, quietos)
+		if bot.pedido != Vector2.ZERO and johnny.get_real_velocity().length() < 20.0 and quedan[0].position.distance_to(johnny.position) > 70.0:
+			parado += delta
+			if parado > 1.0:
+				enganches.append("%s, junto a %s" % [johnny.position.round(), mueble_mas_cerca(johnny.position)])
+				parado = -3.0
+		else:
+			parado = 0.0
+		if fotos < 2 and t > 3.0 + fotos * 8.0:
+			fotos += 1
+			if DisplayServer.get_name() != "headless":
+				Captura.foto("captura-pelea-%s-%d.png" % [archivo, fotos])
+	bot.parar()
+	if not quedan.is_empty():
+		print("Pelea (%s): quedan vivos %s, con Johnny en %s" % [nombre, quedan.map(func(z): return "%s a %d, %s, %s (vida %s)" % [z.get_meta("tipo"),
+			roundi(z.position.distance_to(johnny.position)), z.estado, "a la vista" if johnny.se_ve(z) else "tapado", z.vida]), johnny.position.round()])
+	print("Pelea (%s): el bot mata %d de %d en %.0f s y le quitan %d de vida · enganches %s · zombis quietos %s (esperado: todos, [] y [])" % [
+		nombre, puestos - quedan.size(), puestos, t, VIDA_BOT - johnny.vida, enganches, quietos.values()])
+	if "--caidos" in OS.get_cmdline_user_args():
+		print("Pelea (%s): caídos [segundo, distancia, tipo] %s" % [nombre, caidos])
+	johnny.vida = johnny.stats.vida_max
+
+
+# Lo que se apaga en "cazador-<que>", para saber qué pesa (--vueltas)
+func apagar_para_medir(que: String) -> void:
+	for l in mapa.find_children("LuzSuelo", "PointLight2D", true, false):
+		var lampara: Node2D = l.get_parent()
+		var suya: bool = lampara.name.begins_with("Farol") or lampara.get_parent().has_node("Fuego") or lampara.radio == 250.0   # (faroles, chimenea y fogón)
+		if que == "sinsombras" or (que == "sinsombrassuyas" and suya):
+			l.shadow_enabled = false
+		elif que == "sinluces" or (que == "sinlucessuyas" and suya):
+			lampara.visible = false
+	if que == "sinpolvo":
+		for p in mapa.find_children("Polvo", "", true, false):
+			p.visible = false
+	elif que == "sinmuebles":
+		for m in mapa.muebles:
+			m.visible = false
+
+
+func luces_encendidas() -> Array:
+	return mapa.find_children("*", "PointLight2D", true, false).filter(func(l): return l.enabled and l.is_visible_in_tree())
+
+
+# Lo que tarda cada fotograma en el salón y el pasillo de un piso normal y del del cazador (la misma planta), sin zombis y con 20
+func probar_fluidez_cazador() -> void:
+	con_bot = true
+	Guardado.cambiar(func(g):
+		g.ajustes.temblor = 0
+		g.ajustes.disparo_asistido = false
+		g.acompanante = "")
+	seed(7)
+	var par := planta_del_cazador("abajo")
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	# (--vueltas "normal,cazador,cazador-sinsombras...": el orden y, en el del cazador, qué se apaga: apagar_para_medir)
+	for cual in Captura.dato("--vueltas", "normal,cazador,cazador,normal").split(","):
+		await montar(par[1 if cual == "normal" else 0], 0, false)
+		for s in mapa.sitio.apt.salas:   # todo visto, con todas las luces encendidas: lo que más cuesta
+			mapa.vistas[s.id] = true
+			mapa.niebla[s.id] = 0.0
+		apagar_para_medir(cual.get_slice("-", 1) if "-" in cual else "")
+		await get_tree().create_timer(1.0).timeout
+		johnny.set_physics_process(false)
+		johnny.invulnerable = 999.0
+		for uso in ["salon", "pasillo"]:
+			var sala: Dictionary = mapa.sitio.apt.salas.filter(func(s): return s.uso == uso)[0]
+			var casa := NavigationServer2D.map_get_closest_point(get_world_2d().navigation_map, sala.centro)
+			johnny.position = casa
+			johnny.get_node("Camara").reset_smoothing()
+			for n in ([0, 20] if Captura.dato("--zombis", "") == "" else [int(Captura.dato("--zombis", "20"))]):
+				var zombis := llenar_de_zombis(n)
+				await get_tree().create_timer(0.8).timeout
+				var tiempos: Array[float] = []
+				var proceso := 0.0
+				var fisica := 0.0
+				var empezo := Time.get_ticks_usec()
+				var antes := empezo
+				while Time.get_ticks_usec() - empezo < 2000000:
+					await get_tree().process_frame
+					var ahora := Time.get_ticks_usec()
+					tiempos.append((ahora - antes) / 1000.0)
+					antes = ahora
+					proceso += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+					fisica += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+				var media: float = tiempos.reduce(func(a, b): return a + b, 0.0) / tiempos.size()
+				tiempos.sort()
+				print("Fluidez · %s, %s, %d zombis, %d luces (%d con sombra): mediana %.1f · medio %.1f ms (%.0f fps) · 95%% por debajo de %.1f · peor %.1f · proceso %.1f · física %.1f · llamadas de dibujo %d" % [
+					cual, uso, n, luces_encendidas().size(), luces_encendidas().filter(func(l): return l.shadow_enabled).size(), tiempos[tiempos.size() / 2], media, 1000.0 / media, tiempos[int(tiempos.size() * 0.95)], tiempos[-1],
+					proceso / tiempos.size(), fisica / tiempos.size(),
+					RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+				for z in zombis:
+					if is_instance_valid(z):
+						z.queue_free()
+		johnny.set_physics_process(true)
+	print("Fluidez: fin")
+	get_tree().quit()

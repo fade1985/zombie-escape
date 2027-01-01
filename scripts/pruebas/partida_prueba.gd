@@ -98,6 +98,11 @@
 #                       (--nivel, --semilla; docs/BOT.md)                                   [prueba_bot.gd]
 #                       Con --bot-carrera X, una partida de una carrera (partidas seguidas con el guardado
 #                       user://carrera-X; --nueva lo empieza de cero, --despistado no vuelve al ordenador)
+#   --pelea-cazador     (con --fixed-fps 60 delante, para que vaya a toda prisa) el piso del cazador y uno normal, llenos de
+#                       zombis de todos los tipos: Johnny rodea cada mueble con todos detrás y luego el bot pelea; que no se
+#                       enganche nadie                                                       [prueba_bot.gd]
+#   --fluidez-cazador   (con --disable-vsync delante) lo que tarda cada fotograma en un piso normal y en el del cazador, sin
+#                       zombis y con 20; también en la web (py tools/medir_web.py 60 --captura --fluidez-cazador) [prueba_bot.gd]
 #   --bot-garaje        el bot juega el garaje del reto del día hasta caer o superar las 25 oleadas, con el equipo y los
 #                       talentos de --mejoras nuevo|medio|maximo (--nivel, --semilla, --condicion; docs/BOT.md) [prueba_bot.gd]
 #   --presentacion      (con --jefe X, si se quiere) la entrada del jefe al aparecer         [prueba_jefes.gd]
@@ -741,6 +746,12 @@ func empezar_prueba() -> void:
 	elif "--bot-jefes" in args:
 		set_process(false)   # sin la prueba larga
 		probar_bot_jefes()
+	elif "--pelea-cazador" in args:
+		set_process(false)
+		probar_pelea_cazador()
+	elif "--fluidez-cazador" in args:
+		set_process(false)
+		probar_fluidez_cazador()
 	elif "--bot-partida" in args:
 		set_process(false)
 		probar_bot_partida()

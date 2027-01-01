@@ -122,6 +122,9 @@
 - **Leer una imagen de la tarjeta gráfica (`get_image`).** En la web, unos 18 ms cada lectura, y en un `AtlasTexture` lee la hoja
   entera. Con varios zombis muriendo ardiendo a la vez, el juego se paraba en cada molotov (F17). `quemado.gd` lee cada hoja una
   sola vez, y `cuerpo.gd` igual, solo si el enemigo muere junto a una pared: **nada de `get_image` repetido durante la partida.**
+- **Las sombras de las luces.** Cada luz con sombra (`LuzSuelo`) cuesta en la web unos 0,3 ms por fotograma con una gráfica de portátil. Medido el 1 ene
+  2027 (`--fluidez-cazador`): un piso normal (6 con sombra), 8 ms; el del cazador (11), 12,5; el del cazador sin sombras, 9,3. El polvo,
+  los muebles y partir el suelo por estancias (`Mapa.partir`) no cambian nada.
 - **Medirlo:** `py tools/medir_web.py 45 --captura --molotov-carga --zombis 12` abre Edge sin ventana, con la tarjeta gráfica y un
   perfil nuevo (como quien entra por primera vez), saca la consola del juego y un espía de WebGL con los fotogramas lentos y
   los shaders que tardan. Es lo más fiable: **en el panel del navegador de la app no se mide**, porque a ratos va a un

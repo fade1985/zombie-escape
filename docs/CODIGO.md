@@ -1141,7 +1141,8 @@ en una línea.
   de comer y una lámpara de astas; el pez, los embutidos y las hachuelas, colgados. El baño, también: lavabo, váter de cisterna alta, bañera y alfombrilla (`dibujar_fondo`); el espejo, el toallero y el farol, colgados,
   y la luz del farol, en `Mapa.poner_faroles`. Conserva el botiquín de los demás pisos, pero no su balda ni su toalla. El pasillo, también: banco con botas, leñero, estante
   de cañas y alfombra larga; el perchero, el cuadro, las raquetas y dos faroles, colgados. Las cinco estancias están en `<uso>-cazador` de `Catalogo.SALAS`.
-  La sangre: sueltas por el suelo de todas (`Mapa.manchas_en_sala`, sin caer debajo de los muebles) y alguna en las paredes, a mano (`Mapa.SANGRE_PARED`). **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
+  La sangre: sueltas por el suelo de todas (`Mapa.manchas_en_sala`, sin caer debajo de los muebles) y alguna en las paredes, a mano (`Mapa.SANGRE_PARED`).
+  Sus pruebas: `--piso-cazador` (todo en su sitio), `--pelea-cazador` (que nadie se enganche en los muebles) y `--fluidez-cazador` (lo que cuesta dibujarlo). **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
   Prueba: `--piso-cazador`.
   `apartamento.gd` da cada piso, que es siempre el mismo (dibujado con letras en `PLANO_PASILLO`, volteado cuando la
   puerta da arriba; sus muebles, solo los puestos a mano: `colocados` en `catalogo.gd`, por ahora el dormitorio de matrimonio con la
