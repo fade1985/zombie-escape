@@ -1,0 +1,8 @@
+EL CAZADOR A 48 PX (1 ene 2027; el durmiente del piso del cazador, docs/CAZADOR.md)
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones). Estilo: el vecino, el policía y el militar (estilo-*.png).
+- tanda1/A (seed 801, trabajo e69131ad-5393-45ee-b479-45e425d6e550): "A zombie lumberjack standing still, full body, front view facing the viewer, same
+  height and proportions as the style characters, strong but lean build with broad shoulders. Green skin, glowing purple eyes, mouth closed, hard angry
+  face, neatly trimmed dark brown beard. He wears a plain black cap, a red and black checkered flannel shirt with big squares, blue jeans with a brown
+  belt and black boots. He holds one small hatchet in each hand, arms hanging down at his sides, slightly away from the body, both hatchet heads
+  pointing down."
+  En la lámina que vio el dueño, el número 1 es A00 y el 16, A15.
