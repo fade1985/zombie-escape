@@ -35,7 +35,6 @@ const ESFUMARSE := 1.3        # lo que tarda en desaparecer a media vida
 const A_OSCURAS := 0.13       # la oscuridad de más con las luces apagadas (Luz.evento)
 const EN_LA_LUZ := 0.75       # se ciega dentro de esta parte de lo que alumbra la lámpara (la que se ve clara)
 const CAMPO_RADIO := 62.0     # su campo de fuerza, como el del de los tentáculos (zombi_tentaculos.gd)...
-const CAMPO_ZONA := 40.0      # ...lo que se ve de él alrededor de cada golpe (el dueño: solo donde le dan, no la cúpula entera)...
 const CAMPO_ALTO := -14.0     # ...y a qué altura tiene el centro
 const LAMPARAS := ["cazalampara", "cazamesilla"]   # las que valen, además de los faroles (la chimenea y el fogón son fuego: no)
 
@@ -285,7 +284,6 @@ func onda_en(p: Vector2) -> void:
 	if campo == null:
 		campo = CampoFuerza.new()
 		campo.radio = CAMPO_RADIO
-		campo.zona = CAMPO_ZONA
 		campo.position = Vector2(0, CAMPO_ALTO)
 		add_child(campo)
 	campo.chocar(p - centro_burbuja())

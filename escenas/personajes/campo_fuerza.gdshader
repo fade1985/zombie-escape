@@ -1,11 +1,11 @@
-// El campo de fuerza del zombi de los tentáculos (campo_fuerza.gd): de cada golpe sale una onda que corre por la burbuja y
-// enseña su borde y sus celdas mientras pasa. En píxeles del tamaño de los dibujos (2 unidades) y sin penumbra
+// El campo de fuerza del sleeper de los tentáculos y del cazador (campo_fuerza.gd): de la burbuja solo se ve el trozo donde da
+// cada golpe, con su borde, sus celdas y una onda que se abre. En píxeles del tamaño de los dibujos (2 unidades) y sin penumbra
 shader_type canvas_item;
 render_mode unshaded;
 
 uniform vec3 golpes[6];   // dónde (desde el centro, en unidades) y cuánto lleva, de 0 a 1 (1: nada)
 uniform float radio = 54.0;
-uniform float zona = 0.0;   // 0: la onda recorre la burbuja entera; si no, solo se ve hasta esta distancia del golpe
+uniform float zona = 40.0;   // hasta dónde se ve alrededor de cada golpe
 const vec3 OSCURO = vec3(0.35, 0.12, 0.68);
 const vec3 MORADO = vec3(0.68, 0.38, 1.0);
 const vec3 CLARO = vec3(0.93, 0.84, 1.0);
@@ -44,19 +44,11 @@ void fragment() {
 		}
 		float d = distance(p, golpes[i].xy);
 		float queda = (1.0 - t) * (1.0 - t);
-		if (zona > 0.0) {
-			// solo el trozo de escudo donde da: la onda se abre hasta "zona" y se borra antes de llegar
-			float dentro = 1.0 - smoothstep(zona * 0.55, zona, d);
-			float aro = exp(-abs(d - t * zona * 1.1) / 4.0);
-			luz += queda * dentro * (exp(-d / (zona * 0.5)) * 1.7 + aro * 1.1);
-			chispa += step(d, 9.0 * (1.0 - t * 2.2)) + queda * dentro * aro * step(0.7, aro) * 0.7;
-			continue;
-		}
-		float frente = t * radio * 2.6;
-		float onda = exp(-abs(d - frente) / 7.0);
-		float cerca = exp(-d / (radio * 0.55));
-		luz += queda * (cerca * 1.5 + onda * 0.9 + 0.18);
-		chispa += step(d, 11.0 * (1.0 - t * 2.2)) + queda * onda * step(0.75, onda) * 0.6;
+		// la onda se abre hasta "zona" y se borra antes de llegar
+		float dentro = 1.0 - smoothstep(zona * 0.55, zona, d);
+		float aro = exp(-abs(d - t * zona * 1.1) / 4.0);
+		luz += queda * dentro * (exp(-d / (zona * 0.5)) * 1.7 + aro * 1.1);
+		chispa += step(d, 9.0 * (1.0 - t * 2.2)) + queda * dentro * aro * step(0.7, aro) * 0.7;
 	}
 	float fuerza = luz * (0.14 + 0.55 * raya + 0.5 * borde + 0.9 * fino) + chispa;
 	if (fuerza < 0.05) {
