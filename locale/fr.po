@@ -362,12 +362,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "Il lui manque toute la moitié du bas et il ne s'en est pas aperçu. Il se traîne sur les mains et en met partout."
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "Le gamin"
+msgid "El corredor"
+msgstr "Le coureur"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "Un gamin en casquette et survêt qui court comme un démon. Il freine très mal : écarte-toi et il file tout droit."
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "Il est sorti courir le jour du mutagène et ne s'est toujours pas arrêté. Il freine très mal : écarte-toi et il file tout droit."
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

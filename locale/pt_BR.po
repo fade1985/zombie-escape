@@ -362,12 +362,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "Falta a metade de baixo e ele nem percebeu. Se arrasta com as mãos e deixa tudo imundo."
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "O moleque"
+msgid "El corredor"
+msgstr "O corredor"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "Um moleque de boné e agasalho que corre feito o capeta. Freia muito mal: saia da frente e ele passa direto."
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "Saiu para correr no dia do mutágeno e ainda não parou. Freia muito mal: saia da frente e ele passa direto."
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

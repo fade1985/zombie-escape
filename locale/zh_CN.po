@@ -361,12 +361,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "下半身没了，他自己还没发现。用两只手在地上爬，弄得到处一塌糊涂。"
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "熊孩子"
+msgid "El corredor"
+msgstr "跑者"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "戴鸭舌帽、穿运动服的熊孩子，跑起来跟疯了一样。刹车奇差：闪到一边，他就冲过头了。"
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "诱变剂泄漏那天他出门跑步，到现在还没停下来。刹车奇差：闪到一边，他就冲过头了。"
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

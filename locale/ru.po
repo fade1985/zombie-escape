@@ -363,12 +363,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "Нижней половины у него нет, но он этого не заметил. Ползет на руках и пачкает все вокруг."
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "Пацан"
+msgid "El corredor"
+msgstr "Бегун"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "Пацан в кепке и спортивном костюме, носится как бешеный. Тормозит ужасно: отойди в сторону — и он пролетит мимо."
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "Вышел на пробежку в день мутагена и до сих пор не остановился. Тормозит ужасно: отойди в сторону — и он пролетит мимо."
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

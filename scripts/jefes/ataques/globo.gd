@@ -1,14 +1,14 @@
-# El globo de un crío de la fiesta (mascota.gd, fase 2, poner_globos; docs/JEFES_CENTRO.md, «La fiesta de
-# cumpleaños»): los críos (el zombi rápido) que salen en la fase 2 llevan un globo atado. Cuando el crío muere, el
+# El globo de un corredor de la fiesta (mascota.gd, fase 2, poner_globos; docs/JEFES_CENTRO.md, «La fiesta de
+# cumpleaños»): los corredores (el zombi rápido) que salen en la fase 2 llevan un globo atado. Cuando el corredor muere, el
 # globo revienta («¡POP!») y suelta PELOTAS pelotas saltarinas (las de la mascota, soltar_pelotas_en): más pelotas
 # para que revienten cuando ella se coma una caja sorpresa... y más pelotas rebotando por la sala.
-# Va de hijo del crío. Se dibuja con código, a cuadraditos: el globo, su brillo, el nudo y el hilo que se mece.
+# Va de hijo del corredor. Se dibuja con código, a cuadraditos: el globo, su brillo, el nudo y el hilo que se mece.
 class_name Globo
 extends Node2D
 
 const COLORES := [Color("#ff5d73"), Color("#5fd3ff"), Color("#7ee081"), Color("#ffd23f"), Color("#c38bff")]
 const GOTA := 2.0
-const ALTO := 92.0           # a qué altura va el globo (sobre los pies del crío)
+const ALTO := 104.0          # a qué altura va el globo (sobre los pies del corredor)
 
 var dueno: Node2D = null     # la mascota
 var color := Color("#ff5d73")
@@ -45,7 +45,7 @@ func reventar() -> void:
 func _draw() -> void:
 	var mece := sin(t * 2.5) * 4.0
 	var arriba := Vector2(mece, -ALTO)
-	# el hilo, del crío (a la altura de la mano) al nudo
+	# el hilo, del corredor (a la altura de la mano) al nudo
 	var desde := Vector2(0, -34)
 	for i in 8:
 		var k := i / 8.0

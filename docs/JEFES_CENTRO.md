@@ -280,7 +280,7 @@ Se apagan las luces; solo un foco recorre la sala de lado a lado.
 Se le rompe la tripa y va soltando relleno.
 - El relleno se queda en el suelo y arde con el fuego (molotov, lanzallamas): daño enorme si la llevas por encima.
 - Más pequeña y mucho más rápida; rebota por la sala como una pelota más.
-- Los críos traen globos que al reventar sueltan más pelotas.
+- Los críos (desde el 1 ene, el corredor, que los sustituye) traen globos que al reventar sueltan más pelotas.
 
 ### Cómo quedó (24 y 25 nov)
 - Fase 1 hecha: `mascota.gd`, `caja_sorpresa.gd` y las pelotas de goma del antidisturbios (`pelota_goma.gd`, con

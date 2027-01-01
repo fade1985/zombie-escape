@@ -362,12 +362,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "He's missing his bottom half and hasn't noticed. He drags himself along by his hands and leaves a mess everywhere."
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "The Kid"
+msgid "El corredor"
+msgstr "The Runner"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "A kid in a cap and tracksuit who runs like a demon. His brakes are awful: step aside and he shoots right past."
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "He went for a run the day of the mutagen and still hasn't stopped. His brakes are awful: step aside and he shoots right past."
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

@@ -362,12 +362,12 @@ msgid "Le falta la mitad de abajo y no se ha enterado. Se arrastra con las manos
 msgstr "Ihm fehlt die untere Hälfte, und er hat es nicht gemerkt. Er zieht sich mit den Händen voran und saut alles ein."
 
 #: scripts/datos/bestiario.gd
-msgid "El crío"
-msgstr "Der Bengel"
+msgid "El corredor"
+msgstr "Der Läufer"
 
 #: scripts/datos/bestiario.gd
-msgid "Un crío con gorra y chándal que corre como un demonio. Frena fatal: apártate y se pasa de largo."
-msgstr "Ein Bengel mit Kappe und Jogginganzug, der rennt wie der Teufel. Bremsen kann er nicht: Geh zur Seite, und er schießt vorbei."
+msgid "Salió a correr el día del mutágeno y todavía no ha parado. Frena fatal: apártate y se pasa de largo."
+msgstr "Am Tag des Mutagens ging er joggen und hat bis heute nicht angehalten. Bremsen kann er nicht: Geh zur Seite, und er schießt vorbei."
 
 #: scripts/datos/bestiario.gd
 msgid "El dinamitero"

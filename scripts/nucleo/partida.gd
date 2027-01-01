@@ -2517,7 +2517,7 @@ func meter_zombi(tipo: String, donde: Vector2) -> Node2D:
 	if "color_sangre" in zombi:
 		zombi.color_sangre = MANCHAS.get(tipo, SANGRE)
 	if "talla_restos" in zombi:
-		zombi.talla_restos = {"rapido": "pequeno", "rata": "pequeno", "venenoso": "grande", "reina": "grande"}.get(tipo, "mediano")   # el rápido es un niño
+		zombi.talla_restos = {"rata": "pequeno", "venenoso": "grande", "reina": "grande"}.get(tipo, "mediano")
 	# Al caer: se cuenta, y a veces suelta un billete (la portera, varios)
 	if zombi.has_signal("prendido") and not de_mentira:   # la portera no arde
 		zombi.prendido.connect(logros.zombi_prendido)

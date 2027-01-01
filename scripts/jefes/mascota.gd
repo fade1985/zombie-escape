@@ -9,7 +9,7 @@
 #     creciendo, donde va a caer; al caer quita 18 a lo que esté en ese círculo. En el aire no se le puede dar.
 # Enfadada (a media vida): 3 embestidas seguidas con menos aviso; si choca con una pared rebota y, tras un aviso corto
 # con su franja (AVISO_REBOTE), sigue; solo se marea si se estrella en la última.
-# M85: en la fase 2 van saliendo críos (el zombi rápido) por la tienda, lejos de Johnny (salir_crios()).
+# M85: en la fase 2 van saliendo corredores (el zombi rápido) por la tienda, lejos de Johnny (salir_crios()).
 #
 # Rehecha el 24 nov (docs/JEFES_CENTRO.md, «La fiesta de cumpleaños»), fase 1:
 #   - Pelotas saltarinas: cada vez que se estrella (o rebota) contra una pared suelta PELOTAS_PARED pelotas de juguete
@@ -37,7 +37,7 @@
 #     ardiendo, le quita DANO_QUEMA (quemarse). Lo dice Johnny al empezar la fase.
 #   - La tarta de cumpleaños (tarta.gd) cae en medio de la sala: si le da una bala o ella se la come embistiendo, las
 #     velas salen volando y prenden donde caen (el relleno de alrededor, también).
-#   - Los críos llevan un globo (globo.gd): al morir el crío, revienta y suelta dos pelotas.
+#   - Los corredores llevan un globo (globo.gd): al morir el corredor, revienta y suelta dos pelotas.
 #   - Las cajas sorpresa siguen ahí, pero se queda en el suelo menos (SORPRESA_2).
 extends Minijefe
 
@@ -109,7 +109,7 @@ const PIE := 30.0                      # a qué altura dibuja los pies respecto 
 const DESPEGUE := 4
 const ATERRIZA := 9
 
-# M85: los críos que salen sin parar (normal y enfadada): cada cuánto sale uno, cuántos puede haber vivos a la vez
+# M85: los corredores que salen sin parar (normal y enfadada): cada cuánto sale uno, cuántos puede haber vivos a la vez
 # (con el máximo, no saca más hasta que Johnny mate alguno) y a qué distancia de Johnny aparecen (para verlos venir)
 const CRIOS_CADA := [4.0, 2.5]
 const CRIOS_MAX := [4, 6]
@@ -369,7 +369,7 @@ func poner_tarta(johnny: Node2D) -> void:
 	get_parent().add_child(tarta)
 
 
-# A los críos que acaban de salir, su globo
+# A los corredores que acaban de salir, su globo
 func poner_globos() -> void:
 	for z in get_tree().get_nodes_in_group("zombis"):
 		if z.get_meta("tipo", "") == "rapido" and not z.has_meta("globo"):
@@ -519,7 +519,7 @@ func aterrizar(johnny: Node2D) -> void:
 		johnny.empujar((hacia.normalized() if hacia != Vector2.ZERO else Vector2.DOWN) * 600.0)
 
 
-# M85: cada CRIOS_CADA segundos sale un crío, si no hay ya CRIOS_MAX vivos. Aparece en un sitio libre de la tienda a
+# M85: cada CRIOS_CADA segundos sale un corredor, si no hay ya CRIOS_MAX vivos. Aparece en un sitio libre de la tienda a
 # unas CRIOS_LEJOS unidades de Johnny (como si saliera de entre los juguetes). En la sala de pruebas (quieta), no.
 func salir_crios(delta: float, johnny: Node2D) -> void:
 	espera_crio -= delta
@@ -542,7 +542,7 @@ func salir_crios(delta: float, johnny: Node2D) -> void:
 	poner_globos.call_deferred()
 
 
-# Cuántos críos quedan vivos
+# Cuántos corredores quedan vivos
 func crios() -> int:
 	return get_tree().get_nodes_in_group("zombis").filter(func(z): return z.get_meta("tipo", "") == "rapido").size()
 

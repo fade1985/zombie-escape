@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/zombis/zombi.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/zombis/zombi_ojos.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/personajes/sombra.gd" id="sombra"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-rapido-gpt.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/zombi-corredor.tres" id="frames"]
 
 [sub_resource type="CircleShape2D" id="cuerpo"]
 radius = 14.0
@@ -20,24 +20,25 @@ empuje = 1.18
 giro = 10.0
 directo = true
 bamboleo = 0.0
+altura = 94.0
 
 [node name="Sombra" type="Node2D" parent="."]
-position = Vector2(0, 23)
+position = Vector2(0, 27)
 script = ExtResource("sombra")
-ancho = 42.0
-alto = 14.0
+ancho = 48.0
+alto = 16.0
 
 [node name="Choque" type="CollisionShape2D" parent="."]
 shape = SubResource("cuerpo")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 25)
+position = Vector2(0, 27)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("frames")
 animation = &"reposo_s"
 autoplay = "reposo_s"
 centered = false
-offset = Vector2(-48, -78)
+offset = Vector2(-56, -78)
 
 [node name="Agente" type="NavigationAgent2D" parent="."]
 path_desired_distance = 12.0

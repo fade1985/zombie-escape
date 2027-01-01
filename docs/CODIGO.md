@@ -185,6 +185,7 @@ en una línea.
   de Velaria de traje, camisa blanca, corbata rosa y pelo blanco. Igual que el científico: un durmiente normal de zarpazos;
   sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en F9. Prueba: `--captura --durmiente-directivo`.
   `zombi_normal.tscn`, el vecino, desde el 31 dic con dibujo de 48 px como Johnny (`zombi-vecino`, casilla de 112, los pies en 56,78). Es la escena de la que heredan casi todos los durmientes: los que llevan hoja de casilla 96 ponen su propio `offset` (-48, -78). Prueba: `--captura --durmiente-vecino`. `zombi_vecina.tscn`, la vecina, igual desde el 1 ene (`zombi-vecina`, también de 112): `--captura --durmiente-vecina`.
+  `zombi_rapido.tscn`, el corredor (tipo `"rapido"`; desde el 1 ene, adulto y con dibujo de 48 px, `zombi-corredor`; antes, el crío, con la misma velocidad, vida y daño): si ve a Johnny va derecho a por él (`directo`) y frena para darse la vuelta. También le lucen los ojos (`zombi_ojos.gd`) y es el que sale con globo en el combate de la mascota. Prueba: `--captura --durmiente-corredor`.
   `zombi_policia.tscn` y `zombi_militar.tscn`, los de uniforme de los Apartamentos (31 dic, el dueño; tipos `"durmiente_policia"` y
   `"durmiente_militar"` de `partida.gd`): durmientes normales de zarpazos, como el vecino (no disparan); los dos, con dibujo de 48 px como Johnny (casilla de 112, los pies en 56,78; el policía, desde el 1 ene). A los cuatro de 48 px (vecino, vecina, policía y militar) les lucen los ojos, morados como el mutágeno de los tanques: `zombi_ojos.gd`, que lleva `zombi_normal.tscn` (a los que heredan de ella y no están en su lista `HOJAS` no les pone nada), y `ojos_mutageno.gdshader`, que los reconoce por el color. Entran en el sorteo de los
   apartamentos (`Planta.UNIFORMADOS`, en `horda`) y de su garaje como el vecino y la vecina, sin límite y desde la planta baja; con su
@@ -723,7 +724,7 @@ en una línea.
   `BILLETE_ZOMBI`, `MUNICION_ZOMBI`; sin arma de fuego, el billete). Ya no sueltan objetos (`Objetos.que_suelta` solo lo
   mira el guardia) ni lanzables. Los jefes y el guardia, como antes, sin lanzables. Prueba: `--botin`.
 - **El mutágeno** (15 nov; con barra desde el 19 nov, lo pidió el dueño): ya no cae al suelo. Cada zombi que muere llena
-  una barra (`partida.llenar_mutageno`, puntos de `MUTAGENO_ZOMBI`: arrastrado 1, vecino y vecina 2, crío 3, gordo 4,
+  una barra (`partida.llenar_mutageno`, puntos de `MUTAGENO_ZOMBI`: arrastrado 1, vecino y vecina 2, corredor 3, gordo 4,
   tentáculos y dinamitero 5, el guardia 5, los demás 2, `MUTAGENO_OTRO`; los jefes y los que llama un jefe, nada; ni en
   el garaje) y, cada vez que llega a 100 (`MUTAGENO_BARRA`), da un mutágeno y sigue con lo que sobra: el sonido
   `"mutageno_punto"`, el efecto de las mutaciones en Johnny (`EfectoSuelo` "mutar") y un «+1» grande y morado encima de su cabeza (`gran_aviso`). La barra, en el HUD justo

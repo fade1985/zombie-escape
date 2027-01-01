@@ -723,7 +723,12 @@ ya no usa nadie están en `tools/viejos/`.
   `assets/sources/durmiente-policia-48/` (con `textos-pixellab.txt`). `py tools/durmiente_policia_48_vistas.py` (las 8 vistas: pelo, oreja y gorra),
   `durmiente_policia_48_tumbado.py` (los cuerpos caídos, los del militar y el vecino vestidos de policía), `durmiente_policia_48.py` y
   `hoja_112.py durmiente-policia-48` → `assets/sprites/zombi-policia`. Prueba: `--captura --durmiente-policia`.
-- **Los ojos morados del mutágeno** (1 ene): al vecino, a la vecina y al policía se los pinta `tools/ojos_mutageno_48.py` al guardar cada fotograma
+- **El corredor, a 48 px** (1 ene; el zombi rápido: sustituye en el juego al crío, el dueño): un adulto con chándal rojo y gorra, con la receta del
+  vecino, en `assets/sources/durmiente-corredor-48/` (con `textos-pixellab.txt`). `py tools/durmiente_corredor_48_vistas.py` (las 8 vistas),
+  `durmiente_corredor_48.py` (su «andar» es una carrera; cada dirección, con sus fotogramas) y `hoja_112.py durmiente-corredor-48` →
+  `assets/sprites/zombi-corredor` (`"oeste_propio"`; corre a 9 por segundo: lo que pide su velocidad para que no patine).
+  Prueba: `--captura --durmiente-corredor`.
+- **Los ojos morados del mutágeno** (1 ene): al vecino, a la vecina, al policía y al corredor se los pinta `tools/ojos_mutageno_48.py` al guardar cada fotograma
   (lo llaman sus `durmiente_<quien>_48.py`; los originales de PixelLab siguen con los ojos blancos); al militar, su propia herramienta.
 - **Un zombi hecho con GPT (la vecina, 8 nov; desde el 1 ene el juego usa la de 48 px, arriba):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:
   `personaje.webp` con las 5 vistas en fila y una por animación y vista, `andar-s.webp`, `ataque-e.webp`…, con los fotogramas
@@ -805,7 +810,7 @@ ya no usa nadie están en `tools/viejos/`.
   → `zombi.py zombi-rapido-gpt-48 zombi-rapido-gpt` (corre a 10 fotogramas por segundo; el ataque, 0,6 s). Como corre,
   `zombi_gpt.py` pone su cabeza a la altura que la dibuja GPT y deja que los pies se levanten, en un lienzo de 64 (de
   perfil estira mucho la pierna). Textos, en `assets/sources/zombi-rapido-gpt/textos-gpt.md` (referencia
-  `capturas/referencia-rapido.png`). Desde el 8 nov es **el crío del juego** (`zombi_rapido.tscn` y su ficha de
+  `capturas/referencia-rapido.png`). Del 8 nov al 1 ene fue **el crío del juego** (ahora, el corredor) (`zombi_rapido.tscn` y su ficha de
   Sujetos); el de PixelLab (`zombi-rapido`) ya no se usa. `--captura --crio-gpt` lo pone junto al de PixelLab y
   `--captura --tres-zombis`, junto a la vecina y el vecino.
 - **El gordo más real (8 nov):** el de PixelLab con `"suave": 0.8` en su `zombi.json`, como el crío (lo eligió el dueño

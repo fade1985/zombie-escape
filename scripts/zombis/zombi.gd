@@ -40,7 +40,7 @@ const HIELO := Color("#9edef8")
 @export var alcance := 18.0      # a qué distancia de Johnny (además de los dos radios) lanza el zarpazo
 @export var empuje := 1.0        # cuánto sale despedido con los golpes (1 = como el normal; más, más lejos)
 @export var giro := 8.0          # lo rápido que cambia de rumbo
-@export var directo := false     # el crío: si ve a Johnny va derecho a por él (sin la ruta) y frena para darse la vuelta
+@export var directo := false     # el corredor: si ve a Johnny va derecho a por él (sin la ruta) y frena para darse la vuelta
 @export var bamboleo := 0.2      # cuánto se tambalea de lado a lado al andar
 @export var bamboleo_ritmo := 2.3
 @export var a_tirones := false   # el lento: avanza a tirones, como si se arrastrara con las manos
@@ -297,7 +297,7 @@ func andar(delta: float, johnny: Node2D) -> void:
 		empezar_zarpazo(johnny)
 		return
 	var hacia := camino_hacia(johnny.global_position)
-	# El crío (directo): con Johnny a la vista, en línea recta; la ruta, solo si hay paredes o muebles en medio
+	# El corredor (directo): con Johnny a la vista, en línea recta; la ruta, solo si hay paredes o muebles en medio
 	if directo and se_ve(johnny):
 		hacia = global_position.direction_to(johnny.global_position)
 	ir_hacia(delta, hacia, velocidad)

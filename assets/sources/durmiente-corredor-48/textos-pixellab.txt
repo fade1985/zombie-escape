@@ -1,0 +1,20 @@
+EL CORREDOR, A 48 px (1 ene 2027; el dueño: en lugar del crío, un adulto rápido con chándal y gorra).
+create_image_pro_from_style, 25 candidatos por tanda, todos de 47 px de alto.
+- tanda1/A: estilo, el vecino y el policía; chándal rojo (seed 41).
+- tanda1/B: estilo, el vecino; "a street sprinter in a retro tracksuit... slim and wiry", chándal de dos colores (seed 42).
+Elegido por el dueño: A02 (elegido-A02.png, con un poco de pelo en las sienes; en lienzo de 56, giros/south56.png).
+Girado con rotate_image (giros/a, b y c; semillas 11, 22 y 33) y repasado: tools/durmiente_corredor_48_vistas.py.
+Personaje: «Durmiente corredor 48 final», 154a9d8b-c9a0-4953-b98a-89e4bdaf9ec0.
+CARRERA (animate_character, pixminimax, 12 fotogramas): "He sprints in place at full speed in a seamless looping run cycle... torso leans
+forward, elbows bent, high knee...". De espaldas giraba la cabeza y al noreste se ponía de perfil: "correr b" ("only the round navy back of
+the cap... never the visor, never the face"). Bucle: sur 5-10, sureste 4-10, este 1-11, noreste b 2-9, norte b 2-9, noroeste 4-11, oeste 1-11,
+suroeste 3-10. Al noreste, la suela salía verde: gris.
+
+ZARPAZO, GOLPE Y MUERTE (pixminimax; los textos, los del policía cambiando la descripción por la suya)
+- zarpazo, 8 fotogramas; de espaldas, "zarpazo c": "Seen exactly from behind, only his right arm moves... The head, the cap and the torso
+  keep facing away, perfectly symmetrical" (en el primero giraba la cabeza).
+- golpe, 8; de frente, "golpe c" ("is hit in the chest and recoils straight BACK... the chin points up": en el primero se iba a un lado); al
+  noreste, "golpe b" ("his shoulders and his head move clearly to the left, behind his heels": en el primero se echaba hacia delante).
+- muerte, 12, las seis de lado y diagonales. De frente y de espaldas, los cuerpos del policía, el vecino y el militar (cuerpo-a-tamano)
+  vestidos con transfer_outfit (v0 a v5; s = v0, n = v1) de fotograma final: "caida s" (8) y "caida n" (16).
+Se montan con tools/durmiente_corredor_48.py.
