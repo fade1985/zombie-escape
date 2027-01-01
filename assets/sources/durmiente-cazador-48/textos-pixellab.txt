@@ -67,3 +67,6 @@ LANZADO (1 ene 2027):
 - atrapado, las cinco (8 fotogramas; grupo 829ec108-8eef-4412-b26b-2a8759d1443b; 5 generaciones), con el texto 4, a la primera. Se usan 2 a 7 (de frente, 3 a 8), en
   bucle. Un pie queda clavado y el otro hace fuerza y se levanta: el cepo del juego tiene que ir en el clavado (de frente y de espaldas, el de la derecha; al noreste,
   el de la izquierda). En la diagonal de frente, la pierna que se perdía tras el hacha, la del fotograma 2 (PIERNA). Quedan 118,5.
+- ciego, las cinco (8 fotogramas; grupo 3c8c260c-c12c-42ad-bace-7e16da8fc10d; 5 generaciones), con el texto 5 (y su añadido de espaldas), a la primera. Se usan 3 a 8,
+  en bucle. El hacha de la mano con la que se tapa los ojos se quita (de frente flotaba sobre la gorra): solo lleva la otra. Pintado a mano: la manga del brazo
+  levantado (sureste y norte), fuera el tercer brazo al noreste, y el norte en espejo para que el hacha siga en la misma mano. Quedan 113,5.

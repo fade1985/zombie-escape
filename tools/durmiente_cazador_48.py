@@ -7,7 +7,7 @@ Coge las tomas buenas de PixelLab (pixellab/), elige los fotogramas que se repit
 """
 import os
 import shutil
-from PIL import Image
+from PIL import Image, ImageOps
 from hacha_cazador_48 import cambia
 from ojos_mutageno_48 import ojos
 
@@ -20,6 +20,7 @@ ORDEN = {('correr', 'south'): range(3, 9), ('correr', 'south-east'): range(4, 12
 for d in DIRS:   # el impacto, en el cuarto
     ORDEN['hachazo', d] = [1, 2, 3, 4, 5, 7] if 'north' in d else [1, 2, 3, 5, 6, 7]
     ORDEN['poner', d] = {'east': [2, 3, 4, 6, 7, 8], 'south': [1, 2, 3, 5, 6, 7], 'north': [1, 2, 3, 5, 6, 7]}.get(d, [1, 2, 3, 4, 6, 7])
+    ORDEN['ciego', d] = range(3, 9)
     ORDEN['atrapado', d] = range(3, 9) if d == 'south' else range(2, 8)
 BAJA, ABRE = 13, 4   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan a los hombros (el dueño) y se abren
 BAJA_NORTE = 6     # y de espaldas, lo mismo
@@ -341,6 +342,74 @@ def ojos_en(f, y, lado):
 PIERNA = {3: (1, 1), 4: (2, 2), 5: (2, 2), 6: (1, 1)}
 
 
+# ciego: la mano con la que se tapa los ojos suelta el hacha (de frente se quedaba flotando) y solo lleva la otra
+CIEGO = {
+    ('south', 3): ([(48, 14, 62, 29, True)], (28, 58)), ('south', 4): ([(45, 9, 54, 23, True), (47, 24, 50, 25, True)], (27, 57)),
+    ('south', 5): ([(36, 9, 49, 23, True)], (27, 57)), ('south', 6): ([(34, 9, 45, 24, True)], (26, 56)),
+    ('south', 7): ([(33, 9, 43, 24, True)], (27, 56)), ('south', 8): ([(32, 9, 43, 23, True)], (28, 56)),
+    ('south-east', 3): ([(26, 56, 34, 67)], (29, 56)), ('south-east', 4): ([(26, 57, 34, 68)], (29, 57)),
+    ('south-east', 5): ([(27, 57, 34, 68)], (30, 57)), ('south-east', 6): ([(28, 56, 34, 68)], (31, 56)),
+    ('south-east', 7): ([(28, 56, 34, 68)], (31, 56)), ('south-east', 8): ([(27, 55, 34, 67)], (30, 55)),
+    ('east', 3): ([(37, 60, 45, 67)], (37, 59)), ('east', 4): ([(34, 59, 43, 68)], (35, 59)), ('east', 5): ([(32, 59, 42, 68)], (33, 59)),
+    ('east', 6): ([(31, 58, 40, 68)], (32, 58)), ('east', 7): ([(32, 59, 42, 68)], (33, 59)), ('east', 8): ([(34, 59, 43, 68)], (35, 59)),
+    # en la diagonal de espaldas le salían tres brazos: fuera el que colgaba a la izquierda
+    ('north-east', 3): ([(51, 54, 62, 66), (24, 39, 33, 49, True), (24, 50, 34, 64, True)], (52, 57)),
+    ('north-east', 4): ([(49, 55, 60, 66), (24, 39, 34, 54, True), (24, 55, 35, 64, True)], (50, 57)),
+    ('north-east', 5): ([(49, 56, 59, 67), (24, 39, 35, 62, True)], (50, 58)),
+    ('north-east', 6): ([(49, 59, 59, 67), (52, 68, 59, 69), (24, 40, 36, 58, True), (24, 59, 34, 64, True)], (50, 59)),
+    ('north-east', 7): ([(51, 59, 62, 67), (53, 68, 62, 69), (24, 40, 36, 58, True), (24, 59, 35, 64, True)], (52, 59)),
+    ('north-east', 8): ([(53, 58, 63, 69), (24, 41, 36, 58, True), (24, 59, 35, 64, True)], (54, 58)),
+    ('north', 3): ([], (27, 60)), ('north', 4): ([], (26, 59)), ('north', 5): ([], (26, 58)),
+    ('north', 6): ([], (25, 58)), ('north', 7): ([], (26, 59)), ('north', 8): ([], (27, 60)),
+}
+SUBE = {'south-east': {3: 0, 4: 1, 5: 1, 6: 0, 7: -1, 8: -1}, 'north': {3: 0, 4: -1, 5: -2, 6: -2, 7: -1, 8: 0}}
+MANGA = {'south-east': {39: (50, 56), 40: (50, 55), 41: (49, 54), 42: (49, 53), 43: (48, 52), 44: (48, 51), 45: (48, 49)},   # del codo al hombro
+         'north': {33: (48, 50), 34: (48, 51), 35: (48, 51), 36: (48, 51), 37: (48, 50), 38: (48, 49)}}                       # el codo levantado
+ROJOS = ((125, 30, 25, 255), (92, 22, 20, 255), (62, 13, 12, 255))
+
+
+MOTAS = {('south', 5): [(35, 36), (28, 44)], ('south', 6): [(35, 56)], ('south', 7): [(28, 47)], ('south', 8): [(35, 36), (36, 36)],
+         ('north-east', 3): [(33, 65), (41, 65), (41, 66)], ('north-east', 4): [(33, 38), (34, 38)], ('north-east', 5): [(34, 38)],
+         ('north-east', 8): [(34, 39), (34, 40), (35, 39), (35, 40), (35, 41)]}
+
+
+def manga(f, d, k):   # por detrás de lo que ya hay
+    tela = {(x, y + SUBE[d][k]): ROJOS[(x // 2 % 2) + (y // 2 % 2)] for y, (a, b) in MANGA[d].items() for x in range(a, b + 1)}
+    capa = Image.new('RGBA', f.size)
+    for x, y in tela:
+        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            capa.putpixel((x + a, y + b), (5, 2, 2, 255))
+    for q, c in tela.items():
+        capa.putpixel(q, c)
+    capa.alpha_composite(f)
+    if d == 'north':                                        # el codo va por delante del borde recto que traía
+        for (x, y), c in tela.items():
+            if x >= 48:
+                capa.putpixel((x, y), c)
+    return capa
+
+
+def ciego(f, d, k):
+    borra, mano = CIEGO[d, k]
+    x, y = mano
+    if d in MANGA:
+        f = manga(f, d, k)
+    if d in ('south', 'north'):
+        h = (mano, SO, SE, 1, 'detras')
+        borra = borra + [(x - 10, y - 2, x, y + 11)]
+    else:
+        h = {'south-east': (mano, ABAJO, DER, 2, 'detras'), 'east': (mano, SE, SO, 1, 'delante'), 'north-east': (mano, DER, ABAJO, 2, 'detras')}[d]
+    f = cambia(f, borra, [h], [(38, 60, 45, 66, 'vaquero')] if d == 'east' else [])
+    for q in MOTAS.get((d, k), ()):
+        f.putpixel(q, (0, 0, 0, 0))
+    if d == 'north-east':                                   # el borde de la espalda, donde estaba el brazo que sobraba
+        hueco = [(x, y) for y in range(34, 68) for x in range(28, 42) if not f.getpixel((x, y))[3]
+                 and f.getpixel((x + 1, y))[3] and max(f.getpixel((x + 1, y))[:3]) > 40 and not any(f.getpixel((i, y))[3] for i in range(28, x))]
+        for q in hueco:
+            f.putpixel(q, (5, 2, 2, 255))
+    return ImageOps.mirror(f) if d == 'north' else f        # de espaldas, el hacha en la misma mano que en las demás vistas
+
+
 def abre(anim, d, k):
     f = limpio(Image.open(f'{P}{anim}/{d}/frame_{k:03d}.png').convert('RGBA'))
     if (anim, d) == ('correr', 'north-east'):
@@ -349,6 +418,8 @@ def abre(anim, d, k):
         f = hachas_abajo_norte(limpio(cabeza_fija(f, d)))
     if (anim, d) == ('poner', 'north') and k in CABEZA:
         f = con_cabeza(f, k)
+    if anim == 'ciego':                                     # se tapa los ojos: no hay que pintarlos
+        return ciego(f, d, k)
     if (anim, d) in OJOS:
         filas = OJOS[anim, d][k]
         for y in (filas if isinstance(filas, tuple) else (filas,)):   # con la cabeza torcida, en dos filas
@@ -381,7 +452,7 @@ def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas
 
 
 if __name__ == '__main__':
-    for anim in ('correr', 'hachazo', 'poner', 'atrapado'):
+    for anim in ('correr', 'hachazo', 'poner', 'atrapado', 'ciego'):
         shutil.rmtree(L + anim, ignore_errors=True)
         for d in DIRS:
             oeste = d.replace('east', 'west') if 'east' in d else ''
