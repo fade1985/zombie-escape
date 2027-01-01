@@ -5835,7 +5835,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5876,7 +5876,7 @@ func probar_engendro(tipo := "engendro") -> void:
 	var lados := [Vector2(0, -1), Vector2(1, -1), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1), Vector2(-1, 0)]
 	var ellos: Array = []
 	for v in lados:
-		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * 260.0)
+		var z: Node2D = meter_zombi(tipo, johnny.position + v.normalized() * (150.0 if tipo == "lento" else 260.0))   # (el arrastrado, más cerca: no le daba tiempo a llegar)
 		z.dormido = false
 		ellos.append(z)
 	var vistas := {}
@@ -5923,7 +5923,7 @@ func probar_engendro(tipo := "engendro") -> void:
 	Captura.foto("captura-%s-muertos.png" % tipo)
 	if tipo in Planta.UNIFORMADOS and not await probar_uniformado(tipo):
 		return
-	if tipo in ["normal", "vecina", "rapido"]:
+	if tipo in ["normal", "vecina", "rapido", "lento"]:
 		await foto_bestiario(tipo)
 	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()

@@ -1,11 +1,11 @@
-# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía y el corredor, 1 ene; el dueño): durmientes normales de zarpazos a los
+# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía, el corredor y el arrastrado, 1 ene; el dueño): durmientes normales de zarpazos a los
 # que les lucen los ojos, morados como el mutágeno líquido de los tanques. La luz es una copia de su dibujo, encima, que solo pinta los ojos y su halo y a la que no le afecta la
 # penumbra (ojos_mutageno.gdshader). Muertos, congelados o de espaldas, no se ven.
-# Lo llevan zombi_rapido.tscn (el corredor) y zombi_normal.tscn, de la que heredan otros muchos: a los que no tienen los ojos pintados así (HOJAS) no les pone nada.
+# Lo llevan zombi_rapido.tscn (el corredor), zombi_lento.tscn (el arrastrado) y zombi_normal.tscn, de la que heredan otros muchos: a los que no tienen los ojos pintados así (HOJAS) no les pone nada.
 extends Zombi
 
 const OJOS := preload("res://escenas/personajes/ojos_mutageno.gdshader")
-const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres"]
+const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres"]
 
 static var material_ojos: ShaderMaterial   # (el mismo para todos)
 

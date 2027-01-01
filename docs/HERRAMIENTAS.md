@@ -728,6 +728,11 @@ ya no usa nadie están en `tools/viejos/`.
   `durmiente_corredor_48.py` (su «andar» es una carrera; cada dirección, con sus fotogramas) y `hoja_112.py durmiente-corredor-48` →
   `assets/sprites/zombi-corredor` (`"oeste_propio"`; corre a 9 por segundo: lo que pide su velocidad para que no patine).
   Prueba: `--captura --durmiente-corredor`.
+- **El arrastrado, a 48 px** (1 ene; el zombi lento: sustituye en el juego al de GPT): en `assets/sources/durmiente-arrastrado-48/` (con
+  `textos-pixellab.txt`), lienzo de 64 y solo cinco direcciones (es simétrico: las del oeste, en espejo). `py tools/durmiente_arrastrado_48_frente.py`,
+  `_guia.py` (las guías a la escala del vecino) y `_vistas.py` (las 8 vistas), `_tumbado.py` (los cuerpos caídos), `_golpe.py` (el golpe de espaldas,
+  a mano con su misma cabeza: PixelLab la agacha siempre), `durmiente_arrastrado_48.py` (qué fotogramas, sus ojos el torso acortado, `CORTES`, y la chaqueta más clara, `aclara`) y `hoja_112.py
+  durmiente-arrastrado-48` → `assets/sprites/zombi-arrastrado`. Prueba: `--captura --durmiente-arrastrado`.
 - **Los ojos morados del mutágeno** (1 ene): al vecino, a la vecina, al policía y al corredor se los pinta `tools/ojos_mutageno_48.py` al guardar cada fotograma
   (lo llaman sus `durmiente_<quien>_48.py`; los originales de PixelLab siguen con los ojos blancos); al militar, su propia herramienta.
 - **Un zombi hecho con GPT (la vecina, 8 nov; desde el 1 ene el juego usa la de 48 px, arriba):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:
@@ -836,7 +841,7 @@ ya no usa nadie están en `tools/viejos/`.
   Desde el 9 nov, al 80 % y de perfil y en diagonal algo menos, para que no se vea más grande que de frente (`TAMANO` y
   `TAMANO_VISTA` en `zombi_gpt.py`; rehacerlo entero: `personaje`, `andar` de las 5 vistas, `ataque` y
   `muerte` de frente, en diagonal y de perfil, `golpe south`, `rojo_espalda.py`, `espaldas.py` y `zombi.py`), con su
-  choque, sombra y altura a escala en `zombi_lento.tscn`. `--captura --lento-gpt` lo pone junto al vecino. Desde el 8 nov es **el arrastrado del juego** (`zombi_lento.tscn`
+  choque, sombra y altura a escala en `zombi_lento.tscn`. `--captura --lento-gpt` lo pone junto al vecino. Del 8 nov al 1 ene fue **el arrastrado del juego** (ahora, el de 48 px, arriba) (`zombi_lento.tscn`
   y su ficha de Sujetos), con una sola ropa, la marrón: el de PixelLab y sus 6 de colores (`zombi-lento-rojo`, `-bata`…)
   ya no se usan.
 - **Johnny con un arma:** se monta con `tools/arma.py` del juego JS (`PYTHONPATH=tools py

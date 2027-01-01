@@ -1,0 +1,41 @@
+EL ARRASTRADO A 48 PX (1 ene; sustituye al de GPT). Sin piernas, a ras de suelo, al estilo del vecino.
+
+CANDIDATOS: create_image_pro_from_style, 25 por tanda.
+- tanda1/A (seed 51): estilo, el vecino y el de GPT: postura buena, cara borrosa. tanda1/B (seed 52): estilo, el vecino y el corredor: buena cara, erguidos.
+- tanda1/mezcla-*: la cabeza de unos sobre el cuerpo de otros, a mano. tanda1/C (seed 53): estilo, tres de esas mezclas ("the same crawling zombie man
+  of the style images, in exactly the same low pose... Everything redrawn cleanly...").
+Elegido por el dueño: C00 (original-C00.png), repasado: tools/durmiente_arrastrado_48_frente.py → elegido-C00.png y giros/south64.png.
+GIRO: rotate_image (giros/a, b y c; semillas 11, 22 y 33). Le ponía piernas aunque el texto decía que no: edit_image con las 14 vistas de a y b
+("Remove the legs, the trousers and the boots completely: this zombie is only an upper body. The brown jacket ends at the waist in a torn
+ragged hem...", seed 5) → a2 y b2. Se usa a2, repasada con tools/durmiente_arrastrado_48_vistas.py → giros/final.
+SEGUNDA VUELTA (el dueño: partes más grandes que Johnny y el vecino, sin cara de perfil, chaqueta más clara y cuerpo más largo):
+guías a la escala del vecino con tools/durmiente_arrastrado_48_guia.py; rotate_image con south, east y west puestas (giros/d, e y f; semillas 41, 42
+y 43) y edit_image sobre las 16 de e y d ("Turn the smooth tan body into a real worn tan work jacket: cloth folds and wrinkles...", seed 7)
+→ e2 y d2. Se usa e2. Las a, b, c, a2 y b2 ya no se usan.
+PERFILES (el dueño: la cara y el pelo de lado no eran los de frente): rotate_image con las otras seis vistas puestas, para que solo dibuje east y west
+("Short spiky very dark brown hair standing up in points, green forehead visible, thick black angry eyebrows..."; giros/g a j, semillas 61 a 64).
+Se usa el cuerpo de h con la cabeza de g; al oeste, el espejo.
+AVANCE: personaje a679cfbe-15f9-4bc7-b63e-3ddeeb6d1484 (las 8 vistas de giros/final). pixminimax, 8 fotogramas, solo south, south-east, east,
+north-east y north (las de la izquierda, en espejo): "the half-bodied zombie drags himself forward along the ground with his two arms...", y de
+sujeto "the upper half of a zombie man, a torso cut off at the waist..." (así no le pone piernas) → pixellab/arrastrarse. De espaldas, repetido:
+"front crawl on the ground seen from behind: he reaches one hand far ahead, upward in the picture next to his ear..." → arrastrarse_c.
+Se montan con tools/durmiente_arrastrado_48.py.
+ZARPAZO (8 fotogramas), GOLPE (4) y MUERTE (8): mismo personaje, pixminimax, las mismas cinco direcciones, un texto por dirección. Zarpazo: "propped
+on one hand, the half-bodied zombie lifts his other arm high above his head with the fingers spread like claws, then swipes it down hard...". Golpe:
+"his head snaps straight back with the chin lifting up...". Muerte: "his arms give way, his chest drops to the ground and his head falls face down...".
+La muerte de frente y de espaldas salían con el cuerpo encogido: repetidas (muerte_s y muerte_n) con el último fotograma puesto (end_frame), que son
+los cuerpos de tools/durmiente_arrastrado_48_tumbado.py. Qué fotogramas se usan: TOMAS, en tools/durmiente_arrastrado_48.py.
+GOLPE DE ESPALDAS: con solo texto agachaba la cabeza (falla siempre, en todos los durmientes). Arreglado dibujando la postura con la cabeza atrás
+(tools/durmiente_arrastrado_48_golpe.py: coronilla sobre la espalda y la frente asomando arriba) y poniéndola de end_frame → golpe_n (4) y golpe_n2
+(8). La vuelta es la ida al revés. Para los próximos, empezar por aquí.
+MUERTE DE ESPALDAS, otra vez (el cuerpo parecía encogido de hombros): cuerpo nuevo, cuerpo-a-tamano/n2.png (un brazo hacia delante y el otro a un lado),
+de end_frame → muerte_n3 (12): "his right elbow buckles and his right arm slides out to the side, his chest sinks down gradually, his left arm
+reaches forward one last time and his head slumps down ahead of his shoulders...". muerte_n y muerte_n2 no se usan.
+CORRECCIÓN (el dueño): el golpe de espaldas con golpe_n salía con la cabeza enorme y otro pelo; ahora se monta a mano con su misma cabeza
+(tools/durmiente_arrastrado_48_golpe.py → pixellab/golpe_mano; de golpe_n solo quedan los codos). Y la muerte de espaldas vuelve a ser la anterior
+(muerte_n); muerte_n3 no le gustó.
+
+
+El torso, acortado (1 ene, el dueño lo veía muy largo): sin PixelLab, en tools/durmiente_arrastrado_48.py (CORTES y baja_cintura): 4 píxeles
+menos de lado y en diagonal de frente, 3 y 2 en diagonal de espaldas, 2 de espaldas y 2 en la muerte de frente.
+La chaqueta, más clara y más beis (1 ene, el dueño): aclara() en la misma herramienta, de (186, 142, 92) a (218, 192, 152); el pelo no cambia.

@@ -594,6 +594,7 @@
 #             a 48 px, y sus fichas del bestiario (captura-bestiario-normal.png y _vecina) [prueba_varias.gd]
 #   --durmiente-policia y --durmiente-militar  lo mismo, con los de uniforme de los apartamentos (31 dic); y cuántos salen en ellos y sus
 #             fichas del bestiario (captura-bestiario-durmiente_policia.png y _militar) [prueba_varias.gd]
+#   --durmiente-arrastrado  lo mismo, con el arrastrado, el zombi lento (1 ene; captura-lento-...) [prueba_varias.gd]
 #   --durmiente-corredor  lo mismo, con el corredor, el zombi rápido (1 ene; captura-rapido-...; sustituye al crío) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
 #   --durmiente-forense, --nomuerto  lo mismo, con los dos de la morgue de la torre (23 dic) [prueba_varias.gd]
@@ -648,7 +649,7 @@
 #                       gordo, el Glotón y el doctor Salas [prueba_varias.gd]
 #                       (con --con-vomito, el charco del vómito de Gastroenteritis en vez del de ácido)
 #   --crio-carrera      cómo corre el crío hacia Johnny, que va y viene: su camino antes (rojo) y ahora (verde) [prueba_varias.gd]
-#   --lento-gpt         lo mismo con el arrastrado de GPT, al lado del vecino (para ver su tamaño) [prueba_varias.gd]
+#   --lento-gpt         lo mismo con el arrastrado de GPT (el de antes del 1 ene), al lado del vecino (para ver su tamaño) [prueba_varias.gd]
 #   --gordo-real        el gordo (venenoso) más real (contorno suave, como el crío), quieto en sus 8 direcciones: andar, atacar, golpe y muerte [prueba_varias.gd]
 #   --tres-zombis       la vecina, el vecino y el militar (los tres a 48 px) juntos, por tríos en sus 8 direcciones (mismas fotos) [prueba_varias.gd]
 #   --vigilantes        el vigilante y la vigilante, juntos en sus 8 direcciones: andar, atacar, golpe y muerte (con su
@@ -1691,6 +1692,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-vecina" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("vecina")
+	elif "--durmiente-arrastrado" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("lento")
 	elif "--durmiente-corredor" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("rapido")

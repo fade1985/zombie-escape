@@ -1,0 +1,12 @@
+{
+  "sprite": "zombi-arrastrado",
+  "lienzo": {"casilla": 80, "pose": 64},
+  "reposo": {"cintura": 34, "baja": 1},
+  "piel_verde": {"tono": [75, 150], "viveza": [0.16, 1], "claridad": [0.13, 0.9], "mancha": 3},
+  "animaciones": {
+    "walk": {"de": "arrastrarse", "fps": 8},
+    "attack": {"de": "zarpazo", "duracion": 0.66, "impacto": 5},
+    "hurt": {"de": "golpe", "duracion": 0.35},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}
