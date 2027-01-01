@@ -1692,7 +1692,7 @@ func probar_estela_cazador() -> void:
 			var foto := get_viewport().get_texture().get_image()
 			var en: Vector2 = c.get_global_transform_with_canvas().origin
 			foto.get_region(Rect2i(Vector2i(en) - Vector2i(210, 150), Vector2i(420, 260))).save_png("res://capturas/captura-estela-%03d.png" % i)
-	print("Estela: %d copias a la vez como mucho; a %d por segundo (esperado: unas 4)" % [mas, roundi(c.velocidad)])
+	print("Estela: %d copias a la vez como mucho; a %d por segundo (esperado: unas 7)" % [mas, roundi(c.velocidad)])
 	get_tree().quit()
 
 

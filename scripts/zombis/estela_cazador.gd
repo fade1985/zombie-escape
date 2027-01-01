@@ -4,9 +4,9 @@
 extends Node2D
 
 const CADA := 38.0              # deja una cada tantas unidades que corre (más juntas, se hacían una mancha)...
-const DURA := 0.75              # ...y tarda esto en borrarse (corriendo se ven unas cuatro)
-const TENUE := 0.62             # lo que se ve la más nueva
-const COLOR := Color(0.9, 0.68, 1.15)
+const DURA := 1.3               # ...y tarda esto en borrarse (corriendo se ven unas siete; el dueño las pidió más largas y brillantes)
+const TENUE := 0.8              # lo que se ve la más nueva
+const COLOR := Color(0.75, 0.5, 1.7)   # (morado, y por encima de 1: que brille)
 
 var cazador: Node2D
 var copias: Array = []          # [el dibujo, dónde, edad]
@@ -19,6 +19,7 @@ func _ready() -> void:
 	name = "Estela"   # no-tr (nombre de nodo)
 	var sin_luz := CanvasItemMaterial.new()
 	sin_luz.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	sin_luz.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD   # suman luz a lo de detrás: brillan sin taparlo (tapando, parecían siete leñadores)
 	material = sin_luz
 
 
