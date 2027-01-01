@@ -82,41 +82,36 @@ const DORMITORIOS := {
 	"individual": {"nombre": "Dormitorio individual", "bano": "Baño"},
 }
 # [/traducir]
-# El piso del cazador (1 ene 2027, el dueño): mide por fuera lo mismo y tiene la entrada en el mismo sitio, pero otro
-# reparto: el salón de trofeos (S, el más grande, con la tele y tres puertas), la cocina (C, con puerta al salón y al recibidor), un
-# dormitorio (M), un baño (B) que da al recibidor y el pasillo en forma de L. De momento, solo desde F9 («Ir a») y en su
-# prueba (--piso-cazador): no sale en la partida hasta que tenga sus muebles (Planta.piso_cazador)
+# El piso del cazador (1 ene 2027, el dueño): más ancho y menos hondo que los demás (60 × 24 casillas), porque los muebles lucen
+# en la pared de arriba: dos filas de estancias anchas. Arriba, el salón de trofeos (S, el más grande, con la tele) y el
+# dormitorio (M); abajo, la cocina (C, con puerta al salón y al pasillo), el pasillo (.), donde está la entrada, y el baño (B).
+# De momento, solo desde F9 («Ir a») y en su prueba (--piso-cazador): no sale en la partida hasta que tenga sus muebles
+# (Planta.piso_cazador)
 const PLANO_CAZADOR := [
-	"##############################################",
-	"##############################################",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS ....#MMMMMMMMMMMM##",   # no-tr
-	"##SSSSSSSSSSSSSSSSSSSSSSSS ....#MMMMMMMMMMMM##",   # no-tr
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#.... MMMMMMMMMMMM##",   # no-tr
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#.... MMMMMMMMMMMM##",   # no-tr
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"##SSSSSSSSSSSSSSSSSSSSSSSS#....#MMMMMMMMMMMM##",
-	"########  ############  ###....###############",   # no-tr
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"##CCCCCCCCCCCCCCCCCC#.............. BBBBBBBB##",   # no-tr
-	"##CCCCCCCCCCCCCCCCCC .............. BBBBBBBB##",   # no-tr
-	"##CCCCCCCCCCCCCCCCCC ..............#BBBBBBBB##",   # no-tr
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"##CCCCCCCCCCCCCCCCCC#..............#BBBBBBBB##",
-	"######################EE######################",
-	"######################EE######################",
+	"############################################################",
+	"############################################################",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"##SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS#MMMMMMMMMMMMMMMMMMMMM##",
+	"########  #####################  ########  #################",   # no-tr
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC .................... BBBBBBBBBB##",   # no-tr
+	"##CCCCCCCCCCCCCCCCCCCCCCCC .................... BBBBBBBBBB##",   # no-tr
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"##CCCCCCCCCCCCCCCCCCCCCCCC#....................#BBBBBBBBBB##",
+	"#############################EE#############################",
+	"#############################EE#############################",
 ]
 const LETRAS_CAZADOR := {"S": {"uso": "salon", "tipo": "cazador"}, "C": {"uso": "cocina", "tipo": "cazador"},
 	"M": {"uso": "dormitorio", "tipo": "cazador"}, "B": {"uso": "bano", "tipo": "cazador"}, ".": {"uso": "pasillo", "tipo": "cazador"}}
