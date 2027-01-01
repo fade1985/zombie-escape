@@ -62,6 +62,7 @@ const MUEBLES_CON_PREMIO := {"cazaarmero": {"arma": "escopeta", "calidad": 0}, "
 # planta en los tres (unos 15-16 de media). Cada uno se abre una vez y, PIEZA_MUEBLE de las veces, suelta un material
 # (cada familia, un 25 %); si no, está vacío
 const MUEBLES_CON_PIEZA := ["wardrobe", "nightstand", "desk", "bookshelf",
+	"cazaarmario", "cazamesilla", "cazaescritorio",   # (1 ene 2027, el dueño) los del dormitorio del cazador
 	"checkout", "clothesrack", "lockers",
 	"filecabinet", "execdesk", "bookcase", "serverrack",
 	# (19 nov, el dueño) la tienda de ropa: todos los de la sala de venta menos los maniquíes, la taquilla del aseo y las estanterías y cajas del almacén

@@ -497,6 +497,25 @@ func probar_premios_cazador(lado: String) -> void:
 	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-otra.png" % lado)
 	await usar_en.call(de.cazabaul, "captura-cazador-%s-baul.png" % lado)
 	print("Cazador (puerta %s): del baúl, %d cartuchos (esperado: 24, dos montones de 12)" % [lado, johnny.cuanta("cartuchos") - antes])
+	# el armario, las mesillas y el escritorio, que se registran como los de los demás pisos
+	var abiertos := []
+	for m in mapa.muebles:
+		if m.datos.tipo in ["cazaarmario", "cazamesilla", "cazaescritorio"]:
+			await usar_en.call(m, "captura-cazador-%s-%s.png" % [lado, m.datos.tipo])
+			abiertos.append([m.datos.tipo, m.datos.get("abierto", false)])
+	# y dan materiales: el escritorio, cerrado y abierto hasta que suelte uno (la mayoría de las veces está vacío)
+	var antes_piezas := mochila.filter(func(id): return id.begins_with("pieza_")).size()
+	var veces := 0
+	johnny.position = de.cazaescritorio.position + Vector2(0, 24)
+	while mochila.filter(func(id): return id.begins_with("pieza_")).size() == antes_piezas and veces < 60:
+		veces += 1
+		de.cazaescritorio.datos.abierto = false
+		abrir_mueble(de.cazaescritorio)
+		await get_tree().create_timer(0.1).timeout
+		if veces % 10 == 0:
+			await get_tree().create_timer(0.8).timeout   # (lo que tarda en llegar a Johnny)
+	print("Cazador (puerta %s): registrados %s (esperado: todos true) · el escritorio da material %s (esperado: true; a las %d veces)" % [
+		lado, abiertos, mochila.filter(func(id): return id.begins_with("pieza_")).size() > antes_piezas, veces])
 
 
 # Con "--captura --zombis-sala": cuántos zombis hay en cada habitación de los apartamentos (planta.gd, horda: el reparto
