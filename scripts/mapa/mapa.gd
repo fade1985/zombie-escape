@@ -299,9 +299,8 @@ const NIEBLA := preload("res://escenas/luces/niebla.gdshader")
 const NIEBLA_FONDO := 0.74                 # lo que tapa la niebla a tope (1 = no se ve nada debajo)
 const ACLARA := 3.5                       # lo rápido que se aclara una habitación al descubrirla (por segundo)
 # los zombis de la exposición, en el orden de las teclas de prueba
-const EXPO_ZOMBIS := ["zombi_normal", "zombi_lento", "zombi_rapido", "zombi_explosivo", "zombi_tentaculos",
-	"zombi_venenoso", "zombi_vigilante", "zombi_dependienta", "zombi_secretaria", "zombi_directivo", "portera", "antidisturbios", "cocinero", "modista",
-	"mascota", "gerente", "gloton", "gymbro", "bombero", "cientifico_jefe", "directora", "informatico", "presentador", "becario", "sujeto_1"]
+# Las otras ropas de los que tienen más de una (la primera es la del bestiario), para la exposición
+const EXPO_ROPAS := {"vigilante": ["res://assets/sprites/zombi-vigilante-mujer.tres"]}
 const RUMBOS := ["s", "so", "o", "no", "n", "ne", "e", "se"]
 
 var sitio: Dictionary
@@ -2223,7 +2222,7 @@ func _process(delta: float) -> void:
 		expo_t += delta
 		if int(expo_t / 0.7) != antes:
 			for s in expo_sprites:
-				s.play("reposo_" + RUMBOS[int(expo_t / 0.7) % RUMBOS.size()])
+				girar_expo(s, RUMBOS[int(expo_t / 0.7) % RUMBOS.size()])
 
 
 # Cada cosa del mapa (muros, muebles, puertas, zombis, cuerpos, objetos, aliados, Johnny...) va en la capa de
@@ -2246,7 +2245,7 @@ func separar_salas() -> void:
 # ═════════════ Exposición (modo pruebas) ═════════════
 
 # Todos los muebles del catálogo con sus variantes y su dibujo de lado, a su tamaño real y con su nombre debajo
-# (el rectángulo claro es el hueco que ocupa en el suelo); y debajo, los zombis con todas sus ropas, girando.
+# (el rectángulo claro es el hueco que ocupa en el suelo); y debajo, todos los enemigos del bestiario, girando.
 # Nada choca: es para mirar.
 func poner_exposicion() -> void:
 	var x := float(MURO + 30)
@@ -2288,26 +2287,71 @@ func poner_exposicion() -> void:
 			cosas.add_child(sprite)
 			etiqueta(id.trim_prefix("mueble-"), pie + Vector2(0, 6))
 			x += maxf(w + 24, 110.0)
-	# los zombis, en una fila por tipo: el de siempre y sus ropas
-	y += alto_fila + 150
-	for nombre in EXPO_ZOMBIS:
-		if nombre in ["gerente", "cientifico_jefe", "sujeto_1"]:
-			y += 100   # son mucho más altos que los demás: sin esto tapan la fila de encima
-		var muestra: Node2D = load("res://escenas/personajes/%s.tscn" % nombre).instantiate()
-		var base: AnimatedSprite2D = muestra.get_node("Sprite")
-		var ropas: Array = muestra.get("ropas") if muestra.get("ropas") else [base.sprite_frames]
-		x = MURO + 60
-		for ropa in ropas:
-			var sprite: AnimatedSprite2D = base.duplicate()
-			sprite.sprite_frames = ropa
-			sprite.position += Vector2(x, y)
-			sprite.play("reposo_s")
-			cosas.add_child(sprite)
-			expo_sprites.append(sprite)
-			x += 110
-		etiqueta(nombre.trim_prefix("zombi_"), Vector2(MURO + 60, y + 40))
-		muestra.free()
-		y += 150
+	# y debajo, todos los enemigos: los durmientes y, en otra fila, los jefes
+	y += 110
+	for fam in Bestiario.familias():
+		y = poner_expo_familia(fam, y)
+	if y > sitio.alto - MURO:
+		push_warning("Exposición: no caben todos (llegan a %d de %d): subir EXPO_FILAS en planta.gd" % [y, sitio.alto - MURO])
+
+
+# Los enemigos de una familia del bestiario, uno al lado de otro y a su tamaño del juego, con los pies en la misma línea.
+# Salen de Bestiario.LISTA: uno nuevo aparece aquí solo. Devuelve por dónde va la siguiente fila
+func poner_expo_familia(fam: String, y: float) -> float:
+	var filas := [[]]   # cada fila, sus [clave, hoja, ancho]
+	var x := 0.0
+	for id in Bestiario.de_familia(fam):
+		for hoja in [Bestiario.LISTA[id].hoja] + EXPO_ROPAS.get(id, []):
+			var hueco := maxf(Bestiario.tamano(id).x + 40.0, 190.0)   # (190: lo que ocupa el nombre más largo)
+			if x + hueco > sitio.ancho - MURO * 2 - 40:
+				filas.append([])
+				x = 0.0
+			filas[-1].append([id, hoja, hueco])
+			x += hueco
+	for fila in filas:
+		y += fila.map(func(f): return Bestiario.tamano(f[0]).y).max()
+		x = MURO + 20
+		for f in fila:
+			var pie := Vector2(x + f[2] / 2.0, y)
+			poner_expo_enemigo(f[0], load(f[1]), pie)
+			etiqueta(f[0], pie + Vector2(0, 8))
+			x += f[2]
+		y += 70
+	return y
+
+
+func poner_expo_enemigo(id: String, hoja: Resource, pie: Vector2) -> void:
+	var d: Dictionary = Bestiario.LISTA[id]
+	var sprite: Node2D
+	var ancho := 0
+	if hoja is SpriteFrames:
+		sprite = AnimatedSprite2D.new()
+		sprite.sprite_frames = hoja
+		sprite.play("reposo_s")
+		ancho = hoja.get_frame_texture("reposo_s", 0).get_width()
+		expo_sprites.append(sprite)
+	else:   # (el maniquí y la planta madre son un dibujo suelto: no giran)
+		sprite = Sprite2D.new()
+		sprite.texture = hoja
+		ancho = hoja.get_width()
+	sprite.centered = false
+	sprite.offset = Vector2(-floorf(ancho / 2.0), -d.recorte.end.y)   # (los pies, donde acaba lo dibujado)
+	sprite.scale = Vector2.ONE * d.escala
+	sprite.position = pie
+	sprite.set_meta("expo", id)
+	cosas.add_child(sprite)
+
+
+# Uno de la exposición, mirando hacia un rumbo: a los que no tienen dibujo hacia la izquierda se les da la vuelta al de la
+# derecha (la reina), y los que solo lo tienen de frente (la masa) se quedan como están
+func girar_expo(sprite: AnimatedSprite2D, rumbo: String) -> void:
+	var espejo := rumbo.replace("o", "e")
+	if sprite.sprite_frames.has_animation("reposo_" + rumbo):
+		sprite.flip_h = false
+		sprite.play("reposo_" + rumbo)
+	elif sprite.sprite_frames.has_animation("reposo_" + espejo):
+		sprite.flip_h = true
+		sprite.play("reposo_" + espejo)
 
 
 func etiqueta(texto: String, pos: Vector2) -> void:

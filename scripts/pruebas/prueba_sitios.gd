@@ -2267,6 +2267,34 @@ func probar_viviendas() -> void:
 	get_tree().quit()
 
 
+# Con "--captura --exposicion": la sala de exposición (mapa.gd, poner_exposicion). Comprueba que están todos los enemigos del
+# bestiario y que ninguno se sale de la sala. Fotos: una por fila de enemigos (captura-exposicion-1.png...)
+func probar_exposicion() -> void:
+	sitio_pruebas()
+	await montar(planta.expo, 0, false)
+	var puestos: Array = mapa.cosas.get_children().filter(func(c): return c.has_meta("expo"))
+	var faltan: Array = Bestiario.LISTA.keys().filter(func(id): return not puestos.any(func(c): return c.get_meta("expo") == id))
+	var filas := []
+	for c in puestos:
+		if c.position.y not in filas:
+			filas.append(c.position.y)
+	print("Exposición: %d de %d enemigos, en %d filas; la última, a %d de %d · faltan: %s" % [Bestiario.LISTA.size() - faltan.size(),
+		Bestiario.LISTA.size(), filas.size(), filas[-1], mapa.sitio.alto, faltan])
+	$Pantalla.hide()
+	johnny.hide()
+	await get_tree().create_timer(0.6).timeout   # (que acabe de montarse: si no, la primera foto sale de otro sitio)
+	for i in filas.size():
+		for lado in 2:
+			johnny.position = Vector2(mapa.sitio.ancho * (0.3 if lado == 0 else 0.7), filas[i] - 60.0)
+			johnny.get_node("Camara").reset_smoothing()
+			await get_tree().create_timer(0.3).timeout
+			Captura.foto("captura-exposicion-%d%s.png" % [i + 1, "ab"[lado]])
+	if not faltan.is_empty() or filas[-1] + 40.0 > mapa.sitio.alto - mapa.MURO:
+		Captura.fallar("en la exposición faltan enemigos o no caben")
+		return
+	get_tree().quit()
+
+
 # Con "--captura --sala": la sala de mantenimiento y sus tres estancias (planta.gd). Cuenta en la terminal las
 # estancias, sus puertas y en cuál ha quedado cada mueble, y si desde donde se empieza se llega a todo (por donde andan
 # los zombis): a la puerta del pasillo, a la de las viviendas y delante de cada mueble que se usa. Fotos: la sala entera

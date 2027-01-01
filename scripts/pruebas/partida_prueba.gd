@@ -307,6 +307,7 @@
 #   --grito             (con --edificio centro) el grito de la dependienta, «¡¡¡AAAHHH!!!», su furia (18 nov) y su tutorial [prueba_fotos.gd]
 #   --sala              la sala de mantenimiento: sus tres estancias y sus muebles (se abren con
 #                       E, no al arrimarse; en el móvil, con «Abrir»)               [prueba_sitios.gd]
+#   --exposicion        la Exposición: que estén todos los enemigos del bestiario y quepan (fotos de cada fila) [prueba_sitios.gd]
 #   --regalo            Johnny empieza solo con la fregona y sin lanzables y no sale de la sala sin el regalo de
 #                       bienvenida (la pistola, un molotov, una granada y una atraedora): el «!» de ARMAS.EXE, el
 #                       tutorial de la tienda, «¡COMPRA UN ARMA!», los «!» del regalo, «Regalo de bienvenida», cogerlo
@@ -1372,6 +1373,9 @@ func empezar_prueba() -> void:
 	elif "--sala" in args:
 		set_process(false)   # sin la prueba larga
 		probar_sala()
+	elif "--exposicion" in args:
+		set_process(false)   # sin la prueba larga
+		probar_exposicion()
 	elif "--regalo" in args:
 		set_process(false)   # sin la prueba larga
 		probar_regalo()
