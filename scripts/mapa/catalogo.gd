@@ -53,6 +53,9 @@ const MUEBLES := {
 	"cazabanera":   {"len": 128, "dep": 40, "paredes": "", "archivo": "cazador/banera-gpt"},   # (y los de su baño)
 	"cazalavabo":   {"len": 84,  "dep": 36, "paredes": "", "archivo": "cazador/lavabo-gpt"},
 	"cazavater":    {"len": 40,  "dep": 30, "paredes": "", "archivo": "cazador/vater-gpt"},
+	"cazabanco":    {"len": 108, "dep": 32, "paredes": "", "archivo": "cazador/banco-gpt"},   # (y los de su pasillo)
+	"cazalenero":   {"len": 40,  "dep": 30, "paredes": "", "archivo": "cazador/lenero-gpt"},
+	"cazacanas":    {"len": 58,  "dep": 30, "paredes": "", "archivo": "cazador/canas-gpt"},
 	"cazalampara":  {"len": 30,  "dep": 30, "paredes": "", "archivo": "cazador/lampara-gpt"},
 	"counter":    {"len": 158, "dep": 50,  "paredes": "",      "archivo": "cocina/encimera"},
 	"fridge":     {"len": 44,  "dep": 58,  "paredes": "",      "archivo": "cocina/nevera"},
@@ -872,7 +875,9 @@ const SALAS := {
 	"bano-cazador": {"colocados": {
 		"abajo": [["cazalavabo", 1.45, "libre", 0.69], ["cazavater", 5.0], ["cazabanera", 5.0, "libre", 5.3]],
 		"arriba": [["cazalavabo", 1.6, "libre", 0.69], ["cazavater", 8.5], ["cazabanera", 5.0, "libre", 3.5]]}},
-	"pasillo-cazador": {"colocados": {"abajo": [], "arriba": []}},
+	"pasillo-cazador": {"colocados": {   # (en medio, nada: por aquí se entra y se pasa a todo)
+		"abajo": [["cazalenero", 0.85], ["cazabanco", 10.0, "libre", 0.69], ["cazacanas", 18.95]],
+		"arriba": [["cazalenero", 0.85], ["cazabanco", 10.0, "libre", 0.69], ["cazacanas", 18.7]]}},
 	# Las salas de las tiendas del centro comercial (tienda.gd), fijas desde la M77: "<uso>-<tipo de tienda>" ("tienda-
 	# supermercado", "cocina-restaurante", "bano-farmacia"...), cada una solo con sus "colocados" (Muebles.de_tienda)
 	# el supermercado (25 nov, el dueño: rehecho como la farmacia, Tienda.PLANOS). La sala de venta, sin muebles de momento: se irán

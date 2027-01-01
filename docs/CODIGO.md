@@ -1139,7 +1139,8 @@ en una línea.
   de oso, en el suelo (`dibujar_fondo`). El dormitorio, también: cama de troncos, mesillas con su lamparita, armario y escritorio (se registran como los de los demás pisos: `Objetos.MUEBLES_CON_PIEZA`), el lobo colgado, la alfombra de lana, el armero, que da siempre una escopeta Normal (si Johnny ya lleva una, se queda cerrado), y el baúl, dos montones de 12 cartuchos (`Objetos.MUEBLES_CON_PREMIO`, `partida.abrir_premio`). La cocina, también: nevera y encimera con fregadero (se abren como las de los demás pisos, `Objetos.MUEBLES_CON_COMIDA`),
   arcón, cocina de leña encendida (su luz, en `Mapa.poner_chimenea`, sin llamas: el fuego de las rendijas es `mueble-cazahierro-luz.png`), mesa de despiece, mesa
   de comer y una lámpara de astas; el pez, los embutidos y las hachuelas, colgados. El baño, también: lavabo, váter de cisterna alta, bañera y alfombrilla (`dibujar_fondo`); el espejo, el toallero y el farol, colgados,
-  y la luz del farol, en `Mapa.poner_faroles`. Conserva el botiquín de los demás pisos, pero no su balda ni su toalla. El pasillo sigue vacío (`pasillo-cazador` en `Catalogo.SALAS`) hasta que tenga los suyos. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
+  y la luz del farol, en `Mapa.poner_faroles`. Conserva el botiquín de los demás pisos, pero no su balda ni su toalla. El pasillo, también: banco con botas, leñero, estante
+  de cañas y alfombra larga; el perchero, el cuadro, las raquetas y dos faroles, colgados. Las cinco estancias están en `<uso>-cazador` de `Catalogo.SALAS`. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
   Prueba: `--piso-cazador`.
   `apartamento.gd` da cada piso, que es siempre el mismo (dibujado con letras en `PLANO_PASILLO`, volteado cuando la
   puerta da arriba; sus muebles, solo los puestos a mano: `colocados` en `catalogo.gd`, por ahora el dormitorio de matrimonio con la
