@@ -22,6 +22,8 @@ for d in DIRS:   # el impacto, en el cuarto
     ORDEN['poner', d] = {'east': [2, 3, 4, 6, 7, 8], 'south': [1, 2, 3, 5, 6, 7], 'north': [1, 2, 3, 5, 6, 7]}.get(d, [1, 2, 3, 4, 6, 7])
     ORDEN['ciego', d] = range(3, 9)
     ORDEN['atrapado', d] = range(3, 9) if d == 'south' else range(2, 8)
+ORDEN.update({('muerte', 'south'): range(6), ('muerte', 'south-east'): [0, 1, 2, 4, 5, 12], ('muerte', 'east'): [1, 2, 3, 4, 5, 12],
+              ('muerte', 'north-east'): [1, 2, 3, 4, 5, 12], ('muerte', 'north'): [4, 5, 6, 7, 8, 16]})   # acaba tumbado: el último se queda
 BAJA, ABRE = 13, 4   # de espaldas en diagonal, las hachas asomaban por encima de la gorra como cuernos: bajan a los hombros (el dueño) y se abren
 BAJA_NORTE = 6     # y de espaldas, lo mismo
 N = (0, 0, 0, 0)
@@ -410,7 +412,68 @@ def ciego(f, d, k):
     return ImageOps.mirror(f) if d == 'north' else f        # de espaldas, el hacha en la misma mano que en las demás vistas
 
 
+# muerte: de frente y de espaldas son las caídas hasta un cuerpo preparado (durmiente_cazador_48_cuerpos.py), que ya acaban con nuestras hachas
+MUERTE = {
+    ('south', 0): par([(17, 58, 28, 70)], ((29, 57), SO, SE, 1, 'detras')), ('south', 1): par([(15, 59, 25, 69)], ((25, 58), SO, SE, 1, 'detras')),
+    ('south', 2): par([(10, 60, 18, 70)], ((19, 62), IZQ, ABAJO, 2, 'detras')), ('south', 3): par([(7, 53, 17, 63)], ((18, 59), IZQ, ABAJO, 2, 'detras')),
+    ('south-east', 0): ([(33, 58, 39, 67), (54, 54, 66, 67)], [((35, 57), ABAJO, DER, 2, 'delante'), ((54, 55), SE, SO, 2, 'detras')], [(35, 59, 39, 65, 'vaquero'), (35, 66, 39, 67, 'bota')]),
+    ('south-east', 1): ([(33, 59, 39, 68), (55, 55, 66, 67)], [((35, 58), ABAJO, DER, 2, 'delante'), ((55, 56), SE, SO, 2, 'detras')], [(35, 59, 39, 66, 'vaquero'), (35, 67, 39, 68, 'bota')]),
+    ('south-east', 2): ([(32, 57, 38, 65), (52, 52, 63, 63)], [((32, 58), SE, SO, 1, 'delante'), ((52, 54), DER, ABAJO, 3, 'detras')]),
+    ('south-east', 4): ([(18, 48, 28, 53), (50, 34, 61, 41)], [((23, 56), IZQ, ABAJO, 1, 'detras'), ((52, 42), ARRIBA, DER, 2, 'detras')]),
+    ('south-east', 5): ([(20, 65, 32, 74), (57, 44, 68, 51)], [((32, 65), SO, SE, 1, 'detras'), ((57, 49), DER, ABAJO, 1, 'detras')]),
+    ('east', 1): ([(41, 61, 50, 69), (51, 57, 59, 68)], [((40, 61), SE, SO, 1, 'delante'), ((50, 59), DER, ABAJO, 1, 'detras')], [(41, 60, 48, 66, 'vaquero'), (41, 67, 49, 69, 'bota')]),
+    ('east', 2): ([(41, 62, 50, 70), (50, 58, 59, 68)], [((40, 62), SE, SO, 1, 'delante'), ((50, 60), DER, ABAJO, 1, 'detras')], [(41, 61, 48, 67, 'vaquero'), (41, 68, 49, 70, 'bota')]),
+    ('east', 3): ([(45, 56, 54, 65), (52, 49, 62, 60)], [((45, 58), DER, ABAJO, 3, 'delante'), ((52, 54), DER, ARRIBA, 2, 'detras')], [(45, 57, 50, 65, 'vaquero')]),
+    ('east', 4): ([(38, 49, 47, 56), (44, 42, 53, 50)], [((40, 56), ARRIBA, DER, 1, 'delante'), ((46, 50), ARRIBA, DER, 2, 'detras')]),
+    ('east', 5): ([(42, 57, 51, 65), (46, 49, 55, 56)], [((44, 65), DER, ABAJO, 1, 'delante'), ((48, 57), ARRIBA, DER, 1, 'detras')], [(43, 58, 51, 65, 'vaquero')]),
+    ('east', 12): ([(45, 69, 56, 75), (49, 53, 58, 58)], [((45, 70), DER, ABAJO, 2, 'delante'), ((48, 58), DER, ARRIBA, 1, 'detras')]),
+    ('north-east', 1): ([(57, 51, 67, 62), (57, 54, 62, 57, True), (35, 57, 39, 62)], [((57, 56), DER, ABAJO, 2, 'detras'), ((34, 53), ABAJO, IZQ, 2, 'detras')]),
+    ('north-east', 2): ([(57, 45, 67, 56), (56, 51, 59, 53, True)], [((57, 53), NE, SE, 1, 'detras')]),
+    ('north-east', 3): ([(42, 49, 51, 57), (42, 41, 54, 49)], [((43, 57), ARRIBA, DER, 1, 'delante'), ((47, 49), ARRIBA, DER, 2, 'detras')]),
+    ('north-east', 4): ([(46, 57, 55, 66), (48, 46, 59, 54)], [((47, 66), DER, ABAJO, 1, 'delante'), ((51, 54), ARRIBA, DER, 1, 'detras')], [(46, 58, 55, 66, 'vaquero')]),
+    ('north-east', 5): ([(47, 64, 57, 74), (51, 51, 62, 59)], [((48, 69), DER, ABAJO, 2, 'delante'), ((51, 57), DER, ARRIBA, 1, 'detras')], [(50, 63, 56, 67, 'vaquero')]),
+    ('north', 4): par([(19, 54, 25, 64)], ((25, 57), SO, SE, 1, 'detras')), ('north', 5): par([(17, 46, 22, 58), (20, 44, 25, 49, True)], ((22, 54), IZQ, ABAJO, 1, 'detras')),
+    ('north', 6): par([(12, 40, 25, 49)], ((22, 50), ARRIBA, IZQ, 1, 'detras')), ('north', 7): par([(8, 44, 18, 54)], ((19, 53), NO, SO, 1, 'detras')),
+    ('north', 8): par([(5, 49, 15, 60)], ((16, 56), IZQ, ABAJO, 2, 'detras')),
+}
+MUERTE['south-east', 12], MUERTE['north-east', 12] = MUERTE['south-east', 5], MUERTE['north-east', 5]
+BARBA = {3: (30, 49, 36, 58), 4: (26, 50, 32, 61), 5: (25, 52, 31, 64), 12: (25, 52, 31, 64)}   # al noreste la perdía al caer
+OJOS_MUERTE = {('south-east', 0): 31, ('south-east', 1): 32, ('south-east', 2): 35, ('east', 1): 32, ('east', 2): 33, ('east', 3): 35}
+MARRON = ((84, 60, 41, 255), (66, 45, 29, 255), (46, 31, 20, 255))
+
+
+def muere(d, k):
+    carpeta = {'south': 'caida_s', 'north': 'caida_n'}.get(d, 'muerte')
+    f = limpio(Image.open(f'{P}{carpeta}/{d}/frame_{k:03d}.png').convert('RGBA'))
+    if f.width > 84:
+        x = (f.width - 84) // 2
+        f = f.crop((x, 6, x + 84, 90))
+    if d == 'north-east':
+        x0, y0, x1, y1 = BARBA.get(k, (0, 0, -1, -1))
+        for y in range(f.height):
+            for x in range(f.width):
+                c = f.getpixel((x, y))
+                if x0 <= x <= x1 and y0 <= y <= y1 and c[3] and c[1] > c[0] + 8 and c[1] > c[2] + 8:
+                    f.putpixel((x, y), MARRON[0 if c[1] > 130 else 1 if c[1] > 90 else 2])
+                elif x >= 46 and y >= 57 and c[3] and c[0] > c[1] + 40 and c[0] > 2 * c[1]:   # una mancha roja en la rodilla: el barro
+                    f.putpixel((x, y), MARRON[0])
+    hebilla = {(x, y): f.getpixel((x, y)) for x in range(37, 48) for y in range(50, 63) if min(f.getpixel((x, y))) > 120} if d == 'south' else {}
+    if d == 'south' and k < 2:
+        f = ojos_de_frente(f)
+    elif (d, k) in OJOS_MUERTE:
+        f = ojos_en(f, OJOS_MUERTE[d, k], d == 'east')
+    elif (d, k) == ('east', 4):
+        f = ojos(f, d, muerte=True)
+    if (d, k) in MUERTE:                                    # (lo blanco que quede, a negro: los ojos, ya cerrados)
+        f = cambia(f, *MUERTE[d, k])
+        for q, c in hebilla.items():
+            f.putpixel(q, c)
+    return f
+
+
 def abre(anim, d, k):
+    if anim == 'muerte':
+        return muere(d, k)
     f = limpio(Image.open(f'{P}{anim}/{d}/frame_{k:03d}.png').convert('RGBA'))
     if (anim, d) == ('correr', 'north-east'):
         f = hachas_abajo(f)
@@ -439,20 +502,21 @@ def abre(anim, d, k):
     return {'south': hachas_de_frente, 'south-east': hachas_de_diagonal, 'east': hachas_de_lado}.get(d, lambda i: i)(f)
 
 
-def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas
+def muestra(anim, ruta, caja=(11, 4, 73, 76), final=0):   # las cinco direcciones a la vez, para enseñarlas
     tomas = [[Image.open(f'{L}{anim}/{d}/{n}').convert('RGBA') for n in sorted(os.listdir(f'{L}{anim}/{d}'))] for d in DIRS]
     fotos = []
     for t in range(48):   # cada una a su paso: el ciclo entero dura lo mismo en todas
-        m = Image.new('RGB', (1250, 310), (92, 82, 76))
+        ancho = (caja[2] - caja[0]) * 4
+        m = Image.new('RGB', ((ancho + 2) * 5, 310), (92, 82, 76))
         for n, fs in enumerate(tomas):
-            b = fs[int(t % 12 / 12 * len(fs))].crop((11, 4, 73, 76)).resize((248, 288), 0)
-            m.paste(b, (n * 250, 10), b)
+            b = fs[int(t % 12 / 12 * len(fs))].crop(caja).resize((ancho, 288), 0)
+            m.paste(b, (n * (ancho + 2), 10), b)
         fotos.append(m)
-    fotos[0].save(ruta, save_all=True, append_images=fotos[1:12], duration=55, loop=0)
+    fotos[0].save(ruta, save_all=True, append_images=fotos[1:12], duration=[55 if not final else 70] * 11 + [55 + final], loop=0)
 
 
 if __name__ == '__main__':
-    for anim in ('correr', 'hachazo', 'poner', 'atrapado', 'ciego'):
+    for anim in ('correr', 'hachazo', 'poner', 'atrapado', 'ciego', 'muerte'):
         shutil.rmtree(L + anim, ignore_errors=True)
         for d in DIRS:
             oeste = d.replace('east', 'west') if 'east' in d else ''
@@ -463,5 +527,5 @@ if __name__ == '__main__':
                 f.save(f'{L}{anim}/{d}/frame_{n:03d}.png')
                 if oeste:
                     f.transpose(Image.FLIP_LEFT_RIGHT).save(f'{L}{anim}/{oeste}/frame_{n:03d}.png')
-        muestra(anim, f'capturas/cazador-{anim}.gif')
+        muestra(anim, f'capturas/cazador-{anim}.gif', *(((3, 6, 81, 78), 1200) if anim == 'muerte' else ()))
     print('hecho:', L)

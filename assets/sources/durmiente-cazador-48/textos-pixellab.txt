@@ -70,3 +70,11 @@ LANZADO (1 ene 2027):
 - ciego, las cinco (8 fotogramas; grupo 3c8c260c-c12c-42ad-bace-7e16da8fc10d; 5 generaciones), con el texto 5 (y su añadido de espaldas), a la primera. Se usan 3 a 8,
   en bucle. El hacha de la mano con la que se tapa los ojos se quita (de frente flotaba sobre la gorra): solo lleva la otra. Pintado a mano: la manga del brazo
   levantado (sureste y norte), fuera el tercer brazo al noreste, y el norte en espejo para que el hacha siga en la misma mano. Quedan 113,5.
+- muerte, a la primera, 21 generaciones (se habían calculado 31). Quedan 92,5.
+  south-east, east y north-east (12; grupo d997b72f-71e7-491f-b4ca-b151922c6aa8; 6), con el texto 6.
+  Cuerpos de frente y de espaldas: UN SOLO transfer_outfit (10; semilla 821; trabajo 11e8355f-b7df-45f6-91cf-6a6a7030ca6f) con los seis cuerpos guía de
+  durmiente-unas-48/cuerpo-a-tamano (a 80 px caben 8 por llamada) y cuerpo-a-tamano/ref-south.png, sin hachas, de referencia. Salen s0-s2 y n0-n2; valen s2 y n0,
+  que tools/durmiente_cazador_48_cuerpos.py repasa (piel, sin orejas, nuestras hachas en el suelo) → s.png y n.png.
+  caida_s (12; 2) y caida_n (16; 3), desde pie-south y pie-north hasta ellos, con sus textos.
+  Se usan: south 0-5; south-east 0, 1, 2, 4, 5 y 12; east y north-east 1-5 y 12; north 4-8 y 16. Al noreste perdía la barba al caer: pintada (BARBA); y una mancha
+  roja en la rodilla, a marrón.
