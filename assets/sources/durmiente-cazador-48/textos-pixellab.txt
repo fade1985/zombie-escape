@@ -57,3 +57,6 @@ LANZADO (1 ene 2027):
   al norte, la cabeza del fotograma 5 en todos, que salía con motas. Quedan 133,5.
   De frente, las hachas dibujadas a mano, más grandes y asomando por los hombros (HACHA, en la misma herramienta): las de PixelLab eran pequeñas (el dueño).
   Las hachas, la misma en todas las vistas (de lado, las de PixelLab): el talón gris y cuadrado, y el blanco solo en el filo (el dueño). Igual en las demás animaciones.
+- hachazo, las cinco (8 fotogramas; grupo e5580510-b91c-4aec-9397-7ab42414b56b), con el texto 2, a la primera. Costó 1 por dirección: 5 (con 8 fotogramas es la
+  mitad que con 12). Se usan 1, 2, 3, 5, 6 y 7 (de espaldas y en su diagonal, 1, 2, 3, 4, 5 y 7): el impacto, en el cuarto. Las hachas, cambiadas por la nuestra
+  en cada fotograma (tools/hacha_cazador_48.py y la tabla HACHAS de durmiente_cazador_48.py). Quedan 128,5.
