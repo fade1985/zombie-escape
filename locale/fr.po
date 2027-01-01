@@ -4038,6 +4038,10 @@ msgid "¡¡¡YA LLEVO UNA!!!"
 msgstr "J'EN AI DÉJÀ UN !!!"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡TENGO QUE SOLTAR UN ARMA!!!"
+msgstr "JE DOIS LÂCHER UNE ARME !!!"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "Impossible à utiliser"
 

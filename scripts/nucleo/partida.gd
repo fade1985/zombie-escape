@@ -2062,8 +2062,8 @@ func abrir_mueble(mueble: Node2D) -> void:
 
 
 # Los muebles que dan siempre lo mismo (Objetos.MUEBLES_CON_PREMIO; 1 ene 2027, el dueño). El armero del cazador: la escopeta, a la mano
-# como la de la vitrina de la joyería (llevar_arma). Si Johnny ya lleva una, no se la cambia por la Normal: lo dice y el armero se
-# queda cerrado, por si luego la quiere. Su baúl: los montones de cartuchos, al suelo, hacia él (lo que no le quepa, allí se queda)
+# como la de la vitrina de la joyería (llevar_arma). Si Johnny ya lleva una, o ya lleva dos armas a distancia (antes tiene que soltar
+# una), lo dice y el armero se queda cerrado, por si luego la quiere. Su baúl: los montones de cartuchos, al suelo, hacia él (lo que no le quepa, allí se queda)
 func abrir_premio(mueble: Node2D) -> void:
 	if mueble.datos.get("abierto", false):
 		return
@@ -2072,6 +2072,11 @@ func abrir_premio(mueble: Node2D) -> void:
 		if premio.arma == johnny.huecos.fuego or premio.arma in armas_guardadas:
 			Sonido.tocar("no")
 			gran_aviso(Idioma.t("¡¡¡YA LLEVO UNA!!!"))
+			return
+		var tipo: String = Armas.datos(premio.arma).tipo
+		if johnny.huecos[tipo] != "" and repuesto(tipo) != "":
+			Sonido.tocar("no")
+			gran_aviso(Idioma.t("¡¡¡TENGO QUE SOLTAR UN ARMA!!!"))
 			return
 		mueble.abrir()
 		Sonido.tocar("compra")

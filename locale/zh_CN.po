@@ -4034,6 +4034,10 @@ msgid "¡¡¡YA LLEVO UNA!!!"
 msgstr "我已经有一把了！！！"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡TENGO QUE SOLTAR UN ARMA!!!"
+msgstr "我得先丢掉一把武器！！！"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "无法使用"
 

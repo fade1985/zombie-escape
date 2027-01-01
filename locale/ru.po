@@ -4042,6 +4042,10 @@ msgid "¡¡¡YA LLEVO UNA!!!"
 msgstr "У МЕНЯ УЖЕ ЕСТЬ!!!"
 
 #: scripts/nucleo/partida.gd
+msgid "¡¡¡TENGO QUE SOLTAR UN ARMA!!!"
+msgstr "НАДО БРОСИТЬ ОРУЖИЕ!!!"
+
+#: scripts/nucleo/partida.gd
 msgid "No se puede usar"
 msgstr "Нельзя использовать"
 

@@ -469,8 +469,8 @@ func probar_piso_cazador() -> void:
 	get_tree().quit()
 
 
-# El armero y el baúl del dormitorio del cazador, abiertos con la E: la escopeta Normal y dos montones de cartuchos. Antes, con una
-# escopeta mejor encima, el armero no se la cambia
+# El armero y el baúl del dormitorio del cazador, abiertos con la E: la escopeta Poco común y dos montones de cartuchos. Antes, con una
+# escopeta mejor encima, o con dos armas a distancia, el armero no se abre
 func probar_premios_cazador(lado: String) -> void:
 	var de := {}
 	for m in mapa.muebles:
@@ -498,9 +498,16 @@ func probar_premios_cazador(lado: String) -> void:
 	johnny.municion.clear()
 	johnny.cargadores.clear()
 	llevar_arma("pistola")
+	llevar_arma("mp5")
+	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-dos.png" % lado)
+	print("Cazador (puerta %s): con dos armas a distancia, el armero se abre %s y lleva %s y %s (esperado: false, mp5 y [\"pistola\"])" % [
+		lado, de.cazaarmero.datos.get("abierto", false), johnny.huecos.fuego, armas_guardadas])
+	johnny.huecos.fuego = ""   # (suelta una)
+	armas_guardadas.assign([])
+	llevar_arma("pistola")
 	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero.png" % lado)
-	print("Cazador (puerta %s): del armero, %s de calidad %d, de repuesto %s, abierto %s (esperado: escopeta, 0, [\"pistola\"], true)" % [
-		lado, johnny.huecos.fuego, johnny.calidad("escopeta"), armas_guardadas, de.cazaarmero.datos.get("abierto", false)])
+	print("Cazador (puerta %s): del armero, %s de calidad %d, con %d partidas más, de repuesto %s, abierto %s (esperado: escopeta, 1, 1, [\"pistola\"], true)" % [
+		lado, johnny.huecos.fuego, johnny.calidad("escopeta"), johnny.quedan_de("escopeta"), armas_guardadas, de.cazaarmero.datos.get("abierto", false)])
 	var antes: int = johnny.cuanta("cartuchos")
 	await usar_en.call(de.cazaarmero, "captura-cazador-%s-armero-otra.png" % lado)
 	await usar_en.call(de.cazabaul, "captura-cazador-%s-baul.png" % lado)

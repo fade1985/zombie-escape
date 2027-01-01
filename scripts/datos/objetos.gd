@@ -52,9 +52,9 @@ const PIEZA_PARA := {
 	"arrojable": "los lanzables (el molotov, la granada, la atraedora y la congeladora)",
 }
 # [/traducir]
-# Los muebles que dan siempre lo mismo (1 ene 2027, el dueño): en el dormitorio del cazador, el armero, una escopeta Normal, y el baúl, dos
-# montones de cartuchos (partida.abrir_premio)
-const MUEBLES_CON_PREMIO := {"cazaarmero": {"arma": "escopeta", "calidad": 0}, "cazabaul": {"municion": "cartuchos", "montones": 2}}
+# Los muebles que dan siempre lo mismo (1 ene 2027, el dueño): en el dormitorio del cazador, el armero, una escopeta Poco común (que dure otra
+# partida y pueda ir al baúl), y el baúl, dos montones de cartuchos (partida.abrir_premio)
+const MUEBLES_CON_PREMIO := {"cazaarmero": {"arma": "escopeta", "calidad": 1}, "cazabaul": {"municion": "cartuchos", "montones": 2}}
 # Los muebles que se abren como el armarito del baño (mueble.gd, partida.abrir_mueble). En los Apartamentos, el armario,
 # la mesilla, el escritorio y la librería; en el centro comercial (16 nov, al dejar los jefes de soltarlos), la caja
 # registradora, el perchero de ropa, el mueble de las teles, las taquillas y el mostrador de la farmacia; en la torre,
