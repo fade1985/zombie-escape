@@ -174,7 +174,7 @@ ARRIBA, ABAJO, IZQ, DER = (0, -1), (0, 1), (-1, 0), (1, 0)
 NO, NE, SO, SE = (-1, -1), (1, -1), (-1, 1), (1, 1)
 
 
-# Al poner el cepo, las manos van libres (el dueño) y las hachas, colgadas a la espalda: asoman por los hombros.
+# Al poner el cepo, las manos van libres (el dueño) y las hachas, colgadas a los lados de la cintura (también el dueño).
 # Por fotograma: lo que se borra de las de las manos, y la pierna o la bota que tapaban.
 LIBRES = {
     ('south', 1): ([(12, 55, 31, 68)], []), ('south', 2): ([(15, 62, 29, 77), (28, 71, 36, 77)], []),
@@ -199,12 +199,21 @@ LIBRES = {
     ('north', 3): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []), ('north', 5): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []),
     ('north', 6): ([(14, 64, 26, 77, True), (27, 64, 31, 77), (32, 71, 33, 77)], []), ('north', 7): ([(14, 57, 23, 71, True), (24, 57, 31, 71)], []),
 }
-# dónde está la gorra en cada uno: su borde izquierdo, el derecho y lo más alto
-GORRA = {('south', 1): (35, 48, 27), ('south', 2): (35, 48, 40), ('south', 3): (35, 48, 41), ('south', 5): (35, 48, 40), ('south', 6): (35, 48, 33), ('south', 7): (35, 48, 27),
-         ('south-east', 1): (37, 50, 24), ('south-east', 2): (39, 52, 31), ('south-east', 3): (42, 55, 39), ('south-east', 4): (43, 56, 40), ('south-east', 6): (42, 55, 38), ('south-east', 7): (39, 52, 31),
-         ('east', 2): (39, 52, 27), ('east', 3): (41, 54, 31), ('east', 4): (44, 57, 35), ('east', 6): (44, 57, 36), ('east', 7): (41, 54, 30), ('east', 8): (37, 50, 24),
-         ('north-east', 1): (43, 56, 33), ('north-east', 2): (48, 60, 40), ('north-east', 3): (49, 61, 41), ('north-east', 4): (49, 61, 41), ('north-east', 6): (44, 57, 37), ('north-east', 7): (38, 51, 27),
-         ('north', 1): (35, 48, 32), ('north', 2): (35, 48, 41), ('north', 3): (35, 48, 42), ('north', 5): (35, 48, 42), ('north', 6): (35, 48, 40), ('north', 7): (35, 48, 32)}
+# dónde cuelga cada hacha de la cintura: (x del mango, fila del cinturón, hacia dónde mira el filo, capa); de frente y de espaldas, la otra en espejo
+CINTURA = {
+    ('south', 1): [(33, 56, IZQ, 'cintura')], ('south', 2): [(29, 59, IZQ, 'cintura')], ('south', 3): [(29, 60, IZQ, 'cintura')],
+    ('south', 5): [(29, 59, IZQ, 'cintura')], ('south', 6): [(30, 58, IZQ, 'cintura')], ('south', 7): [(30, 56, IZQ, 'cintura')],
+    ('south-east', 1): [(36, 55, IZQ, 'cintura'), (50, 55, DER, 'detras')], ('south-east', 2): [(33, 57, IZQ, 'cintura')],
+    ('south-east', 3): [(34, 57, IZQ, 'cintura')], ('south-east', 4): [(34, 58, IZQ, 'cintura')],
+    ('south-east', 6): [(33, 57, IZQ, 'cintura')], ('south-east', 7): [(33, 56, IZQ, 'cintura')],
+    ('east', 2): [(36, 55, IZQ, 'cintura')], ('east', 3): [(36, 58, IZQ, 'cintura')], ('east', 4): [(36, 60, IZQ, 'cintura')],
+    ('east', 6): [(36, 61, IZQ, 'cintura')], ('east', 7): [(36, 57, IZQ, 'cintura')], ('east', 8): [(36, 55, IZQ, 'cintura')],
+    ('north-east', 1): [(44, 58, DER, 'cintura'), (34, 57, IZQ, 'detras')], ('north-east', 2): [(45, 60, DER, 'cintura'), (35, 57, IZQ, 'detras')],
+    ('north-east', 3): [(45, 60, DER, 'cintura'), (35, 57, IZQ, 'detras')], ('north-east', 4): [(45, 60, DER, 'cintura'), (35, 58, IZQ, 'detras')],
+    ('north-east', 6): [(44, 59, DER, 'cintura'), (34, 57, IZQ, 'detras')], ('north-east', 7): [(45, 55, DER, 'cintura'), (34, 54, IZQ, 'detras')],
+    ('north', 1): [(34, 54, IZQ, 'delante')], ('north', 2): [(34, 56, IZQ, 'delante')], ('north', 3): [(34, 56, IZQ, 'delante')],
+    ('north', 5): [(34, 56, IZQ, 'delante')], ('north', 6): [(34, 55, IZQ, 'delante')], ('north', 7): [(34, 54, IZQ, 'delante')],
+}
 
 
 # de espaldas, las manos quedaban huecas al quitar los mangos: dónde empieza cada una (la derecha, en espejo)
@@ -226,24 +235,15 @@ def con_manos(f, k):
     return f
 
 
-def a_la_espalda(d, k):
-    izq, der, t = GORRA[d, k]
+def a_la_cintura(d, k):
     borra, rellena = LIBRES[d, k]
+    h = []
+    for x, y, filo, capa in CINTURA[d, k]:
+        largo = min(5, 64 - y)                              # el mango baja por la pierna, sin pasar del suelo
+        h.append(((x, y + 6 + largo), ARRIBA, filo, largo, capa))
     if d in ('south', 'north'):
         borra = borra + [(83 - x1, y0, 83 - x0, y1, *q) for x0, y0, x1, y1, *q in borra]
-    if d == 'south':
-        h = [((izq, t + 18), NO, SO, 2, 'detras'), ((der, t + 18), NE, SE, 2, 'detras')]
-    elif d == 'south-east':
-        h = [((izq, t + {1: 16, 2: 14, 7: 14}.get(k, 10)), NO, SO, 2, 'detras')]
-        if k == 1:                                          # inclinado, la otra la tapa la cabeza
-            h.append(((der, t + 18), NE, SE, 2, 'detras'))
-    elif d == 'east':
-        h = [((izq + (-1 if k in (4, 6) else 1), t + {3: 14, 4: 11, 6: 11, 7: 14}.get(k, 17)), NO, SO, 2, 'detras')]
-    elif d == 'north-east':
-        h = [((izq + 3, t + 22) if k in (1, 7) else (izq, t + 16), NO, SO, 3, 'delante')]
-    else:
-        y = t + (20 if k in (1, 7) else 14)
-        h = [((41, y), NO, SO, 4, 'delante'), ((42, y), NE, SE, 4, 'delante')]
+        h.append(((83 - h[0][0][0], h[0][0][1]), ARRIBA, DER, *h[0][3:]))
     return borra, h, rellena
 
 
@@ -337,7 +337,7 @@ def abre(anim, d, k):
     else:
         f = ojos_de_frente(f) if d == 'south' else ojos(f, d)
     if anim == 'poner':
-        f = cambia(f, *a_la_espalda(d, k))
+        f = cambia(f, *a_la_cintura(d, k))
         return con_manos(f, k) if d == 'north' else f
     if (anim, d, k) in HACHAS:
         return cambia(f, *HACHAS[anim, d, k])

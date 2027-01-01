@@ -62,4 +62,5 @@ LANZADO (1 ene 2027):
   en cada fotograma (tools/hacha_cazador_48.py y la tabla HACHAS de durmiente_cazador_48.py). Quedan 128,5.
 - poner (el cepo), las cinco (8 fotogramas; grupo fd2fe048-92f9-4dd1-839d-64cd47da2131; 5 generaciones), con el texto 3, a la primera y sin dibujar el cepo.
   De espaldas, al agacharse se quedaba sin cabeza: puesta a mano la de su primer fotograma (CABEZA, en durmiente_cazador_48.py). Quedan 123,5.
-  El dueño: las hachas no van en las manos mientras pone el cepo. Quitadas a mano y colgadas a la espalda (LIBRES y a_la_espalda), sin gastar.
+  El dueño: las hachas no van en las manos mientras pone el cepo. Quitadas a mano y colgadas a los lados de la cintura,
+  que es donde las quiere (LIBRES, CINTURA y a_la_cintura), sin gastar.

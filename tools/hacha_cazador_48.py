@@ -2,7 +2,8 @@
 fotograma: PixelLab la cambia de tamaño y de forma en cada animación. La usa tools/durmiente_cazador_48.py.
 
 cambia(f, borra, hachas): quita las de PixelLab de los rectángulos `borra` (x0, y0, x1, y1; deja la piel, la camisa y los vaqueros, salvo con un quinto valor: todo) y pone las
-nuestras: (mano, hacia dónde va la cabeza, hacia dónde mira el filo, largo del mango, 'detras' o 'delante' del cuerpo).
+nuestras: (mano, hacia dónde va la cabeza, hacia dónde mira el filo, largo del mango, 'detras' o 'delante' del cuerpo, o
+'cintura': colgada del cinturón, por delante del pantalón y por detrás de los brazos y la camisa).
 `rellena` (x0, y0, x1, y1, 'vaquero' o 'bota') pinta lo que tapaban las quitadas."""
 from PIL import Image
 N = (0, 0, 0, 0)
@@ -65,6 +66,14 @@ def cuerpo_suyo(c):   # piel, camisa y vaqueros: se quedan
     return t and (v > r + 8 and v > a + 8 or r > v + 30 and r > 2 * v or a > r + 22)
 
 
+def brazo(f, x, y):   # piel o camisa, o su borde
+    for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+        r, v, z, t = f.getpixel((min(max(x + a, 0), f.width - 1), min(max(y + b, 0), f.height - 1)))
+        if t and (v > r + 8 and v > z + 8 or r > v + 30 and r > 2 * v) and ((a, b) == (0, 0) or max(f.getpixel((x, y))[:3]) < 30):
+            return True
+    return False
+
+
 def sin_motas(f):   # los puntos sueltos de hasta cinco píxeles
     vistos = set()
     for y in range(f.height):
@@ -107,13 +116,13 @@ def cambia(f, borra, hachas, rellena=()):
                 f.putpixel((x, y), TINTA['B'])
     sin_motas(f)
     sale = Image.new('RGBA', f.size)
-    for capa in ('detras', 'cuerpo', 'delante'):
+    for capa in ('detras', 'cuerpo', 'cintura', 'delante'):
         if capa == 'cuerpo':
             sale.alpha_composite(f)
             continue
         for mano, va, filo, largo, donde in hachas:
             if donde == capa:
                 for q, c in hacha(mano, va, filo, largo).items():
-                    if 0 <= q[0] < f.width and 0 <= q[1] < f.height:
+                    if 0 <= q[0] < f.width and 0 <= q[1] < f.height and not (capa == 'cintura' and brazo(f, *q)):
                         sale.putpixel(q, c)
     return sale
