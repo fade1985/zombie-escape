@@ -146,7 +146,7 @@ const DATOS := {
 		"al_abrir": "Has limpiado cuatro pisos por mí… Me voy contigo",   # [traducir]
 		"desc": "Lleva el inventario al día: tus armas no gastan durabilidad en esta partida",   # [traducir]
 		"habilidad": {"tipo": "durabilidad", "cada": 1.0},
-		"mejora": "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"},   # [traducir]
+		"mejora": "Al llegar a cada planta, te dice dónde está lo que abre la sala del sleepwalker"},   # [traducir]
 }
 const DESCUENTO := 0.85   # el precio de empleado del informático joven
 const FREGONA_ANCHA := 200.0 / 140.0   # la fregona arreglada por la limpiadora de noche: barre 200° en vez de 140° (johnny.gd)

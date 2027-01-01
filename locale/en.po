@@ -996,32 +996,32 @@ msgid "Sin un rasguño"
 msgstr "Not a Scratch"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe sin perder vida en toda la pelea."
-msgstr "Defeat a boss without losing any health in the whole fight."
+msgid "Derrota a un sleepwalker sin perder vida en toda la pelea."
+msgstr "Defeat a sleepwalker without losing any health in the whole fight."
 
 #: scripts/datos/logros.gd
 msgid "Por los pelos"
 msgstr "By a Hair"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe con menos del 10 % de tu vida."
-msgstr "Defeat a boss with less than 10% of your health left."
+msgid "Derrota a un sleepwalker con menos del 10 % de tu vida."
+msgstr "Defeat a sleepwalker with less than 10% of your health left."
 
 #: scripts/datos/logros.gd
 msgid "Visto y no visto"
 msgstr "In a Flash"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe en menos de 30 segundos de pelea."
-msgstr "Defeat a boss in under 30 seconds of fighting."
+msgid "Derrota a un sleepwalker en menos de 30 segundos de pelea."
+msgstr "Defeat a sleepwalker in under 30 seconds of fighting."
 
 #: scripts/datos/logros.gd
 msgid "Cazajefes"
 msgstr "Boss Hunter"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a 25 jefes, sumando todas tus partidas."
-msgstr "Defeat 25 bosses, across all your runs."
+msgid "Derrota a 25 sleepwalkers, sumando todas tus partidas."
+msgstr "Defeat 25 sleepwalkers, across all your runs."
 
 #: scripts/datos/logros.gd
 msgid "Fregona de oro"
@@ -1251,10 +1251,6 @@ msgstr "Pick up every item in the Collections at least once."
 msgid "Edificios"
 msgstr "Buildings"
 
-#: scripts/datos/logros.gd scripts/nucleo/tutoriales.gd
-msgid "Jefes"
-msgstr "Bosses"
-
 #: scripts/datos/logros.gd
 msgid "Combate"
 msgstr "Combat"
@@ -1464,8 +1460,8 @@ msgid "El glotón"
 msgstr "The Glutton"
 
 #: scripts/datos/skins.gd
-msgid "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida."
-msgstr "Whoever hurts you pays for it: a sleeper dies and a boss loses 3 % of its health."
+msgid "Quien te hace daño lo paga: un sleeper muere y un sleepwalker pierde un 3 % de vida."
+msgstr "Whoever hurts you pays for it: a sleeper dies and a sleepwalker loses 3 % of its health."
 
 #: scripts/datos/skins.gd
 msgid "Mata al Glotón por primera vez."
@@ -1548,8 +1544,8 @@ msgid "La directora"
 msgstr "The HR Director"
 
 #: scripts/datos/skins.gd
-msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no)."
-msgstr "\"Layoff\": your first hit on a sleeper that's still asleep kills it (not bosses)."
+msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los sleepwalkers, no)."
+msgstr "\"Layoff\": your first hit on a sleeper that's still asleep kills it (not sleepwalkers)."
 
 #: scripts/datos/skins.gd
 msgid "Mata a la directora de Recursos Humanos por primera vez."
@@ -3170,28 +3166,12 @@ msgid "INFORME · DOSIS ALTA"
 msgstr "REPORT · HIGH DOSE"
 
 #: scripts/nucleo/historia.gd
-msgid "Los noctámbulos"
-msgstr "The Nightwalkers"
+msgid "Los sleepwalkers"
+msgstr "The Sleepwalkers"
 
 #: scripts/nucleo/historia.gd
-msgid ""
-"Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
-"\n"
-"S-1. La portera. Dosis triple. Sigue fregando.\n"
-"S-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\n"
-"S-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\n"
-"S-4. Bombero jubilado, 2ºA. El fuego no le quema.\n"
-"\n"
-"Salas les saca sangre cada noche y se la sube a la azotea."
-msgstr ""
-"Four high-dose subjects didn't stay sleepers. They've mutated further: they hunt, think a little and talk. Salas calls them \"nightwalkers.\"\n"
-"\n"
-"S-1. The super. Triple dose. Still mopping.\n"
-"S-2. Homeless, apt. GC. Eats nonstop. Screams \"I'M STARVING!\"\n"
-"S-3. In debt, apt. 1D. Mixed it into his protein shakes. His clothes don't fit anymore.\n"
-"S-4. Retired firefighter, apt. 2A. Fire doesn't burn him.\n"
-"\n"
-"Salas draws their blood every night and takes it up to the roof."
+msgid "Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «sleepwalkers».\n\nS-1. La portera. Dosis triple. Sigue fregando.\nS-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\nS-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\nS-4. Bombero jubilado, 2ºA. El fuego no le quema.\n\nSalas les saca sangre cada noche y se la sube a la azotea."
+msgstr "Four high-dose subjects didn't stay sleepers. They've mutated further: they hunt, think a little and talk. Salas calls them \"sleepwalkers.\"\n\nS-1. The super. Triple dose. Still mopping.\nS-2. Homeless, apt. GC. Eats nonstop. Screams \"I'M STARVING!\"\nS-3. In debt, apt. 1D. Mixed it into his protein shakes. His clothes don't fit anymore.\nS-4. Retired firefighter, apt. 2A. Fire doesn't burn him.\n\nSalas draws their blood every night and takes it up to the roof."
 
 #: scripts/nucleo/historia.gd
 msgid "S-1 sabe mi nombre. ¡Evacuad arriba YA!"
@@ -3210,22 +3190,8 @@ msgid "Sujeto 0"
 msgstr "Subject 0"
 
 #: scripts/nucleo/historia.gd
-msgid ""
-"Sleepers: 131, contando al personal. Noctámbulos: 4.\n"
-"\n"
-"Sujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n"
-"\n"
-"Es la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n"
-"\n"
-"Yo no espero. Los noctámbulos son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano."
-msgstr ""
-"Sleepers: 131, counting staff. Nightwalkers: 4.\n"
-"\n"
-"Subject 0: the janitor. He stayed in the building at my request. He's been bitten more than 30 times and doesn't turn. When he finishes off a nightwalker, the VD-7 changes his body for a few hours, but not his mind. His blood breaks it down.\n"
-"\n"
-"He is the cure. Or the weapon. Have the helicopter take him to headquarters alive.\n"
-"\n"
-"I'm not waiting. The nightwalkers are the way: pure VD-7, all at once, and I will be beyond human."
+msgid "Sleepers: 131, contando al personal. Sleepwalkers: 4.\n\nSujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un sleepwalker, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n\nEs la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n\nYo no espero. Los sleepwalkers son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano."
+msgstr "Sleepers: 131, counting staff. Sleepwalkers: 4.\n\nSubject 0: the janitor. He stayed in the building at my request. He's been bitten more than 30 times and doesn't turn. When he finishes off a sleepwalker, the VD-7 changes his body for a few hours, but not his mind. His blood breaks it down.\n\nHe is the cure. Or the weapon. Have the helicopter take him to headquarters alive.\n\nI'm not waiting. The sleepwalkers are the way: pure VD-7, all at once, and I will be beyond human."
 
 #: scripts/nucleo/historia.gd
 msgid "Conserje: no te fíes de las batas. Ni de quien te rescate."
@@ -3626,8 +3592,8 @@ msgid "¿Dónde está la portera?"
 msgstr "Where is the super?"
 
 #: scripts/nucleo/historia.gd
-msgid "La fuente habla ahora de cuatro «noctámbulos»: residentes que tomaron más dosis y que todavía hablan. Una sería la portera del 14, a la que nadie ha visto desde el cierre. Velaria dice que era «una señora con problemas que nunca trabajó para nosotros». De noche se oyen gritos arriba."
-msgstr "The source now tells of four \"nightwalkers\": residents who took higher doses and can still talk. One of them is said to be the super at number 14, who hasn't been seen since the lockdown. Velaria calls her \"a troubled woman who never worked for us.\" At night, screams can be heard upstairs."
+msgid "La fuente habla ahora de cuatro «sleepwalkers»: residentes que tomaron más dosis y que todavía hablan. Una sería la portera del 14, a la que nadie ha visto desde el cierre. Velaria dice que era «una señora con problemas que nunca trabajó para nosotros». De noche se oyen gritos arriba."
+msgstr "The source now tells of four \"sleepwalkers\": residents who took higher doses and can still talk. One of them is said to be the super at number 14, who hasn't been seen since the lockdown. Velaria calls her \"a troubled woman who never worked for us.\" At night, screams can be heard upstairs."
 
 #: scripts/nucleo/historia.gd
 msgid "Velaria busca a un conserje"
@@ -4206,8 +4172,8 @@ msgid "Armas"
 msgstr "Weapons"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Plantas y jefes"
-msgstr "Floors and bosses"
+msgid "Plantas y sleepwalkers"
+msgstr "Floors and sleepwalkers"
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Eventos sorpresa"
@@ -4262,12 +4228,12 @@ msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un
 msgstr "When you enter an apartment, the door locks until there isn't a single sleeper left."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
-msgstr "The boss room is locked: a sleeper in one of the apartments carries the key. It drops it when it falls: walk over it to pick it up."
+msgid "La sala del sleepwalker está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
+msgstr "The sleepwalker's room is locked: a sleeper in one of the apartments carries the key. It drops it when it falls: walk over it to pick it up."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Vence al jefe y se abren las escaleras a la planta siguiente."
-msgstr "Beat the boss and the stairs to the next floor open up."
+msgid "Vence al sleepwalker y se abren las escaleras a la planta siguiente."
+msgstr "Beat the sleepwalker and the stairs to the next floor open up."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "La vida en tercios"
@@ -4346,8 +4312,8 @@ msgid "Al coger el primer billete"
 msgstr "On picking up your first bill"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
-msgstr "Sleepers drop bills when they fall, and bosses drop a lot: walk over them to pick them up."
+msgid "Los sleepers sueltan billetes al caer, y los sleepwalkers, muchos: pasa por encima para cogerlos."
+msgstr "Sleepers drop bills when they fall, and sleepwalkers drop a lot: walk over them to pick them up."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Si completas el edificio te los quedas todos; si caes o abandonas, los pierdes."
@@ -4498,12 +4464,12 @@ msgid "Van en la mochila: si completas el edificio, pasan al baúl; si caes, se 
 msgstr "They go in the backpack: if you complete the building, they go to the stash; if you fall, they're lost."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al llegar al primer jefe"
-msgstr "On reaching the first boss"
+msgid "Al llegar al primer sleepwalker"
+msgstr "On reaching the first sleepwalker"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Cada planta tiene su jefe. A media vida se enfada y se vuelve más peligroso."
-msgstr "Every floor has its boss. At half health it gets angry and becomes more dangerous."
+msgid "Cada planta tiene su jefe: un sleepwalker. A media vida se enfada y se vuelve más peligroso."
+msgstr "Every floor has its boss: a sleepwalker. At half health it gets angry and becomes more dangerous."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Avisa antes de atacar, casi siempre con una marca en el suelo: ¡sal de ella o esquiva con {esquivar}!"
@@ -4526,8 +4492,8 @@ msgid "Antes del primer efecto secundario"
 msgstr "Before your first side effect"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al vencer a un jefe, el virus te cambia: elige una de las dos cartas."
-msgstr "After beating a boss, the virus changes you: choose one of the two cards."
+msgid "Al vencer a un sleepwalker, el virus te cambia: elige una de las dos cartas."
+msgstr "After beating a sleepwalker, the virus changes you: choose one of the two cards."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Cada una te da un poder hasta que acaba la partida. Llevas como mucho 4."
@@ -4542,16 +4508,16 @@ msgid "Al arreglar el ascensor"
 msgstr "On fixing the elevator"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al vencer al jefe, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta."
-msgstr "After beating the boss, Johnny fixes the hallway elevator: it goes down to the maintenance room and brings you back to this floor."
+msgid "Al vencer al sleepwalker, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta."
+msgstr "After beating the sleepwalker, Johnny fixes the hallway elevator: it goes down to the maintenance room and brings you back to this floor."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Úsalo para comprar, mejorar o sacar cosas del baúl a mitad de partida."
 msgstr "Use it to buy, upgrade or take things out of the stash in the middle of a run."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En cada planta nueva vuelve a estar averiado hasta que cae su jefe."
-msgstr "On every new floor it's broken again until its boss falls."
+msgid "En cada planta nueva vuelve a estar averiado hasta que cae su sleepwalker."
+msgstr "On every new floor it's broken again until its sleepwalker falls."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Guarda las balas"
@@ -4562,24 +4528,24 @@ msgid "Al coger el primer cargador"
 msgstr "On picking up the first magazine"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los jefes aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos."
-msgstr "Bosses are extremely tough: beating them in melee is very hard."
+msgid "Los sleepwalkers aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos."
+msgstr "Sleepwalkers are extremely tough: beating them in melee is very hard."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Guarda las balas de tus armas a distancia para ellos y limpia los apartamentos con la fregona o tu arma cuerpo a cuerpo."
 msgstr "Save the bullets of your ranged weapons for them, and clear the apartments with the mop or your melee weapon."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Antes del jefe"
-msgstr "Before the boss"
+msgid "Antes del sleepwalker"
+msgstr "Before the sleepwalker"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al salir con la llave del jefe"
-msgstr "On leaving with the boss key"
+msgid "Al salir con la llave del sleepwalker"
+msgstr "On leaving with the sleepwalker's key"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Ya puedes abrir la puerta del jefe. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja."
-msgstr "You can now open the boss's door. Before the fight, stop by the maintenance room: it's right here, on the 1st floor."
+msgid "Ya puedes abrir la puerta del sleepwalker. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja."
+msgstr "You can now open the sleepwalker's door. Before the fight, stop by the maintenance room: it's right here, on the 1st floor."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "En el ordenador, gasta los dólares en la tienda de armas y el mutágeno en Mutaciones: si caes, se pierden."
@@ -4598,8 +4564,8 @@ msgid "Al llegar a la azotea"
 msgstr "On reaching the rooftop"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "El último jefe del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea."
-msgstr "The building's last boss is waiting for you on the helipad: step inside the white lines to start the fight."
+msgid "El último sleepwalker del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea."
+msgstr "The building's last sleepwalker is waiting for you on the helipad: step inside the white lines to start the fight."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Al vencerlo llega un helicóptero: arrímate a su escalera para escapar."
@@ -4738,8 +4704,8 @@ msgid "Se ha ido la luz en toda la planta: solo ves lo que alumbra tu linterna, 
 msgstr "The power is out on the whole floor: you only see what your flashlight lights up, where you're looking."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En la sala del jefe todo sigue como siempre."
-msgstr "The boss room is business as usual."
+msgid "En la sala del sleepwalker todo sigue como siempre."
+msgstr "The sleepwalker's room is business as usual."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Al subir a la planta siguiente, te llevas un premio en dólares y munición."
@@ -4802,8 +4768,8 @@ msgid "Aquí eliges la ropa de Johnny. Cada traje nuevo tiene su ventaja."
 msgstr "Here you pick Johnny's clothes. Each new outfit has its own perk."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Se consiguen venciendo a cada jefe por primera vez: los que te faltan salen con «???»."
-msgstr "They're earned by beating each boss for the first time: the ones you're missing show up as \"???\"."
+msgid "Se consiguen venciendo a cada sleepwalker por primera vez: los que te faltan salen con «???»."
+msgstr "They're earned by beating each sleepwalker for the first time: the ones you're missing show up as \"???\"."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "El banco de trabajo"
@@ -4930,8 +4896,8 @@ msgid "Al abrir Sujetos"
 msgstr "On opening Subjects"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
-msgstr "Here are noted the sleepers and bosses you run into, with what they do and where they show up. The ones you're missing show as \"???\"."
+msgid "Aquí se apuntan los sleepers y los sleepwalkers que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
+msgstr "Here are noted the sleepers and sleepwalkers you run into, with what they do and where they show up. The ones you're missing show as \"???\"."
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
 msgid "Vídeos"
@@ -4962,8 +4928,8 @@ msgid "Aquí viven los supervivientes que rescatas, cada uno en su trastero."
 msgstr "The survivors you rescue live here, each in their own storage room."
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
-msgstr "Some help you even if they don't come along, each in their own way: a medkit at the start, the sleepers on the minimap, a cheaper shop, a mop that sweeps wider and hints about the boss room."
+msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del sleepwalker."
+msgstr "Some help you even if they don't come along, each in their own way: a medkit at the start, the sleepers on the minimap, a cheaper shop, a mop that sweeps wider and hints about the sleepwalker's room."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "Ponte delante de uno y pulsa {usar}: te contará su vida y cuál es su comida favorita."
@@ -5162,8 +5128,8 @@ msgid "Al entrar en el garaje"
 msgstr "On entering the garage"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
-msgstr "Survive 25 waves of sleepers, each one tougher than the last. Every 5 waves, a boss from the building shows up too."
+msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un sleepwalker del edificio."
+msgstr "Survive 25 waves of sleepers, each one tougher than the last. Every 5 waves, a sleepwalker from the building shows up too."
 
 #: scripts/nucleo/tutoriales.gd
 msgid "En el centro está el baúl, con lo que tengas guardado: si te quedas sin nada, ve a por más."
@@ -6008,8 +5974,8 @@ msgid "Lleva el inventario al día: tus armas no gastan durabilidad en esta part
 msgstr "Keeps the inventory up to date: your weapons don't lose durability in this run"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"
-msgstr "On each floor, tells you where to find what opens the boss room"
+msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del sleepwalker"
+msgstr "On each floor, tells you where to find what opens the sleepwalker's room"
 
 #: scripts/supervivientes/supervivientes.gd
 msgid "¡NO ME DEJES AQUÍ!"
@@ -8050,8 +8016,8 @@ msgstr "An enemy you haven't run into yet. The ones you see in a run get logged 
 msgid "Cada enemigo que te cruzas queda aquí para siempre. Elige una casilla para ver su ficha."
 msgstr "Every enemy you run into stays here forever. Pick a square to see their file."
 
-#: scripts/ui/ordenador.gd
-msgid "Sonámbulos"
+#: scripts/datos/logros.gd scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
+msgid "Sleepwalkers"
 msgstr "Sleepwalkers"
 
 #: scripts/ui/ordenador.gd

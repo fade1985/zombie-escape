@@ -51,6 +51,10 @@ Reglas:
 8. **Los enemigos normales se llaman «sleepers», también en español** (el dueño, 1 ene 2027; antes, «durmientes», y antes, «zombis»): «un sleeper», «los
    sleepers». En los demás idiomas siguen con su palabra (*Schläfer*, *dormeur*, *adormecido*, *спящий*, *沉睡者*). En el código y en los archivos siguen
    siendo `durmiente_…` y `zombi_…`: esos nombres van en las partidas guardadas y no se cambian.
+9. **Los jefes se llaman «sleepwalkers», también en español** (el dueño, 1 ene 2027; antes, «jefes» y «noctámbulos» o «sonámbulos», según el sitio): «un
+   sleepwalker», «los sleepwalkers». En inglés, *sleepwalkers*; en los demás, su palabra para «sonámbulo» (*Schlafwandler*, *somnambule*, *sonâmbulo*,
+   *лунатик*, *梦游者*) y, en los tutoriales y los logros, *Boss*, *chefe*, *босс*, *首领*. «El jefe de bomberos» y «mi jefe» siguen igual. En el
+   código, `jefe`.
 
 ### Tablas de datos (`const`)
 

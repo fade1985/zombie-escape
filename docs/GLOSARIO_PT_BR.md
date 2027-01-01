@@ -49,7 +49,7 @@ referencia de la intención. Por confirmar con el dueño (y, a ser posible, con 
 | La masa de mutágeno (Zona de residuos) | A massa de mutágeno |
 | La rata topo · la reina de las ratas topo | A rata-toupeira · A rainha das ratas-toupeiras | |
 | La planta madre | A planta-mãe | |
-| sleeper · noctámbulo | adormecido · noctâmbulo | |
+| sleeper · sleepwalker | adormecido · sonâmbulo | |
 | Sujeto 0 · sujetos | Sujeito 0 · sujeitos (y *cobaias* en los gritos de Salas) | |
 | piso (vivienda) · edificio | apartamento (*apto.*) · prédio | |
 | puertas Bajo C · 1ºD | apto. TC · apto. 1D | T de *térreo* |

@@ -1301,7 +1301,7 @@ func estilo_pestana(b: Button, abierta_ya: bool) -> void:
 
 # El nombre de una familia en su pestaña
 func nombre_familia(fam: String) -> String:
-	return Idioma.t("Sonámbulos") if fam == "sonambulos" else Idioma.t("Sleepers")
+	return Idioma.t("Sleepwalkers") if fam == "sonambulos" else Idioma.t("Sleepers")
 
 
 # Una barra hundida, verde hasta donde se ha llegado (lo visto del bestiario)

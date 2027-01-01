@@ -124,7 +124,7 @@ Johnny, Velaria, Marta Ruiz, VD-7, los nombres en inglés que ya tenía el juego
 | Glotón: ¡HAMBRE! · ¡ÑAM! | HUNGRY! · CHOMP! |
 | Dr. Salas: ¡MÁS SUJETOS! · ¡NO ME TOCARÁS! | MORE TEST SUBJECTS! · HANDS OFF, JANITOR! |
 | Sleepers: ¡¡¡AAAHHH!!! (grito de la dependienta) | AAAHHH!!! |
-| sleeper · noctámbulo | sleeper · nightwalker |
+| sleeper · sleepwalker | sleeper · sleepwalker |
 | Sujeto 0 · «Asunto:» | Subject 0 · «Subject:» |
 | Torre Velaria · Turno infinito · Dirección · SOLO DIRECCIÓN · Velaria Noche | Velaria Tower · Endless Shift · Head Office · DIRECTOR ONLY · Velaria Night |
 | Torre: Planta 10 (la del laboratorio; del 14 se baja al 10) · tarjeta (de nivel 1) · «Nivel 1» en la mochila | Floor 10 · keycard · Level 1 |

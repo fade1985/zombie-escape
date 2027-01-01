@@ -13,7 +13,7 @@
 # con el mando. P, Esc o B lo cierran.
 extends CanvasLayer
 
-const PESTANAS := ["Jefes", "Zombis", "Ayudas", "Johnny", "Ir a", "Varios"]
+const PESTANAS := ["Sleepwalkers", "Sleepers", "Ayudas", "Johnny", "Ir a", "Varios"]
 const JEFES := {"portera": "Portera", "antidisturbios": "Antidisturbios", "cocinero": "Cocinero", "modista": "Modista",
 	"mascota": "Mascota", "gerente": "Gerente", "gloton": "Glotón", "gymbro": "Gymbro", "bombero": "Jefe de bomberos",
 	"cientifico_jefe": "Científico jefe", "directora": "Directora de RR. HH.", "informatico": "Informático", "presentador": "Presentador", "becario": "Becario",
@@ -47,7 +47,7 @@ var fondo: ColorRect
 var pestanas := {}             # nombre → su botón
 var hoja: GridContainer        # los botones de la pestaña elegida
 var pie: Label
-var elegida := "Jefes"
+var elegida := "Sleepwalkers"
 # Las opciones de sacar (static: se acuerdan de una vez para otra)
 static var media_vida := false
 static var quieto := false
@@ -122,20 +122,20 @@ func elegir(nombre: String) -> void:
 	pie.text = "P, Esc o B: cerrar"
 	var la_sala := sala()
 	match nombre:
-		"Jefes":
+		"Sleepwalkers":
 			for i in JEFES.size():
 				var tipo: String = JEFES.keys()[i]
 				boton("%d · %s" % [(i + 1) % 10, JEFES[tipo]], sacar_jefe.bind(tipo))
 			interruptor("A media vida", media_vida, func(si): media_vida = si)
 			interruptor("Quieto", quieto, func(si): quieto = si)
 			pie.text = "Atajo en la sala: Mayús + el número. Salen lejos de Johnny  ·  " + pie.text
-		"Zombis":
+		"Sleepers":
 			for i in ZOMBIS.size():
 				var tipo: String = ZOMBIS.keys()[i]
 				boton("%d · %s" % [i + 1, ZOMBIS[tipo]], sacar_zombis.bind(tipo))
 			boton("Cuántos: %d" % cuantos, func():
 				cuantos = CUANTOS[(CUANTOS.find(cuantos) + 1) % CUANTOS.size()]
-				elegir("Zombis")
+				elegir("Sleepers")
 				hoja.get_child(ZOMBIS.size()).grab_focus())
 			boton("Borrar todos", borrar_zombis)
 		"Ayudas":

@@ -84,7 +84,7 @@ class_name Skins
 const LISTA := {
 	"portero": {"nombre": "El portero", "efecto": "La fregona hace un 100 % más de daño.",
 		"como": "Mata a la portera por primera vez.", "jefe": "portera", "fregona": 2.0},
-	"gloton": {"nombre": "El glotón", "efecto": "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida.",
+	"gloton": {"nombre": "El glotón", "efecto": "Quien te hace daño lo paga: un sleeper muere y un sleepwalker pierde un 3 % de vida.",
 		"como": "Mata al Glotón por primera vez.", "jefe": "gloton", "mordisco": 0.03},
 	"gymbro": {"nombre": "El gymbro", "efecto": "Las armas cuerpo a cuerpo hacen un 50 % más de daño.",
 		"como": "Mata al Gymbro por primera vez.", "jefe": "gymbro", "cuerpo": 1.5},
@@ -105,7 +105,7 @@ const LISTA := {
 	"gerente": {"nombre": "El gerente", "efecto": "La mitad de los billetes que coges valen el doble.",
 		"como": "Mata al gerente por primera vez.", "jefe": "gerente", "comision": 0.5},
 	"directora": {"nombre": "La directora",
-		"efecto": "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no).",
+		"efecto": "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los sleepwalkers, no).",
 		"como": "Mata a la directora de Recursos Humanos por primera vez.", "jefe": "directora", "despido": true},
 	"informatico": {"nombre": "El informático",
 		"efecto": "La linterna alumbra un 50 % más lejos.",

@@ -35,7 +35,7 @@ español). Tras dos puntos, mayúscula si sigue una frase entera («Halte durch:
 | los Apartamentos · el Centro comercial | das Mietshaus · das Einkaufszentrum | |
 | Sleepers: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Nachbar, Nachbarin, Kriecher, Läufer, Instabiler, Tentakeltyp, Dicke, Nagelfrau | |
 | dependienta · vigilante · guardia (de la llave maestra) · maniquí | Verkäuferin · Wachmann · Wächter (Wächter mit dem Generalschlüssel) · Schaufensterpuppe | |
-| sleeper · noctámbulo · Sujeto 0 | Schläfer · Nachtschwärmer · Proband 0 | |
+| sleeper · sleepwalker · Sujeto 0 | Schläfer · Schlafwandler · Proband 0 | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Polizist · Soldat · Ärztin · Handwerker · Apothekerin · Techniker | |
 | Velaria Corp. · Torre Velaria · Velaria Noche · Turno infinito | Velaria Corp. · Velaria-Turm · Velaria Nacht · Endlosschicht | |
 | Sleepers de uniforme de los Apartamentos (31 dic): el policía · el militar | Der Polizist · Der Soldat | |

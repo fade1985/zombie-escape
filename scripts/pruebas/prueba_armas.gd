@@ -3099,7 +3099,7 @@ func probar_sala_pruebas() -> void:
 	Captura.foto("captura-sala-pruebas-panel.png")
 	panel_pruebas.elegir("Johnny")
 	pulsar_en_panel("Invencible")
-	panel_pruebas.elegir("Jefes")
+	panel_pruebas.elegir("Sleepwalkers")
 	if not PANEL_PRUEBAS.quieto:
 		pulsar_en_panel("Quieto")
 	pulsar_en_panel("Antidisturbios")
@@ -3149,7 +3149,7 @@ func probar_sala_pruebas() -> void:
 	# los durmientes de la Sala de especímenes (7 dic), con sus botones de la pestaña «Zombis»
 	for tipo in ["gigante", "engendro"]:
 		abrir_panel_pruebas()
-		panel_pruebas.elegir("Zombis")
+		panel_pruebas.elegir("Sleepers")
 		pulsar_en_panel(PANEL_PRUEBAS.ZOMBIS[tipo])
 		await get_tree().create_timer(0.3).timeout
 	nuevos = get_tree().get_nodes_in_group("zombis").map(func(z): return z.scene_file_path.get_file().get_basename())
@@ -3210,7 +3210,7 @@ func probar_guardia_f9() -> void:
 	await get_tree().create_timer(0.3).timeout
 	panel_pruebas.elegir("Johnny")
 	pulsar_en_panel("Invencible")
-	panel_pruebas.elegir("Jefes")
+	panel_pruebas.elegir("Sleepwalkers")
 	pulsar_en_panel("Jefe de seguridad")
 	await get_tree().create_timer(0.3).timeout
 	var guardia: Node2D = null

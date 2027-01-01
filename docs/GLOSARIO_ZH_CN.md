@@ -68,7 +68,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | El cazador (1 ene 2027) | 猎人 |
 | el de los tentáculos · el gordo · la de las uñas | 触手怪 · 胖子 · 指甲女 |
 | la dependienta · el vigilante · el guardia (de la llave maestra) · el maniquí | 店员 · 巡逻保安 · 持万能钥匙的保安 · 假人模特 |
-| sleeper · noctámbulo | 沉睡者 · 夜行者 |
+| sleeper · sleepwalker | 沉睡者 · 梦游者 |
 | sujeto(s) · Sujeto 0 | 受试者 · 0号受试者 (el Dr. Salas, en sus gritos: 实验品) |
 | horda | 尸潮 (y «一大波沉睡者») |
 
@@ -162,7 +162,7 @@ y en `locale/zh_CN.po` (buscar y reemplazar).
 | Buen vecino · Comunidad de vecinos · Plantilla completa · Buena compañía · Caja fuerte | 好邻居 · 业主委员会 · 全员到齐 · 结伴同行 · 金库大盗 |
 | Se fue la luz · Simulacro · Contra la marea · Reto aceptado · Ninguna regla me para | 黑灯瞎火 · 消防演习 · 逆流而上 · 接受挑战 · 规则拦不住我 |
 | Cambio de look · Vestuario completo · Naturalista · Investigador · Chatarrero | 改头换面 · 衣柜齐全 · 博物学家 · 调查员 · 破烂王 |
-| Temas: Edificios · Jefes · Combate · Armas y talentos · Supervivientes · Sorpresas y retos · Colecciones | 大楼 · 首领 · 战斗 · 武器与天赋 · 幸存者 · 意外与挑战 · 收藏品 |
+| Temas: Edificios · Sleepwalkers · Combate · Armas y talentos · Supervivientes · Sorpresas y retos · Colecciones | 大楼 · 首领 · 战斗 · 武器与天赋 · 幸存者 · 意外与挑战 · 收藏品 |
 
 ## Mutaciones, trajes y reglas del reto
 

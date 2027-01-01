@@ -17,7 +17,7 @@
 # traducción conserva los {nombres} tal cual. Quien los enseñe no tiene que traducirlos otra vez.
 class_name Tutoriales
 
-const GRUPOS := ["Lo básico", "Armas", "Plantas y jefes", "Supervivientes", "Eventos sorpresa", "Sala de mantenimiento", "Más edificios"]  # [traducir]
+const GRUPOS := ["Lo básico", "Armas", "Plantas y sleepwalkers", "Supervivientes", "Eventos sorpresa", "Sala de mantenimiento", "Más edificios"]  # [traducir]
 
 # [traducir]
 const LISTA := {
@@ -39,8 +39,8 @@ const LISTA := {
 	"apartamentos": {"grupo": "Lo básico", "titulo": "Limpia los apartamentos", "icono": "puerta",
 		"cuando": "Al salir al pasillo",
 		"lineas": ["Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un sleeper.",
-			"La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla.",
-			"Vence al jefe y se abren las escaleras a la planta siguiente."]},
+			"La sala del sleepwalker está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla.",
+			"Vence al sleepwalker y se abren las escaleras a la planta siguiente."]},
 	"tercios": {"grupo": "Lo básico", "titulo": "La vida en tercios", "icono": "corazon",
 		"cuando": "Al perder un tercio de vida",
 		"lineas": ["Tu vida va en tres tercios. El que pierdes se oscurece y las vendas ya no lo llenan.",
@@ -64,7 +64,7 @@ const LISTA := {
 			"Elige una casilla para ver qué es y qué puedes hacer con ella.",
 			"Si caes o abandonas, pierdes lo de la mochila; si completas el edificio, pasa al baúl."]},
 	"dolares": {"grupo": "Lo básico", "titulo": "Dólares", "icono": "billete", "cuando": "Al coger el primer billete",
-		"lineas": ["Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos.",
+		"lineas": ["Los sleepers sueltan billetes al caer, y los sleepwalkers, muchos: pasa por encima para cogerlos.",
 			"Si completas el edificio te los quedas todos; si caes o abandonas, los pierdes.",
 			"Se gastan en la tienda de armas del ordenador de la sala de mantenimiento."]},
 	# (15 nov: el mutágeno, que paga las mutaciones; sale como el de los dólares, desde partida.mirar_tutoriales)
@@ -103,33 +103,33 @@ const LISTA := {
 		"lineas": ["Sirven para mejorar armas y lanzables en el banco de trabajo de la sala de mantenimiento.",
 			"Están en armarios, mesillas, escritorios, cajas registradoras, archivadores... Ponte delante y ábrelos con {usar}. No todos tienen.",
 			"Van en la mochila: si completas el edificio, pasan al baúl; si caes, se pierden."]},
-	"jefes": {"grupo": "Plantas y jefes", "titulo": "Jefes", "icono": "jefe", "cuando": "Al llegar al primer jefe",
-		"lineas": ["Cada planta tiene su jefe. A media vida se enfada y se vuelve más peligroso.",
+	"jefes": {"grupo": "Plantas y sleepwalkers", "titulo": "Sleepwalkers", "icono": "jefe", "cuando": "Al llegar al primer sleepwalker",
+		"lineas": ["Cada planta tiene su jefe: un sleepwalker. A media vida se enfada y se vuelve más peligroso.",
 			"Avisa antes de atacar, casi siempre con una marca en el suelo: ¡sal de ella o esquiva con {esquivar}!",
 			"Algunos tienen cerca cosas para usar contra ellos con {usar}, como los bidones.",
 			"Al caer suelta muchos dólares y se abren las escaleras."]},
-	"mutaciones": {"grupo": "Plantas y jefes", "titulo": "Efectos secundarios", "icono": "zombi",
+	"mutaciones": {"grupo": "Plantas y sleepwalkers", "titulo": "Efectos secundarios", "icono": "zombi",
 		"cuando": "Antes del primer efecto secundario",
-		"lineas": ["Al vencer a un jefe, el virus te cambia: elige una de las dos cartas.",
+		"lineas": ["Al vencer a un sleepwalker, el virus te cambia: elige una de las dos cartas.",
 			"Cada una te da un poder hasta que acaba la partida. Llevas como mucho 4."]},
-	"ascensor": {"grupo": "Plantas y jefes", "titulo": "El ascensor", "icono": "herramientas",
+	"ascensor": {"grupo": "Plantas y sleepwalkers", "titulo": "El ascensor", "icono": "herramientas",
 		"cuando": "Al arreglar el ascensor",
-		"lineas": ["Al vencer al jefe, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta.",
+		"lineas": ["Al vencer al sleepwalker, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta.",
 			"Úsalo para comprar, mejorar o sacar cosas del baúl a mitad de partida.",
-			"En cada planta nueva vuelve a estar averiado hasta que cae su jefe."]},
+			"En cada planta nueva vuelve a estar averiado hasta que cae su sleepwalker."]},
 	# (16 nov, M123: al coger la primera caja de munición, partida.soltar_municion; antes, detrás de «Jefes», en la primera pelea)
-	"balas_jefes": {"grupo": "Plantas y jefes", "titulo": "Guarda las balas", "icono": "pistola", "cuando": "Al coger el primer cargador",
-		"lineas": ["Los jefes aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos.",
+	"balas_jefes": {"grupo": "Plantas y sleepwalkers", "titulo": "Guarda las balas", "icono": "pistola", "cuando": "Al coger el primer cargador",
+		"lineas": ["Los sleepwalkers aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos.",
 			"Guarda las balas de tus armas a distancia para ellos y limpia los apartamentos con la fregona o tu arma cuerpo a cuerpo."]},
 	# (16 nov, M123: la primera vez que sale al pasillo de la planta baja con la llave del jefe; partida.cruzar)
-	"antes_jefe": {"grupo": "Plantas y jefes", "titulo": "Antes del jefe", "icono": "herramientas",
-		"cuando": "Al salir con la llave del jefe",
-		"lineas": ["Ya puedes abrir la puerta del jefe. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja.",
+	"antes_jefe": {"grupo": "Plantas y sleepwalkers", "titulo": "Antes del sleepwalker", "icono": "herramientas",
+		"cuando": "Al salir con la llave del sleepwalker",
+		"lineas": ["Ya puedes abrir la puerta del sleepwalker. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja.",
 			"En el ordenador, gasta los dólares en la tienda de armas y el mutágeno en Mutaciones: si caes, se pierden.",
 			"Deja a salvo en el baúl lo que no quieras perder."]},
 	# (16 nov: el jefe final, que espera en el helipuerto de la azotea; partida.gd, al montar su sala)
-	"azotea": {"grupo": "Plantas y jefes", "titulo": "La azotea", "icono": "jefe", "cuando": "Al llegar a la azotea",
-		"lineas": ["El último jefe del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea.",
+	"azotea": {"grupo": "Plantas y sleepwalkers", "titulo": "La azotea", "icono": "jefe", "cuando": "Al llegar a la azotea",
+		"lineas": ["El último sleepwalker del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea.",
 			"Al vencerlo llega un helicóptero: arrímate a su escalera para escapar."]},
 	# Los supervivientes (16 nov): el de siempre, al llegar al pasillo de la planta en la que hay uno encerrado
 	# (supervivientes.al_montar), y el de cada rescate, al entrar donde está él (rescate_<su "rescate">; los de los
@@ -169,7 +169,7 @@ const LISTA := {
 			"Se esconde en una sala de cada planta, de la 14 a la 11. Encuéntrala en las cuatro y se irá contigo: si te saltas una, le pierdes el rastro."]},
 	"apagon": {"grupo": "Eventos sorpresa", "titulo": "Apagón", "icono": "alerta", "cuando": "En el primer apagón",
 		"lineas": ["Se ha ido la luz en toda la planta: solo ves lo que alumbra tu linterna, hacia donde miras.",
-			"En la sala del jefe todo sigue como siempre.",
+			"En la sala del sleepwalker todo sigue como siempre.",
 			"Al subir a la planta siguiente, te llevas un premio en dólares y munición."]},
 	"incendio": {"grupo": "Eventos sorpresa", "titulo": "Alarma de incendios", "icono": "alerta",
 		"cuando": "En la primera alarma de incendios",
@@ -187,7 +187,7 @@ const LISTA := {
 	"taquilla": {"grupo": "Sala de mantenimiento", "titulo": "La taquilla", "icono": "skin-portero",
 		"cuando": "Al abrir la taquilla",
 		"lineas": ["Aquí eliges la ropa de Johnny. Cada traje nuevo tiene su ventaja.",
-			"Se consiguen venciendo a cada jefe por primera vez: los que te faltan salen con «???»."]},
+			"Se consiguen venciendo a cada sleepwalker por primera vez: los que te faltan salen con «???»."]},
 	"banco": {"grupo": "Sala de mantenimiento", "titulo": "El banco de trabajo", "icono": "herramientas",
 		"cuando": "Al usar el banco de trabajo",
 		"lineas": ["Mejora tus armas y lanzables con los materiales de su familia (los de la mochila y los del baúl).",
@@ -221,7 +221,7 @@ const LISTA := {
 	# (el programa Sujetos: hasta el 16 nov la ficha se llamaba «Colecciones»; el id sigue igual, por los guardados)
 	"colecciones": {"grupo": "Sala de mantenimiento", "titulo": "Sujetos", "icono": "escritorio-colecciones",
 		"cuando": "Al abrir Sujetos",
-		"lineas": ["Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."]},
+		"lineas": ["Aquí se apuntan los sleepers y los sleepwalkers que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."]},
 	"videos": {"grupo": "Sala de mantenimiento", "titulo": "Vídeos", "icono": "escritorio-videos",
 		"cuando": "Al abrir Vídeos",
 		"lineas": ["Al coger la página del dosier de una planta, en algún apartamento se enciende una tele con las noticias de Canal 8 (en Torre Velaria, un ordenador): ponte delante y pulsa {usar}.",
@@ -231,7 +231,7 @@ const LISTA := {
 		# (17 nov, lo pidió el dueño: cómo ayudan sin venir, las «mejora» de Supervivientes.DATOS; que viene uno a la vez, y
 		# en líneas más cortas)
 		"lineas": ["Aquí viven los supervivientes que rescatas, cada uno en su trastero.",
-			"Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe.",
+			"Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del sleepwalker.",
 			"Ponte delante de uno y pulsa {usar}: te contará su vida y cuál es su comida favorita.",
 			"Si le das de comer, te acompañará una partida y luego volverá a su trastero. Solo viene uno a la vez."]},
 	# (17 nov, lo pidió el dueño: si no, no se sabe que las cocinas se han abierto; partida.gd, al limpiar un piso)
@@ -289,7 +289,7 @@ const LISTA := {
 	# (16 nov, M125: el reto del día pasa a ser el garaje; sale al entrar en él, partida.empezar_garaje)
 	"garaje": {"grupo": "Más edificios", "titulo": "El garaje del reto del día", "icono": "trofeo",
 		"cuando": "Al entrar en el garaje",
-		"lineas": ["Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio.",
+		"lineas": ["Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un sleepwalker del edificio.",
 			"En el centro está el baúl, con lo que tengas guardado: si te quedas sin nada, ve a por más.",
 			"Cada oleada superada da tantos dólares como su número: la 5, $5. Te los llevas siempre, ganes, caigas o abandones.",
 			"Cada día hay una condición, la misma para todos: algo que no vale, ni sacarlo del baúl ni usarlo. Sale arriba del todo.",

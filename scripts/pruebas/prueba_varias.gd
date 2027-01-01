@@ -2636,7 +2636,7 @@ func probar_vecina() -> void:
 		(gotas.celdas.size() - ya) if gotas else 0, junto])
 	# el panel de pruebas, en Zombis: la vecina, el último botón (captura-vecina-panel.png), y que sale con él
 	await pulsar_y_esperar(KEY_P)
-	panel_pruebas.elegir("Zombis")
+	panel_pruebas.elegir("Sleepers")
 	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-vecina-panel.png")
 	var antes := get_tree().get_nodes_in_group("zombis").size()

@@ -994,7 +994,7 @@ msgid "Sin un rasguño"
 msgstr "毫发无伤"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe sin perder vida en toda la pelea."
+msgid "Derrota a un sleepwalker sin perder vida en toda la pelea."
 msgstr "打败一个首领，整场战斗不掉一滴血。"
 
 #: scripts/datos/logros.gd
@@ -1002,7 +1002,7 @@ msgid "Por los pelos"
 msgstr "千钧一发"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe con menos del 10 % de tu vida."
+msgid "Derrota a un sleepwalker con menos del 10 % de tu vida."
 msgstr "在生命低于10%时打败一个首领。"
 
 #: scripts/datos/logros.gd
@@ -1010,7 +1010,7 @@ msgid "Visto y no visto"
 msgstr "速战速决"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a un jefe en menos de 30 segundos de pelea."
+msgid "Derrota a un sleepwalker en menos de 30 segundos de pelea."
 msgstr "在30秒内打败一个首领。"
 
 #: scripts/datos/logros.gd
@@ -1018,7 +1018,7 @@ msgid "Cazajefes"
 msgstr "首领猎人"
 
 #: scripts/datos/logros.gd
-msgid "Derrota a 25 jefes, sumando todas tus partidas."
+msgid "Derrota a 25 sleepwalkers, sumando todas tus partidas."
 msgstr "累计打败25个首领。"
 
 #: scripts/datos/logros.gd
@@ -1249,10 +1249,6 @@ msgstr "收藏品中的每件物品都至少捡过一次。"
 msgid "Edificios"
 msgstr "大楼"
 
-#: scripts/datos/logros.gd scripts/nucleo/tutoriales.gd
-msgid "Jefes"
-msgstr "首领"
-
 #: scripts/datos/logros.gd
 msgid "Combate"
 msgstr "战斗"
@@ -1462,7 +1458,7 @@ msgid "El glotón"
 msgstr "大胃王"
 
 #: scripts/datos/skins.gd
-msgid "Quien te hace daño lo paga: un sleeper muere y un jefe pierde un 3 % de vida."
+msgid "Quien te hace daño lo paga: un sleeper muere y un sleepwalker pierde un 3 % de vida."
 msgstr "谁伤你谁买单：沉睡者直接死亡，首领损失3%的生命。"
 
 #: scripts/datos/skins.gd
@@ -1546,7 +1542,7 @@ msgid "La directora"
 msgstr "人事总监"
 
 #: scripts/datos/skins.gd
-msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los jefes, no)."
+msgid "«Despido»: el primer golpe a un sleeper que sigue dormido lo mata (a los sleepwalkers, no)."
 msgstr "“开除”：对仍在沉睡的沉睡者的第一击直接将其杀死（首领除外）。"
 
 #: scripts/datos/skins.gd
@@ -3166,28 +3162,12 @@ msgid "INFORME · DOSIS ALTA"
 msgstr "报告 · 高剂量"
 
 #: scripts/nucleo/historia.gd
-msgid "Los noctámbulos"
-msgstr "夜行者"
+msgid "Los sleepwalkers"
+msgstr "梦游者"
 
 #: scripts/nucleo/historia.gd
-msgid ""
-"Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «noctámbulos».\n"
-"\n"
-"S-1. La portera. Dosis triple. Sigue fregando.\n"
-"S-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\n"
-"S-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\n"
-"S-4. Bombero jubilado, 2ºA. El fuego no le quema.\n"
-"\n"
-"Salas les saca sangre cada noche y se la sube a la azotea."
-msgstr ""
-"四名高剂量受试者没有停留在沉睡者阶段。他们变异得更深：会捕猎，会一点思考，还会说话。萨拉斯管他们叫“夜行者”。\n"
-"\n"
-"S-1。楼管大妈。三倍剂量。还在拖地。\n"
-"S-2。无家可归，住底层C。吃个不停。大喊“饿死我了！”\n"
-"S-3。欠债，住1D。把药混进了他的蛋白奶昔。衣服已经穿不下了。\n"
-"S-4。退休消防员，住2A。火烧不着他。\n"
-"\n"
-"萨拉斯每晚抽他们的血，送上天台。"
+msgid "Cuatro sujetos con dosis alta no se han quedado en sleepers. Han mutado más: cazan, piensan un poco y dicen frases. Salas los llama «sleepwalkers».\n\nS-1. La portera. Dosis triple. Sigue fregando.\nS-2. Sin casa, Bajo C. Come sin parar. Grita «¡Tengo hambre!».\nS-3. Deudas, 1ºD. Lo mezcló con sus batidos. Ya no le cabe la ropa.\nS-4. Bombero jubilado, 2ºA. El fuego no le quema.\n\nSalas les saca sangre cada noche y se la sube a la azotea."
+msgstr "四名高剂量受试者没有停留在沉睡者阶段。他们变异得更深：会捕猎，会一点思考，还会说话。萨拉斯管他们叫“梦游者”。\n\nS-1。楼管大妈。三倍剂量。还在拖地。\nS-2。无家可归，住底层C。吃个不停。大喊“饿死我了！”\nS-3。欠债，住1D。把药混进了他的蛋白奶昔。衣服已经穿不下了。\nS-4。退休消防员，住2A。火烧不着他。\n\n萨拉斯每晚抽他们的血，送上天台。"
 
 #: scripts/nucleo/historia.gd
 msgid "S-1 sabe mi nombre. ¡Evacuad arriba YA!"
@@ -3206,22 +3186,8 @@ msgid "Sujeto 0"
 msgstr "0号受试者"
 
 #: scripts/nucleo/historia.gd
-msgid ""
-"Sleepers: 131, contando al personal. Noctámbulos: 4.\n"
-"\n"
-"Sujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un noctámbulo, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n"
-"\n"
-"Es la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n"
-"\n"
-"Yo no espero. Los noctámbulos son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano."
-msgstr ""
-"沉睡者：131人，含工作人员。夜行者：4人。\n"
-"\n"
-"0号受试者：清洁工。他是应我的要求留在楼里的。他被咬了30多次，却没有变异。每当他解决掉一个夜行者，VD-7会改变他的身体几个小时，但改变不了他的头脑。他的血能分解VD-7。\n"
-"\n"
-"他就是解药。或者说，武器。让直升机把他活着送到总部。\n"
-"\n"
-"我不等了。夜行者就是捷径：纯VD-7，一次全部注射，我将超越人类。"
+msgid "Sleepers: 131, contando al personal. Sleepwalkers: 4.\n\nSujeto 0: el conserje. Se quedó en el edificio porque yo lo pedí. Le han mordido más de 30 veces y no se convierte. Cuando acaba con un sleepwalker, el VD-7 le cambia el cuerpo unas horas, pero no la cabeza. Su sangre lo deshace.\n\nEs la cura. O el arma. Que el helicóptero lo lleve vivo a la sede.\n\nYo no espero. Los sleepwalkers son el camino: VD-7 puro, todo de golpe, y estaré por encima del ser humano."
+msgstr "沉睡者：131人，含工作人员。梦游者：4人。\n\n0号受试者：清洁工。他是应我的要求留在楼里的。他被咬了30多次，却没有变异。每当他解决掉一个梦游者，VD-7会改变他的身体几个小时，但改变不了他的头脑。他的血能分解VD-7。\n\n他就是解药。或者说，武器。让直升机把他活着送到总部。\n\n我不等了。梦游者就是捷径：纯VD-7，一次全部注射，我将超越人类。"
 
 #: scripts/nucleo/historia.gd
 msgid "Conserje: no te fíes de las batas. Ni de quien te rescate."
@@ -3622,8 +3588,8 @@ msgid "¿Dónde está la portera?"
 msgstr "楼管大妈去哪儿了？"
 
 #: scripts/nucleo/historia.gd
-msgid "La fuente habla ahora de cuatro «noctámbulos»: residentes que tomaron más dosis y que todavía hablan. Una sería la portera del 14, a la que nadie ha visto desde el cierre. Velaria dice que era «una señora con problemas que nunca trabajó para nosotros». De noche se oyen gritos arriba."
-msgstr "线人现在又提到四名“夜行者”：服用了更高剂量、至今还能说话的住户。其中一人据称是14号楼的楼管大妈，自封楼以来就没人见过她。Velaria称她是“一位有问题的女士，从没为我们工作过”。每到夜里，楼上就传来尖叫声。"
+msgid "La fuente habla ahora de cuatro «sleepwalkers»: residentes que tomaron más dosis y que todavía hablan. Una sería la portera del 14, a la que nadie ha visto desde el cierre. Velaria dice que era «una señora con problemas que nunca trabajó para nosotros». De noche se oyen gritos arriba."
+msgstr "线人现在又提到四名“梦游者”：服用了更高剂量、至今还能说话的住户。其中一人据称是14号楼的楼管大妈，自封楼以来就没人见过她。Velaria称她是“一位有问题的女士，从没为我们工作过”。每到夜里，楼上就传来尖叫声。"
 
 #: scripts/nucleo/historia.gd
 msgid "Velaria busca a un conserje"
@@ -4198,7 +4164,7 @@ msgid "Armas"
 msgstr "武器"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Plantas y jefes"
+msgid "Plantas y sleepwalkers"
 msgstr "楼层与首领"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4254,11 +4220,11 @@ msgid "Al entrar en un apartamento, la puerta se cierra hasta que no quede ni un
 msgstr "进入公寓后，门会关上，直到一个沉睡者都不剩。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "La sala del jefe está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
+msgid "La sala del sleepwalker está cerrada con llave: la lleva un sleeper de algún apartamento. Al caer la suelta: pasa por encima para cogerla."
 msgstr "首领房间用钥匙锁着：钥匙在某间公寓的一个沉睡者身上。它倒下时会掉落钥匙：走过去捡起来。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Vence al jefe y se abren las escaleras a la planta siguiente."
+msgid "Vence al sleepwalker y se abren las escaleras a la planta siguiente."
 msgstr "打败首领，通往下一层的楼梯就会打开。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4338,7 +4304,7 @@ msgid "Al coger el primer billete"
 msgstr "第一次捡到钞票时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los sleepers sueltan billetes al caer, y los jefes, muchos: pasa por encima para cogerlos."
+msgid "Los sleepers sueltan billetes al caer, y los sleepwalkers, muchos: pasa por encima para cogerlos."
 msgstr "沉睡者倒下时会掉钞票，首领掉得更多：走过去捡起来。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4490,11 +4456,11 @@ msgid "Van en la mochila: si completas el edificio, pasan al baúl; si caes, se 
 msgstr "它们放在背包里：通关整栋楼就转入储物箱；倒下就丢失。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al llegar al primer jefe"
+msgid "Al llegar al primer sleepwalker"
 msgstr "遇到第一个首领时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Cada planta tiene su jefe. A media vida se enfada y se vuelve más peligroso."
+msgid "Cada planta tiene su jefe: un sleepwalker. A media vida se enfada y se vuelve más peligroso."
 msgstr "每一层都有一个首领。血量降到一半时它会发怒，变得更危险。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4518,7 +4484,7 @@ msgid "Antes del primer efecto secundario"
 msgstr "第一次副作用前"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al vencer a un jefe, el virus te cambia: elige una de las dos cartas."
+msgid "Al vencer a un sleepwalker, el virus te cambia: elige una de las dos cartas."
 msgstr "打败首领后，病毒会改变你：从两张卡牌里选一张。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4534,7 +4500,7 @@ msgid "Al arreglar el ascensor"
 msgstr "修好电梯时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al vencer al jefe, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta."
+msgid "Al vencer al sleepwalker, Johnny arregla el ascensor del pasillo: baja a la sala de mantenimiento y te devuelve a esta planta."
 msgstr "打败首领后，Johnny会修好走廊里的电梯：它通向维修间，还能把你送回这一层。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4542,7 +4508,7 @@ msgid "Úsalo para comprar, mejorar o sacar cosas del baúl a mitad de partida."
 msgstr "用它来购物、强化，或在一局中途从储物箱里取东西。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En cada planta nueva vuelve a estar averiado hasta que cae su jefe."
+msgid "En cada planta nueva vuelve a estar averiado hasta que cae su sleepwalker."
 msgstr "每到新的一层，它又会坏掉，直到那层的首领倒下。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4554,7 +4520,7 @@ msgid "Al coger el primer cargador"
 msgstr "捡到第一个弹匣时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Los jefes aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos."
+msgid "Los sleepwalkers aguantan muchísimo: cuerpo a cuerpo es muy difícil vencerlos."
 msgstr "首领非常耐打：近战很难打赢。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4562,15 +4528,15 @@ msgid "Guarda las balas de tus armas a distancia para ellos y limpia los apartam
 msgstr "把远程武器的子弹留给首领，用拖把或近战武器清理公寓。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Antes del jefe"
+msgid "Antes del sleepwalker"
 msgstr "首领之前"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Al salir con la llave del jefe"
+msgid "Al salir con la llave del sleepwalker"
 msgstr "带着首领的钥匙出来时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Ya puedes abrir la puerta del jefe. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja."
+msgid "Ya puedes abrir la puerta del sleepwalker. Antes de la pelea, pasa por la sala de mantenimiento: está aquí, en la planta baja."
 msgstr "现在你能打开首领的门了。开打之前，先去一趟维修间：就在这里，1楼。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4590,7 +4556,7 @@ msgid "Al llegar a la azotea"
 msgstr "到达天台时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "El último jefe del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea."
+msgid "El último sleepwalker del edificio te espera en el helipuerto: entra en las líneas blancas para empezar la pelea."
 msgstr "这栋楼的最后一个首领在停机坪等你：踏进白线就开战。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4730,7 +4696,7 @@ msgid "Se ha ido la luz en toda la planta: solo ves lo que alumbra tu linterna, 
 msgstr "整层楼都停电了：你只能看见手电筒照到的地方，也就是你面朝的方向。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "En la sala del jefe todo sigue como siempre."
+msgid "En la sala del sleepwalker todo sigue como siempre."
 msgstr "首领房间里一切照旧。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4794,7 +4760,7 @@ msgid "Aquí eliges la ropa de Johnny. Cada traje nuevo tiene su ventaja."
 msgstr "在这里挑选Johnny的衣服。每套新衣服各有优势。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Se consiguen venciendo a cada jefe por primera vez: los que te faltan salen con «???»."
+msgid "Se consiguen venciendo a cada sleepwalker por primera vez: los que te faltan salen con «???»."
 msgstr "第一次打败每个首领就能获得：还没得到的显示为“???”。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -4922,7 +4888,7 @@ msgid "Al abrir Sujetos"
 msgstr "打开实验对象时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aquí se apuntan los sleepers y los jefes que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
+msgid "Aquí se apuntan los sleepers y los sleepwalkers que te encuentras, con lo que hacen y dónde salen. Los que faltan, con «???»."
 msgstr "这里记录你遇到的沉睡者和首领，包括它们的能力和出没地点。没见过的显示为“???”。"
 
 #: scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
@@ -4954,7 +4920,7 @@ msgid "Aquí viven los supervivientes que rescatas, cada uno en su trastero."
 msgstr "你救出的幸存者住在这里，每人一间储藏室。"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del jefe."
+msgid "Algunos te ayudan aunque no vengan contigo, cada uno a su manera: un botiquín al empezar, los sleepers en el minimapa, la tienda más barata, una fregona que barre más ancho y pistas de la sala del sleepwalker."
 msgstr "有些人即使不跟着你也会帮你，各有各的方式：开局一个急救包、小地图上显示沉睡者、商店更便宜、拖把横扫范围更大，还有头目房间的线索。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -5154,7 +5120,7 @@ msgid "Al entrar en el garaje"
 msgstr "进入地下车库时"
 
 #: scripts/nucleo/tutoriales.gd
-msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un jefe del edificio."
+msgid "Aguanta 25 oleadas de sleepers, cada una más dura que la anterior. Cada 5 oleadas llega también un sleepwalker del edificio."
 msgstr "撑过 25 波沉睡者，一波比一波难。每 5 波还会来一个这栋楼的首领。"
 
 #: scripts/nucleo/tutoriales.gd
@@ -6000,7 +5966,7 @@ msgid "Lleva el inventario al día: tus armas no gastan durabilidad en esta part
 msgstr "她把库存管理得井井有条：这一局你的武器不消耗耐久"
 
 #: scripts/supervivientes/supervivientes.gd
-msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del jefe"
+msgid "Al llegar a cada planta, te dice dónde está lo que abre la sala del sleepwalker"
 msgstr "每到一层，告诉你打开头目房间的东西在哪里"
 
 #: scripts/supervivientes/supervivientes.gd
@@ -8029,8 +7995,8 @@ msgstr "一个你还没遇到过的敌人。在游戏中见到的敌人都会记
 msgid "Cada enemigo que te cruzas queda aquí para siempre. Elige una casilla para ver su ficha."
 msgstr "你遇到过的每个敌人都会永远留在这里。选择一个格子查看它的档案。"
 
-#: scripts/ui/ordenador.gd
-msgid "Sonámbulos"
+#: scripts/datos/logros.gd scripts/nucleo/tutoriales.gd scripts/ui/ordenador.gd
+msgid "Sleepwalkers"
 msgstr "梦游者"
 
 #: scripts/ui/ordenador.gd

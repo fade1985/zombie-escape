@@ -54,7 +54,7 @@ Los avisos, sin punto final, como en español. Números con coma decimal (0,8 с
 | Dirección (de Velaria) · gerencia (del centro) | Дирекция · руководство | |
 | Sleepers: vecino, vecina, arrastrado, corredor, inestable, el de los tentáculos, gordo, la de las uñas | Сосед, Соседка, Ползун, Бегун, Нестабильный, Спрут, Толстяк, Ногтемётка | |
 | dependienta · vigilante · guardia de la llave maestra · maniquí | Продавщица · Охранник · Охранник с мастер-ключом · Манекен | |
-| sleeper · noctámbulo · Sujeto 0 · sujetos | спящий · полуночник · Объект 0 · объекты / подопытные | |
+| sleeper · sleepwalker · Sujeto 0 · sujetos | спящий · лунатик · Объект 0 · объекты / подопытные | |
 | Supervivientes: Policía · Militar · Médica · Ferretero · Farmacéutica · Técnico | Полицейский · Военный · Врач · Мастер · Фармацевт · Техник | |
 | escolta (militar) | конвой | |
 
@@ -136,7 +136,7 @@ total = Полная ликвидация (doble sentido: liquidación y «liqui
 Exterminador = Дезинсектор, Limpieza general = Генеральная уборка, Sin tiritas = Без пластырей, Manitas = Рукастый, Joya de la
 corona = Венец творения, Conserje total = Дворник от бога, Comunidad de vecinos = Домком, Caja fuerte = Медвежатник (el que abre
 cajas fuertes, en jerga), Chatarrero = Барахольщик, Simulacro = Учения, Ninguna regla me para = Мне закон не писан, Casa llena (regla)
-= Аншлаг. Temas: Edificios · Jefes · Combate · Armas y talentos · Supervivientes · Sorpresas y retos · Colecciones = Здания · Боссы ·
+= Аншлаг. Temas: Edificios · Sleepwalkers · Combate · Armas y talentos · Supervivientes · Sorpresas y retos · Colecciones = Здания · Боссы ·
 Бой · Оружие и таланты · Выжившие · Сюрпризы и испытания · Коллекции.
 
 Mutaciones: Tentacular · Gastroenteritis · Insensible · Caníbal · Ansiedad · Endurecimiento · Locura · Flatulento = Щупальца ·
