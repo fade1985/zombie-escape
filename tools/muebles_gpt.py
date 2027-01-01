@@ -688,8 +688,9 @@ MUEBLES = {
     "cazaraquetas": ("assets/sources/cazador-gpt/pasillo-muebles/raquetas-gpt.webp", "assets/sprites/mueble-cazaraquetas.png", 30, 28, False, (), "negro"),
     "cazacuadro": ("assets/sources/cazador-gpt/pasillo-muebles/cuadro-gpt.webp", "assets/sprites/mueble-cazacuadro.png", 36, 27, False),
     "cazaalfombra_pasillo": ("assets/sources/cazador-gpt/pasillo-muebles/alfombra-gpt.webp", "assets/sprites/mueble-cazaalfombra_pasillo.png", 100, 30, False),
-    # su cepo abierto (zombis/cepo.gd) y la llave que suelta al morir (partida.soltar_llave_cazador)
+    # su cepo, abierto y cerrado (zombis/cepo.gd), y la llave que suelta al morir (partida.soltar_llave_cazador)
     "cepo_abierto": ("assets/sources/cazador-gpt/cepo-y-llave/cepo-abierto-gpt.webp", "assets/sprites/cepo-abierto.png", 28, 20, False, (), "negro"),
+    "cepo_cerrado": ("assets/sources/cazador-gpt/cepo-y-llave/cepo-cerrado-gpt.webp", "assets/sprites/cepo-cerrado.png", 28, 16, False, (), "negro"),
     "objeto_llave_cazador": ("assets/sources/cazador-gpt/cepo-y-llave/llave-gpt.webp", "assets/sprites/objeto-llave-cazador.png", 14, 30, False, (), "negro"),
     "cazalampara": ("assets/sources/cazador-gpt/salon-muebles/lampara-gpt.webp", "assets/sprites/mueble-cazalampara.png", 20, 58, True, (), "negro"),
     "cazaciervo": ("assets/sources/cazador-gpt/salon-muebles/ciervo-gpt.webp", "assets/sprites/mueble-cazaciervo.png", 34, 40, False, (), "negro"),
@@ -776,7 +777,7 @@ for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n.startswith(("piez
     lienzo.save(ruta)
 
 # el cepo y la llave del cazador, más claros (el contorno, no): sobre la tarima, con poca luz, casi no se veían
-for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cepo_abierto", "objeto_llave_cazador")]:
+for nombre in [n for n in (sys.argv[1:] or list(MUEBLES)) if n in ("cepo_abierto", "cepo_cerrado", "objeto_llave_cazador")]:
     ruta = MUEBLES[nombre][1]
     claro = Image.open(ruta).convert("RGBA")
     claro.putdata([tuple(min(255, int(v * 1.35)) for v in p[:3]) + (p[3],) if max(p[:3]) > 60 else p for p in claro.get_flattened_data()])

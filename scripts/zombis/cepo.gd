@@ -1,11 +1,13 @@
 # Un cepo del cazador (zombi_cazador.gd): se queda abierto en el suelo y se cierra con el primero que lo pisa, el cazador o Johnny.
 #   - Él se queda atrapado y, entonces sí, se le puede hacer daño.
 #   - Johnny, también: sin poder andar un momento (johnny.atrapado). Con el dash se cruza por encima sin que salte.
-# Al ponerlo no salta con el cazador hasta que se aparta. Abierto, el dibujo de GPT (tools/muebles_gpt.py); cerrado, uno
-# provisional hecho aquí, hasta que llegue el suyo.
+# Al ponerlo no salta con el cazador hasta que se aparta. Dibujos de GPT (tools/muebles_gpt.py). Cerrado, la mandíbula
+# de delante va por encima de la bota: así parece que le agarra la pierna.
 extends Node2D
 
 const ABIERTO := preload("res://assets/sprites/cepo-abierto.png")
+const CERRADO := preload("res://assets/sprites/cepo-cerrado.png")
+const DELANTE := Rect2(0, 9, 28, 7)   # lo que va por encima de la bota: los dientes de abajo y su mandíbula
 const PISA := 20.0         # a esta distancia salta con Johnny...
 const PISA_EL := 26.0      # ...y con el cazador (más de lejos: que no lo esquive por un pelo al doblar un mueble)
 const A_OSCURAS := preload("res://escenas/luces/suelo_a_oscuras.gdshader")
@@ -14,21 +16,7 @@ const SUJETA := 0.9        # lo que se queda Johnny sin andar
 const DANO := 8
 const SE_VA := 2.5         # lo que tarda en desaparecer, ya cerrado
 const PIES := Vector2(0, 18)   # del centro de un personaje a sus pies
-const COLORES := {"o": Color("#17141f"), "g": Color("#8d93a1"), "c": Color("#c9ced8"), "s": Color("#555b69"), "r": Color("#7a4a2c")}
-const CERRADO := [
-	"..................",
-	"..................",
-	"...o.o.o.o.o.o....",
-	"..ococococococo...",
-	".oggggggggggggso..",
-	".ococococococoso..",
-	".ogogogogogogoso..",
-	".oggggggggggggso..",
-	"..osssssssssso....",
-	"...oooooooooo.....",
-	"..................",
-	"..................",
-]
+const SUBE := Vector2(0, -10)  # cerrado, un poco más arriba: los dientes de delante, sobre la bota
 
 var cazador: Node2D
 var cerrado := false
@@ -36,7 +24,6 @@ var suelto := false        # si el cazador ya se ha apartado de él
 var t := 0.0
 var dibujo: Sprite2D
 var brillo: Sprite2D       # la copia que se ve un poco en las zonas oscuras, como la de la munición (efectos/billete.gd)
-static var hecho: ImageTexture   # el cerrado, ya hecho
 
 
 func _ready() -> void:
@@ -72,6 +59,7 @@ func _physics_process(delta: float) -> void:
 	if t > 0.3 and johnny and johnny.vivo and johnny.esquiva_t <= 0.0 and johnny.invulnerable <= 0.0 \
 			and global_position.distance_to(johnny.global_position) < PISA:
 		cerrar()
+		global_position = johnny.global_position   # (se le cierra en el pie, no al lado)
 		johnny.atrapar(SUJETA)
 		johnny.recibir_dano(DANO, cazador if is_instance_valid(cazador) else null)
 
@@ -85,16 +73,17 @@ func cerrar() -> void:
 
 
 func pintar() -> void:
-	dibujo.texture = dibujo_cerrado() if cerrado else ABIERTO
+	dibujo.texture = CERRADO if cerrado else ABIERTO
 	brillo.texture = dibujo.texture
-
-
-static func dibujo_cerrado() -> Texture2D:
-	if not hecho:
-		var img := Image.create(CERRADO[0].length(), CERRADO.size(), false, Image.FORMAT_RGBA8)
-		for y in CERRADO.size():
-			for x in CERRADO[y].length():
-				if COLORES.has(CERRADO[y][x]):
-					img.set_pixel(x, y, COLORES[CERRADO[y][x]])
-		hecho = ImageTexture.create_from_image(img)
-	return hecho
+	if cerrado:
+		dibujo.position = PIES + SUBE
+		for material_suyo in [null, brillo.material]:
+			var delante := Sprite2D.new()
+			delante.texture = CERRADO
+			delante.region_enabled = true
+			delante.region_rect = DELANTE
+			delante.position.y = DELANTE.get_center().y - CERRADO.get_height() / 2.0
+			delante.material = material_suyo
+			delante.z_as_relative = false
+			delante.z_index = 1
+			dibujo.add_child(delante)
