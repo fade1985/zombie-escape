@@ -1,7 +1,7 @@
 """Las paredes y los suelos del piso del cazador (1 ene 2027, el dueño), de GPT (assets/sources/cazador-gpt/), reducidos mezclando
 colores, como los muebles (tools/muebles_gpt.py). mapa.gd los usa por ESTILO_FIJO ("<uso>-cazador").
-El salón de trofeos, bloques de piedra caliza y tarima de roble envejecido; el dormitorio, piedra oscura y tarima color miel. El
-rodapié, en los dos, de nogal.
+El salón de trofeos, bloques de piedra caliza y tarima de roble envejecido; el dormitorio, piedra oscura y tarima color miel; la
+cocina, tablas de pino y losas de pizarra. El rodapié, en todos, de nogal.
 
   py tools/piso_cazador_gpt.py   → assets/sprites/pared-, techo- y suelo-<uso>-cazador.png (y sus .json)
 Después, importar en Godot (--headless --path . --import).
@@ -54,10 +54,20 @@ def pared(uso, origen, ancho, desde=0, juntas=False):
     guardar(techo, 'techo-%s-cazador' % uso)
 
 
-def suelo(uso, origen, lado, corrido=0):
-    """El trozo que se repite. "corrido": lo que se baja la imagen para que la línea entre tablas caiga en un píxel justo"""
+def suelo(uso, origen, lado, corrido=0, junta=None, sigue=()):
+    """El trozo que se repite. "corrido": lo que se baja la imagen para que la línea entre tablas caiga en un píxel justo.
+    "junta": si las losas de abajo no siguen en las de arriba, el color de la junta que se dibuja en la última fila, menos en
+    "sigue" (de qué columna a cuál), donde la losa es la misma a los dos lados"""
     im = ImageChops.offset(Image.open(FUENTES + origen).convert('RGB'), corrido, corrido)
-    guardar(reducir(im, lado, lado, True), 'suelo-%s-cazador' % uso)
+    im = reducir(im, lado, lado, True)
+    if junta:
+        for x in range(lado):
+            if sigue and sigue[0] <= x < sigue[1]:   # (sin el canto claro de arriba, que partiría la losa)
+                for y, de in ((0, 2), (1, 2), (lado - 1, 3)):
+                    im.putpixel((x, y), im.getpixel((x, de)))
+            else:
+                im.putpixel((x, lado - 1), junta)
+    guardar(im, 'suelo-%s-cazador' % uso)
 
 
 if __name__ == '__main__':
@@ -66,3 +76,6 @@ if __name__ == '__main__':
     # el dormitorio: piedra oscura de varios tonos y tarima de roble color miel
     pared('dormitorio', 'dormitorio-pared-gpt.webp', 128, 233, True)
     suelo('dormitorio', 'dormitorio-suelo-gpt.webp', 128, 4)
+    # la cocina: cinco tablas anchas de pino y losas de pizarra
+    pared('cocina', 'cocina-pared-gpt.webp', 72)
+    suelo('cocina', 'cocina-suelo-gpt.webp', 128, 0, (72, 60, 46), (57, 85))

@@ -1132,7 +1132,7 @@ en una línea.
   demás (60×24 casillas), con dos filas de estancias anchas, para que luzca la pared de arriba: el salón de trofeos con la tele (34×10) y el
   dormitorio (21×10); debajo, la cocina (24×9), el pasillo con la entrada (20×9) y el baño (10×9), con su puerta al dormitorio. Sin cepos
   ni enemigo propio: solo ambiente, con los zombis de siempre. El salón y el dormitorio ya
-  tienen su pared de piedra y su tarima (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). Está vacío (`<uso>-cazador` en
+  tienen su pared de piedra y su tarima, y la cocina, sus tablas de pino y sus losas (`Mapa.ESTILO_FIJO`, `tools/piso_cazador_gpt.py`). Está vacío (`<uso>-cazador` en
   `Catalogo.SALAS`) hasta que tenga sus muebles, de GPT: chimenea con ciervo, oso disecado, mesa de despiece, arcón congelador, cama
   de troncos y armero. **Aún no sale en la partida** (`Planta.piso_cazador`, a 0): se ve en F9 → «Ir a» → «Piso del cazador».
   Prueba: `--piso-cazador`.
