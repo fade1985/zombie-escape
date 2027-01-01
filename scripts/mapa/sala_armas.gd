@@ -1,7 +1,7 @@
-# La sala de pruebas (F9 desde cualquier sitio de cualquier planta, y F9 otra vez para volver; el sitio lo hace
+# La sala de pruebas (se va y se vuelve con el panel del F10, desde cualquier sitio de cualquier planta; el sitio lo hace
 # planta.gd en la planta baja y partida.gd, sitio_pruebas, en las demás): una habitación vacía y con luz para probar
 # armas, jefes y zombis. La monta mapa.gd al entrar y se va con él al salir. Tiene:
-#   - el panel de pruebas (tecla P, ui/panel_pruebas.gd): sacar jefes y zombis, encender y apagar las ayudas, Johnny
+#   - el panel del modo dev (F10, ui/panel_dev.gd): sacar jefes y zombis, encender y apagar las ayudas, Johnny
 #     invencible, la diana, ir a la exposición o a la sala de un jefe, y lo de las antiguas teclas de prueba
 #   - el baúl de pruebas: todas las armas y los arrojables en cada calidad, para cogerlos y cambiarlos. Mientras se está
 #     aquí, el baúl que se ve es ese (Guardado.baul_prueba); el de verdad no se toca
@@ -58,6 +58,7 @@ static var escondido := true      # el guion: fuera todo de golpe (las líneas y
 static var ayudas := {"alcance": true, "apuntado": true, "trayectoria": true, "circulos": true, "balas": true}
 static var con_diana := false     # la diana: al entrar no está (se pone con el panel); en las pruebas --captura, sí
 static var sin_fin := true        # munición sin fin
+static var combate_nuevo := false # el experimento del cuerpo a cuerpo (combate_nuevo.gd), solo mientras se está aquí
 var partida: Node
 var texto: Label
 var reloj := 0.0           # el tiempo de la sala (solo corre jugando)
@@ -128,6 +129,9 @@ func quedarse_con_lo_de_aqui() -> void:
 
 func _exit_tree() -> void:
 	Guardado.baul_prueba = {}   # vuelve el baúl de verdad
+	if is_instance_valid(johnny):
+		quitar_combate()   # (fuera de aquí, Johnny pega como siempre)
+		partida.dev.salir_de_sala()
 	if is_instance_valid(panel):
 		panel.queue_free()
 	if not is_instance_valid(johnny) or entrada.is_empty():
@@ -180,6 +184,23 @@ func con_sin_fin(si: bool) -> void:
 		johnny.municion_sin_fin = si
 
 
+# El «Combate nuevo» (combate_nuevo.gd): al encenderlo, Johnny coge la fregona, que es la única que lo tiene
+func con_combate(si: bool) -> void:
+	combate_nuevo = si
+	if johnny == null:
+		return
+	quitar_combate()
+	if si:
+		johnny.combate = CombateNuevo.new(johnny)
+		johnny.coger(CombateNuevo.ARMA)
+
+
+func quitar_combate() -> void:
+	if johnny.combate:
+		johnny.combate.acabar()
+	johnny.combate = null
+
+
 func _physics_process(delta: float) -> void:
 	if johnny == null:
 		# (Johnny llega a la sala después de montarla)
@@ -197,6 +218,8 @@ func _physics_process(delta: float) -> void:
 		johnny.quedan = {}
 		johnny.municion_sin_fin = sin_fin   # munición sin fin, pero recargando: la reserva no se acaba nunca
 		johnny.coger(lista[indice])
+		if combate_nuevo:
+			con_combate(true)
 	reloj += delta
 	# Otra arma en la mano (con coma y punto, Q o el baúl): el recuento empieza de cero
 	if johnny.huecos[johnny.mano] != en_mano:
@@ -424,7 +447,7 @@ func escribir() -> void:
 	var w: Dictionary = johnny.arma()
 	var fuego: bool = w.tipo == "fuego"
 	var l: Array[String] = []
-	l.append("SALA DE PRUEBAS  ·  P: panel  ·  F9: salir")
+	l.append("SALA DE PRUEBAS  ·  F10: panel y salir")
 	l.append("%s (%d de %d) · coma y punto: otra" % [w.nombre, indice + 1, lista.size()])
 	var perdigones: int = w.get("perdigones", 1)
 	var deposito: bool = w.has("deposito")

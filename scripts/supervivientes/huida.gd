@@ -10,7 +10,7 @@
 # Con ella en el equipo, las armas no gastan durabilidad (Armas.sin_gasto).
 #
 # "planta" del rescate dice en qué planta está ahora; al escaparse pasa a la siguiente. Lo monta supervivientes.gd (al_montar).
-# En la partida desde el 31 dic (el dueño); también se juega en F9 → «Ir a» → «Recursos Humanos».
+# En la partida desde el 31 dic (el dueño); también se juega en F10 → «Viajar» → «Recursos Humanos».
 # Prueba: --captura --edificio torre --rrhh
 class_name Huida
 extends Node

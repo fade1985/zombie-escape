@@ -1,9 +1,11 @@
-# El modo dev: la tecla F10 (con el mando, los dos sticks pulsados a la vez: L3 + R3), desde cualquier sitio (donde vale F9: el editor, las pruebas y las versiones de prueba de la
+# El modo dev: la tecla F10 (con el mando, los dos sticks pulsados a la vez: L3 + R3), desde cualquier sitio (solo vale en el editor, las pruebas y las versiones de prueba de la
 # web), abre su panel (ui/panel_dev.gd). Aquí está lo que hacen sus botones:
 #   Viajar       a cualquier sitio de cualquier planta de cualquier edificio, aunque su puerta esté cerrada
-#   Dios         invencible, munición sin fin, matar de un golpe, atravesar paredes, correr, puertas abiertas...
-#   Inventario   dar o quitar armas, lanzables, munición, curas, comida, materiales, la llave, dólares y mutágeno
-# Al usar lo primero (activar), la partida pasa a ser de prueba: todo se guarda en una copia en la memoria
+#   Johnny       invencible, munición sin fin, matar de un golpe, atravesar paredes, correr, puertas abiertas...
+#                y dar o quitar armas, lanzables, munición, curas, comida, materiales, la llave, dólares y mutágeno
+#   Enemigos y Pruebas   lo de la sala de pruebas (sala_armas.gd), que hasta el 23 dic tenía su propio panel y su tecla (F9)
+# En la sala de pruebas, lo que solo cambia a Johnny (tocar) no activa nada: al salir, vuelve a estar como entró
+# (salir_de_sala, y las armas y la mochila, sala_armas.gd). Fuera de ella, o con lo que cambia la partida: al usar lo primero (activar), la partida pasa a ser de prueba: todo se guarda en una copia en la memoria
 # (Guardado.en_memoria) que se tira al salir de la partida. El archivo se queda como estaba, también la partida a medias.
 # Es una herramienta: sus textos no se traducen
 class_name ModoDev
@@ -18,6 +20,7 @@ var activo := false        # ya se ha usado algo: esta partida no se guarda
 var copia_mia := false     # la copia en la memoria la ha puesto el modo dev (y no el reto de prueba, garaje.gd)
 var puertas := false       # «Puertas abiertas»: ninguna se cierra ni pide llave
 var mascara := -1          # con qué chocaba Johnny antes de «Atravesar paredes» (-1: no está puesto)
+var de_antes := {}         # cómo estaba Johnny antes de tocarle en la sala de pruebas (tocar)
 var ordenes := {}          # el minijefe de cada planta de los edificios en los que no se está
 
 
@@ -64,6 +67,48 @@ func activar() -> void:
 	letrero.add_theme_color_override("font_color", Tema.AMARILLO)
 	letrero.position = Vector2(12, 8)
 	partida.get_node("Pantalla").add_child(letrero)
+
+
+# ¿Está en la sala de pruebas (no en la exposición)?
+func en_sala() -> bool:
+	return sala() != null
+
+
+func sala() -> SalaArmas:
+	if partida.aqui != partida.planta.armas:
+		return null
+	for n in partida.mapa.get_children():
+		if n is SalaArmas:
+			return n
+	return null
+
+
+# Antes de cambiar algo que solo es de Johnny: en la sala de pruebas se apunta cómo estaba; fuera, la partida es de prueba
+func tocar() -> void:
+	if activo:
+		return
+	if not en_sala():
+		activar()
+	elif de_antes.is_empty():
+		var j: Node2D = partida.johnny
+		de_antes = {"invencible": j.invencible, "golpe_letal": j.golpe_letal, "rapidez_dev": j.rapidez_dev, "vida": j.vida,
+			"tercios": j.tercios}
+
+
+# Johnny se va de la sala de pruebas (sala_armas.gd): fuera los trucos, y sin salir más sano de lo que entró. Si la partida
+# ya es de prueba, se los queda
+func salir_de_sala() -> void:
+	if not activo and not de_antes.is_empty():
+		var j: Node2D = partida.johnny
+		for k in ["invencible", "golpe_letal", "rapidez_dev"]:
+			j.set(k, de_antes[k])
+		if mascara >= 0:
+			j.collision_mask = mascara
+			mascara = -1
+		j.tercios = mini(j.tercios, de_antes.tercios)
+		j.vida = mini(j.vida, de_antes.vida)
+		j.vida_cambiada.emit(j.vida, j.stats.vida_max)
+	de_antes = {}
 
 
 # La partida se va: vuelve el guardado de verdad (si detrás viene el reto de prueba, la copia ya es la suya)
@@ -115,7 +160,7 @@ func mirar(edificio: String, num: int, pedido := {}) -> Dictionary:
 	if tienda != "":
 		for s in hecha.sitios:
 			for p in s.get("peligros", []) if s.get("tienda", "") == tienda and edificio == "torre" else []:
-				p.prueba = true   # (su cinemática sale aunque ya se haya visto, como desde el panel de F9)
+				p.prueba = true   # (su cinemática sale aunque ya se haya visto, como al probarla)
 	return {"edificio": edificio, "num": num, "planta": hecha}
 
 
@@ -149,6 +194,15 @@ func viajar(vista: Dictionary, sitio: int) -> void:
 	await p.montar(sitio, p.puerta_de_llegada() if a_la_entrada else 0)
 
 
+# A la sala de pruebas, también desde la exposición (desde ahí, «Volver» sigue llevando adonde se estaba)
+func ir_a_sala() -> void:
+	if partida.en_pruebas():
+		if not en_sala():
+			await partida.montar(partida.planta.armas, 0)
+		return
+	await partida.pruebas()
+
+
 # El sitio de esa planta con lo pedido (-1, ninguno)
 func sitio_de(planta: Dictionary, pedido: Dictionary) -> int:
 	for i in planta.sitios.size():
@@ -161,27 +215,30 @@ func sitio_de(planta: Dictionary, pedido: Dictionary) -> int:
 # ═════════════ Dios ═════════════
 
 func poner_invencible(si: bool) -> void:
-	activar()
+	tocar()
 	partida.johnny.invencible = si
 
 
 func poner_sin_fin(si: bool) -> void:
+	if en_sala():
+		sala().con_sin_fin(si)   # (la de la sala, que al salir se quita)
+		return
 	activar()
 	partida.johnny.municion_sin_fin = si
 
 
 func poner_letal(si: bool) -> void:
-	activar()
+	tocar()
 	partida.johnny.golpe_letal = si
 
 
 func poner_correr(si: bool) -> void:
-	activar()
+	tocar()
 	partida.johnny.rapidez_dev = CORRER if si else 1.0
 
 
 func poner_atravesar(si: bool) -> void:
-	activar()
+	tocar()
 	var johnny: Node2D = partida.johnny
 	if si == (mascara >= 0):
 		return
@@ -220,7 +277,7 @@ func abrir_puertas() -> void:
 
 
 func curar() -> void:
-	activar()
+	tocar()
 	var j: Node2D = partida.johnny
 	j.tercios = 3
 	j.vida = j.stats.vida_max
@@ -230,17 +287,27 @@ func curar() -> void:
 
 # Un golpe enorme a cada zombi de aquí. Los que en ese momento son inmunes (algunos jefes) aguantan
 func matar_todos() -> void:
-	activar()
+	tocar()
 	for z in get_tree().get_nodes_in_group("zombis"):
 		if is_instance_valid(z) and z.has_method("recibir_golpe"):
 			z.recibir_golpe(int(partida.johnny.DANO_LETAL), Vector2.RIGHT)
+
+
+# Fuera todos los zombis y jefes de aquí (menos la diana), sin que cuenten como muertos
+func borrar_zombis() -> void:
+	tocar()
+	var s := sala()
+	for z in get_tree().get_nodes_in_group("zombis"):
+		if s == null or z != s.diana:
+			z.queue_free()
+	partida.get_node("Pantalla/Jefa").hide()
 
 
 # ═════════════ Inventario ═════════════
 # Cada una devuelve lo que ha pasado, para enseñarlo abajo en el panel
 
 func arma(id: String, calidad: int, dar: bool) -> String:
-	activar()
+	tocar()
 	var j: Node2D = partida.johnny
 	if dar:
 		partida.llevar_arma(id, calidad, true, false)
@@ -270,7 +337,7 @@ func cambiar_hueco(tipo: String) -> void:
 
 
 func lanzable(id: String, calidad: int, dar: bool) -> String:
-	activar()
+	tocar()
 	var lz: Lanzables = partida.lanzables
 	var k := Lanzables.clave(id, calidad)
 	if dar:
@@ -285,7 +352,7 @@ func lanzable(id: String, calidad: int, dar: bool) -> String:
 
 # La munición que no es un objeto de la mochila (balas, cartuchos...), de hueco en hueco; lo demás, de uno en uno
 func objeto(id: String, dar: bool) -> String:
-	activar()
+	tocar()
 	var j: Node2D = partida.johnny
 	var mochila: Array = partida.mochila
 	if id in Armas.MUNICION and not id in Objetos.NOMBRES:
@@ -336,7 +403,7 @@ func llave(si: bool) -> void:
 
 # Se queda como al empezar: solo la fregona Normal
 func vaciar() -> void:
-	activar()
+	tocar()
 	var j: Node2D = partida.johnny
 	partida.mochila.clear()
 	partida.armas_guardadas.clear()

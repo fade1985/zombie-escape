@@ -446,7 +446,7 @@ concursos españoles con premio en dinero son una apuesta barata, pero muy compe
 Para apuntar en `PENDIENTES.md` los que el dueño quiera. Casi todos son de horas.
 
 - **Tecla N en «Elige edificio»** (`ui/menu_principal.gd`): abre los tres edificios también en el juego exportado.
-  Ponerle la misma condición que a F9 (`OS.is_debug_build() or captura`).
+  Ponerle la misma condición que a F10 (`OS.is_debug_build() or captura`).
 - **Versión** a la vista en el menú, etiqueta de git por versión y `version` en el guardado.
 - **Créditos:** `AUTORES`, ChatGPT y Gemini, los efectos con su aviso MIT, y música y sonidos (apartado 4).
 - **Pruebas:** revisar las diferencias del 17 nov, que una diferencia haga fallar la prueba, añadir `--letras` y

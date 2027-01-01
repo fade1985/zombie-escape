@@ -62,7 +62,7 @@ con `(Get-Item JohnnyRush.exe).VersionInfo` y extrayendo el icono con `ExtractAs
   900 de alto) se agranda lo justo para ver 960×640: llena igual, pero algún píxel sale un poco más ancho que otro. En
   pantallas pequeñas que irían a ×1 (Steam Deck 1280×800, portátiles de 1366×768, 1280×720) también se agranda lo justo,
   para que la letra se lea (Valve pide 9 píxeles de alto como mínimo en la Deck). Se prueba con `-- --captura --deck --X`.
-- **La sala de pruebas** (antes F11) pasó a **F9**, y solo va al jugar desde el editor o en las pruebas `--captura`
+- **La sala de pruebas** (antes F11) pasó a F9 y, desde el 23 dic, al panel del **F10**, y solo va al jugar desde el editor o en las pruebas `--captura`
   (`partida.gd`, `OS.is_debug_build() or captura`): el juego exportado no la tiene.
 
 ## Lo que falta

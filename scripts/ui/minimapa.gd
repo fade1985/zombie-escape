@@ -159,7 +159,7 @@ func abajo() -> bool:
 	return partida.planta.num > 1 and partida.planta.sitios[sitio_aqui()].tipo in ["mantenimiento", "viviendas"]
 
 
-# El sitio de la planta donde está Johnny. Al cambiar de planta (el panel de pruebas, F9, «Ir a» la sala de un jefe), un
+# El sitio de la planta donde está Johnny. Al cambiar de planta (el panel del F10, «Viajar»), un
 # momento la planta ya es la nueva y "aqui" aún es el sitio de la de antes, que puede no existir en esta (23 nov: «Invalid
 # access of index '5'»): mientras tanto, el pasillo
 func sitio_aqui() -> int:

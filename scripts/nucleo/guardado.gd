@@ -22,7 +22,7 @@ const HUECOS := 3
 # El baúl de pruebas (la sala de pruebas, sala_armas.gd): mientras tiene algo, el baúl que se lee y se cambia es este,
 # {baul, baul_equipo}, que solo vive en la memoria; al archivo se sigue escribiendo el baúl de verdad, sin tocarlo
 static var baul_prueba := {}
-# El guardado de mentira (el Reto del día de prueba, desde el panel de F9: garaje.gd, empezar): mientras tiene algo, todo
+# El guardado de mentira (el Reto del día de prueba, desde el panel del F10: garaje.gd, empezar): mientras tiene algo, todo
 # se lee de esta copia y se escribe en ella, en la memoria; el archivo no se toca. Garaje.quitar lo vacía (16 nov). El
 # modo dev (F10: modo_dev.gd) también lo usa, hasta salir de la partida
 static var en_memoria := {}

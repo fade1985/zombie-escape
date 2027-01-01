@@ -4199,7 +4199,7 @@ func probar_fuga() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F9 («Ir a»), con la puerta abajo
+# Con "-- --captura --edificio torre --invernadero" (20 dic): el invernadero, entrando como desde F10 («Viajar»), con la puerta abajo
 # (del revés ya no sale). Cuántos enemigos hay en cada estancia; y Johnny en la nave de cultivo. Fotos: captura-invernadero-<lado>-puerta.png (recién
 # entrado), -nave.png y -centro.png
 func probar_invernadero() -> void:
@@ -4257,7 +4257,7 @@ func probar_invernadero() -> void:
 
 
 # Con "-- --captura --edificio torre --dormitorios" o "--quirofano" (25 dic): esa sala de la torre (las que no llevan evento), entrando como
-# desde F9 («Ir a»), con la puerta abajo y arriba. Cuántos hay en cada estancia, todos de los suyos (Planta.SOLO_DE). Fotos:
+# desde F10 («Viajar»), con la puerta abajo y arriba. Cuántos hay en cada estancia, todos de los suyos (Planta.SOLO_DE). Fotos:
 # captura-<tienda>-<lado>-<estancia>.png y, con la cámara alejada, captura-<tienda>-<lado>-entera.png
 func probar_sala_normal(tienda: String, estancias: int) -> void:
 	Guardado.cambiar(func(g): g.tutoriales = Tutoriales.LISTA.keys())   # (que ninguna ventana pare el juego)
@@ -4882,7 +4882,7 @@ func probar_servidores() -> void:
 	get_tree().quit()
 
 
-# Con "-- --captura --edificio torre --morgue" (22 dic): la morgue, entrando como desde F9 («Ir a»), con la puerta abajo y arriba.
+# Con "-- --captura --edificio torre --morgue" (22 dic): la morgue, entrando como desde F10 («Viajar»), con la puerta abajo y arriba.
 # Cuántos hay en cada estancia, todos sujetos de pruebas (Planta.SOLO_DE). Fotos: captura-morgue-<lado>-<estancia>.png y, con la
 # cámara alejada, captura-morgue-<lado>-entera.png
 func probar_morgue() -> void:

@@ -1,6 +1,6 @@
 # El durmiente de fuego (19 dic, lo pidió el dueño): el personal del laboratorio de Torre Velaria, mutado dentro de su traje blanco,
 # que le arde por dentro. Lanza bolas de fuego por la máscara de gas (bola_mascara.gd; hasta el 20 dic, una llamarada). Sale en el
-# laboratorio con la fuga del mutágeno (peligros/personal_laboratorio.gd) y en la sala de pruebas (F9).
+# laboratorio con la fuga del mutágeno (peligros/personal_laboratorio.gd) y en la sala de pruebas.
 #   - Persigue a Johnny. En cuanto le ve y le tiene a tiro (A_TIRO), se planta, echa el cuerpo atrás y coge aire: AVISO
 #     segundos, con chispas que se le van metiendo en la máscara. Hasta APUNTA le sigue con la mirada; después, ya no gira.
 #   - Escupe una bola que va recta: le quita DANO y le deja ardiendo un poco (QUEMA); rodando se cruza sin que le pase nada,

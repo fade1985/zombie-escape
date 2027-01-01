@@ -168,6 +168,7 @@ const METER_TOPE := 0.4    # como mucho, lo que va de la primera a la última (l
 const METER_DURA := 0.2    # lo que tarda cada una en asentarse
 var deposito := 0.0        # el lanzallamas, el lanza ácido y el lanza rayos: los segundos de chorro que le quedan en el depósito
 var municion_sin_fin := false   # la sala de pruebas: se recarga sin gastar munición (ni gasolina, ni bidones, ni baterías)
+var combate: CombateNuevo = null   # el experimento del «Combate nuevo» (combate_nuevo.gd): solo lo pone la sala de pruebas
 var invencible := false    # la sala de pruebas: no pierde vida
 var golpe_letal := false   # el modo dev (modo_dev.gd): cada golpe o bala quita DANO_LETAL...
 var rapidez_dev := 1.0     # ...y anda y esquiva más deprisa
@@ -378,6 +379,8 @@ func arma_de(id: String) -> Dictionary:
 	elif stats.ansiedad:
 		var ansiedad: Dictionary = Mutaciones.MUT.ansiedad   # Ansiedad: +10 % por zombi a la vista, hasta +50 %
 		w.ritmo = w.ritmo * (1.0 + minf(ansiedad.tope, ansiedad.cada_zombi * a_la_vista))
+	if combate and id == CombateNuevo.ARMA:
+		w = combate.ajustar(w)
 	return w
 
 
@@ -587,6 +590,8 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 	elif Input.is_action_just_pressed("esquivar") and esquiva_espera <= 0.0:
 		esquivar(pedido)
+	if combate:
+		combate.paso(delta)
 	if esquiva_t > 0.0:
 		# Durante la esquiva va lanzado, dejando una estela; al acabar frena (y Ninja pega)
 		esquiva_t -= delta
@@ -610,6 +615,8 @@ func _physics_process(delta: float) -> void:
 		if girando():
 			rapidez *= arma().get("lenta", 1.0)   # la gatling pesa: mientras dispara, anda más despacio
 		velocity += (pedido * rapidez - velocity) * k
+		if combate:
+			velocity = combate.mover(velocity, pedido * rapidez, delta)
 	# move_and_slide mueve el cuerpo y, si choca con una pared, lo hace resbalar a lo largo de ella
 	move_and_slide()
 	desatascar(delta, pedido)
@@ -668,6 +675,8 @@ func poner_sin_armas() -> void:
 
 # La esquiva: sale lanzado hacia donde se mueve (o, quieto, hacia donde mira) y un momento no le hacen daño
 func esquivar(pedido: Vector2) -> void:
+	if combate:
+		combate.al_esquivar()
 	esquiva_dir = pedido.normalized() if pedido.length() > 0.1 else Vector2.from_angle(DIRS.find(direccion) * PI / 4)
 	velocity = esquiva_dir * stats.velocidad * ESQUIVA_RAPIDEZ * rapidez_dev
 	esquiva_t = ESQUIVA
@@ -768,7 +777,7 @@ func poner_mirilla_mando() -> void:
 func apuntar_libre() -> void:
 	var stick := Input.get_vector("apuntar_izquierda", "apuntar_derecha", "apuntar_arriba", "apuntar_abajo")
 	var apunte := Vector2.ZERO
-	var ataca := Input.is_action_pressed("atacar")
+	var ataca := Input.is_action_pressed("atacar") or (combate != null and combate.guardado > 0.0)
 	# mientras se apunta un lanzable (con el gatillo o desde el botón del móvil), el stick es para él
 	var lanzando := Input.is_action_pressed("lanzar") or Input.is_action_just_released("lanzar")
 	if stick.length() > 0.5 and not lanzando:
@@ -830,6 +839,11 @@ func intentar_atacar(angulo: float) -> void:
 			return
 	if espera > 0.0 or not (w.tipo == "cuerpo" or lista_para_disparar()):
 		return
+	if combate:
+		if not combate.puede():
+			return
+		combate.empezar(angulo)
+		w = arma()   # (el golpe del combo que toca)
 	direccion = direccion_de(Vector2.from_angle(angulo))
 	if w.has("deposito"):
 		echar_fuego(angulo, w)
@@ -990,7 +1004,11 @@ func golpear(angulo: float) -> void:
 		if desvio <= mitad + 0.2 or distancia < zombi.radio + 12.0:
 			var dano := con_critico(w.dano, de_gracia)
 			Zombi.critico = dano > roundi(w.dano)   # (su número sale en amarillo)
+			var sentencia := combate != null and combate.antes_de_dar(zombi, dano)
 			zombi.recibir_golpe(dano, hacia.normalized() * EMPUJE * w.empuje)
+			if combate:
+				combate.despues_de_dar(zombi, sentencia)
+				fuerte = fuerte or combate.lanza()
 			var vida = zombi.get("vida")
 			if Zombi.critico or (vida != null and vida <= 0):
 				fuerte = true

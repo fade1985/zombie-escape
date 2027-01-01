@@ -143,9 +143,11 @@ en una línea.
   estallido de las Épicas, el fuego del molotov al romperse y los charcos (de todos, para Johnny y para los zombis) lo
   miran con `ArmasCreadas.tapado`. Se prueba con
   `--granada-pared` (lo demás, con un tabique fino).
-- `sala_armas.gd`: la sala de pruebas (F9 desde cualquier sitio; F9 otra vez, de vuelta): la diana, todas las armas,
+- `personajes/combate_nuevo.gd` (23 dic): experimento del cuerpo a cuerpo con la fregona, solo en la sala de pruebas (F10, Pruebas,
+  «Combate nuevo»); fuera, `johnny.combate` es null. Prueba: `--captura --combate`.
+- `sala_armas.gd`: la sala de pruebas (se va y se vuelve con el panel del F10): la diana, todas las armas,
   las líneas de ayuda, el panel de daño y el baúl de pruebas (`Guardado.baul_prueba`: el de verdad no se toca). Al
-  salir, Johnny vuelve a llevar lo que llevaba. Su panel de pruebas (tecla P) es `ui/panel_pruebas.gd`.
+  salir, Johnny vuelve a llevar lo que llevaba. Su panel es el del modo dev (`ui/panel_dev.gd`).
 
 **Zombis, jefes y lo que hacen daño**
 - `zombi.gd`: la base de todos (perseguir con navegación, zarpazos, arder y el ácido con su shader, `contagiar`,
@@ -175,16 +177,16 @@ en una línea.
   no cabe por los caminos que le salen. Por eso el del venenoso mide 18 aunque su `radio`, el de los golpes, sea 30.
   `zombi_gigante.gd`, el durmiente grande de la Sala de especímenes (6 dic; escena `zombi_gigante.tscn`, tipo `"gigante"` de `partida.gd`; no sale en ninguna horda: solo del tanque ancho, `especimenes.gd` `soltar_gigante`): hereda de `zombi.gd`, con el cuerpo del Gymbro (desde el 7 dic, verde, desnudo y liso como un maniquí y con las ampollas moradas, como el engendro). Puñetazo de arriba abajo con aviso en abanico (`Aviso.golpe`, 26), salto como el del Gymbro con su círculo rojo (22; si le aturden o le congelan en el aire, le hace efecto al caer), y al pegarle salpica ácido hasta Johnny con su charco (como el Glotón). No se encoge ni tiene muerte dibujada. Su dibujo: GPT (`frente-desnudo.webp`, texto en `texto-gpt-desnudo.txt`; el de antes, con calzoncillos, `frente.webp`) → `py tools/durmiente_grande_referencia.py 160 desnudo` → «Durmiente grande desnudo 160» en PixelLab (id `07b39687-bfec-4f39-81a3-d88d435d189e`; textos y costes, 65 generaciones, en `assets/sources/durmiente-grande-gpt/textos-pixellab-desnudo.txt`; el viejo, «Durmiente grande 160», sigue en PixelLab y sus animaciones en `animaciones-con-ropa/`, fuera de git) → `py tools/hoja_112.py durmiente-grande-gpt` (ficha `hoja.json`: reducido a 0,45, casilla 100; `"ampollas"` las pasa al morado del mutágeno, y `"efectos"` y `"sangre"` quitan las salpicaduras del tiro de la muerte y las rayas blancas del golpe de lado). Prueba: `--captura --gigante`.
   `zombi_cientifico.tscn`, el durmiente científico de la torre y, desde el 1 ene, también de los Apartamentos y su garaje (en `Planta.UNIFORMADOS`), con dibujo de 48 px (`zombi-cientifico-48`, casilla de 96) y los ojos morados que lucen (`zombi_ojos.gd`) (tipo `"durmiente_cientifico"` de `partida.gd`): un durmiente normal
-  de zarpazos (`zombi.gd`, sin script propio); sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre, en el invernadero (él solo) y en F9; con su ficha en el bestiario. Prueba: `--captura --durmiente-cientifico`.
+  de zarpazos (`zombi.gd`, sin script propio); sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre, en el invernadero (él solo) y en la sala de pruebas; con su ficha en el bestiario. Prueba: `--captura --durmiente-cientifico`.
   `zombi_sujeto.tscn`, el durmiente sujeto de pruebas de la torre (22 dic; tipo `"durmiente_sujeto"` de `partida.gd`): gente normal que
   Velaria encerró para probar sus medicamentos, con el mono naranja de preso. Igual que el científico: un durmiente normal de zarpazos,
-  de momento solo en F9. Prueba: `--captura --durmiente-sujeto`.
+  de momento solo en la sala de pruebas. Prueba: `--captura --durmiente-sujeto`.
   `zombi_secretaria.tscn`, la durmiente secretaria de la torre (22 dic; tipo `"durmiente_secretaria"` de `partida.gd`): una
   secretaria de Velaria con los cascos del teléfono, la blusa blanca de volantes y la falda de tubo. Igual que el científico: una
-  durmiente normal de zarpazos; sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en F9. Prueba: `--captura --durmiente-secretaria`.
+  durmiente normal de zarpazos; sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en la sala de pruebas. Prueba: `--captura --durmiente-secretaria`.
   `zombi_directivo.tscn`, el durmiente directivo de la torre (22 dic; tipo `"durmiente_directivo"` de `partida.gd`): un directivo
   de Velaria de traje, camisa blanca, corbata rosa y pelo blanco. Igual que el científico: un durmiente normal de zarpazos;
-  sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en F9. Prueba: `--captura --durmiente-directivo`.
+  sale en la horda del pasillo de la torre (`eventos.gd`, `tipos_horda`), en la de la llegada a la torre (`llegada_torre.gd`) y en la sala de pruebas. Prueba: `--captura --durmiente-directivo`.
   `zombi_normal.tscn`, el vecino, desde el 31 dic con dibujo de 48 px como Johnny (`zombi-vecino`, casilla de 112, los pies en 56,78). Es la escena de la que heredan casi todos los durmientes: los que llevan hoja de casilla 96 ponen su propio `offset` (-48, -78). Prueba: `--captura --durmiente-vecino`. `zombi_vecina.tscn`, la vecina, igual desde el 1 ene (`zombi-vecina`, también de 112): `--captura --durmiente-vecina`.
   `zombi_rapido.tscn`, el corredor (tipo `"rapido"`; desde el 1 ene, adulto y con dibujo de 48 px, `zombi-corredor`; antes, el crío, con la misma velocidad, vida y daño): si ve a Johnny va derecho a por él (`directo`) y frena para darse la vuelta. También le lucen los ojos (`zombi_ojos.gd`) y es el que sale con globo en el combate de la mascota. Prueba: `--captura --durmiente-corredor`.
   `zombi_lento.tscn`, el arrastrado (tipo `"lento"`; desde el 1 ene, con dibujo de 48 px, `zombi-arrastrado`, casilla de 80, y la misma velocidad, vida y daño): avanza a tirones (`a_tirones`) y deja rastro de sangre. También le lucen los ojos (`zombi_ojos.gd`). Prueba: `--captura --durmiente-arrastrado`.
@@ -192,14 +194,14 @@ en una línea.
   `zombi_policia.tscn` y `zombi_militar.tscn`, los de uniforme de los Apartamentos (31 dic, el dueño; tipos `"durmiente_policia"` y
   `"durmiente_militar"` de `partida.gd`): durmientes normales de zarpazos, como el vecino (no disparan); los dos, con dibujo de 48 px como Johnny (casilla de 112, los pies en 56,78; el policía, desde el 1 ene). A los cuatro de 48 px (vecino, vecina, policía y militar) les lucen los ojos, morados como el mutágeno de los tanques: `zombi_ojos.gd`, que lleva `zombi_normal.tscn` (a los que heredan de ella y no están en su lista `HOJAS` no les pone nada), y `ojos_mutageno.gdshader`, que los reconoce por el color. Entran en el sorteo de los
   apartamentos (`Planta.UNIFORMADOS`, en `horda`) y de su garaje como el vecino y la vecina, sin límite y desde la planta baja; con su
-  ficha en el bestiario y en F9. Pruebas: `--captura --durmiente-policia` y `--durmiente-militar` (cuentan también cuántos salen).
+  ficha en el bestiario y en la sala de pruebas. Pruebas: `--captura --durmiente-policia` y `--durmiente-militar` (cuentan también cuántos salen).
   `zombi_forense.tscn` y `zombi_nomuerto.tscn`, los dos de la morgue de la torre (23 dic; tipos `"durmiente_forense"` y `"nomuerto"` de
   `partida.gd`): el forense, con delantal verde, mascarilla y guantes azules, y el nomuerto, un muerto de los nichos, calvo y con la cabeza cosida, con bata y
   etiqueta en el pie. De zarpazos los dos; el nomuerto (`zombi_nomuerto.gd`), en el evento de la morgue
   (`se_levanta`), se vuelve a levantar al matarlo y solo acaba con él el suelo del incinerador. Pruebas: `--captura --durmiente-forense` y `--nomuerto`.
   `zombi_engendro.tscn`, el engendro de la Sala de especímenes (7 dic, de prueba; tipo `"engendro"` de `partida.gd`): un durmiente normal (`zombi.gd`, sin script propio), flaco, deforme y sin terminar. Es lo único que sale de los tanques pequeños (`especimenes.gd`, `escena()`; 7 dic, el dueño). Sus ampollas, del morado del mutágeno (`"ampollas"` en su ficha). Su dibujo: GPT pasado al verde del vecino con heridas rojas (`tools/engendro_verde.py`) → `py tools/engendro_referencia.py 112` → «Engendro 112» en PixelLab (id `5be4d303-cdde-467e-9cd0-874c1e543267`; textos y costes, 38 generaciones, en `assets/sources/engendro-gpt/textos-pixellab.txt`) → `py tools/hoja_112.py engendro-gpt` (reducido al alto de Johnny, como la dependienta; `"efectos"` en su ficha quita las rayas blancas del zarpazo y el chorro de sangre de la muerte). El zarpazo se rehízo el 7 dic en las 5 direcciones con el mismo gesto (pixminimax, «zarpazo-mm»); sus estelas de colores las quitó `py tools/sin_estelas.py` (rayas finas de colores vivos fuera del cuerpo, y con un recuadro, los arcos gruesos; cómo, en los textos de PixelLab). Prueba: `--captura --engendro`.
   `zombi_rata.gd`, la rata topo obrera del animalario de la torre (20 dic; escena `zombi_rata.tscn`, tipo `"rata"` de `partida.gd`; sale en el animalario, no en las hordas, y en el bestiario). Del tamaño de un perro, verde y con las venas moradas del mutágeno. Ataca por debajo del suelo: `meterse` (cava; hasta medio cuerpo dentro, un golpe se lo corta), `bajo` (la tierra levantada va hacia Johnny a 185, él corre a 210; por debajo de los muebles, de los tabiques y de las puertas cerradas; nada le hace daño: su `radio` pasa a `INTOCABLE`), `temblor` (0,6 s de aviso), `salir` (muerde, 8) y `olisquear` (2,4 s fuera: cuando hay que darle). Dormida, se despierta como todos (si Johnny entra en su habitación o dispara); despierta, si él está en otra habitación va a por él por debajo de los tabiques (`viaje`: no gasta turno; al llegar ataca, si hay turno, o sale a unos pasos de él, `hueco_cerca`); mientras va enterrada, `partida.rescatar_atascados` no la saca del muro. La reina hace lo mismo. Prueba: `--captura --edificio torre --tabiques` (`--arriba`). Como mucho `turnos` (4) atacando a la vez (sus números van en variables porque la reina los cambia); las demás le rondan. La tierra (agujero, surco y bulto): `efectos/tierra_topo.gd` (`TierraTopo`), dibujada por `tools/rata_topo_tierra.py`. El dibujo: `assets/sources/rata-topo-gpt` (ids, textos y costes en `textos-pixellab.txt`). Prueba: `--captura --edificio torre --rata` (y `--gif`). (22 dic, el dueño) Antes de salir, el montón de tierra crece hasta donde llega su mordisco y se pone rojo (`efectos/suelo_topo.gd`, con `recorte_brilla.gdshader` para que se vea a oscuras), en lugar del círculo rojo; el círculo sigue ahí sin pintar (`Aviso.oculto`) porque es como lo ve el bot. La reina, igual, el doble de grande.
-  `zombi_reina.gd`, la reina de las ratas topo, mutada (20 dic; hereda de `zombi_rata.gd`; escena `zombi_reina.tscn`, tipo `"reina"`; sale de su terrario, `terrario_reina.gd`, o suelta en F9). El doble de grande y el mismo ataque por debajo del suelo, más lento (150), con más daño (20, y lanza a Johnny hacia donde no haya un mueble) y un aviso el doble de ancho (92). **Con placas**, los golpes le rebotan («¡CLONC!», le llega `REBOTA`, la décima parte, sin sangre) y el fuego le hace la mitad, menos mientras `olisquear` (3,2 s: cuando hay que darle); no baja de media vida (`morir` lo impide): ahí se le rompen (`romperse`: no se le puede hacer nada mientras). **Herida** (`quedarse_herida`: cambia de hoja), todo le duele, pero va más deprisa (115 andando, 178 por debajo) y avisa y olisquea menos. No se congela del todo ni Ninja la mata de un golpe. Vida 260 (provisional). Sus dos hojas solo tienen los dibujos hacia el este: `mirar_hacia` les da la vuelta (`flip_h`). El dibujo: GPT (`assets/sources/rata-reina-gpt`) → PixelLab (ids, textos y 108 generaciones en `textos-pixellab.txt`) → `tools/rata_reina_limpiar.py` → `tools/hoja_112.py`. Prueba: `--captura --edificio torre --reina` (`--gif`).
+  `zombi_reina.gd`, la reina de las ratas topo, mutada (20 dic; hereda de `zombi_rata.gd`; escena `zombi_reina.tscn`, tipo `"reina"`; sale de su terrario, `terrario_reina.gd`, o suelta en la sala de pruebas). El doble de grande y el mismo ataque por debajo del suelo, más lento (150), con más daño (20, y lanza a Johnny hacia donde no haya un mueble) y un aviso el doble de ancho (92). **Con placas**, los golpes le rebotan («¡CLONC!», le llega `REBOTA`, la décima parte, sin sangre) y el fuego le hace la mitad, menos mientras `olisquear` (3,2 s: cuando hay que darle); no baja de media vida (`morir` lo impide): ahí se le rompen (`romperse`: no se le puede hacer nada mientras). **Herida** (`quedarse_herida`: cambia de hoja), todo le duele, pero va más deprisa (115 andando, 178 por debajo) y avisa y olisquea menos. No se congela del todo ni Ninja la mata de un golpe. Vida 260 (provisional). Sus dos hojas solo tienen los dibujos hacia el este: `mirar_hacia` les da la vuelta (`flip_h`). El dibujo: GPT (`assets/sources/rata-reina-gpt`) → PixelLab (ids, textos y 108 generaciones en `textos-pixellab.txt`) → `tools/rata_reina_limpiar.py` → `tools/hoja_112.py`. Prueba: `--captura --edificio torre --reina` (`--gif`).
   `barra_zombi.gd`: su barrita de vida. `sombra.gd`: la sombra de los pies de todos (una imagen por tamaño, compartida, y por debajo de los personajes, `z_index` -1, para que se dibujen juntas: con hordas grandes, en la web, ahorra mucho).
   `tentaculo.gd` (`Tentaculo`; se pinta con `trozos`, no con `draw_circle`: en la web se atascaba, ver `docs/WEB.md`): el tentáculo largo que pega, pintado con código, de los
   latigazos del gerente mutado (el zombi de tentáculos ya no lo usa): levantado y enroscado durante el aviso, estirado como un látigo en el golpe; avisa
@@ -472,7 +474,7 @@ en una línea.
   todas las estancias menos el vestuario): las de las colonias, del suelo (`brotar`) y despiertas; las demás, dormidas hasta que Johnny entre o dispare (a golpes, no). Y se abren las puertas de dentro. Mientras viva la reina,
   por cada obrera que cae viene otra de 3 a 5 s después, por debajo del suelo desde otra estancia (`reponer`; con la marca `llamado`: no suelta nada). La cinemática (Johnny quieto y la
   cámara en el terrario, 8 s), solo la primera vez (`cinematicas`, `"reina"`); en los demás animalarios se empieza como queda al acabar (`ya_salida`): terrario roto, puertas sin cerrar y todas dormidas, la reina también. Hasta que sale, `sitio.fuga`: ni limpio ni
-  abierto. Para jugarlo: F9 → «Ir a» → «Animalario (Torre Velaria)» (`partida.ir_al_animalario`; ahí la cinemática sale siempre y no se apunta). Su suelo va
+  abierto. Para jugarlo: F10 → «Viajar» → Torre Velaria → «Animalario» (ahí la cinemática sale siempre y no se apunta). Su suelo va
   en cuadros (`partir`), que no le cabían las luces. Prueba: `--captura --edificio torre --terrario` (`--arriba`, `--gif`);
   y, en la pared de arriba, a la derecha, el puesto de vigilancia (`animpuesto`: la cámara de los túneles y una gráfica que corre,
   `ONDAS` de `tools/luces_laboratorio.py`), y dos carros de comida (`animcarro`). Las otras cuatro estancias
@@ -494,7 +496,7 @@ en una línea.
   probarla; al volver al depósito, doce nomuertos se levantan de las camillas (`morcamilla_vacia`, de `tools/camilla_vacia.py`) y salen de los
   cajones; se levantan una y otra vez hasta que los pilla el suelo del incinerador (`FogonesDamero.quemar_zombis` → `quemar_del_todo`), y solo
   entonces cuentan y dan premio. Con dos levantados sin quemar a ninguno, una pista; con otros dos, la segunda.
-  Se juega en F9 → «Ir a» → «Morgue (Torre Velaria)». Pruebas: `--captura --edificio torre --morgue` y `--morgue-evento`; su puerta, `--entrar-morgue`.
+  Se juega en F10 → «Viajar» → Torre Velaria → «Morgue». Pruebas: `--captura --edificio torre --morgue` y `--morgue-evento`; su puerta, `--entrar-morgue`.
   **Dormitorios de ensayo** (25 dic, tipo `dormitorios` de `Tienda.TIPOS`; en la partida desde ese día, `Planta.SALAS_TORRE`; en su puerta,
   el cartel de la cama, `tools/cartel_dormitorios.py`): una sala normal, sin evento (el dueño), con una horda solo de sujetos de pruebas (`Planta.SOLO_DE`). Suelo, pared,
   puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `dormitorios`, letras `g d o c`): el **Ingreso de sujetos** (`ingreso`, se
@@ -503,8 +505,8 @@ en una línea.
   Muebles (`dor*`, de fotos del dueño y GPT, `tools/muebles_gpt.py`; textos en `assets/sources/dormitorios-gpt/`): la cama de hospital, hecha y
   deshecha (`dorcama`, `dorcama_deshecha`), el monitor con su gotero (`dormonitor`, con los latidos corriendo), las taquillas (`dortaquillas`), el inodoro
   (`dorinodoro`) y el puesto de vigilancia (`dorpuesto`); lo que luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue y los
-  vestuarios. Se juega en F9 → «Ir a» → «Dormitorios de ensayo (Torre
-  Velaria)». Pruebas: `--captura --edificio torre --dormitorios`; su puerta, `--entrar-dormitorios`.
+  vestuarios. Se juega en F10 → «Viajar» → Torre Velaria → «Dormitorios de ensayo»
+ . Pruebas: `--captura --edificio torre --dormitorios`; su puerta, `--entrar-dormitorios`.
   **Quirófano** (25 dic, tipo `quirofano` de `Tienda.TIPOS`; en la partida desde el 26 dic, `Planta.SALAS_TORRE`; en su
   puerta, el cartel de la mesa con su lámpara, `tools/cartel_quirofano.py`): una sala normal, sin evento (el dueño), con una horda de forenses, que hacen de cirujanos, y sujetos de pruebas
   (`Planta.SOLO_DE`). Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `quirofano`, letras `p l b n`): el
@@ -513,14 +515,14 @@ en una línea.
   Muebles (`qui*`, de fotos del dueño y GPT, `tools/muebles_gpt.py`; textos en `assets/sources/quirofano-gpt/`): la mesa de operaciones (`quimesa`),
   la máquina de anestesia (`quianestesia`, con sus líneas corriendo), el robot cirujano (`quirobot`, justo detrás de la mesa, con los brazos encima),
   la mesa del instrumental (`quiinstrumental`), el fregadero (`quifregadero`) y las jaulas de bombonas (`quibombonas`, de adorno: no explotan); lo que
-  luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F9 → «Ir a» → «Quirófano (Torre
-  Velaria)». Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
+  luce, en `tools/luces_laboratorio.py`. Los demás, del laboratorio, la morgue (la camilla, vacía) y los dormitorios. Se juega en F10 → «Viajar» → Torre Velaria → «Quirófano»
+ . Pruebas: `--captura --edificio torre --quirofano` (`probar_sala_normal`, la misma de los dormitorios); su puerta, `--entrar-quirofano`.
   **Sala de servidores** (31 dic, tipo `servidores` de `Tienda.TIPOS`; en la partida desde ese día; con el evento de `hackeo.gd`): donde se
   rescata al informático joven. Con él por rescatar sale **solo en su planta** (`Planta.tienda_fija`), con la tropa de élite y la escena; desde que vive en los trasteros entra en el
   sorteo con las demás (`Planta.sueltas`) y la guardan 16 élites electrocutadas (`Planta.ELITES`), sin escena. Prueba: `--servidores-partida`. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS`
   `servidores`, letras `k t v h`): el **Control de accesos** (`accesos`, se entra por él), la **Nave de servidores** (la grande, uso `tienda`), el
   **Cuarto eléctrico** (`electrico`), la **Climatización** (`climatizacion`) y la **Sala de programación** (`programacion`, la del informático, con una
-  sola puerta). Se juega en F9 → «Ir a» → «Sala de servidores (Torre Velaria)». Prueba: `--captura --edificio torre --servidores`. Los muebles (`ser*`, de las fotos del
+  sola puerta). Se juega en F10 → «Viajar» → Torre Velaria → «Sala de servidores». Prueba: `--captura --edificio torre --servidores`. Los muebles (`ser*`, de las fotos del
   dueño: `tools/muebles_gpt.py` y `tools/servidores.py`) están en `Catalogo.SALAS` (`tienda-servidores`, `accesos-servidores`…) y las
   rejillas, en `PANELES_TIENDA` (`mapa.gd`): del centro de la de la nave (`Hackeo.REJILLA`) sale el gas. El arco de seguridad son dos
   muebles, uno por columna, para pasar por debajo; los puestos de la élite (`Hackeo.PUESTOS`) van en los pasillos entre armarios.
@@ -534,13 +536,13 @@ en una línea.
   `superviviente-limpiadora160`; el bote que vuela, `tools/lejia_bote.py`). Su habilidad, la lejía (`supervivientes/lejia.gd`, `aliado.tirar_lejia`): empapa a los tres durmientes más cercanos (`zombi.lejia`,
   × `Zombi.CON_LEJIA` de daño) y no vuelve a tirar hasta 12 s después de que muera el último. Suelo, pared, puertas y luz del laboratorio, en **cinco estancias** (`Tienda.PLANOS` `vertedero`, letras `e m x u`): la **Recogida de residuos**
   (se entra por ella), la **Nave de contenedores** (33 × 15, uso `tienda`), el **Depósito de mutágeno**, la **Sala de la compactadora** y el **Cuarto de la limpieza**
-  (`utiles`, una sola puerta, a la nave). Sus muebles, `Catalogo.SALAS` `<uso>-vertedero` (en la nave, solo contra la pared: ahí se pelea). Se juega en F9 → «Ir a» → «Zona de residuos (Torre Velaria)». Prueba: `--captura --edificio torre --vertedero`.
+  (`utiles`, una sola puerta, a la nave). Sus muebles, `Catalogo.SALAS` `<uso>-vertedero` (en la nave, solo contra la pared: ahí se pelea). Se juega en F10 → «Viajar» → Torre Velaria → «Zona de residuos». Prueba: `--captura --edificio torre --vertedero`.
   **Recursos Humanos** (31 dic, tipo `rrhh` de `Tienda.TIPOS`; en la partida desde ese día, `Planta.sueltas`): donde empieza el rescate de la secretaria (id `recepcionista`, idea del
   dueño; `supervivientes/huida.gd`), detrás de una cristalera (`cristalera.gd`: el marco, de GPT; ella, el cristal y las grietas, detrás). En **seis estancias** (`Tienda.PLANOS` `rrhh`, letras `q f y j s`): la
   **Oficina general** (30 × 18, uso `tienda`, se entra por ella), la **Ventanilla** (la de ella, con una sola puerta), el **Despacho de dirección**, el **Archivo de personal**, la
   **Sala de reuniones** y la **Sala de descanso**. Siempre con la entrada abajo (`Planta.SOLO_PUERTA_ARRIBA`), y por eso nunca
   en la misma planta que el invernadero. Sus muebles, `Catalogo.SALAS` `<uso>-rrhh`; las noticias, en uno de los puestos (`Planta.TELE_EN`). Diez secretarias y directivos aporrean el cristal (con la física
-  parada) hasta que Johnny los llama. Se juega en F9 → «Ir a» → «Recursos Humanos (Torre Velaria)». Pruebas: `--captura --edificio torre --rrhh` y `--rrhh-partida`.
+  parada) hasta que Johnny los llama. Se juega en F10 → «Viajar» → Torre Velaria → «Recursos Humanos». Pruebas: `--captura --edificio torre --rrhh` y `--rrhh-partida`.
   **Invernadero** (20 dic, tipo `invernadero` de `Tienda.TIPOS`; en la partida desde el 22 dic, `Planta.SALAS_TORRE`; con una
   horda solo de durmientes científicos (`Planta.SOLO_DE`; 22 dic, el dueño) y la planta madre, sin planta trampa: lo decidió el dueño; en su puerta, el cartel de la flor): donde Velaria cultiva la flor del VD-7. Del tamaño de las demás, con el suelo, la pared,
   las puertas y la luz blanca del laboratorio (el dueño: ni niebla ni luz morada), en **cuatro estancias** (`Tienda.PLANOS` `invernadero`, letras `M I S`): el
@@ -552,7 +554,7 @@ en una línea.
   La germinación tiene la incubadora de semillas (`invincubadora`), la estantería de cultivo con luces (`investanteria`) y la cámara de crecimiento de dos puertas (`invcrecimiento`).
   El secadero, el evaporador rotativo (`invevaporador`, suelto en medio), el frigorífico de muestras (`invfrigorifico`) y el secador de bandejas (`invsecador`).
   El vestíbulo de trasplantes, la mesa de trasplantes (`invmesa`), el fregadero doble (`invfregadero`) y la balda colgada (`invbalda`, con 20 píxeles transparentes debajo). Se juega en
-  F9 → «Ir a» → «Invernadero (Torre Velaria)» (`partida.ir_a_sala_de_torre`). Pruebas: `--captura --edificio torre --invernadero` y
+  F10 → «Viajar» → Torre Velaria → «Invernadero». Pruebas: `--captura --edificio torre --invernadero` y
   `--departamentos --tipo invernadero`.
   **La planta madre** (20-21 dic, el dueño; `peligros/planta_madre.gd`, peligro `planta_madre` de `peligros.gd`): la flor gigante
   pegada a la pared de arriba de la nave, con sus raíces por la pared (dibujos de GPT en `assets/sources/planta-madre-gpt`, cinco estados
@@ -1091,12 +1093,11 @@ en una línea.
   cualquier pulsación saca la siguiente y cierra al final; Esc o B la saltan. La abre `partida.ver_relato`: la
   introducción, al final de `_ready`, y los finales, en `subir_al_helicoptero`, antes del cartel del final (menos el de
   los Apartamentos: desde el 16 nov sale al elegir el centro comercial por primera vez, también en `_ready`).
-- `panel_dev.gd`: el panel del modo dev (F10, desde cualquier sitio: viajar, trucos e inventario). Lo que hacen sus botones está en
-  `nucleo/modo_dev.gd` (`partida.dev`); la partida pasa a usar `Guardado.en_memoria`. Ver `docs/CONTROLES.md`.
-- `panel_pruebas.gd`: el panel de la sala de pruebas (tecla P allí): jefes (a media vida, quietos; y el jefe de seguridad,
-  con su ronda y su rugido conectado a `partida._al_rugir`, 19 nov), zombis, las ayudas
-  que se encienden y se apagan, Johnny invencible, la diana, ir a la exposición o a la sala de un jefe y lo de las
-  antiguas teclas de prueba (mutaciones, objeto, piezas al baúl, Colecciones, científico).
+- `panel_dev.gd`: el panel del modo dev (F10, desde cualquier sitio), el único desde el 23 dic: viajar, trucos,
+  inventario y lo de la sala de pruebas (jefes, a media vida o quietos, y el jefe de seguridad con su ronda y su rugido
+  conectado a `partida._al_rugir`; zombis, líneas de ayuda, diana, skins, piezas al baúl...). Lo que hacen sus botones está en
+  `nucleo/modo_dev.gd` (`partida.dev`): `activar()` pasa la partida a `Guardado.en_memoria`; `tocar()`, lo mismo salvo en la sala
+  de pruebas, donde apunta cómo estaba Johnny y `salir_de_sala()` lo deja igual. Ver `docs/CONTROLES.md`.
 
 **mapa/**
 - `mapa.gd`: monta un sitio (suelos, paredes, choques, muebles, peligros, niebla, navegación; escaparates y neones del
@@ -1142,7 +1143,7 @@ en una línea.
   y la luz del farol, en `Mapa.poner_faroles`. Conserva el botiquín de los demás pisos, pero no su balda ni su toalla. El pasillo, también: banco con botas, leñero, estante
   de cañas y alfombra larga; el perchero, el cuadro, las raquetas y dos faroles, colgados. Las cinco estancias están en `<uso>-cazador` de `Catalogo.SALAS`.
   La sangre: sueltas por el suelo de todas (`Mapa.manchas_en_sala`, sin caer debajo de los muebles) y alguna en las paredes, a mano (`Mapa.SANGRE_PARED`).
-  Sus pruebas: `--piso-cazador` (todo en su sitio), `--pelea-cazador` (que nadie se enganche en los muebles), `--combate-cazador` (su durmiente, `zombis/zombi_cazador.gd`: está solo en el piso y suelta la llave del armero y del baúl; todo, en `docs/CAZADOR.md`) y `--fluidez-cazador` (lo que cuesta dibujarlo). Sin esperar a que toque: F9 → «Ir a» → «Piso del cazador».
+  Sus pruebas: `--piso-cazador` (todo en su sitio), `--pelea-cazador` (que nadie se enganche en los muebles), `--combate-cazador` (su durmiente, `zombis/zombi_cazador.gd`: está solo en el piso y suelta la llave del armero y del baúl; todo, en `docs/CAZADOR.md`) y `--fluidez-cazador` (lo que cuesta dibujarlo). Sin esperar a que toque: F10 → «Viajar» → «Piso del cazador».
   Prueba: `--piso-cazador`.
   `apartamento.gd` da cada piso, que es siempre el mismo (dibujado con letras en `PLANO_PASILLO`, volteado cuando la
   puerta da arriba; sus muebles, solo los puestos a mano: `colocados` en `catalogo.gd`, por ahora el dormitorio de matrimonio con la

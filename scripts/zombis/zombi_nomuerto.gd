@@ -2,7 +2,7 @@
 # en el evento de la morgue (peligros/morgue.gd, que pone "se_levanta") no se queda muerto: cae, se queda TENDIDO segundos en el suelo,
 # tiembla y se vuelve a levantar con toda la vida, una y otra vez. Solo acaba con él el suelo del incinerador (fogones_damero.gd, que
 # llama a quemar_del_todo, esté de pie o tendido): el molotov y los demás fuegos lo tumban, pero se levanta igual. No cuenta como muerto ni
-# suelta nada ("murio") hasta que se quema. En la sala de pruebas (F9), sin "se_levanta", muere como cualquiera.
+# suelta nada ("murio") hasta que se quema. En la sala de pruebas, sin "se_levanta", muere como cualquiera.
 extends Zombi
 
 signal levantado   # se ha vuelto a levantar después de matarlo (morgue.gd: para las pistas de Johnny)

@@ -50,8 +50,8 @@ def formas(codigo):
 def ruta_po(codigo):
     return os.path.join(RAIZ, "locale", codigo + ".po")
 
-# Archivos que no se traducen: herramientas internas (el panel F9 y la sala de pruebas) y las pruebas
-EXCLUIDOS = ["scripts/pruebas/", "scripts/ui/panel_pruebas.gd", "scripts/mapa/sala_armas.gd"]
+# Archivos que no se traducen: herramientas internas (el panel del F10 y la sala de pruebas) y las pruebas
+EXCLUIDOS = ["scripts/pruebas/", "scripts/ui/panel_dev.gd", "scripts/mapa/sala_armas.gd"]
 
 # Archivos ya pasados al inglés: aquí no puede quedar ningún texto en español sin traducir. Cada fase añade los suyos
 PASADOS = [

@@ -99,39 +99,39 @@ const TIPOS := {
 		"color": Color("#ffd9d2"), "edificio": "torre", "limpia": true},
 	# (20 dic, el dueño) el invernadero, donde Velaria cultiva la flor de la que sale el VD-7: del mismo tamaño, en cuatro estancias (su
 	# plano, PLANOS "invernadero"), todas con la luz blanca de la torre; la sala grande es la nave de cultivo ("venta"). Sale en la partida desde
-	# el 22 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo invernadero
+	# el 22 dic (Planta.SALAS_TORRE); también se juega con el F10 («Viajar») y se mira con --departamentos --tipo invernadero
 	"invernadero": {"nombre": "Invernadero", "neon": "INVERNADERO", "salas": ["trasplantes", "germinacion", "secadero"], "venta": "Nave de cultivo",   # [traducir]
 		"color": Color("#ecd2ff"), "edificio": "torre", "limpia": true},
 	# (22 dic, el dueño) la morgue, donde Velaria guarda a los sujetos que no aguantaron el ensayo: del mismo tamaño, en cuatro estancias
 	# (su plano, PLANOS "morgue"); la sala grande es el depósito de cadáveres ("venta"). Su evento (23 dic): peligros/morgue.gd. Sale en
-	# la partida desde el 23 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo morgue
+	# la partida desde el 23 dic (Planta.SALAS_TORRE); también se juega con el F10 («Viajar») y se mira con --departamentos --tipo morgue
 	"morgue": {"nombre": "Morgue", "neon": "MORGUE", "salas": ["recepcion", "autopsias", "incinerador"], "venta": "Depósito de cadáveres",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (25 dic, el dueño) los dormitorios de ensayo, donde dormían los sujetos de pruebas: del mismo tamaño, en cinco estancias (su plano,
 	# PLANOS "dormitorios"); la sala grande es el dormitorio común ("venta"). Una sala normal, sin evento (lo decidió él). Sale en
-	# la partida desde el 25 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo dormitorios
+	# la partida desde el 25 dic (Planta.SALAS_TORRE); también se juega en F10 («Viajar») y se mira con --departamentos --tipo dormitorios
 	"dormitorios": {"nombre": "Dormitorios de ensayo", "neon": "DORMITORIOS", "salas": ["ingreso", "duchas", "observacion", "aislamiento"], "venta": "Dormitorio común",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (25 dic, el dueño) el quirófano, donde Velaria operaba a los sujetos de pruebas: del mismo tamaño, en cinco estancias (su plano, PLANOS
 	# "quirofano"); la sala grande es el quirófano ("venta"). Una sala normal, sin evento (lo decidió él). Sale en la
-	# partida desde el 26 dic (Planta.SALAS_TORRE); también se juega en F9 («Ir a») y se mira con --departamentos --tipo quirofano
+	# partida desde el 26 dic (Planta.SALAS_TORRE); también se juega en F10 («Viajar») y se mira con --departamentos --tipo quirofano
 	"quirofano": {"nombre": "Quirófano", "neon": "QUIROFANO", "salas": ["preoperatorio", "lavado_cirujanos", "gases", "reanimacion"], "venta": "Sala de operaciones",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (31 dic, el dueño) la sala de servidores, donde se rescatará al informático joven: la guarda la tropa de élite de Velaria. Del mismo
 	# tamaño, en cinco estancias (su plano, PLANOS "servidores"); la sala grande es la de los armarios de servidores ("venta"). En la
-	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F10 («Viajar»)
 	"servidores": {"nombre": "Sala de servidores", "neon": "SERVIDORES", "salas": ["accesos", "electrico", "climatizacion", "programacion"], "venta": "Nave de servidores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (31 dic, el dueño) la zona de residuos, donde va a parar todo lo que tira la farmacéutica: aquí se rescata a la limpiadora, encerrada
 	# en el cuarto de la limpieza mientras una masa de mutágeno, escapada de los contenedores, intenta echar abajo su puerta. Del mismo
 	# tamaño, en cinco estancias (su plano, PLANOS "vertedero"); la sala grande es la de los contenedores ("venta"). En la
-	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F10 («Viajar»)
 	"vertedero": {"nombre": "Zona de residuos", "neon": "RESIDUOS", "salas": ["recogida", "mutageno", "compactado", "utiles"], "venta": "Nave de contenedores",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (31 dic, el dueño) Recursos Humanos: las oficinas de los jefes, con secretarias y directivos. Detrás de una cristalera, en la
 	# ventanilla, se esconde la secretaria a la que hay que rescatar (id "recepcionista"). En seis estancias (su plano, PLANOS "rrhh"),
 	# siempre con la entrada abajo (Planta.SOLO_PUERTA_ARRIBA: la cristalera va en la pared de arriba de la oficina). En la
-	# partida desde el 31 dic (Planta.sueltas); también se juega en F9 («Ir a»)
+	# partida desde el 31 dic (Planta.sueltas); también se juega en F10 («Viajar»)
 	"rrhh": {"nombre": "Recursos Humanos", "neon": "RECURSOS HUMANOS", "salas": ["ventanilla", "jefatura", "expedientes", "reuniones", "descanso"], "venta": "Oficina general",   # [traducir]
 		"color": Color("#d6ecff"), "edificio": "torre", "limpia": true},
 	# (9 dic) la sala del jefe de cada planta de la torre: el local diáfano y destrozado de generar (con "jefe"), que se llama así

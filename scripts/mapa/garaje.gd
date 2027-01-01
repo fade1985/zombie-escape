@@ -56,7 +56,7 @@ const CONDICIONES := {
 static var activo := false
 static var fecha := ""
 static var condicion := ""
-static var prueba := false       # el de prueba (panel de F9): con el guardado de mentira, no cuenta para nada
+static var prueba := false       # el de prueba (panel del F10): con el guardado de mentira, no cuenta para nada
 static var avisado := -10000     # cuándo salió el último «hoy no vale» (en milisegundos: uno por segundo, como mucho)
 
 var partida: Node
@@ -91,7 +91,7 @@ static func empezar(dia := hoy()) -> void:
 		condicion = Captura.dato("--condicion")
 
 
-# El reto de prueba (el panel de F9, pestaña «Ir a»), con la condición que se elige: se juega con una copia del guardado
+# El reto de prueba (el panel del F10, pestaña «Viajar»), con la condición que se elige: se juega con una copia del guardado
 # en la memoria (Guardado.en_memoria), así que no gasta el de hoy, ni apunta récords, ni da dólares, ni toca el baúl
 static func empezar_prueba(cond: String) -> void:
 	Guardado.baul_prueba = {}   # (el de la sala de pruebas, fuera: la copia lleva el baúl de verdad)

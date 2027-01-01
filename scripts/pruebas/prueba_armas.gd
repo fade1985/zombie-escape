@@ -3059,7 +3059,7 @@ func recorte(archivo: String) -> void:
 	img.get_region(Rect2i(Vector2i(img.get_size() / 2) - Vector2i(Vector2(150, 140) * e), tam)).save_png("res://" + archivo)
 
 
-# Con "--captura --sala-pruebas": la sala de pruebas con su panel (sala_armas.gd y ui/panel_pruebas.gd). Desde la sala
+# Con "--captura --sala-pruebas": la sala de pruebas con su panel (sala_armas.gd y ui/panel_dev.gd). Desde la sala
 # de mantenimiento, F9 lleva a ella: cuenta en la terminal que hay baúl y que el baúl que se ve es el de pruebas (todas
 # las armas y los arrojables en cada calidad), y que Mayús + 1 saca a la portera sin haber abierto antes el panel. La
 # P abre el panel; con sus botones, Johnny invencible y, con «Quieto», el
@@ -3093,14 +3093,14 @@ func probar_sala_pruebas() -> void:
 	if portera:
 		portera.queue_free()
 		get_node("Pantalla/Jefa").hide()
-	await pulsar_y_esperar(KEY_P)
+	await pulsar_y_esperar(KEY_F10)
 	await get_tree().create_timer(0.3).timeout
-	print("Panel de pruebas: abierto %s, juego parado %s (esperado: true, true)" % [panel_pruebas.abierto(), get_tree().paused])
+	print("Panel de pruebas: abierto %s, juego parado %s (esperado: true, true)" % [dev.panel.abierto(), get_tree().paused])
 	Captura.foto("captura-sala-pruebas-panel.png")
-	panel_pruebas.elegir("Johnny")
+	dev.panel.elegir("Johnny")
 	pulsar_en_panel("Invencible")
-	panel_pruebas.elegir("Sleepwalkers")
-	if not PANEL_PRUEBAS.quieto:
+	dev.panel.elegir("Enemigos")
+	if not ModoDev.PANEL.quieto:
 		pulsar_en_panel("Quieto")
 	pulsar_en_panel("Antidisturbios")
 	await get_tree().create_timer(0.2).timeout
@@ -3111,23 +3111,23 @@ func probar_sala_pruebas() -> void:
 	var sitio_jefe: Vector2 = jefe.global_position if jefe else Vector2.ZERO
 	await get_tree().create_timer(3.0).timeout
 	print("Jefe del panel: ha salido %s, el panel se ha cerrado %s · quieto: se ha movido %d (esperado: true, true, 0) · Johnny invencible, vida %d de %d" % [
-		jefe != null, not panel_pruebas.abierto(), roundi(jefe.global_position.distance_to(sitio_jefe)) if jefe else -1,
+		jefe != null, not dev.panel.abierto(), roundi(jefe.global_position.distance_to(sitio_jefe)) if jefe else -1,
 		johnny.vida, johnny.stats.vida_max])
 	Captura.foto("captura-sala-pruebas-jefe.png")
-	abrir_panel_pruebas()
-	panel_pruebas.elegir("Ayudas")
+	dev.abrir_panel()
+	dev.panel.elegir("Pruebas")
 	pulsar_en_panel("Avisos de los jefes")
 	pulsar_en_panel("Alcance del arma")
 	print("Ayudas apagadas: avisos %s, alcance %s (esperado: true, false)" % [Aviso.apagados, SalaArmas.ayudas.alcance])
-	panel_pruebas.cerrar()
+	dev.panel.cerrar()
 	await get_tree().create_timer(1.0).timeout
 	Captura.foto("captura-sala-pruebas-sin-ayudas.png")
-	abrir_panel_pruebas()
-	panel_pruebas.elegir("Ayudas")
+	dev.abrir_panel()
+	dev.panel.elegir("Pruebas")
 	pulsar_en_panel("Avisos de los jefes")
 	pulsar_en_panel("Alcance del arma")
 	print("Ayudas encendidas: avisos %s, alcance %s (esperado: false, true)" % [Aviso.apagados, SalaArmas.ayudas.alcance])
-	panel_pruebas.cerrar()
+	dev.panel.cerrar()
 	# los atajos, con el panel cerrado: el 2, un zombi lento; Mayús + 7, el Glotón
 	var antes := get_tree().get_nodes_in_group("zombis").size()
 	for tecla in [[KEY_2, false], [KEY_7, true]]:
@@ -3143,30 +3143,35 @@ func probar_sala_pruebas() -> void:
 		await get_tree().create_timer(0.2).timeout
 	var nuevos := get_tree().get_nodes_in_group("zombis").map(func(z): return z.scene_file_path.get_file().get_basename())
 	print("Atajos (2 y Mayús + 7): %d nuevos, lento %s, Glotón %s (esperado: %d, true, true)" % [nuevos.size() - antes,
-		"zombi_lento" in nuevos, "gloton" in nuevos, 1 + PANEL_PRUEBAS.cuantos])
+		"zombi_lento" in nuevos, "gloton" in nuevos, 1 + ModoDev.PANEL.cuantos])
 	await get_tree().create_timer(0.5).timeout
 	Captura.foto("captura-sala-pruebas-atajos.png")
 	# los durmientes de la Sala de especímenes (7 dic), con sus botones de la pestaña «Zombis»
 	for tipo in ["gigante", "engendro"]:
-		abrir_panel_pruebas()
-		panel_pruebas.elegir("Sleepers")
-		pulsar_en_panel(PANEL_PRUEBAS.ZOMBIS[tipo])
+		dev.abrir_panel()
+		dev.panel.elegir("Enemigos")
+		pulsar_en_panel(ModoDev.PANEL.ZOMBIS[tipo])
 		await get_tree().create_timer(0.3).timeout
 	nuevos = get_tree().get_nodes_in_group("zombis").map(func(z): return z.scene_file_path.get_file().get_basename())
 	print("Panel, Zombis: durmiente grande %s, engendro %s (esperado: true, true)" % ["zombi_gigante" in nuevos,
 		"zombi_engendro" in nuevos])
 	await get_tree().create_timer(0.5).timeout
 	Captura.foto("captura-sala-pruebas-especimenes.png")
+	dev.poner_letal(true)
+	dev.objeto("botiquin", true)
+	var con := mochila.size()
 	await pulsar_y_esperar(KEY_F9)
 	await get_tree().create_timer(0.3).timeout
+	print("Fuera de la sala: invencible %s, un golpe mata %s, botiquín de más %s, partida de prueba %s (esperado: todo false)" % [
+		johnny.invencible, johnny.golpe_letal, mochila.size() >= con, dev.activo])
 	print("De vuelta: al mismo sitio %s, al mismo punto %s · el baúl de verdad, %d cosas (esperado: true, true, %d)" % [
 		aqui == de, johnny.position.distance_to(desde) < 2.0, Guardado.cargar().baul_equipo.size(), real])
 	get_tree().quit()
 
 
 # Pulsa el botón del panel de pruebas que empieza por "texto"
-# Con "--captura --reto-f9": el Reto del día de prueba desde el panel de F9 (ui/panel_pruebas.gd, garaje.gd:
-# empezar_prueba). Primero, en la sala de pruebas, la pestaña «Ir a» con un botón por condición (foto
+# Con "--captura --reto-f9": el Reto del día de prueba desde el panel de F9 (ui/panel_dev.gd, garaje.gd:
+# empezar_prueba). Primero, en la sala de pruebas, la pestaña «Viajar» con un botón por condición (foto
 # captura-reto-f9-panel.png) y se pulsa «Reto: sin curas». La partida vuelve a empezar en el garaje: que la condición es
 # la elegida, que el intento de hoy se ha gastado solo en el guardado de mentira (no en el archivo) y que este lleva una
 # partida más que el archivo (foto captura-reto-f9-garaje.png). Y lo que hace el menú al volver: el guardado de
@@ -3175,11 +3180,11 @@ func probar_reto_f9() -> void:
 	if not Garaje.prueba:   # 1.ª parte: la partida normal, hasta pulsar el botón
 		await pulsar_y_esperar(KEY_F9)
 		await get_tree().create_timer(0.3).timeout
-		await pulsar_y_esperar(KEY_P)
-		panel_pruebas.elegir("Ir a")
+		await pulsar_y_esperar(KEY_F10)
+		dev.panel.elegir("Viajar")
 		await get_tree().create_timer(0.2).timeout
-		var retos: Array = panel_pruebas.hoja.get_children().filter(func(b): return b.text.begins_with("Reto"))
-		print("Reto F9 · botones del reto en «Ir a»: %d (esperado: %d) · el de hoy: %s" % [retos.size(),
+		var retos: Array = dev.panel.botones.filter(func(b): return b.text.begins_with("Reto"))
+		print("Reto F9 · botones del reto en «Viajar»: %d (esperado: %d) · el de hoy: %s" % [retos.size(),
 			Garaje.CONDICIONES.size(), retos.filter(func(b): return b.text.ends_with("(hoy)")).map(func(b): return b.text)])
 		Captura.foto("captura-reto-f9-panel.png")
 		pulsar_en_panel("Reto: sin curas")
@@ -3206,11 +3211,11 @@ func probar_reto_f9() -> void:
 func probar_guardia_f9() -> void:
 	await pulsar_y_esperar(KEY_F9)
 	await get_tree().create_timer(0.3).timeout
-	await pulsar_y_esperar(KEY_P)
+	await pulsar_y_esperar(KEY_F10)
 	await get_tree().create_timer(0.3).timeout
-	panel_pruebas.elegir("Johnny")
+	dev.panel.elegir("Johnny")
 	pulsar_en_panel("Invencible")
-	panel_pruebas.elegir("Sleepwalkers")
+	dev.panel.elegir("Enemigos")
 	pulsar_en_panel("Jefe de seguridad")
 	await get_tree().create_timer(0.3).timeout
 	var guardia: Node2D = null
@@ -3239,7 +3244,7 @@ func probar_guardia_f9() -> void:
 
 
 func pulsar_en_panel(texto: String) -> void:
-	for b in panel_pruebas.hoja.get_children():
+	for b in dev.panel.botones:
 		if b.text.begins_with(texto) or b.text.ends_with("· " + texto):
 			b.pressed.emit()
 			return
@@ -4891,3 +4896,152 @@ func probar_apunte() -> void:
 		Captura.foto("captura-apunte-%s.png" % tipo.get_slice(":", 0))
 		print("Apunte de %s: radio %d" % [tipo, roundi(lanzables.radio_zona())])
 	get_tree().quit()
+
+
+# Con "--captura --combate": el «Combate nuevo» (combate_nuevo.gd) en la sala de pruebas. Primero apagado y luego
+# encendido: tres clics seguidos a un zombi (cuántos dan y dónde acaba), y encendido, además: el clic que llega pronto,
+# la embestida tras esquivar, la fila de bolos (captura-combate-bolos-*.png), la pared y que, al salir de la sala, se quita
+func probar_combate() -> void:
+	await pulsar_y_esperar(KEY_F9)
+	await get_tree().create_timer(0.3).timeout
+	for a in get_tree().get_nodes_in_group("aliados"):
+		a.process_mode = Node.PROCESS_MODE_DISABLED
+		a.visible = false
+	var sala: SalaArmas = mapa.get_children().filter(func(n): return n is SalaArmas)[0]
+	sala.quitar_diana()
+	johnny.invencible = true
+	johnny.modo = "quieto"
+	johnny.stats.critico = 0.0
+	var sitio: Vector2 = Vector2(mapa.sitio.ancho, mapa.sitio.alto) / 2.0
+	for si in [false, true]:
+		if si:   # (con su botón del panel, como lo hará quien juegue)
+			await pulsar_y_esperar(KEY_F10)
+			dev.panel.elegir("Pruebas")
+			for b in dev.panel.botones:
+				if b.text.begins_with("Combate nuevo"):
+					b.pressed.emit()
+					print("Botón del panel: %s (esperado: true)" % SalaArmas.combate_nuevo)
+					break
+			await get_tree().process_frame
+			# los ajustes: el + de la rapidez, lo que cambia en la fregona, y todo como al principio
+			var mas: Array = dev.panel.botones.filter(func(b): return b.text == "+")
+			mas[0].pressed.emit()
+			mas = dev.panel.botones.filter(func(b): return b.text == "+")
+			mas[0].pressed.emit()
+			print("Ajustes: %d filas (esperado: %d) · rapidez %.1f y en la fregona %.1f (esperado: 2.8 y 2.8)" % [mas.size(),
+				CombateNuevo.AJUSTES.size(), CombateNuevo.valores.ritmo, johnny.arma().ritmo])
+			await get_tree().create_timer(0.3, true).timeout
+			Captura.foto("captura-combate-panel.png")
+			dev.panel.rollo.scroll_vertical = 330
+			await get_tree().create_timer(0.3, true).timeout
+			Captura.foto("captura-combate-panel-2.png")
+			pulsar_en_panel("Todo como al principio")
+			print("Como al principio: rapidez %.1f (esperado: 2.4)" % CombateNuevo.valores.ritmo)
+			await pulsar_y_esperar(KEY_F10)
+		else:
+			johnny.coger("fregona")
+		print("--- Combate nuevo: %s" % si)
+		for hasta_morir in [false, true]:
+			var z: Node2D = await zombi_combate(sitio, [Vector2(52, 0)])
+			if not hasta_morir:
+				z.vida = 500
+			var antes: int = z.vida
+			var golpes := 0
+			var t := 0.0
+			while t < 1.5 and z.estado != "muerto":
+				# (en asistido Johnny pega sin moverse, siempre que puede y lo tiene a tiro)
+				if z.global_position.distance_to(johnny.global_position) - z.radio <= johnny.arma().alcance + 40.0 and johnny.espera <= 0.0:
+					johnny.intentar_atacar(0.0)
+					golpes += 1
+				await get_tree().physics_frame
+				t += get_physics_process_delta_time()
+			print("  %s: %d golpes al aire o no, le ha quitado %d, muerto: %s a los %.2f s, el zombi a %d de Johnny" % [
+				"zombi normal" if hasta_morir else "zombi de 500", golpes, antes - z.vida, z.estado == "muerto", t,
+				z.global_position.distance_to(johnny.global_position)])
+	var c: CombateNuevo = johnny.combate
+	# un golpe normal no mueve a Johnny
+	await zombi_combate(sitio, [Vector2(80, 0)])
+	johnny.intentar_atacar(0.0)
+	await get_tree().create_timer(0.3).timeout
+	print("Sin pasito: Johnny se ha movido %.1f (esperado: 0.0)" % johnny.global_position.distance_to(sitio))
+	# el clic que llega 0,1 s antes de tiempo
+	await zombi_combate(sitio, [])
+	johnny.modo = "libre"
+	johnny.con_raton = true
+	Input.warp_mouse(get_viewport().get_visible_rect().size / 2.0 + Vector2(200, 0))
+	await clic("atacar")
+	while johnny.espera > 0.1:
+		await get_tree().physics_frame
+	await clic("atacar")
+	await get_tree().create_timer(0.15).timeout
+	print("Clic guardado: va por el golpe %d (esperado: 2)" % (c.golpe + 1))
+	# esquivar corta el golpe, y la embestida
+	await get_tree().create_timer(1.2).timeout
+	await clic("atacar")
+	await clic("esquivar")
+	print("Esquivar corta el golpe: pendiente %s (esperado: false)" % johnny.golpe_pendiente)
+	await clic("atacar")
+	await get_tree().create_timer(0.25).timeout
+	print("Embestida: %s (esperado: true) · entre la esquiva y ella, avanza %d" % [c.embiste, johnny.global_position.distance_to(sitio)])
+	johnny.modo = "quieto"
+	# los bolos: el tercero del combo contra una fila
+	var primero: Node2D = await zombi_combate(sitio, [Vector2(50, 0), Vector2(110, 8), Vector2(165, -14), Vector2(170, 30)])
+	primero.vida = 10
+	c.bolos = 0
+	c.golpe = 1
+	c.sigue_t = 1.0
+	johnny.intentar_atacar(0.0)
+	await get_tree().create_timer(0.25).timeout
+	print("Volando: %d, el primero %s con %d de vida" % [c.volando.size(), primero.estado, primero.vida])
+	Captura.foto("captura-combate-bolos-1.png")
+	await get_tree().create_timer(0.12).timeout
+	Captura.foto("captura-combate-bolos-2.png")
+	await get_tree().create_timer(1.0).timeout
+	Captura.foto("captura-combate-bolos-3.png")
+	print("Bolos: %d tirados (esperado: 2 o más), el primero %s (esperado: muerto)" % [c.bolos, primero.estado])
+	# la pared
+	var rayo := PhysicsRayQueryParameters2D.create(sitio, sitio + Vector2(3000, 0), 1)
+	var pared: Vector2 = johnny.get_world_2d().direct_space_state.intersect_ray(rayo).position
+	var z: Node2D = await zombi_combate(pared - Vector2(120, 0), [Vector2(50, 0)])
+	z.vida = 100
+	c.paredes = 0
+	c.golpe = 1
+	c.sigue_t = 1.0
+	johnny.intentar_atacar(0.0)
+	await get_tree().create_timer(0.45).timeout
+	Captura.foto("captura-combate-pared.png")
+	print("Pared: %d choque (esperado: 1), vida %d (esperado: 82), aturdido %.2f" % [c.paredes, z.vida, z.aturdido])
+	await get_tree().create_timer(0.6).timeout
+	print("Y vuelve a chocar con los demás: %s, volando %d (esperado: true, 0)" % [z.get_collision_mask_value(3), c.volando.size()])
+	await pulsar_y_esperar(KEY_F9)
+	await get_tree().create_timer(0.5).timeout
+	print("Fuera de la sala, combate: %s, ritmo de la fregona %.1f (esperado: null, 1.8)" % [johnny.combate, johnny.arma_de("fregona").ritmo])
+	SalaArmas.combate_nuevo = false
+	get_tree().quit()
+
+
+# Johnny en "sitio" y zombis normales en "donde" (desde él), que no atacan ni andan. Devuelve el primero (o null)
+func zombi_combate(sitio: Vector2, donde: Array) -> Node2D:
+	zombis_de_prueba([])
+	johnny.global_position = sitio
+	johnny.velocity = Vector2.ZERO
+	johnny.get_node("Camara").reset_smoothing()
+	await get_tree().create_timer(1.2).timeout
+	var primero: Node2D = null
+	for d in donde:
+		var z: Node2D = meter_zombi("normal", sitio + d)
+		z.velocidad = 0.0
+		z.dano = 0
+		if primero == null:
+			primero = z
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	return primero
+
+
+func clic(accion: String) -> void:
+	Input.action_press(accion)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release(accion)
+	await get_tree().physics_frame

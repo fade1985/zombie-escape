@@ -85,7 +85,7 @@ const DORMITORIOS := {
 # El piso del cazador (1 ene 2027, el dueño): más ancho y menos hondo que los demás (60 × 24 casillas), porque los muebles lucen
 # en la pared de arriba: dos filas de estancias anchas. Arriba, el salón de trofeos (S, el más grande, con la tele) y el
 # dormitorio (M); abajo, la cocina (C, con puerta al salón y al pasillo), el pasillo (.), donde está la entrada, y el baño (B), al que se entra por el dormitorio.
-# De momento, solo desde F9 («Ir a») y en su prueba (--piso-cazador): no sale en la partida hasta que tenga sus muebles
+# De momento, solo desde F10 («Viajar») y en su prueba (--piso-cazador): no sale en la partida hasta que tenga sus muebles
 # (Planta.piso_cazador)
 const PLANO_CAZADOR := [
 	"############################################################",

@@ -142,7 +142,7 @@
 #   --armas             la sala de pruebas (F9): la diana, las armas y las líneas de ayuda   [prueba_armas.gd]
 #   --sala-pruebas      la sala de pruebas: el baúl de pruebas, el panel (P), un jefe quieto,
 #                       apagar y encender ayudas y volver con F9                          [prueba_armas.gd]
-#   --reto-f9           el Reto del día de prueba desde el panel de F9 («Ir a»): el garaje con la condición elegida,
+#   --reto-f9           el Reto del día de prueba desde el panel del F10 («Viajar»): el garaje con la condición elegida,
 #                       sin gastar el de hoy ni tocar el guardado                         [prueba_armas.gd]
 #   --guardia-f9        el jefe de seguridad desde el panel de F9: sale con su ronda, ruge y llama a sus guardias [prueba_armas.gd]
 #   --lanzallamas, --desintegrador, --pistola-electrica   cada arma de efecto: comprarla, su daño, su depósito o su
@@ -192,6 +192,8 @@
 #                       bala, con luz y a oscuras                                           [prueba_armas.gd]
 #   --luz-verde         el halo de un arma Poco común se va al guardarla (antes se quedaba una mancha verde quieta en
 #                       el suelo): foto en la sala de mantenimiento                         [prueba_armas.gd]
+#   --combate           el «Combate nuevo» de la sala de pruebas (combate_nuevo.gd): combo, clic guardado, embestida,
+#                       bolos y pared, apagado y encendido, y que al salir se quita       [prueba_armas.gd]
 #   --tajos             el haz de color del golpe de cada arma cuerpo a cuerpo mejorada, que sigue el gesto de su
 #                       dibujo, en 8 direcciones                                            [prueba_armas.gd]
 #   --disuelto          los zombis que mueren con ácido se deshacen (disuelto.gd): uno normal, uno de tentáculos
@@ -1336,6 +1338,9 @@ func empezar_prueba() -> void:
 	elif "--fogonazos" in args:
 		set_process(false)   # sin la prueba larga
 		probar_fogonazos()
+	elif "--combate" in args:
+		set_process(false)   # sin la prueba larga
+		probar_combate()
 	elif "--tajos" in args:
 		set_process(false)   # sin la prueba larga
 		probar_tajos()

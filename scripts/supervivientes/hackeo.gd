@@ -10,7 +10,7 @@
 #      (supervivientes.piso_limpio), y se une al arrimarse, sin horda.
 # Con la escena ya vista (Guardado "cinematicas", "hackeo"), la siguiente vez va derecha al gas. La E pasa cada frase.
 #
-# Lo monta supervivientes.gd (al_montar). En la partida desde el 31 dic (planta.gd, tienda_fija); también se juega en F9 → «Ir a» → «Sala de
+# Lo monta supervivientes.gd (al_montar). En la partida desde el 31 dic (planta.gd, tienda_fija); también se juega en F10 → «Viajar» → «Sala de
 # servidores». Prueba: --captura --edificio torre --servidores
 class_name Hackeo
 extends Node

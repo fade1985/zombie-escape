@@ -114,14 +114,14 @@ el libre es una mirilla de pixel art; con un menú abierto, la flecha de siempre
 
 ## La sala de pruebas
 
-Todo lo de probar está en un solo sitio. **F9**, desde cualquier sitio de cualquier planta, lleva a la **sala de
-pruebas**; **F9** otra vez vuelve justo adonde estabas (por su puerta no se sale, para no salir sin querer). Con la puerta de un apartamento cerrada, no se
-puede ir. Solo funciona al jugar desde el editor, en las pruebas `--captura` y en las versiones de prueba de las ramas
-en Vercel (se exportan de desarrollo, `docs/WEB.md`): en la web de verdad y en el `.exe`, F9 no hace nada. Lo que pasa allí no cuenta: los zombis no sueltan
+Se va desde cualquier sitio de cualquier planta con el botón **«A la sala»** del panel del **F10**; dentro, ese botón es **«Volver»** y
+lleva justo adonde estabas (por su puerta no se sale, para no salir sin querer). Con la puerta de un apartamento cerrada, no se
+puede ir. (Hasta el 23 dic tenía sus teclas, F9 y P; F9 solo queda para las pruebas `--captura`.) Solo funciona al jugar desde el editor, en las pruebas `--captura` y en las versiones de prueba de las ramas
+en Vercel (se exportan de desarrollo, `docs/WEB.md`): en la web de verdad y en el `.exe`, F10 no hace nada. Lo que pasa allí no cuenta: los zombis no sueltan
 nada, no se apuntan en las Colecciones y, al salir, Johnny vuelve a llevar lo que llevaba (armas, balas, mochila y
 arrojables).
 
-- **La diana:** un zombi en el centro que no muere ni ataca. Al entrar no está: se pone con su interruptor del panel (P). **Coma** y **punto** pasan por todas las armas de la
+- **La diana:** un zombi en el centro que no muere ni ataca. Al entrar no está: se pone con su interruptor del panel (F10, «Pruebas»). **Coma** y **punto** pasan por todas las armas de la
   tienda; munición sin fin, pero hay que recargar.
 - **Las líneas de ayuda**, en el suelo: alcance (blanco), a quién apunta (amarillo), por dónde irá la bala (azul a
   rayas), dónde le da a cada zombi (rojo) y el camino de cada bala (verde si da, naranja si pasa rozando, rojo con X
@@ -135,16 +135,9 @@ arrojables).
 - **Atajos**, también con el panel cerrado: **1…8**, un zombi de cada tipo; **Mayús + 1…0**, un jefe (portera,
   antidisturbios, cocinero, modista, mascota, gerente, Glotón, Gymbro, jefe de bomberos, científico jefe). Salen con
   las opciones del panel (a media vida, quieto, cuántos). El número de cada uno está en su botón.
-- **El panel de pruebas** (**P**; P, Esc o B lo cierran). Con el juego parado, por pestañas:
-
-| Pestaña | Qué tiene |
-|---|---|
-| Jefes | un botón por jefe (atajo: **Mayús + 1…0**), también el **jefe de seguridad** del centro comercial (hace su ronda, ruge y llama a sus guardias; a él no le valen las dos casillas); **A media vida** (sale ya enfadado) y **Quieto** (ataca y avisa, pero no se mueve) |
-| Zombis | un botón por tipo (atajo: **1…8**: normal, lento, rápido, explosivo, tentáculos, venenoso, vigilante, dependienta; sin atajo, al final, la **Vecina**), **Cuántos** (1, 3, 5 o 10) y **Borrar todos** |
-| Ayudas | se encienden y se apagan: cada línea de ayuda, el panel de daño, los avisos de los jefes en el suelo, la penumbra y **Esconder todo** (como el guion) |
-| Johnny | **Invencible**, **Munición sin fin**, la **Diana** (ponerla o quitarla) y **Siguiente skin** (no se guarda) |
-| Ir a | el **Piso del cazador** (Apartamentos), la **Exposición** (todos los muebles y, junto a la puerta, todos los enemigos del bestiario, girando: los nuevos salen solos; F9 vuelve; prueba: `--captura --exposicion`), la **Azotea**, el **Superviviente** (su apartamento ya sin zombis; en el centro comercial, cada vez el siguiente) y la sala de cada minijefe del edificio, en la planta que le tocó; detrás, los de los **otros edificios** («Sala: Antidisturbios (Centro comercial)»): la partida se cambia a ese edificio y **deja de guardarse** (no pisa la guardada). A la sala de cualquier minijefe se llega **con las armas, balas y arrojables que se lleven en ese momento** en la sala de pruebas (sin la munición sin fin), y por eso la partida también deja de guardarse. El **Animalario** (Torre Velaria): sus ratas topo y la escena de la reina, entera cada vez (también deja de guardarse). El **Invernadero** (Torre Velaria). La **Morgue** (Torre Velaria), que se está haciendo: con sus muebles y sujetos de pruebas. Y los **Dormitorios de ensayo** (Torre Velaria), con sujetos de pruebas. Y el **Quirófano** (Torre Velaria), con forenses y sujetos de pruebas. **Recursos Humanos** (Torre Velaria), con la secretaria detrás de la cristalera; «La secretaria: su siguiente escondite» lleva a la sala de la planta siguiente donde se ha metido, sin jugar la planta entera. Y la **Zona de residuos** (Torre Velaria), con el rescate de la limpiadora de noche. Y la **Sala de servidores** (Torre Velaria), con el rescate del informático joven. Y el **Reto del día** (el garaje) de este edificio, un botón por condición (la de hoy pone «(hoy)»): deja la partida (la guardada sigue, al principio de la planta) y es **de prueba**, con una copia del guardado en la memoria, así que no gasta el reto de hoy ni guarda récords, dólares ni nada del baúl; al volver al menú, todo como estaba (`-- --captura --reto-f9`) |
-| Varios | **Mutaciones**, **Soltar un objeto**, **Piezas al baúl** (10 de cada familia y unas armas y arrojables mejorados, al baúl de verdad, para probar el banco), **Colecciones completas** y **Científico muerto** (la página siguiente; no se guarda) |
+- **El panel del F10** (abajo): aquí dentro abre por «Enemigos» y lo que se toque no cambia la partida: al salir,
+  fuera los trucos (invencible, un golpe mata...) y Johnny vuelve como entró. Viajar, darse dinero, la llave, abrir puertas y los
+  efectos secundarios sí hacen que la partida deje de guardarse; «Piezas al baúl» y «Colecciones completas» van al guardado de verdad.
 
 En **Elige edificio**, la **N** abre todos los edificios hasta cerrar el juego.
 
@@ -154,17 +147,20 @@ cada prueba se explica lo que comprueba y las fotos que saca.
 
 ## El modo dev (F10)
 
+Desde el 23 dic es el **único panel**: el de la sala de pruebas se juntó con este.
+
 **F10** (con el mando, los dos sticks pulsados a la vez: **L3 + R3**), desde cualquier sitio, para el juego y abre el panel del
-modo dev (F10, L3 + R3, Esc o B lo cierran; dentro, la cruceta o el stick izquierdo mueven la marca y A pulsa). Vale donde vale F9: en
+modo dev (F10, L3 + R3, Esc o B lo cierran; dentro, la cruceta o el stick izquierdo mueven la marca y A pulsa). Solo vale en
 el editor, en las pruebas y en las versiones de prueba; en la web de verdad y en el `.exe` no hace nada.
 
 | Pestaña | Qué tiene |
 |---|---|
-| Viajar | se elige **edificio**, **planta** y **sitio** (pasillo, mantenimiento, trasteros, cada piso, tienda o departamento, y el jefe), aunque su puerta esté cerrada. **Lo que hay ahora en esta planta**: lo que le ha tocado; en la que se está, los sitios siguen como estén. **Las demás salas** y **Los demás jefes**: lo que no ha tocado; al pedirlo, la planta se monta de nuevo con ello. **Cambiarlas al azar** cambia lo que toca en las demás plantas (en la que se está, no) |
-| Dios | **Invencible**, **Munición sin fin** (hay que recargar), **Un golpe mata**, **Atravesar paredes**, **Correr más**, **Puertas abiertas** (ni llaves ni encierro; las cerraduras quitadas no vuelven), **Curar del todo** y **Matar a todos** (los jefes que en ese momento son inmunes aguantan) |
-| Inventario | con **Modo: DAR** o **QUITAR** y la **Calidad**: armas, lanzables, munición, curas, materiales, comida, la llave, dólares y mutágeno. Respeta lo que cabe. **Vaciarlo todo** deja solo la fregona |
+| Viajar | se elige **edificio**, **planta** y **sitio** (pasillo, mantenimiento, trasteros, cada piso, tienda o departamento, y el jefe), aunque su puerta esté cerrada. **Lo que hay ahora en esta planta**: lo que le ha tocado; en la que se está, los sitios siguen como estén. **Las demás salas** y **Los demás jefes**: lo que no ha tocado; al pedirlo, la planta se monta de nuevo con ello. **Cambiarlas al azar** cambia lo que toca en las demás plantas (en la que se está, no). **Para probar**: la **Exposición** (se vuelve con «Volver») y el **Superviviente** (su apartamento ya sin zombis; en el centro comercial, cada vez el siguiente) y el **Piso del cazador** (Apartamentos). **Rescates de Torre Velaria**: el informático, la limpiadora y la secretaria (cada vez, su siguiente escondite), con su escena por hacer. **Reto del día de prueba**: el garaje con cada condición (deja esta partida, no gasta el de hoy ni guarda nada) |
+| Johnny | **Trucos**: **Invencible**, **Munición sin fin** (hay que recargar), **Un golpe mata**, **Atravesar paredes**, **Correr más**, **Puertas abiertas** (ni llaves ni encierro; las cerraduras quitadas no vuelven), **Curar del todo** y **Siguiente skin** (no se guarda). **Inventario**: con **Modo: DAR** o **QUITAR** y la **Calidad**, armas, lanzables, munición, curas, materiales, comida, la llave, dólares y mutágeno. Respeta lo que cabe. **Vaciarlo todo** deja solo la fregona |
+| Enemigos | **Matar a todos** (los jefes que en ese momento son inmunes aguantan). Lo demás, solo en la sala de pruebas (fuera, un botón lleva a ella): **Borrar todos**; un botón por jefe (atajo allí: **Mayús + 1…0**), también el **jefe de seguridad** (hace su ronda, ruge y llama a sus guardias), con **A media vida** (sale ya enfadado) y **Quieto** (ataca y avisa, pero no se mueve); y uno por tipo de zombi (atajo allí: los números), con **Cuántos** (1, 3, 5 o 10) |
+| Pruebas | En la sala: la **Diana**, el **Combate nuevo** (experimento del 23 dic, solo con la fregona: combo de 3, embestida al atacar tras esquivar y zombis que salen volando y tiran a otros; encendido, salen debajo sus ajustes, con menos y más, que se guardan en ese equipo; «Copiar los números» los deja listos para pegar; `combate_nuevo.gd`), cada línea de ayuda, el panel de daño y **Esconder todo** (como el guion). En cualquier sitio: los avisos de los jefes, la penumbra, **Soltar un objeto**, **Científico muerto**, **Efectos secundarios**, **Piezas al baúl** (10 de cada familia y unas armas y arrojables mejorados) y **Colecciones completas** |
 
-Al usar lo primero (abrir el panel no cuenta), sale **DEV** arriba a la izquierda y la partida **deja de guardarse**: juega con
+Al usar lo primero (abrir el panel no cuenta, ni lo que se toca en la sala de pruebas), sale **DEV** arriba a la izquierda y la partida **deja de guardarse**: juega con
 una copia del guardado en la memoria, que se tira al salir de la partida. Ni récords, ni logros, ni dólares, ni baúl, ni lo
 que se cambie en Opciones se queda, y «Continuar partida» sigue al principio de la planta en la que estaba. Desde el garaje
 del Reto del día no se puede viajar. Se prueba con `-- --captura --dev viajar` y `--dev trucos`.

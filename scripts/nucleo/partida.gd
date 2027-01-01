@@ -22,8 +22,8 @@
 # talentos (talentos.gd) se aplican a Johnny al empezar la partida y al comprarlos. La taquilla (ui/taquilla.gd),
 # igual: al arrimarse sale la ventanita para elegir la skin de Johnny (skins.gd).
 #
-# Para probar: F9, desde cualquier sitio, lleva a la sala de pruebas (sala_armas.gd) y, otra vez, de vuelta adonde
-# se estaba. Allí, 1 a 8 sacan un zombi y Mayús + 1 a 0, un jefe, y la P abre el panel de pruebas (ui/panel_pruebas.gd): sacar jefes y zombis, encender y apagar las
+# Para probar: el panel del F10, desde cualquier sitio, lleva a la sala de pruebas (sala_armas.gd) y, otra vez, de vuelta adonde
+# se estaba. Allí, 1 a 8 sacan un zombi y Mayús + 1 a 0, un jefe, y el panel (ui/panel_dev.gd) tiene lo demás: sacar jefes y zombis, encender y apagar las
 # ayudas, ir a la exposición o a la sala de un jefe... Lo que pasa en la sala no cuenta (en_pruebas).
 #
 # Los tutoriales (tutoriales.gd, ui/tutorial.gd): la primera vez que Johnny se encuentra algo nuevo, una ventana con el
@@ -56,16 +56,16 @@ const ZOMBIS := {
 	# el engendro (7 dic, de prueba): un durmiente normal, deforme y sin terminar, que sale de los tanques pequeños de la
 	# Sala de especímenes (especimenes.gd); su dibujo, de 112 px reducido al alto de Johnny (assets/sources/engendro-gpt)
 	"engendro": preload("res://escenas/personajes/zombi_engendro.tscn"),
-	# el científico de la Sala de especímenes, ya convertido en durmiente (20 dic): uno normal, de zarpazos (de momento, solo F9)
+	# el científico de la Sala de especímenes, ya convertido en durmiente (20 dic): uno normal, de zarpazos (de momento, solo en la sala de pruebas)
 	"durmiente_cientifico": preload("res://escenas/personajes/zombi_cientifico.tscn"),
 	# el sujeto de pruebas de Velaria, ya convertido en durmiente (22 dic): gente normal encerrada con el mono naranja de
-	# preso; uno normal, de zarpazos (de momento, solo F9; su dibujo, en assets/sources/durmiente-sujeto-gpt)
+	# preso; uno normal, de zarpazos (de momento, solo en la sala de pruebas; su dibujo, en assets/sources/durmiente-sujeto-gpt)
 	"durmiente_sujeto": preload("res://escenas/personajes/zombi_sujeto.tscn"),
 	# una secretaria de Velaria, ya convertida en durmiente (22 dic): con los cascos del teléfono, la blusa de volantes y la
-	# falda de tubo; una normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en
+	# falda de tubo; una normal, de zarpazos (en la horda de la llegada a la torre y en la sala de pruebas; su dibujo, en
 	# assets/sources/durmiente-secretaria-gpt)
 	"durmiente_secretaria": preload("res://escenas/personajes/zombi_secretaria.tscn"),
-	# los dos de la morgue de la torre (23 dic, el dueño; de momento, solo F9): el forense, con delantal verde, mascarilla y guantes, y el
+	# los dos de la morgue de la torre (23 dic, el dueño; de momento, solo en la sala de pruebas): el forense, con delantal verde, mascarilla y guantes, y el
 	# nomuerto, un muerto de los nichos, calvo, con la bata y la etiqueta en el pie. Normales, de zarpazos
 	"durmiente_forense": preload("res://escenas/personajes/zombi_forense.tscn"),
 	# la élite electrocutada de la Sala de servidores (31 dic): lanza descargas que rebotan (zombis/zombi_elite.gd)
@@ -74,9 +74,9 @@ const ZOMBIS := {
 	# la masa de mutágeno de la Zona de residuos (31 dic): se divide en dos cada cuarto de vida (zombis/zombi_masa.gd)
 	"masa": preload("res://escenas/personajes/zombi_masa.tscn"),
 	# un directivo de Velaria, ya convertido en durmiente (22 dic): de traje, camisa blanca, corbata rosa y pelo blanco; uno
-	# normal, de zarpazos (en la horda de la llegada a la torre y en F9; su dibujo, en assets/sources/durmiente-directivo-gpt)
+	# normal, de zarpazos (en la horda de la llegada a la torre y en la sala de pruebas; su dibujo, en assets/sources/durmiente-directivo-gpt)
 	"durmiente_directivo": preload("res://escenas/personajes/zombi_directivo.tscn"),
-	"durmiente_fuego": preload("res://escenas/personajes/zombi_fuego.tscn"),   # el durmiente de fuego del laboratorio de la torre (de momento, solo F9)
+	"durmiente_fuego": preload("res://escenas/personajes/zombi_fuego.tscn"),   # el durmiente de fuego del laboratorio de la torre (de momento, solo en la sala de pruebas)
 	# la rata topo obrera del animalario de la torre (20 dic): ataca por debajo del suelo (zombi_rata.gd)
 	"rata": preload("res://escenas/personajes/zombi_rata.tscn"),
 	"reina": preload("res://escenas/personajes/zombi_reina.tscn"),   # la reina de las ratas topo, mutada (animalario de la torre)
@@ -111,7 +111,6 @@ const PRESENTACION := preload("res://scripts/ui/presentacion.gd")
 const CIENTIFICO := preload("res://scripts/mapa/cientifico.gd")
 const TERMINAL := preload("res://scripts/mapa/terminal.gd")   # los ordenadores del código de Torre Velaria
 const INVENTARIO := preload("res://scripts/ui/inventario.gd")
-const PANEL_PRUEBAS := preload("res://scripts/ui/panel_pruebas.gd")
 const REFUERZOS := 4               # los guardias que llegan al rugido del guardia en la planta baja... (M83: antes 2)
 const REFUERZOS_POR_PLANTA := 2    # ...y 2 más en cada planta de arriba (17 nov: 4, 6, 8...; lo pidió el dueño)
 const REFUERZOS_VELOCIDAD := 165.0 # y lo deprisa que corren (M83: antes 85, la de un vigilante normal)
@@ -198,9 +197,8 @@ var luz := Luz.new()       # la penumbra (luz.gd)
 var menus := MENUS.new()   # la pausa y el cartel del final
 var ordenador := ORDENADOR.new()   # la pantalla de ConserjeOS
 var taquilla := TAQUILLA.new()     # la ventanita de la taquilla de las skins de Johnny (skins.gd)
-var panel_pruebas := PANEL_PRUEBAS.new()   # el panel de la sala de pruebas (tecla P allí dentro)
 var dev := ModoDev.new()           # el modo dev (tecla F10, desde cualquier sitio: modo_dev.gd)
-var de_pruebas := {}       # de dónde se vino a la sala de pruebas (F9): {planta, sitio, pos}, para volver allí
+var de_pruebas := {}       # de dónde se vino a la sala de pruebas: {planta, sitio, pos}, para volver allí
 var presentacion := PRESENTACION.new()   # la presentación de cada jefe al aparecer (ui/presentacion.gd)
 var presentar_en_prueba := false   # en la partida de prueba la presentación se salta, salvo en la suya (--presentacion)
 const JEFE_TARDA := 0.6            # lo que tarda el jefe en salir al entrar en su sala
@@ -304,8 +302,6 @@ func _ready() -> void:
 	raton.johnny = johnny
 	raton.partida = self
 	add_child(raton)
-	add_child(panel_pruebas)
-	panel_pruebas.partida = self   # (los atajos funcionan sin haber abierto antes el panel)
 	dev.preparar(self)
 	add_child(dev)
 	presentacion.preparar(self)
@@ -1039,7 +1035,7 @@ func cruzar(i: int) -> void:
 	if cambiando or not johnny.vivo:
 		return
 	if aqui == planta.armas:
-		return   # de la sala de pruebas no se sale por la puerta (para no salir sin querer): solo con F9
+		return   # de la sala de pruebas no se sale por la puerta (para no salir sin querer): solo con el panel del F10
 	if eventos.horda_en_marcha():
 		# (18 nov, lo pidió el dueño) con la horda en el pasillo no se entra en ninguna parte: hay que acabar con ella
 		decir(Idioma.t("¡¡¡PRIMERO, LA HORDA!!!"))   # (el aviso de abajo, escondido: el que leen las pruebas)
@@ -2158,7 +2154,7 @@ func puede_curar(id: String) -> bool:
 
 
 # La tecla de un objeto de curar (1 las vendas, 2 el botiquín): lo usa sin abrir el inventario. Con la vida llena avisa
-# y no lo gasta (en la sala de pruebas no vale: allí el 1 y el 2 sacan zombis, ui/panel_pruebas.gd; _unhandled_input)
+# y no lo gasta (en la sala de pruebas no vale: allí el 1 y el 2 sacan zombis, ui/panel_dev.gd; _unhandled_input)
 func usar_cura(id: String) -> void:
 	if terminada or cambiando or not johnny.vivo or get_tree().paused or presentacion.activa or not id in mochila:
 		return
@@ -2741,23 +2737,21 @@ func _unhandled_input(evento: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			usar_cura(id)
 			return
-	if ModoDev.lo_pide(evento) and (OS.is_debug_build() or captura) and not cambiando and not presentacion.activa:   # (el modo dev: donde F9)
+	if ModoDev.lo_pide(evento) and (OS.is_debug_build() or captura) and not cambiando and not presentacion.activa:   # (el modo dev: en el editor y en las versiones de prueba de la web, no en el juego terminado)
 		get_viewport().set_input_as_handled()
 		dev.abrir_panel()
 		return
 	if not (evento is InputEventKey and evento.pressed and not evento.echo) or cambiando or presentacion.activa:
 		return
-	if evento.keycode == KEY_F9 and (OS.is_debug_build() or captura):   # (la sala de pruebas: en el editor y en las versiones de prueba de la web, no en el juego terminado)
+	if evento.keycode == KEY_F9 and captura:   # (solo para las pruebas --captura: jugando, a la sala se va con el panel del F10)
 		pruebas()
-	elif evento.keycode == KEY_P and aqui == planta.armas:
-		abrir_panel_pruebas()
-	elif aqui == planta.armas and panel_pruebas.atajo(evento):
-		pass   # (1 a 8, un zombi; Mayús + 1 a 0, un jefe: ui/panel_pruebas.gd)
+	elif aqui == planta.armas and dev.panel.atajo(evento):
+		pass   # (1 a 8, un zombi; Mayús + 1 a 0, un jefe: ui/panel_dev.gd)
 
 
 # ═════════════ La sala de pruebas ═════════════
 
-# F9: a la sala de pruebas (sala_armas.gd) desde donde se esté y, desde ella (o desde la exposición, a la que se va
+# El botón «A la sala» / «Volver» del panel del F10: a la sala de pruebas (sala_armas.gd) desde donde se esté y, desde ella (o desde la exposición, a la que se va
 # con su panel), de vuelta al mismo sitio y al mismo punto. Con la puerta del apartamento cerrada, no se puede
 func pruebas() -> void:
 	if cambiando or terminada or not johnny.vivo:
@@ -2773,14 +2767,28 @@ func pruebas() -> void:
 		johnny.position = volver.pos
 		johnny.get_node("Camara").reset_smoothing()
 		return
-	if cerrada:
-		decir("Con la puerta cerrada no se puede ir a la sala de pruebas")   # no-tr (herramienta interna: F9)
-		Sonido.tocar("no")
+	if not recordar_sitio():
 		return
+	await montar(planta.armas, 0)
+	decir("Sala de pruebas · F10: panel y volver · guion: líneas y daño", 3.5)   # no-tr
+
+
+# Para que «Volver» sepa adónde. Con la puerta del apartamento cerrada, no se puede ir
+func recordar_sitio() -> bool:
+	if cerrada:
+		decir("Con la puerta cerrada no se puede ir a la sala de pruebas")   # no-tr (herramienta interna: F10)
+		Sonido.tocar("no")
+		return false
 	sitio_pruebas()
 	de_pruebas = {"planta": planta, "sitio": aqui, "pos": johnny.position}
-	await montar(planta.armas, 0)
-	decir("Sala de pruebas · P: panel de pruebas · guion: líneas y daño · F9: volver", 3.5)   # no-tr
+	return true
+
+
+# A la exposición (el panel del F10), desde donde se esté
+func ir_a_expo() -> void:
+	if not en_pruebas() and not recordar_sitio():
+		return
+	await montar(planta.expo, 0)
 
 
 # La sala de pruebas y la exposición, como dos sitios más de la planta (la planta baja ya las trae: planta.gd)
@@ -2802,14 +2810,6 @@ func contar_matado(id: String) -> void:
 # Si Johnny está en la sala de pruebas o en la exposición: lo que pasa ahí no cuenta
 func en_pruebas() -> bool:
 	return aqui == planta.armas or aqui == planta.expo
-
-
-# La P en la sala de pruebas: se para el juego y sale el panel de pruebas (ui/panel_pruebas.gd)
-func abrir_panel_pruebas() -> void:
-	if terminada or cambiando or not johnny.vivo or get_tree().paused or presentacion.activa:
-		return
-	get_tree().paused = true
-	panel_pruebas.abrir(self)
 
 
 # El panel de pruebas: un científico muerto a los pies de Johnny, cada vez con la siguiente página de todos los edificios (su
@@ -2867,7 +2867,7 @@ func ir_al_jefe(tipo: String) -> void:
 			return
 
 
-# El panel de pruebas (F9, «Ir a»): el animalario de la torre, con sus ratas topo y su reina, sin buscarlo por las plantas. La escena
+# El panel de pruebas : el animalario de la torre, con sus ratas topo y su reina, sin buscarlo por las plantas. La escena
 # del terrario sale siempre y no se apunta como vista (con "de_prueba" a false, como en la partida)
 func ir_al_animalario(de_prueba := true) -> void:
 	await ir_a_sala_de_torre("animalario", de_prueba)

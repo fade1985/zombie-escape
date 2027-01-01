@@ -1,6 +1,6 @@
 # El cazador: el durmiente del piso del cazador
 
-**Hecho el 1 ene 2027, el combate y su dibujo** (el leñador): se juega en F9 → «Ir a» → «Piso del cazador (Apartamentos)». El piso
+**Hecho el 1 ene 2027, el combate y su dibujo** (el leñador): se juega en F10 → «Viajar» → «Piso del cazador». El piso
 (`docs/CODIGO.md`, «El piso del cazador») **sale en la partida desde el 1 ene 2027**, abajo, «Cuándo sale».
 
 ## Cómo es (decidido por el dueño, 1 ene 2027)

@@ -97,7 +97,7 @@ const ELITES := {"tienda": 12, "otra": 1}   # la élite electrocutada: en la nav
 # y Recursos Humanos (31 dic: la cristalera de la secretaria va en la pared de arriba de la oficina)
 const SOLO_PUERTA_ARRIBA := ["invernadero", "rrhh"]
 # El piso del cazador (Apartamento.PLANO_CAZADOR): en qué planta de la partida sale, en una de sus puertas normales (0 = en ninguna). Lo sortea
-# la partida al empezar (sortear_cazador) y se guarda con ella (partida_guardada.gd); F9, partida.ir_al_cazador
+# la partida al empezar (sortear_cazador) y se guarda con ella (partida_guardada.gd); F10, partida.ir_al_cazador
 static var piso_cazador := 0
 # (1 ene 2027, el dueño) uno por partida como mucho, en la 1ª o la 2ª planta: con algo de equipo y con jefes por delante para usar su escopeta.
 # Hasta que se entra en su piso por primera vez, en todas las partidas; después, en una de cada dos
@@ -1108,8 +1108,8 @@ static func exposicion(pruebas: int) -> Dictionary:
 		"cerrojo": "", "aviso": ""}]}
 
 
-# La sala de pruebas (tecla F9): una habitación vacía y con luz, con el baúl
-# de pruebas. Lo que tiene dentro lo pone sala_armas.gd. Su puerta no lleva a ningún sitio (partida.gd, cruzar: se sale con F9;
+# La sala de pruebas (panel del F10): una habitación vacía y con luz, con el baúl
+# de pruebas. Lo que tiene dentro lo pone sala_armas.gd. Su puerta no lleva a ningún sitio (partida.gd, cruzar: se sale con el panel del F10;
 # "mant" solo sirve de relleno: en las plantas de arriba es -1).
 static func sala_armas(mant: int) -> Dictionary:
 	var lado := ARMAS_CASILLAS * CASILLA

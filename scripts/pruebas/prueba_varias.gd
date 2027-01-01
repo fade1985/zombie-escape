@@ -2635,12 +2635,12 @@ func probar_vecina() -> void:
 	print("Sangre en la pared: %d manchas dentro del muro de las %d suyas (esperado: 0) · la vecina en %s" % [dentro,
 		(gotas.celdas.size() - ya) if gotas else 0, junto])
 	# el panel de pruebas, en Zombis: la vecina, el último botón (captura-vecina-panel.png), y que sale con él
-	await pulsar_y_esperar(KEY_P)
-	panel_pruebas.elegir("Sleepers")
+	await pulsar_y_esperar(KEY_F10)
+	dev.panel.elegir("Enemigos")
 	await get_tree().create_timer(0.3).timeout
 	Captura.foto("captura-vecina-panel.png")
 	var antes := get_tree().get_nodes_in_group("zombis").size()
-	panel_pruebas.sacar_zombis("vecina")
+	dev.panel.sacar_zombis("vecina")
 	await get_tree().create_timer(0.3).timeout
 	print("Vecina desde el panel: %d zombis más (esperado: 1)" % (get_tree().get_nodes_in_group("zombis").size() - antes))
 	get_tree().quit()
@@ -4807,11 +4807,11 @@ func probar_mando() -> void:
 	while cambiando and espera < 300:
 		await get_tree().process_frame
 		espera += 1
-	abrir_panel_pruebas()
+	dev.abrir_panel()
 	await get_tree().create_timer(0.3).timeout
-	var abierto := panel_pruebas.abierto()
+	var abierto := dev.panel.abierto()
 	await pulsar_b.call()
-	print("Mando · panel de pruebas abierto %s · B: abierto %s · juego parado %s (esperado: true, false, false)" % [abierto, panel_pruebas.abierto(), get_tree().paused])
+	print("Mando · panel de pruebas abierto %s · B: abierto %s · juego parado %s (esperado: true, false, false)" % [abierto, dev.panel.abierto(), get_tree().paused])
 	# el cartel del final: con prisa (medio segundo) no hace caso; luego A pulsa el botón marcado
 	al_empezar = {}
 	johnny.golpe_de = ""
@@ -7630,9 +7630,28 @@ func probar_dev_viajar() -> void:
 		for t in Tienda.de_edificio("torre"):
 			esperar_que(textos.count(Tienda.TIPOS[t].nombre) == 1, "%s, una vez en el panel" % t)
 		for j in Edificios.LISTA.torre.minijefes:
-			esperar_que(textos.count("Jefe: " + panel_pruebas.JEFES.get(j, j)) == 1, "el jefe %s, una vez en el panel" % j)
+			esperar_que(textos.count("Jefe: " + ModoDev.PANEL.JEFES.get(j, j)) == 1, "el jefe %s, una vez en el panel" % j)
 	dev.panel.rollo.scroll_vertical = 10000
 	await foto_dev("torre-abajo")
+	# lo de la sala de pruebas (23 dic, un solo panel): fuera de ella, el botón que lleva; dentro, los jefes
+	dev.panel.elegir("Enemigos")
+	esperar_que(dev.panel.botones.size() == 2, "fuera de la sala, Enemigos solo mata a los que hay o lleva a ella")
+	dev.panel.boton_sala.pressed.emit()
+	await get_tree().create_timer(1.0).timeout
+	esperar_que(dev.en_sala() and not dev.activo, "el botón lleva a la sala de pruebas sin tocar la partida")
+	for nombre in ["Viajar", "Johnny", "Enemigos", "Pruebas"]:
+		await pulsar_y_esperar(KEY_F10)
+		dev.panel.elegir(nombre)
+		await foto_dev("sala-" + nombre.to_lower())
+		await pulsar_y_esperar(KEY_F10)
+		esperar_que(not dev.panel.abierto() and not get_tree().paused, "en la sala, F10 abre y cierra %s" % nombre)
+	await ir_a_expo()
+	esperar_que(planta.sitios[aqui].tipo == "expo", "la exposición")
+	await tecla_dev()
+	dev.panel.boton_sala.pressed.emit()
+	await get_tree().create_timer(1.0).timeout
+	esperar_que(not en_pruebas() and not dev.activo, "«Volver» vuelve de la exposición")
+	await tecla_dev()
 	await tecla_dev()
 	for id in ["torre", "centro", "apartamentos"]:
 		for num in [2, Planta.PLANTAS]:
@@ -7648,6 +7667,22 @@ func probar_dev_viajar() -> void:
 	await dev_viaja(con_jefe, dev.sitio_de(con_jefe.planta, {"jefe": "mascota"}))
 	esperar_que(planta.jefe == "mascota" and planta.sitios[aqui].tipo == "jefe", "pedir el jefe mascota")
 	Captura.foto("captura-dev-letrero.png")
+	# los botones de «Para probar» que montan la planta ellos mismos (1 ene)
+	await dev_viaja(dev.mirar("apartamentos", 2), 0)   # (fuera de la sala del jefe: en su presentación, F10 no abre)
+	await get_tree().create_timer(0.5).timeout
+	for boton in ["Piso del cazador", "Informático (servidores)", "Limpiadora (residuos)", "Secretaria: su escondite"]:
+		await tecla_dev()
+		dev.panel.elegir("Viajar")
+		if boton == "Piso del cazador":
+			dev.panel.rollo.scroll_vertical = 10000
+			await foto_dev("para-probar")
+		pulsar_en_panel(boton)
+		await get_tree().create_timer(1.5).timeout
+		var s: Dictionary = planta.sitios[aqui]
+		var donde: String = s.get("apt", {}).get("especial", "") if boton == "Piso del cazador" else s.get("tienda", "")
+		var toca: String = {"Piso del cazador": "cazador", "Informático (servidores)": "servidores",
+			"Limpiadora (residuos)": "vertedero", "Secretaria: su escondite": "rrhh"}[boton]
+		esperar_que(donde == toca and not dev.panel.abierto() and not get_tree().paused, "el botón «%s» lleva a %s (%s)" % [boton, toca, donde])
 
 
 func probar_dev_trucos() -> void:
@@ -7704,12 +7739,8 @@ func probar_dev_trucos() -> void:
 	dev.mutageno(10)
 	esperar_que(cartera() == 1000 and Guardado.cargar().dolares == 1000 and mutageno_total() == 10, "dólares y mutágeno")
 	await tecla_dev()
-	dev.panel.elegida = "Dios"
-	dev.panel.pintar(false)
-	await foto_dev("dios")
-	dev.panel.elegida = "Inventario"
-	dev.panel.pintar(false)
-	await foto_dev("inventario")
+	dev.panel.elegir("Johnny")
+	await foto_dev("johnny")
 	await tecla_dev()
 	# la sala de F9, con el baúl de pruebas encima de la copia
 	await pulsar_y_esperar(KEY_F9)
