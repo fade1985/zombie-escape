@@ -1,6 +1,6 @@
-// Los ojos del militar (zombi_militar.gd), que lucen como el mutágeno de los tanques (31 dic, el dueño): una copia de su dibujo,
+// Los ojos de los durmientes de 48 px (zombi_ojos.gd), que lucen como el mutágeno de los tanques (31 dic, el dueño): una copia de su dibujo,
 // encima, que solo pinta lo morado (los ojos) y un halo muy suave, de un píxel, a su alrededor, y a la que no le afecta la penumbra. Tiembla como la luz
-// de los tanques (luz_mueble.gd); cada militar a su ritmo: su desfase llega en el rojo de self_modulate
+// de los tanques (luz_mueble.gd); cada uno a su ritmo: su desfase llega en el rojo de self_modulate
 shader_type canvas_item;
 render_mode unshaded;
 
@@ -13,7 +13,8 @@ void vertex() {
 }
 
 float ojo(vec4 c) {
-	return (c.a > 0.5 && c.b > 0.6 && c.b > c.g * 1.6 && c.r > c.g + 0.08) ? 1.0 : 0.0;
+	return (c.a > 0.5 && c.b > 0.6 && c.b > c.g * 1.6 && c.r > c.g + 0.08 && c.b > c.r + 0.08) ?   // (más azul que rojo: los rulos rosas de la vecina no)
+		 1.0 : 0.0;
 }
 
 void fragment() {

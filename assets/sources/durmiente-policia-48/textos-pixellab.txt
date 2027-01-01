@@ -1,0 +1,17 @@
+El policía a 48 px (1 ene 2027). Personaje en PixelLab: «Durmiente policia 48 final», fa06c3c7-dd04-4c84-aadc-c212c98d0ea1
+
+De pie: la cara C02 (create_image_pro_from_style, 029ff28d) sobre el candidato 19 (9a532a00): elegido-C02.png
+Girado con rotate_image (giros/b y giros/c) y repasado (tools/durmiente_policia_48_vistas.py): pelo, oreja y gorra.
+
+Animaciones (animate_character, pixminimax), con los textos de la vecina cambiando la descripción:
+  andar 5a97ccca. Bucle: sur 1-8, sureste 2-9, este 1-10, noreste 2-10, norte 1-10, noroeste 1-10, oeste 0-11, suroeste 2-10
+
+ZARPAZO, GOLPE Y MUERTE (1 ene; personaje fa06c3c7-dd04-4c84-aadc-c212c98d0ea1, modo pixminimax; los textos, los de la vecina
+cambiando "elderly zombie woman" por "zombie policeman" y añadiendo "the cap stays firmly on his head")
+- zarpazo, 8 fotogramas, las 8 direcciones a la primera.
+- golpe, 8 fotogramas. De frente, noreste y noroeste se usa "golpe b": "a light push makes the zombie policeman rock back on his
+  heels..., the head keeps looking ..., the cap sits level on top of the head; he never turns around".
+- muerte, 12 fotogramas, las seis de lado y diagonales.
+- cuerpos caídos de frente y de espaldas: los del vecino y el militar (cuerpo-a-tamano) vestidos con transfer_outfit (v0 a v3),
+  repasados con tools/durmiente_policia_48_tumbado.py. Caídas con ellos de fotograma final: "caida s talla" (8) y "caida n talla" (16).
+Se montan con tools/durmiente_policia_48.py.

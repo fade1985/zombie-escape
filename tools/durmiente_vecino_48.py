@@ -11,6 +11,7 @@ import glob
 import os
 import shutil
 from PIL import Image, ImageOps
+from ojos_mutageno_48 import ojos
 
 R = 'assets/sources/durmiente-vecino-48/'
 P = R + 'pixellab/'
@@ -92,7 +93,7 @@ def sangre(f):
 def guarda(fs, ruta):
     os.makedirs(ruta, exist_ok=True)
     for k, f in enumerate(fs):
-        f = sangre(f.copy())   # (copia: del noreste sale luego el noroeste)
+        f = ojos(sangre(f.copy()), ruta.split('/')[-1], '/muerte/' in ruta)   # (copia: del noreste sale luego el noroeste)
         f.save(f'{ruta}/frame_{k:03d}.png')
 
 
@@ -101,7 +102,7 @@ if __name__ == '__main__':
     os.makedirs(L + 'rotaciones')
     for d in DIRS + ['north-west']:
         s = Image.open(f'{R}final/{d}.png').convert('RGBA').crop((4, 4, 52, 52))   # (la pose de pie, a 48)
-        sangre(s)
+        ojos(sangre(s), d)
         s.save(f'{L}rotaciones/{d}.png')
     for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
         for d in DIRS:

@@ -38,7 +38,7 @@ const LISTA := {
 	"durmiente_policia": {"nombre": "El policía",
 		"frase": "Vino porque los vecinos se quejaban del ruido. Ya no lee los derechos a nadie: va directo al zarpazo.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-policia.tres",
-		"recorte": Rect2i(35, 29, 26, 50), "retrato": "reposo_s", "escala": 2, "jefe": false},
+		"recorte": Rect2i(41, 31, 30, 49), "retrato": "reposo_s", "escala": 2, "jefe": false},
 	"durmiente_militar": {"nombre": "El militar",
 		"frase": "Lo mandaron a acordonar el edificio y se quedó dentro. Sigue sin dejar salir a nadie, pero ahora a zarpazos.",
 		"edificios": ["apartamentos"], "hoja": "res://assets/sprites/zombi-militar.tres",

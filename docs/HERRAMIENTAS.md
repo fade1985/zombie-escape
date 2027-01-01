@@ -56,7 +56,7 @@ ya no usa nadie están en `tools/viejos/`.
   (`assets/sources/durmiente-secretaria-gpt/`, con `texto-gpt.txt` y `textos-pixellab.txt`) y con `durmiente_secretaria.py`
   (deja el golpe de espaldas a medio camino, `REPETIR`); `hoja_112.py durmiente-secretaria-gpt` → `assets/sprites/zombi-secretaria`
   (la ficha del sujeto, menos ancha: `ensanche` 1,15).
-- **Los durmientes de uniforme** (31 dic; el policía y el militar de los Apartamentos): la misma receta que el directivo, los dos con
+- **Los durmientes de uniforme** (31 dic; el policía y el militar de los Apartamentos; desde el 1 ene el juego usa los dos a 48 px, abajo): la misma receta que el directivo, los dos con
   `durmiente_uniforme.py <policia|militar>` (`borde`, `animaciones`), sobre sus carpetas (`assets/sources/durmiente-policia-gpt/` y
   `durmiente-militar-gpt/`, con sus textos): quita el hueco negro de entre las botas del militar, le aclara la venda (y al policía, el azul), que al reducirla
   se apagaba. `hoja_112.py durmiente-policia-gpt` → `assets/sprites/zombi-policia` (y lo mismo con `militar`). 98 generaciones los dos.
@@ -719,6 +719,12 @@ ya no usa nadie están en `tools/viejos/`.
 - **Hojas de PixelLab:** `bajar_zip.py`, `bajar.py`, `bajar_fotogramas.py` (bajar), `hacer_frames.py` (hoja →
   animaciones), `jefe_hoja.py` (jefes: `py tools/jefe_hoja.py gloton-72 jefe-gloton`; cada jefe en su ficha `JEFES`),
   `superviviente.py`, `zombi.py` + `png.py`, `piel.py`, `piel_verde.py` (la piel del verde del vecino, ver abajo), `espejo_oeste.py`, `hoja.py` (hoja de revisión); `hoja_112.py` (los zombis de 112 px, como la dependienta: hoja apretada, cada fotograma recortado con su `margin`; receta en `docs/ZOMBIS_112.md`). `reducir.py`: reduce un zombi detallado a la altura de Johnny con su borde negro; lo usan `hoja_112.py` y `zombi.py` si la ficha trae `"reducir"` (cómo, al principio del archivo).
+- **El policía, a 48 px** (1 ene; sustituye en el juego al de GPT, con el mismo nombre de hoja): la receta del vecino, en
+  `assets/sources/durmiente-policia-48/` (con `textos-pixellab.txt`). `py tools/durmiente_policia_48_vistas.py` (las 8 vistas: pelo, oreja y gorra),
+  `durmiente_policia_48_tumbado.py` (los cuerpos caídos, los del militar y el vecino vestidos de policía), `durmiente_policia_48.py` y
+  `hoja_112.py durmiente-policia-48` → `assets/sprites/zombi-policia`. Prueba: `--captura --durmiente-policia`.
+- **Los ojos morados del mutágeno** (1 ene): al vecino, a la vecina y al policía se los pinta `tools/ojos_mutageno_48.py` al guardar cada fotograma
+  (lo llaman sus `durmiente_<quien>_48.py`; los originales de PixelLab siguen con los ojos blancos); al militar, su propia herramienta.
 - **Un zombi hecho con GPT (la vecina, 8 nov; desde el 1 ene el juego usa la de 48 px, arriba):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:
   `personaje.webp` con las 5 vistas en fila y una por animación y vista, `andar-s.webp`, `ataque-e.webp`…, con los fotogramas
   en una o dos filas sobre negro puro) a los dibujos que monta `zombi.py`: quita el fondo, reduce mezclando colores como los

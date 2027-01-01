@@ -2699,7 +2699,7 @@ func probar_vecino_gpt(tipo := "normal", nombre := "vecino", otras: Array = []) 
 				if hijo is CanvasItem and hijo != z.sprite:
 					hijo.visible = false
 			z.sprite.sprite_frames = hojas[fila]
-			z.sprite.offset.x = -56.0 if hojas[fila].resource_path.get_file() in ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-militar.tres"] else -48.0   # (el medio de su casilla)
+			z.sprite.offset.x = -56.0 if hojas[fila].resource_path.get_file() in ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-militar.tres", "zombi-policia.tres"] else -48.0   # (el medio de su casilla)
 			z.sprite.set_meta("dir", direcciones[d])
 			todos.append(z)
 	for anim in ["andar", "ataque", "golpe", "muerte"]:
@@ -5834,8 +5834,8 @@ func probar_engendro(tipo := "engendro") -> void:
 	for z in fila:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
-	# ── a oscuras, los ojos del militar, que lucen como el mutágeno (captura-durmiente_militar-oscuras-N.png) ──
-	if tipo == "durmiente_militar":
+	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5850,8 +5850,22 @@ func probar_engendro(tipo := "engendro") -> void:
 			await get_tree().create_timer(0.25).timeout
 			await RenderingServer.frame_post_draw
 			Captura.foto("captura-%s-oscuras-%d.png" % [tipo, k])
-		if tres.any(func(z): return not z.has_node("Sprite/Ojos") or not z.get_node("Sprite/Ojos").visible):
-			Captura.fallar("a algún militar no le lucen los ojos")
+		# dos segundos, fotograma a fotograma, dando vueltas alrededor de Johnny: encendidos siempre, menos de espaldas (no se le ven)
+		var mal := {}
+		var vistos := {true: 0, false: 0}
+		for paso in 120:
+			for i in 3:
+				tres[i].global_position = johnny.global_position + Vector2.from_angle(TAU * (i / 3.0 + paso / 120.0)) * 170.0
+			await RenderingServer.frame_post_draw
+			for z in tres:
+				var luce: bool = z.has_node("Sprite/Ojos") and z.get_node("Sprite/Ojos").visible
+				var espaldas := str(z.sprite.animation).get_slice("_", 1).begins_with("n")
+				vistos[espaldas] += 1
+				if luce == espaldas:
+					mal[str(z.sprite.animation)] = mal.get(str(z.sprite.animation), 0) + 1
+		print("%s: ojos mirados %d veces de cara y %d de espaldas; mal: %s (esperado: {})" % [tipo, vistos[false], vistos[true], mal])
+		if not mal.is_empty() or vistos[true] == 0 or vistos[false] == 0:
+			Captura.fallar("a algún %s no le lucen bien los ojos" % tipo)
 			return
 		for z in tres:
 			z.queue_free()

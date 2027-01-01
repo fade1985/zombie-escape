@@ -6,7 +6,7 @@ pixellab-casco/<animación>/) y deja en animaciones/ los fotogramas elegidos:
   - zarpazo, golpe y muerte: sin el fotograma 0 (la pose de pie);
   - de cada dibujo, solo el cuerpo: lo suelto (la estela verde del zarpazo de frente) se quita.
   - los ojos, enteros del morado del mutágeno líquido de los tanques, con el iris más oscuro (lo pidió el dueño). En el
-    juego lucen a oscuras: los pinta también scripts/zombis/zombi_militar.gd, que los reconoce por el color.
+    juego lucen a oscuras: los pinta también scripts/zombis/zombi_ojos.gd, que los reconoce por el color.
 La versión sin casco (rotaciones2/ y pixellab/), con su receta, está en el commit 5eac72fd4.
 
 Uso (desde la carpeta del proyecto):

@@ -13,6 +13,7 @@ tools/durmiente_vecina_48_tumbada.py): con los de antes se la veía más pequeñ
 import os
 import shutil
 from PIL import Image, ImageOps
+from ojos_mutageno_48 import ojos
 
 R = 'assets/sources/durmiente-vecina-48/'
 P = R + 'pixellab/'
@@ -173,7 +174,7 @@ def flores(f):
 def guarda(fs, ruta):
     os.makedirs(ruta, exist_ok=True)
     for k, f in enumerate(fs):
-        f = flores(f.copy())   # (copia: del noreste sale luego el noroeste)
+        f = ojos(flores(f.copy()), ruta.split('/')[-1], '/muerte/' in ruta)   # (copia: del noreste sale luego el noroeste)
         f.save(f'{ruta}/frame_{k:03d}.png')
 
 
@@ -181,7 +182,7 @@ if __name__ == '__main__':
     shutil.rmtree(L, ignore_errors=True)
     os.makedirs(L + 'rotaciones')
     for d in DIRS:
-        flores(quieta(d).crop((22, 22, 70, 70))).save(f'{L}rotaciones/{d}.png')
+        ojos(flores(quieta(d).crop((22, 22, 70, 70))), d).save(f'{L}rotaciones/{d}.png')
     for anim in ('andar', 'zarpazo', 'golpe', 'muerte'):
         for d in DIRS:
             de = 'north-east' if (anim, d) in ESPEJO else d
