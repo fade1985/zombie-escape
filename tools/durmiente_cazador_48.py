@@ -46,8 +46,7 @@ def hachas_abajo(f):   # noreste: las separa del cuerpo y las pone detrás, a lo
         if fila and len(fila) < 3:
             for x in fila:
                 cuerpo.putpixel((x, y), N)
-    sale.alpha_composite(cuerpo)
-    return sale
+    return con_hachas_detras(sale, cuerpo)
 
 
 def cabeza_fija(f, d):   # norte: la gorra y las hachas salían con motas sueltas distintas en cada fotograma: todas, las del 5
@@ -61,18 +60,19 @@ def cabeza_fija(f, d):   # norte: la gorra y las hachas salían con motas suelta
 
 
 # el hacha de frente (la izquierda; la otra, en espejo): del tamaño de las demás vistas, con el filo asomando por el hombro (el dueño)
-HACHA = ["......BBBB....",
-         ".....BBLWWB...",
-         "....BBsLLLB...",
-         "...BBggggBB...",
-         ".BBBgggdgB....",
-         "BWgggggBmB....",
-         "BBWdggBBmmB...",
-         ".BBWsBB.BmmB..",
-         "..BWWB...BmmB.",
-         "..BBBB....BmmB",
+HACHA = ["....BBBBBBB...",   # el talón, gris y cuadrado, y el blanco solo en el filo (el dueño)
+         "...BBdggggB...",
+         ".BBBgggggdB...",
+         "BWgggggggdB...",
+         "BWWggggggBB...",
+         ".BWgggBBmB....",
+         ".BWWggBBmmB...",
+         "..BWWB..BmmB..",
+         "..BBBB...BmmB.",
+         "..........BmmB",
          "...........BmB"]
-TINTA = {'B': (5, 2, 2), 'W': (235, 235, 240), 'L': (176, 176, 172), 's': (98, 104, 102), 'g': (72, 72, 68), 'd': (62, 70, 74), 'm': (106, 78, 56)}
+GRIS = (72, 72, 68)
+TINTA = {'B': (5, 2, 2), 'W': (235, 235, 240), 'g': GRIS, 'd': (62, 70, 74), 'm': (106, 78, 56)}
 
 
 def hachas_de_frente(f):   # de frente salían más pequeñas que en las demás vistas, y no asomaban por los hombros
@@ -91,6 +91,52 @@ def hachas_de_frente(f):   # de frente salían más pequeñas que en las demás 
             for x, q in enumerate(fila):
                 if q != '.':
                     f.putpixel((lado(x - 10), t + 11 + n), TINTA[q] + (255,))
+    return f
+
+
+def con_hachas_detras(suyas, cuerpo):   # de espaldas: la misma hacha que de frente, donde iban las suyas, detrás del cuerpo
+    filos = [(x, y) for y in range(suyas.height) for x in range(suyas.width) if claro(suyas.getpixel((x, y)))]
+    izq, der = min(filos), max(filos, key=lambda q: q[0])
+    alto = min(izq[1], der[1]) - 4
+    sale = Image.new('RGBA', cuerpo.size)
+    for px, s in ((izq[0], 1), (der[0], -1)):
+        for n, fila in enumerate(HACHA):
+            for x, q in enumerate(fila):
+                if q != '.':
+                    sale.putpixel((px + (x - 1) * s, alto + n), TINTA[q] + (255,))
+    sale.alpha_composite(cuerpo)
+    return sale
+
+
+def claro(c):
+    return c[3] and min(c[:3]) > 140
+
+
+def hachas_de_diagonal(f):   # sureste: las mismas cabezas que de frente, encima de las suyas (los mangos ya los tiene)
+    t = f.getbbox()[1]
+    filos = [(x, y) for y in range(t + 11, t + 20) for x in range(f.width) if claro(f.getpixel((x, y)))]
+    izq, der = min(filos), max(filos, key=lambda q: q[0])
+    for (px, py), s in ((izq, 1), (der, -1)):
+        for y in range(py + 2, py + 6):   # lo que asoma de las suyas por debajo: en la manga, negro; fuera, nada
+            for x in range(px - 3 * s, px + 6 * s, s):
+                r, v, a, o = f.getpixel((x, y))
+                if o and (max(r, v, a) - min(r, v, a) < 30 or a > r + 15):
+                    f.putpixel((x, y), N if s < 0 and x > der[0] - 5 else TINTA['B'] + (255,))
+        for n, fila in enumerate(HACHA[:9]):
+            for x, q in enumerate(fila[:11 if n < 5 else 8 if n < 7 else 6]):
+                if q != '.':
+                    f.putpixel((px + (x - 1) * s, py - 5 + n), TINTA[q] + (255,))
+    return f
+
+
+def hachas_de_lado(f):   # este: el blanco, solo en los dos filos
+    t = f.getbbox()[1]
+    filos = [(x, y) for y in range(t + 10, t + 20) for x in range(44, f.width) if f.getpixel((x, y))[3] and min(f.getpixel((x, y))[:3]) > 90
+             and max(f.getpixel((x, y))[:3]) - min(f.getpixel((x, y))[:3]) < 30]
+    a, b = min(filos)[0], max(filos)[0]
+    for x, y in filos:
+        if a + 1 < x < b - 2:
+            f.putpixel((x, y), GRIS + (255,))
     return f
 
 
@@ -113,9 +159,11 @@ def hachas_abajo_norte(f):   # norte: iban a la altura de la gorra; bajan, por d
             fuera = 1 if y > t + 10 else 0   # (ahí abajo, el borde del cuello es suyo)
             if f.getpixel((x, y))[3] and (x <= 35 - fuera or x >= 50 + fuera):
                 cuerpo.putpixel((x, y), N)
-                sale.putpixel((x, y + BAJA_NORTE), f.getpixel((x, y)))
-    sale.alpha_composite(cuerpo)
-    return sale
+                p = f.getpixel((x, y))
+                if 28 < x < 57 and max(p[:3]) > 80 and p[1] >= p[0] - 4:   # el talón, gris (salía verdoso)
+                    p = GRIS + (255,)
+                sale.putpixel((x, y + BAJA_NORTE), p)
+    return con_hachas_detras(sale, cuerpo)
 
 
 def abre(anim, d, k):
@@ -124,7 +172,10 @@ def abre(anim, d, k):
         f = hachas_abajo(f)
     if (anim, d) == ('correr', 'north'):
         f = hachas_abajo_norte(limpio(cabeza_fija(f, d)))
-    return hachas_de_frente(ojos_de_frente(f)) if (anim, d) == ('correr', 'south') else ojos(f, d)
+    if d == 'south':
+        return hachas_de_frente(ojos_de_frente(f))
+    f = ojos(f, d)
+    return {'south-east': hachas_de_diagonal, 'east': hachas_de_lado}.get(d, lambda i: i)(f)
 
 
 def muestra(anim, ruta):   # las cinco direcciones a la vez, para enseñarlas

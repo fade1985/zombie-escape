@@ -56,3 +56,4 @@ LANZADO (1 ene 2027):
   Repasado en tools/durmiente_cazador_48.py (→ animaciones/correr): al noreste las hachas asomaban sobre la gorra como cuernos (bajadas por detrás hasta los hombros; el dueño, y también al norte);
   al norte, la cabeza del fotograma 5 en todos, que salía con motas. Quedan 133,5.
   De frente, las hachas dibujadas a mano, más grandes y asomando por los hombros (HACHA, en la misma herramienta): las de PixelLab eran pequeñas (el dueño).
+  Las hachas, la misma en todas las vistas (de lado, las de PixelLab): el talón gris y cuadrado, y el blanco solo en el filo (el dueño). Igual en las demás animaciones.
