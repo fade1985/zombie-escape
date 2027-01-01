@@ -108,5 +108,5 @@ detrás de la pierna y la de delante, por encima de la bota (`DELANTE` en `cepo.
 1. Ajustado: el dueño deja los números como están (1 ene 2027).
 2. El visto bueno del dueño a su dibujo en el juego (el 1 ene pidió aclararlo: el acero de las hachas, la gorra y la ropa, `aclara` en `tools/durmiente_cazador_48.py`).
 3. El visto bueno a su niebla de invisible, ya puesta (1 ene, quedan 84,5 generaciones).
-4. Aligerar las luces del piso en la web.
+4. Hecho (1 ene 2027): las luces del piso, aligeradas para la web; va a unos 8 ms por fotograma, también en el combate (`docs/WEB.md`, «Las sombras de las luces»).
 5. Hecho: sale en la partida y su ficha cuenta para el logro del bestiario (46), con una frase que insinúa cómo ganarle sin decirlo (el dueño).

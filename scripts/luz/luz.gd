@@ -36,13 +36,41 @@ const CAPA_COSAS := 1
 # La máscara de sombras de las luces del suelo. En Godot sirve para dos cosas a la vez: qué oclusores hacen
 # sombra (los muros y muebles están en la capa 1) y a qué se le pinta la sombra encima (el suelo, en la 2).
 # Con solo la 1, los muros hacían sombra pero el suelo no la recibía, y la luz atravesaba las paredes
-const SOMBRAS := CAPA_COSAS | CAPA_SUELO
+# (1 ene 2027) Cada oclusor lleva apuntado a qué lámparas alcanza (repartir_sombras), así que las luces que se mueven (la linterna, los
+# fuegos) y las lámparas que no entran en el reparto los miran todos
+const SOMBRAS := TODAS
 # En un apartamento, cada habitación tiene su propia capa (de la 3 a la 20): mapa.gd pasa todo lo que hay en
 # ella (muros, muebles, zombis, Johnny...) de la capa 1 a la suya, y cada lámpara y la linterna solo alumbran la
 # de su habitación. Como esa luz no hace sombras, si no se colaría por las paredes a la habitación de al lado
 const SALAS := 18
 const TODAS := (1 << 20) - 1               # todas las capas (los fogonazos y el fuego: duran poco)
 static var capa_johnny := CAPA_COSAS       # la capa de la habitación de Johnny (la pone mapa.gd)
+
+
+# Las sombras son lo que más cuesta dibujar en la web: Godot, para cada luz con sombra, repasa todos los muros y muebles que haya por la
+# pantalla, aunque estén en la otra punta. Al acabar de montar un mapa, cada lámpara fija se queda solo con los que toca su luz: cada una tiene
+# una capa (de la 3 a la 19; si hay más de 17, las de más la comparten) y cada oclusor, las de las lámparas que lo alcanzan. Se ve igual. El que no
+# toca ninguna se queda con la 20, que solo miran la linterna y los fuegos; los que se pongan después (una puerta que se cierra) llevan
+# la 1, que miran todas
+const LAMPARAS := 17
+const SIN_LAMPARA := 1 << 19
+
+static func repartir_sombras(mapa: Node) -> void:
+	var luces := mapa.find_children("LuzSuelo", "PointLight2D", true, false).filter(func(l): return l.shadow_enabled)   # no-tr
+	var alcances: Array[Rect2] = []
+	for i in luces.size():
+		luces[i].shadow_item_cull_mask = CAPA_COSAS | CAPA_SUELO | (1 << (2 + i % LAMPARAS))
+		var lado: float = luces[i].texture_scale * 256.0 + 16.0   # (con un margen)
+		alcances.append(Rect2(luces[i].global_position - Vector2(lado, lado) / 2.0, Vector2(lado, lado)))
+	for o in mapa.find_children("*", "LightOccluder2D", true, false):
+		var caja := Rect2(o.global_transform * o.occluder.polygon[0], Vector2.ZERO)
+		for p in o.occluder.polygon:
+			caja = caja.expand(o.global_transform * p)
+		var capas := 0
+		for i in luces.size():
+			if alcances[i].intersects(caja, true):
+				capas |= 1 << (2 + i % LAMPARAS)
+		o.occluder_light_mask = capas if capas else SIN_LAMPARA
 
 
 # La capa de una habitación

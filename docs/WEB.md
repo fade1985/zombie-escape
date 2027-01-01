@@ -124,7 +124,11 @@
   sola vez, y `cuerpo.gd` igual, solo si el enemigo muere junto a una pared: **nada de `get_image` repetido durante la partida.**
 - **Las sombras de las luces.** Cada luz con sombra (`LuzSuelo`) cuesta en la web unos 0,3 ms por fotograma con una gráfica de portátil. Medido el 1 ene
   2027 (`--fluidez-cazador`): un piso normal (6 con sombra), 8 ms; el del cazador (11), 12,5; el del cazador sin sombras, 9,3. El polvo,
-  los muebles y partir el suelo por estancias (`Mapa.partir`) no cambian nada.
+  los muebles y partir el suelo por estancias (`Mapa.partir`) no cambian nada. El motivo: para cada luz, Godot repasa todos los muros y muebles de
+  la pantalla, aunque estén lejos. Desde ese mismo día cada lámpara mira solo los que alcanza (`Luz.repartir_sombras`, al acabar de montar cada mapa): en el
+  piso del cazador, 84 sombras por fotograma en vez de 410, y de 10-13 ms a **8**; en los normales, unas 25 en vez de 200-245. Se ve igual
+  (`--sombras-iguales`). El combate entero del cazador en la web: 1 fotograma de más de 60 ms entre 6498. **Una luz nueva con sombra que se mueva**
+  lleva `shadow_item_cull_mask = Luz.SOMBRAS` (mira todos); una lámpara de `lampara.tscn` puesta al montar el mapa entra sola en el reparto.
 - **Medirlo:** `py tools/medir_web.py 45 --captura --molotov-carga --zombis 12` abre Edge sin ventana, con la tarjeta gráfica y un
   perfil nuevo (como quien entra por primera vez), saca la consola del juego y un espía de WebGL con los fotogramas lentos y
   los shaders que tardan. Es lo más fiable: **en el panel del navegador de la app no se mide**, porque a ratos va a un

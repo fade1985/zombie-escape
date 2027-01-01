@@ -535,6 +535,7 @@ func montar(datos: Dictionary, llave := Vector2.INF) -> void:
 		set_meta("recorte", true)
 		tree_exiting.connect(Recorte.quitar.bind(self))
 		tree_entered.connect(Recorte.preparar.bind(self))   # (si se saca del árbol y vuelve)
+	Luz.repartir_sombras(self)
 	al_entrar()
 	set_process(sitio.has("apt") or sitio.tipo == "expo")
 

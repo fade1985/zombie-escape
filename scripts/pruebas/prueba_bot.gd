@@ -1192,12 +1192,105 @@ func apagar_para_medir(que: String) -> void:
 			l.shadow_enabled = false
 		elif que == "sinluces" or (que == "sinlucessuyas" and suya):
 			lampara.visible = false
+	if que == "sinreparto":
+		quitar_reparto()
 	if que == "sinpolvo":
 		for p in mapa.find_children("Polvo", "", true, false):
 			p.visible = false
 	elif que == "sinmuebles":
 		for m in mapa.muebles:
 			m.visible = false
+
+
+# Las sombras como antes del 1 ene 2027: cada luz mira todos los muros y muebles (Luz.repartir_sombras)
+func quitar_reparto() -> void:
+	for l in get_tree().root.find_children("*", "PointLight2D", true, false):
+		l.shadow_item_cull_mask = Luz.CAPA_COSAS | Luz.CAPA_SUELO
+	for o in mapa.find_children("*", "LightOccluder2D", true, false):
+		o.occluder_light_mask = Luz.CAPA_COSAS
+
+
+# Que con las sombras repartidas se vea igual: la misma foto, con el juego parado, con el reparto y como antes. En el pasillo y los pisos de
+# una planta con el del cazador (o, con --edificio, en una del centro comercial o de la torre), con todas las luces encendidas y Johnny con su linterna en medio de cada estancia
+func probar_sombras_iguales() -> void:
+	Guardado.cambiar(func(g):
+		g.ajustes.temblor = 0
+		g.acompanante = "")
+	seed(7)
+	if edificio == "apartamentos":
+		planta_del_cazador("abajo")
+	else:
+		Planta.semilla = 500
+		nueva_planta(2)
+		planta.cientifico = {}
+	johnny.modo = "quieto"
+	johnny.invulnerable = 999.0
+	var peor := 0
+	var fotos := 0
+	for i in planta.sitios.size():
+		await montar(i, 0, false)
+		for z in get_tree().get_nodes_in_group("zombis"):
+			z.queue_free()
+		var salas: Array = mapa.sitio.apt.salas if mapa.sitio.has("apt") else [{"id": -1, "centro": Vector2(mapa.sitio.ancho, mapa.sitio.alto) / 2.0}]
+		var oclusores := mapa.find_children("*", "LightOccluder2D", true, false)
+		var luces := mapa.find_children("LuzSuelo", "PointLight2D", true, false).filter(func(l): return l.shadow_enabled)
+		var antes := oclusores.size() * luces.size()
+		var ahora := 0
+		for l in luces:
+			ahora += oclusores.filter(func(o): return o.occluder_light_mask & l.shadow_item_cull_mask).size()
+		print("Sombras · %s %d: %d luces, %d muros y muebles; sombras que calcular: %d, antes %d" % [mapa.sitio.tipo, i, luces.size(), oclusores.size(), ahora, antes])
+		for s in salas:
+			if s.id >= 0:
+				mapa.vistas[s.id] = true
+				mapa.niebla[s.id] = 0.0
+		for s in salas:
+			johnny.position = NavigationServer2D.map_get_closest_point(get_world_2d().navigation_map, s.centro)
+			johnny.get_node("Camara").reset_smoothing()
+			await get_tree().create_timer(0.25).timeout
+			get_tree().paused = true
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			var con := get_viewport().get_texture().get_image()
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			var otra := get_viewport().get_texture().get_image()   # (igual que la de antes: lo que cambia solo, con el juego parado)
+			var mascaras := {}
+			for n in get_tree().root.find_children("*", "PointLight2D", true, false):
+				mascaras[n] = n.shadow_item_cull_mask
+			for o in mapa.find_children("*", "LightOccluder2D", true, false):   # (otra vez: alguno puede haberse quitado)
+				mascaras[o] = o.occluder_light_mask
+			quitar_reparto()
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			var sin := get_viewport().get_texture().get_image()
+			for n in mascaras:
+				n.set("occluder_light_mask" if n is LightOccluder2D else "shadow_item_cull_mask", mascaras[n])
+			get_tree().paused = false
+			var solo := diferencia(con, otra)
+			var cambia := diferencia(otra, sin)
+			fotos += 1
+			if cambia[1] > peor:
+				peor = cambia[1]
+				con.save_png("res://capturas/captura-sombras-con.png")
+				sin.save_png("res://capturas/captura-sombras-sin.png")
+			print("Sombras ·   %s, estancia %d: %d píxeles distintos, como mucho en %d de 255 (sin tocar nada: %d, %d)" % [mapa.sitio.tipo, s.id, cambia[0], cambia[1], solo[0], solo[1]])
+	print("Sombras · %d fotos; lo que más cambia un color, %d de 255 (esperado: que no se note)" % [fotos, peor])
+	get_tree().quit()
+
+
+# Cuántos píxeles cambian (en más de 1 de 255) y cuánto el que más
+func diferencia(una: Image, otra: Image) -> Array:
+	var a := una.get_data()
+	var b := otra.get_data()
+	var paso := a.size() / (una.get_width() * una.get_height())
+	var distintos := 0
+	var mas := 0
+	for k in range(0, a.size(), paso):
+		var d := maxi(absi(a[k] - b[k]), maxi(absi(a[k + 1] - b[k + 1]), absi(a[k + 2] - b[k + 2])))
+		if d > 1:
+			distintos += 1
+			mas = maxi(mas, d)
+	return [distintos, mas]
 
 
 func luces_encendidas() -> Array:
@@ -1217,7 +1310,7 @@ func probar_fluidez_cazador() -> void:
 	johnny.modo = "quieto"
 	# (--vueltas "normal,cazador,cazador-sinsombras...": el orden y, en el del cazador, qué se apaga: apagar_para_medir)
 	for cual in Captura.dato("--vueltas", "normal,cazador,cazador,normal").split(","):
-		await montar(par[1 if cual == "normal" else 0], 0, false)
+		await montar(par[1 if cual.begins_with("normal") else 0], 0, false)
 		for s in mapa.sitio.apt.salas:   # todo visto, con todas las luces encendidas: lo que más cuesta
 			mapa.vistas[s.id] = true
 			mapa.niebla[s.id] = 0.0
