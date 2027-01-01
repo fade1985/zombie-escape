@@ -1,0 +1,35 @@
+EL GORDO A 48 PX (1 ene; para sustituir al venenoso de ahora). Más alto y ancho que los demás (unos 57 x 50), con la cabeza de su tamaño.
+CANDIDATOS: create_image_pro_from_style, lienzo de 64, 16 por tanda (10 generaciones).
+- tanda1/A (seed 61): estilo, el vecino, la vecina y el policía; salen bajos (47 a 50).
+- tanda1/B (seed 62): estilo, el vecino, el policía y el gordo de antes reducido a 57 de alto: "with the big heavy body shape of the fat man of the
+  style images but drawn with the green skin, the clean black outline and the simple small face of the other two... slime dripping down his chin".
+Elegido por el dueño: B11, pero con ampollas del morado del mutágeno: edit_image con ocho copias (seed 71; "Add swollen round glowing purple blisters
+growing out of his green skin... Keep everything else exactly the same") → ampollas/0 a 7. Se usa la 5, repasada con tools/durmiente_gordo_48_frente.py
+→ ampollas-pocas.png y ampollas-muchas.png.
+El dueño eligió la de pocas. GIRO: rotate_image desde giros/south64.png (ojos en blanco), giros/a, b, c y d (semillas 11, 22, 33 y 44; 1 generación
+cada una; la d, sin texto). Se usa la d: en las otras salían ampollas en el pantalón o manchas en la espalda. Repasada con
+tools/durmiente_gordo_48_vistas.py → giros/final.
+Personaje para animar: «Durmiente gordo 48 final», 9157f823-ef79-4d0c-91c9-e8f0ed2e1839 (las 8 vistas de giros/final). Todo con pixminimax.
+ANDAR (12): "heavy slow walk in place in a seamless looping walk cycle: he lifts one foot clearly off the ground and steps forward, then the other
+foot, his big belly bouncing a little..." → andar. Las diagonales de espaldas se ponían de perfil: repetidas (andar_b y andar_c; "his body stays
+locked at the same angle while only his legs march... the torso never rotates"); al noreste, la c, y al noroeste, la b.
+Se montan con tools/durmiente_gordo_48.py.
+ANDAR DE FRENTE, repetido (el dueño: parecía dar pasos a los lados; quieto tiene las piernas abiertas y al andar las juntaba y abría): de fotograma
+inicial, el 7 de «andar», con los pies juntos (giros/south-piernas-juntas.png) → andar_s1, s2 y s3. Se usa la s3, 1 a 10 ("he walks forward toward the
+viewer in place... left leg forward with right leg behind, feet passing each other... the feet stay on two close parallel lines under his body").
+ANDAR DE ESPALDAS, repetido igual (desde giros/north-piernas-juntas.png, que hace tools/durmiente_gordo_48_vistas.py) → andar_n1, n2 y n3. Se usa la n3,
+1 a 10 ("seen from behind he trudges straight ahead on the spot, looping: the left foot lifts, moves straight forward and lands... each foot directly
+below its own hip").
+(En la n3, del 2 al 6, las ampollas de la cabeza y los brazos cambiaban de lado: el cuerpo de la cintura para arriba, del revés; otro_lado(), en
+tools/durmiente_gordo_48.py. Mirarlo siempre en las vistas de espaldas.)
+
+ESCUPITAJO, GOLPE Y MUERTE (1 ene 2027; animate_character, pixminimax; qué fotogramas valen, en TOMAS de tools/durmiente_gordo_48.py)
+- escupir, 8 (3d033417): con "spitting" le salían lenguas enormes y gotas. Vale pedir un eructo: "ducks his head forward in a loud burp, the mouth open
+  as a plain round dark hole; no tongue, no teeth, nothing comes out of the mouth": escupir b (7f58c891: sur, sureste, suroeste, noroeste y la boca
+  abierta del oeste) y escupir c (293f2c92: este, oeste, norte y noreste).
+- golpe, 8 (e769e06f), las 8 direcciones a la primera; sin los fotogramas 1 y 2 de espaldas, que agachaban la cabeza.
+- muerte, 12 (2e605c73), las seis de lado y diagonales, a la primera.
+- muerte de frente y de espaldas: los cuerpos del policía vestidos de gordo con edit_image y su referencia salían flacos o haciendo el pino (v0). Se
+  estiraron a mano (guia2: la barriga, una elipse; de espaldas, achatado a 35 px de alto) y edit_image los redibujó en limpio (v1). Caídas hasta ellos
+  desde pie-south/pie-north: caida s (8, 2afe846b) y caida n (16, 2a06c3f1).
+- En el sureste de escupir b la baba rodeaba la boca entera (el dueño): repintada a mano, solo en el labio y colgando (baba_colgando).

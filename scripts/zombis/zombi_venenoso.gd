@@ -3,7 +3,8 @@
 # verde. Al morir revienta y deja un charco grande del mismo veneno (M38). Números de src/zombies.js (POISON y spit).
 # Su cuerpo de choque (18, en su .tscn) es menor que su "radio" (30, el de los golpes y las balas): la navegación cuenta
 # con cuerpos de 18 (mapa.gd, hornear) y, con uno de 30, ni llegaba a empujar una puerta ni cabía por el camino de sus marcos
-extends Zombi
+# Desde el 1 ene, con dibujo de 48 px como los demás durmientes (zombi-gordo, tools/durmiente_gordo_48.py) y los mismos ojos que lucen.
+extends "res://scripts/zombis/zombi_ojos.gd"
 
 const PROYECTIL := preload("res://escenas/armas/proyectil.tscn")
 const CERCA := 220.0        # más cerca que esto, se aleja
@@ -11,7 +12,8 @@ const LEJOS := 310.0        # más lejos que esto, se acerca
 const ALCANCE_ESCUPIR := 430.0
 const ESPERA := 2.6         # entre escupitajo y escupitajo
 const PREPARAR := 0.4       # el moco sale de la boca a los 0,4 s de empezar la animación
-const BOCA := 88.0          # a qué altura tiene la boca
+const BOCA_ABIERTA := 3      # el fotograma en que abre la boca: antes no sale, aunque el juego vaya a tirones
+const BOCA := 48.0          # a qué altura tiene la boca al escupir (agacha la cabeza)
 
 var espera := 0.0
 var lado := 1.0             # hacia qué lado rodea a Johnny
@@ -62,16 +64,16 @@ func estado_propio(delta: float, johnny: Node2D) -> void:
 		return
 	pedir_velocidad(Vector2.ZERO)
 	t_escupir += delta
-	if not escupido and t_escupir >= PREPARAR:
+	if not escupido and t_escupir >= PREPARAR and sprite.frame >= BOCA_ABIERTA:
 		escupido = true
 		espera = ESPERA / ritmo   # (con la mejora del VD-7, menos)
 		if johnny:
 			var moco := PROYECTIL.instantiate()
 			moco.dueno = self
 			moco.tipo = "veneno"
-			var delante := Vector2.from_angle(DIRS.find(direccion) * PI / 4) * 26.0
+			var delante := Vector2.from_angle(DIRS.find(direccion) * PI / 4) * 30.0
 			moco.desde = global_position + delante
-			moco.alto_salida = BOCA
+			moco.alto_salida = BOCA + delante.y   # (sale de la boca, mire hacia donde mire)
 			moco.hasta = johnny.global_position
 			get_parent().add_child(moco)
 			Sonido.tocar("escupitajo")

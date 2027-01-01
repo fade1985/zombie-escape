@@ -1,16 +1,19 @@
-# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía, el corredor y el arrastrado, 1 ene; el dueño): durmientes normales de zarpazos a los
+# Los durmientes de 48 px (el militar, 31 dic; el vecino, la vecina, el policía, el corredor, el arrastrado y el gordo, 1 ene; el dueño): durmientes normales de zarpazos a los
 # que les lucen los ojos, morados como el mutágeno líquido de los tanques. La luz es una copia de su dibujo, encima, que solo pinta los ojos y su halo y a la que no le afecta la
 # penumbra (ojos_mutageno.gdshader). Muertos, congelados o de espaldas, no se ven.
+# El gordo (zombi_venenoso.gd) hereda de este: a él le lucen también las ampollas, que se ven por todos lados, también de espaldas.
 # Lo llevan zombi_rapido.tscn (el corredor), zombi_lento.tscn (el arrastrado) y zombi_normal.tscn, de la que heredan otros muchos: a los que no tienen los ojos pintados así (HOJAS) no les pone nada.
 extends Zombi
 
 const OJOS := preload("res://escenas/personajes/ojos_mutageno.gdshader")
-const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres"]
+const HOJAS := ["zombi-vecino.tres", "zombi-vecina.tres", "zombi-policia.tres", "zombi-militar.tres", "zombi-corredor.tres", "zombi-arrastrado.tres", "zombi-gordo.tres"]
 
 static var material_ojos: ShaderMaterial   # (el mismo para todos)
+static var material_ampollas: ShaderMaterial   # (el del gordo: los ojos y las ampollas)
 
 var ojos: AnimatedSprite2D
 var de_espaldas := false
+var con_ampollas := false
 
 
 func _ready() -> void:
@@ -21,9 +24,13 @@ func _ready() -> void:
 	if material_ojos == null:
 		material_ojos = ShaderMaterial.new()
 		material_ojos.shader = OJOS
+		material_ampollas = ShaderMaterial.new()
+		material_ampollas.shader = OJOS
+		material_ampollas.set_shader_parameter("ampollas", true)
 	ojos = AnimatedSprite2D.new()
 	ojos.name = "Ojos"
-	ojos.material = material_ojos
+	con_ampollas = sprite.sprite_frames.resource_path.get_file() == "zombi-gordo.tres"
+	ojos.material = material_ampollas if con_ampollas else material_ojos
 	ojos.sprite_frames = sprite.sprite_frames
 	ojos.centered = false
 	ojos.offset = sprite.offset
@@ -42,4 +49,4 @@ func seguir_dibujo() -> void:
 
 
 func _process(_delta: float) -> void:
-	ojos.visible = congelado <= 0.0 and estado != "muerto" and not de_espaldas
+	ojos.visible = congelado <= 0.0 and estado != "muerto" and (con_ampollas or not de_espaldas)

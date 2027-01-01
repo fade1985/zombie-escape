@@ -61,8 +61,8 @@ const LISTA := {
 		"recorte": Rect2i(26, 13, 28, 46), "retrato": "quieto_s", "escala": 2, "jefe": false},
 	"venenoso": {"nombre": "El gordo",
 		"frase": "Guarda las distancias y escupe un moco que deja el suelo envenenado.",
-		"edificios": ["apartamentos", "centro", "torre"], "hoja": "res://assets/sprites/zombi-venenoso.tres",
-		"recorte": Rect2i(38, 51, 65, 67), "retrato": "quieto_s", "escala": 2, "jefe": false},
+		"edificios": ["apartamentos", "centro", "torre"], "hoja": "res://assets/sprites/zombi-gordo.tres",
+		"recorte": Rect2i(20, 20, 56, 59), "retrato": "quieto_s", "escala": 2, "jefe": false},
 	# el de las uñas (23 nov: dibujo de GPT y animaciones de PixelLab)
 	"unas": {"nombre": "El de las uñas",
 		"frase": "Un vecino estirado como un palo. Se dispara las uñas de los dedos de tres en tres: apártate de lado.",

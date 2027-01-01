@@ -595,6 +595,7 @@
 #   --durmiente-policia y --durmiente-militar  lo mismo, con los de uniforme de los apartamentos (31 dic); y cuántos salen en ellos y sus
 #             fichas del bestiario (captura-bestiario-durmiente_policia.png y _militar) [prueba_varias.gd]
 #   --durmiente-arrastrado  lo mismo, con el arrastrado, el zombi lento (1 ene; captura-lento-...) [prueba_varias.gd]
+#   --durmiente-gordo   lo mismo, con el gordo de 48 px, el que escupe (1 ene; captura-venenoso-...) [prueba_varias.gd]
 #   --durmiente-corredor  lo mismo, con el corredor, el zombi rápido (1 ene; captura-rapido-...; sustituye al crío) [prueba_varias.gd]
 #   --durmiente-directivo  lo mismo, con el durmiente directivo de la torre (22 dic, de traje y pelo blanco) [prueba_varias.gd]
 #   --durmiente-forense, --nomuerto  lo mismo, con los dos de la morgue de la torre (23 dic) [prueba_varias.gd]
@@ -1695,6 +1696,9 @@ func empezar_prueba() -> void:
 	elif "--durmiente-arrastrado" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("lento")
+	elif "--durmiente-gordo" in args:
+		set_process(false)   # sin la prueba larga
+		probar_engendro("venenoso")
 	elif "--durmiente-corredor" in args:
 		set_process(false)   # sin la prueba larga
 		probar_engendro("rapido")

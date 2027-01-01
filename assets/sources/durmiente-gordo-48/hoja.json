@@ -1,0 +1,12 @@
+{
+  "sprite": "zombi-gordo",
+  "lienzo": {"casilla": 96, "pose": 64},
+  "oeste_propio": true,
+  "reposo": {"cintura": 36, "baja": 1},
+  "animaciones": {
+    "walk": {"de": "andar", "fps": 11},
+    "attack": {"de": "escupir", "duracion": 0.94, "impacto": 3},
+    "hurt": {"de": "golpe", "duracion": 0.35},
+    "death": {"de": "muerte", "duracion": 0.9}
+  }
+}

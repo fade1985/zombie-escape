@@ -5835,7 +5835,7 @@ func probar_engendro(tipo := "engendro") -> void:
 		z.queue_free()
 	await get_tree().create_timer(0.2).timeout
 	# ── a oscuras, los ojos de los de 48 px, que lucen como el mutágeno (captura-<tipo>-oscuras-N.png) ──
-	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento"]:
+	if tipo in ["normal", "vecina", "durmiente_policia", "durmiente_militar", "rapido", "lento", "venenoso"]:
 		var antes := Luz.apagada
 		Luz.apagada = false
 		Luz.evento = 0.85
@@ -5844,6 +5844,8 @@ func probar_engendro(tipo := "engendro") -> void:
 			var z: Node2D = meter_zombi(tipo, johnny.position + v)
 			z.dormido = false
 			z.velocidad = 20.0
+			if tipo == "venenoso":
+				z.espera = 99.0   # (escupiendo no se gira: aquí, que no escupa)
 			tres.append(z)
 		await get_tree().create_timer(1.2).timeout
 		for k in 3:
@@ -5861,7 +5863,7 @@ func probar_engendro(tipo := "engendro") -> void:
 				var luce: bool = z.has_node("Sprite/Ojos") and z.get_node("Sprite/Ojos").visible
 				var espaldas := str(z.sprite.animation).get_slice("_", 1).begins_with("n")
 				vistos[espaldas] += 1
-				if luce == espaldas:
+				if luce == (espaldas and tipo != "venenoso"):   # (al gordo le lucen también las ampollas: por todos lados)
 					mal[str(z.sprite.animation)] = mal.get(str(z.sprite.animation), 0) + 1
 		print("%s: ojos mirados %d veces de cara y %d de espaldas; mal: %s (esperado: {})" % [tipo, vistos[false], vistos[true], mal])
 		if not mal.is_empty() or vistos[true] == 0 or vistos[false] == 0:
@@ -5902,6 +5904,34 @@ func probar_engendro(tipo := "engendro") -> void:
 	if ataque == 0:
 		Captura.fallar("ningún %s ha atacado a Johnny" % tipo)
 		return
+	# ── el gordo: que el moco le salga de la boca, mire hacia donde mire (captura-venenoso-moco-<lado>.png) ──
+	if tipo == "venenoso":
+		# primero, sin fotos (que lo retrasan): cuando sale el moco ya tiene la boca abierta (del cuarto fotograma en adelante)
+		var fotogramas := []
+		var ya := {}
+		for paso in 240:
+			await get_tree().process_frame
+			for z in ellos:
+				if z.estado == "escupir" and z.escupido and not ya.has(z):
+					ya[z] = true
+					fotogramas.append(z.sprite.frame)
+				elif z.estado != "escupir":
+					ya.erase(z)
+		print("venenoso: fotograma al salir el moco: %s (esperado: todos 3 o 4)" % [fotogramas])
+		if fotogramas.is_empty() or fotogramas.any(func(f): return f < 3 or f > 4):
+			Captura.fallar("el moco no sale con la boca abierta")
+			return
+		var fotos := {}
+		for paso in 400:
+			await get_tree().physics_frame
+			for z in ellos:
+				if z.estado == "escupir" and z.escupido and z.t_escupir < z.PREPARAR + 0.05 and not fotos.has(z.direccion):
+					fotos[z.direccion] = true
+					await RenderingServer.frame_post_draw
+					Captura.foto("captura-venenoso-moco-%s.png" % z.direccion)
+					print("moco %s en %s" % [z.direccion, z.get_global_transform_with_canvas().origin])
+			if fotos.size() >= 6:
+				break
 	# ── un golpe que no los mata: cada uno, el gesto de recibirlo hacia donde mira (captura-<tipo>-golpe-N.png) ──
 	if ellos[0].sprite.sprite_frames.has_animation("golpe_n"):
 		for z in ellos:
@@ -5923,7 +5953,7 @@ func probar_engendro(tipo := "engendro") -> void:
 	Captura.foto("captura-%s-muertos.png" % tipo)
 	if tipo in Planta.UNIFORMADOS and not await probar_uniformado(tipo):
 		return
-	if tipo in ["normal", "vecina", "rapido", "lento"]:
+	if tipo in ["normal", "vecina", "rapido", "lento", "venenoso"]:
 		await foto_bestiario(tipo)
 	print("%s: TODO BIEN" % tipo)
 	get_tree().quit()

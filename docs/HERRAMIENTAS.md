@@ -733,6 +733,11 @@ ya no usa nadie están en `tools/viejos/`.
   `_guia.py` (las guías a la escala del vecino) y `_vistas.py` (las 8 vistas), `_tumbado.py` (los cuerpos caídos), `_golpe.py` (el golpe de espaldas,
   a mano con su misma cabeza: PixelLab la agacha siempre), `durmiente_arrastrado_48.py` (qué fotogramas, sus ojos el torso acortado, `CORTES`, y la chaqueta más clara, `aclara`) y `hoja_112.py
   durmiente-arrastrado-48` → `assets/sprites/zombi-arrastrado`. Prueba: `--captura --durmiente-arrastrado`.
+- **El gordo, a 48 px** (1 ene; el que escupe: sustituye en el juego al de PixelLab de noviembre): en `assets/sources/durmiente-gordo-48/` (con
+  `textos-pixellab.txt`), lienzo de 64, casilla de 96 y las ocho direcciones suyas. `py tools/durmiente_gordo_48_frente.py` (las ampollas), `durmiente_gordo_48_vistas.py`
+  (las vistas quietas), `durmiente_gordo_48.py` (qué fotogramas, los ojos, la baba; `aparta` cambia un poco el morado de las ampollas para que
+  el juego las distinga de los ojos) y `hoja_112.py durmiente-gordo-48` → `assets/sprites/zombi-gordo`. Abre la boca en el fotograma 3 del ataque: si cambia,
+  `BOCA_ABIERTA` en `zombi_venenoso.gd`. Prueba: `--captura --durmiente-gordo`.
 - **Los ojos morados del mutágeno** (1 ene): al vecino, a la vecina, al policía y al corredor se los pinta `tools/ojos_mutageno_48.py` al guardar cada fotograma
   (lo llaman sus `durmiente_<quien>_48.py`; los originales de PixelLab siguen con los ojos blancos); al militar, su propia herramienta.
 - **Un zombi hecho con GPT (la vecina, 8 nov; desde el 1 ene el juego usa la de 48 px, arriba):** `zombi_gpt.py` pasa las imágenes de GPT (`assets/sources/zombi-vecina-gpt/`:

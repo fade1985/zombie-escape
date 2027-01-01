@@ -120,7 +120,7 @@ var gordas: Array = []     # las burbujas gordas del reventón: [su celda, desfa
 func _ready() -> void:
 	vida_max = TIPOS[tipo].vida * duracion + extra
 	vida = vida_max
-	z_index = -1   # en el suelo: por debajo de todos
+	z_index = -2 if tipo == "reventon" else -1   # en el suelo: por debajo de todos (el del gordo al morir, también de su cuerpo, que está a -1)
 	material = Recorte.material("aire" if tipo == "fuego" else "suelo")   # (ni encima de las paredes ni al otro lado; las llamas suben)
 	add_to_group("charcos")
 	if tipo == "hirviendo":
